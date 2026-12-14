@@ -16,6 +16,7 @@ Covers:
 from __future__ import annotations
 
 import unittest
+from types import SimpleNamespace
 from typing import Any
 from unittest.mock import MagicMock, patch
 
@@ -73,12 +74,17 @@ class _StubSafety(SafetyAdapter):
 # ---------------------------------------------------------------------------
 
 
-def _make_ep(name: str, value: Any) -> MagicMock:
-    """Return a mock entry point whose .load() returns *value*."""
+def _make_ep(name: str, value: Any, version: str = "1.0.0") -> MagicMock:
+    """Return a mock entry point whose .load() returns *value*.
+
+    A-1 three-source version-carrier double: the entry-point name encodes
+    ``Name@Version`` and ``EntryPoint.dist.version`` cross-validates it
+    (AUTHORITY-CHORAIS-MVP-ER-01-WS1-EXECUTION-IMPLEMENTATION-01 §3).
+    """
     ep = MagicMock()
-    ep.name = name
+    ep.name = f"{name}@{version}"
     ep.value = f"tests.plugins:{name}"
-    ep.version = "1.0.0"
+    ep.dist = SimpleNamespace(version=version)
     ep.signature_status = "verified"
     ep.signature_authority = "registry-hub"
     ep.signature_revoked = False
@@ -99,11 +105,11 @@ def _make_ep_instance(name: str, instance: Any) -> MagicMock:
 
 
 def _make_ep_broken(name: str) -> MagicMock:
-    """Return a mock entry point whose .load() raises."""
+    """Return a mock entry point whose .load() raises (A-1 carrier double)."""
     ep = MagicMock()
-    ep.name = name
+    ep.name = f"{name}@1.0.0"
     ep.value = f"tests.plugins:{name}"
-    ep.version = "1.0.0"
+    ep.dist = SimpleNamespace(version="1.0.0")
     ep.signature_status = "verified"
     ep.signature_authority = "registry-hub"
     ep.signature_revoked = False
@@ -278,7 +284,7 @@ class TestRuntimeRegistryHubBuilderIngest(unittest.TestCase):
             )
             hub = RuntimeRegistryHubBuilder().ingest().build()
 
-        found = hub.providers.get("discovered_llm")
+        found = hub.providers.get("discovered_llm@1.0.0")
         self.assertIsInstance(found, _StubProvider)
 
     def test_ingest_loads_provider_instance_entry_point(self) -> None:
@@ -290,7 +296,7 @@ class TestRuntimeRegistryHubBuilderIngest(unittest.TestCase):
             )
             hub = RuntimeRegistryHubBuilder().ingest().build()
 
-        self.assertIs(hub.providers.get("live_llm"), instance)
+        self.assertIs(hub.providers.get("live_llm@1.0.0"), instance)
 
     def test_ingest_loads_memory_entry_point(self) -> None:
         ep = _make_ep_class("ep_mem", _StubMemory)
@@ -300,7 +306,7 @@ class TestRuntimeRegistryHubBuilderIngest(unittest.TestCase):
             )
             hub = RuntimeRegistryHubBuilder().ingest().build()
 
-        found = hub.memory.get("ep_mem")
+        found = hub.memory.get("ep_mem@1.0.0")
         self.assertIsInstance(found, _StubMemory)
 
     def test_ingest_loads_safety_entry_point(self) -> None:
@@ -311,7 +317,7 @@ class TestRuntimeRegistryHubBuilderIngest(unittest.TestCase):
             )
             hub = RuntimeRegistryHubBuilder().ingest().build()
 
-        found = hub.safety.get("ep_safety")
+        found = hub.safety.get("ep_safety@1.0.0")
         self.assertIsInstance(found, _StubSafety)
 
     def test_static_takes_precedence_over_admitted_same_name(self) -> None:
@@ -325,13 +331,15 @@ class TestRuntimeRegistryHubBuilderIngest(unittest.TestCase):
             )
             hub = (
                 RuntimeRegistryHubBuilder()
-                .with_provider("llm", static_adapter, identity_version="1.0")
+                .with_provider("llm@1.0.0", static_adapter, identity_version="1.0.0")
                 .ingest()
                 .build()
             )
 
-        # The static registration should win.
-        self.assertIs(hub.get_provider("llm"), static_adapter)
+        # The static registration should win. Admitted bucket keys are the
+        # full Name@Version identity under the A-1 version carrier, so the
+        # static key must carry the same version to produce a real collision.
+        self.assertIs(hub.get_provider("llm@1.0.0"), static_adapter)
 
     def test_static_and_admitted_different_names_both_registered(self) -> None:
         static_adapter = _StubProvider()
@@ -350,7 +358,7 @@ class TestRuntimeRegistryHubBuilderIngest(unittest.TestCase):
             )
 
         self.assertIs(hub.get_provider("manual"), static_adapter)
-        self.assertIs(hub.get_provider("admitted"), admitted_adapter)
+        self.assertIs(hub.get_provider("admitted@1.0.0"), admitted_adapter)
 
     def test_ingest_custom_group_prefix(self) -> None:
         ep = _make_ep_class("myp", _StubProvider)
@@ -399,8 +407,8 @@ class TestRegistryExtensionLoader(unittest.TestCase):
             loader = RegistryExtensionLoader()
             loader.ingest_entry_points()
 
-        self.assertIn("my_provider", loader.providers)
-        self.assertIsInstance(loader.providers["my_provider"], _StubProvider)
+        self.assertIn("my_provider@1.0.0", loader.providers)
+        self.assertIsInstance(loader.providers["my_provider@1.0.0"], _StubProvider)
 
     def test_scan_uses_instance_directly_when_not_a_type(self) -> None:
         instance = _StubMemory()
@@ -412,7 +420,7 @@ class TestRegistryExtensionLoader(unittest.TestCase):
             loader = RegistryExtensionLoader()
             loader.ingest_entry_points()
 
-        self.assertIs(loader.memory["my_mem"], instance)
+        self.assertIs(loader.memory["my_mem@1.0.0"], instance)
 
     def test_broken_entry_point_accumulates_error_and_continues(self) -> None:
         good_ep = _make_ep_class("good", _StubProvider)
@@ -426,8 +434,8 @@ class TestRegistryExtensionLoader(unittest.TestCase):
             loader.ingest_entry_points()
 
         # Good one loaded; bad one produced an error.
-        self.assertIn("good", loader.providers)
-        self.assertNotIn("bad", loader.providers)
+        self.assertIn("good@1.0.0", loader.providers)
+        self.assertNotIn("bad@1.0.0", loader.providers)
         self.assertEqual(len(loader.load_errors), 1)
 
     def test_load_error_has_correct_attributes(self) -> None:
@@ -441,7 +449,7 @@ class TestRegistryExtensionLoader(unittest.TestCase):
 
         err = loader.load_errors[0]
         self.assertIsInstance(err, RegistryAdmissionError)
-        self.assertEqual(err.entry_point, "broken_pkg")
+        self.assertEqual(err.entry_point, "broken_pkg@1.0.0")
         self.assertEqual(err.category, "providers")
         self.assertIsInstance(err.cause, ImportError)
         self.assertIn("broken_pkg", str(err))
@@ -540,7 +548,7 @@ class TestBuilderAdmissionErrors(unittest.TestCase):
             builder = RuntimeRegistryHubBuilder().ingest()
 
         self.assertEqual(len(builder.admission_errors), 1)
-        self.assertEqual(builder.admission_errors[0].entry_point, "bad_one")
+        self.assertEqual(builder.admission_errors[0].entry_point, "bad_one@1.0.0")
 
     def test_admission_errors_empty_before_ingest_called(self) -> None:
         builder = RuntimeRegistryHubBuilder()

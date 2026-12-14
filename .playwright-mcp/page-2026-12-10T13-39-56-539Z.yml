@@ -1,0 +1,214 @@
+- generic [active] [ref=f24e1]:
+  - link "Skip to content" [ref=f24e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f24e3]:
+    - link "Chord · the written score" [ref=f24e4] [cursor=pointer]:
+      - /url: index.html
+      - generic [ref=f24e5]: Chord
+      - generic [ref=f24e6]: · the written score
+    - navigation "Main" [ref=f24e7]:
+      - list [ref=f24e8]:
+        - listitem [ref=f24e9]:
+          - link "Language" [ref=f24e10] [cursor=pointer]:
+            - /url: language.html
+        - listitem [ref=f24e11]:
+          - link "Interpolation" [ref=f24e12] [cursor=pointer]:
+            - /url: interpolation.html
+        - listitem [ref=f24e13]:
+          - link "Personas" [ref=f24e14] [cursor=pointer]:
+            - /url: personas.html
+        - listitem [ref=f24e15]:
+          - link "Clusters" [ref=f24e16] [cursor=pointer]:
+            - /url: clusters.html
+        - listitem [ref=f24e17]:
+          - link "Concurrency" [ref=f24e18] [cursor=pointer]:
+            - /url: concurrency.html
+        - listitem [ref=f24e19]:
+          - link "Scena" [ref=f24e20] [cursor=pointer]:
+            - /url: scena.html
+        - listitem [ref=f24e21]:
+          - link "CLI" [ref=f24e22] [cursor=pointer]:
+            - /url: cli.html
+        - listitem [ref=f24e23]:
+          - link "Editor" [ref=f24e24] [cursor=pointer]:
+            - /url: editor.html
+        - listitem [ref=f24e25]:
+          - link "Examples" [ref=f24e26] [cursor=pointer]:
+            - /url: examples.html
+  - main [ref=f24e27]:
+    - generic [ref=f24e30]:
+      - paragraph [ref=f24e31]: Coordinated voices
+      - heading "Clusters" [level=1] [ref=f24e32]
+      - paragraph [ref=f24e33]: "A cluster is the coordinated form of a persona: cluster-scoped cognition and configuration that govern how member voices fan out, deliberate and converge — including first-class consensus behaviour."
+    - generic [ref=f24e35]:
+      - paragraph [ref=f24e36]:
+        - link "Chord" [ref=f24e37] [cursor=pointer]:
+          - /url: index.html
+      - heading "Declaration shape" [level=2] [ref=f24e38]
+      - paragraph [ref=f24e39]:
+        - text: Clusters use the same split cognition/config shape as personas, under the
+        - code [ref=f24e40]: cluster
+        - text: "keyword:"
+      - generic [ref=f24e41]:
+        - emphasis [ref=f24e43]: declaration shapes
+        - code [ref=f24e45]: "cluster > cognition Name@Version { ... } cluster > config Name@Version { ... }"
+      - generic [ref=f24e46]:
+        - generic [ref=f24e47]: minimal_cluster.chord
+        - code [ref=f24e49]: "cluster > cognition LiteCluster@1.0 { profile: \"minor\" description: \"minimal cluster\" }"
+      - heading "Cluster cognition" [level=2] [ref=f24e50]
+      - paragraph [ref=f24e51]: "Cluster cognition carries the same style fields as persona cognition — plus the coordination surfaces that make a cluster more than a list of voices:"
+      - list [ref=f24e52]:
+        - listitem [ref=f24e53]:
+          - code [ref=f24e54]: description
+          - text: ","
+          - code [ref=f24e55]: profile
+          - text: ","
+          - code [ref=f24e56]: reasoning_modality
+          - text: ","
+          - code [ref=f24e57]: cognitive_priorities
+          - text: ","
+          - code [ref=f24e58]: weighting_preferences
+          - text: ","
+          - code [ref=f24e59]: temperament
+          - text: ","
+          - code [ref=f24e60]: signature_hierarchy
+        - listitem [ref=f24e61]:
+          - code [ref=f24e62]: composability
+          - text: — primary and secondary composition roles
+        - listitem [ref=f24e63]:
+          - code [ref=f24e64]: weights
+          - text: — base weights plus dynamic rules keyed by user intent, cluster type and risk level
+        - listitem [ref=f24e65]:
+          - code [ref=f24e66]: inheritance_rules
+          - text: — per-surface inheritance switches (
+          - code [ref=f24e67]: inherit_temperament
+          - text: ","
+          - code [ref=f24e68]: inherit_weighting_tendencies
+          - text: ", …)"
+        - listitem [ref=f24e69]:
+          - code [ref=f24e70]: governance_boundaries
+          - text: ","
+          - code [ref=f24e71]: interaction_rights
+          - text: ","
+          - code [ref=f24e72]: hooks
+          - text: ","
+          - code [ref=f24e73]: signals
+          - text: ","
+          - code [ref=f24e74]: memory
+        - listitem [ref=f24e75]:
+          - code [ref=f24e76]: consensus_behaviour
+          - text: — vote and dissent participation, weighted rules, thresholds
+        - listitem [ref=f24e77]:
+          - code [ref=f24e78]: aggregation_modes
+          - text: — default and allowed aggregation modes
+        - listitem [ref=f24e79]:
+          - code [ref=f24e80]: epistemic_operations
+          - text: ","
+          - code [ref=f24e81]: quantitative_capabilities
+          - text: ","
+          - code [ref=f24e82]: transformation_rules
+          - text: ","
+          - code [ref=f24e83]: authority_model
+          - text: ","
+          - code [ref=f24e84]: behaviour_modes
+      - heading "Consensus behaviour" [level=3] [ref=f24e85]
+      - paragraph [ref=f24e86]: "Consensus is a first-class, materialised surface — not a convention. A cluster cognition declares whether the cluster can cast votes and dissents, how vote weights are computed, and what thresholds gate outcomes:"
+      - generic [ref=f24e87]:
+        - emphasis [ref=f24e89]: consensus surface
+        - code [ref=f24e91]: "consensus_behaviour { can_cast_vote: true can_cast_dissent: true vote_type: \"weighted\" vote_weight_rules { base_weight: 1.0 signature_weight_multiplier: true user_intent_multiplier: false } threshold_rules { veto_threshold: 0.9 dissent_threshold: 0.2 } } aggregation_modes { default: \"weighted_majority\" allowed: [\"majority\", \"weighted_majority\"] }"
+      - heading "Cluster config" [level=2] [ref=f24e92]
+      - paragraph [ref=f24e93]:
+        - text: Cluster config governs the fan-out mechanics the pipeline enforces
+        - emphasis [ref=f24e94]: before
+        - text: "any member runs:"
+      - table [ref=f24e95]:
+        - rowgroup [ref=f24e96]:
+          - row [ref=f24e97]:
+            - columnheader "Field" [ref=f24e98]
+            - columnheader "Meaning" [ref=f24e99]
+        - rowgroup [ref=f24e100]:
+          - row [ref=f24e101]:
+            - cell [ref=f24e102]:
+              - code [ref=f24e103]: io_multiplicity
+            - cell [ref=f24e104]:
+              - text: Input/output multiplicity with hard constraints — e.g.
+              - code [ref=f24e105]: "min_inputs: 2, max_inputs: 12"
+              - text: ; ceilings are checked
+              - emphasis [ref=f24e106]: before fan-out
+          - row [ref=f24e107]:
+            - cell [ref=f24e108]:
+              - code [ref=f24e109]: metadata_requirements
+            - cell "Metadata each member output must carry — confidence, dissent, argument weights" [ref=f24e110]
+          - row [ref=f24e111]:
+            - cell [ref=f24e112]:
+              - code [ref=f24e113]: metadata_propagation
+            - cell "Field preservation, dropping and merge strategy into the forwarded record" [ref=f24e114]
+          - row [ref=f24e115]:
+            - cell [ref=f24e116]:
+              - code [ref=f24e117]: io_schema
+            - cell "Declared input/output types, multiplicities and required/optional fields" [ref=f24e118]
+          - row [ref=f24e119]:
+            - cell [ref=f24e120]:
+              - code [ref=f24e121]: profile
+              - text: /
+              - code [ref=f24e122]: use profile
+            - cell "Governance profile selection" [ref=f24e123]
+          - row [ref=f24e124]:
+            - cell [ref=f24e125]:
+              - code [ref=f24e126]: identity
+              - text: /
+              - code [ref=f24e127]: governance
+              - text: /
+              - code [ref=f24e128]: compatibility
+            - cell "Operational identity, limits and supported envelopes" [ref=f24e129]
+          - row [ref=f24e130]:
+            - cell [ref=f24e131]:
+              - code [ref=f24e132]: hooks
+              - text: /
+              - code [ref=f24e133]: signals
+              - text: /
+              - code [ref=f24e134]: memory
+            - cell "Hook wiring, signal declarations, memory semantics" [ref=f24e135]
+      - generic [ref=f24e136]:
+        - emphasis [ref=f24e138]: fan-out config
+        - code [ref=f24e140]: "io_multiplicity { inputs: \"multiple\" outputs: \"single\" constraints { min_inputs: 2 max_inputs: 12 min_outputs: 1 max_outputs: 1 } }"
+      - heading "Clusters and their members" [level=2] [ref=f24e141]
+      - paragraph [ref=f24e142]:
+        - text: A cluster does not enumerate its members by name inside the declaration — member personas are declared alongside it in the same file and coordinate through the shared cognition/config surfaces. A governed deliberation cluster declares its member voices as ordinary personas, and the cluster declares
+        - emphasis [ref=f24e143]: how they deliberate
+        - text: ": weighted-majority aggregation, explicit dissent recording, and a forwarded record carrying the consensus metadata the config demands."
+      - complementary [ref=f24e144]:
+        - paragraph [ref=f24e145]:
+          - strong [ref=f24e146]: "Basis:"
+          - text: derived from
+          - code [ref=f24e147]: chord/grammar/Chord.g4
+          - text: (
+          - code [ref=f24e148]: clusterCognitionDecl
+          - text: ","
+          - code [ref=f24e149]: clusterConfigDecl
+          - text: ","
+          - code [ref=f24e150]: clusterField
+          - text: ) and the fixture corpus
+          - code [ref=f24e151]: tests/fixtures/minor/minimal_cluster.chord
+          - text: and
+          - code [ref=f24e152]: tests/fixtures/hitl_3/reference_corpus/batch_o/cluster_materialisation_consensus.chord
+          - text: in the chorais repository. Draft (PRE-RC, pending review).
+      - navigation [ref=f24e153]:
+        - link "← Personas" [ref=f24e154] [cursor=pointer]:
+          - /url: personas.html
+        - link "Concurrency →" [ref=f24e155] [cursor=pointer]:
+          - /url: concurrency.html
+  - contentinfo [ref=f24e156]:
+    - generic [ref=f24e157]:
+      - paragraph [ref=f24e158]:
+        - text: Chord · the description language of the
+        - link "chorais.dev family" [ref=f24e159] [cursor=pointer]:
+          - /url: ../index.html
+        - text: ". Sibling sites:"
+        - link "Chorais" [ref=f24e160] [cursor=pointer]:
+          - /url: ../chorais/index.html
+        - text: (the platform) and
+        - link "Lattice" [ref=f24e161] [cursor=pointer]:
+          - /url: ../lattice/index.html
+        - text: (a map of thought).
+      - paragraph [ref=f24e162]: Language contract frozen (X.M.1). Documentation draft (PRE-RC, pending review).

@@ -1,0 +1,185 @@
+- generic [active] [ref=f27e1]:
+  - link "Skip to content" [ref=f27e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f27e3]:
+    - link "Chord · the written score" [ref=f27e4] [cursor=pointer]:
+      - /url: index.html
+      - generic [ref=f27e5]: Chord
+      - generic [ref=f27e6]: · the written score
+    - navigation "Main" [ref=f27e7]:
+      - list [ref=f27e8]:
+        - listitem [ref=f27e9]:
+          - link "Language" [ref=f27e10] [cursor=pointer]:
+            - /url: language.html
+        - listitem [ref=f27e11]:
+          - link "Interpolation" [ref=f27e12] [cursor=pointer]:
+            - /url: interpolation.html
+        - listitem [ref=f27e13]:
+          - link "Personas" [ref=f27e14] [cursor=pointer]:
+            - /url: personas.html
+        - listitem [ref=f27e15]:
+          - link "Clusters" [ref=f27e16] [cursor=pointer]:
+            - /url: clusters.html
+        - listitem [ref=f27e17]:
+          - link "Concurrency" [ref=f27e18] [cursor=pointer]:
+            - /url: concurrency.html
+        - listitem [ref=f27e19]:
+          - link "Scena" [ref=f27e20] [cursor=pointer]:
+            - /url: scena.html
+        - listitem [ref=f27e21]:
+          - link "CLI" [ref=f27e22] [cursor=pointer]:
+            - /url: cli.html
+        - listitem [ref=f27e23]:
+          - link "Editor" [ref=f27e24] [cursor=pointer]:
+            - /url: editor.html
+        - listitem [ref=f27e25]:
+          - link "Examples" [ref=f27e26] [cursor=pointer]:
+            - /url: examples.html
+  - main [ref=f27e27]:
+    - generic [ref=f27e30]:
+      - paragraph [ref=f27e31]: The description language
+      - heading "Chord" [level=1] [ref=f27e32]
+      - paragraph [ref=f27e33]:
+        - text: The configuration and orchestration language used by
+        - link "Chorais" [ref=f27e34] [cursor=pointer]:
+          - /url: ../chorais/index.html
+        - text: . Personas, choruses, scena and governance are written in Chord — then parsed, validated and performed by the platform.
+        - strong [ref=f27e35]: The score is written before the performance.
+    - generic [ref=f27e37]:
+      - paragraph [ref=f27e38]:
+        - link "← The family" [ref=f27e39] [cursor=pointer]:
+          - /url: ../index.html
+      - heading "What is written in Chord" [level=2] [ref=f27e40]
+      - paragraph [ref=f27e41]: Every performing part of a Chorais host is declared in Chord. A Chord file is a flat set of top-level declarations; each names and versions itself, and the platform compiles them together before anything executes.
+      - generic [ref=f27e42]:
+        - generic [ref=f27e43]:
+          - code [ref=f27e44]: persona > cognition Name@Version
+          - paragraph [ref=f27e45]:
+            - text: A cognitive voice, and its configuration (
+            - code [ref=f27e46]: persona > config
+            - text: ).
+        - generic [ref=f27e47]:
+          - code [ref=f27e48]: cluster > cognition Name@Version
+          - paragraph [ref=f27e49]:
+            - text: The cluster-scoped forms of the same declarations (
+            - code [ref=f27e50]: cluster > config
+            - text: ).
+        - generic [ref=f27e51]:
+          - code [ref=f27e52]: chorus > Name@Version
+          - paragraph [ref=f27e53]: System-level orchestration.
+        - generic [ref=f27e54]:
+          - code [ref=f27e55]: scena > Name@Version
+          - paragraph [ref=f27e56]: "Staged execution: stages, transitions and invocations."
+        - generic [ref=f27e57]:
+          - code [ref=f27e58]: assembly Name@Version
+          - paragraph [ref=f27e59]: Declarative graphs of nodes, inputs and events.
+        - generic [ref=f27e60]:
+          - code [ref=f27e61]: profile Name@Version
+          - text: /
+          - code [ref=f27e62]: posture Name@Version
+          - paragraph [ref=f27e63]: "Governance envelopes: reusable policy and its selection."
+        - generic [ref=f27e64]:
+          - code [ref=f27e65]: expansion > <category> Name@Version
+          - paragraph [ref=f27e66]: Additive ecosystem categories.
+      - heading "From source to performance" [level=2] [ref=f27e67]
+      - paragraph [ref=f27e68]: "Everything written in Chord follows one pipeline. Nothing skips a stage:"
+      - img "Parse, build IR, validate, build Effective IR, execute via runtime" [ref=f27e69]:
+        - generic [ref=f27e70]: parse → AST
+        - generic [ref=f27e71]: ·
+        - generic [ref=f27e72]: build IR
+        - generic [ref=f27e73]: ·
+        - generic [ref=f27e74]: validate IR
+        - generic [ref=f27e75]: ·
+        - generic [ref=f27e76]: build EffectiveIR
+        - generic [ref=f27e77]: ·
+        - generic [ref=f27e78]: execute via runtime
+      - paragraph [ref=f27e79]:
+        - text: The CLI (
+        - link [ref=f27e80] [cursor=pointer]:
+          - /url: cli.html
+          - code [ref=f27e81]: chord run
+        - text: ","
+        - code [ref=f27e82]: chord test
+        - text: ) drives this same pipeline, and the diagnostics commands (
+        - code [ref=f27e83]: chord explain
+        - text: ","
+        - code [ref=f27e84]: chord inspect
+        - text: ) expose each stage's artefact without executing anything.
+      - heading "A first look" [level=2] [ref=f27e85]
+      - generic [ref=f27e86]:
+        - generic [ref=f27e87]:
+          - text: ResearchPipeline.chord ·
+          - emphasis [ref=f27e88]: scena, personas, assembly
+        - code [ref=f27e90]: "scena > ResearchPipeline@1.0.0 { entry_stage: \"Gather\" description: \"Research, debate, then synthesise\" stage Gather @policy(strict) > parallel timeout 30s continue { invocation SearchDocs -> provider.local persona Researcher (topic: \"agents\", depth: 3) transition goto Debate } stage Debate > barrier consensus { persona Skeptic persona Advocate transition on_error HumanReview } }"
+      - paragraph [ref=f27e91]:
+        - text: Stages name the flow; invocations and personas fill it; governance travels with the declarations rather than being bolted on afterwards. The
+        - link "examples page" [ref=f27e92] [cursor=pointer]:
+          - /url: examples.html
+        - text: shows the complete file, including an assembly and a persona with overrides.
+      - heading "Where to go next" [level=2] [ref=f27e93]
+      - list [ref=f27e94]:
+        - listitem [ref=f27e95]:
+          - link "The language" [ref=f27e96] [cursor=pointer]:
+            - /url: language.html
+          - text: — declarations, identifiers versus references, and the dotted-name policy.
+        - listitem [ref=f27e97]:
+          - link "Interpolation" [ref=f27e98] [cursor=pointer]:
+            - /url: interpolation.html
+          - text: — markers, filter chains, and fail-closed resolution.
+        - listitem [ref=f27e99]:
+          - link "Personas" [ref=f27e100] [cursor=pointer]:
+            - /url: personas.html
+          - text: — cognition, configuration and the seven composition sections.
+        - listitem [ref=f27e101]:
+          - link "Clusters" [ref=f27e102] [cursor=pointer]:
+            - /url: clusters.html
+          - text: — coordinated voices, consensus behaviour and fan-out config.
+        - listitem [ref=f27e103]:
+          - link "Concurrency" [ref=f27e104] [cursor=pointer]:
+            - /url: concurrency.html
+          - text: — parallel stages, timeouts, joins and barriers.
+        - listitem [ref=f27e105]:
+          - link "Scena" [ref=f27e106] [cursor=pointer]:
+            - /url: scena.html
+          - text: — staging an execution, section by section.
+        - listitem [ref=f27e107]:
+          - link "The CLI" [ref=f27e108] [cursor=pointer]:
+            - /url: cli.html
+          - text: — running, testing and inspecting Chord files deterministically.
+        - listitem [ref=f27e109]:
+          - link "In the editor" [ref=f27e110] [cursor=pointer]:
+            - /url: editor.html
+          - text: — the tree-sitter grammar and the Zed extension.
+        - listitem [ref=f27e111]:
+          - link "Examples" [ref=f27e112] [cursor=pointer]:
+            - /url: examples.html
+          - text: — complete, runnable programs from the pattern library.
+      - complementary [ref=f27e113]:
+        - paragraph [ref=f27e114]:
+          - strong [ref=f27e115]: "Basis:"
+          - text: derived from the Chord documentation suite in the chorais repository (
+          - code [ref=f27e116]: docs/chord/
+          - text: ","
+          - code [ref=f27e117]: docs/spec/chord/
+          - text: ). The language contract is
+          - strong [ref=f27e118]: frozen (X.M.1)
+          - text: . This site is
+          - strong [ref=f27e119]: draft (PRE-RC, pending review)
+          - text: ; no publication approval is implied.
+      - navigation [ref=f27e120]:
+        - link "Start with the language →" [ref=f27e121] [cursor=pointer]:
+          - /url: language.html
+  - contentinfo [ref=f27e122]:
+    - generic [ref=f27e123]:
+      - paragraph [ref=f27e124]:
+        - text: Chord · the description language of the
+        - link "chorais.dev family" [ref=f27e125] [cursor=pointer]:
+          - /url: ../index.html
+        - text: ". Sibling sites:"
+        - link "Chorais" [ref=f27e126] [cursor=pointer]:
+          - /url: ../chorais/index.html
+        - text: (the platform) and
+        - link "Lattice" [ref=f27e127] [cursor=pointer]:
+          - /url: ../lattice/index.html
+        - text: (a map of thought).
+      - paragraph [ref=f27e128]: Language contract frozen (X.M.1). Documentation draft (PRE-RC, pending review).

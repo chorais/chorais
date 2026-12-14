@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import unittest
+from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 from chorais.execution.admission import RuntimeRegistryHubBuilder
@@ -20,17 +21,23 @@ def _plugin_pipe_adapter(input, *, context=None):
 
 
 def _make_ep(name: str, value, entry_value: str | None = None) -> MagicMock:
+    # A-1 three-source version-carrier double: entry-point name encodes
+    # Name@Version and EntryPoint.dist.version cross-validates it.
     ep = MagicMock()
-    ep.name = name
+    ep.name = f"{name}@1.0"
     ep.value = entry_value or f"tests.unit.test_pipe_admission_x81h:{name}"
+    ep.dist = SimpleNamespace(version="1.0")
     ep.load.return_value = value
     return ep
 
 
 def _make_broken_ep(name: str) -> MagicMock:
+    # Version gate passes so the failure surfaces at .load() (ImportError),
+    # matching the X7B98 load-failure diagnostic this test exercises.
     ep = MagicMock()
-    ep.name = name
+    ep.name = f"{name}@1.0"
     ep.value = "broken.module:factory"
+    ep.dist = SimpleNamespace(version="1.0")
     ep.load.side_effect = ImportError("simulated plugin import failure")
     return ep
 
@@ -177,13 +184,13 @@ class TestPluginPipeIngestion(unittest.TestCase):
             mock_eps.side_effect = lambda group: [ep] if group == "chorus.pipes" else []
             hub = RuntimeRegistryHubBuilder().ingest().build()
 
-        adapter = hub.get_pipe("plugin.echo")
+        adapter = hub.get_pipe("plugin.echo@1.0")
         self.assertEqual(adapter("a"), "plugin:a")
 
-        caps = hub.get_pipe_capabilities("plugin.echo")
+        caps = hub.get_pipe_capabilities("plugin.echo@1.0")
         self.assertTrue(caps.supports_streaming)
 
-        entry = hub.get_entry("pipes", "plugin.echo")
+        entry = hub.get_entry("pipes", "plugin.echo@1.0")
         meta = entry.metadata_extensions
         self.assertEqual(meta["provenance_contract"]["source_type"], "plugin")
         self.assertIn("layer", meta["precedence_contract"])
@@ -236,7 +243,7 @@ class TestPipeVisibilityAndDiagnostics(unittest.TestCase):
 
         self.assertIn("pipes", hub.list_registries())
         names = sorted(e.adapter_config.get("name", "") for e in hub.list_entries("pipes"))
-        self.assertIn("plugin.echo", names)
+        self.assertIn("plugin.echo@1.0", names)
         self.assertIn("project.clean_markdown", names)
         self.assertIn("text.normalize_whitespace", names)
 

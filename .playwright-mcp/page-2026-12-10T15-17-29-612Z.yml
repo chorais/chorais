@@ -1,0 +1,518 @@
+- generic [active] [ref=f48e1]:
+  - link "Skip to content" [ref=f48e2] [cursor=pointer]:
+    - /url: "#main"
+  - complementary [ref=f48e3]:
+    - link "Lattice Evidence-aware documentation" [ref=f48e4] [cursor=pointer]:
+      - /url: ../../index.html
+      - img "Lattice" [ref=f48e5]
+      - generic [ref=f48e6]: Evidence-aware documentation
+    - navigation "Main navigation" [ref=f48e7]:
+      - list [ref=f48e8]:
+        - listitem [ref=f48e9]:
+          - link "Docs Home" [ref=f48e10] [cursor=pointer]:
+            - /url: ../index.html
+        - listitem [ref=f48e11]:
+          - link "Architecture" [ref=f48e12] [cursor=pointer]:
+            - /url: ../architecture/index.html
+        - listitem [ref=f48e13]:
+          - link "Concepts" [ref=f48e14] [cursor=pointer]:
+            - /url: index.html
+        - listitem [ref=f48e15]:
+          - link "Lexicon" [ref=f48e16] [cursor=pointer]:
+            - /url: ../lexicon/index.html
+        - listitem [ref=f48e17]:
+          - link "Interview Programme" [ref=f48e18] [cursor=pointer]:
+            - /url: ../interviews/index.html
+        - listitem [ref=f48e19]:
+          - link "Authority & Governance" [ref=f48e20] [cursor=pointer]:
+            - /url: ../governance/index.html
+        - listitem [ref=f48e21]:
+          - link "Open Questions" [ref=f48e22] [cursor=pointer]:
+            - /url: ../questions/index.html
+        - listitem [ref=f48e23]:
+          - link "Examples & Narratives" [ref=f48e24] [cursor=pointer]:
+            - /url: ../examples/index.html
+        - listitem [ref=f48e25]:
+          - link "ADR & Evidence Explorer" [ref=f48e26] [cursor=pointer]:
+            - /url: ../evidence/index.html
+    - paragraph [ref=f48e27]:
+      - link "Publication model & regeneration" [ref=f48e28] [cursor=pointer]:
+        - /url: ../publication/index.html
+    - paragraph [ref=f48e29]: V1 · Documentation reflects source state. It does not determine it.
+  - main [ref=f48e30]:
+    - generic [ref=f48e31]:
+      - generic [ref=f48e32]: Explore the documentation
+      - searchbox "Explore the documentation" [ref=f48e33]
+      - generic [ref=f48e34]: Publication status
+      - combobox "Publication status" [ref=f48e35]:
+        - option "All states" [selected]
+        - option "Ratified"
+        - option "Working Position"
+        - option "Draft"
+        - option "Held"
+        - option "Missing Evidence"
+        - option "Unknown"
+    - generic [ref=f48e36]:
+      - paragraph [ref=f48e37]: concept · Active
+      - heading "Lens" [level=1] [ref=f48e38]
+      - generic [ref=f48e39]: Draft
+      - generic [ref=f48e40]: "Implementation: Implemented"
+      - paragraph [ref=f48e41]:
+        - text: "Interview / artefact lifecycle:"
+        - strong [ref=f48e42]: Active
+    - complementary [ref=f48e43]: Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.
+    - complementary [ref=f48e44]:
+      - strong [ref=f48e45]: "Candidate lexicon entry drafted:"
+      - link "Lens" [ref=f48e46] [cursor=pointer]:
+        - /url: ../lexicon/lens.html
+      - text: — Draft, pending authority disposition.
+    - generic [ref=f48e47]:
+      - heading "Meaning" [level=2] [ref=f48e48]
+      - generic [ref=f48e49]:
+        - generic [ref=f48e50]: Draft
+        - paragraph [ref=f48e51]: Discovery-recorded description; scoped and not a canonical lexicon promotion
+        - blockquote [ref=f48e52]:
+          - paragraph [ref=f48e53]: Lens = how the configured mechanism of understanding
+        - paragraph [ref=f48e54]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/4/definition" [ref=f48e55] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f48e56]:
+      - heading "Why It Matters" [level=2] [ref=f48e57]
+      - generic [ref=f48e58]:
+        - generic [ref=f48e59]: Draft
+        - paragraph [ref=f48e60]: Recorded scope and boundary
+        - blockquote [ref=f48e61]:
+          - paragraph [ref=f48e62]: Registry artefact; thresholds select and weight interpretation, never modify knowledge. Vocabulary references registry identities, never creates meaning.
+        - paragraph [ref=f48e63]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/4/boundary" [ref=f48e64] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f48e65]:
+      - heading "Implementation of record" [level=2] [ref=f48e66]
+      - generic [ref=f48e67]:
+        - generic [ref=f48e68]: Draft
+        - paragraph [ref=f48e69]: Recorded implementation state of record; the cited code paths were verified to exist at discovery
+        - blockquote [ref=f48e70]:
+          - table [ref=f48e71]:
+            - rowgroup [ref=f48e72]:
+              - row [ref=f48e73]:
+                - cell "lens" [ref=f48e74]
+                - cell [ref=f48e75]:
+                  - code [ref=f48e76]: internal/lens
+        - paragraph [ref=f48e77]:
+          - text: "Source:"
+          - link "lattice/docs/contracts/implementation-register.md:82" [ref=f48e78] [cursor=pointer]:
+            - /url: ../evidence/src-e938ca115c21f614061e.html#L82
+    - generic [ref=f48e79]:
+      - heading "Related Concepts" [level=2] [ref=f48e80]
+      - generic [ref=f48e81]:
+        - generic [ref=f48e82]: Draft
+        - paragraph [ref=f48e83]: Candidate navigation associations, not confirmed semantic edges
+        - blockquote [ref=f48e84]:
+          - list [ref=f48e85]:
+            - listitem [ref=f48e86]:
+              - paragraph [ref=f48e87]: perspective
+            - listitem [ref=f48e88]:
+              - paragraph [ref=f48e89]: understanding
+            - listitem [ref=f48e90]:
+              - paragraph [ref=f48e91]: conflict
+            - listitem [ref=f48e92]:
+              - paragraph [ref=f48e93]: resolution
+            - listitem [ref=f48e94]:
+              - paragraph [ref=f48e95]: knowledge
+        - paragraph [ref=f48e96]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/4/related" [ref=f48e97] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f48e98]:
+      - heading "Related Patterns" [level=2] [ref=f48e99]
+      - paragraph [ref=f48e100]: Missing Evidence — no source-backed content recorded for this section.
+    - generic [ref=f48e101]:
+      - heading "Related Journeys" [level=2] [ref=f48e102]
+      - generic [ref=f48e103]:
+        - generic [ref=f48e104]: Draft
+        - paragraph [ref=f48e105]: Derived from recorded journey associations; candidate navigation, not confirmed semantic edges — journey-lrv-validation
+        - blockquote [ref=f48e106]:
+          - list [ref=f48e107]:
+            - listitem [ref=f48e108]:
+              - paragraph [ref=f48e109]: understanding-artefact
+            - listitem [ref=f48e110]:
+              - paragraph [ref=f48e111]: perspective
+            - listitem [ref=f48e112]:
+              - paragraph [ref=f48e113]: lens
+            - listitem [ref=f48e114]:
+              - paragraph [ref=f48e115]: engram
+            - listitem [ref=f48e116]:
+              - paragraph [ref=f48e117]: confidence
+            - listitem [ref=f48e118]:
+              - paragraph [ref=f48e119]: provenance
+            - listitem [ref=f48e120]:
+              - paragraph [ref=f48e121]: trust
+            - listitem [ref=f48e122]:
+              - paragraph [ref=f48e123]: pattern-pinned-replay
+            - listitem [ref=f48e124]:
+              - paragraph [ref=f48e125]: reference-lrv-harness
+            - listitem [ref=f48e126]:
+              - paragraph [ref=f48e127]: reference-lrv-journal
+            - listitem [ref=f48e128]:
+              - paragraph [ref=f48e129]: reference-generation-runtime
+            - listitem [ref=f48e130]:
+              - paragraph [ref=f48e131]: reference-perspective-lens-runtime
+            - listitem [ref=f48e132]:
+              - paragraph [ref=f48e133]: journey-understanding-lifecycle
+        - paragraph [ref=f48e134]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/docs-discover-07/discovered-journeys.json /journeys/15/related" [ref=f48e135] [cursor=pointer]:
+            - /url: ../evidence/src-1e39a01f1a9d6bd65f05.html
+    - generic [ref=f48e136]:
+      - heading "Open Questions" [level=2] [ref=f48e137]
+      - generic [ref=f48e138]:
+        - generic [ref=f48e139]: Draft
+        - paragraph [ref=f48e140]: Recorded definition status; not a new semantic determination
+        - blockquote [ref=f48e141]:
+          - paragraph [ref=f48e142]: Found
+        - paragraph [ref=f48e143]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/4/definition_status" [ref=f48e144] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+      - generic [ref=f48e145]:
+        - generic [ref=f48e146]: Draft
+        - paragraph [ref=f48e147]: Recorded lexicon standing
+        - blockquote [ref=f48e148]:
+          - paragraph [ref=f48e149]: Missing
+        - paragraph [ref=f48e150]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/4/lexicon_entry_state" [ref=f48e151] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f48e152]:
+      - heading "Evidence Gaps" [level=2] [ref=f48e153]
+      - generic [ref=f48e154]:
+        - generic [ref=f48e155]: Missing Evidence
+        - paragraph [ref=f48e156]: Recorded missing material
+        - blockquote [ref=f48e157]:
+          - list [ref=f48e158]:
+            - listitem [ref=f48e159]:
+              - paragraph [ref=f48e160]: canonical lexicon entry
+            - listitem [ref=f48e161]:
+              - paragraph [ref=f48e162]: canonical diagram
+            - listitem [ref=f48e163]:
+              - paragraph [ref=f48e164]: human and organisational example pair
+        - paragraph [ref=f48e165]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/4/missing_material" [ref=f48e166] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f48e167]:
+      - heading "Lexicon Entry (candidate draft)" [level=2] [ref=f48e168]
+      - generic [ref=f48e169]:
+        - generic [ref=f48e170]: Draft
+        - paragraph [ref=f48e171]: Drafted candidate lexicon definition; not a canonical lexicon promotion; authority disposition pending
+        - blockquote [ref=f48e172]:
+          - paragraph [ref=f48e173]: Definition
+          - paragraph [ref=f48e174]: "Lens = how — the configured mechanism of understanding (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L215). Lenses are canonical, versioned Registry Artefacts that own preference and interpretive context, never meaning and never knowledge (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L206-L208). Thresholds select and weight interpretation; they never modify: Fact and Confidence Thresholds are selection criteria over which Assertions an interpretation attends to, and neither ever modifies, assigns or demotes Fact Status, any confidence class, or Relationship Acceptance State (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L310-L314). Lens vocabulary is references to registry identities, never the creation of meaning: the Vocabulary field stores references to registry entry identities and does not embed semantics (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L327-L337). A Lens does not create Knowledge; a Lens influences Understanding (chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/perspective-model.md#L133-L135)."
+        - paragraph [ref=f48e175]:
+          - text: "Source:"
+          - link "lattice/design-concerns/lexicon/lens.md:10" [ref=f48e176] [cursor=pointer]:
+            - /url: ../evidence/src-493351fc4128b3892f1a.html#L10
+    - generic [ref=f48e177]:
+      - heading "Evidence Gap Closures (candidate)" [level=2] [ref=f48e178]
+      - generic [ref=f48e179]:
+        - generic [ref=f48e180]: Draft
+        - paragraph [ref=f48e181]: Candidate closure register for the recorded missing material; authority disposition pending
+        - blockquote [ref=f48e182]:
+          - table [ref=f48e183]:
+            - rowgroup [ref=f48e184]:
+              - row [ref=f48e185]:
+                - columnheader "Recorded missing material" [ref=f48e186]
+                - columnheader "Closure state" [ref=f48e187]
+                - columnheader "Closure evidence" [ref=f48e188]
+                - columnheader "Sources" [ref=f48e189]
+            - rowgroup [ref=f48e190]:
+              - row [ref=f48e191]:
+                - cell "canonical lexicon entry" [ref=f48e192]
+                - cell "ClosedCandidate" [ref=f48e193]
+                - cell "Lexicon entry drafted from ADR-0121 Decision and Determinations 1/3/4 (how vs why; thresholds select never modify; vocabulary references registry identities); definition_state was already Found." [ref=f48e194]
+                - cell "lattice/design-concerns/lexicon/lens.md" [ref=f48e195]
+              - row [ref=f48e196]:
+                - cell "canonical diagram" [ref=f48e197]
+                - cell "ClosedCandidate" [ref=f48e198]
+                - 'cell "Mermaid flowchart drafted inside the lexicon entry: Lens plus five recorded related concepts, dashed candidate edges only." [ref=f48e199]'
+                - cell "lattice/design-concerns/lexicon/lens.md" [ref=f48e200]
+              - row [ref=f48e201]:
+                - cell "human and organisational example pair" [ref=f48e202]
+                - cell "ClosedCandidate" [ref=f48e203]
+                - cell "Human example from EX-SUN ptolemaic vs modern lens divergence (CAN-1, per the recorded basis); organisational example from ADR-0121 threshold-selection boundaries over a multi-family evidence corpus (EX-P4). Both cited in the entry." [ref=f48e204]
+                - cell "lattice/design-concerns/lexicon/lens.md" [ref=f48e205]
+        - paragraph [ref=f48e206]:
+          - text: "Source:"
+          - link "lattice/design-concerns/gap-evidence/lens.md:9" [ref=f48e207] [cursor=pointer]:
+            - /url: ../evidence/src-6d0428a21697d74fbda0.html#L9
+    - generic [ref=f48e208]:
+      - heading "Examples" [level=2] [ref=f48e209]
+      - generic [ref=f48e210]:
+        - generic [ref=f48e211]: Draft
+        - paragraph [ref=f48e212]: Recorded corpus-example associations of record (LRV canonical-support rule); candidate navigation, not canonical example promotion
+        - blockquote [ref=f48e213]:
+          - list [ref=f48e214]:
+            - listitem [ref=f48e215]:
+              - generic [ref=f48e216]:
+                - term [ref=f48e217]: example
+                - definition [ref=f48e218]:
+                  - paragraph [ref=f48e219]: EX-SUN (CAN-1); EX-L3 (CAN-9)
+                - term [ref=f48e220]: canonical id
+                - definition [ref=f48e221]:
+                  - paragraph [ref=f48e222]: CAN-1, CAN-9
+                - term [ref=f48e223]: relationship
+                - definition [ref=f48e224]:
+                  - paragraph [ref=f48e225]: primary subject of its accepted estate
+                - term [ref=f48e226]: basis
+                - definition [ref=f48e227]:
+                  - paragraph [ref=f48e228]: Lens divergence demonstrated at CAN-1 (ptolemaic vs modern astronomy); B4 lens chain + eligibility set canonical support CAN-1 + CAN-9; lens carriage in all journals + replay.
+                - term [ref=f48e229]: sources
+                - definition [ref=f48e230]:
+                  - list [ref=f48e231]:
+                    - listitem [ref=f48e232]:
+                      - paragraph [ref=f48e233]: ../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md#L48
+                    - listitem [ref=f48e234]:
+                      - paragraph [ref=f48e235]: ../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md#L219
+                    - listitem [ref=f48e236]:
+                      - paragraph [ref=f48e237]: tests/descriptors/EX-SUN.yaml#L8
+        - paragraph [ref=f48e238]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/4/example_evidence" [ref=f48e239] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f48e240]:
+      - heading "Diagram" [level=2] [ref=f48e241]
+      - generic [ref=f48e242]:
+        - generic [ref=f48e243]: Draft
+        - paragraph [ref=f48e244]: Candidate lexicon diagram derived from the drafted lexicon entry; carries no canonical standing
+        - img "Candidate diagram — Lens" [ref=f48e245]
+        - group [ref=f48e246]:
+          - generic "Diagram source (mermaid, verbatim from the lexicon entry)" [ref=f48e247] [cursor=pointer]
+        - paragraph [ref=f48e248]:
+          - text: "Source:"
+          - link "lattice/design-concerns/lexicon/lens.md:44" [ref=f48e249] [cursor=pointer]:
+            - /url: ../evidence/src-493351fc4128b3892f1a.html#L44
+    - generic [ref=f48e250]:
+      - heading "Latest discovery qualification" [level=2] [ref=f48e251]
+      - generic [ref=f48e252]:
+        - generic [ref=f48e253]: Draft
+        - paragraph [ref=f48e254]: Discovery refresh; does not approve the candidate
+        - blockquote [ref=f48e255]:
+          - generic [ref=f48e256]:
+            - term [ref=f48e257]: id
+            - definition [ref=f48e258]:
+              - paragraph [ref=f48e259]: lens
+            - term [ref=f48e260]: title
+            - definition [ref=f48e261]:
+              - paragraph [ref=f48e262]: Lens
+            - term [ref=f48e263]: type
+            - definition [ref=f48e264]:
+              - paragraph [ref=f48e265]: Concept
+            - term [ref=f48e266]: status
+            - definition [ref=f48e267]:
+              - paragraph [ref=f48e268]: Recorded
+            - term [ref=f48e269]: found
+            - definition [ref=f48e270]:
+              - paragraph [ref=f48e271]: Found
+            - term [ref=f48e272]: definition status
+            - definition [ref=f48e273]:
+              - paragraph [ref=f48e274]: Found
+            - term [ref=f48e275]: definition
+            - definition [ref=f48e276]:
+              - paragraph [ref=f48e277]: Lens = how the configured mechanism of understanding
+            - term [ref=f48e278]: boundary
+            - definition [ref=f48e279]:
+              - paragraph [ref=f48e280]: Registry artefact; thresholds select and weight interpretation, never modify knowledge. Vocabulary references registry identities, never creates meaning.
+            - term [ref=f48e281]: audience
+            - definition [ref=f48e282]:
+              - list [ref=f48e283]:
+                - listitem [ref=f48e284]:
+                  - paragraph [ref=f48e285]: audience-architect
+                - listitem [ref=f48e286]:
+                  - paragraph [ref=f48e287]: audience-ai-builder
+            - term [ref=f48e288]: related
+            - definition [ref=f48e289]:
+              - list [ref=f48e290]:
+                - listitem [ref=f48e291]:
+                  - paragraph [ref=f48e292]: perspective
+                - listitem [ref=f48e293]:
+                  - paragraph [ref=f48e294]: understanding
+                - listitem [ref=f48e295]:
+                  - paragraph [ref=f48e296]: conflict
+                - listitem [ref=f48e297]:
+                  - paragraph [ref=f48e298]: resolution
+                - listitem [ref=f48e299]:
+                  - paragraph [ref=f48e300]: knowledge
+            - term [ref=f48e301]: sources
+            - definition [ref=f48e302]:
+              - list [ref=f48e303]:
+                - listitem [ref=f48e304]:
+                  - paragraph [ref=f48e305]: ../chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L211
+                - listitem [ref=f48e306]:
+                  - paragraph [ref=f48e307]: ../chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L327
+                - listitem [ref=f48e308]:
+                  - paragraph [ref=f48e309]: docs/contracts/generated/FA-LENS.md#L22
+            - term [ref=f48e310]: canonical id
+            - definition [ref=f48e311]:
+              - paragraph [ref=f48e312]: concept:lens
+            - term [ref=f48e313]: association state
+            - definition [ref=f48e314]:
+              - paragraph [ref=f48e315]: Candidate
+            - term [ref=f48e316]: association boundary
+            - definition [ref=f48e317]:
+              - paragraph [ref=f48e318]: Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.
+            - term [ref=f48e319]: protection
+            - definition [ref=f48e320]:
+              - paragraph [ref=f48e321]: protected
+            - term [ref=f48e322]: protection state
+            - definition [ref=f48e323]:
+              - paragraph [ref=f48e324]: Found
+            - term [ref=f48e325]: lexicon entry state
+            - definition [ref=f48e326]:
+              - paragraph [ref=f48e327]: Missing
+            - term [ref=f48e328]: definition state
+            - definition [ref=f48e329]:
+              - paragraph [ref=f48e330]: Found
+            - term [ref=f48e331]: meaning state
+            - definition [ref=f48e332]:
+              - paragraph [ref=f48e333]: Found within stated scope
+            - term [ref=f48e334]: missing material
+            - definition [ref=f48e335]:
+              - list [ref=f48e336]:
+                - listitem [ref=f48e337]:
+                  - paragraph [ref=f48e338]: canonical lexicon entry
+                - listitem [ref=f48e339]:
+                  - paragraph [ref=f48e340]: canonical diagram
+                - listitem [ref=f48e341]:
+                  - paragraph [ref=f48e342]: human and organisational example pair
+            - term [ref=f48e343]: example evidence
+            - definition [ref=f48e344]:
+              - list [ref=f48e345]:
+                - listitem [ref=f48e346]:
+                  - generic [ref=f48e347]:
+                    - term [ref=f48e348]: example
+                    - definition [ref=f48e349]:
+                      - paragraph [ref=f48e350]: EX-SUN (CAN-1); EX-L3 (CAN-9)
+                    - term [ref=f48e351]: canonical id
+                    - definition [ref=f48e352]:
+                      - paragraph [ref=f48e353]: CAN-1, CAN-9
+                    - term [ref=f48e354]: relationship
+                    - definition [ref=f48e355]:
+                      - paragraph [ref=f48e356]: primary subject of its accepted estate
+                    - term [ref=f48e357]: basis
+                    - definition [ref=f48e358]:
+                      - paragraph [ref=f48e359]: Lens divergence demonstrated at CAN-1 (ptolemaic vs modern astronomy); B4 lens chain + eligibility set canonical support CAN-1 + CAN-9; lens carriage in all journals + replay.
+                    - term [ref=f48e360]: sources
+                    - definition [ref=f48e361]:
+                      - list [ref=f48e362]:
+                        - listitem [ref=f48e363]:
+                          - paragraph [ref=f48e364]: ../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md#L48
+                        - listitem [ref=f48e365]:
+                          - paragraph [ref=f48e366]: ../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md#L219
+                        - listitem [ref=f48e367]:
+                          - paragraph [ref=f48e368]: tests/descriptors/EX-SUN.yaml#L8
+        - paragraph [ref=f48e369]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/docs-discover-07/discovered-concepts.json /concepts/4" [ref=f48e370] [cursor=pointer]:
+            - /url: ../evidence/src-14d4dab2437096eb9a63.html
+    - generic [ref=f48e371]:
+      - heading "Recorded relationship evidence" [level=2] [ref=f48e372]
+      - paragraph [ref=f48e373]: Draft documentation mappings, not semantic ratification.
+      - article [ref=f48e374]:
+        - link "perspective" [ref=f48e375] [cursor=pointer]:
+          - /url: perspective.html
+        - strong [ref=f48e376]: depends_on
+        - link "lens" [ref=f48e377] [cursor=pointer]:
+          - /url: lens.html
+        - paragraph [ref=f48e378]: A Perspective assembles an ordered Lens Chain.
+        - paragraph [ref=f48e379]: "Recorded scope: Explicit source assertion; discovery evidence only, not a generated graph edge."
+        - paragraph [ref=f48e380]: "Discovery confidence: high; not a ratification."
+        - paragraph [ref=f48e381]:
+          - link "lattice/design-concerns/generated/discovered-concepts.json /relationship_evidence/2" [ref=f48e382] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f48e383]:
+      - heading "Evidence Gaps and Unknowns" [level=2] [ref=f48e384]
+      - paragraph [ref=f48e385]: Source-record uncertainty units; context mentions and historical snapshots are not automatically current open investigations.
+      - article [ref=f48e386]:
+        - paragraph [ref=f48e387]:
+          - strong [ref=f48e388]: Uncertainty context reference; not automatically an open issue
+          - text: · Source snapshot / historical or derived context; not a new active investigation
+        - blockquote [ref=f48e389]: Missing
+        - paragraph [ref=f48e390]:
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/4/lexicon_entry_state" [ref=f48e391] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+      - article [ref=f48e392]:
+        - paragraph [ref=f48e393]:
+          - strong [ref=f48e394]: Recorded gap/unknown field
+          - text: · Source snapshot / historical or derived context; not a new active investigation
+        - blockquote [ref=f48e395]: canonical lexicon entry
+        - paragraph [ref=f48e396]:
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/4/missing_material/0" [ref=f48e397] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+      - article [ref=f48e398]:
+        - paragraph [ref=f48e399]:
+          - strong [ref=f48e400]: Recorded gap/unknown field
+          - text: · Source snapshot / historical or derived context; not a new active investigation
+        - blockquote [ref=f48e401]: canonical diagram
+        - paragraph [ref=f48e402]:
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/4/missing_material/1" [ref=f48e403] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+      - article [ref=f48e404]:
+        - paragraph [ref=f48e405]:
+          - strong [ref=f48e406]: Recorded gap/unknown field
+          - text: · Source snapshot / historical or derived context; not a new active investigation
+        - blockquote [ref=f48e407]: human and organisational example pair
+        - paragraph [ref=f48e408]:
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/4/missing_material/2" [ref=f48e409] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f48e410]:
+      - heading "Authority and provenance" [level=2] [ref=f48e411]
+      - generic [ref=f48e412]:
+        - term [ref=f48e413]: Ownership
+        - definition [ref=f48e414]: Unknown — no assignment established for this page
+        - term [ref=f48e415]: Stewardship
+        - definition [ref=f48e416]: Unknown — no assignment established for this page
+        - term [ref=f48e417]: Review ownership
+        - definition [ref=f48e418]: Unknown — no assignment established for this page
+        - term [ref=f48e419]: Approval authority
+        - definition [ref=f48e420]: Unknown — no assignment established for this page
+      - paragraph [ref=f48e421]: "Authority status: Unknown. Evidence strength: Unknown."
+      - paragraph [ref=f48e422]:
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/4" [ref=f48e423] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/generated/docs-discover-07/discovered-concepts.json /concepts/4" [ref=f48e424] [cursor=pointer]:
+          - /url: ../evidence/src-14d4dab2437096eb9a63.html
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/4/definition" [ref=f48e425] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/4/boundary" [ref=f48e426] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/docs/contracts/implementation-register.md:82" [ref=f48e427] [cursor=pointer]:
+          - /url: ../evidence/src-e938ca115c21f614061e.html#L82
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/4/related" [ref=f48e428] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/generated/docs-discover-07/discovered-journeys.json /journeys/15/related" [ref=f48e429] [cursor=pointer]:
+          - /url: ../evidence/src-1e39a01f1a9d6bd65f05.html
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/4/definition_status" [ref=f48e430] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/4/lexicon_entry_state" [ref=f48e431] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/4/missing_material" [ref=f48e432] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/lexicon/lens.md:10" [ref=f48e433] [cursor=pointer]:
+          - /url: ../evidence/src-493351fc4128b3892f1a.html#L10
+        - link "lattice/design-concerns/gap-evidence/lens.md:9" [ref=f48e434] [cursor=pointer]:
+          - /url: ../evidence/src-6d0428a21697d74fbda0.html#L9
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/4/example_evidence" [ref=f48e435] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/lexicon/lens.md:44" [ref=f48e436] [cursor=pointer]:
+          - /url: ../evidence/src-493351fc4128b3892f1a.html#L44
+        - link "lattice/design-concerns/generated/docs-discover-07/discovered-concepts.json /concepts/4" [ref=f48e437] [cursor=pointer]:
+          - /url: ../evidence/src-14d4dab2437096eb9a63.html
+    - group [ref=f48e438]:
+      - generic "Page metadata" [ref=f48e439] [cursor=pointer]
+    - generic [ref=f48e440]:
+      - text: "Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 ·"
+      - link "Regeneration and validation" [ref=f48e441] [cursor=pointer]:
+        - /url: ../publication/index.html
+      - text: Not a semantic approval or production-readiness certification.

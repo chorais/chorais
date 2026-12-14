@@ -1,0 +1,343 @@
+- generic [active] [ref=f22e1]:
+  - link "Skip to content" [ref=f22e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f22e3]:
+    - link "Chord · the written score" [ref=f22e4] [cursor=pointer]:
+      - /url: index.html
+      - generic [ref=f22e5]: Chord
+      - generic [ref=f22e6]: · the written score
+    - navigation "Main" [ref=f22e7]:
+      - list [ref=f22e8]:
+        - listitem [ref=f22e9]:
+          - link "Language" [ref=f22e10] [cursor=pointer]:
+            - /url: language.html
+        - listitem [ref=f22e11]:
+          - link "Interpolation" [ref=f22e12] [cursor=pointer]:
+            - /url: interpolation.html
+        - listitem [ref=f22e13]:
+          - link "Personas" [ref=f22e14] [cursor=pointer]:
+            - /url: personas.html
+        - listitem [ref=f22e15]:
+          - link "Clusters" [ref=f22e16] [cursor=pointer]:
+            - /url: clusters.html
+        - listitem [ref=f22e17]:
+          - link "Concurrency" [ref=f22e18] [cursor=pointer]:
+            - /url: concurrency.html
+        - listitem [ref=f22e19]:
+          - link "Scena" [ref=f22e20] [cursor=pointer]:
+            - /url: scena.html
+        - listitem [ref=f22e21]:
+          - link "CLI" [ref=f22e22] [cursor=pointer]:
+            - /url: cli.html
+        - listitem [ref=f22e23]:
+          - link "Editor" [ref=f22e24] [cursor=pointer]:
+            - /url: editor.html
+        - listitem [ref=f22e25]:
+          - link "Examples" [ref=f22e26] [cursor=pointer]:
+            - /url: examples.html
+  - main [ref=f22e27]:
+    - generic [ref=f22e30]:
+      - paragraph [ref=f22e31]: Weaving values into text
+      - heading "Interpolation" [level=1] [ref=f22e32]
+      - paragraph [ref=f22e33]:
+        - text: Interpolation pulls resolved values into strings — prompts, summaries, echo fields — through dotted references and deterministic filter chains. It is resolved while the score is being compiled,
+        - strong [ref=f22e34]: before the performance
+        - text: .
+    - generic [ref=f22e36]:
+      - paragraph [ref=f22e37]:
+        - link "Chord" [ref=f22e38] [cursor=pointer]:
+          - /url: index.html
+      - heading "Two markers, one meaning" [level=2] [ref=f22e39]
+      - paragraph [ref=f22e40]:
+        - text: Chord accepts two interpolation markers and treats them as
+        - strong [ref=f22e41]: exactly equivalent
+        - text: ":"
+      - generic [ref=f22e42]:
+        - emphasis [ref=f22e44]: equivalent forms
+        - code [ref=f22e46]: "\"{{gather.output.summary}}\" \"${gather.output.summary}\" \"{{memory.assembly.topic}} complete\" \"${memory.assembly.topic} complete\""
+      - paragraph [ref=f22e47]:
+        - text: Both parse to the same internal representation — a dotted reference wrapped in an interpolation node — and compile to byte-identical output. The choice is
+        - strong [ref=f22e48]: pure authoring preference
+        - text: ". The one practical consideration is tooling:"
+      - list [ref=f22e49]:
+        - listitem [ref=f22e50]:
+          - text: If you generate Chord from a template engine whose own delimiters are
+          - code [ref=f22e51]: "{{ }}"
+          - text: (Jinja, Nunjucks, Handlebars), write Chord interpolation as
+          - code [ref=f22e52]: "${...}"
+          - text: so the two syntaxes never collide.
+        - listitem [ref=f22e53]:
+          - text: If you generate Chord from shell tooling — heredocs,
+          - code [ref=f22e54]: printf
+          - text: ","
+          - code [ref=f22e55]: cat
+          - text: — where
+          - code [ref=f22e56]: "${...}"
+          - text: is shell expansion, write
+          - code [ref=f22e57]: "{{...}}"
+          - text: so the shell leaves it alone.
+      - heading "Filter chains" [level=2] [ref=f22e58]
+      - paragraph [ref=f22e59]:
+        - text: Inside
+        - code [ref=f22e60]: "${...}"
+        - text: ", a reference can be followed by a pipe chain of filters. Filters apply"
+        - strong [ref=f22e61]: left to right
+        - text: ", deterministically:"
+      - generic [ref=f22e62]:
+        - emphasis [ref=f22e64]: filter chains
+        - code [ref=f22e66]: "\"${input.query | lower}\" \"${\"a,b\" | split(\",\") | join(\"-\")}\" -- a-b \"${prev.message | trim | upper}\" \"${source.payload | json}\""
+      - paragraph [ref=f22e67]: "The built-in filters:"
+      - table [ref=f22e68]:
+        - rowgroup [ref=f22e69]:
+          - row [ref=f22e70]:
+            - columnheader "Filter" [ref=f22e71]
+            - columnheader "Effect" [ref=f22e72]
+        - rowgroup [ref=f22e73]:
+          - row [ref=f22e74]:
+            - cell [ref=f22e75]:
+              - code [ref=f22e76]: upper
+            - cell "Uppercase the text" [ref=f22e77]
+          - row [ref=f22e78]:
+            - cell [ref=f22e79]:
+              - code [ref=f22e80]: lower
+            - cell "Lowercase the text" [ref=f22e81]
+          - row [ref=f22e82]:
+            - cell [ref=f22e83]:
+              - code [ref=f22e84]: trim
+            - cell "Strip leading and trailing whitespace" [ref=f22e85]
+          - row [ref=f22e86]:
+            - cell [ref=f22e87]:
+              - code [ref=f22e88]: replace(old, new [, count])
+            - cell "Literal substring replacement" [ref=f22e89]
+          - row [ref=f22e90]:
+            - cell [ref=f22e91]:
+              - code [ref=f22e92]: json
+            - cell "Canonical JSON — sorted keys, compact separators" [ref=f22e93]
+          - row [ref=f22e94]:
+            - cell [ref=f22e95]:
+              - code [ref=f22e96]: indent([spaces])
+            - cell "Indent every line (default 2 spaces)" [ref=f22e97]
+          - row [ref=f22e98]:
+            - cell [ref=f22e99]:
+              - code [ref=f22e100]: split([sep])
+            - cell "Split text into a list; whitespace-split when the separator is omitted" [ref=f22e101]
+          - row [ref=f22e102]:
+            - cell [ref=f22e103]:
+              - code [ref=f22e104]: join([sep])
+            - cell "Join a list with a separator" [ref=f22e105]
+          - row [ref=f22e106]:
+            - cell [ref=f22e107]:
+              - code [ref=f22e108]: regex_match(pattern [, flags])
+            - cell "True if the pattern matches anywhere" [ref=f22e109]
+          - row [ref=f22e110]:
+            - cell [ref=f22e111]:
+              - code [ref=f22e112]: regex_replace(pattern, replacement [, flags])
+            - cell [ref=f22e113]:
+              - text: Regex substitution;
+              - code [ref=f22e114]: $1
+              - text: group references
+          - row [ref=f22e115]:
+            - cell [ref=f22e116]:
+              - code [ref=f22e117]: regex_extract(pattern [, group] [, flags])
+            - cell "Extract a capture group (default group 0; named groups allowed)" [ref=f22e118]
+          - row [ref=f22e119]:
+            - cell [ref=f22e120]:
+              - code [ref=f22e121]: regex_findall(pattern [, flags])
+            - cell "All matches as a list" [ref=f22e122]
+          - row [ref=f22e123]:
+            - cell [ref=f22e124]:
+              - code [ref=f22e125]: length
+            - cell "Length of a string, list or map" [ref=f22e126]
+          - row [ref=f22e127]:
+            - cell [ref=f22e128]:
+              - code [ref=f22e129]: default(value)
+            - cell [ref=f22e130]:
+              - emphasis [ref=f22e131]: Resolution-aware
+              - text: — substitute
+              - code [ref=f22e132]: value
+              - text: only when the target is missing
+          - row [ref=f22e133]:
+            - cell [ref=f22e134]:
+              - code [ref=f22e135]: exists
+            - cell [ref=f22e136]:
+              - emphasis [ref=f22e137]: Resolution-aware
+              - text: — answer
+              - code [ref=f22e138]: "\"true\""
+              - text: /
+              - code [ref=f22e139]: "\"false\""
+              - text: for presence
+      - paragraph [ref=f22e140]:
+        - text: "Regex flags:"
+        - code [ref=f22e141]: i
+        - text: (case-insensitive),
+        - code [ref=f22e142]: m
+        - text: (multiline),
+        - code [ref=f22e143]: s
+        - text: (dot matches newline), combinable — e.g.
+        - code [ref=f22e144]: regex_match("err", "is")
+        - text: .
+      - heading "The two resolution-aware filters" [level=3] [ref=f22e145]
+      - paragraph [ref=f22e146]:
+        - code [ref=f22e147]: default
+        - text: and
+        - code [ref=f22e148]: exists
+        - text: are not text transforms — they can see whether the reference resolved at all, which the pure filters deliberately cannot. They are the language's
+        - strong [ref=f22e149]: only
+        - text: "sanctioned way to write an interpolation that tolerates a missing value:"
+      - generic [ref=f22e150]:
+        - emphasis [ref=f22e152]: escape valves
+        - code [ref=f22e154]: "\"${memory.user.nickname | default(\"friend\")}\" \"${source.result | exists}\" -- \"true\" or \"false\""
+      - paragraph [ref=f22e155]:
+        - code [ref=f22e156]: exists
+        - text: "is a probe: it short-circuits the whole chain and answers presence — everything else in the chain is ignored."
+        - code [ref=f22e157]: default
+        - text: substitutes only on absence; when the value is present the chain flows through the remaining filters unchanged.
+      - heading "Fail-closed resolution" [level=2] [ref=f22e158]
+      - paragraph [ref=f22e159]:
+        - text: Interpolation is resolved during compilation and effective-build, and its posture is deliberately strict. There is
+        - strong [ref=f22e160]: no silent raw-text fallback
+        - text: "— an interpolation never quietly degrades to the literal text inside its markers. What happens instead:"
+      - table [ref=f22e161]:
+        - rowgroup [ref=f22e162]:
+          - row [ref=f22e163]:
+            - columnheader "Situation" [ref=f22e164]
+            - columnheader "Behaviour" [ref=f22e165]
+        - rowgroup [ref=f22e166]:
+          - row [ref=f22e167]:
+            - cell [ref=f22e168]:
+              - text: Missing value, no
+              - code [ref=f22e169]: default
+              - text: /
+              - code [ref=f22e170]: exists
+            - cell [ref=f22e171]:
+              - strong [ref=f22e172]: Fails loudly
+              - text: — the node fails with the resolution error
+          - row [ref=f22e173]:
+            - cell [ref=f22e174]:
+              - text: Missing value +
+              - code [ref=f22e175]: default("...")
+            - cell "Fallback substituted" [ref=f22e176]
+          - row [ref=f22e177]:
+            - cell [ref=f22e178]:
+              - text: Missing value +
+              - code [ref=f22e179]: exists
+            - cell [ref=f22e180]:
+              - text: Resolves to
+              - code [ref=f22e181]: "\"false\""
+          - row [ref=f22e182]:
+            - cell "Unknown reference root" [ref=f22e183]
+            - cell [ref=f22e184]:
+              - strong [ref=f22e185]: Always fails
+              - text: ", even with"
+              - code [ref=f22e186]: default
+              - text: — structural errors are never masked
+          - row [ref=f22e187]:
+            - cell "Unknown filter name" [ref=f22e188]
+            - cell [ref=f22e189]:
+              - strong [ref=f22e190]: Always fails
+          - row [ref=f22e191]:
+            - cell "Unknown field on an alias" [ref=f22e192]
+            - cell [ref=f22e193]:
+              - strong [ref=f22e194]: Always fails
+      - paragraph [ref=f22e195]:
+        - text: "This is a deliberate hardening choice for a prompt-facing language: a silently-empty or silently-raw interpolation is a content-confusion and injection hazard — a model receives text that looks intentional but is not. Substitution happens only where the score explicitly asks for it, via an auditable"
+        - code [ref=f22e196]: default("...")
+        - text: or an explicit
+        - code [ref=f22e197]: exists
+        - text: "probe. The unknown-root distinction matters too:"
+        - code [ref=f22e198]: default
+        - text: covers
+        - emphasis [ref=f22e199]: values that may be absent
+        - text: ", not"
+        - emphasis [ref=f22e200]: paths that cannot exist
+        - text: — a typo in a reference path is still a compile-time error.
+      - heading "Namespaces and roots" [level=2] [ref=f22e201]
+      - paragraph [ref=f22e202]: "Interpolation references are dotted paths. The validator recognises these namespace heads:"
+      - table [ref=f22e203]:
+        - rowgroup [ref=f22e204]:
+          - row [ref=f22e205]:
+            - columnheader "Namespace" [ref=f22e206]
+            - columnheader "Meaning" [ref=f22e207]
+        - rowgroup [ref=f22e208]:
+          - row [ref=f22e209]:
+            - cell [ref=f22e210]:
+              - code [ref=f22e211]: input
+            - cell "Input parameters passed to the chord/scena execution" [ref=f22e212]
+          - row [ref=f22e213]:
+            - cell [ref=f22e214]:
+              - code [ref=f22e215]: prev
+            - cell "The previous stage's output" [ref=f22e216]
+          - row [ref=f22e217]:
+            - cell [ref=f22e218]:
+              - code [ref=f22e219]: memory
+            - cell "The memory provider store" [ref=f22e220]
+          - row [ref=f22e221]:
+            - cell [ref=f22e222]:
+              - code [ref=f22e223]: execution
+            - cell "Execution metadata and context" [ref=f22e224]
+          - row [ref=f22e225]:
+            - cell [ref=f22e226]:
+              - code [ref=f22e227]: config
+            - cell "Configuration values" [ref=f22e228]
+          - row [ref=f22e229]:
+            - cell [ref=f22e230]:
+              - code [ref=f22e231]: env
+            - cell "Environment-sourced configuration variables" [ref=f22e232]
+      - paragraph [ref=f22e233]:
+        - text: "Within assemblies, references additionally resolve against concrete roots:"
+        - code [ref=f22e234]: inputs.<key>...
+        - text: for declared assembly inputs, node ids as output roots (
+        - code [ref=f22e235]: gather.output.summary
+        - text: ), and
+        - code [ref=f22e236]: uses
+        - text: aliases with their resolved field maps. Unknown roots fail with
+        - code [ref=f22e237]: UnknownReferenceResolutionError
+        - text: ; malformed paths with
+        - code [ref=f22e238]: InvalidReferencePathError
+        - text: .
+      - complementary [ref=f22e239]:
+        - paragraph [ref=f22e240]:
+          - strong [ref=f22e241]: "Environment values:"
+          - text: the
+          - code [ref=f22e242]: env
+          - text: "namespace is for configuration — paths, model names, feature addresses — read from the execution environment. Keep secrets out of interpolated prompt text: a secret routed through interpolation becomes part of the prompt and therefore part of logs and replay. The fail-closed posture works in your favour here — a missing environment value fails loudly rather than interpolating as empty."
+      - heading "Boundary rules" [level=2] [ref=f22e243]
+      - paragraph [ref=f22e244]: "Interpolation filters are compile-time helpers with a fixed contract:"
+      - list [ref=f22e245]:
+        - listitem [ref=f22e246]:
+          - text: They run during IR and EffectiveIR construction —
+          - strong [ref=f22e247]: deterministically
+          - text: ", left to right, no wall-clock or randomness."
+        - listitem [ref=f22e248]: "They are distinct from the runtime's governed pipe registries: interpolation filters participate in no governance contract enforcement, no protected-core identity, and no replay sealing."
+        - listitem [ref=f22e249]: Every filter accepts and returns primitive values; type violations are structured errors, not silent coercions.
+      - complementary [ref=f22e250]:
+        - paragraph [ref=f22e251]:
+          - strong [ref=f22e252]: "Basis:"
+          - text: derived from
+          - code [ref=f22e253]: docs/design/chord/interpolation.md
+          - text: ","
+          - code [ref=f22e254]: docs/design/chord/filters.md
+          - text: ","
+          - code [ref=f22e255]: chord/ir/interpolation_validator.py
+          - text: and
+          - code [ref=f22e256]: chord/ir/filter_registry.py
+          - text: in the chorais repository. Draft (PRE-RC, pending review).
+      - navigation [ref=f22e257]:
+        - link "← The language" [ref=f22e258] [cursor=pointer]:
+          - /url: language.html
+        - link "Personas →" [ref=f22e259] [cursor=pointer]:
+          - /url: personas.html
+  - contentinfo [ref=f22e260]:
+    - generic [ref=f22e261]:
+      - paragraph [ref=f22e262]:
+        - text: Chord · the description language of the
+        - link "chorais.dev family" [ref=f22e263] [cursor=pointer]:
+          - /url: ../index.html
+        - text: ". Sibling sites:"
+        - link "Chorais" [ref=f22e264] [cursor=pointer]:
+          - /url: ../chorais/index.html
+        - text: (the platform) and
+        - link "Lattice" [ref=f22e265] [cursor=pointer]:
+          - /url: ../lattice/index.html
+        - text: (a map of thought).
+      - paragraph [ref=f22e266]: Language contract frozen (X.M.1). Documentation draft (PRE-RC, pending review).

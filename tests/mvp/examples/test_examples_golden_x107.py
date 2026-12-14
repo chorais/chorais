@@ -56,15 +56,49 @@ class TestExamplesGoldenX107(unittest.TestCase):
                 self.assertEqual(digest(first.effective_ir), digest(second.effective_ir))
                 self.assertEqual(digest(to_canonical_dict(first.canonical_scena)), digest(to_canonical_dict(second.canonical_scena)))
 
+    # WS1-I13 step (f): the mandated 3b loudness rule (runtime.stage.invocations_unexecuted,
+    # authorised via WS1-SCOPE-CONSISTENCY-RECORD-01 / I-13) makes invocation-bearing
+    # tool+goto composite custom stages in these gallery examples fail loudly instead of
+    # silently no-op'ing. Seven of the eight examples contain such stages and now end in
+    # status 'error'/unhandled_error with canonical error codes exactly
+    # {runtime.stage.invocations_unexecuted}. macro_strict_guard takes the no-transitions
+    # router path (chord/bootstrap/run_chord.py terminates success before the error guard),
+    # so its run-level status remains 'terminated' while the loud diagnostic is still
+    # recorded — the same recorded limitation as the golden 'simple'/'governance' fixtures.
+    # No example source is re-authored here; docs semantics belong to docs governance.
+    EXPECTED_EXEC_STATUS = {
+        "x107.language.basic_syntax": "error",
+        "x107.language.governance_transitions": "error",
+        "x107.providers.provider_selection_workflow": "error",
+        "x107.personas.persona_compatibility_workflow": "error",
+        "x107.scena_library.template_two_stage": "error",
+        "x107.scena_library.macro_strict_guard": "terminated",
+        "x107.cli.cli_pipeline_walkthrough": "error",
+        "x107.lsp.lsp_editor_workflow": "error",
+    }
+
+    def _canonical_error_codes(self, result: dict[str, object]) -> set[str]:
+        # canonical_errors entries are attr-or-dict depending on path.
+        codes = set()
+        for entry in result.get("canonical_errors", []) or []:
+            code = getattr(entry, "code", None) or (entry.get("code") if isinstance(entry, dict) else None)
+            if code:
+                codes.add(code)
+        return codes
+
     def test_all_example_sources_execute_deterministically(self) -> None:
         for example in self.gallery.all_examples():
             with self.subTest(example=example.example_id):
                 source = (self.root / example.source).read_text(encoding="utf-8")
                 first = to_canonical_dict(run_chord_source(source, filename=f"{example.example_id}-exec-1"))
                 second = to_canonical_dict(run_chord_source(source, filename=f"{example.example_id}-exec-2"))
+                expected_status = self.EXPECTED_EXEC_STATUS[example.example_id]
 
-                self.assertEqual(first["status"], "terminated")
-                self.assertEqual(second["status"], "terminated")
+                self.assertEqual(first["status"], expected_status)
+                self.assertEqual(second["status"], expected_status)
+                if expected_status == "error":
+                    # Loud failure must be attributable to the mandated 3b diagnostic only.
+                    self.assertEqual(self._canonical_error_codes(first), {"runtime.stage.invocations_unexecuted"})
                 self.assertEqual(digest(first), digest(second))
 
     def test_cli_run_is_deterministic_for_all_examples(self) -> None:
@@ -73,6 +107,12 @@ class TestExamplesGoldenX107(unittest.TestCase):
         # convention in tests/test_golden_ingestion.py), so determinism is asserted modulo them.
         identity_fields = ("execution_id", "namespace", "trace_id")
 
+        # WS1-I13 step (f): as above, the seven invocation-bearing examples now fail
+        # loudly through the CLI. The CLI returns exit code 1 with a NATOS
+        # envelope_type 'runtime.error' whose nested runtime_result carries the mandated
+        # 3b diagnostic; 'runtime.success' envelopes still report status 'terminated'
+        # (recorded no-transitions router limitation). stderr remains empty and the
+        # payload stays deterministic modulo sanctioned identity fields.
         for example in self.gallery.all_examples():
             with self.subTest(example=example.example_id):
                 source_path = self.root / example.source
@@ -84,9 +124,20 @@ class TestExamplesGoldenX107(unittest.TestCase):
                     with redirect_stdout(out), redirect_stderr(err):
                         code = cli_main(["run", str(source_path)])
 
-                    self.assertEqual(code, 0)
                     self.assertEqual(err.getvalue(), "")
                     payload = json.loads(out.getvalue())
+                    envelope_type = payload.get("envelope_type")
+                    self.assertIn(envelope_type, {"runtime.success", "runtime.error"})
+                    self.assertEqual(code, 0 if envelope_type == "runtime.success" else 1)
+                    runtime_result = payload.get("runtime_result", {})
+                    if envelope_type == "runtime.error":
+                        self.assertEqual(runtime_result.get("status"), "error")
+                        self.assertEqual(
+                            self._canonical_error_codes(runtime_result),
+                            {"runtime.stage.invocations_unexecuted"},
+                        )
+                    else:
+                        self.assertEqual(runtime_result.get("status"), "terminated")
                     for field in identity_fields:
                         payload.pop(field, None)
                     payloads.append(payload)

@@ -254,6 +254,31 @@ def build_runtime_context(
     # Only validated when the scena explicitly declares a providers registry,
     # since bootstrapped scenas may not declare providers at all.
     if provider_registry:
+        # EBC-1B (WS-1, D6 Area 4b): authored provider selection must resolve
+        # against the declared registry instead of silently falling through to
+        # the runtime's fabricated default. An authored identity is resolvable
+        # when it is either a registry key or the runtime provider id declared
+        # inside a registry entry. Intrinsic providers are resolved by the
+        # workspace-adapter seam without scena declaration, matching the
+        # adapter convention (provider_id.startswith("intrinsic")), and are
+        # therefore exempt.
+        resolvable_providers: set[str] = set(provider_registry)
+        for registry_entry in provider_registry.values():
+            if isinstance(registry_entry, Mapping):
+                declared_provider_id = registry_entry.get("provider_id")
+                if isinstance(declared_provider_id, str) and declared_provider_id:
+                    resolvable_providers.add(declared_provider_id)
+
+        def _authored_provider_resolves(provider_ref: Any) -> bool:
+            return (
+                isinstance(provider_ref, str)
+                and bool(provider_ref)
+                and (
+                    provider_ref in resolvable_providers
+                    or provider_ref.startswith("intrinsic")
+                )
+            )
+
         for stage in sorted(scena.stages, key=lambda s: s.id):
             provider_ref = stage.config.get("provider")
             if provider_ref and isinstance(provider_ref, str):
@@ -261,6 +286,39 @@ def build_runtime_context(
                     raise ChordIRError(
                         f"missing provider: '{provider_ref}' referenced in stage "
                         f"'{stage.id}' is not in the provider registry",
+                        filename=filename,
+                    )
+            # Stage-level provider_id is authored (first invocation hoist) or
+            # the synthetic "default" written when nothing was authored; the
+            # synthetic value is not an authored reference and is exempt.
+            stage_provider_id = stage.config.get("provider_id")
+            if (
+                isinstance(stage_provider_id, str)
+                and stage_provider_id
+                and stage_provider_id != "default"
+                and not _authored_provider_resolves(stage_provider_id)
+            ):
+                raise ChordIRError(
+                    f"missing provider: '{stage_provider_id}' selected in stage "
+                    f"'{stage.id}' is not declared in the provider registry",
+                    filename=filename,
+                )
+            for invocation in stage.config.get("invocations", ()):
+                if not isinstance(invocation, Mapping):
+                    continue
+                invocation_provider_id = invocation.get("provider_id")
+                # EBC-1B (WS-1, D6 Area 4b): a falsy invocation-level value is
+                # the unauthored state — the synthetic stage-level "default"
+                # (exempt above) already represents "nothing authored" — so it
+                # is not an authored reference and must not be diagnosed as a
+                # missing provider named 'None'.
+                if invocation_provider_id and not _authored_provider_resolves(
+                    invocation_provider_id
+                ):
+                    raise ChordIRError(
+                        f"missing provider: '{invocation_provider_id}' selected "
+                        f"in stage '{stage.id}' is not declared in the provider "
+                        f"registry",
                         filename=filename,
                     )
 

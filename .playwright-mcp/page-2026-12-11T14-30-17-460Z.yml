@@ -1,0 +1,123 @@
+- generic [active] [ref=f109e1]:
+  - link "Skip to content" [ref=f109e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f109e3]:
+    - link "Fugue · the orchestration method" [ref=f109e4] [cursor=pointer]:
+      - /url: index.html
+      - generic [ref=f109e5]: Fugue
+      - generic [ref=f109e6]: · the orchestration method
+    - navigation "Main" [ref=f109e7]:
+      - list [ref=f109e8]:
+        - listitem [ref=f109e9]:
+          - link "The Method" [ref=f109e10] [cursor=pointer]:
+            - /url: the-method.html
+        - listitem [ref=f109e11]:
+          - link "Conversations" [ref=f109e12] [cursor=pointer]:
+            - /url: conversation-orchestration.html
+        - listitem [ref=f109e13]:
+          - link "Personas" [ref=f109e14] [cursor=pointer]:
+            - /url: personas.html
+        - listitem [ref=f109e15]:
+          - link "Skills Suite" [ref=f109e16] [cursor=pointer]:
+            - /url: skills-suite.html
+        - listitem [ref=f109e17]:
+          - link "Concepts" [ref=f109e18] [cursor=pointer]:
+            - /url: concepts.html
+        - listitem [ref=f109e19]:
+          - link "Two Stacks" [ref=f109e20] [cursor=pointer]:
+            - /url: two-stacks.html
+  - main [ref=f109e21]:
+    - generic [ref=f109e24]:
+      - figure [ref=f109e25]:
+        - 'img "Fugue poster art: imitative voices weaving through musical staves in navy, brass and cream" [ref=f109e26]'
+      - generic [ref=f109e27]:
+        - paragraph [ref=f109e28]: Governance first, execution second
+        - heading [level=1] [ref=f109e29]:
+          - img "Fugue" [ref=f109e30]
+        - paragraph [ref=f109e31]:
+          - text: A governance-first, persona-driven methodology for building
+          - strong [ref=f109e32]: deterministic, auditable and reproducible AI-assisted software systems
+          - text: ". The score is the repository: contracts, hierarchies and recorded authority that survive between sessions. It underpins the governance seen across"
+          - link "the chorais.dev family" [ref=f109e33] [cursor=pointer]:
+            - /url: ../index.html
+          - text: .
+    - generic [ref=f109e35]:
+      - paragraph [ref=f109e36]:
+        - link "← The family" [ref=f109e37] [cursor=pointer]:
+          - /url: ../index.html
+      - heading "One method, two stacks" [level=2] [ref=f109e38]
+      - paragraph [ref=f109e39]:
+        - text: Fugue exists today as two related systems. The first is the
+        - strong [ref=f109e40]: v2.4 specification
+        - text: ": a contract suite that describes how AI-assisted work should be governed, built around four persistent conversations and nine personas. The second is the"
+        - strong [ref=f109e41]: skills suite
+        - text: "that actually runs: agent skills plus a shared governance core, with no persona text at all, and human authority recorded verbatim rather than simulated. Both stacks share the same anchor, DECOR, the Declarative Contract of Record."
+      - generic [ref=f109e42]:
+        - generic [ref=f109e43]:
+          - paragraph [ref=f109e44]: Stack one · the specification
+          - heading "The contract suite" [level=3] [ref=f109e45]
+          - paragraph [ref=f109e46]:
+            - text: "The frozen v2.4 methodology: the governance hierarchy, the four-conversation model, the persona system, the envelopes, and DECOR. It is"
+            - strong [ref=f109e47]: the reference for what governance should be
+            - text: ", and this reading room documents it as the specification it is."
+        - generic [ref=f109e48]:
+          - paragraph [ref=f109e49]: Stack two · the current way
+          - heading "The skills suite" [level=3] [ref=f109e50]
+          - paragraph [ref=f109e51]:
+            - text: "What actually executes: a family of agent skills (lifecycle, programme, ADR and documentation skills) bound by a shared governance core,"
+            - strong [ref=f109e52]: zero persona text, one agent
+            - text: ", and recorded human authority grants. Lighter than v2.4, and deliberately so."
+      - paragraph [ref=f109e53]:
+        - text: "The relationship between the two stacks is itself documented: a recorded gap analysis examined which parts of v2.4 earned their place when the lighter model ran a full tranche. That story is told on"
+        - link "Two Stacks" [ref=f109e54] [cursor=pointer]:
+          - /url: two-stacks.html
+        - text: .
+      - heading "Start reading" [level=2] [ref=f109e55]
+      - generic [ref=f109e56]:
+        - link [ref=f109e57] [cursor=pointer]:
+          - /url: the-method.html
+          - heading "The Method" [level=3] [ref=f109e58]
+          - paragraph [ref=f109e59]: The governance hierarchy, the six-phase lifecycle, DECOR, the envelopes, and restart continuity.
+        - link [ref=f109e60] [cursor=pointer]:
+          - /url: conversation-orchestration.html
+          - heading "Conversation Orchestration" [level=3] [ref=f109e61]
+          - paragraph [ref=f109e62]: Four persistent conversations, strict persona isolation, and deterministic lifecycle execution.
+        - link [ref=f109e63] [cursor=pointer]:
+          - /url: personas.html
+          - heading "Personas" [level=3] [ref=f109e64]
+          - paragraph [ref=f109e65]: "Nine voices in two layers: four conceptual, five practical, none of them crossing boundaries."
+        - link [ref=f109e66] [cursor=pointer]:
+          - /url: skills-suite.html
+          - heading "Skills Suite" [level=3] [ref=f109e67]
+          - paragraph [ref=f109e68]: "The agents stack: lifecycle, programme, ADR and documentation skills under one governance core."
+        - link [ref=f109e69] [cursor=pointer]:
+          - /url: concepts.html
+          - heading "Concepts" [level=3] [ref=f109e70]
+          - paragraph [ref=f109e71]: "DECOR, reconciliation and project history: the three ideas both stacks share."
+        - link [ref=f109e72] [cursor=pointer]:
+          - /url: two-stacks.html
+          - heading "Two Stacks" [level=3] [ref=f109e73]
+          - paragraph [ref=f109e74]: What the lighter model kept, dropped and had to add, according to the recorded gap analysis.
+        - link [ref=f109e75] [cursor=pointer]:
+          - /url: core-differences.html
+          - heading "Core Differences" [level=3] [ref=f109e76]
+          - paragraph [ref=f109e77]: "Strict by structure versus strict by evidence: how the two stacks enforce the same governance differently."
+      - paragraph [ref=f109e79]:
+        - strong [ref=f109e80]: Status.
+        - text: The v2.4 methodology corpus is frozen and marked Active in its own repository. The skills-suite relationship is documented as analysis (dated 2026-10-09) with recommendations pending authority review. Everything on this site is published as draft (PRE-RC, pending review), consistent with the rest of chorais.dev.
+      - generic [ref=f109e81]:
+        - paragraph [ref=f109e82]:
+          - strong [ref=f109e83]: Recorded sources
+        - paragraph [ref=f109e84]:
+          - code [ref=f109e85]: fugue/docs/methodology-overview.md
+          - text: ·
+          - code [ref=f109e86]: fugue/contracts/contract-suite-index.md
+          - text: ·
+          - code [ref=f109e87]: fugue/agents/FUGUE_SKILLS_VS_V24_GAP_ANALYSIS.md
+  - contentinfo [ref=f109e88]:
+    - generic [ref=f109e89]:
+      - paragraph [ref=f109e90]: Fugue · hand-built static reading room. Part of the chorais.dev documentation family.
+      - paragraph [ref=f109e91]:
+        - text: All published material is
+        - strong [ref=f109e92]: draft (PRE-RC, pending review)
+        - text: unless marked otherwise.

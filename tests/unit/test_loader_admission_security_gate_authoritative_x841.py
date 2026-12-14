@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 from chorais.admission_security_gate import (
@@ -152,9 +153,12 @@ def test_wrapper_returns_compat_shape_with_rejection_reason() -> None:
 def test_registry_loader_blocks_unsigned_entrypoint_before_import() -> None:
     loader = RegistryExtensionLoader(group_prefix="chorus")
     ep = MagicMock()
-    ep.name = "unsafe_plugin"
+    # A-1 three-source version-carrier double (name-encoded version,
+    # distribution cross-validation) so the version gate passes and this
+    # test exercises the X8419 signature gate proper.
+    ep.name = "unsafe_plugin@1.0.0"
     ep.value = "plugins.unsafe:adapter"
-    ep.version = "1.0.0"
+    ep.dist = SimpleNamespace(version="1.0.0")
     ep.signature_status = "missing"
     ep.signature_authority = ""
     ep.signature_revoked = False

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chorais-probe"
+version = "0.1.0"
+description = "System Probe reference plugin for Chorais canonical plugin execution (WS-1)"
+readme = "README.md"
+requires-python = ">=3.10"
+# Independence requirement (commission §6 A1): the plugin is independently
+# installable and depends on nothing but the Python standard library. It must
+# never import chorais; the canonical runtime consumes it through the
+# ProviderAdapter seam, not the other way round.
+dependencies = []
+
+# A-1 three-source version carrier (D9; AUTHORITY-CHORAIS-MVP-ER-01-WS1-EXECUTION-IMPLEMENTATION-01 §3):
+# the entry-point NAME encodes Name@Version and the distribution version
+# (this `version` field) cross-validates it by exact string equality. Any
+# drift between the two fails closed at canonical admission.
+[project.entry-points."chorus.providers"]
+"probe@0.1.0" = "chorais_probe.adapter:ProbeProviderAdapter"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+chorais_probe = ["plugin_manifest.yaml", "data/*.txt"]

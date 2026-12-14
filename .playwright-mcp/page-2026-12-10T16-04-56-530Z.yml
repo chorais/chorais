@@ -1,0 +1,137 @@
+- generic [active] [ref=f69e1]:
+  - link "Skip to content" [ref=f69e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f69e3]:
+    - link [ref=f69e4] [cursor=pointer]:
+      - /url: ../index.html
+      - img "Lattice" [ref=f69e5]
+    - link "A living cognitive fabric" [ref=f69e6] [cursor=pointer]:
+      - /url: ../index.html
+    - navigation "Main" [ref=f69e8]:
+      - list [ref=f69e9]:
+        - listitem [ref=f69e10]:
+          - link "Home" [ref=f69e11] [cursor=pointer]:
+            - /url: ../index.html
+        - listitem [ref=f69e12]:
+          - link "Examples" [ref=f69e13] [cursor=pointer]:
+            - /url: example-scenarios.html
+        - listitem [ref=f69e14]:
+          - link "Walkthroughs" [ref=f69e15] [cursor=pointer]:
+            - /url: lrv-walkthroughs.html
+        - listitem [ref=f69e16]:
+          - link "Capability map" [ref=f69e17] [cursor=pointer]:
+            - /url: capability-map.html
+        - listitem [ref=f69e18]:
+          - link "Full documentation" [ref=f69e19] [cursor=pointer]:
+            - /url: ../generated/index.html
+  - main [ref=f69e20]:
+    - generic [ref=f69e22]:
+      - paragraph [ref=f69e23]: Example scenarios
+      - heading "The canonical examples" [level=1] [ref=f69e24]
+      - paragraph [ref=f69e25]: Four example flows and two big questions, run through Lattice's real understanding machinery, plus the operational runs that tested the fabric under real conditions. Conceptually told, with the actual recorded outcomes.
+    - generic [ref=f69e27]:
+      - paragraph [ref=f69e28]: "Lattice's example programme defines four flows that together cover the journey a piece of understanding takes: creation, connection, contest, and maturity. Alongside them sit two larger questions, asked honestly from several points of view at once: what is the Sun, and what causes disease? And beyond the clean-room programme sits a third story: what the fabric does under real operational conditions."
+      - paragraph [ref=f69e29]:
+        - text: Every page in this section describes
+        - strong [ref=f69e30]: recorded runs
+        - text: ": real executions of the understanding machinery, with complete journals of every stage, replayed and reproduced exactly. Nothing here is a mock-up. Equally, none of these runs has been ratified into official case-study status; their formal authority standing is deliberately left open, so read the numbers as honest observations rather than certified verdicts."
+      - heading "The four example flows" [level=2] [ref=f69e31]
+      - list [ref=f69e32]:
+        - listitem [ref=f69e33]:
+          - heading [level=3] [ref=f69e34]:
+            - 'link "EX-1: creating understanding" [ref=f69e35] [cursor=pointer]':
+              - /url: scenario-ex1-creation.html
+          - paragraph [ref=f69e36]:
+            - text: A three-item incident estate becomes findings, proposals and candidates, with every stage reproduced on replay and nothing decided by the runtime itself.
+            - link "Read the scenario" [ref=f69e37] [cursor=pointer]:
+              - /url: scenario-ex1-creation.html
+        - listitem [ref=f69e38]:
+          - heading [level=3] [ref=f69e39]:
+            - 'link "EX-2: discovering relationships" [ref=f69e40] [cursor=pointer]':
+              - /url: scenario-ex2-relationships.html
+          - paragraph [ref=f69e41]:
+            - text: "The same machinery, pointed at the connections between claims. Two relationship proposals emerge, and a confidence recommendation is carried as exactly that: a recommendation."
+            - link "Read the scenario" [ref=f69e42] [cursor=pointer]:
+              - /url: scenario-ex2-relationships.html
+        - listitem [ref=f69e43]:
+          - heading [level=3] [ref=f69e44]:
+            - 'link "EX-3: living with contradiction" [ref=f69e45] [cursor=pointer]':
+              - /url: scenario-ex3-contradiction.html
+          - paragraph [ref=f69e46]:
+            - text: Two findings of equal weight disagree. The system records the tension honestly, including a confidence it could not honestly state, and refuses to manufacture a winner.
+            - link "Read the scenario" [ref=f69e47] [cursor=pointer]:
+              - /url: scenario-ex3-contradiction.html
+        - listitem [ref=f69e48]:
+          - heading [level=3] [ref=f69e49]:
+            - 'link "EX-4: advancing maturity" [ref=f69e50] [cursor=pointer]':
+              - /url: scenario-ex4-maturity.html
+          - paragraph [ref=f69e51]:
+            - text: An honest gap. The rules for how understanding earns maturity are written and ratified, but the end-to-end run of this flow has not yet been executed. This page says so plainly.
+            - link "Read the scenario" [ref=f69e52] [cursor=pointer]:
+              - /url: scenario-ex4-maturity.html
+      - complementary [ref=f69e53]:
+        - paragraph [ref=f69e54]:
+          - strong [ref=f69e55]: "How the flows map to the runs:"
+          - text: the flow names are the plan; the recorded journeys are the runs that realised three of them. The first flow was realised by a technical incident journey, the second by a relationship discovery journey, and the third by a contradictory evidence journey. The maturity flow is still waiting for its run, which is stated rather than hidden.
+      - heading "The two big questions" [level=2] [ref=f69e56]
+      - list [ref=f69e57]:
+        - listitem [ref=f69e58]:
+          - heading [level=3] [ref=f69e59]:
+            - link "What is the Sun?" [ref=f69e60] [cursor=pointer]:
+              - /url: sun-scenario.html
+          - paragraph [ref=f69e61]:
+            - text: "One question, six perspectives, thirty-six recorded runs: ancient Egyptian, ancient Greek, Ptolemaic, modern astronomy, observed versus inferred, and the meta perspective. The result is competing truth models held without collapse."
+            - link "Read the scenario" [ref=f69e62] [cursor=pointer]:
+              - /url: sun-scenario.html
+        - listitem [ref=f69e63]:
+          - heading [level=3] [ref=f69e64]:
+            - link "What causes disease?" [ref=f69e65] [cursor=pointer]:
+              - /url: disease-scenario.html
+          - paragraph [ref=f69e66]:
+            - text: The same question through humoral theory, miasma theory, germ theory and systems biology. Each truth model produces a different, honestly shaped estate, and the meta perspective sees the whole contested field.
+            - link "Read the scenario" [ref=f69e67] [cursor=pointer]:
+              - /url: disease-scenario.html
+      - heading "Under real conditions" [level=2] [ref=f69e68]
+      - paragraph [ref=f69e69]: "The flows and the two big questions were run in deliberate clean-room conditions: deterministic providers, throwaway estates, single runs. Tranche-16's operational validation took the opposite path: live providers, a long-lived estate, failures induced on purpose, and knowledge moving between services. Three pages tell that story from the recorded evidence."
+      - list [ref=f69e70]:
+        - listitem [ref=f69e71]:
+          - heading [level=3] [ref=f69e72]:
+            - link "Same knowledge, different lenses" [ref=f69e73] [cursor=pointer]:
+              - /url: lens-scenarios.html
+          - paragraph [ref=f69e74]:
+            - text: "Five real-world subjects, corpora held byte-identical, and only the declared lens changed. The recorded answer in all five families: change the lens, change the understanding."
+            - link "Read the scenario" [ref=f69e75] [cursor=pointer]:
+              - /url: lens-scenarios.html
+        - listitem [ref=f69e76]:
+          - heading [level=3] [ref=f69e77]:
+            - link "Many perspectives, one formation" [ref=f69e78] [cursor=pointer]:
+              - /url: multi-perspective.html
+          - paragraph [ref=f69e79]:
+            - text: "An honest gap recorded where multi-perspective conditioning did not exist, and the replayable runs that closed it: several declared perspectives shaping a single act of understanding, with every strategy and attribution on the record."
+            - link "Read the scenario" [ref=f69e80] [cursor=pointer]:
+              - /url: multi-perspective.html
+        - listitem [ref=f69e81]:
+          - heading [level=3] [ref=f69e82]:
+            - link "The fabric under real conditions" [ref=f69e83] [cursor=pointer]:
+              - /url: operational-scenario.html
+          - paragraph [ref=f69e84]:
+            - text: "Six recorded domains over one long-lived estate: it persists, it evolves, it survives provider diversity, it moves between services governed, it recovers, and it stays governed through time."
+            - link "Read the scenario" [ref=f69e85] [cursor=pointer]:
+              - /url: operational-scenario.html
+      - heading "Interpretation changes the answer" [level=2] [ref=f69e86]
+      - paragraph [ref=f69e87]:
+        - text: One companion result is worth carrying with you across all of these pages. In comparison runs, the same corpus of knowledge was offered to the machinery under different perspectives and different lens chains, and the proposals that came out were different each time. Same facts, different readings, different proposals, all on the record. That is not noise; that is the point of perspectives, as the
+        - link "perspectives and lenses guide" [ref=f69e88] [cursor=pointer]:
+          - /url: perspectives-and-lenses.html
+        - text: explains. The scenario pages let you see it happen with real numbers.
+      - navigation "Section order" [ref=f69e89]:
+        - 'link "Previous: explaining itself out loud" [ref=f69e90] [cursor=pointer]':
+          - /url: lrv-self-demonstration-live.html
+        - 'link "Next: creating understanding" [ref=f69e91] [cursor=pointer]':
+          - /url: scenario-ex1-creation.html
+  - contentinfo [ref=f69e92]:
+    - paragraph [ref=f69e94]:
+      - text: Lattice · human-written guides for end users. For the full reference, see the
+      - link "generated documentation" [ref=f69e95] [cursor=pointer]:
+        - /url: ../generated/index.html
+      - text: .

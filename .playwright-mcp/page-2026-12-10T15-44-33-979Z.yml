@@ -1,0 +1,119 @@
+- generic [active] [ref=f67e1]:
+  - link "Skip to content" [ref=f67e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f67e3]:
+    - link [ref=f67e4] [cursor=pointer]:
+      - /url: ../index.html
+      - img "Lattice" [ref=f67e5]
+    - link "A living cognitive fabric" [ref=f67e6] [cursor=pointer]:
+      - /url: ../index.html
+    - navigation "Main" [ref=f67e8]:
+      - list [ref=f67e9]:
+        - listitem [ref=f67e10]:
+          - link "Home" [ref=f67e11] [cursor=pointer]:
+            - /url: ../index.html
+        - listitem [ref=f67e12]:
+          - link "Examples" [ref=f67e13] [cursor=pointer]:
+            - /url: example-scenarios.html
+        - listitem [ref=f67e14]:
+          - link "Walkthroughs" [ref=f67e15] [cursor=pointer]:
+            - /url: lrv-walkthroughs.html
+        - listitem [ref=f67e16]:
+          - link "Capability map" [ref=f67e17] [cursor=pointer]:
+            - /url: capability-map.html
+        - listitem [ref=f67e18]:
+          - link "Full documentation" [ref=f67e19] [cursor=pointer]:
+            - /url: ../generated/index.html
+  - main [ref=f67e20]:
+    - generic [ref=f67e22]:
+      - paragraph [ref=f67e23]: Deep dive
+      - heading "Many assertions" [level=1] [ref=f67e24]
+      - paragraph [ref=f67e25]: One claim at a time, starting from a single photograph.
+    - generic [ref=f67e27]:
+      - paragraph [ref=f67e28]:
+        - text: "Everything in Lattice begins with the same move: take something complicated, and split it into the smallest claims you can honestly make. Each claim is an"
+        - strong [ref=f67e29]: assertion
+        - text: ", one concern, expressed as a subject, a verb and an object. Not a paragraph. Not a document. One thing, said once, with its provenance attached."
+      - paragraph [ref=f67e30]: This page works through one concrete example to show why that discipline earns its keep, including the parts that are deliberately left uncertain.
+      - heading "A photograph, taken apart" [level=2] [ref=f67e31]
+      - paragraph [ref=f67e32]:
+        - text: "Imagine a photograph: someone standing in a city square, a street sign readable, wet pavement, rain just passed. A caption might read"
+        - emphasis [ref=f67e33]: "\"Alice in Madrid on a rainy day\""
+        - text: ", one sentence, at least three different kinds of claim bundled together, and no way to disagree with any one of them without throwing away the rest."
+      - paragraph [ref=f67e34]: "Lattice records what the image actually gives you as separate observations, each one its own small assertion:"
+      - list [ref=f67e35]:
+        - listitem [ref=f67e36]:
+          - emphasis [ref=f67e37]: Alice appears present.
+        - listitem [ref=f67e38]:
+          - emphasis [ref=f67e39]: Rain appears present.
+        - listitem [ref=f67e40]:
+          - emphasis [ref=f67e41]: Location appears to be Madrid.
+      - paragraph [ref=f67e42]:
+        - text: Notice the word
+        - emphasis [ref=f67e43]: appears
+        - text: ". These are observations: things the image seems to show. Lattice is explicit that observations should not automatically be treated as knowledge: appearance is not the same as verified fact. Each observation still gets the full assertion treatment (subject, verb, object, provenance pointing back at the image) but its standing is recorded honestly as"
+        - emphasis [ref=f67e44]: seen, not settled
+        - text: .
+      - heading "Where is it? The honest answer" [level=2] [ref=f67e45]
+      - paragraph [ref=f67e46]: The location claim is the interesting one. The street sign looks like Madrid, but it might be Barcelona, or a film set, or an airport mural. What does the fabric do with that?
+      - paragraph [ref=f67e47]: "It records both possibilities and lets them coexist:"
+      - list [ref=f67e48]:
+        - listitem [ref=f67e49]:
+          - emphasis [ref=f67e50]: The photo may be Madrid.
+        - listitem [ref=f67e51]:
+          - emphasis [ref=f67e52]: The photo may be Barcelona.
+      - paragraph [ref=f67e53]:
+        - text: In most systems that looks like a contradiction to be resolved. In Lattice it is
+        - strong [ref=f67e54]: uncertainty, not contradiction
+        - text: ": two candidate locations may both be held, and neither is necessarily wrong. Because each possibility is its own small assertion, the system can later promote one, demote the other, or connect both to whatever evidence finally settles the question, without ever having to rewrite a sentence."
+      - heading "How much confidence do we have?" [level=2] [ref=f67e55]
+      - paragraph [ref=f67e56]:
+        - text: "You might expect a number here: 0.62 that it's Madrid. Lattice deliberately does not attach one to a fresh observation. Confidence is expressed structurally instead: where the claim sits, what it rests on, and what has happened to it since. A claim straight from an image sits low on the ladder. A claim that has been corroborated by a booking record and reviewed by a person climbs it. The ladder itself, from"
+        - emphasis [ref=f67e57]: Supposed
+        - text: through
+        - emphasis [ref=f67e58]: Accepted
+        - text: ","
+        - emphasis [ref=f67e59]: Evidenced
+        - text: ","
+        - emphasis [ref=f67e60]: Authorised
+        - text: and finally
+        - emphasis [ref=f67e61]: Incontrovertible
+        - text: ", is described in the guide on"
+        - link "confidence families" [ref=f67e62] [cursor=pointer]:
+          - /url: confidence-families.html
+        - text: ". The short version: every rung is an acceptance position, not a strength of belief, and moving up always requires something real to happen, evidence, authority, corroboration or a governance act."
+      - heading "One assertion, many interpretations" [level=2] [ref=f67e63]
+      - paragraph [ref=f67e64]:
+        - text: There is one more subtlety. The assertion
+        - emphasis [ref=f67e65]: Location appears to be Madrid
+        - text: belongs to the photograph; it says nothing about what anyone concluded from it. Two readers, two lenses, two different understandings, the assertion itself stays untouched. Lattice keeps the claim and every interpretation of the claim separate, so disagreement never damages the record.
+      - paragraph [ref=f67e66]: That separation is only possible because the claim is small. You cannot point at the contested part of a paragraph. You can point at exactly which assertion you doubt.
+      - heading "What the smallness buys" [level=2] [ref=f67e67]
+      - paragraph [ref=f67e68]: "Because claims are atomic, Lattice can do things blended systems cannot:"
+      - list [ref=f67e69]:
+        - listitem [ref=f67e70]: Check each claim's evidence independently, and notice when a claim's support disappears.
+        - listitem [ref=f67e71]: Let one claim be challenged, revised or archived while its neighbours stand.
+        - listitem [ref=f67e72]:
+          - text: "Connect claims to each other with relationships that carry their own meaning, which is the next deep dive:"
+          - link "connected relationships" [ref=f67e73] [cursor=pointer]:
+            - /url: relationships.html
+          - text: .
+      - paragraph [ref=f67e74]:
+        - text: If you want the catalogue view of these building blocks, the
+        - link "knowledge artefacts" [ref=f67e75] [cursor=pointer]:
+          - /url: knowledge-artefacts.html
+        - text: guide covers assertions alongside evidence, relationships, engrams and understanding artefacts.
+      - paragraph [ref=f67e77]:
+        - strong [ref=f67e78]: "One habit worth remembering:"
+        - text: a caption is a convenience. An assertion is a commitment, small enough to be wrong on its own, and therefore small enough to be fixed on its own.
+      - navigation "Deep dive order" [ref=f67e79]:
+        - link "Back to overview" [ref=f67e80] [cursor=pointer]:
+          - /url: ../index.html
+        - 'link "Next: connected relationships" [ref=f67e81] [cursor=pointer]':
+          - /url: relationships.html
+  - contentinfo [ref=f67e82]:
+    - paragraph [ref=f67e84]:
+      - text: Lattice · human-written guides for end users. For the full reference, see the
+      - link "generated documentation" [ref=f67e85] [cursor=pointer]:
+        - /url: ../generated/index.html
+      - text: .

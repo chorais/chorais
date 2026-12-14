@@ -138,8 +138,20 @@ class TestRunChordHappyPaths(unittest.TestCase):
         self.assertIsNotNone(result.termination_reason)
 
     def test_run_chord_source_multi_stage(self) -> None:
+        # WS-1 EBC-1 loudness (recorded expectation break, batch I-13):
+        # Init/Process declare executable invocations that the bootstrap
+        # loop does not live-execute, so the run must fail loudly
+        # (runtime.stage.invocations_unexecuted) rather than silently
+        # succeed.  Structural coverage is preserved: the multi-stage
+        # composition reaches the runtime and executes >= 1 stage.
         result = run_chord_source(_multi_stage_source())
-        self.assertIn(result.status, {"terminated", "success"})
+        self.assertEqual(result.status, "error")
+        self.assertEqual(result.termination_reason, "unhandled_error")
+        codes = {
+            (getattr(e, "code", None) or e.get("code"))
+            for e in result.canonical_errors
+        }
+        self.assertEqual(codes, {"runtime.stage.invocations_unexecuted"})
         self.assertGreaterEqual(result.observability_report.total_stages_executed, 1)
 
     def test_run_chord_source_tool_memory_invocations(self) -> None:

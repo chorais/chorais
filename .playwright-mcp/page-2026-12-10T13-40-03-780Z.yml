@@ -1,0 +1,196 @@
+- generic [active] [ref=f26e1]:
+  - link "Skip to content" [ref=f26e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f26e3]:
+    - link "Chord · the written score" [ref=f26e4] [cursor=pointer]:
+      - /url: index.html
+      - generic [ref=f26e5]: Chord
+      - generic [ref=f26e6]: · the written score
+    - navigation "Main" [ref=f26e7]:
+      - list [ref=f26e8]:
+        - listitem [ref=f26e9]:
+          - link "Language" [ref=f26e10] [cursor=pointer]:
+            - /url: language.html
+        - listitem [ref=f26e11]:
+          - link "Interpolation" [ref=f26e12] [cursor=pointer]:
+            - /url: interpolation.html
+        - listitem [ref=f26e13]:
+          - link "Personas" [ref=f26e14] [cursor=pointer]:
+            - /url: personas.html
+        - listitem [ref=f26e15]:
+          - link "Clusters" [ref=f26e16] [cursor=pointer]:
+            - /url: clusters.html
+        - listitem [ref=f26e17]:
+          - link "Concurrency" [ref=f26e18] [cursor=pointer]:
+            - /url: concurrency.html
+        - listitem [ref=f26e19]:
+          - link "Scena" [ref=f26e20] [cursor=pointer]:
+            - /url: scena.html
+        - listitem [ref=f26e21]:
+          - link "CLI" [ref=f26e22] [cursor=pointer]:
+            - /url: cli.html
+        - listitem [ref=f26e23]:
+          - link "Editor" [ref=f26e24] [cursor=pointer]:
+            - /url: editor.html
+        - listitem [ref=f26e25]:
+          - link "Examples" [ref=f26e26] [cursor=pointer]:
+            - /url: examples.html
+  - main [ref=f26e27]:
+    - generic [ref=f26e30]:
+      - paragraph [ref=f26e31]: Staging the performance
+      - heading "Scena" [level=1] [ref=f26e32]
+      - paragraph [ref=f26e33]:
+        - text: "A scena is the staged-execution declaration: stages in sequence, transitions between them, invocations and personas filling each stage."
+        - strong [ref=f26e34]: The shape of the flow is written; the runtime follows it.
+    - generic [ref=f26e36]:
+      - paragraph [ref=f26e37]:
+        - link "Chord" [ref=f26e38] [cursor=pointer]:
+          - /url: index.html
+      - heading "The shape of a scena" [level=2] [ref=f26e39]
+      - generic [ref=f26e40]:
+        - emphasis [ref=f26e42]: declaration shape · MyScena.chord
+        - code [ref=f26e44]: "scena > MyScena@1.0.0 { providers { ... } stage Start { tool file_read(path: \"input.txt\", provider_id: \"intrinsic.local\") goto Next } stage Next { when inputs.flag -> Done on_error Done } stage Done {} run { chorus: MyChorus@1.0.0 } metadata { example: \"demo\" } }"
+      - heading "Sections" [level=2] [ref=f26e45]
+      - paragraph [ref=f26e46]: "The grammar and spec support these sections inside a scena declaration:"
+      - list [ref=f26e47]:
+        - listitem [ref=f26e48]:
+          - code [ref=f26e49]: resources
+        - listitem [ref=f26e50]:
+          - code [ref=f26e51]: providers
+        - listitem [ref=f26e52]:
+          - code [ref=f26e53]: memory
+        - listitem [ref=f26e54]:
+          - code [ref=f26e55]: safety
+        - listitem [ref=f26e56]:
+          - code [ref=f26e57]: ingress
+        - listitem [ref=f26e58]:
+          - code [ref=f26e59]: allow
+          - text: ","
+          - code [ref=f26e60]: deny
+        - listitem [ref=f26e61]:
+          - code [ref=f26e62]: registry
+        - listitem [ref=f26e63]:
+          - code [ref=f26e64]: run
+        - listitem [ref=f26e65]: stage declarations
+        - listitem [ref=f26e66]:
+          - code [ref=f26e67]: uses
+        - listitem [ref=f26e68]:
+          - code [ref=f26e69]: metadata
+        - listitem [ref=f26e70]:
+          - code [ref=f26e71]: governance
+        - listitem [ref=f26e72]:
+          - code [ref=f26e73]: compatibility
+      - heading "Transitions" [level=2] [ref=f26e74]
+      - paragraph [ref=f26e75]: "Transitions are written inside stages and take strict identifiers as their targets:"
+      - generic [ref=f26e76]:
+        - emphasis [ref=f26e78]: spec · transition statements
+        - code [ref=f26e80]: ScenaTransitionStmt ::= "goto" _ Identifier | "when" _ Value _ "->" _ Identifier | "on_error" _ Identifier ;
+      - paragraph [ref=f26e81]:
+        - code [ref=f26e82]: goto
+        - text: moves unconditionally;
+        - code [ref=f26e83]: when
+        - text: branches on a value;
+        - code [ref=f26e84]: on_error
+        - text: routes failure. Tool targets follow the same rule —
+        - code [ref=f26e85]: tool
+        - text: and
+        - code [ref=f26e86]: memory
+        - text: "invocations take a strict identifier, optionally with arguments:"
+      - generic [ref=f26e87]:
+        - emphasis [ref=f26e89]: spec · invocation statements
+        - code [ref=f26e91]: ScenaInvocationStmt ::= ("tool" | "memory") _ Identifier _ [ ScenaInvocationArgs ] ;
+      - heading "Strict slots and path-like slots" [level=2] [ref=f26e92]
+      - paragraph [ref=f26e93]: "Scena keeps the language's two namespaces visibly separate:"
+      - table [ref=f26e94]:
+        - rowgroup [ref=f26e95]:
+          - row [ref=f26e96]:
+            - columnheader "Slot" [ref=f26e97]
+            - columnheader "Kind" [ref=f26e98]
+        - rowgroup [ref=f26e99]:
+          - row [ref=f26e100]:
+            - cell "Stage names" [ref=f26e101]
+            - cell [ref=f26e102]:
+              - strong [ref=f26e103]: strict
+              - text: —
+              - code [ref=f26e104]: Identifier
+          - row [ref=f26e105]:
+            - cell "Invocation target" [ref=f26e106]
+            - cell [ref=f26e107]:
+              - strong [ref=f26e108]: strict
+              - text: —
+              - code [ref=f26e109]: Identifier
+          - row [ref=f26e110]:
+            - cell "Run name" [ref=f26e111]
+            - cell [ref=f26e112]:
+              - strong [ref=f26e113]: strict
+              - text: —
+              - code [ref=f26e114]: Name
+              - text: from
+              - code [ref=f26e115]: NameWithVersion
+          - row [ref=f26e116]:
+            - cell "References in value expressions" [ref=f26e117]
+            - cell [ref=f26e118]:
+              - text: path-like — dotted
+              - code [ref=f26e119]: Reference
+          - row [ref=f26e120]:
+            - cell "Some category/key surfaces" [ref=f26e121]
+            - cell "path-like — explicit reference-part chains" [ref=f26e122]
+      - paragraph [ref=f26e123]:
+        - text: The full allowed/prohibited matrix lives on the
+        - link "language page" [ref=f26e124] [cursor=pointer]:
+          - /url: language.html
+        - text: .
+      - heading "Staging in parallel" [level=2] [ref=f26e125]
+      - paragraph [ref=f26e126]: "Stages are sequential by default. A stage qualifier after the stage name changes that — fan-out, joins, aggregation, barriers and sealed deterministic steps, all declared on the page:"
+      - generic [ref=f26e127]:
+        - emphasis [ref=f26e129]: stage qualifiers
+        - code [ref=f26e131]: "stage Ingest > parallel { ... } stage JoinAll > wait ResearchA, ResearchB { ... } stage Totals > aggregate { ... } stage Sync > barrier ResearchC { ... } stage Seal > deterministic { ... }"
+      - paragraph [ref=f26e132]:
+        - text: Parallel stages can also carry deadlines —
+        - code [ref=f26e133]: parallel timeout 2m continue
+        - text: — with expiry modes
+        - code [ref=f26e134]: continue
+        - text: ","
+        - code [ref=f26e135]: partial
+        - text: and
+        - code [ref=f26e136]: freeze
+        - text: . The full concurrency vocabulary, with worked examples from the fixture corpus, is on the
+        - link "concurrency page" [ref=f26e137] [cursor=pointer]:
+          - /url: concurrency.html
+        - text: .
+      - heading "A governed example" [level=2] [ref=f26e138]
+      - paragraph [ref=f26e139]: "A scena can carry a profile and posture directly, as this pattern-library template does:"
+      - generic [ref=f26e140]:
+        - generic [ref=f26e141]:
+          - text: try-catch.scena.chord ·
+          - emphasis [ref=f26e142]: scena pattern library
+        - code [ref=f26e144]: "profile chorais@1.0 { posture: \"chorais@1.0.0\" compatibility: { postures [\"chorais@1.0.0\"] } } scena > try_catch@1.0.0 { entry_stage: Start stage Start { tool StepOne(provider_id: \"intrinsic.local\") goto Complete } stage Complete {} run { chorus: PatternChorus@1.0.0 } } chorus > PatternChorus@1.0.0 {}"
+      - complementary [ref=f26e145]:
+        - paragraph [ref=f26e146]:
+          - strong [ref=f26e147]: "Basis:"
+          - text: derived from
+          - code [ref=f26e148]: docs/chord/scena_syntax.md
+          - text: and
+          - code [ref=f26e149]: docs/chord/grammar_reference.md
+          - text: in the chorais repository; the try-catch template is from the repository's
+          - code [ref=f26e150]: ecosystem/scena-pattern-library/
+          - text: . Draft (PRE-RC, pending review).
+      - navigation [ref=f26e151]:
+        - link "← Concurrency" [ref=f26e152] [cursor=pointer]:
+          - /url: concurrency.html
+        - link "The CLI →" [ref=f26e153] [cursor=pointer]:
+          - /url: cli.html
+  - contentinfo [ref=f26e154]:
+    - generic [ref=f26e155]:
+      - paragraph [ref=f26e156]:
+        - text: Chord · the description language of the
+        - link "chorais.dev family" [ref=f26e157] [cursor=pointer]:
+          - /url: ../index.html
+        - text: ". Sibling sites:"
+        - link "Chorais" [ref=f26e158] [cursor=pointer]:
+          - /url: ../chorais/index.html
+        - text: (the platform) and
+        - link "Lattice" [ref=f26e159] [cursor=pointer]:
+          - /url: ../lattice/index.html
+        - text: (a map of thought).
+      - paragraph [ref=f26e160]: Language contract frozen (X.M.1). Documentation draft (PRE-RC, pending review).

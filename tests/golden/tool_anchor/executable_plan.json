@@ -1,0 +1,93 @@
+{
+  "entry_stage_id": "stage_Generate",
+  "stage_policies": {
+    "stage_End": {
+      "circuit_breaker_enabled": false,
+      "max_retries": 0,
+      "max_tool_calls": null,
+      "metadata": {},
+      "stage_id": "stage_End",
+      "timeout_ms": null
+    },
+    "stage_Generate": {
+      "circuit_breaker_enabled": false,
+      "max_retries": 0,
+      "max_tool_calls": null,
+      "metadata": {},
+      "stage_id": "stage_Generate",
+      "timeout_ms": null
+    }
+  },
+  "stages_by_id": {
+    "stage_End": {
+      "payload": {
+        "invocations": [],
+        "kind": "custom",
+        "source_order": 1,
+        "stage_id": "end__1",
+        "transitions": []
+      },
+      "stage_id": "stage_End",
+      "stage_kind": "custom"
+    },
+    "stage_Generate": {
+      "payload": {
+        "invocations": [
+          {
+            "arguments": {
+              "prompt": "hello tool anchor"
+            },
+            "kind": "tool",
+            "provider_id": "provider.default",
+            "source_order": 0,
+            "target": "llm_generate"
+          }
+        ],
+        "kind": "tool",
+        "provider_id": "provider.default",
+        "sequential_only": true,
+        "source_order": 0,
+        "stage_id": "generate__0",
+        "tool_ids": [
+          "llm_generate"
+        ],
+        "transitions": [
+          {
+            "kind": "goto",
+            "predicate": null,
+            "source_order": 0,
+            "target_stage": "End"
+          }
+        ]
+      },
+      "stage_id": "stage_Generate",
+      "stage_kind": "tool"
+    }
+  },
+  "tool_policies": {
+    "llm_generate": {
+      "allowed": true,
+      "argument_constraints": {},
+      "metadata": {},
+      "rate_limit_per_stage": null,
+      "sensitivity_labels": {},
+      "tool_id": "llm_generate"
+    }
+  },
+  "transition_graph": {
+    "stage_End": [],
+    "stage_Generate": [
+      {
+        "from_stage_id": "stage_Generate",
+        "predicate_ir": {
+          "expression": null,
+          "kind": "always",
+          "raw": null
+        },
+        "priority": 0,
+        "to_stage_id": "stage_End",
+        "transition_id": "stage_Generate:stage_End:0"
+      }
+    ]
+  }
+}

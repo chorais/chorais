@@ -20,16 +20,29 @@ class TestQueryParameterAcceptance:
     """Verify that query parameter is accepted throughout the stack."""
     
     def test_run_chord_file_accepts_query_kwarg(self):
-        """Query parameter should be accepted without error."""
+        """Query parameter should be accepted through the stack.
+
+        WS-1 EBC-1 loudness (recorded expectation break, batch I-13):
+        full.chord declares invocation-bearing custom stages (tool + goto),
+        which now fail loudly (runtime.stage.invocations_unexecuted) instead
+        of silently succeeding.  The query kwarg is still accepted without
+        raising; the failure is mandated stage loudness, not query rejection.
+        """
         chord_file = "tests/fixtures/chorus/full.chord"
         if not Path(chord_file).exists():
             pytest.skip(f"Fixture not found: {chord_file}")
-        
-        # Should not raise, should execute successfully
+
         result = run_chord_file(chord_file, query="Test query")
         assert result is not None
         assert hasattr(result, 'status')
-        assert result.status in ['terminated', 'running', 'paused']
+        # Mandated EBC-1 loudness: invocation-bearing stages fail explicitly.
+        assert result.status == 'error'
+        assert result.termination_reason == 'unhandled_error'
+        codes = {
+            getattr(e, 'code', None) or (e.get('code') if isinstance(e, dict) else None)
+            for e in result.canonical_errors
+        }
+        assert codes == {'runtime.stage.invocations_unexecuted'}
     
     def test_run_chord_source_accepts_query_kwarg(self):
         """Query parameter should work with direct source."""
@@ -180,9 +193,17 @@ class TestRegressionPropagation:
         assert result is not None
         assert hasattr(result, 'trace')
         assert isinstance(result.trace, list)
-        
-        # Verify execution completed
-        assert result.status in ['terminated', 'running', 'paused']
+
+        # WS-1 EBC-1 loudness (recorded expectation break, batch I-13):
+        # full.chord's invocation-bearing custom stages fail loudly rather
+        # than silently succeeding.  Query carriage itself is unchanged.
+        assert result.status == 'error'
+        assert result.termination_reason == 'unhandled_error'
+        codes = {
+            getattr(e, 'code', None) or (e.get('code') if isinstance(e, dict) else None)
+            for e in result.canonical_errors
+        }
+        assert codes == {'runtime.stage.invocations_unexecuted'}
     
     def test_deterministic_output_with_query(self):
         """Same query should produce same output (determinism check)."""

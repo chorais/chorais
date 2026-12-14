@@ -21,7 +21,7 @@ render_x710_contract_integration_summary = MODULE.render_x710_contract_integrati
 EXPECTED_SNAPSHOT = """{
   "admission_ingestion": {
     "admitted_names": [
-      "demo-provider"
+      "demo-provider@1.0.0"
     ],
     "boundary_codes": [],
     "federation_codes": [],

@@ -1,0 +1,402 @@
+- generic [active] [ref=f64e1]:
+  - link "Skip to content" [ref=f64e2] [cursor=pointer]:
+    - /url: "#main"
+  - complementary [ref=f64e3]:
+    - link "Lattice Evidence-aware documentation" [ref=f64e4] [cursor=pointer]:
+      - /url: ../../index.html
+      - img "Lattice" [ref=f64e5]
+      - generic [ref=f64e6]: Evidence-aware documentation
+    - navigation "Main navigation" [ref=f64e7]:
+      - list [ref=f64e8]:
+        - listitem [ref=f64e9]:
+          - link "Docs Home" [ref=f64e10] [cursor=pointer]:
+            - /url: ../index.html
+        - listitem [ref=f64e11]:
+          - link "Architecture" [ref=f64e12] [cursor=pointer]:
+            - /url: ../architecture/index.html
+        - listitem [ref=f64e13]:
+          - link "Concepts" [ref=f64e14] [cursor=pointer]:
+            - /url: ../concepts/index.html
+        - listitem [ref=f64e15]:
+          - link "Lexicon" [ref=f64e16] [cursor=pointer]:
+            - /url: index.html
+        - listitem [ref=f64e17]:
+          - link "Interview Programme" [ref=f64e18] [cursor=pointer]:
+            - /url: ../interviews/index.html
+        - listitem [ref=f64e19]:
+          - link "Authority & Governance" [ref=f64e20] [cursor=pointer]:
+            - /url: ../governance/index.html
+        - listitem [ref=f64e21]:
+          - link "Open Questions" [ref=f64e22] [cursor=pointer]:
+            - /url: ../questions/index.html
+        - listitem [ref=f64e23]:
+          - link "Examples & Narratives" [ref=f64e24] [cursor=pointer]:
+            - /url: ../examples/index.html
+        - listitem [ref=f64e25]:
+          - link "ADR & Evidence Explorer" [ref=f64e26] [cursor=pointer]:
+            - /url: ../evidence/index.html
+    - paragraph [ref=f64e27]:
+      - link "Publication model & regeneration" [ref=f64e28] [cursor=pointer]:
+        - /url: ../publication/index.html
+    - paragraph [ref=f64e29]: V1 · Documentation reflects source state. It does not determine it.
+  - main [ref=f64e30]:
+    - generic [ref=f64e31]:
+      - generic [ref=f64e32]: Explore the documentation
+      - searchbox "Explore the documentation" [ref=f64e33]
+      - generic [ref=f64e34]: Publication status
+      - combobox "Publication status" [ref=f64e35]:
+        - option "All states" [selected]
+        - option "Ratified"
+        - option "Working Position"
+        - option "Draft"
+        - option "Held"
+        - option "Missing Evidence"
+        - option "Unknown"
+    - generic [ref=f64e36]:
+      - paragraph [ref=f64e37]: lexicon · Active
+      - heading "Lens" [level=1] [ref=f64e38]
+      - generic [ref=f64e39]: Draft
+      - paragraph [ref=f64e40]:
+        - text: "Interview / artefact lifecycle:"
+        - strong [ref=f64e41]: Active
+    - complementary [ref=f64e42]: Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.
+    - complementary [ref=f64e43]:
+      - text: Candidate lexicon entry for the concept
+      - strong [ref=f64e44]: lens
+      - text: ; see the
+      - link "concept page of record" [ref=f64e45] [cursor=pointer]:
+        - /url: ../concepts/lens.html
+      - text: .
+    - generic [ref=f64e46]:
+      - heading "Status of record" [level=2] [ref=f64e47]
+      - generic [ref=f64e48]:
+        - generic [ref=f64e49]: Draft
+        - paragraph [ref=f64e50]: Recorded front matter of the drafted entry; candidate lexicon material pending authority disposition
+        - blockquote [ref=f64e51]:
+          - paragraph [ref=f64e52]: "title: Lens"
+          - paragraph [ref=f64e53]: "category: lexicon"
+          - paragraph [ref=f64e54]: "concept: lens"
+          - paragraph [ref=f64e55]: "status: Draft"
+        - paragraph [ref=f64e56]:
+          - text: "Source:"
+          - link "lattice/design-concerns/lexicon/lens.md:2" [ref=f64e57] [cursor=pointer]:
+            - /url: ../evidence/src-493351fc4128b3892f1a.html#L2
+    - generic [ref=f64e58]:
+      - heading "Definition" [level=2] [ref=f64e59]
+      - generic [ref=f64e60]:
+        - generic [ref=f64e61]: Draft
+        - paragraph [ref=f64e62]: Drafted candidate lexicon definition; not a canonical lexicon promotion; authority disposition pending
+        - blockquote [ref=f64e63]:
+          - paragraph [ref=f64e64]: Definition
+          - paragraph [ref=f64e65]: "Lens = how — the configured mechanism of understanding (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L215). Lenses are canonical, versioned Registry Artefacts that own preference and interpretive context, never meaning and never knowledge (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L206-L208). Thresholds select and weight interpretation; they never modify: Fact and Confidence Thresholds are selection criteria over which Assertions an interpretation attends to, and neither ever modifies, assigns or demotes Fact Status, any confidence class, or Relationship Acceptance State (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L310-L314). Lens vocabulary is references to registry identities, never the creation of meaning: the Vocabulary field stores references to registry entry identities and does not embed semantics (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L327-L337). A Lens does not create Knowledge; a Lens influences Understanding (chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/perspective-model.md#L133-L135)."
+        - paragraph [ref=f64e66]:
+          - text: "Source:"
+          - link "lattice/design-concerns/lexicon/lens.md:10" [ref=f64e67] [cursor=pointer]:
+            - /url: ../evidence/src-493351fc4128b3892f1a.html#L10
+    - generic [ref=f64e68]:
+      - heading "Why It Matters" [level=2] [ref=f64e69]
+      - generic [ref=f64e70]:
+        - generic [ref=f64e71]: Draft
+        - paragraph [ref=f64e72]: Drafted candidate rationale; carries no canonical standing
+        - blockquote [ref=f64e73]:
+          - paragraph [ref=f64e74]: Why It Matters
+          - paragraph [ref=f64e75]: "Lenses are how interpretation is shaped without mutating what is known: within the boundary, lenses may prioritise, weight, filter, rank and suppress the *interpretation* of referenced types without altering the types themselves (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L338-L340). One Lens serves many Perspectives; lenses are reused across Perspectives without coupling — reuse creates no ownership, dependency or lifecycle coupling (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L234-L237). Lens chain execution with an eligibility set is a realised runtime capability, canonically supported by CAN-1 and CAN-9, with lens carriage in all journals and replay (chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md#L48)."
+        - paragraph [ref=f64e76]:
+          - text: "Source:"
+          - link "lattice/design-concerns/lexicon/lens.md:14" [ref=f64e77] [cursor=pointer]:
+            - /url: ../evidence/src-493351fc4128b3892f1a.html#L14
+    - generic [ref=f64e78]:
+      - heading "What It Is Not" [level=2] [ref=f64e79]
+      - generic [ref=f64e80]:
+        - generic [ref=f64e81]: Draft
+        - paragraph [ref=f64e82]: Drafted candidate boundary list; carries no canonical standing
+        - blockquote [ref=f64e83]:
+          - paragraph [ref=f64e84]: What It Is Not
+          - list [ref=f64e85]:
+            - listitem [ref=f64e86]: "Not a Knowledge Artefact and not an Understanding: a Lens may be persisted, versioned, governed, shared and composed without becoming knowledge (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L223-L225)."
+            - listitem [ref=f64e87]: "Not an Assertion, Relationship or Engram: Lenses do not become knowledge artefacts of any class (chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/perspective-model.md#L3905-L3911)."
+            - listitem [ref=f64e88]: "Not a modifier: thresholds select; they never modify, assign or demote Fact Status, confidence or Relationship Acceptance State (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L310-L314)."
+            - listitem [ref=f64e89]: "Not a definer of meaning: a lens can never create, rename, redefine or approve a vocabulary entry — new types enter solely through the registry supplier pipeline with Governance acceptance (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L341-L345)."
+            - listitem [ref=f64e90]: "Not knowledge state: preference state on a lens has no epistemic authority and never appears as a field on Assertions, Relationships or Engrams (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L319-L322)."
+        - paragraph [ref=f64e91]:
+          - text: "Source:"
+          - link "lattice/design-concerns/lexicon/lens.md:18" [ref=f64e92] [cursor=pointer]:
+            - /url: ../evidence/src-493351fc4128b3892f1a.html#L18
+    - generic [ref=f64e93]:
+      - heading "Human Example" [level=2] [ref=f64e94]
+      - generic [ref=f64e95]:
+        - generic [ref=f64e96]: Draft
+        - paragraph [ref=f64e97]: Drafted candidate illustration; not an approved canonical example
+        - blockquote [ref=f64e98]:
+          - paragraph [ref=f64e99]: Human Example
+          - paragraph [ref=f64e100]: "In the Sun corpus, the ptolemaic-medieval interpretive model and modern astronomy are two interpretive mechanisms over the same recorded sky: the geocentric record asserts the Sun circles the Earth, the modern record asserts the Earth orbits the Sun; both are recorded side by side and no reconciliation is forced (lattice/tests/descriptors/EX-SUN.yaml#L90-L96, L118-L125). The lens-divergence demonstration of record is exactly this ptolemaic vs modern contrast at CAN-1 (chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md#L48)."
+        - paragraph [ref=f64e101]:
+          - text: "Source:"
+          - link "lattice/design-concerns/lexicon/lens.md:26" [ref=f64e102] [cursor=pointer]:
+            - /url: ../evidence/src-493351fc4128b3892f1a.html#L26
+    - generic [ref=f64e103]:
+      - heading "Organisational Example" [level=2] [ref=f64e104]
+      - generic [ref=f64e105]:
+        - generic [ref=f64e106]: Draft
+        - paragraph [ref=f64e107]: Drafted candidate illustration; not an approved canonical example
+        - blockquote [ref=f64e108]:
+          - paragraph [ref=f64e109]: Organisational Example
+          - paragraph [ref=f64e110]: A lens's thresholds determine which Assertions an interpretation attends to — selection boundaries over Fact Status and confidence values — without modifying them (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L310-L314). An organisational corpus may therefore hold evidence of many families side by side — observed, measured, testimonial, statistical, documentary, modelled, none collapsed into another (lattice/tests/descriptors/EX-P4.yaml#L8-L11) — while a lens weights which of them an interpretation prioritises, and the corpus itself remains unchanged.
+        - paragraph [ref=f64e111]:
+          - text: "Source:"
+          - link "lattice/design-concerns/lexicon/lens.md:30" [ref=f64e112] [cursor=pointer]:
+            - /url: ../evidence/src-493351fc4128b3892f1a.html#L30
+    - generic [ref=f64e113]:
+      - heading "Related Concepts" [level=2] [ref=f64e114]
+      - generic [ref=f64e115]:
+        - generic [ref=f64e116]: Draft
+        - paragraph [ref=f64e117]: Candidate associations carried verbatim from the drafted entry; not confirmed semantic edges
+        - blockquote [ref=f64e118]:
+          - paragraph [ref=f64e119]: Related Concepts
+          - paragraph [ref=f64e120]: "*Candidate associations — recorded as related/audience associations, not confirmed semantic edges (association_state: Candidate).*"
+          - list [ref=f64e121]:
+            - listitem [ref=f64e122]: perspective
+            - listitem [ref=f64e123]: understanding
+            - listitem [ref=f64e124]: conflict
+            - listitem [ref=f64e125]: resolution
+            - listitem [ref=f64e126]: knowledge
+        - paragraph [ref=f64e127]:
+          - text: "Source:"
+          - link "lattice/design-concerns/lexicon/lens.md:34" [ref=f64e128] [cursor=pointer]:
+            - /url: ../evidence/src-493351fc4128b3892f1a.html#L34
+    - generic [ref=f64e129]:
+      - heading "Diagram" [level=2] [ref=f64e130]
+      - generic [ref=f64e131]:
+        - generic [ref=f64e132]: Draft
+        - paragraph [ref=f64e133]: Candidate lexicon diagram derived only from the drafted entry; carries no canonical standing
+        - generic "Candidate diagram — Lens" [ref=f64e134]
+        - group [ref=f64e135]:
+          - generic "Diagram source (mermaid, verbatim from the lexicon entry)" [ref=f64e136] [cursor=pointer]
+        - paragraph [ref=f64e137]:
+          - text: "Source:"
+          - link "lattice/design-concerns/lexicon/lens.md:44" [ref=f64e138] [cursor=pointer]:
+            - /url: ../evidence/src-493351fc4128b3892f1a.html#L44
+    - generic [ref=f64e139]:
+      - heading "Evidence" [level=2] [ref=f64e140]
+      - generic [ref=f64e141]:
+        - generic [ref=f64e142]: Draft
+        - paragraph [ref=f64e143]: Recorded evidence citations carried verbatim from the drafted entry
+        - blockquote [ref=f64e144]:
+          - paragraph [ref=f64e145]: Evidence
+          - table [ref=f64e146]:
+            - rowgroup [ref=f64e147]:
+              - row [ref=f64e148]:
+                - columnheader "Claim" [ref=f64e149]
+                - columnheader "Source" [ref=f64e150]
+            - rowgroup [ref=f64e151]:
+              - row [ref=f64e152]:
+                - cell "Lens = how; the configured mechanism of understanding" [ref=f64e153]
+                - cell "chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L211-L219" [ref=f64e154]
+              - row [ref=f64e155]:
+                - cell "Registry Artefacts owning preference and interpretive context, never meaning or knowledge" [ref=f64e156]
+                - cell "chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L206-L208" [ref=f64e157]
+              - row [ref=f64e158]:
+                - cell "Thresholds select; they never modify" [ref=f64e159]
+                - cell "chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L310-L314" [ref=f64e160]
+              - row [ref=f64e161]:
+                - cell "Vocabulary references registry identities, never creates meaning" [ref=f64e162]
+                - cell "chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L327-L340" [ref=f64e163]
+              - row [ref=f64e164]:
+                - cell "Lenses may not extend or self-accept vocabulary" [ref=f64e165]
+                - cell "chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L341-L345" [ref=f64e166]
+              - row [ref=f64e167]:
+                - cell "A Lens does not create Knowledge; influences Understanding" [ref=f64e168]
+                - cell "chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/perspective-model.md#L133-L135" [ref=f64e169]
+              - row [ref=f64e170]:
+                - cell "Lenses do not become Assertions, Relationships or Engrams" [ref=f64e171]
+                - cell "chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/perspective-model.md#L3905-L3911" [ref=f64e172]
+              - row [ref=f64e173]:
+                - 'cell "Human example: ptolemaic vs modern divergence at CAN-1" [ref=f64e174]'
+                - cell "lattice/tests/descriptors/EX-SUN.yaml#L90-L96, L118-L125; chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md#L48" [ref=f64e175]
+        - paragraph [ref=f64e176]:
+          - text: "Source:"
+          - link "lattice/design-concerns/lexicon/lens.md:68" [ref=f64e177] [cursor=pointer]:
+            - /url: ../evidence/src-493351fc4128b3892f1a.html#L68
+    - generic [ref=f64e178]:
+      - heading "See Also" [level=2] [ref=f64e179]
+      - generic [ref=f64e180]:
+        - generic [ref=f64e181]: Draft
+        - paragraph [ref=f64e182]: Pointers of record carried verbatim from the drafted entry
+        - blockquote [ref=f64e183]:
+          - paragraph [ref=f64e184]: See Also
+          - list [ref=f64e185]:
+            - listitem [ref=f64e186]:
+              - text: ADR-0121 — Perspective and Lens Registry Model (
+              - code [ref=f64e187]: chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md
+              - text: )
+            - listitem [ref=f64e188]:
+              - text: F:4 Perspective Model (
+              - code [ref=f64e189]: chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/perspective-model.md
+              - text: )
+            - listitem [ref=f64e190]:
+              - text: EX-SUN — What Is The Sun? (
+              - code [ref=f64e191]: lattice/tests/descriptors/EX-SUN.yaml
+              - text: )
+            - listitem [ref=f64e192]:
+              - text: FA-Lens generated contract (
+              - code [ref=f64e193]: lattice/docs/contracts/generated/FA-LENS.md
+              - text: )
+        - paragraph [ref=f64e194]:
+          - text: "Source:"
+          - link "lattice/design-concerns/lexicon/lens.md:81" [ref=f64e195] [cursor=pointer]:
+            - /url: ../evidence/src-493351fc4128b3892f1a.html#L81
+    - generic [ref=f64e196]:
+      - heading "Exact source view" [level=2] [ref=f64e197]
+      - paragraph [ref=f64e198]: "Original source status: Draft. This is a source snapshot; historical statements do not override the controlling interview records."
+      - paragraph [ref=f64e199]:
+        - text: "SHA-256:"
+        - code [ref=f64e200]: e283e4c4ba9eb14622c5d19ecc3548e83c9d0a1eae23d60406fd7637e845dc7d
+      - paragraph [ref=f64e201]: Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.
+      - generic [ref=f64e202]:
+        - group "Source display mode" [ref=f64e203]:
+          - button "Preview" [pressed] [ref=f64e204] [cursor=pointer]
+          - button "Raw source" [ref=f64e205] [cursor=pointer]
+        - generic [ref=f64e206]:
+          - separator [ref=f64e207]
+          - paragraph [ref=f64e208]: "title: Lens"
+          - paragraph [ref=f64e209]: "category: lexicon"
+          - paragraph [ref=f64e210]: "concept: lens"
+          - paragraph [ref=f64e211]: "status: Draft"
+          - separator [ref=f64e212]
+          - paragraph [ref=f64e213]: Lens
+          - paragraph [ref=f64e214]: Definition
+          - paragraph [ref=f64e215]: "Lens = how — the configured mechanism of understanding (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L215). Lenses are canonical, versioned Registry Artefacts that own preference and interpretive context, never meaning and never knowledge (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L206-L208). Thresholds select and weight interpretation; they never modify: Fact and Confidence Thresholds are selection criteria over which Assertions an interpretation attends to, and neither ever modifies, assigns or demotes Fact Status, any confidence class, or Relationship Acceptance State (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L310-L314). Lens vocabulary is references to registry identities, never the creation of meaning: the Vocabulary field stores references to registry entry identities and does not embed semantics (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L327-L337). A Lens does not create Knowledge; a Lens influences Understanding (chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/perspective-model.md#L133-L135)."
+          - paragraph [ref=f64e216]: Why It Matters
+          - paragraph [ref=f64e217]: "Lenses are how interpretation is shaped without mutating what is known: within the boundary, lenses may prioritise, weight, filter, rank and suppress the *interpretation* of referenced types without altering the types themselves (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L338-L340). One Lens serves many Perspectives; lenses are reused across Perspectives without coupling — reuse creates no ownership, dependency or lifecycle coupling (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L234-L237). Lens chain execution with an eligibility set is a realised runtime capability, canonically supported by CAN-1 and CAN-9, with lens carriage in all journals and replay (chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md#L48)."
+          - paragraph [ref=f64e218]: What It Is Not
+          - list [ref=f64e219]:
+            - listitem [ref=f64e220]: "Not a Knowledge Artefact and not an Understanding: a Lens may be persisted, versioned, governed, shared and composed without becoming knowledge (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L223-L225)."
+            - listitem [ref=f64e221]: "Not an Assertion, Relationship or Engram: Lenses do not become knowledge artefacts of any class (chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/perspective-model.md#L3905-L3911)."
+            - listitem [ref=f64e222]: "Not a modifier: thresholds select; they never modify, assign or demote Fact Status, confidence or Relationship Acceptance State (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L310-L314)."
+            - listitem [ref=f64e223]: "Not a definer of meaning: a lens can never create, rename, redefine or approve a vocabulary entry — new types enter solely through the registry supplier pipeline with Governance acceptance (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L341-L345)."
+            - listitem [ref=f64e224]: "Not knowledge state: preference state on a lens has no epistemic authority and never appears as a field on Assertions, Relationships or Engrams (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L319-L322)."
+          - paragraph [ref=f64e225]: Human Example
+          - paragraph [ref=f64e226]: "In the Sun corpus, the ptolemaic-medieval interpretive model and modern astronomy are two interpretive mechanisms over the same recorded sky: the geocentric record asserts the Sun circles the Earth, the modern record asserts the Earth orbits the Sun; both are recorded side by side and no reconciliation is forced (lattice/tests/descriptors/EX-SUN.yaml#L90-L96, L118-L125). The lens-divergence demonstration of record is exactly this ptolemaic vs modern contrast at CAN-1 (chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md#L48)."
+          - paragraph [ref=f64e227]: Organisational Example
+          - paragraph [ref=f64e228]: A lens's thresholds determine which Assertions an interpretation attends to — selection boundaries over Fact Status and confidence values — without modifying them (chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L310-L314). An organisational corpus may therefore hold evidence of many families side by side — observed, measured, testimonial, statistical, documentary, modelled, none collapsed into another (lattice/tests/descriptors/EX-P4.yaml#L8-L11) — while a lens weights which of them an interpretation prioritises, and the corpus itself remains unchanged.
+          - paragraph [ref=f64e229]: Related Concepts
+          - paragraph [ref=f64e230]: "*Candidate associations — recorded as related/audience associations, not confirmed semantic edges (association_state: Candidate).*"
+          - list [ref=f64e231]:
+            - listitem [ref=f64e232]: perspective
+            - listitem [ref=f64e233]: understanding
+            - listitem [ref=f64e234]: conflict
+            - listitem [ref=f64e235]: resolution
+            - listitem [ref=f64e236]: knowledge
+          - paragraph [ref=f64e237]: Diagram
+          - paragraph [ref=f64e238]: "```mermaid"
+          - paragraph [ref=f64e239]: flowchart TD
+          - paragraph [ref=f64e240]: Lens["Lens"]:::self
+          - paragraph [ref=f64e241]: Perspective["Perspective"]:::concept
+          - paragraph [ref=f64e242]: Understanding["Understanding"]:::concept
+          - paragraph [ref=f64e243]: Conflict["Conflict"]:::concept
+          - paragraph [ref=f64e244]: Resolution["Resolution"]:::concept
+          - paragraph [ref=f64e245]: Knowledge["Knowledge"]:::concept
+          - paragraph [ref=f64e246]: Lens -.-> Perspective
+          - paragraph [ref=f64e247]: Lens -.-> Understanding
+          - paragraph [ref=f64e248]: Lens -.-> Conflict
+          - paragraph [ref=f64e249]: Lens -.-> Resolution
+          - paragraph [ref=f64e250]: Lens -.-> Knowledge
+          - paragraph [ref=f64e251]: classDef concept fill:#0e1a2b,stroke:#4fd1e0,color:#e6edf3
+          - paragraph [ref=f64e252]: classDef self fill:#0e1a2b,stroke:#8b7ff0,color:#e6edf3
+          - paragraph [ref=f64e253]: click Perspective href "../../concepts/perspective.html"
+          - paragraph [ref=f64e254]: click Understanding href "../../concepts/understanding.html"
+          - paragraph [ref=f64e255]: click Conflict href "../../concepts/conflict.html"
+          - paragraph [ref=f64e256]: click Resolution href "../../concepts/resolution.html"
+          - paragraph [ref=f64e257]: click Knowledge href "../../concepts/knowledge.html"
+          - paragraph [ref=f64e258]: "```"
+          - paragraph [ref=f64e259]: Evidence
+          - table [ref=f64e260]:
+            - rowgroup [ref=f64e261]:
+              - row [ref=f64e262]:
+                - columnheader "Claim" [ref=f64e263]
+                - columnheader "Source" [ref=f64e264]
+            - rowgroup [ref=f64e265]:
+              - row [ref=f64e266]:
+                - cell "Lens = how; the configured mechanism of understanding" [ref=f64e267]
+                - cell "chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L211-L219" [ref=f64e268]
+              - row [ref=f64e269]:
+                - cell "Registry Artefacts owning preference and interpretive context, never meaning or knowledge" [ref=f64e270]
+                - cell "chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L206-L208" [ref=f64e271]
+              - row [ref=f64e272]:
+                - cell "Thresholds select; they never modify" [ref=f64e273]
+                - cell "chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L310-L314" [ref=f64e274]
+              - row [ref=f64e275]:
+                - cell "Vocabulary references registry identities, never creates meaning" [ref=f64e276]
+                - cell "chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L327-L340" [ref=f64e277]
+              - row [ref=f64e278]:
+                - cell "Lenses may not extend or self-accept vocabulary" [ref=f64e279]
+                - cell "chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md#L341-L345" [ref=f64e280]
+              - row [ref=f64e281]:
+                - cell "A Lens does not create Knowledge; influences Understanding" [ref=f64e282]
+                - cell "chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/perspective-model.md#L133-L135" [ref=f64e283]
+              - row [ref=f64e284]:
+                - cell "Lenses do not become Assertions, Relationships or Engrams" [ref=f64e285]
+                - cell "chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/perspective-model.md#L3905-L3911" [ref=f64e286]
+              - row [ref=f64e287]:
+                - 'cell "Human example: ptolemaic vs modern divergence at CAN-1" [ref=f64e288]'
+                - cell "lattice/tests/descriptors/EX-SUN.yaml#L90-L96, L118-L125; chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md#L48" [ref=f64e289]
+          - paragraph [ref=f64e290]: See Also
+          - list [ref=f64e291]:
+            - listitem [ref=f64e292]:
+              - text: ADR-0121 — Perspective and Lens Registry Model (
+              - code [ref=f64e293]: chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md
+              - text: )
+            - listitem [ref=f64e294]:
+              - text: F:4 Perspective Model (
+              - code [ref=f64e295]: chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/perspective-model.md
+              - text: )
+            - listitem [ref=f64e296]:
+              - text: EX-SUN — What Is The Sun? (
+              - code [ref=f64e297]: lattice/tests/descriptors/EX-SUN.yaml
+              - text: )
+            - listitem [ref=f64e298]:
+              - text: FA-Lens generated contract (
+              - code [ref=f64e299]: lattice/docs/contracts/generated/FA-LENS.md
+              - text: )
+    - generic [ref=f64e300]:
+      - heading "Authority and provenance" [level=2] [ref=f64e301]
+      - generic [ref=f64e302]:
+        - term [ref=f64e303]: Ownership
+        - definition [ref=f64e304]: Unknown — no assignment established for this page
+        - term [ref=f64e305]: Stewardship
+        - definition [ref=f64e306]: Unknown — no assignment established for this page
+        - term [ref=f64e307]: Review ownership
+        - definition [ref=f64e308]: Unknown — no assignment established for this page
+        - term [ref=f64e309]: Approval authority
+        - definition [ref=f64e310]: Unknown — no assignment established for this page
+      - paragraph [ref=f64e311]: "Authority status: Unknown. Evidence strength: Unknown."
+      - paragraph [ref=f64e312]:
+        - link "lattice/design-concerns/lexicon/lens.md:1" [ref=f64e313] [cursor=pointer]:
+          - /url: ../evidence/src-493351fc4128b3892f1a.html#L1
+        - link "lattice/design-concerns/lexicon/lens.md:2" [ref=f64e314] [cursor=pointer]:
+          - /url: ../evidence/src-493351fc4128b3892f1a.html#L2
+        - link "lattice/design-concerns/lexicon/lens.md:10" [ref=f64e315] [cursor=pointer]:
+          - /url: ../evidence/src-493351fc4128b3892f1a.html#L10
+        - link "lattice/design-concerns/lexicon/lens.md:14" [ref=f64e316] [cursor=pointer]:
+          - /url: ../evidence/src-493351fc4128b3892f1a.html#L14
+        - link "lattice/design-concerns/lexicon/lens.md:18" [ref=f64e317] [cursor=pointer]:
+          - /url: ../evidence/src-493351fc4128b3892f1a.html#L18
+        - link "lattice/design-concerns/lexicon/lens.md:26" [ref=f64e318] [cursor=pointer]:
+          - /url: ../evidence/src-493351fc4128b3892f1a.html#L26
+        - link "lattice/design-concerns/lexicon/lens.md:30" [ref=f64e319] [cursor=pointer]:
+          - /url: ../evidence/src-493351fc4128b3892f1a.html#L30
+        - link "lattice/design-concerns/lexicon/lens.md:34" [ref=f64e320] [cursor=pointer]:
+          - /url: ../evidence/src-493351fc4128b3892f1a.html#L34
+        - link "lattice/design-concerns/lexicon/lens.md:44" [ref=f64e321] [cursor=pointer]:
+          - /url: ../evidence/src-493351fc4128b3892f1a.html#L44
+        - link "lattice/design-concerns/lexicon/lens.md:68" [ref=f64e322] [cursor=pointer]:
+          - /url: ../evidence/src-493351fc4128b3892f1a.html#L68
+        - link "lattice/design-concerns/lexicon/lens.md:81" [ref=f64e323] [cursor=pointer]:
+          - /url: ../evidence/src-493351fc4128b3892f1a.html#L81
+    - group [ref=f64e324]:
+      - generic "Page metadata" [ref=f64e325] [cursor=pointer]
+    - generic [ref=f64e326]:
+      - text: "Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 ·"
+      - link "Regeneration and validation" [ref=f64e327] [cursor=pointer]:
+        - /url: ../publication/index.html
+      - text: Not a semantic approval or production-readiness certification.

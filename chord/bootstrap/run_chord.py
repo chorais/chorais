@@ -500,7 +500,9 @@ def _to_persona_runtime_context(runtime_context: RuntimeContext) -> PersonaRunti
         max_depth = 32
 
     tool_denylist = governance.get("tool_denylist", [])
-    if not isinstance(tool_denylist, list):
+    # Authored Chord lists materialise as tuples; accept both so governance
+    # denylists are never silently dropped (WS1 Phase 4 SP-08B).
+    if not isinstance(tool_denylist, (list, tuple)):
         tool_denylist = []
 
     return PersonaRuntimeContext(
@@ -669,7 +671,19 @@ def run_chord_source(
     # A scena that declares provider "ollama" gains the ratified production
     # transport only when CHORAIS_OLLAMA_ENDPOINT is set.  Absent endpoint is a
     # loud failure: no provider substitution, no fabricated execution (FAT-2).
-    workspace_adapter: ProviderBackedWorkspaceAdapter | OllamaWorkspaceBridge
+    # ── A2 (WS-1 Phase 3): canonical plugin-invocation bridge ──────────────
+    # The workspace adapter is wrapped by the A2 plugin-invocation bridge,
+    # which routes canonically admitted plugin capabilities (I-11
+    # local-development policy) through the governed seam. With no admitted
+    # plugins the factory returns the inner adapter unchanged.
+    from chorais.runtime.plugin_invocation_bridge import (
+        PluginInvocationBridge,
+        create_plugin_invocation_bridge,
+    )
+
+    workspace_adapter: (
+        ProviderBackedWorkspaceAdapter | OllamaWorkspaceBridge | PluginInvocationBridge
+    )
     if "ollama" in runtime_context.provider_registry:
         endpoint = str(os.environ.get("CHORAIS_OLLAMA_ENDPOINT", "")).strip()
         if not endpoint:
@@ -679,12 +693,16 @@ def run_chord_source(
                 "(no provider substitution is permitted)",
                 filename=filename,
             )
-        workspace_adapter = OllamaWorkspaceBridge(
-            inner=ProviderBackedWorkspaceAdapter(),
-            endpoint=endpoint,
+        workspace_adapter = create_plugin_invocation_bridge(
+            inner=OllamaWorkspaceBridge(
+                inner=ProviderBackedWorkspaceAdapter(),
+                endpoint=endpoint,
+            )
         )
     else:
-        workspace_adapter = ProviderBackedWorkspaceAdapter()
+        workspace_adapter = create_plugin_invocation_bridge(
+            inner=ProviderBackedWorkspaceAdapter()
+        )
 
     try:
         persona_context = _to_persona_runtime_context(runtime_context)

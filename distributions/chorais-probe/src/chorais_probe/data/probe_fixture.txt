@@ -1,0 +1,5 @@
+CHORAIS SYSTEM PROBE FIXTURE
+fixture_id: probe-fixture-01
+This file is fixed packaged content. Its bytes are deterministic and the
+read_fixture operation returns them verbatim through an independent shell
+subprocess. Caller-controlled paths are never accepted.

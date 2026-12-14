@@ -1,0 +1,116 @@
+- generic [active] [ref=f101e1]:
+  - link "Skip to content" [ref=f101e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f101e3]:
+    - link "Fugue · the orchestration method" [ref=f101e4] [cursor=pointer]:
+      - /url: ../index.html
+      - generic [ref=f101e5]: Fugue
+      - generic [ref=f101e6]: · the orchestration method
+    - navigation "Main" [ref=f101e7]:
+      - list [ref=f101e8]:
+        - listitem [ref=f101e9]:
+          - link "The Method" [ref=f101e10] [cursor=pointer]:
+            - /url: ../the-method.html
+        - listitem [ref=f101e11]:
+          - link "Conversations" [ref=f101e12] [cursor=pointer]:
+            - /url: ../conversation-orchestration.html
+        - listitem [ref=f101e13]:
+          - link "Personas" [ref=f101e14] [cursor=pointer]:
+            - /url: ../personas.html
+        - listitem [ref=f101e15]:
+          - link "Skills Suite" [ref=f101e16] [cursor=pointer]:
+            - /url: ../skills-suite.html
+        - listitem [ref=f101e17]:
+          - link "Concepts" [ref=f101e18] [cursor=pointer]:
+            - /url: ../concepts.html
+        - listitem [ref=f101e19]:
+          - link "Two Stacks" [ref=f101e20] [cursor=pointer]:
+            - /url: ../two-stacks.html
+  - main [ref=f101e21]:
+    - generic [ref=f101e24]:
+      - paragraph [ref=f101e25]: Skills reference · lifecycle
+      - heading "fugue-reconcile" [level=1] [ref=f101e26]
+      - paragraph [ref=f101e27]: Verify declared work against recorded outputs and prepare closure evidence.
+    - generic [ref=f101e28]:
+      - generic [ref=f101e29]:
+        - paragraph [ref=f101e30]:
+          - link "← All skills" [ref=f101e31] [cursor=pointer]:
+            - /url: index.html
+        - blockquote [ref=f101e32]:
+          - paragraph [ref=f101e33]: "Reconcile an active tranche approaching closure: verify declared work against recorded programme outputs, disposition every DECOR and work item, route deferred items to recorded destinations, and produce a reconciliation report as closure evidence. Read-only rehearsal supported. Never closes or ratifies a tranche, never commits, and never touches other tranches' records."
+        - paragraph [ref=f101e34]:
+          - text: Verbatim description,
+          - code [ref=f101e35]: fugue/agents/fugue-reconcile/SKILL.md
+        - heading "The disposition taxonomy" [level=2] [ref=f101e36]
+        - paragraph [ref=f101e37]: "Every declared item lands in exactly one of five states:"
+        - table [ref=f101e38]:
+          - rowgroup [ref=f101e39]:
+            - row [ref=f101e40]:
+              - columnheader "State" [ref=f101e41]
+              - columnheader "Meaning" [ref=f101e42]
+              - columnheader "Resolution" [ref=f101e43]
+          - rowgroup [ref=f101e44]:
+            - row [ref=f101e45]:
+              - cell [ref=f101e46]:
+                - code [ref=f101e47]: RECORDED
+              - cell "Declared work has complete recorded outputs, including an acceptance or closure ruling" [ref=f101e48]
+              - cell [ref=f101e49]:
+                - text: None, cite evidence (
+                - code [ref=f101e50]: path + locator
+                - text: )
+            - row [ref=f101e51]:
+              - cell [ref=f101e52]:
+                - code [ref=f101e53]: PARTIAL-RECORDED
+              - cell "Some outputs recorded; a remainder is evidenced" [ref=f101e54]
+              - cell "Remainder queued for routing" [ref=f101e55]
+            - row [ref=f101e56]:
+              - cell [ref=f101e57]:
+                - code [ref=f101e58]: UNRECORDED
+              - cell "Declared, but no recorded outputs found" [ref=f101e59]
+              - 'cell "User dispositions: complete, route, or accept as risk" [ref=f101e60]'
+            - row [ref=f101e61]:
+              - cell [ref=f101e62]:
+                - code [ref=f101e63]: UNDECLARED
+              - cell "Recorded outputs exist that no declared item covers" [ref=f101e64]
+              - 'cell "Scope-drift review: adopt, descope, or escalate" [ref=f101e65]'
+            - row [ref=f101e66]:
+              - cell [ref=f101e67]:
+                - code [ref=f101e68]: DEFERRED
+              - cell "Formally routed out by a recorded ruling" [ref=f101e69]
+              - cell "Routing table, destination cited" [ref=f101e70]
+        - heading "The citation rule" [level=2] [ref=f101e71]
+        - paragraph [ref=f101e72]:
+          - text: Every disposition must cite
+          - code [ref=f101e73]: path + locator
+          - text: "or it is invalid. And the evidence standard is explicit: never upgrade"
+          - code [ref=f101e74]: UNRECORDED
+          - text: or
+          - code [ref=f101e75]: PARTIAL-RECORDED
+          - text: to
+          - code [ref=f101e76]: RECORDED
+          - text: without documentary acceptance evidence. Absence of evidence is not acceptance.
+        - paragraph [ref=f101e77]: The interview phase handles only queued items, and proposes defaults derived from evidence where possible. It never fabricates.
+        - heading "Authority and limits" [level=2] [ref=f101e78]
+        - list [ref=f101e79]:
+          - listitem [ref=f101e80]: "Never closes or ratifies a tranche: reconciliation prepares evidence, closure and ratification remain separate tech-lead decisions outside the suite"
+          - listitem [ref=f101e81]: Never commits, and never touches other tranches' records
+          - listitem [ref=f101e82]: "Read-only rehearsal supported: the same verification can be run dry before producing the real report"
+        - generic [ref=f101e83]:
+          - paragraph [ref=f101e84]:
+            - strong [ref=f101e85]: Recorded sources
+          - paragraph [ref=f101e86]:
+            - code [ref=f101e87]: fugue/agents/fugue-reconcile/SKILL.md
+            - text: ·
+            - code [ref=f101e88]: fugue/contracts/reconciled-decor-contract.md
+      - navigation "Skill pages" [ref=f101e89]:
+        - link "← fugue-tranche-open" [ref=f101e90] [cursor=pointer]:
+          - /url: fugue-tranche-open.html
+        - link "fugue-tranche-closure →" [ref=f101e91] [cursor=pointer]:
+          - /url: fugue-tranche-closure.html
+  - contentinfo [ref=f101e92]:
+    - generic [ref=f101e93]:
+      - paragraph [ref=f101e94]: Fugue · hand-built static reading room. Part of the chorais.dev documentation family.
+      - paragraph [ref=f101e95]:
+        - text: All published material is
+        - strong [ref=f101e96]: draft (PRE-RC, pending review)
+        - text: unless marked otherwise.

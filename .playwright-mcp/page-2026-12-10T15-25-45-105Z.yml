@@ -1,0 +1,628 @@
+- generic [active] [ref=f50e1]:
+  - link "Skip to content" [ref=f50e2] [cursor=pointer]:
+    - /url: "#main"
+  - complementary [ref=f50e3]:
+    - link "Lattice Evidence-aware documentation" [ref=f50e4] [cursor=pointer]:
+      - /url: ../../index.html
+      - img "Lattice" [ref=f50e5]
+      - generic [ref=f50e6]: Evidence-aware documentation
+    - navigation "Main navigation" [ref=f50e7]:
+      - list [ref=f50e8]:
+        - listitem [ref=f50e9]:
+          - link "Docs Home" [ref=f50e10] [cursor=pointer]:
+            - /url: ../index.html
+        - listitem [ref=f50e11]:
+          - link "Architecture" [ref=f50e12] [cursor=pointer]:
+            - /url: ../architecture/index.html
+        - listitem [ref=f50e13]:
+          - link "Concepts" [ref=f50e14] [cursor=pointer]:
+            - /url: index.html
+        - listitem [ref=f50e15]:
+          - link "Lexicon" [ref=f50e16] [cursor=pointer]:
+            - /url: ../lexicon/index.html
+        - listitem [ref=f50e17]:
+          - link "Interview Programme" [ref=f50e18] [cursor=pointer]:
+            - /url: ../interviews/index.html
+        - listitem [ref=f50e19]:
+          - link "Authority & Governance" [ref=f50e20] [cursor=pointer]:
+            - /url: ../governance/index.html
+        - listitem [ref=f50e21]:
+          - link "Open Questions" [ref=f50e22] [cursor=pointer]:
+            - /url: ../questions/index.html
+        - listitem [ref=f50e23]:
+          - link "Examples & Narratives" [ref=f50e24] [cursor=pointer]:
+            - /url: ../examples/index.html
+        - listitem [ref=f50e25]:
+          - link "ADR & Evidence Explorer" [ref=f50e26] [cursor=pointer]:
+            - /url: ../evidence/index.html
+    - paragraph [ref=f50e27]:
+      - link "Publication model & regeneration" [ref=f50e28] [cursor=pointer]:
+        - /url: ../publication/index.html
+    - paragraph [ref=f50e29]: V1 · Documentation reflects source state. It does not determine it.
+  - main [ref=f50e30]:
+    - generic [ref=f50e31]:
+      - generic [ref=f50e32]: Explore the documentation
+      - searchbox "Explore the documentation" [ref=f50e33]
+      - generic [ref=f50e34]: Publication status
+      - combobox "Publication status" [ref=f50e35]:
+        - option "All states" [selected]
+        - option "Ratified"
+        - option "Working Position"
+        - option "Draft"
+        - option "Held"
+        - option "Missing Evidence"
+        - option "Unknown"
+    - generic [ref=f50e36]:
+      - paragraph [ref=f50e37]: concept · Active
+      - heading "Assertion" [level=1] [ref=f50e38]
+      - generic [ref=f50e39]: Draft
+      - generic [ref=f50e40]: "Implementation: Implemented"
+      - paragraph [ref=f50e41]:
+        - text: "Interview / artefact lifecycle:"
+        - strong [ref=f50e42]: Active
+    - complementary [ref=f50e43]: Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.
+    - complementary [ref=f50e44]:
+      - strong [ref=f50e45]: "Candidate lexicon entry drafted:"
+      - link "Assertion" [ref=f50e46] [cursor=pointer]:
+        - /url: ../lexicon/assertion.html
+      - text: — Draft, pending authority disposition.
+    - generic [ref=f50e47]:
+      - heading "Meaning" [level=2] [ref=f50e48]
+      - generic [ref=f50e49]:
+        - generic [ref=f50e50]: Draft
+        - paragraph [ref=f50e51]: Discovery-recorded description; scoped and not a canonical lexicon promotion
+        - blockquote [ref=f50e52]:
+          - paragraph [ref=f50e53]: "A Knowledge Assertion is the smallest authoritative unit of Knowledge stored within Lattice: a single concern expressed as a subject-verb-object statement."
+        - paragraph [ref=f50e54]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/0/definition" [ref=f50e55] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f50e56]:
+      - heading "Why It Matters" [level=2] [ref=f50e57]
+      - generic [ref=f50e58]:
+        - generic [ref=f50e59]: Draft
+        - paragraph [ref=f50e60]: Recorded scope and boundary
+        - blockquote [ref=f50e61]:
+          - paragraph [ref=f50e62]: Atomic; canonical; not an Engram, Relationship or interpretation. Typed path enforces canonical ULIDs; raw provider admission is a separate surface.
+        - paragraph [ref=f50e63]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/0/boundary" [ref=f50e64] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f50e65]:
+      - heading "Diagram" [level=2] [ref=f50e66]
+      - generic [ref=f50e67]:
+        - generic [ref=f50e68]: Draft
+        - paragraph [ref=f50e69]: Candidate lexicon diagram derived from the drafted lexicon entry; carries no canonical standing
+        - generic "Candidate diagram — Assertion" [ref=f50e70]
+        - group [ref=f50e71]:
+          - generic "Diagram source (mermaid, verbatim from the lexicon entry)" [ref=f50e72] [cursor=pointer]
+        - paragraph [ref=f50e73]:
+          - text: "Source:"
+          - link "lattice/design-concerns/lexicon/assertion.md:48" [ref=f50e74] [cursor=pointer]:
+            - /url: ../evidence/src-18e5338bc599b99c617e.html#L48
+    - generic [ref=f50e75]:
+      - heading "Implementation of record" [level=2] [ref=f50e76]
+      - generic [ref=f50e77]:
+        - generic [ref=f50e78]: Draft
+        - paragraph [ref=f50e79]: Recorded implementation state of record; the cited code paths were verified to exist at discovery
+        - blockquote [ref=f50e80]:
+          - table [ref=f50e81]:
+            - rowgroup [ref=f50e82]:
+              - row [ref=f50e83]:
+                - cell "assertion" [ref=f50e84]
+                - cell [ref=f50e85]:
+                  - code [ref=f50e86]: internal/assertion
+                  - text: (187 files, 118 test files match the surface)
+        - paragraph [ref=f50e87]:
+          - text: "Source:"
+          - link "lattice/docs/contracts/implementation-register.md:62" [ref=f50e88] [cursor=pointer]:
+            - /url: ../evidence/src-e938ca115c21f614061e.html#L62
+    - generic [ref=f50e89]:
+      - heading "Related Concepts" [level=2] [ref=f50e90]
+      - generic [ref=f50e91]:
+        - generic [ref=f50e92]: Draft
+        - paragraph [ref=f50e93]: Candidate navigation associations, not confirmed semantic edges
+        - blockquote [ref=f50e94]:
+          - list [ref=f50e95]:
+            - listitem [ref=f50e96]:
+              - paragraph [ref=f50e97]: knowledge
+            - listitem [ref=f50e98]:
+              - paragraph [ref=f50e99]: evidence
+            - listitem [ref=f50e100]:
+              - paragraph [ref=f50e101]: confidence
+            - listitem [ref=f50e102]:
+              - paragraph [ref=f50e103]: fact-status
+            - listitem [ref=f50e104]:
+              - paragraph [ref=f50e105]: perspective
+            - listitem [ref=f50e106]:
+              - paragraph [ref=f50e107]: provenance
+            - listitem [ref=f50e108]:
+              - paragraph [ref=f50e109]: relationship
+        - paragraph [ref=f50e110]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/0/related" [ref=f50e111] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f50e112]:
+      - heading "Related Patterns" [level=2] [ref=f50e113]
+      - generic [ref=f50e114]:
+        - generic [ref=f50e115]: Draft
+        - paragraph [ref=f50e116]: Derived from recorded pattern associations; candidate navigation, not confirmed semantic edges — pattern-one-assertion-many-interpretations
+        - blockquote [ref=f50e117]:
+          - list [ref=f50e118]:
+            - listitem [ref=f50e119]:
+              - paragraph [ref=f50e120]: assertion
+            - listitem [ref=f50e121]:
+              - paragraph [ref=f50e122]: perspective
+            - listitem [ref=f50e123]:
+              - paragraph [ref=f50e124]: confidence
+            - listitem [ref=f50e125]:
+              - paragraph [ref=f50e126]: knowledge
+        - paragraph [ref=f50e127]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/docs-discover-07/discovered-patterns.json /patterns/11/related" [ref=f50e128] [cursor=pointer]:
+            - /url: ../evidence/src-d33b01eb1ef8b5ec73ce.html
+      - generic [ref=f50e129]:
+        - generic [ref=f50e130]: Draft
+        - paragraph [ref=f50e131]: Derived from recorded pattern associations; candidate navigation, not confirmed semantic edges — pattern-reference-never-embed
+        - blockquote [ref=f50e132]:
+          - list [ref=f50e133]:
+            - listitem [ref=f50e134]:
+              - paragraph [ref=f50e135]: assertion
+            - listitem [ref=f50e136]:
+              - paragraph [ref=f50e137]: relationship
+            - listitem [ref=f50e138]:
+              - paragraph [ref=f50e139]: engram
+            - listitem [ref=f50e140]:
+              - paragraph [ref=f50e141]: understanding-artefact
+            - listitem [ref=f50e142]:
+              - paragraph [ref=f50e143]: identity
+        - paragraph [ref=f50e144]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/docs-discover-07/discovered-patterns.json /patterns/12/related" [ref=f50e145] [cursor=pointer]:
+            - /url: ../evidence/src-d33b01eb1ef8b5ec73ce.html
+      - generic [ref=f50e146]:
+        - generic [ref=f50e147]: Draft
+        - paragraph [ref=f50e148]: Derived from recorded pattern associations; candidate navigation, not confirmed semantic edges — pattern-contract-admission-round-trip
+        - blockquote [ref=f50e149]:
+          - list [ref=f50e150]:
+            - listitem [ref=f50e151]:
+              - paragraph [ref=f50e152]: canonical-contract-register
+            - listitem [ref=f50e153]:
+              - paragraph [ref=f50e154]: identity
+            - listitem [ref=f50e155]:
+              - paragraph [ref=f50e156]: assertion
+            - listitem [ref=f50e157]:
+              - paragraph [ref=f50e158]: understanding-artefact
+            - listitem [ref=f50e159]:
+              - paragraph [ref=f50e160]: provenance
+        - paragraph [ref=f50e161]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/docs-discover-07/discovered-patterns.json /patterns/13/related" [ref=f50e162] [cursor=pointer]:
+            - /url: ../evidence/src-d33b01eb1ef8b5ec73ce.html
+      - generic [ref=f50e163]:
+        - generic [ref=f50e164]: Draft
+        - paragraph [ref=f50e165]: Derived from recorded pattern associations; candidate navigation, not confirmed semantic edges — pattern-immutable-supersession
+        - blockquote [ref=f50e166]:
+          - list [ref=f50e167]:
+            - listitem [ref=f50e168]:
+              - paragraph [ref=f50e169]: assertion
+            - listitem [ref=f50e170]:
+              - paragraph [ref=f50e171]: identity
+            - listitem [ref=f50e172]:
+              - paragraph [ref=f50e173]: provenance
+            - listitem [ref=f50e174]:
+              - paragraph [ref=f50e175]: understanding-artefact
+        - paragraph [ref=f50e176]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/docs-discover-07/discovered-patterns.json /patterns/16/related" [ref=f50e177] [cursor=pointer]:
+            - /url: ../evidence/src-d33b01eb1ef8b5ec73ce.html
+    - generic [ref=f50e178]:
+      - heading "Related Journeys" [level=2] [ref=f50e179]
+      - generic [ref=f50e180]:
+        - generic [ref=f50e181]: Draft
+        - paragraph [ref=f50e182]: Derived from recorded journey associations; candidate navigation, not confirmed semantic edges — journey-assertion-persistence
+        - blockquote [ref=f50e183]:
+          - list [ref=f50e184]:
+            - listitem [ref=f50e185]:
+              - paragraph [ref=f50e186]: assertion
+            - listitem [ref=f50e187]:
+              - paragraph [ref=f50e188]: identity
+            - listitem [ref=f50e189]:
+              - paragraph [ref=f50e190]: canonical-contract-register
+            - listitem [ref=f50e191]:
+              - paragraph [ref=f50e192]: provenance
+            - listitem [ref=f50e193]:
+              - paragraph [ref=f50e194]: evidence
+            - listitem [ref=f50e195]:
+              - paragraph [ref=f50e196]: pattern-contract-admission-round-trip
+            - listitem [ref=f50e197]:
+              - paragraph [ref=f50e198]: pattern-immutable-supersession
+            - listitem [ref=f50e199]:
+              - paragraph [ref=f50e200]: pattern-fail-closed-explicit-degradation
+            - listitem [ref=f50e201]:
+              - paragraph [ref=f50e202]: reference-assertion-path
+        - paragraph [ref=f50e203]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/docs-discover-07/discovered-journeys.json /journeys/6/related" [ref=f50e204] [cursor=pointer]:
+            - /url: ../evidence/src-1e39a01f1a9d6bd65f05.html
+    - generic [ref=f50e205]:
+      - heading "Open Questions" [level=2] [ref=f50e206]
+      - generic [ref=f50e207]:
+        - generic [ref=f50e208]: Draft
+        - paragraph [ref=f50e209]: Recorded definition status; not a new semantic determination
+        - blockquote [ref=f50e210]:
+          - paragraph [ref=f50e211]: Found
+        - paragraph [ref=f50e212]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/0/definition_status" [ref=f50e213] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+      - generic [ref=f50e214]:
+        - generic [ref=f50e215]: Draft
+        - paragraph [ref=f50e216]: Recorded lexicon standing
+        - blockquote [ref=f50e217]:
+          - paragraph [ref=f50e218]: Missing
+        - paragraph [ref=f50e219]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/0/lexicon_entry_state" [ref=f50e220] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f50e221]:
+      - heading "Evidence Gaps" [level=2] [ref=f50e222]
+      - generic [ref=f50e223]:
+        - generic [ref=f50e224]: Missing Evidence
+        - paragraph [ref=f50e225]: Recorded missing material
+        - blockquote [ref=f50e226]:
+          - list [ref=f50e227]:
+            - listitem [ref=f50e228]:
+              - paragraph [ref=f50e229]: canonical lexicon entry
+            - listitem [ref=f50e230]:
+              - paragraph [ref=f50e231]: canonical diagram
+            - listitem [ref=f50e232]:
+              - paragraph [ref=f50e233]: human and organisational example pair
+        - paragraph [ref=f50e234]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/0/missing_material" [ref=f50e235] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f50e236]:
+      - heading "Evidence Gap Closures (candidate)" [level=2] [ref=f50e237]
+      - generic [ref=f50e238]:
+        - generic [ref=f50e239]: Draft
+        - paragraph [ref=f50e240]: Candidate closure register for the recorded missing material; authority disposition pending
+        - blockquote [ref=f50e241]:
+          - table [ref=f50e242]:
+            - rowgroup [ref=f50e243]:
+              - row [ref=f50e244]:
+                - columnheader "Recorded missing material" [ref=f50e245]
+                - columnheader "Closure state" [ref=f50e246]
+                - columnheader "Closure evidence" [ref=f50e247]
+                - columnheader "Sources" [ref=f50e248]
+            - rowgroup [ref=f50e249]:
+              - row [ref=f50e250]:
+                - cell "canonical lexicon entry" [ref=f50e251]
+                - cell "ClosedCandidate" [ref=f50e252]
+                - cell "Lexicon entry drafted with ADR-0116 D-1/D-2/D-6 definition, boundaries, Why-It-Matters and Evidence table; definition_state was already Found, so the entry seeds from the recorded definition without invention." [ref=f50e253]
+                - cell "lattice/design-concerns/lexicon/assertion.md" [ref=f50e254]
+              - row [ref=f50e255]:
+                - cell "canonical diagram" [ref=f50e256]
+                - cell "ClosedCandidate" [ref=f50e257]
+                - 'cell "Mermaid flowchart drafted inside the lexicon entry: Assertion plus six recorded related concepts, dashed candidate edges only, no promoted semantic edges." [ref=f50e258]'
+                - cell "lattice/design-concerns/lexicon/assertion.md" [ref=f50e259]
+              - row [ref=f50e260]:
+                - cell "human and organisational example pair" [ref=f50e261]
+                - cell "ClosedCandidate" [ref=f50e262]
+                - cell "Human example drawn from EX-SUN (Ra belief vs modern-astronomy assertions preserved side by side, cited to descriptor lines); organisational example from the \"Project Atlas is governed by ADR-0114\" atomicity ruling. Both cited in the entry." [ref=f50e263]
+                - cell "lattice/design-concerns/lexicon/assertion.md" [ref=f50e264]
+        - paragraph [ref=f50e265]:
+          - text: "Source:"
+          - link "lattice/design-concerns/gap-evidence/assertion.md:9" [ref=f50e266] [cursor=pointer]:
+            - /url: ../evidence/src-a5c2e673a7a68b49e6f1.html#L9
+    - generic [ref=f50e267]:
+      - heading "Lexicon Entry (candidate draft)" [level=2] [ref=f50e268]
+      - generic [ref=f50e269]:
+        - generic [ref=f50e270]: Draft
+        - paragraph [ref=f50e271]: Drafted candidate lexicon definition; not a canonical lexicon promotion; authority disposition pending
+        - blockquote [ref=f50e272]:
+          - paragraph [ref=f50e273]: Definition
+          - paragraph [ref=f50e274]: "A Knowledge Assertion is the smallest authoritative unit of Knowledge stored within Lattice: a single concern expressed as a subject-verb-object statement (chorais/docs/adr/ADR-0116-knowledge-assertion-model.md#L14-L16). Assertions are atomic — one Assertion represents one knowledge concern, and concerns are never bundled into compound assertions (chorais/docs/adr/ADR-0116-knowledge-assertion-model.md#L18-L20). Assertions are canonical: they exist once, and Perspectives do not duplicate them — the ratified model is One Assertion, Many Interpretations (chorais/docs/adr/ADR-0116-knowledge-assertion-model.md#L171-L176). A single Assertion is valid Knowledge, and Knowledge is not dependent upon Relationships (chorais/docs/adr/ADR-0116-knowledge-assertion-model.md#L164-L165). An Assertion is not a Relationship, a Fact, an Engram, a Perspective or Lens, a Collection, or Understanding (chorais/docs/adr/ADR-0116-knowledge-assertion-model.md#L280-L303). The typed persistence path enforces canonical ULID identity; raw provider admission is a separate surface (lattice/docs/assertion-path.md#L25)."
+        - paragraph [ref=f50e275]:
+          - text: "Source:"
+          - link "lattice/design-concerns/lexicon/assertion.md:10" [ref=f50e276] [cursor=pointer]:
+            - /url: ../evidence/src-18e5338bc599b99c617e.html#L10
+    - generic [ref=f50e277]:
+      - heading "Examples" [level=2] [ref=f50e278]
+      - generic [ref=f50e279]:
+        - generic [ref=f50e280]: Draft
+        - paragraph [ref=f50e281]: Recorded corpus-example associations of record (LRV canonical-support rule); candidate navigation, not canonical example promotion
+        - blockquote [ref=f50e282]:
+          - list [ref=f50e283]:
+            - listitem [ref=f50e284]:
+              - generic [ref=f50e285]:
+                - term [ref=f50e286]: example
+                - definition [ref=f50e287]:
+                  - paragraph [ref=f50e288]: EX-L1 (CAN-7; assertion asrt-lrv-dec-1); EX-L2 (CAN-8)
+                - term [ref=f50e289]: canonical id
+                - definition [ref=f50e290]:
+                  - paragraph [ref=f50e291]: CAN-7, CAN-8
+                - term [ref=f50e292]: relationship
+                - definition [ref=f50e293]:
+                  - paragraph [ref=f50e294]: primary subject of its accepted estate
+                - term [ref=f50e295]: basis
+                - definition [ref=f50e296]:
+                  - paragraph [ref=f50e297]: A13 canonical support names CAN-7 assertion asrt-lrv-dec-1; B6 proposal/candidate construction explicit at CAN-8 ("conditions, never records" — verified); every corpus run admits assertions through the certified pipeline.
+                - term [ref=f50e298]: sources
+                - definition [ref=f50e299]:
+                  - list [ref=f50e300]:
+                    - listitem [ref=f50e301]:
+                      - paragraph [ref=f50e302]: ../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md#L32
+                    - listitem [ref=f50e303]:
+                      - paragraph [ref=f50e304]: ../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md#L50
+                    - listitem [ref=f50e305]:
+                      - paragraph [ref=f50e306]: ../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md#L225
+                    - listitem [ref=f50e307]:
+                      - paragraph [ref=f50e308]: tests/descriptors/EX-L1.yaml#L5
+        - paragraph [ref=f50e309]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/0/example_evidence" [ref=f50e310] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f50e311]:
+      - heading "Latest discovery qualification" [level=2] [ref=f50e312]
+      - generic [ref=f50e313]:
+        - generic [ref=f50e314]: Draft
+        - paragraph [ref=f50e315]: Discovery refresh; does not approve the candidate
+        - blockquote [ref=f50e316]:
+          - generic [ref=f50e317]:
+            - term [ref=f50e318]: id
+            - definition [ref=f50e319]:
+              - paragraph [ref=f50e320]: assertion
+            - term [ref=f50e321]: title
+            - definition [ref=f50e322]:
+              - paragraph [ref=f50e323]: Assertion
+            - term [ref=f50e324]: type
+            - definition [ref=f50e325]:
+              - paragraph [ref=f50e326]: Concept
+            - term [ref=f50e327]: status
+            - definition [ref=f50e328]:
+              - paragraph [ref=f50e329]: Recorded
+            - term [ref=f50e330]: found
+            - definition [ref=f50e331]:
+              - paragraph [ref=f50e332]: Found
+            - term [ref=f50e333]: definition status
+            - definition [ref=f50e334]:
+              - paragraph [ref=f50e335]: Found
+            - term [ref=f50e336]: definition
+            - definition [ref=f50e337]:
+              - paragraph [ref=f50e338]: "A Knowledge Assertion is the smallest authoritative unit of Knowledge stored within Lattice: a single concern expressed as a subject-verb-object statement."
+            - term [ref=f50e339]: boundary
+            - definition [ref=f50e340]:
+              - paragraph [ref=f50e341]: Atomic; canonical; not an Engram, Relationship or interpretation. Typed path enforces canonical ULIDs; raw provider admission is a separate surface.
+            - term [ref=f50e342]: audience
+            - definition [ref=f50e343]:
+              - list [ref=f50e344]:
+                - listitem [ref=f50e345]:
+                  - paragraph [ref=f50e346]: audience-engineer
+                - listitem [ref=f50e347]:
+                  - paragraph [ref=f50e348]: audience-architect
+                - listitem [ref=f50e349]:
+                  - paragraph [ref=f50e350]: audience-governance
+            - term [ref=f50e351]: related
+            - definition [ref=f50e352]:
+              - list [ref=f50e353]:
+                - listitem [ref=f50e354]:
+                  - paragraph [ref=f50e355]: knowledge
+                - listitem [ref=f50e356]:
+                  - paragraph [ref=f50e357]: evidence
+                - listitem [ref=f50e358]:
+                  - paragraph [ref=f50e359]: confidence
+                - listitem [ref=f50e360]:
+                  - paragraph [ref=f50e361]: fact-status
+                - listitem [ref=f50e362]:
+                  - paragraph [ref=f50e363]: perspective
+                - listitem [ref=f50e364]:
+                  - paragraph [ref=f50e365]: provenance
+                - listitem [ref=f50e366]:
+                  - paragraph [ref=f50e367]: relationship
+            - term [ref=f50e368]: sources
+            - definition [ref=f50e369]:
+              - list [ref=f50e370]:
+                - listitem [ref=f50e371]:
+                  - paragraph [ref=f50e372]: ../chorais/docs/adr/ADR-0116-knowledge-assertion-model.md#L151
+                - listitem [ref=f50e373]:
+                  - paragraph [ref=f50e374]: docs/assertion-path.md#L9
+                - listitem [ref=f50e375]:
+                  - paragraph [ref=f50e376]: contracts/families/fa-knowledge.yaml#L33
+            - term [ref=f50e377]: canonical id
+            - definition [ref=f50e378]:
+              - paragraph [ref=f50e379]: concept:assertion
+            - term [ref=f50e380]: association state
+            - definition [ref=f50e381]:
+              - paragraph [ref=f50e382]: Candidate
+            - term [ref=f50e383]: association boundary
+            - definition [ref=f50e384]:
+              - paragraph [ref=f50e385]: Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.
+            - term [ref=f50e386]: protection
+            - definition [ref=f50e387]:
+              - paragraph [ref=f50e388]: protected
+            - term [ref=f50e389]: protection state
+            - definition [ref=f50e390]:
+              - paragraph [ref=f50e391]: Found
+            - term [ref=f50e392]: lexicon entry state
+            - definition [ref=f50e393]:
+              - paragraph [ref=f50e394]: Missing
+            - term [ref=f50e395]: definition state
+            - definition [ref=f50e396]:
+              - paragraph [ref=f50e397]: Found
+            - term [ref=f50e398]: meaning state
+            - definition [ref=f50e399]:
+              - paragraph [ref=f50e400]: Found within stated scope
+            - term [ref=f50e401]: missing material
+            - definition [ref=f50e402]:
+              - list [ref=f50e403]:
+                - listitem [ref=f50e404]:
+                  - paragraph [ref=f50e405]: canonical lexicon entry
+                - listitem [ref=f50e406]:
+                  - paragraph [ref=f50e407]: canonical diagram
+                - listitem [ref=f50e408]:
+                  - paragraph [ref=f50e409]: human and organisational example pair
+            - term [ref=f50e410]: example evidence
+            - definition [ref=f50e411]:
+              - list [ref=f50e412]:
+                - listitem [ref=f50e413]:
+                  - generic [ref=f50e414]:
+                    - term [ref=f50e415]: example
+                    - definition [ref=f50e416]:
+                      - paragraph [ref=f50e417]: EX-L1 (CAN-7; assertion asrt-lrv-dec-1); EX-L2 (CAN-8)
+                    - term [ref=f50e418]: canonical id
+                    - definition [ref=f50e419]:
+                      - paragraph [ref=f50e420]: CAN-7, CAN-8
+                    - term [ref=f50e421]: relationship
+                    - definition [ref=f50e422]:
+                      - paragraph [ref=f50e423]: primary subject of its accepted estate
+                    - term [ref=f50e424]: basis
+                    - definition [ref=f50e425]:
+                      - paragraph [ref=f50e426]: A13 canonical support names CAN-7 assertion asrt-lrv-dec-1; B6 proposal/candidate construction explicit at CAN-8 ("conditions, never records" — verified); every corpus run admits assertions through the certified pipeline.
+                    - term [ref=f50e427]: sources
+                    - definition [ref=f50e428]:
+                      - list [ref=f50e429]:
+                        - listitem [ref=f50e430]:
+                          - paragraph [ref=f50e431]: ../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md#L32
+                        - listitem [ref=f50e432]:
+                          - paragraph [ref=f50e433]: ../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md#L50
+                        - listitem [ref=f50e434]:
+                          - paragraph [ref=f50e435]: ../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md#L225
+                        - listitem [ref=f50e436]:
+                          - paragraph [ref=f50e437]: tests/descriptors/EX-L1.yaml#L5
+        - paragraph [ref=f50e438]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/docs-discover-07/discovered-concepts.json /concepts/0" [ref=f50e439] [cursor=pointer]:
+            - /url: ../evidence/src-14d4dab2437096eb9a63.html
+    - generic [ref=f50e440]:
+      - heading "Recorded relationship evidence" [level=2] [ref=f50e441]
+      - paragraph [ref=f50e442]: Draft documentation mappings, not semantic ratification.
+      - article [ref=f50e443]:
+        - link "evidence" [ref=f50e444] [cursor=pointer]:
+          - /url: evidence.html
+        - strong [ref=f50e445]: supports
+        - link "assertion" [ref=f50e446] [cursor=pointer]:
+          - /url: assertion.html
+        - paragraph [ref=f50e447]: An Assertion may support another while remaining Knowledge.
+        - paragraph [ref=f50e448]: "Recorded scope: Explicit source assertion; discovery evidence only, not a generated graph edge."
+        - paragraph [ref=f50e449]: "Discovery confidence: high; not a ratification."
+        - paragraph [ref=f50e450]:
+          - link "lattice/design-concerns/generated/discovered-concepts.json /relationship_evidence/0" [ref=f50e451] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+      - article [ref=f50e452]:
+        - link "assertion" [ref=f50e453] [cursor=pointer]:
+          - /url: assertion.html
+        - strong [ref=f50e454]: related_to
+        - link "perspective" [ref=f50e455] [cursor=pointer]:
+          - /url: perspective.html
+        - paragraph [ref=f50e456]: One Assertion, Many Interpretations; no duplicated canonical Assertion.
+        - paragraph [ref=f50e457]: "Recorded scope: Explicit source assertion; discovery evidence only, not a generated graph edge."
+        - paragraph [ref=f50e458]: "Discovery confidence: high; not a ratification."
+        - paragraph [ref=f50e459]:
+          - link "lattice/design-concerns/generated/discovered-concepts.json /relationship_evidence/1" [ref=f50e460] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+      - article [ref=f50e461]:
+        - link "tension" [ref=f50e462] [cursor=pointer]:
+          - /url: tension.html
+        - strong [ref=f50e463]: related_to
+        - link "assertion" [ref=f50e464] [cursor=pointer]:
+          - /url: assertion.html
+        - paragraph [ref=f50e465]: "Bearing object of record (TEN-R105 tension-bearing set): assertions bear tension."
+        - paragraph [ref=f50e466]: "Recorded scope: Draft tension-bearing attribution of record (TEN-R105); candidate graph edge, not canonical ratification"
+        - paragraph [ref=f50e467]: "Discovery confidence: medium; not a ratification."
+        - paragraph [ref=f50e468]:
+          - link "lattice/design-concerns/generated/discovered-concepts.json /relationship_evidence/11" [ref=f50e469] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f50e470]:
+      - heading "Evidence Gaps and Unknowns" [level=2] [ref=f50e471]
+      - paragraph [ref=f50e472]: Source-record uncertainty units; context mentions and historical snapshots are not automatically current open investigations.
+      - article [ref=f50e473]:
+        - paragraph [ref=f50e474]:
+          - strong [ref=f50e475]: Uncertainty context reference; not automatically an open issue
+          - text: · Source snapshot / historical or derived context; not a new active investigation
+        - blockquote [ref=f50e476]: Missing
+        - paragraph [ref=f50e477]:
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/0/lexicon_entry_state" [ref=f50e478] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+      - article [ref=f50e479]:
+        - paragraph [ref=f50e480]:
+          - strong [ref=f50e481]: Recorded gap/unknown field
+          - text: · Source snapshot / historical or derived context; not a new active investigation
+        - blockquote [ref=f50e482]: canonical lexicon entry
+        - paragraph [ref=f50e483]:
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/0/missing_material/0" [ref=f50e484] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+      - article [ref=f50e485]:
+        - paragraph [ref=f50e486]:
+          - strong [ref=f50e487]: Recorded gap/unknown field
+          - text: · Source snapshot / historical or derived context; not a new active investigation
+        - blockquote [ref=f50e488]: canonical diagram
+        - paragraph [ref=f50e489]:
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/0/missing_material/1" [ref=f50e490] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+      - article [ref=f50e491]:
+        - paragraph [ref=f50e492]:
+          - strong [ref=f50e493]: Recorded gap/unknown field
+          - text: · Source snapshot / historical or derived context; not a new active investigation
+        - blockquote [ref=f50e494]: human and organisational example pair
+        - paragraph [ref=f50e495]:
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/0/missing_material/2" [ref=f50e496] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f50e497]:
+      - heading "Authority and provenance" [level=2] [ref=f50e498]
+      - generic [ref=f50e499]:
+        - term [ref=f50e500]: Ownership
+        - definition [ref=f50e501]: Unknown — no assignment established for this page
+        - term [ref=f50e502]: Stewardship
+        - definition [ref=f50e503]: Unknown — no assignment established for this page
+        - term [ref=f50e504]: Review ownership
+        - definition [ref=f50e505]: Unknown — no assignment established for this page
+        - term [ref=f50e506]: Approval authority
+        - definition [ref=f50e507]: Unknown — no assignment established for this page
+      - paragraph [ref=f50e508]: "Authority status: Unknown. Evidence strength: Unknown."
+      - paragraph [ref=f50e509]:
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/0" [ref=f50e510] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/generated/docs-discover-07/discovered-concepts.json /concepts/0" [ref=f50e511] [cursor=pointer]:
+          - /url: ../evidence/src-14d4dab2437096eb9a63.html
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/0/definition" [ref=f50e512] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/0/boundary" [ref=f50e513] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/lexicon/assertion.md:48" [ref=f50e514] [cursor=pointer]:
+          - /url: ../evidence/src-18e5338bc599b99c617e.html#L48
+        - link "lattice/docs/contracts/implementation-register.md:62" [ref=f50e515] [cursor=pointer]:
+          - /url: ../evidence/src-e938ca115c21f614061e.html#L62
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/0/related" [ref=f50e516] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/generated/docs-discover-07/discovered-patterns.json /patterns/11/related" [ref=f50e517] [cursor=pointer]:
+          - /url: ../evidence/src-d33b01eb1ef8b5ec73ce.html
+        - link "lattice/design-concerns/generated/docs-discover-07/discovered-patterns.json /patterns/12/related" [ref=f50e518] [cursor=pointer]:
+          - /url: ../evidence/src-d33b01eb1ef8b5ec73ce.html
+        - link "lattice/design-concerns/generated/docs-discover-07/discovered-patterns.json /patterns/13/related" [ref=f50e519] [cursor=pointer]:
+          - /url: ../evidence/src-d33b01eb1ef8b5ec73ce.html
+        - link "lattice/design-concerns/generated/docs-discover-07/discovered-patterns.json /patterns/16/related" [ref=f50e520] [cursor=pointer]:
+          - /url: ../evidence/src-d33b01eb1ef8b5ec73ce.html
+        - link "lattice/design-concerns/generated/docs-discover-07/discovered-journeys.json /journeys/6/related" [ref=f50e521] [cursor=pointer]:
+          - /url: ../evidence/src-1e39a01f1a9d6bd65f05.html
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/0/definition_status" [ref=f50e522] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/0/lexicon_entry_state" [ref=f50e523] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/0/missing_material" [ref=f50e524] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/gap-evidence/assertion.md:9" [ref=f50e525] [cursor=pointer]:
+          - /url: ../evidence/src-a5c2e673a7a68b49e6f1.html#L9
+        - link "lattice/design-concerns/lexicon/assertion.md:10" [ref=f50e526] [cursor=pointer]:
+          - /url: ../evidence/src-18e5338bc599b99c617e.html#L10
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/0/example_evidence" [ref=f50e527] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/generated/docs-discover-07/discovered-concepts.json /concepts/0" [ref=f50e528] [cursor=pointer]:
+          - /url: ../evidence/src-14d4dab2437096eb9a63.html
+    - group [ref=f50e529]:
+      - generic "Page metadata" [ref=f50e530] [cursor=pointer]
+    - generic [ref=f50e531]:
+      - text: "Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 ·"
+      - link "Regeneration and validation" [ref=f50e532] [cursor=pointer]:
+        - /url: ../publication/index.html
+      - text: Not a semantic approval or production-readiness certification.

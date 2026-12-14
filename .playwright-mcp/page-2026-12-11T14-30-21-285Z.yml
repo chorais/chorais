@@ -1,0 +1,155 @@
+- generic [active] [ref=f110e1]:
+  - link "Skip to content" [ref=f110e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f110e3]:
+    - link "Fugue · the orchestration method" [ref=f110e4] [cursor=pointer]:
+      - /url: index.html
+      - generic [ref=f110e5]: Fugue
+      - generic [ref=f110e6]: · the orchestration method
+    - navigation "Main" [ref=f110e7]:
+      - list [ref=f110e8]:
+        - listitem [ref=f110e9]:
+          - link "The Method" [ref=f110e10] [cursor=pointer]:
+            - /url: the-method.html
+        - listitem [ref=f110e11]:
+          - link "Conversations" [ref=f110e12] [cursor=pointer]:
+            - /url: conversation-orchestration.html
+        - listitem [ref=f110e13]:
+          - link "Personas" [ref=f110e14] [cursor=pointer]:
+            - /url: personas.html
+        - listitem [ref=f110e15]:
+          - link "Skills Suite" [ref=f110e16] [cursor=pointer]:
+            - /url: skills-suite.html
+        - listitem [ref=f110e17]:
+          - link "Concepts" [ref=f110e18] [cursor=pointer]:
+            - /url: concepts.html
+        - listitem [ref=f110e19]:
+          - link "Two Stacks" [ref=f110e20] [cursor=pointer]:
+            - /url: two-stacks.html
+  - main [ref=f110e21]:
+    - generic [ref=f110e24]:
+      - paragraph [ref=f110e25]: Stack one · the specification
+      - heading "The Method" [level=1] [ref=f110e26]
+      - paragraph [ref=f110e27]:
+        - text: "The Fugue Orchestration Method v2.4 in outline: a"
+        - strong [ref=f110e28]: governance hierarchy
+        - text: ", a"
+        - strong [ref=f110e29]: six-phase lifecycle
+        - text: ", one semantic anchor (DECOR), five correctness envelopes, and rules that make work restartable after any break."
+    - generic [ref=f110e31]:
+      - paragraph [ref=f110e32]:
+        - link "← Fugue" [ref=f110e33] [cursor=pointer]:
+          - /url: index.html
+        - text: ·
+        - link "Two Stacks →" [ref=f110e34] [cursor=pointer]:
+          - /url: two-stacks.html
+      - heading "What the method guarantees" [level=2] [ref=f110e35]
+      - paragraph [ref=f110e36]: "Fugue is a governance-first, persona-driven methodology for building AI-assisted software. Its own overview states the promise plainly: execution is deterministic, governance is enforced, documentation is complete, replay is reproducible, and drift is detected, classified and reconciled. Everything else on this page is machinery for that promise."
+      - blockquote [ref=f110e37]:
+        - paragraph [ref=f110e38]:
+          - text: The Fugue Orchestration Method is a governance-first, persona-driven methodology for building
+          - strong [ref=f110e39]: deterministic, auditable, and reproducible AI-assisted software systems
+          - text: .
+        - paragraph [ref=f110e40]:
+          - code [ref=f110e41]: docs/methodology-overview.md
+          - text: ", §1"
+      - heading "The governance hierarchy" [level=2] [ref=f110e42]
+      - paragraph [ref=f110e43]: "Governed work is held in a five-level hierarchy. Each level owns its own DECOR, Ticket Map, governance envelope and bootstrap rules, so intent never has to be remembered: it is written down at the level where it belongs."
+      - img "Project to Branch to Theme to Tranche to Ticket" [ref=f110e44]:
+        - generic [ref=f110e45]: Project
+        - generic [ref=f110e46]: →
+        - generic [ref=f110e47]: Branch
+        - generic [ref=f110e48]: →
+        - generic [ref=f110e49]: Theme
+        - generic [ref=f110e50]: →
+        - generic [ref=f110e51]: Tranche
+        - generic [ref=f110e52]: →
+        - generic [ref=f110e53]: Ticket
+      - paragraph [ref=f110e54]:
+        - text: "One distinction matters more than the rest: the"
+        - strong [ref=f110e55]: tranche
+        - text: is the atomic
+        - emphasis [ref=f110e56]: lifecycle
+        - text: unit (it runs the full six phases and produces DECOR, Ticket Map, reconciliation and closure), while the
+        - strong [ref=f110e57]: ticket
+        - text: is the atomic
+        - emphasis [ref=f110e58]: execution
+        - text: unit (a single piece of work producing code, tests, logs and traces). A tranche contains many tickets.
+      - heading "The six-phase lifecycle" [level=2] [ref=f110e59]
+      - paragraph [ref=f110e60]: Every tranche runs the same deterministic lifecycle. Phases must not be skipped or reordered.
+      - generic [ref=f110e61]:
+        - generic [ref=f110e62]:
+          - heading "1 · Bootstrap" [level=3] [ref=f110e63]
+          - paragraph [ref=f110e64]: Intent established
+          - paragraph [ref=f110e65]: The Curator establishes tranche intent; the Initiator produces the tranche preamble; the Conductor validates metadata and namespace setup.
+        - generic [ref=f110e66]:
+          - heading "2 · Interpretation" [level=3] [ref=f110e67]
+          - paragraph [ref=f110e68]: DECOR formalised
+          - paragraph [ref=f110e69]: The Architect formalises DECOR, the schema is validated, naming, namespace and identity alignment are checked, and the Ticket Map is initialised. Method A or B grounding is selected here.
+        - generic [ref=f110e70]:
+          - heading "3 · Implementation" [level=3] [ref=f110e71]
+          - paragraph [ref=f110e72]: Ticket loop
+          - paragraph [ref=f110e73]: The Orchestrator dispatches tickets; Implementers execute each in isolation, producing implementation logs and replay traces. DECOR updates are triggered when reality contradicts it.
+        - generic [ref=f110e74]:
+          - heading "4 · Reconciliation" [level=3] [ref=f110e75]
+          - paragraph [ref=f110e76]: Drift classified
+          - paragraph [ref=f110e77]: The Auditor performs drift classification, the Architect performs structural reconciliation, DECOR updates are formalised, and Reconciled DECOR is produced.
+        - generic [ref=f110e78]:
+          - heading "5 · Verification" [level=3] [ref=f110e79]
+          - paragraph [ref=f110e80]: Gates run
+          - paragraph [ref=f110e81]: Test suite execution (dark, golden, governance, replay), evaluator behaviour validation, metadata, identity and namespace validation, and the Verifier's final validation.
+        - generic [ref=f110e82]:
+          - heading "6 · Closure" [level=3] [ref=f110e83]
+          - paragraph [ref=f110e84]: Lineage frozen
+          - paragraph [ref=f110e85]: The Curator approves closure, epilogue actions execute, and the tranche is archived as immutable lineage.
+      - 'heading "DECOR: the Declarative Contract of Record" [level=2] [ref=f110e86]'
+      - paragraph [ref=f110e87]: "DECOR is the single semantic anchor of the method. It is the canonical architectural contract for a tranche: architectural intent, invariants, constraints, metadata, naming and namespace rules, identity propagation rules, evaluator metadata and reconciliation surfaces, validated against the DECOR JSON Schema."
+      - paragraph [ref=f110e88]:
+        - text: Two rules give DECOR its force. First, only the Architect may formalise or update it. Second,
+        - strong [ref=f110e89]: Reconciled DECOR
+        - text: (produced during reconciliation, in the Auditor Conversation) is the final authoritative baseline of the tranche, and is what a restart reads back.
+      - heading "The envelopes" [level=2] [ref=f110e90]
+      - paragraph [ref=f110e91]: "Correctness is enforced by five envelopes, none of which may be bypassed:"
+      - list [ref=f110e92]:
+        - listitem [ref=f110e93]:
+          - strong [ref=f110e94]: Governance Envelope
+          - text: ": global governance posture, invariants, persona and lifecycle safety"
+        - listitem [ref=f110e95]:
+          - strong [ref=f110e96]: Determinism Envelope
+          - text: ": deterministic ordering, evaluator behaviour, replay determinism"
+        - listitem [ref=f110e97]:
+          - strong [ref=f110e98]: Documentation Envelope
+          - text: ": documentation namespaces, persona authorship, drift classification"
+        - listitem [ref=f110e99]:
+          - strong [ref=f110e100]: Identity Propagation Contract
+          - text: ": identity lineage across all hierarchy layers and phases"
+        - listitem [ref=f110e101]:
+          - strong [ref=f110e102]: Namespace Scheme Contract
+          - text: ": the governed folder structure for everything"
+      - heading "Restartability by construction" [level=2] [ref=f110e103]
+      - paragraph [ref=f110e104]:
+        - text: "Because every material fact lives in a governed artefact, work can stop and resume without re-deriving anything. The Restart Continuity Contract (RCC) defines deterministic restart after a break: architectural state is restored from Reconciled DECOR, tranche intent from the Preamble, and execution state from the Ticket Map. The Tranche Resume Pattern (TRP) covers the mid-execution case. The contract's own summary: restart is a"
+        - emphasis [ref=f110e105]: continuity wrapper
+        - text: around the Orchestrator bootstrap process; it introduces no new personas, phases or lifecycle stages, and no architectural or intent re-derivation occurs.
+      - paragraph [ref=f110e106]: "This is the property the user of the method actually feels: multiple long-running conversations across weeks, projects and machines, all resuming from the record rather than from anyone's memory."
+      - heading "The invariants" [level=2] [ref=f110e107]
+      - paragraph [ref=f110e108]: "The methodology names the conditions that must always hold, among them: DECOR is the single semantic anchor and only the Architect formalises it; Implementer conversations are isolated per ticket; naming, namespace and identity propagation rules are preserved; DECOR updates occur only in Interpretation or Reconciliation; and all governed artefacts are preserved for audit."
+      - generic [ref=f110e109]:
+        - paragraph [ref=f110e110]:
+          - strong [ref=f110e111]: Recorded sources
+        - paragraph [ref=f110e112]:
+          - code [ref=f110e113]: fugue/docs/methodology-overview.md
+          - text: ·
+          - code [ref=f110e114]: fugue/contracts/restart-continuity-contract.md
+          - text: ·
+          - code [ref=f110e115]: fugue/contracts/contract-suite-index.md
+      - navigation "Page navigation" [ref=f110e116]:
+        - link "The four conversations →" [ref=f110e117] [cursor=pointer]:
+          - /url: conversation-orchestration.html
+  - contentinfo [ref=f110e118]:
+    - generic [ref=f110e119]:
+      - paragraph [ref=f110e120]: Fugue · hand-built static reading room. Part of the chorais.dev documentation family.
+      - paragraph [ref=f110e121]:
+        - text: All published material is
+        - strong [ref=f110e122]: draft (PRE-RC, pending review)
+        - text: unless marked otherwise.

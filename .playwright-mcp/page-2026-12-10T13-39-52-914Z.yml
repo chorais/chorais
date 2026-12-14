@@ -1,0 +1,291 @@
+- generic [active] [ref=f23e1]:
+  - link "Skip to content" [ref=f23e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f23e3]:
+    - link "Chord · the written score" [ref=f23e4] [cursor=pointer]:
+      - /url: index.html
+      - generic [ref=f23e5]: Chord
+      - generic [ref=f23e6]: · the written score
+    - navigation "Main" [ref=f23e7]:
+      - list [ref=f23e8]:
+        - listitem [ref=f23e9]:
+          - link "Language" [ref=f23e10] [cursor=pointer]:
+            - /url: language.html
+        - listitem [ref=f23e11]:
+          - link "Interpolation" [ref=f23e12] [cursor=pointer]:
+            - /url: interpolation.html
+        - listitem [ref=f23e13]:
+          - link "Personas" [ref=f23e14] [cursor=pointer]:
+            - /url: personas.html
+        - listitem [ref=f23e15]:
+          - link "Clusters" [ref=f23e16] [cursor=pointer]:
+            - /url: clusters.html
+        - listitem [ref=f23e17]:
+          - link "Concurrency" [ref=f23e18] [cursor=pointer]:
+            - /url: concurrency.html
+        - listitem [ref=f23e19]:
+          - link "Scena" [ref=f23e20] [cursor=pointer]:
+            - /url: scena.html
+        - listitem [ref=f23e21]:
+          - link "CLI" [ref=f23e22] [cursor=pointer]:
+            - /url: cli.html
+        - listitem [ref=f23e23]:
+          - link "Editor" [ref=f23e24] [cursor=pointer]:
+            - /url: editor.html
+        - listitem [ref=f23e25]:
+          - link "Examples" [ref=f23e26] [cursor=pointer]:
+            - /url: examples.html
+  - main [ref=f23e27]:
+    - generic [ref=f23e30]:
+      - paragraph [ref=f23e31]: The cognitive voices
+      - heading "Personas" [level=1] [ref=f23e32]
+      - paragraph [ref=f23e33]: "A persona is a declared cognitive voice: how it reasons, how it is configured, and how it composes from other declarations. Personas are written down, versioned, and resolved like every other part of the score."
+    - generic [ref=f23e35]:
+      - paragraph [ref=f23e36]:
+        - link "Chord" [ref=f23e37] [cursor=pointer]:
+          - /url: index.html
+      - heading "Two declaration forms" [level=2] [ref=f23e38]
+      - paragraph [ref=f23e39]: "Personas can be declared as two separate parts — cognition and configuration — or as one unified declaration containing both:"
+      - generic [ref=f23e40]:
+        - emphasis [ref=f23e42]: split form
+        - code [ref=f23e44]: "persona > cognition EvidenceAnalyst@1.0 { description: \"A structured evidence reviewer...\" reasoning_modality: \"deductive\" } persona > config EvidenceAnalyst@1.0 { identity { role \"analyst\" } }"
+      - generic [ref=f23e45]:
+        - emphasis [ref=f23e47]: unified form
+        - code [ref=f23e49]: "persona > Analyst@1.0 { cognition { ... } config { ... } inheritance { ... } visibility { ... } imports { ... } uses { ... } overrides { ... } capabilities { ... } }"
+      - paragraph [ref=f23e50]: Both forms appear in the grammar and parse to the same persona records; the unified form exists so a persona and all of its composition can be read in one place.
+      - heading "Cognition — how the voice reasons" [level=2] [ref=f23e51]
+      - paragraph [ref=f23e52]:
+        - text: The cognition surface describes the
+        - emphasis [ref=f23e53]: thinking style
+        - text: "of the persona:"
+      - table [ref=f23e54]:
+        - rowgroup [ref=f23e55]:
+          - row [ref=f23e56]:
+            - columnheader "Field" [ref=f23e57]
+            - columnheader "Shape" [ref=f23e58]
+        - rowgroup [ref=f23e59]:
+          - row [ref=f23e60]:
+            - cell [ref=f23e61]:
+              - code [ref=f23e62]: description
+            - cell "Prose description of the voice" [ref=f23e63]
+          - row [ref=f23e64]:
+            - cell [ref=f23e65]:
+              - code [ref=f23e66]: profile
+            - cell "Profile reference" [ref=f23e67]
+          - row [ref=f23e68]:
+            - cell [ref=f23e69]:
+              - code [ref=f23e70]: reasoning_modality
+            - cell [ref=f23e71]:
+              - text: e.g.
+              - code [ref=f23e72]: "\"analytical\""
+              - text: ","
+              - code [ref=f23e73]: "\"deductive\""
+              - text: ","
+              - code [ref=f23e74]: "\"adjudicative\""
+          - row [ref=f23e75]:
+            - cell [ref=f23e76]:
+              - code [ref=f23e77]: cognitive_priorities
+            - cell [ref=f23e78]:
+              - text: Ordered list, e.g.
+              - code [ref=f23e79]: "[\"logical_structure\", \"clarity\"]"
+          - row [ref=f23e80]:
+            - cell [ref=f23e81]:
+              - code [ref=f23e82]: weighting_preferences
+            - cell [ref=f23e83]:
+              - text: Map of tendencies, e.g.
+              - code [ref=f23e84]: "evidence_over_speculation: true"
+          - row [ref=f23e85]:
+            - cell [ref=f23e86]:
+              - code [ref=f23e87]: temperament
+            - cell [ref=f23e88]:
+              - code [ref=f23e89]: neutrality
+              - text: ","
+              - code [ref=f23e90]: assertiveness
+              - text: ","
+              - code [ref=f23e91]: tolerance_for_ambiguity
+              - text: ","
+              - code [ref=f23e92]: structure_preference
+          - row [ref=f23e93]:
+            - cell [ref=f23e94]:
+              - code [ref=f23e95]: signature_hierarchy
+            - cell "Ordered signature priorities" [ref=f23e96]
+          - row [ref=f23e97]:
+            - cell [ref=f23e98]:
+              - code [ref=f23e99]: composability
+            - cell [ref=f23e100]:
+              - code [ref=f23e101]: primary
+              - text: role plus
+              - code [ref=f23e102]: secondary
+              - text: roles
+          - row [ref=f23e103]:
+            - cell [ref=f23e104]:
+              - code [ref=f23e105]: weights
+            - cell [ref=f23e106]:
+              - code [ref=f23e107]: base
+              - text: weights plus
+              - code [ref=f23e108]: dynamic_rules
+              - text: keyed by user intent, cluster type, risk level
+          - row [ref=f23e109]:
+            - cell [ref=f23e110]:
+              - code [ref=f23e111]: inheritance_rules
+            - cell "Per-surface inheritance switches" [ref=f23e112]
+          - row [ref=f23e113]:
+            - cell [ref=f23e114]:
+              - code [ref=f23e115]: governance_boundaries
+            - cell "Boundary constraints on the voice" [ref=f23e116]
+          - row [ref=f23e117]:
+            - cell [ref=f23e118]:
+              - code [ref=f23e119]: interaction_rights
+            - cell "Rights in cluster interaction" [ref=f23e120]
+          - row [ref=f23e121]:
+            - cell [ref=f23e122]:
+              - code [ref=f23e123]: epistemic_operations
+            - cell "Allowed epistemic operations" [ref=f23e124]
+          - row [ref=f23e125]:
+            - cell [ref=f23e126]:
+              - code [ref=f23e127]: consensus_behaviour
+            - cell "Vote/dissent participation in cluster consensus" [ref=f23e128]
+          - row [ref=f23e129]:
+            - cell [ref=f23e130]:
+              - code [ref=f23e131]: aggregation_modes
+            - cell "Accepted aggregation modes" [ref=f23e132]
+      - heading "Config — how the voice is run" [level=2] [ref=f23e133]
+      - paragraph [ref=f23e134]:
+        - text: The config surface describes the
+        - emphasis [ref=f23e135]: operational
+        - text: "persona:"
+      - table [ref=f23e136]:
+        - rowgroup [ref=f23e137]:
+          - row [ref=f23e138]:
+            - columnheader "Field" [ref=f23e139]
+            - columnheader "Shape" [ref=f23e140]
+        - rowgroup [ref=f23e141]:
+          - row [ref=f23e142]:
+            - cell [ref=f23e143]:
+              - code [ref=f23e144]: profile
+              - text: /
+              - code [ref=f23e145]: use profile
+            - cell "Governance profile selection and composition" [ref=f23e146]
+          - row [ref=f23e147]:
+            - cell [ref=f23e148]:
+              - code [ref=f23e149]: identity
+            - cell [ref=f23e150]:
+              - text: Operational identity, e.g.
+              - code [ref=f23e151]: role "analyst"
+          - row [ref=f23e152]:
+            - cell [ref=f23e153]:
+              - code [ref=f23e154]: governance
+            - cell [ref=f23e155]:
+              - text: Governance limits, e.g.
+              - code [ref=f23e156]: max_stages 50
+          - row [ref=f23e157]:
+            - cell [ref=f23e158]:
+              - code [ref=f23e159]: compatibility
+            - cell [ref=f23e160]:
+              - text: Supported envelopes, e.g.
+              - code [ref=f23e161]: supported_envelopes ["gov-v1"]
+          - row [ref=f23e162]:
+            - cell [ref=f23e163]:
+              - code [ref=f23e164]: io_multiplicity
+            - cell "Input/output multiplicity mode and bounds" [ref=f23e165]
+          - row [ref=f23e166]:
+            - cell [ref=f23e167]:
+              - code [ref=f23e168]: metadata_requirements
+            - cell "Required metadata on outputs" [ref=f23e169]
+          - row [ref=f23e170]:
+            - cell [ref=f23e171]:
+              - code [ref=f23e172]: metadata_propagation
+            - cell "Field preservation/drop/merge rules" [ref=f23e173]
+          - row [ref=f23e174]:
+            - cell [ref=f23e175]:
+              - code [ref=f23e176]: io_schema
+            - cell "Declared input/output shapes and required fields" [ref=f23e177]
+          - row [ref=f23e178]:
+            - cell [ref=f23e179]:
+              - code [ref=f23e180]: hooks
+              - text: /
+              - code [ref=f23e181]: signals
+              - text: /
+              - code [ref=f23e182]: memory
+            - cell "Hook wiring, signal declarations, memory semantics" [ref=f23e183]
+      - heading "Composition — the seven sections" [level=2] [ref=f23e184]
+      - paragraph [ref=f23e185]: "The unified form carries seven composition sections that let a persona be built from other declarations instead of duplicated:"
+      - table [ref=f23e186]:
+        - rowgroup [ref=f23e187]:
+          - row [ref=f23e188]:
+            - columnheader "Section" [ref=f23e189]
+            - columnheader "Meaning" [ref=f23e190]
+        - rowgroup [ref=f23e191]:
+          - row [ref=f23e192]:
+            - cell [ref=f23e193]:
+              - code [ref=f23e194]: "inheritance { extends Base@1.0 }"
+            - cell "Inherit from a parent persona" [ref=f23e195]
+          - row [ref=f23e196]:
+            - cell [ref=f23e197]:
+              - code [ref=f23e198]: "visibility { scope \"public\" }"
+            - cell "Publication scope of the persona" [ref=f23e199]
+          - row [ref=f23e200]:
+            - cell [ref=f23e201]:
+              - code [ref=f23e202]: "imports { persona Shared@1.0 }"
+            - cell "Import personas into the file's namespace" [ref=f23e203]
+          - row [ref=f23e204]:
+            - cell [ref=f23e205]:
+              - code [ref=f23e206]: "uses { cognition Base@1.0 · config Base@1.0 }"
+            - cell "Adopt another persona's cognition and/or config surfaces" [ref=f23e207]
+          - row [ref=f23e208]:
+            - cell [ref=f23e209]:
+              - code [ref=f23e210]: "overrides { override Base@1.0 { ... } }"
+            - cell "Targeted deviations from an adopted declaration" [ref=f23e211]
+          - row [ref=f23e212]:
+            - cell [ref=f23e213]:
+              - code [ref=f23e214]: "capabilities { requires \"risk-analysis\" }"
+            - cell "Capability requirements the host must satisfy" [ref=f23e215]
+      - paragraph [ref=f23e216]:
+        - text: Transitive
+        - code [ref=f23e217]: uses
+        - text: chains resolve; conflicting adoption surfaces are validation errors, not silent last-writer-wins. Overrides are explicit and scoped to the declaration they name — the resolved merge is deterministic and replayable.
+      - heading "A complete unified persona" [level=2] [ref=f23e218]
+      - generic [ref=f23e219]:
+        - generic [ref=f23e220]:
+          - text: unified_persona_full.chord ·
+          - emphasis [ref=f23e221]: all seven surfaces
+        - code [ref=f23e223]: "persona > Base@1.0 { cognition { reasoning_modality: \"analytical\" } config { governance { max_stages 50 } io_multiplicity { mode \"bounded\" } } } persona > Analyst@1.0 { cognition { description: \"Analyst persona\" } config { identity { role \"analyst\" } compatibility { supported_envelopes [\"gov-v1\"] } profile: \"regulated@1.0\" use profile \"base@1.0\" } inheritance { extends Base@1.0 } visibility { scope \"public\" } imports { persona Shared@1.0 } uses { cognition Base@1.0 config Base@1.0 } overrides { override Base@1.0 { config { governance { max_stages 30 } } } } capabilities { requires \"risk-analysis\" } }"
+      - paragraph [ref=f23e224]:
+        - text: Analyst extends Base, adopts Base's cognition and config, and overrides exactly one value — Base's
+        - code [ref=f23e225]: max_stages 50
+        - text: becomes 30 for this persona. Everything else is inherited unchanged.
+      - complementary [ref=f23e226]:
+        - paragraph [ref=f23e227]:
+          - strong [ref=f23e228]: "Basis:"
+          - text: derived from
+          - code [ref=f23e229]: chord/grammar/Chord.g4
+          - text: (
+          - code [ref=f23e230]: personaCognitionDecl
+          - text: ","
+          - code [ref=f23e231]: personaConfigDecl
+          - text: ","
+          - code [ref=f23e232]: personaDecl
+          - text: ) and the fixture corpus
+          - code [ref=f23e233]: tests/fixtures/persona/
+          - text: and
+          - code [ref=f23e234]: tests/fixtures/hitl_3/reference_corpus/
+          - text: in the chorais repository. Draft (PRE-RC, pending review).
+      - navigation [ref=f23e235]:
+        - link "← Interpolation" [ref=f23e236] [cursor=pointer]:
+          - /url: interpolation.html
+        - link "Clusters →" [ref=f23e237] [cursor=pointer]:
+          - /url: clusters.html
+  - contentinfo [ref=f23e238]:
+    - generic [ref=f23e239]:
+      - paragraph [ref=f23e240]:
+        - text: Chord · the description language of the
+        - link "chorais.dev family" [ref=f23e241] [cursor=pointer]:
+          - /url: ../index.html
+        - text: ". Sibling sites:"
+        - link "Chorais" [ref=f23e242] [cursor=pointer]:
+          - /url: ../chorais/index.html
+        - text: (the platform) and
+        - link "Lattice" [ref=f23e243] [cursor=pointer]:
+          - /url: ../lattice/index.html
+        - text: (a map of thought).
+      - paragraph [ref=f23e244]: Language contract frozen (X.M.1). Documentation draft (PRE-RC, pending review).

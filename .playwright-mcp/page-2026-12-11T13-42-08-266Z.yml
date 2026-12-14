@@ -1,0 +1,185 @@
+- generic [active] [ref=f105e1]:
+  - link "Skip to content" [ref=f105e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f105e3]:
+    - link "Fugue · the orchestration method" [ref=f105e4] [cursor=pointer]:
+      - /url: index.html
+      - generic [ref=f105e5]: Fugue
+      - generic [ref=f105e6]: · the orchestration method
+    - navigation "Main" [ref=f105e7]:
+      - list [ref=f105e8]:
+        - listitem [ref=f105e9]:
+          - link "The Method" [ref=f105e10] [cursor=pointer]:
+            - /url: the-method.html
+        - listitem [ref=f105e11]:
+          - link "Conversations" [ref=f105e12] [cursor=pointer]:
+            - /url: conversation-orchestration.html
+        - listitem [ref=f105e13]:
+          - link "Personas" [ref=f105e14] [cursor=pointer]:
+            - /url: personas.html
+        - listitem [ref=f105e15]:
+          - link "Skills Suite" [ref=f105e16] [cursor=pointer]:
+            - /url: skills-suite.html
+        - listitem [ref=f105e17]:
+          - link "Concepts" [ref=f105e18] [cursor=pointer]:
+            - /url: concepts.html
+        - listitem [ref=f105e19]:
+          - link "Two Stacks" [ref=f105e20] [cursor=pointer]:
+            - /url: two-stacks.html
+  - main [ref=f105e21]:
+    - generic [ref=f105e24]:
+      - paragraph [ref=f105e25]: One method, two carriers
+      - heading "Core Differences" [level=1] [ref=f105e26]
+      - paragraph [ref=f105e27]:
+        - text: The v2.4 specification is
+        - strong [ref=f105e28]: strict by structure
+        - text: ": separate personas, separate conversations, frozen contracts. The skills suite is"
+        - strong [ref=f105e29]: strict by evidence
+        - text: ": one agent, hard prohibitions, everything recorded. Same anchor, same lifecycle shape, opposite enforcement philosophy."
+    - generic [ref=f105e30]:
+      - generic [ref=f105e31]:
+        - paragraph [ref=f105e32]:
+          - link "← Two Stacks" [ref=f105e33] [cursor=pointer]:
+            - /url: two-stacks.html
+        - heading "Two ways to be strict" [level=2] [ref=f105e34]
+        - paragraph [ref=f105e35]: "Both stacks govern AI-assisted work with the same anchor (DECOR) and the same goal (deterministic, auditable, reproducible execution). They differ in where the strictness lives:"
+        - paragraph [ref=f105e36]:
+          - text: v2.4 puts it in
+          - strong [ref=f105e37]: structure
+          - text: ". Reasoning is separated by construction: nine personas, each confined to its own conversation, each forbidden from touching what another owns. The Architect derives DECOR and no one else modifies it. The Sponsor states intent and never interprets it. Boundaries are enforced by the shape of the system, and a violation is structurally impossible rather than merely forbidden."
+        - paragraph [ref=f105e38]:
+          - text: The skills suite puts it in
+          - strong [ref=f105e39]: evidence
+          - text: . There are no personas and one agent, so nothing is structurally separated. Instead, every skill carries hard prohibitions in its own text, the shared governance core adds anti-hallucination and mutation-discipline rules, and every claim must cite
+          - code [ref=f105e40]: path + locator
+          - text: . A violation is not impossible, but it is
+          - emphasis [ref=f105e41]: immediately visible
+          - text: ": the record shows what was done, against what authority, from what evidence."
+        - heading "Dimension by dimension" [level=2] [ref=f105e42]
+        - table [ref=f105e43]:
+          - rowgroup [ref=f105e44]:
+            - row [ref=f105e45]:
+              - columnheader "Dimension" [ref=f105e46]
+              - columnheader "v2.4 specification" [ref=f105e47]
+              - columnheader "Skills suite" [ref=f105e48]
+          - rowgroup [ref=f105e49]:
+            - row [ref=f105e50]:
+              - cell [ref=f105e51]:
+                - strong [ref=f105e52]: Unit of governance
+              - 'cell "A frozen contract suite: the hierarchy, envelopes, persona contracts, each marked authoritative and versioned" [ref=f105e53]'
+              - cell "26 executable skills in four families, bound by one shared governance core" [ref=f105e54]
+            - row [ref=f105e55]:
+              - cell [ref=f105e56]:
+                - strong [ref=f105e57]: Who does the work
+              - cell "Nine personas, four persistent conversations, operator-mediated dispatch between them" [ref=f105e58]
+              - cell "One agent, zero persona text, moving through skill phases in a recorded position chain" [ref=f105e59]
+            - row [ref=f105e60]:
+              - cell [ref=f105e61]:
+                - strong [ref=f105e62]: Separation of reasoning
+              - 'cell "Structural: a conversation per persona, a persona per phase, enforced by the orchestrator" [ref=f105e63]'
+              - 'cell "Textual: scoped skill phases with hard prohibitions, plus governance-core discipline on the shared context" [ref=f105e64]'
+            - row [ref=f105e65]:
+              - cell [ref=f105e66]:
+                - strong [ref=f105e67]: Authority
+              - cell "The Curator persona, a governance role held by the operator" [ref=f105e68]
+              - 'cell "Verbatim recorded grants: opening grants, standing rules, ratification and closure acts, all auditable after the fact" [ref=f105e69]'
+            - row [ref=f105e70]:
+              - cell [ref=f105e71]:
+                - strong [ref=f105e72]: Correctness machinery
+              - cell "Five envelopes (governance, determinism, documentation, identity propagation, namespace) that may not be bypassed" [ref=f105e73]
+              - 'cell "Evidence discipline: citations required, confidence scoring, contradiction handling, five-state preconditions" [ref=f105e74]'
+            - row [ref=f105e75]:
+              - cell [ref=f105e76]:
+                - strong [ref=f105e77]: DECOR production
+              - cell "Derived by the Architect persona, the only persona allowed; updated only by the Architect" [ref=f105e78]
+              - 'cell "Generated by skills: Initial Decor at startup, tranche DECOR at opening, dispositioned at reconciliation" [ref=f105e79]'
+            - row [ref=f105e80]:
+              - cell [ref=f105e81]:
+                - strong [ref=f105e82]: Lifecycle
+              - cell "Six fixed phases, persona-per-phase, must not be skipped or reordered" [ref=f105e83]
+              - 'cell "Same shape, carried by skill phases: five-state preconditions gate opening and reconciliation alike" [ref=f105e84]'
+            - row [ref=f105e85]:
+              - cell [ref=f105e86]:
+                - strong [ref=f105e87]: Human capture
+              - 'cell "Not specified: intent arrives through preambles established by the Curator" [ref=f105e88]'
+              - 'cell "The interviewer function: structured interviews convert human authority into verbatim records" [ref=f105e89]'
+            - row [ref=f105e90]:
+              - cell [ref=f105e91]:
+                - strong [ref=f105e92]: Verification
+              - cell "A separate Verifier pass after execution" [ref=f105e93]
+              - 'cell "Per-unit declared gates, checked during execution: oracle replay, corpus-as-oracle fidelity, grounding matrices" [ref=f105e94]'
+            - row [ref=f105e95]:
+              - cell [ref=f105e96]:
+                - strong [ref=f105e97]: Coordination cost
+              - cell "The operator moves reasoning between context windows by hand" [ref=f105e98]
+              - 'cell "Artefact-mediated: skills consume and produce records directly, the repository is the handoff" [ref=f105e99]'
+        - heading "What the separation bought, and what replaced it" [level=2] [ref=f105e100]
+        - paragraph [ref=f105e101]:
+          - text: "The sharpest recorded finding about the difference concerns why v2.4 separates at all. Persona isolation existed to prevent unbounded mixed-reasoning context from degrading behaviour, and that concern is still substantially true. But the recorded gap analysis reached a clear verdict about the mechanism: a conversation per persona was"
+          - strong [ref=f105e102]: a context-window technology
+          - text: ", valuable when hand-dispatch was the only way to bound a context."
+        - paragraph [ref=f105e103]: "The suite absorbs the same value differently: skill-scoped phases bound what reasoning happens together, hard prohibitions bound what it may do, and verbatim records bound what it may claim. The verdict on the Curator makes the authority difference vivid: the persona was retired because it \"was the human all along\", and a recorded human grant is stronger than a simulated role precisely because it can be audited."
+        - heading "The trade, honestly stated" [level=2] [ref=f105e104]
+        - paragraph [ref=f105e105]: "Neither stack is free:"
+        - list [ref=f105e106]:
+          - listitem [ref=f105e107]:
+            - strong [ref=f105e108]: v2.4's cost is ceremony.
+            - text: Nine personas, four conversations, operator dispatch and a frozen contract suite produce a large artefact surface. What it buys is maximal separation and deterministic replay by construction, the strongest posture when the executor cannot be trusted to police itself.
+          - listitem [ref=f105e109]:
+            - strong [ref=f105e110]: The suite's cost is trust in the record.
+            - text: "One agent with boundaries written in text is a smaller system, but its guarantees are evidential rather than structural: if the record is falsified, the boundary has failed. The suite answers this by making the record hard to falsify quietly (citations, preconditions, evidence sessions), not by pretending the risk away."
+        - paragraph [ref=f105e111]:
+          - text: "A practical consequence: v2.4 is the reference for what governance"
+          - emphasis [ref=f105e112]: should
+          - text: be, and the suite is what
+          - emphasis [ref=f105e113]: runs
+          - text: ". When the suite finds something the specification lacks, like interviews, it invents it and records it. When the specification demands something the suite cannot cheaply provide, like replay determinism, the suite does not fake it: it goes without and says so."
+        - heading "Reading on" [level=2] [ref=f105e114]
+        - list [ref=f105e115]:
+          - listitem [ref=f105e116]:
+            - link "Two Stacks" [ref=f105e117] [cursor=pointer]:
+              - /url: two-stacks.html
+            - text: "holds the recorded evidence behind this comparison: the gap analysis that ran the suite through a full tranche and scored every v2.4 component on demonstrated value"
+          - listitem [ref=f105e118]:
+            - link "The Method" [ref=f105e119] [cursor=pointer]:
+              - /url: the-method.html
+            - text: "details the v2.4 side: hierarchy, six phases, five envelopes, restart continuity"
+          - listitem [ref=f105e120]:
+            - link "Personas" [ref=f105e121] [cursor=pointer]:
+              - /url: personas.html
+            - text: and
+            - link "Conversation Orchestration" [ref=f105e122] [cursor=pointer]:
+              - /url: conversation-orchestration.html
+            - text: show the separation machinery the suite retired
+          - listitem [ref=f105e123]:
+            - link "Skills Suite" [ref=f105e124] [cursor=pointer]:
+              - /url: skills-suite.html
+            - text: and the
+            - link "full skill reference" [ref=f105e125] [cursor=pointer]:
+              - /url: skills/index.html
+            - text: show what replaced it
+          - listitem [ref=f105e126]:
+            - link "Concepts" [ref=f105e127] [cursor=pointer]:
+              - /url: concepts.html
+            - text: "covers what both stacks share: DECOR, reconciliation, project history"
+        - generic [ref=f105e128]:
+          - paragraph [ref=f105e129]:
+            - strong [ref=f105e130]: Recorded sources
+          - paragraph [ref=f105e131]:
+            - code [ref=f105e132]: fugue/agents/FUGUE_SKILLS_VS_V24_GAP_ANALYSIS.md
+            - text: (§1 two systems, §2 persona analysis, §3 context-window dependence, §9 verdicts) ·
+            - code [ref=f105e133]: fugue/contracts/decor-specification.md
+            - text: §8 ·
+            - code [ref=f105e134]: fugue/contracts/contract-suite-index.md
+            - text: ·
+            - code [ref=f105e135]: fugue/agents/fugue-governance/SKILL.md
+      - navigation "Page navigation" [ref=f105e136]:
+        - link "← Two Stacks" [ref=f105e137] [cursor=pointer]:
+          - /url: two-stacks.html
+  - contentinfo [ref=f105e138]:
+    - generic [ref=f105e139]:
+      - paragraph [ref=f105e140]: Fugue · hand-built static reading room. Part of the chorais.dev documentation family.
+      - paragraph [ref=f105e141]:
+        - text: All published material is
+        - strong [ref=f105e142]: draft (PRE-RC, pending review)
+        - text: unless marked otherwise.

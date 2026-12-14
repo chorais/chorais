@@ -1,0 +1,82 @@
+- generic [active] [ref=f72e1]:
+  - link "Skip to content" [ref=f72e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f72e3]:
+    - link [ref=f72e4] [cursor=pointer]:
+      - /url: ../index.html
+      - img "Lattice" [ref=f72e5]
+    - link "A living cognitive fabric" [ref=f72e6] [cursor=pointer]:
+      - /url: ../index.html
+    - navigation "Main" [ref=f72e8]:
+      - list [ref=f72e9]:
+        - listitem [ref=f72e10]:
+          - link "Home" [ref=f72e11] [cursor=pointer]:
+            - /url: ../index.html
+        - listitem [ref=f72e12]:
+          - link "Examples" [ref=f72e13] [cursor=pointer]:
+            - /url: example-scenarios.html
+        - listitem [ref=f72e14]:
+          - link "Walkthroughs" [ref=f72e15] [cursor=pointer]:
+            - /url: lrv-walkthroughs.html
+        - listitem [ref=f72e16]:
+          - link "Capability map" [ref=f72e17] [cursor=pointer]:
+            - /url: capability-map.html
+        - listitem [ref=f72e18]:
+          - link "Full documentation" [ref=f72e19] [cursor=pointer]:
+            - /url: ../generated/index.html
+  - main [ref=f72e20]:
+    - generic [ref=f72e22]:
+      - paragraph [ref=f72e23]: Operational scenario · recorded runs
+      - heading "The fabric under real conditions" [level=1] [ref=f72e24]
+      - paragraph [ref=f72e25]: "Six recorded domains, one long-lived estate, no clean-room assumptions: does governed understanding survive contact with operational reality?"
+    - generic [ref=f72e27]:
+      - paragraph [ref=f72e28]: "Most of the evidence elsewhere on this site was gathered in deliberate clean-room conditions: deterministic providers, throwaway estates, single runs. That was the right way to prove the design, but it left a fair question unanswered. What happens when the estate is real and long-lived, the providers are live and various, things break mid-run, and knowledge actually moves between services?"
+      - paragraph [ref=f72e29]: Tranche-16's operational validation (LRV2) was commissioned to answer exactly that, across six domains of operational worth. All six were dispositioned by the recorded authority as complete and accepted. The story below follows the same order the runs did.
+      - heading "It persists" [level=2] [ref=f72e30]
+      - paragraph [ref=f72e31]: "Understanding is only useful if it is still there tomorrow. The persistence runs executed a live understanding cycle against a real model, then put the estate through a full restart chain, each stage a separate operating-system process: persist, enumerate, discover, determine, foundation, query, verify. Six cross-provider comparison reports agreed, and all eight capture pairs taken before and after restarts came back identical. Nothing was lost between Tuesdays."
+      - heading "It evolves" [level=2] [ref=f72e32]
+      - paragraph [ref=f72e33]: A knowledge fabric that cannot change is just a snapshot. The evolution runs admitted new assertions to the live estate and attached a succession claim, declaring one statement the successor of another. The superseded record stayed byte-immutable, verified by hash against its earlier copy. The post-run audit found exactly six additions, zero modifications, zero removals, with every delta bound to a persisted, attributable event. The estate grew, and it could prove it had only grown.
+      - paragraph [ref=f72e34]: "One honesty boundary is recorded here: the evolution persisted the trigger event for a promotion, and the estate's fact status did not change during the run. Lifecycle execution belongs to a later workstream. Evolution is evidenced as governance-recorded change, and the records say so."
+      - heading "It survives provider diversity" [level=2] [ref=f72e35]
+      - paragraph [ref=f72e36]: "Real deployments do not get one obedient model; they get several, and occasionally one that was never invited. Four providers took part. Three authorised ones, of different sizes and families, each produced a full understanding, and all eight descriptor-stage digests were byte-identical across them: the divergence between providers begins at exactly the understanding stage, and the only prompt difference was a declared execution salt line. The three shared a common set of five conclusions with zero contradictions, and every run replayed completely."
+      - paragraph [ref=f72e37]: "The fourth provider was not authorised at all. It was refused, fail-closed, by the model gate, before any request left. The refusal is retained verbatim in the evidence as the strongest demonstration of the boundary: an unauthorised model cannot enter the estate by self-declaration."
+      - heading "It moves between services, governed" [level=2] [ref=f72e38]
+      - paragraph [ref=f72e39]: "Knowledge that cannot travel is trapped. The exchange runs moved accepted knowledge between two services with entirely different storage engines, one on the filesystem and one on sqlite, under a declared exchange agreement. Ten matrix legs passed. A byte-mutated artefact was caught at the integrity gate and never persisted. A hand-forged record with no establishable authority was refused before admission. Provenance was extended, never replaced: exactly four exchange keys appended, everything original preserved, nothing rewritten. On the return leg, duplicate copies were refused fail-closed while the receiving service's originals stayed byte-identical. Authorship, stewardship and custody remained distinguishable from the evidence alone, reconstructable end to end."
+      - paragraph [ref=f72e40]: "The scope stays honest: this is governed exchange, not conversation. There is no discovery, no remote calls, no mesh or federation. Steward attribution is declared provenance, not a security mechanism. The records state both limits plainly."
+      - heading "It recovers" [level=2] [ref=f72e41]
+      - paragraph [ref=f72e42]: Things break. The recovery runs broke them on purpose, in declared ways. A running process was killed mid-provider-call, and the recovered estate came back byte-identical to the interrupted one. Invalid mutations were refused by the estate's own governance surfaces, and a duplicate re-execution was refused at persist, which is the machinery proving that re-execution cannot rewrite history. A tampered transfer was refused at the gate. A failed provider was replaced by a declared substitution, classified and journaled. Every failure, detection, governance decision, recovery, replay and explanation in the chain was captured, classified and replayable.
+      - paragraph [ref=f72e43]: "The recovery doctrine, validated in these runs: recovery is not repair. Recovery extends history; failure becomes evidence. Nothing was rewritten, nothing lost lineage, nothing explained away."
+      - heading "It stays governed through time" [level=2] [ref=f72e44]
+      - paragraph [ref=f72e45]: "The final domain tied it all together: a six-stage journey, persistence, evolution, exchange, provider variance, recovery, and further evolution, run against the same long-lived estate throughout. The governance ledger recorded 18 events, each exactly once. Seventeen state transitions were traced, every one with its cause, governance event, steward, result and replay path: zero lineage-free transitions, zero governance bypasses. Across the whole journey the estate mutated by exactly two governed admissions, and everything else stayed byte-identical. The composite scorecard for this domain recorded a strong pass."
+      - complementary [ref=f72e46]:
+        - paragraph [ref=f72e47]:
+          - strong [ref=f72e48]: "Status of these runs:"
+          - text: "the six domains were dispositioned by the recorded authority as accepted, but the run numbers themselves are candidate evidence: captured live, journaled, replayed, and never self-accepted. The failures are kept on the record too, from refused connection attempts to a whole honest boundary around fact status, because in this programme failure captured is evidence, and failure hidden would be neither."
+      - paragraph [ref=f72e50]:
+        - strong [ref=f72e51]: "One habit worth remembering:"
+        - text: the question LRV2 set out to answer was whether realised understanding can keep explaining, governing, tracing, recovering and evolving under operational conditions. The recorded answer, domain by domain, is yes, with the limits stated as plainly as the strengths.
+      - paragraph [ref=f72e52]:
+        - text: "Recorded sources: evidence under"
+        - code [ref=f72e53]: lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/
+        - text: (
+        - code [ref=f72e54]: LRV2/
+        - text: for the six domains, with its
+        - code [ref=f72e55]: RESULTS-NOTE.md
+        - text: ), the
+        - code [ref=f72e56]: AUTHORITY-ECOS-F-16-LRV2-*
+        - text: disposition records in the governance history, and the
+        - code [ref=f72e57]: EX-S11-LIVE-1
+        - text: descriptor in
+        - code [ref=f72e58]: lattice/tests/descriptors/
+        - text: .
+      - navigation "Scenario order" [ref=f72e59]:
+        - 'link "Previous: many perspectives, one formation" [ref=f72e60] [cursor=pointer]':
+          - /url: multi-perspective.html
+        - link "Back to the example scenarios" [ref=f72e61] [cursor=pointer]:
+          - /url: example-scenarios.html
+  - contentinfo [ref=f72e62]:
+    - paragraph [ref=f72e64]:
+      - text: Lattice · human-written guides for end users. For the full reference, see the
+      - link "generated documentation" [ref=f72e65] [cursor=pointer]:
+        - /url: ../generated/index.html
+      - text: .

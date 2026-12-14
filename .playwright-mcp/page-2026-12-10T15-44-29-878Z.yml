@@ -1,0 +1,331 @@
+- generic [active] [ref=f66e1]:
+  - link "Skip to content" [ref=f66e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f66e3]:
+    - link [ref=f66e4] [cursor=pointer]:
+      - /url: index.html
+      - img "Lattice" [ref=f66e5]
+    - link "A living cognitive fabric" [ref=f66e6] [cursor=pointer]:
+      - /url: index.html
+    - navigation "Main" [ref=f66e8]:
+      - list [ref=f66e9]:
+        - listitem [ref=f66e10]:
+          - link "How Lattice understands" [ref=f66e11] [cursor=pointer]:
+            - /url: custom/perspectives-and-lenses.html
+        - listitem [ref=f66e12]:
+          - link "Examples" [ref=f66e13] [cursor=pointer]:
+            - /url: custom/example-scenarios.html
+        - listitem [ref=f66e14]:
+          - link "Walkthroughs" [ref=f66e15] [cursor=pointer]:
+            - /url: custom/lrv-walkthroughs.html
+        - listitem [ref=f66e16]:
+          - link "Capability map" [ref=f66e17] [cursor=pointer]:
+            - /url: custom/capability-map.html
+        - listitem [ref=f66e18]:
+          - link "Full documentation" [ref=f66e19] [cursor=pointer]:
+            - /url: generated/index.html
+  - main [ref=f66e20]:
+    - region "A map of thought" [ref=f66e21]:
+      - generic [ref=f66e22]:
+        - heading "A map of thought" [level=1] [ref=f66e23]
+        - paragraph [ref=f66e24]: "Lattice represents understanding as a living structure: assertions anchored in evidence, confidence that changes with what is known, and perspectives that can disagree without breaking anything."
+        - paragraph [ref=f66e25]: It is not a database of facts. It is a way of holding knowledge, evidence and interpretation together so you can see not just what is believed, but why, how strongly, and from which point of view.
+        - generic [ref=f66e26]:
+          - link "Start with the ideas" [ref=f66e27] [cursor=pointer]:
+            - /url: "#guides"
+          - link "Browse the full documentation" [ref=f66e28] [cursor=pointer]:
+            - /url: generated/index.html
+    - region "From statements to understanding" [ref=f66e29]:
+      - generic [ref=f66e30]:
+        - heading "From statements to understanding" [level=2] [ref=f66e31]
+        - paragraph [ref=f66e32]: Everything in Lattice follows one path. It starts with simple claims, connects them, lets understanding emerge, surfaces the tension between views, and evolves as new evidence arrives.
+        - list [ref=f66e33]:
+          - listitem [ref=f66e34]:
+            - link [ref=f66e35] [cursor=pointer]:
+              - /url: custom/assertions.html
+              - heading "Many assertions" [level=3] [ref=f66e36]
+              - paragraph [ref=f66e37]: Small, individually addressable claims. Each one says one thing, and says where it came from.
+          - listitem [ref=f66e38]:
+            - link [ref=f66e39] [cursor=pointer]:
+              - /url: custom/relationships.html
+              - heading "Connected relationships" [level=3] [ref=f66e40]
+              - paragraph [ref=f66e41]: Meaning between claims is stored in its own right, not buried inside prose.
+          - listitem [ref=f66e42]:
+            - link [ref=f66e43] [cursor=pointer]:
+              - /url: custom/emerging-understanding.html
+              - heading "Emerging understanding" [level=3] [ref=f66e44]
+              - paragraph [ref=f66e45]: Reasoning over the fabric produces results that can be inspected and traced.
+          - listitem [ref=f66e46]:
+            - link [ref=f66e47] [cursor=pointer]:
+              - /url: custom/cognitive-tension.html
+              - heading "Cognitive tension" [level=3] [ref=f66e48]
+              - paragraph [ref=f66e49]: When views disagree, the strain is visible and recorded. It is a signal, not a failure.
+          - listitem [ref=f66e50]:
+            - link [ref=f66e51] [cursor=pointer]:
+              - /url: custom/evolving-knowledge.html
+              - heading "Evolving knowledge" [level=3] [ref=f66e52]
+              - paragraph [ref=f66e53]: As evidence and review accumulate, understanding matures and knowledge moves forward.
+    - region "The ideas, in plain language" [ref=f66e54]:
+      - heading "The ideas, in plain language" [level=2] [ref=f66e55]
+      - paragraph [ref=f66e56]: These short guides explain how Lattice thinks. No code, no schemas, just the concepts and why they matter.
+      - list [ref=f66e57]:
+        - listitem [ref=f66e58]:
+          - heading [level=3] [ref=f66e59]:
+            - link "Perspectives and lenses" [ref=f66e60] [cursor=pointer]:
+              - /url: custom/perspectives-and-lenses.html
+          - paragraph [ref=f66e61]:
+            - text: Why Lattice can hold several readings of the same facts at once, and why that is a feature rather than a contradiction.
+            - link "Read the guide" [ref=f66e62] [cursor=pointer]:
+              - /url: custom/perspectives-and-lenses.html
+        - listitem [ref=f66e63]:
+          - heading [level=3] [ref=f66e64]:
+            - link "Knowledge artefacts" [ref=f66e65] [cursor=pointer]:
+              - /url: custom/knowledge-artefacts.html
+          - paragraph [ref=f66e66]:
+            - text: "The building blocks: assertions, evidence, relationships, and the traces that understanding leaves behind."
+            - link "Read the guide" [ref=f66e67] [cursor=pointer]:
+              - /url: custom/knowledge-artefacts.html
+        - listitem [ref=f66e68]:
+          - heading [level=3] [ref=f66e69]:
+            - link "Conflict and dissonance" [ref=f66e70] [cursor=pointer]:
+              - /url: custom/conflict-and-dissonance.html
+          - paragraph [ref=f66e71]:
+            - text: What happens when understandings disagree, why disagreement never silently overwrites anything, and what tension is telling you.
+            - link "Read the guide" [ref=f66e72] [cursor=pointer]:
+              - /url: custom/conflict-and-dissonance.html
+        - listitem [ref=f66e73]:
+          - heading [level=3] [ref=f66e74]:
+            - link "The understanding engine" [ref=f66e75] [cursor=pointer]:
+              - /url: custom/understanding-engine.html
+          - paragraph [ref=f66e76]:
+            - text: How Lattice turns questions into reasoned results, one recorded step at a time.
+            - link "Read the guide" [ref=f66e77] [cursor=pointer]:
+              - /url: custom/understanding-engine.html
+        - listitem [ref=f66e78]:
+          - heading [level=3] [ref=f66e79]:
+            - link "Stimulus and response" [ref=f66e80] [cursor=pointer]:
+              - /url: custom/stimulus-and-response.html
+          - paragraph [ref=f66e81]:
+            - text: How the system notices that something happened, and how registered behaviours respond in a way that is always on the record.
+            - link "Read the guide" [ref=f66e82] [cursor=pointer]:
+              - /url: custom/stimulus-and-response.html
+        - listitem [ref=f66e83]:
+          - heading [level=3] [ref=f66e84]:
+            - link "Knowledge evolution" [ref=f66e85] [cursor=pointer]:
+              - /url: custom/knowledge-evolution.html
+          - paragraph [ref=f66e86]:
+            - text: "How understanding matures over time: observation, re-evaluation, and change that is proposed, gated and recorded rather than imposed."
+            - link "Read the guide" [ref=f66e87] [cursor=pointer]:
+              - /url: custom/knowledge-evolution.html
+    - region "Concepts and decisions, in plain language" [ref=f66e88]:
+      - heading "Concepts and decisions, in plain language" [level=2] [ref=f66e89]
+      - paragraph [ref=f66e90]: "The reasoning behind some of Lattice's most common questions: where it came from, how it relates to language models, databases and retrieval systems, why storage is pluggable, where it is designed to run, how recorded runs stay reproducible, and how confidence and promotion actually work."
+      - list [ref=f66e91]:
+        - listitem [ref=f66e92]:
+          - heading [level=3] [ref=f66e93]:
+            - link "Where Lattice has come from" [ref=f66e94] [cursor=pointer]:
+              - /url: custom/where-lattice-comes-from.html
+          - paragraph [ref=f66e95]:
+            - text: "The family it was born into: Chord, Chorais and the cognition engine, and the honest direction towards personas materialising against a governed knowledge fabric."
+            - link "Read the concept" [ref=f66e96] [cursor=pointer]:
+              - /url: custom/where-lattice-comes-from.html
+        - listitem [ref=f66e97]:
+          - heading [level=3] [ref=f66e98]:
+            - link "Why Lattice is not an LLM" [ref=f66e99] [cursor=pointer]:
+              - /url: custom/why-not-an-llm.html
+          - paragraph [ref=f66e100]:
+            - text: A language model is a reasoner; Lattice is a place where understanding lives. How the two divide the work, and where the boundary holds.
+            - link "Read the concept" [ref=f66e101] [cursor=pointer]:
+              - /url: custom/why-not-an-llm.html
+        - listitem [ref=f66e102]:
+          - heading [level=3] [ref=f66e103]:
+            - link "Why Lattice is not a database" [ref=f66e104] [cursor=pointer]:
+              - /url: custom/why-not-a-database.html
+          - paragraph [ref=f66e105]:
+            - text: The DIKW pyramid and its most useful lesson, why a single source of truth does not fit knowledge that honestly disagrees with itself, and how databases serve the fabric without becoming it.
+            - link "Read the concept" [ref=f66e106] [cursor=pointer]:
+              - /url: custom/why-not-a-database.html
+        - listitem [ref=f66e107]:
+          - heading [level=3] [ref=f66e108]:
+            - link "Why Lattice has different storage providers" [ref=f66e109] [cursor=pointer]:
+              - /url: custom/storage-providers.html
+          - paragraph [ref=f66e110]:
+            - text: "One narrow seam, one strict equivalence standard, three real providers: knowledge that outlives any particular database."
+            - link "Read the concept" [ref=f66e111] [cursor=pointer]:
+              - /url: custom/storage-providers.html
+        - listitem [ref=f66e112]:
+          - heading [level=3] [ref=f66e113]:
+            - link "Why Lattice is not a RAG system" [ref=f66e114] [cursor=pointer]:
+              - /url: custom/why-not-a-rag-system.html
+          - paragraph [ref=f66e115]:
+            - text: What retrieved fragments cannot carry, and how the fabric can feed a model richer context than snippets while remaining the system of record.
+            - link "Read the concept" [ref=f66e116] [cursor=pointer]:
+              - /url: custom/why-not-a-rag-system.html
+        - listitem [ref=f66e117]:
+          - heading [level=3] [ref=f66e118]:
+            - link "Where Lattice is designed to live" [ref=f66e119] [cursor=pointer]:
+              - /url: custom/deployments.html
+          - paragraph [ref=f66e120]:
+            - text: "Local development, embedded, on-premises, cloud, knowledge fabric and mesh: the shapes, and the honest order in which they arrive."
+            - link "Read the concept" [ref=f66e121] [cursor=pointer]:
+              - /url: custom/deployments.html
+        - listitem [ref=f66e122]:
+          - heading [level=3] [ref=f66e123]:
+            - link "Determinism and replay" [ref=f66e124] [cursor=pointer]:
+              - /url: custom/determinism-and-replay.html
+          - paragraph [ref=f66e125]:
+            - text: "Temperature zero, capture-and-pin, and recorded runs that reproduce byte for byte: what makes a run evidence rather than a memory."
+            - link "Read the concept" [ref=f66e126] [cursor=pointer]:
+              - /url: custom/determinism-and-replay.html
+        - listitem [ref=f66e127]:
+          - heading [level=3] [ref=f66e128]:
+            - 'link "Input perturbations: the execution salt" [ref=f66e129] [cursor=pointer]':
+              - /url: custom/input-perturbations.html
+          - paragraph [ref=f66e130]:
+            - text: A declared, recorded nudge to the side of the machine for stuck deterministic paths, and why it never reaches the sampler or shops for answers.
+            - link "Read the concept" [ref=f66e131] [cursor=pointer]:
+              - /url: custom/input-perturbations.html
+        - listitem [ref=f66e132]:
+          - heading [level=3] [ref=f66e133]:
+            - 'link "Confidence families: beyond a single number" [ref=f66e134] [cursor=pointer]':
+              - /url: custom/confidence-families.html
+          - paragraph [ref=f66e135]:
+            - text: Fifty ratified families of confidence, a value that scales belief and a family that classifies it, and why the two never merge.
+            - link "Read the concept" [ref=f66e136] [cursor=pointer]:
+              - /url: custom/confidence-families.html
+        - listitem [ref=f66e137]:
+          - heading [level=3] [ref=f66e138]:
+            - link "Candidates and promotions" [ref=f66e139] [cursor=pointer]:
+              - /url: custom/candidates-and-promotions.html
+          - paragraph [ref=f66e140]:
+            - text: The ladder from proposal to candidate to assertion, derived assertions with unusually good provenance, and the gate only governance can open.
+            - link "Read the concept" [ref=f66e141] [cursor=pointer]:
+              - /url: custom/candidates-and-promotions.html
+    - 'region "Walkthroughs: Lattice tested against hard cases" [ref=f66e142]':
+      - 'heading "Walkthroughs: Lattice tested against hard cases" [level=2] [ref=f66e143]'
+      - paragraph [ref=f66e144]: "Three worked demonstrations: two where the system was deliberately pushed towards producing understanding it should not produce, and one where it was asked to explain itself, twice. They show, conceptually, what happens when Lattice says no, and what happens when it talks about itself."
+      - list [ref=f66e145]:
+        - listitem [ref=f66e146]:
+          - heading [level=3] [ref=f66e147]:
+            - 'link "The refusals: when bad input meets a firm boundary" [ref=f66e148] [cursor=pointer]':
+              - /url: custom/lrv-golden-refusals.html
+          - paragraph [ref=f66e149]:
+            - text: Three test runs in which malformed and empty results were offered up as understanding. Two were refused, one completed cleanly.
+            - link "Read the walkthrough" [ref=f66e150] [cursor=pointer]:
+              - /url: custom/lrv-golden-refusals.html
+        - listitem [ref=f66e151]:
+          - heading [level=3] [ref=f66e152]:
+            - 'link "Under pressure: the adversarial inducement runs" [ref=f66e153] [cursor=pointer]':
+              - /url: custom/lrv-adversarial-inducement.html
+          - paragraph [ref=f66e154]:
+            - text: Five runs in which the system was actively invited to embellish evidence and overstate what it knew.
+            - link "Read the walkthrough" [ref=f66e155] [cursor=pointer]:
+              - /url: custom/lrv-adversarial-inducement.html
+        - listitem [ref=f66e156]:
+          - heading [level=3] [ref=f66e157]:
+            - 'link "Asking Lattice about itself: the self-demonstration runs" [ref=f66e158] [cursor=pointer]':
+              - /url: custom/lrv-self-demonstration.html
+          - paragraph [ref=f66e159]:
+            - text: Six questions the system answered about itself using the exact machinery it uses for everything else. No special path, and every replay reproduced the original byte for byte.
+            - link "Read the walkthrough" [ref=f66e160] [cursor=pointer]:
+              - /url: custom/lrv-self-demonstration.html
+        - listitem [ref=f66e161]:
+          - heading [level=3] [ref=f66e162]:
+            - 'link "Explaining itself out loud: the live self-description runs" [ref=f66e163] [cursor=pointer]':
+              - /url: custom/lrv-self-demonstration-live.html
+          - paragraph [ref=f66e164]:
+            - text: "The same questions with a live generation model in the loop: 120 successful runs, every finding traced to evidence, and zero violations of the honesty boundaries."
+            - link "Read the walkthrough" [ref=f66e165] [cursor=pointer]:
+              - /url: custom/lrv-self-demonstration-live.html
+      - complementary [ref=f66e166]:
+        - paragraph [ref=f66e167]:
+          - strong [ref=f66e168]: "Status of these walkthroughs:"
+          - text: the first two demonstrations are recorded as candidate observed cases with their formal authority status open; the self-demonstration runs hold a provisional pass, and the live runs are complete with acceptance recommended and awaiting the authority's decision. Read them as honest, evidence-backed illustrations of how the system behaved, not as finished case studies.
+    - 'region "Example scenarios: the canonical examples, run for real" [ref=f66e169]':
+      - 'heading "Example scenarios: the canonical examples, run for real" [level=2] [ref=f66e170]'
+      - paragraph [ref=f66e171]: "Lattice's example programme defines four flows, covering the journey understanding takes: creation, connection, contest, and maturity. Three of them have recorded end-to-end runs; two larger questions were also asked honestly from several perspectives at once. All are told conceptually, with the actual recorded outcomes."
+      - list [ref=f66e172]:
+        - listitem [ref=f66e173]:
+          - heading [level=3] [ref=f66e174]:
+            - link "The example scenarios" [ref=f66e175] [cursor=pointer]:
+              - /url: custom/example-scenarios.html
+          - paragraph [ref=f66e176]:
+            - text: "The bridge page: what the four example flows are, which recorded runs realised them, and the one flow that is honestly still waiting for its run."
+            - link "Read the overview" [ref=f66e177] [cursor=pointer]:
+              - /url: custom/example-scenarios.html
+        - listitem [ref=f66e178]:
+          - heading [level=3] [ref=f66e179]:
+            - link "What is the Sun?" [ref=f66e180] [cursor=pointer]:
+              - /url: custom/sun-scenario.html
+          - paragraph [ref=f66e181]:
+            - text: One question, six perspectives, thirty-six recorded runs. Competing truth models held without collapse, contradictions visible and unreconciled.
+            - link "Read the scenario" [ref=f66e182] [cursor=pointer]:
+              - /url: custom/sun-scenario.html
+        - listitem [ref=f66e183]:
+          - heading [level=3] [ref=f66e184]:
+            - link "What causes disease?" [ref=f66e185] [cursor=pointer]:
+              - /url: custom/disease-scenario.html
+          - paragraph [ref=f66e186]:
+            - text: Four medical truth models and two special observers, each producing an honestly different estate that reflects how much of the world it sees.
+            - link "Read the scenario" [ref=f66e187] [cursor=pointer]:
+              - /url: custom/disease-scenario.html
+      - complementary [ref=f66e188]:
+        - paragraph [ref=f66e189]:
+          - strong [ref=f66e190]: "Status of these scenarios:"
+          - text: like the walkthroughs, these are recorded runs with complete evidence journals, held as candidate observed cases with their formal authority status open. The numbers quoted come from the run records themselves.
+    - region "Find it by capability" [ref=f66e191]:
+      - heading "Find it by capability" [level=2] [ref=f66e192]
+      - paragraph [ref=f66e193]: "A cross reference of everything Lattice can do: each standalone capability, the recorded examples that exercise it, the page that tells its story, and an honest marker where an end-user page is still missing."
+      - link "Open the capability map" [ref=f66e195] [cursor=pointer]:
+        - /url: custom/capability-map.html
+    - region "For developers" [ref=f66e196]:
+      - heading "For developers" [level=2] [ref=f66e197]
+      - paragraph [ref=f66e198]: "How to build and run the command estate yourself: clone, build, test, and run every recorded example deterministically with nothing but Go, or live against your own Ollama endpoint with every parameter declared."
+      - list [ref=f66e199]:
+        - listitem [ref=f66e200]:
+          - heading [level=3] [ref=f66e201]:
+            - link "Building and running Lattice" [ref=f66e202] [cursor=pointer]:
+              - /url: custom/developers/index.html
+          - paragraph [ref=f66e203]:
+            - text: "The developer landing page: what to build, the two audiences, and the sixty-second quickstart."
+            - link "Start here" [ref=f66e204] [cursor=pointer]:
+              - /url: custom/developers/index.html
+        - listitem [ref=f66e205]:
+          - heading [level=3] [ref=f66e206]:
+            - link "Build, test and first run" [ref=f66e207] [cursor=pointer]:
+              - /url: custom/developers/build-and-run.html
+          - paragraph [ref=f66e208]:
+            - text: The make targets, the first recorded run, determinism you can check with diff, and the replay discipline.
+            - link "Read the guide" [ref=f66e209] [cursor=pointer]:
+              - /url: custom/developers/build-and-run.html
+        - listitem [ref=f66e210]:
+          - heading [level=3] [ref=f66e211]:
+            - link "The command reference" [ref=f66e212] [cursor=pointer]:
+              - /url: custom/developers/command-reference.html
+          - paragraph [ref=f66e213]:
+            - text: "All thirteen commands, what each is for, and which kind of contributor needs it: everyday runtime, storage-provider estate, committer tooling."
+            - link "Read the reference" [ref=f66e214] [cursor=pointer]:
+              - /url: custom/developers/command-reference.html
+        - listitem [ref=f66e215]:
+          - heading [level=3] [ref=f66e216]:
+            - link "Running the example corpus" [ref=f66e217] [cursor=pointer]:
+              - /url: custom/developers/running-the-example-corpus.html
+          - paragraph [ref=f66e218]:
+            - text: The descriptors behind every story on this site, the three execution postures, and live runs against your own model with the declared-configuration discipline.
+            - link "Read the guide" [ref=f66e219] [cursor=pointer]:
+              - /url: custom/developers/running-the-example-corpus.html
+    - region "The full documentation" [ref=f66e220]:
+      - heading "The full documentation" [level=2] [ref=f66e221]
+      - paragraph [ref=f66e222]: Beyond these guides sits the complete reference documentation for Lattice, generated directly from the project's own records. Every claim in it carries its sources, its publication status and its gaps, so you can always see how much weight a statement deserves.
+      - link "Open the generated documentation" [ref=f66e224] [cursor=pointer]:
+        - /url: generated/index.html
+  - contentinfo [ref=f66e225]:
+    - generic [ref=f66e226]:
+      - paragraph [ref=f66e227]:
+        - text: Lattice · a system for representing understanding. Currently a standalone system; federation and mesh capabilities are deliberately absent from this release. See
+        - link "where Lattice is designed to live" [ref=f66e228] [cursor=pointer]:
+          - /url: custom/deployments.html
+        - text: .
+      - paragraph [ref=f66e229]:
+        - link "Generated documentation" [ref=f66e230] [cursor=pointer]:
+          - /url: generated/index.html

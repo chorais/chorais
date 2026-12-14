@@ -1,0 +1,27 @@
+{
+  "membership_before": 397,
+  "membership_after": 397,
+  "membership_never_expanded": true,
+  "pruned_deleted_pinned": [],
+  "re_pinned_count": 3,
+  "re_pinned": {
+    "chorais/runtime/stage_executor.py": {
+      "from": "7168be3c06261aea761bbf3309c98bf7c45e1d16f9bedb81350e9cd340605b87",
+      "to": "ad3d9aeef5a9f83db484e280c57218d86ebd7c368ffad58351ffee6020b84174"
+    },
+    "chorais/runtime/runtime_loop.py": {
+      "from": "ce81f2a15e8cb68b01a39e4bc916c2ec4eecf26aa4e17587260ba6e59c9e3b01",
+      "to": "c8af6cd127bcf978b30fcf3447c55e771177753d5bc06144f903bb3c4e0e49b9"
+    },
+    "chorais/scena/ast.py": {
+      "from": "503ff1704ff71adc929fa5df2c5a1aeb49dbe8fce4fce8d983869c0e9d2ffbc5",
+      "to": "e18a93a4a960f8bea1173df023d761632ade9df659db23c57aa60729ffa0b331"
+    }
+  },
+  "manifest_digest_before": "6e132f69a06802e425c009abf1d2366de8413d448c89576305c82de7b8e7e63e",
+  "manifest_digest_after": "924b3c3f5c65d108c623950183cf2034d9ad3ca141dd12e7ad68d3dfa347224c",
+  "digest_stable_on_reread": true,
+  "live_hash_snapshots_stable": true,
+  "epochs_unchanged": true,
+  "coordinator_membership_excluded": true
+}

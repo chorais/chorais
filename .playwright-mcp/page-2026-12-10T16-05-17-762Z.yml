@@ -1,0 +1,94 @@
+- generic [active] [ref=f71e1]:
+  - link "Skip to content" [ref=f71e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f71e3]:
+    - link [ref=f71e4] [cursor=pointer]:
+      - /url: ../index.html
+      - img "Lattice" [ref=f71e5]
+    - link "A living cognitive fabric" [ref=f71e6] [cursor=pointer]:
+      - /url: ../index.html
+    - navigation "Main" [ref=f71e8]:
+      - list [ref=f71e9]:
+        - listitem [ref=f71e10]:
+          - link "Home" [ref=f71e11] [cursor=pointer]:
+            - /url: ../index.html
+        - listitem [ref=f71e12]:
+          - link "Examples" [ref=f71e13] [cursor=pointer]:
+            - /url: example-scenarios.html
+        - listitem [ref=f71e14]:
+          - link "Walkthroughs" [ref=f71e15] [cursor=pointer]:
+            - /url: lrv-walkthroughs.html
+        - listitem [ref=f71e16]:
+          - link "Capability map" [ref=f71e17] [cursor=pointer]:
+            - /url: capability-map.html
+        - listitem [ref=f71e18]:
+          - link "Full documentation" [ref=f71e19] [cursor=pointer]:
+            - /url: ../generated/index.html
+  - main [ref=f71e20]:
+    - generic [ref=f71e22]:
+      - paragraph [ref=f71e23]: Operational scenario · recorded runs
+      - heading "Many perspectives, one formation" [level=1] [ref=f71e24]
+      - paragraph [ref=f71e25]: "An honest gap, and the recorded runs that closed it: several declared perspectives conditioning a single act of understanding."
+    - generic [ref=f71e27]:
+      - paragraph [ref=f71e28]:
+        - text: The
+        - link "Sun scenario" [ref=f71e29] [cursor=pointer]:
+          - /url: sun-scenario.html
+        - text: and the
+        - link "disease scenario" [ref=f71e30] [cursor=pointer]:
+          - /url: disease-scenario.html
+        - text: "show what a single perspective does: one declared stance, one reading, competing truth models held side by side. A natural next question follows immediately. What happens when several perspectives are declared together and asked to shape one formation of understanding, at the same time, over the same fabric?"
+      - paragraph [ref=f71e31]: "For most of this programme the honest answer was: the design existed, the many-perspectives side existed, but the machinery that folds several perspectives into one formation did not. The validation commission known as MPV-01 said exactly that, in exactly those words: multi-perspective conditioning was not currently realised. Many perspectives could yield many independent formations; many perspectives yielding one formation could not yet be demonstrated. The gap was recorded rather than papered over, which is the Lattice way."
+      - heading "Closing the gap" [level=2] [ref=f71e32]
+      - paragraph [ref=f71e33]: "The follow-up commission, MPV-RL-1, closed it. The disposition of record states the outcome directly: multi-perspective conditioning equals realised, with many perspectives down to one formation now evidenced operationally."
+      - paragraph [ref=f71e34]: "What that means concretely, in the language of the runs:"
+      - list [ref=f71e35]:
+        - listitem [ref=f71e36]:
+          - strong [ref=f71e37]: A declared set.
+          - text: A run now declares a set of perspectives, each with its own stated purpose, and the whole set is carried through the journal, member by member.
+        - listitem [ref=f71e38]:
+          - strong [ref=f71e39]: A conflict strategy.
+          - text: "When perspectives pull on the same item, a declared strategy decides how the contest is resolved: priority, weighted, ordered, visibility, or a hybrid. Visibility is the accepted default of record, and it resolves contests by making the contest visible rather than hiding it."
+        - listitem [ref=f71e40]:
+          - strong [ref=f71e41]: Attribution.
+          - text: Each item in the formation carries a statement of which perspective(s) decided it, or an honest "unattributed, absence disclosed" when nothing did.
+        - listitem [ref=f71e42]:
+          - strong [ref=f71e43]: Replay.
+          - text: Every arm replays. Across the differential suites the ledger records zero replay divergences, and the runtime test suite passes nine for nine.
+        - listitem [ref=f71e44]:
+          - strong [ref=f71e45]: Live formation.
+          - text: Eight live runs against a real model, spanning disease, climate, nuclear, hospital and city estates plus recovery, evolution and exchange estates, each produced a distinct, genuinely formed understanding under its declared set, not an echo of the input.
+      - heading "Ordering and composition carry through" [level=2] [ref=f71e46]
+      - paragraph [ref=f71e47]: Just as the lens work proved that lens order matters, the multi-perspective runs proved the same discipline at the level of perspective sets. The same members in a different order produce different digests. The same members with a different strategy produce different digests. Composition, ordering, strategy and attribution are each deterministic, disclosed functions of what was declared, and the tests pin each of those separations down individually.
+      - complementary [ref=f71e48]:
+        - paragraph [ref=f71e49]:
+          - strong [ref=f71e50]: "What the records honestly disclose:"
+          - text: "with full prose explanations declared for every perspective, the attribution matcher can become generous, because nearly every explanation shares common words. The records classify this as disclosed operational behaviour, not a failure: attribution stays deterministic, replayable and fully disclosed, and the strategies resolve contested cases with declared precedence. A quarantined-style honesty is kept here too: the finding is in the ledger, not in a footnote."
+      - paragraph [ref=f71e52]:
+        - strong [ref=f71e53]: "One habit worth remembering:"
+        - text: a formation can now be shaped by a team of declared perspectives rather than a single stance, with every member, every strategy and every attribution on the record and replayable.
+      - paragraph [ref=f71e54]:
+        - text: "Recorded sources: descriptors"
+        - code [ref=f71e55]: EX-MPV-R1-DISEASE
+        - text: through
+        - code [ref=f71e56]: EX-MPV-R5-CITY
+        - text: and
+        - code [ref=f71e57]: EX-MPV-I1-RECOVERY
+        - text: through
+        - code [ref=f71e58]: EX-MPV-I3-EXCHANGE
+        - text: in
+        - code [ref=f71e59]: lattice/tests/descriptors/
+        - text: ; evidence under
+        - code [ref=f71e60]: lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2-MPV-RL1/
+        - text: ; the earlier honest negative in the MPV-01 disposition records, and the closure in the MPV-RL-1 disposition, both in the governance history.
+      - navigation "Scenario order" [ref=f71e61]:
+        - 'link "Previous: same knowledge, different lenses" [ref=f71e62] [cursor=pointer]':
+          - /url: lens-scenarios.html
+        - 'link "Next: the fabric under real conditions" [ref=f71e63] [cursor=pointer]':
+          - /url: operational-scenario.html
+  - contentinfo [ref=f71e64]:
+    - paragraph [ref=f71e66]:
+      - text: Lattice · human-written guides for end users. For the full reference, see the
+      - link "generated documentation" [ref=f71e67] [cursor=pointer]:
+        - /url: ../generated/index.html
+      - text: .

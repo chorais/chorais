@@ -1,0 +1,173 @@
+- generic [active] [ref=f99e1]:
+  - link "Skip to content" [ref=f99e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f99e3]:
+    - link "Fugue · the orchestration method" [ref=f99e4] [cursor=pointer]:
+      - /url: index.html
+      - generic [ref=f99e5]: Fugue
+      - generic [ref=f99e6]: · the orchestration method
+    - navigation "Main" [ref=f99e7]:
+      - list [ref=f99e8]:
+        - listitem [ref=f99e9]:
+          - link "The Method" [ref=f99e10] [cursor=pointer]:
+            - /url: the-method.html
+        - listitem [ref=f99e11]:
+          - link "Conversations" [ref=f99e12] [cursor=pointer]:
+            - /url: conversation-orchestration.html
+        - listitem [ref=f99e13]:
+          - link "Personas" [ref=f99e14] [cursor=pointer]:
+            - /url: personas.html
+        - listitem [ref=f99e15]:
+          - link "Skills Suite" [ref=f99e16] [cursor=pointer]:
+            - /url: skills-suite.html
+        - listitem [ref=f99e17]:
+          - link "Concepts" [ref=f99e18] [cursor=pointer]:
+            - /url: concepts.html
+        - listitem [ref=f99e19]:
+          - link "Two Stacks" [ref=f99e20] [cursor=pointer]:
+            - /url: two-stacks.html
+  - main [ref=f99e21]:
+    - generic [ref=f99e24]:
+      - paragraph [ref=f99e25]: Skills reference · the agents stack
+      - heading "Skills reference" [level=1] [ref=f99e26]
+      - paragraph [ref=f99e27]: Every skill in the suite, family by family, each with its verbatim description, its place in the lifecycle, and its authority limits.
+    - generic [ref=f99e28]:
+      - generic [ref=f99e29]:
+        - paragraph [ref=f99e30]:
+          - link "← All skills" [ref=f99e31] [cursor=pointer]:
+            - /url: index.html
+        - heading "Lifecycle and governance · 7 skills" [level=2] [ref=f99e32]
+        - generic [ref=f99e33]:
+          - link [ref=f99e34] [cursor=pointer]:
+            - /url: fugue-governance.html
+            - heading "fugue-governance" [level=3] [ref=f99e35]
+            - paragraph [ref=f99e36]: "The governance core every Fugue skill inherits: evidence discipline, confidence, and the record-class model."
+          - link [ref=f99e37] [cursor=pointer]:
+            - /url: fugue-initialise.html
+            - heading "fugue-initialise" [level=3] [ref=f99e38]
+            - paragraph [ref=f99e39]: Establish repository understanding and generate the foundational Fugue artefacts.
+          - link [ref=f99e40] [cursor=pointer]:
+            - /url: fugue-startup.html
+            - heading "fugue-startup" [level=3] [ref=f99e41]
+            - paragraph [ref=f99e42]: Reconstruct current programme state and brief a new Fugue session.
+          - link [ref=f99e43] [cursor=pointer]:
+            - /url: fugue-tranche-open.html
+            - heading "fugue-tranche-open" [level=3] [ref=f99e44]
+            - paragraph [ref=f99e45]: "Open a new tranche: verify preconditions, create authoritative state and tranche DECOR."
+          - link [ref=f99e46] [cursor=pointer]:
+            - /url: fugue-reconcile.html
+            - heading "fugue-reconcile" [level=3] [ref=f99e47]
+            - paragraph [ref=f99e48]: Verify declared work against recorded outputs and prepare closure evidence.
+          - link [ref=f99e49] [cursor=pointer]:
+            - /url: fugue-tranche-closure.html
+            - heading "fugue-tranche-closure" [level=3] [ref=f99e50]
+            - paragraph [ref=f99e51]: Consume the complete tranche evidence package and produce the permanent historical interpretation.
+          - link [ref=f99e52] [cursor=pointer]:
+            - /url: fugue-programme-determine.html
+            - heading "fugue-programme-determine" [level=3] [ref=f99e53]
+            - paragraph [ref=f99e54]: Determine the historical reality and completion posture of a completed programme.
+        - heading "Programme governance · 3 skills" [level=2] [ref=f99e55]
+        - generic [ref=f99e56]:
+          - link [ref=f99e57] [cursor=pointer]:
+            - /url: programme-open.html
+            - heading "programme-open" [level=3] [ref=f99e58]
+            - paragraph [ref=f99e59]: "Establish a new programme: purpose, outcomes, completion model, and the initial tranche map."
+          - link [ref=f99e60] [cursor=pointer]:
+            - /url: readiness-determine.html
+            - heading "readiness-determine" [level=3] [ref=f99e61]
+            - paragraph [ref=f99e62]: Assess whether a completed programme is ready for its next intended state.
+          - link [ref=f99e63] [cursor=pointer]:
+            - /url: programme-close.html
+            - heading "programme-close" [level=3] [ref=f99e64]
+            - paragraph [ref=f99e65]: Retire a completed programme and preserve it as a complete historical governance record.
+        - heading "ADR pipeline · 8 skills" [level=2] [ref=f99e66]
+        - generic [ref=f99e67]:
+          - link [ref=f99e68] [cursor=pointer]:
+            - /url: adr-discover.html
+            - heading "adr-discover" [level=3] [ref=f99e69]
+            - paragraph [ref=f99e70]: Discover architectural context for an ADR. Read-only.
+          - link [ref=f99e71] [cursor=pointer]:
+            - /url: adr-analyse.html
+            - heading "adr-analyse" [level=3] [ref=f99e72]
+            - paragraph [ref=f99e73]: Transform an ADR Context Package into an Architecture Analysis Package.
+          - link [ref=f99e74] [cursor=pointer]:
+            - /url: adr-quality.html
+            - heading "adr-quality" [level=3] [ref=f99e75]
+            - paragraph [ref=f99e76]: Evaluate ADR quality against a scored question set. Advisory only.
+          - link [ref=f99e77] [cursor=pointer]:
+            - /url: adr-decor.html
+            - heading "adr-decor" [level=3] [ref=f99e78]
+            - paragraph [ref=f99e79]: Strategic architectural assessment through five lenses. Optional.
+          - link [ref=f99e80] [cursor=pointer]:
+            - /url: adr-determine.html
+            - heading "adr-determine" [level=3] [ref=f99e81]
+            - paragraph [ref=f99e82]: Advisory ADR readiness recommendation. Authority remains external.
+          - link [ref=f99e83] [cursor=pointer]:
+            - /url: adr-draft.html
+            - heading "adr-draft" [level=3] [ref=f99e84]
+            - paragraph [ref=f99e85]: Generate a candidate ADR. Never writes docs/adr/.
+          - link [ref=f99e86] [cursor=pointer]:
+            - /url: adr-lifecycle.html
+            - heading "adr-lifecycle" [level=3] [ref=f99e87]
+            - paragraph [ref=f99e88]: Advisory ADR lifecycle guidance without altering state.
+          - link [ref=f99e89] [cursor=pointer]:
+            - /url: adr-governance.html
+            - heading "adr-governance" [level=3] [ref=f99e90]
+            - paragraph [ref=f99e91]: Governance traceability around an ADR, consumed by reference only.
+        - heading "Documentation pipeline · 8 skills" [level=2] [ref=f99e92]
+        - generic [ref=f99e93]:
+          - link [ref=f99e94] [cursor=pointer]:
+            - /url: docs-discover.html
+            - heading "docs-discover" [level=3] [ref=f99e95]
+            - paragraph [ref=f99e96]: Discover documentation-relevant knowledge from a project.
+          - link [ref=f99e97] [cursor=pointer]:
+            - /url: docs-interview.html
+            - heading "docs-interview" [level=3] [ref=f99e98]
+            - paragraph [ref=f99e99]: Identify gaps in documented understanding and extract knowledge from experts.
+          - link [ref=f99e100] [cursor=pointer]:
+            - /url: docs-graph.html
+            - heading "docs-graph" [level=3] [ref=f99e101]
+            - paragraph [ref=f99e102]: Construct a semantic content graph from discovered project knowledge.
+          - link [ref=f99e103] [cursor=pointer]:
+            - /url: docs-generate.html
+            - heading "docs-generate" [level=3] [ref=f99e104]
+            - paragraph [ref=f99e105]: Generate website documentation from the semantic content graph.
+          - link [ref=f99e106] [cursor=pointer]:
+            - /url: docs-diagram.html
+            - heading "docs-diagram" [level=3] [ref=f99e107]
+            - paragraph [ref=f99e108]: Generate visual representations of understanding.
+          - link [ref=f99e109] [cursor=pointer]:
+            - /url: docs-validate.html
+            - heading "docs-validate" [level=3] [ref=f99e110]
+            - paragraph [ref=f99e111]: Validate integrity, truthfulness, completeness and connectivity of generated documentation.
+          - link [ref=f99e112] [cursor=pointer]:
+            - /url: docs-audit.html
+            - heading "docs-audit" [level=3] [ref=f99e113]
+            - paragraph [ref=f99e114]: Longitudinal analysis of the documentation ecosystem.
+          - link [ref=f99e115] [cursor=pointer]:
+            - /url: docs-publish.html
+            - heading "docs-publish" [level=3] [ref=f99e116]
+            - paragraph [ref=f99e117]: Prepare validated documentation for publication.
+        - heading "Shared resources, not a skill" [level=2] [ref=f99e118]
+        - paragraph [ref=f99e119]:
+          - code [ref=f99e120]: agents/docs-shared/
+          - text: "holds the documentation skills' shared library: contracts, enums, examples, ids, principles and schemas, including the design-concerns contract. It has no SKILL.md and is not invocable; the documentation skills consume it as a resource."
+        - paragraph [ref=f99e122]:
+          - strong [ref=f99e123]: Reading order.
+          - text: The seven lifecycle skills run in the position chain described on
+          - link "Skills Suite" [ref=f99e124] [cursor=pointer]:
+            - /url: ../skills-suite.html
+          - text: ": initialise, startup, tranche-open, then tranche work, then reconcile, then closure and determination. Programme, ADR and documentation skills run as their pipelines require. Each page quotes the skill's own description verbatim and links back to the recorded source."
+        - generic [ref=f99e125]:
+          - paragraph [ref=f99e126]:
+            - strong [ref=f99e127]: Recorded sources
+          - paragraph [ref=f99e128]:
+            - code [ref=f99e129]: fugue/agents/index/SKILL.md
+      - navigation "Skill pages" [ref=f99e130]
+  - contentinfo [ref=f99e131]:
+    - generic [ref=f99e132]:
+      - paragraph [ref=f99e133]: Fugue · hand-built static reading room. Part of the chorais.dev documentation family.
+      - paragraph [ref=f99e134]:
+        - text: All published material is
+        - strong [ref=f99e135]: draft (PRE-RC, pending review)
+        - text: unless marked otherwise.

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 from chorais.execution.admission import RegistryCategoryLoader, RuntimeRegistryHubBuilder
@@ -31,8 +32,11 @@ class _ToolsRegistryProvider(RegistryProvider):
 
 
 def _make_ep(name: str, value) -> MagicMock:
+    # A-1 three-source version-carrier double: entry-point name encodes
+    # Name@Version and EntryPoint.dist.version cross-validates it.
     ep = MagicMock()
-    ep.name = name
+    ep.name = f"{name}@1.0"
+    ep.dist = SimpleNamespace(version="1.0")
     ep.load.return_value = value
     return ep
 
@@ -61,7 +65,7 @@ class TestRegistryCategoryLoader(unittest.TestCase):
 
         self.assertEqual(loader.registries, {})
         self.assertEqual(len(loader.load_errors), 1)
-        self.assertEqual(loader.load_errors[0].entry_point, "bad_provider")
+        self.assertEqual(loader.load_errors[0].entry_point, "bad_provider@1.0")
 
 
 class TestRuntimeRegistryHubBuilderCategoryPlugins(unittest.TestCase):

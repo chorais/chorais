@@ -22,6 +22,20 @@ X.8.18 non-goals in this file:
 from dataclasses import dataclass, field
 from typing import Any, Literal, Mapping, Protocol
 
+from .executable_plan import StagePolicy
+from .parallel_coordinator import (
+    STATUS_FAILED,
+    STATUS_REFUSED,
+    STATUS_SUCCEEDED,
+    Participant,
+    ParticipantOutcome,
+    ParallelCoordinator,
+    StrategyError,
+    assert_quorum_attainable,
+    merge_participant_events,
+    parse_strategy,
+    resolve_join_deadlines,
+)
 from .runtime_classes import (
     CanonicalError,
     ExecutablePlan,
@@ -30,6 +44,7 @@ from .runtime_classes import (
     RuntimeStep,
     RuntimeState,
     RuntimeTraceEvent,
+    StageResult,
     canonical_error,
     canonical_payload,
     sort_runtime_trace_events,
@@ -269,6 +284,12 @@ class DefaultRuntimeLoop:
         state_transition_entry_state = self._snapshot_runtime_state(state)
         state_transition_records: list[Any] = []
 
+        # WS-4 L-FANOUT-S: Level-S deferred parallel stages (D2 §3) buffer
+        # between authoring and their join flush locus. The buffer drains at
+        # the first non-deferred stage and must never silently cross loop
+        # termination (D2 §3 boundary rule).
+        deferred_stage_ids: list[str] = []
+
         self._emit_event(
             state,
             trace,
@@ -328,6 +349,87 @@ class DefaultRuntimeLoop:
                     state_transition_records=state_transition_records,
                 )
 
+            # WS-4 L-FANOUT-S posture detection (D2 §3, D3 §6): a Level-S
+            # parallel marker stage buffers as a deferred participant; a join
+            # locus flushes the buffer before its own body executes. A stage
+            # declaring both postures is a loud materialisation ambiguity, not
+            # a silently-picked interpretation.
+            executing_stage = plan.stages_by_id[current_stage_id]
+            stage_config = executing_stage.config
+            has_block_invocations = (
+                isinstance(stage_config.get("parallel_invocations"), (list, tuple))
+                and bool(stage_config.get("parallel_invocations"))
+            )
+            level_s_marker = bool(stage_config.get("execution_parallel")) and not has_block_invocations
+            join_locus = bool(stage_config.get("wait_for")) or bool(stage_config.get("aggregate_mode"))
+
+            stage_deferred = False
+            flush_evidence: dict[str, Any] | None = None
+            flush_outputs: dict[str, Any] = {}
+            flush_errors: list[CanonicalError] = []
+            join_failed = False
+            precomputed_result: StageResult | None = None
+            if level_s_marker and join_locus:
+                # D3 §6 composition rules: a stage cannot be both a Level-S
+                # parallel participant and its own join flush locus.
+                precomputed_result = StageResult(
+                    status="error",
+                    errors=[
+                        canonical_error(
+                            origin="runtime",
+                            code="scena.materialisation.ambiguous_join_composition",
+                            message=(
+                                f"Stage {current_stage_id!r} declares both the "
+                                "parallel execution marker and join semantics "
+                                "(wait_for/aggregate_mode); a stage cannot be a "
+                                "Level-S parallel participant and its own join "
+                                "flush locus (D3 §6 composition rules)"
+                            ),
+                            metadata={"stage_id": current_stage_id},
+                        )
+                    ],
+                )
+            elif level_s_marker:
+                deferred_stage_ids.append(current_stage_id)
+                stage_deferred = True
+            else:
+                if deferred_stage_ids:
+                    flush_outputs, flush_errors, flush_evidence, join_failed = self._flush_deferred_participants(
+                        context=context,
+                        plan=plan,
+                        state=state,
+                        join_stage_id=current_stage_id,
+                        deferred_stage_ids=deferred_stage_ids,
+                        trace=trace,
+                    )
+                    deferred_stage_ids = []
+                elif bool(stage_config.get("wait_for")):
+                    # RC-WS4-2 (Addendum WS4-B): a wait join locus reached with
+                    # an empty deferral buffer is evaluated against the actual
+                    # coordination scope. An authored wait never silently
+                    # succeeds merely because the buffer is empty; success is
+                    # permitted only where every named dependency was previously
+                    # executed and its completion evidence remains available.
+                    flush_outputs, flush_errors, flush_evidence, join_failed = self._validate_empty_scope_wait(
+                        plan=plan,
+                        state=state,
+                        trace=trace,
+                        join_stage_id=current_stage_id,
+                    )
+                if flush_errors and join_failed:
+                    # D2 §3: a failed flush terminates the join stage's body —
+                    # the buffered coordination semantics were not realised and
+                    # are never silently discarded. RC-WS4-3: a successful join
+                    # decision with warning-severity markers (D3 §7 ``timeout
+                    # partial``) is NOT a failed flush; the body executes below
+                    # and the markers ride in canonical_errors.
+                    precomputed_result = StageResult(
+                        status="error",
+                        outputs=dict(flush_outputs),
+                        errors=flush_errors,
+                        events=[],
+                    )
+
             debug_collector.start_stage(current_stage_id, state.logical_time, state)
 
             self._emit_event(
@@ -346,21 +448,52 @@ class DefaultRuntimeLoop:
                 metadata={"stage_id": current_stage_id},
             )
 
-            stage_result = self.stage_executor.execute(
-                context=context,
-                plan=plan,
-                state=state,
-                stage_id=current_stage_id,
-            )
+            # WS-4 L-FANOUT-S: the stage body executes exactly once, at the
+            # canonical ceremony locus. Deferred markers, composition
+            # ambiguities and failed flushes substitute a precomputed result
+            # instead of executing the body; a successful flush merges its
+            # outputs ahead of the body's own outputs.
+            if stage_deferred:
+                stage_result = StageResult(status="success", outputs={}, events=[])
+            elif precomputed_result is not None:
+                stage_result = precomputed_result
+            else:
+                stage_result = self.stage_executor.execute(
+                    context=context,
+                    plan=plan,
+                    state=state,
+                    stage_id=current_stage_id,
+                )
+                if flush_outputs:
+                    stage_result.outputs = {**flush_outputs, **stage_result.outputs}
+                if flush_errors and not join_failed:
+                    # RC-WS4-3 (Addendum WS4-C §2 PARTIAL): a coordinator-success
+                    # join carrying warning-severity timeout markers completes
+                    # the stage normally; the markers stay attributable in
+                    # canonical_errors, mirroring the Level-I flush locus.
+                    stage_result.errors = [
+                        *stage_result.errors,
+                        *(dict(error) for error in flush_errors),
+                    ]
             trace.extend(stage_result.events)
             canonical_errors.extend(dict(error) for error in stage_result.errors)
 
+            stage_execution_end_metadata: dict[str, Any] = {
+                "stage_id": current_stage_id,
+                # WS-4 L-FANOUT-S: deferred Level-S markers report their
+                # buffering posture, not the synthetic routing result.
+                "status": "deferred" if stage_deferred else stage_result.status,
+            }
+            if flush_evidence is not None:
+                # WS-4 L-FANOUT-S: Level-S join evidence rides in existing
+                # stage ceremony metadata; no new trace event kind.
+                stage_execution_end_metadata["join_flush"] = flush_evidence
             self._emit_event(
                 state,
                 trace,
                 event_kind="stage_execution_end",
                 stage_id=current_stage_id,
-                metadata={"stage_id": current_stage_id, "status": stage_result.status},
+                metadata=stage_execution_end_metadata,
             )
             self.observer.on_stage_end(current_stage_id, stage_result, state)
             self._emit_event(
@@ -387,6 +520,21 @@ class DefaultRuntimeLoop:
                 and not is_ingress_stage
                 and self._contains_critical_policy_error(stage_result.errors)
             ):
+                # WS-4 L-FANOUT-S: buffered Level-S participants never cross a
+                # policy termination without their join flush (D2 §3 boundary
+                # rule); the crossing is loud, never silent.
+                if deferred_stage_ids:
+                    return self._deferral_boundary_result(
+                        deferred_stage_ids=deferred_stage_ids,
+                        state=state,
+                        trace=trace,
+                        canonical_errors=canonical_errors,
+                        debug_collector=debug_collector,
+                        stage_id=current_stage_id,
+                        state_transition_entry_state=state_transition_entry_state,
+                        state_transition_records=state_transition_records,
+                        finish_stage=True,
+                    )
                 # P0‑Prime ingress+gating remediation: ingress cannot be terminal
                 # for policy denials that belong to governor/safety/evaluator.
                 debug_collector.finish_stage(current_stage_id)
@@ -450,6 +598,22 @@ class DefaultRuntimeLoop:
             )
 
             if next_step.kind != "next_stage":
+                # WS-4 L-FANOUT-S: a router termination directly after a
+                # deferred Level-S marker is the real deferral-crossing
+                # scenario (D2 §3 boundary rule) — buffered participants never
+                # reached a join flush; the crossing is loud.
+                if deferred_stage_ids:
+                    return self._deferral_boundary_result(
+                        deferred_stage_ids=deferred_stage_ids,
+                        state=state,
+                        trace=trace,
+                        canonical_errors=canonical_errors,
+                        debug_collector=debug_collector,
+                        stage_id=current_stage_id,
+                        state_transition_entry_state=state_transition_entry_state,
+                        state_transition_records=state_transition_records,
+                        finish_stage=True,
+                    )
                 debug_collector.finish_stage(current_stage_id)
                 termination_error = self._termination_error(next_step)
                 if termination_error is not None:
@@ -485,6 +649,21 @@ class DefaultRuntimeLoop:
 
             next_stage_id = str(next_step.next_stage_id or "")
             if next_stage_id not in plan.stages_by_id:
+                # WS-4 L-FANOUT-S: buffered Level-S participants never cross an
+                # invalid-transition termination without their join flush (D2 §3
+                # boundary rule); the crossing is loud, never silent.
+                if deferred_stage_ids:
+                    return self._deferral_boundary_result(
+                        deferred_stage_ids=deferred_stage_ids,
+                        state=state,
+                        trace=trace,
+                        canonical_errors=canonical_errors,
+                        debug_collector=debug_collector,
+                        stage_id=current_stage_id,
+                        state_transition_entry_state=state_transition_entry_state,
+                        state_transition_records=state_transition_records,
+                        finish_stage=True,
+                    )
                 debug_collector.finish_stage(current_stage_id)
                 error = canonical_error(
                     origin="runtime",
@@ -532,6 +711,22 @@ class DefaultRuntimeLoop:
             governance_metadata = self._effective_governance_metadata(context)
             max_stages = int(governance_metadata.get("max_stages_executed", 100))
             if self._max_stage_limit_checks_enabled() and state.stage_counter > max_stages:
+                # WS-4 L-FANOUT-S: buffered Level-S participants never cross a
+                # max-stage-limit termination without their join flush (D2 §3
+                # boundary rule). This site's stage is already finished, so no
+                # finish_stage is issued here.
+                if deferred_stage_ids:
+                    return self._deferral_boundary_result(
+                        deferred_stage_ids=deferred_stage_ids,
+                        state=state,
+                        trace=trace,
+                        canonical_errors=canonical_errors,
+                        debug_collector=debug_collector,
+                        stage_id=next_stage_id,
+                        state_transition_entry_state=state_transition_entry_state,
+                        state_transition_records=state_transition_records,
+                        finish_stage=False,
+                    )
                 error = canonical_error(
                     origin="runtime",
                     code="runtime.policy.max_stage_limit_exceeded",
@@ -569,6 +764,450 @@ class DefaultRuntimeLoop:
                     state_transition_entry_state=state_transition_entry_state,
                     state_transition_records=state_transition_records,
                 )
+
+    def _deferral_boundary_result(
+        self,
+        *,
+        deferred_stage_ids: list[str],
+        state: RuntimeState,
+        trace: list[RuntimeTraceEvent],
+        canonical_errors: list[CanonicalError],
+        debug_collector: RuntimeLoopDebugCollector,
+        stage_id: str,
+        state_transition_entry_state: RuntimeState,
+        state_transition_records: tuple[Any, ...] | list[Any],
+        finish_stage: bool,
+    ) -> RuntimeResult:
+        """WS-4 L-FANOUT-S (D2 §3 boundary rule): loud loop termination when
+        buffered Level-S parallel participants cross a termination boundary
+        without ever reaching a join flush."""
+        code = "runtime.join.deferral_crossed_termination"
+        if finish_stage:
+            debug_collector.finish_stage(stage_id)
+        canonical_errors.append(
+            canonical_error(
+                origin="runtime",
+                code=code,
+                message=(
+                    f"Runtime loop terminated with {len(deferred_stage_ids)} deferred "
+                    f"parallel stage(s) ({', '.join(deferred_stage_ids)}) that never "
+                    "reached a join flush; authored coordination semantics were not "
+                    "silently discarded"
+                ),
+                metadata={
+                    "stage_id": stage_id,
+                    "deferred_stage_ids": list(deferred_stage_ids),
+                },
+            )
+        )
+        self.observer.on_loop_termination(code, state)
+        self._emit_event(
+            state,
+            trace,
+            event_kind="runtime_loop_observability_end",
+            stage_id=stage_id,
+            metadata={"termination_reason": code},
+        )
+        self._emit_event(
+            state,
+            trace,
+            event_kind="runtime_loop_terminated",
+            stage_id=stage_id,
+            metadata={"termination_reason": code, "status": "error"},
+        )
+        return self._result(
+            status="error",
+            final_stage_id=stage_id,
+            termination_reason=code,
+            state=state,
+            trace=trace,
+            canonical_errors=canonical_errors,
+            debug_snapshots=debug_collector.snapshots(),
+            state_transition_entry_state=state_transition_entry_state,
+            state_transition_records=state_transition_records,
+        )
+
+    def _flush_deferred_participants(
+        self,
+        *,
+        context: PersonaRuntimeContext,
+        plan: ExecutablePlan,
+        state: RuntimeState,
+        join_stage_id: str,
+        deferred_stage_ids: list[str],
+        trace: list[RuntimeTraceEvent],
+    ) -> tuple[dict[str, Any], list[CanonicalError], dict[str, Any], bool]:
+        """WS-4 L-FANOUT-S (D2 §3, D3 §6): drain buffered Level-S parallel
+        stages into the join stage's fan-out, then aggregate per its authored
+        strategy/timeout/determinism configuration.
+
+        Returns ``(outputs, errors, evidence, join_failed)``. ``join_failed``
+        distinguishes a coordinator-level failure (the join stage's body must
+        not execute, D2 §3) from a successful join decision that carries
+        warning-severity markers (e.g. the D3 §7 ``timeout partial``
+        completion outcome, RC-WS4-3): the body executes normally and the
+        markers ride in ``canonical_errors`` without failing the stage.
+        """
+        base_evidence: dict[str, Any] = {
+            "stage_id": join_stage_id,
+            "deferred_participants": list(deferred_stage_ids),
+        }
+        join_stage = plan.stages_by_id.get(join_stage_id)
+        join_cfg: dict[str, Any] = dict(join_stage.config) if join_stage is not None else {}
+
+        # Named semantics (D3 §4): wait_for names the required participants;
+        # every named target must be a deferred Level-S participant.
+        wait_raw = join_cfg.get("wait_for")
+        wait_names = [str(name) for name in wait_raw] if isinstance(wait_raw, (list, tuple)) else []
+        required_keys = [f"stage:{name}" for name in wait_names]
+        deferred_keys = {f"stage:{sid}" for sid in deferred_stage_ids}
+
+        required_set: frozenset[str] = frozenset()
+        strategy = "all"
+        quorum_n: int | None = None
+        if wait_names:
+            missing = [key for key in required_keys if key not in deferred_keys]
+            if missing:
+                return (
+                    {},
+                    [
+                        canonical_error(
+                            origin="runtime",
+                            code="scena.materialisation.wait_target_not_parallel",
+                            message=(
+                                f"stage {join_stage_id!r} waits for parallel "
+                                f"participant(s) {missing} that were never deferred "
+                                "as Level-S parallel stages"
+                            ),
+                            metadata={"stage_id": join_stage_id, "missing_wait_targets": missing},
+                        )
+                    ],
+                    base_evidence,
+                    True,
+                )
+            strategy = "named"
+            required_set = frozenset(required_keys)
+            strategy_raw: Any = join_cfg.get("parallel_strategy")
+            if strategy_raw is not None and strategy_raw != "named":
+                return (
+                    {},
+                    [
+                        canonical_error(
+                            origin="runtime",
+                            code="scena.materialisation.ambiguous_join_composition",
+                            message=(
+                                f"stage {join_stage_id!r} declares both wait_for named "
+                                f"participants and a parallel_strategy {strategy_raw!r}; "
+                                "the join semantics are ambiguous"
+                            ),
+                            metadata={"stage_id": join_stage_id, "parallel_strategy": str(strategy_raw)},
+                        )
+                    ],
+                    base_evidence,
+                    True,
+                )
+        else:
+            strategy_raw = join_cfg.get("parallel_strategy")
+            if strategy_raw is None:
+                strategy = "all"
+            else:
+                try:
+                    strategy, quorum_n = parse_strategy(strategy_raw)
+                except StrategyError as exc:
+                    return (
+                        {},
+                        [
+                            canonical_error(
+                                origin="runtime",
+                                code=exc.code,
+                                message=str(exc),
+                                metadata={"stage_id": join_stage_id, **exc.metadata},
+                            )
+                        ],
+                        base_evidence,
+                        True,
+                    )
+        if quorum_n is not None:
+            try:
+                assert_quorum_attainable(quorum_n, len(deferred_stage_ids), stage_id=join_stage_id)
+            except StrategyError as exc:
+                return (
+                    {},
+                    [
+                        canonical_error(
+                            origin="runtime",
+                            code=exc.code,
+                            message=str(exc),
+                            metadata={"stage_id": join_stage_id, **exc.metadata},
+                        )
+                    ],
+                    base_evidence,
+                    True,
+                )
+
+        # Timeout mapping (D2 §7): same reconciliation as the Level-B locus —
+        # authored timeout defaults to ``continue``; a tighter host stage
+        # policy clamps the authored deadline and can never be loosened.
+        stage_policy = plan.stage_policies.get(join_stage_id)
+        host_ms = (
+            int(stage_policy.timeout_ms)
+            if isinstance(stage_policy, StagePolicy) and stage_policy.timeout_ms is not None
+            else None
+        )
+        try:
+            timeout_mode, participant_deadline_s, scope_deadline_s = resolve_join_deadlines(
+                join_cfg,
+                stage_id=join_stage_id,
+                host_timeout_ms=host_ms,
+            )
+        except StrategyError as exc:
+            return (
+                {},
+                [
+                    canonical_error(
+                        origin="runtime",
+                        code=exc.code,
+                        message=str(exc),
+                        metadata={"stage_id": join_stage_id, **exc.metadata},
+                    )
+                ],
+                base_evidence,
+                True,
+            )
+        deterministic = bool(join_cfg.get("deterministic"))
+
+        # Fan-out: each deferred stage executes against its own forked state
+        # (context isolation, D2 §6). Forks never advance the parent's
+        # stage_counter; the parent advances its tool_invocation_counter once,
+        # past the whole deferred population, in authored order.
+        base_counter = int(state.tool_invocation_counter)
+        participants: list[Participant] = []
+        for index, deferred_stage_id in enumerate(deferred_stage_ids):
+            fork = RuntimeState(
+                current_stage_id=deferred_stage_id,
+                logical_time=state.logical_time,
+                stage_counter=state.stage_counter,
+                tool_invocation_counter=base_counter + index,
+                recursion_depth=state.recursion_depth,
+                accumulated_outputs=dict(state.accumulated_outputs),
+                memory_deltas={key: list(value) for key, value in state.memory_deltas.items()},
+                stage_locals={},
+            )
+
+            def work(fork=fork, deferred_stage_id=deferred_stage_id) -> ParticipantOutcome:
+                result = self.stage_executor.execute(
+                    context=context,
+                    plan=plan,
+                    state=fork,
+                    stage_id=deferred_stage_id,
+                )
+                if result.status == "success":
+                    participant_status = STATUS_SUCCEEDED
+                elif any(
+                    str(error.get("code", "")).startswith("runtime.policy.")
+                    for error in result.errors
+                ):
+                    participant_status = STATUS_REFUSED
+                else:
+                    participant_status = STATUS_FAILED
+                return ParticipantOutcome(
+                    status=participant_status,
+                    outputs={f"stage:{deferred_stage_id}": canonical_payload(result.outputs)},
+                    errors=tuple(dict(error) for error in result.errors),
+                    events=tuple(dict(event) for event in result.events),
+                    native_result=result,
+                    metadata={"stage_id": deferred_stage_id, "stage_status": result.status},
+                )
+
+            participants.append(
+                Participant(
+                    key=f"stage:{deferred_stage_id}",
+                    authored_order=index,
+                    work=work,
+                )
+            )
+
+        base_logical_time = int(state.logical_time)
+        try:
+            join_result = ParallelCoordinator().join(
+                participants,
+                strategy=strategy,
+                quorum_n=quorum_n,
+                required_set=required_set,
+                timeout_mode=timeout_mode,
+                scope_deadline_s=scope_deadline_s,
+                participant_deadline_s=participant_deadline_s,
+                deterministic=deterministic,
+            )
+        except StrategyError as exc:
+            return (
+                {},
+                [
+                    canonical_error(
+                        origin="parallel_coordinator",
+                        code=exc.code,
+                        message=str(exc),
+                        metadata={"stage_id": join_stage_id, **exc.metadata},
+                    )
+                ],
+                base_evidence,
+                True,
+            )
+
+        state.tool_invocation_counter = base_counter + len(deferred_stage_ids)
+        evidence_keys = [record.key for record in join_result.records if record.outcome is not None]
+        merged_events, next_logical_time = merge_participant_events(
+            join_result.records,
+            base_logical_time=base_logical_time + 1,
+            aggregated_keys=evidence_keys,
+        )
+        state.logical_time = next_logical_time - 1
+        trace.extend(merged_events)
+
+        # Outputs follow join semantics on both success and failure: whatever
+        # the coordinator aggregated is what the plan's accumulation records.
+        merged_outputs = dict(join_result.merged_outputs)
+        for key, payload in merged_outputs.items():
+            state.accumulated_outputs[key] = payload
+        return (
+            merged_outputs,
+            [dict(error) for error in join_result.errors],
+            {**dict(join_result.join_evidence), **base_evidence},
+            join_result.status != "success",
+        )
+
+    def _validate_empty_scope_wait(
+        self,
+        *,
+        plan: ExecutablePlan,
+        state: RuntimeState,
+        trace: list[RuntimeTraceEvent],
+        join_stage_id: str,
+    ) -> tuple[dict[str, Any], list[CanonicalError], dict[str, Any], bool]:
+        """RC-WS4-2 (Addendum WS4-B): evaluate a ``> wait`` join locus against
+        the actual coordination scope when no Level-S participants were
+        deferred.
+
+        WS4-B §2 taxonomy: valid pending participants (buffer non-empty and
+        containing the names — handled by ``_flush_deferred_participants``);
+        already-completed participants (success permitted only with valid
+        completion evidence from an authorised record); invalid or unavailable
+        participants; empty coordination scope (no silent success).
+
+        WS4-B §3 mandatory rule: an authored wait SHALL NOT silently succeed
+        merely because the deferred-participant buffer is empty. Where the
+        named dependencies were previously executed and their completion
+        evidence remains available through an authorised coordination record
+        (accumulated stage outputs, join-flush outputs, or this run's own
+        ``stage_execution_end`` success trace), successful completion MAY be
+        permitted; otherwise the wait fails explicitly.
+
+        Returns ``(outputs, errors, evidence, join_failed)``; non-empty
+        ``errors`` means the wait is unsatisfied and the join stage's body must
+        not execute (D2 §3). Every error returned here is a genuine failure of
+        the authored coordination scope, so ``join_failed`` mirrors them.
+        No synthetic participant completion is fabricated.
+        """
+        join_stage = plan.stages_by_id.get(join_stage_id)
+        join_cfg: dict[str, Any] = dict(join_stage.config) if join_stage is not None else {}
+        wait_raw = join_cfg.get("wait_for")
+        wait_names = [str(name) for name in wait_raw] if isinstance(wait_raw, (list, tuple)) else []
+        evidence: dict[str, Any] = {
+            "stage_id": join_stage_id,
+            "coordination_scope": "empty_deferral_buffer",
+            "deferred_participants": [],
+            "required_wait_targets": list(wait_names),
+        }
+        if not wait_names:
+            return ({}, [], evidence, False)
+
+        # D3 §4 composition guard preserved at the empty-scope locus (AI-4):
+        # an authored strategy beside named wait participants is ambiguous and
+        # stays loud here exactly as it is at the populated flush locus.
+        strategy_raw: Any = join_cfg.get("parallel_strategy")
+        if strategy_raw is not None and strategy_raw != "named":
+            return (
+                {},
+                [
+                    canonical_error(
+                        origin="runtime",
+                        code="scena.materialisation.ambiguous_join_composition",
+                        message=(
+                            f"stage {join_stage_id!r} declares both wait_for named "
+                            f"participants and a parallel_strategy {strategy_raw!r}; "
+                            "the join semantics are ambiguous"
+                        ),
+                        metadata={"stage_id": join_stage_id, "parallel_strategy": str(strategy_raw)},
+                    )
+                ],
+                evidence,
+                True,
+            )
+
+        completion_evidence: dict[str, Any] = {}
+        unresolved: list[str] = []
+        for name in wait_names:
+            known = name in plan.stages_by_id
+            record_kind: str | None = None
+            if state.accumulated_outputs.get(name) is not None:
+                record_kind = "accumulated_stage_outputs"
+            elif state.accumulated_outputs.get(f"stage:{name}") is not None:
+                record_kind = "join_flush_outputs"
+            elif any(
+                event.get("event_kind") == "stage_execution_end"
+                and str((event.get("metadata") or {}).get("stage_id")) == name
+                and str((event.get("metadata") or {}).get("status")) == "success"
+                for event in trace
+            ):
+                record_kind = "stage_execution_trace"
+            if not known:
+                target_state = "unknown_participant"
+                unresolved.append(name)
+            elif record_kind is None:
+                target_state = "no_pending_no_completion_evidence"
+                unresolved.append(name)
+            else:
+                target_state = "completed_with_evidence"
+            completion_evidence[name] = {
+                "in_plan": known,
+                "state": target_state,
+                "evidence_record": record_kind,
+            }
+        evidence["completion_evidence"] = completion_evidence
+
+        if unresolved:
+            reason = (
+                "empty coordination scope: no Level-S parallel participants were "
+                "deferred and no valid completion evidence exists for the named "
+                "dependency(ies)"
+            )
+            return (
+                {},
+                [
+                    canonical_error(
+                        origin="runtime",
+                        code="runtime.join.wait_without_participants",
+                        message=(
+                            f"stage {join_stage_id!r} declares > wait for "
+                            f"{wait_names!r} but the wait cannot be satisfied: {reason}; "
+                            f"unresolved target(s): {unresolved!r}"
+                        ),
+                        metadata={
+                            "stage_id": join_stage_id,
+                            "required_wait_targets": list(wait_names),
+                            "available_deferred_participants": [],
+                            "completion_evidence": completion_evidence,
+                            "unresolved_targets": list(unresolved),
+                            "reason": reason,
+                        },
+                    )
+                ],
+                evidence,
+                True,
+            )
+
+        evidence["wait_scope_resolution"] = "completed_dependencies_evidenced"
+        return ({}, [], evidence, False)
 
     def _require_canonical_runtime_steps(
         self,

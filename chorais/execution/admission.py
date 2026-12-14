@@ -11,11 +11,16 @@ Entry point group conventions::
 
     [options.entry_points]
     chorus.providers =
-        openai = mypackage.providers:OpenAIProviderAdapter
+        openai@1.0.0 = mypackage.providers:OpenAIProviderAdapter
     chorus.memory =
-        vector = mypackage.memory:VectorMemoryBackend
+        vector@1.0.0 = mypackage.memory:VectorMemoryBackend
     chorus.safety =
-        content_filter = mypackage.safety:ContentFilterPipeline
+        content_filter@1.0.0 = mypackage.safety:ContentFilterPipeline
+
+The entry-point name MUST encode ``Name@Version`` (A-1 three-source version
+ carrier, ADR-0151): the name-declared version is cross-validated exactly
+against the supplying distribution's ``EntryPoint.dist.version``; any
+missing or inconsistent version fails closed.
 
 Each entry point value must resolve to either:
 - A zero-argument callable (class or factory function) → called to produce the
@@ -102,6 +107,7 @@ from chorais.core_identity import (
     compute_identity_hash,
     normalize_protection_contract,
     protection_class_for_entry,
+    split_name_and_version,
 )
 from chorais.runtime.surface_fence import UnsupportedRuntimeSurfaceError
 
@@ -120,6 +126,147 @@ def _authoritative_precedence_metadata(
         "override_flags": dict(override_flags or {}),
         "precedence_policy": "authoritative",
     }
+
+
+def _resolve_entry_point_identity_version(ep: Any, *, subject: str) -> str:
+    """A-1 three-source version carrier (D9 as interpreted by
+    AUTHORITY-CHORAIS-MVP-ER-01-WS1-EXECUTION-IMPLEMENTATION-01 §3).
+
+    1. The entry-point **name** encodes ``Name@Version`` (e.g. ``probe@0.1.0``)
+       — the explicit, authoritative version-bearing declaration (§3.1).
+    2. The supplying distribution's ``EntryPoint.dist.version`` is
+       independently obtained and cross-validated (§3.2).
+    3. Manifest agreement is enforced where the plugin manifest is admitted
+       (CS-P2 loader / ``admit_plugin`` identity), against the version
+       recorded here (§3.3).
+
+    Any missing, empty or inconsistent version fails closed with
+    :class:`RegistryIdentityVersionError`. No default version, no normalisation
+    (``1.0`` is never silently widened to ``1.0.0``), no identity aliasing,
+    no substitution of distribution metadata for an absent declaration.
+    """
+    raw_name = str(getattr(ep, "name", "") or "").strip()
+    try:
+        _base, name_version = split_name_and_version(raw_name)
+    except RegistryIdentityVersionError as exc:
+        raise RegistryIdentityVersionError(
+            f"{subject} entry point '{raw_name}' declares no version; "
+            "entry-point admission requires a Name@Version name-encoded "
+            "version declaration (fail-closed versioning, ADR-0151; "
+            "A-1 three-source version carrier)"
+        ) from exc
+    dist = getattr(ep, "dist", None)
+    dist_version = str(getattr(dist, "version", "") or "").strip() if dist is not None else ""
+    if not dist_version:
+        raise RegistryIdentityVersionError(
+            f"entry point '{raw_name}' carries no supplying distribution "
+            "version; distribution metadata (EntryPoint.dist.version) must "
+            "cross-validate the name-declared version (fail-closed "
+            "versioning, ADR-0151; A-1 three-source version carrier)"
+        )
+    if dist_version != name_version:
+        raise RegistryIdentityVersionError(
+            f"entry point '{raw_name}' declares inconsistent versions: "
+            f"name-carried={name_version!r} distribution={dist_version!r}; "
+            "versions match exactly (fail-closed versioning, ADR-0151; "
+            "A-1 three-source version carrier)"
+        )
+    return name_version
+
+
+# ---------------------------------------------------------------------------
+# I-11 local-development loader policy (bounded provider-loader extension)
+# ---------------------------------------------------------------------------
+
+# AUTHORITY-CHORAIS-MVP-ER-01-WS1-X8419-LOADER-DISPOSITION-01 §4/§7/§9: a
+# minimal policy input for explicitly authorised local-development provider
+# candidates. This is NOT a new trust model, registry category or governance
+# mechanism — it selects the existing shadow-compatible loading posture
+# (pipes-category precedent) for candidates that satisfy every LD-1..LD-8
+# condition, and leaves the strict pathway byte-unchanged for everyone else.
+_LOCAL_DEVELOPMENT_PLUGIN_REQUIRED_FIELDS = ("distribution", "version", "basis", "environment")
+
+# An entry point carrying any authoritative envelope evidence (signature or
+# provenance attributes) always routes to the existing strict pathway:
+# authorisation never downgrades signature evidence (I11-05/I11-13 posture).
+_LOCAL_DEVELOPMENT_ENVELOPE_ATTRS = (
+    "signature_status",
+    "signature_authority",
+    "signature_revoked",
+    "signature_expired",
+    "provenance_chain",
+)
+
+
+def _normalise_local_development_plugin_policy(
+    policy: Mapping[str, Mapping[str, Any]] | None,
+) -> dict[str, dict[str, str]]:
+    """Normalise the I-11 local-development plugin policy input.
+
+    Each record explicitly registers a local-development plugin (LD-1) by
+    entry-point name with exact distribution identity (LD-2), environment
+    scope (LD-4) and authorisation basis (LD-5). Malformed records fail
+    closed loudly at loader construction. An absent policy selects the
+    existing strict provider loading posture unchanged (Addendum I-11
+    I11-25/I11-26).
+    """
+    if policy is None:
+        return {}
+    normalised: dict[str, dict[str, str]] = {}
+    for raw_name, raw_record in policy.items():
+        name = str(raw_name or "").strip()
+        if not name:
+            raise ValueError(
+                "local-development plugin policy entries require a non-empty "
+                "entry-point name (I-11 loader policy)"
+            )
+        if not isinstance(raw_record, Mapping):
+            raise ValueError(
+                f"local-development plugin policy record '{name}' must be a "
+                "mapping (I-11 loader policy)"
+            )
+        record: dict[str, str] = {}
+        for field in _LOCAL_DEVELOPMENT_PLUGIN_REQUIRED_FIELDS:
+            value = str(raw_record.get(field, "") or "").strip()
+            if not value:
+                raise ValueError(
+                    f"local-development plugin policy record '{name}' requires "
+                    f"a non-empty '{field}' (LD-1/LD-2/LD-4/LD-5, "
+                    "AUTHORITY-CHORAIS-MVP-ER-01-WS1-X8419-LOADER-DISPOSITION-01 §4)"
+                )
+            record[field] = value
+        normalised[name] = record
+    return normalised
+
+
+def _classify_local_development_provider_candidate(
+    *, ep: Any, category: str, policy: Mapping[str, Mapping[str, str]]
+) -> tuple[bool, str]:
+    """I-11 origin classification for a provider candidate (ruling §3/§6.2).
+
+    Eligibility requires every applicable LD-1..LD-8 condition to hold:
+    explicit policy registration with exact-match distribution identity, and
+    no pre-existing authoritative envelope evidence on the entry point.
+    """
+    name = str(getattr(ep, "name", "") or "")
+    record = policy.get(name)
+    if record is None:
+        return False, "no local-development policy registration for this entry point (LD-1)"
+    if category != "providers":
+        return False, "local-development loader policy applies only to the providers category (ruling §7)"
+    dist = getattr(ep, "dist", None)
+    dist_name = str(getattr(dist, "name", "") or "").strip() if dist is not None else ""
+    dist_version = str(getattr(dist, "version", "") or "").strip() if dist is not None else ""
+    if not dist_name or not dist_version:
+        return False, "supplying distribution identity unavailable (LD-2)"
+    if dist_name != record["distribution"]:
+        return False, "distribution identity does not match the local-development registration (LD-2)"
+    if dist_version != record["version"]:
+        return False, "distribution version does not match the local-development registration (LD-2)"
+    for attr in _LOCAL_DEVELOPMENT_ENVELOPE_ATTRS:
+        if hasattr(ep, attr):
+            return False, "entry point carries authoritative envelope evidence; strict pathway applies"
+    return True, "explicitly authorised local-development candidate"
 
 
 # ---------------------------------------------------------------------------
@@ -409,10 +556,26 @@ class RegistryExtensionLoader:
             Defaults to ``"chorus"``.  The loader scans:
             ``{group_prefix}.providers``, ``{group_prefix}.memory``,
             ``{group_prefix}.safety``.
+        local_development_plugins: Optional I-11 loader policy mapping
+            explicitly authorised local-development plugin entry-point names
+            to registration records (``distribution``, ``version``,
+            ``basis``, ``environment``). Only eligible provider candidates
+            receive the bounded shadow-compatible loading posture; every
+            other candidate keeps the existing strict pathway.
     """
 
-    def __init__(self, group_prefix: str = "chorus") -> None:
+    def __init__(
+        self,
+        group_prefix: str = "chorus",
+        *,
+        local_development_plugins: Mapping[str, Mapping[str, Any]] | None = None,
+    ) -> None:
         self._group_prefix = group_prefix
+        # I-11 (AUTHORITY-CHORAIS-MVP-ER-01-WS1-X8419-LOADER-DISPOSITION-01
+        # §7): minimal policy input; malformed entries fail closed loudly.
+        self._local_development_plugins = _normalise_local_development_plugin_policy(
+            local_development_plugins
+        )
         self._providers: dict[str, ProviderAdapter] = {}
         self._memory: dict[str, MemoryAdapter] = {}
         self._safety: dict[str, SafetyAdapter] = {}
@@ -550,20 +713,63 @@ class RegistryExtensionLoader:
         for ep in eps:
             self._load_entry_point(ep, category, bucket_attr)
 
+    def _record_local_development_loader_decision(
+        self,
+        *,
+        ep: Any,
+        eligible: bool,
+        reason: str,
+        record: Mapping[str, str] | None,
+    ) -> None:
+        """I-11 loading-decision auditability (ruling §8.4).
+
+        Records origin classification, basis of authorisation, selected loader
+        policy and outcome. Never fabricates signature or provenance claims:
+        missing signature evidence is recorded as missing.
+        """
+        dist = getattr(ep, "dist", None)
+        self._boundary_diagnostics.append(
+            {
+                "code": "I11-LOCAL-DEV-LOAD",
+                "severity": "warning",
+                "boundary": "admission_ingestion",
+                "category": "providers",
+                "entry_id": str(getattr(ep, "name", "") or ""),
+                "message": (
+                    "Local-development provider loading decision recorded "
+                    "(I-11, AUTHORITY-CHORAIS-MVP-ER-01-WS1-X8419-LOADER-DISPOSITION-01)"
+                ),
+                "details": {
+                    "origin_classification": "LOCAL-DEVELOPER" if eligible else "UNKNOWN-ORIGIN",
+                    "loader_policy": "shadow_compatible" if eligible else "strict",
+                    "outcome": "eligible-for-bounded-loading" if eligible else "strict-pathway-applied",
+                    "classification_reason": reason,
+                    "distribution": str(getattr(dist, "name", "") or "") if dist is not None else "",
+                    "distribution_version": (
+                        str(getattr(dist, "version", "") or "") if dist is not None else ""
+                    ),
+                    "authorisation_basis": str((record or {}).get("basis", "") or ""),
+                    "environment_scope": str((record or {}).get("environment", "") or ""),
+                    "entry_point": str(getattr(ep, "value", "")),
+                    "signature_evidence": "missing",
+                },
+            }
+        )
+        self._boundary_diagnostics.sort(
+            key=lambda item: (item.get("code", ""), item.get("entry_id", ""), item.get("message", ""))
+        )
+
     def _load_entry_point(self, ep: Any, category: str, bucket_attr: str) -> None:
         try:
-            # PC-2 fail-closed versioning (ADR-0151): a admitted entry point
-            # must declare a version; versionless admission fails closed as a
+            # PC-2 fail-closed versioning (ADR-0151) via the A-1 three-source
+            # version carrier: the entry-point name must encode Name@Version
+            # and the supplying distribution metadata must cross-validate it;
+            # versionless or inconsistent admission fails closed as a
             # collected load error rather than fabricating a default.
-            ep_version = str(getattr(ep, "version", "") or "").strip()
-            if not ep_version:
-                raise RegistryIdentityVersionError(
-                    f"entry point '{ep.name}' for {category} declares no version; "
-                    "entry-point admission requires a declared version "
-                    "(fail-closed versioning, ADR-0151)"
-                )
+            ep_version = _resolve_entry_point_identity_version(ep, subject="plugin")
             self._entry_point_versions[ep.name] = ep_version
             gate_payload: dict[str, Any]
+            local_dev_record: dict[str, str] | None = None
             if category == "pipes":
                 # Phase 2 option-1 remediation: plugin pipe admission keeps
                 # X7.4 shadow compatibility semantics (warning-first) so load
@@ -575,23 +781,53 @@ class RegistryExtensionLoader:
                     "version": ep_version,
                 }
             else:
-                gate_payload = {
-                    "category": category,
-                    "source_type": "entry_point",
-                    "admission_mechanism": "entry_point_scan",
-                    "version": ep_version,
-                    "metadata": {
-                        "entry_point": str(getattr(ep, "value", "")),
-                        "group": self._group_prefix,
-                    },
-                    "provenance_chain": list(getattr(ep, "provenance_chain", []))
-                    if isinstance(getattr(ep, "provenance_chain", []), list)
-                    else [],
-                    "signature_status": str(getattr(ep, "signature_status", "missing") or "missing"),
-                    "signature_authority": str(getattr(ep, "signature_authority", "") or ""),
-                    "signature_revoked": bool(getattr(ep, "signature_revoked", False)),
-                    "signature_expired": bool(getattr(ep, "signature_expired", False)),
-                }
+                # I-11 (AUTHORITY-CHORAIS-MVP-ER-01-WS1-X8419-LOADER-
+                # DISPOSITION-01 §7): provider candidates explicitly authorised
+                # as local-development plugins use the accepted pipes-category
+                # shadow-compatible payload (minimal keys only, so the
+                # authoritative envelope gate never triggers); missing
+                # signature evidence stays recorded as missing via the
+                # shadow-gate X7402 warning — never claimed verified. Every
+                # other candidate keeps the strict payload byte-unchanged.
+                local_eligible, local_reason = _classify_local_development_provider_candidate(
+                    ep=ep, category=category, policy=self._local_development_plugins
+                )
+                if local_eligible:
+                    gate_payload = {
+                        "category": category,
+                        "source_type": "entry_point",
+                        "admission_mechanism": "entry_point_scan",
+                        "version": ep_version,
+                    }
+                    local_dev_record = dict(self._local_development_plugins[str(getattr(ep, "name", ""))])
+                    self._record_local_development_loader_decision(
+                        ep=ep, eligible=True, reason=local_reason, record=local_dev_record
+                    )
+                else:
+                    if str(getattr(ep, "name", "")) in self._local_development_plugins:
+                        # Policy-named candidate that failed classification:
+                        # record the strict-posture decision for auditability
+                        # (ruling §8.4) without altering strict behaviour.
+                        self._record_local_development_loader_decision(
+                            ep=ep, eligible=False, reason=local_reason, record=None
+                        )
+                    gate_payload = {
+                        "category": category,
+                        "source_type": "entry_point",
+                        "admission_mechanism": "entry_point_scan",
+                        "version": ep_version,
+                        "metadata": {
+                            "entry_point": str(getattr(ep, "value", "")),
+                            "group": self._group_prefix,
+                        },
+                        "provenance_chain": list(getattr(ep, "provenance_chain", []))
+                        if isinstance(getattr(ep, "provenance_chain", []), list)
+                        else [],
+                        "signature_status": str(getattr(ep, "signature_status", "missing") or "missing"),
+                        "signature_authority": str(getattr(ep, "signature_authority", "") or ""),
+                        "signature_revoked": bool(getattr(ep, "signature_revoked", False)),
+                        "signature_expired": bool(getattr(ep, "signature_expired", False)),
+                    }
             gate_result = self._ingestion_boundary.run_security_gate(
                 entry_id=ep.name,
                 payload=gate_payload,
@@ -901,17 +1137,13 @@ class RegistryCategoryLoader:
             try:
                 # A3-A REMOVED (AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §5):
                 # identity version fabrication during admission is not
-                # conformant with ADR-0151. A admitted registry-provider
-                # entry point must declare a version; versionless admission
-                # fails closed as a collected load error, consistent with the
-                # RegistryExtensionLoader ep.version pattern above.
-                ep_version = str(getattr(ep, "version", "") or "").strip()
-                if not ep_version:
-                    raise RegistryIdentityVersionError(
-                        f"registry-provider entry point '{ep.name}' declares no version; "
-                        "entry-point admission requires a declared version "
-                        "(fail-closed versioning, ADR-0151; AD-REAL-CHO-02 §5 A3-A REMOVED)"
-                    )
+                # conformant with ADR-0151. Admission now uses the A-1
+                # three-source version carrier (Name@Version name encoding
+                # cross-validated against the supplying distribution),
+                # consistent with the RegistryExtensionLoader gate above.
+                ep_version = _resolve_entry_point_identity_version(
+                    ep, subject="registry-provider"
+                )
                 loaded = ep.load()
                 provider = loaded() if isinstance(loaded, type) else loaded
                 if not isinstance(provider, RegistryProvider):
@@ -2259,6 +2491,7 @@ class RuntimeRegistryHubBuilder:
         self,
         group_prefix: str = "chorus",
         override_precedence: Literal["static", "dynamic"] = "static",
+        local_development_plugins: Mapping[str, Mapping[str, Any]] | None = None,
     ) -> RuntimeRegistryHubBuilder:
         """Auto-load adapters via installed entry points.
 
@@ -2271,9 +2504,15 @@ class RuntimeRegistryHubBuilder:
         raise from this method.
 
         Args:
-            group_prefix: Entry point group prefix. Defaults to ``"chorus"``.
+            group_prefix: Entry point group prefix. Defaults to ``"chorus".
+            local_development_plugins: Optional I-11 loader policy for
+                explicitly authorised local-development plugins (forwarded to
+                the provider entry-point loader).
         """
-        loader = RegistryExtensionLoader(group_prefix=group_prefix)
+        loader = RegistryExtensionLoader(
+            group_prefix=group_prefix,
+            local_development_plugins=local_development_plugins,
+        )
         category_loader = RegistryCategoryLoader(group_prefix=group_prefix)
 
         loader.ingest_entry_points()

@@ -204,8 +204,16 @@ class TestXM7UnifiedPipeline(unittest.TestCase):
         self.assertEqual(payload["runtime_context"]["initial_stage_id"], payload["executable_plan"]["entry_stage_id"])
 
     def test_golden_pipeline_variants_execute(self) -> None:
-        stable_success_fixtures = ("simple", "governance", "expansions")
-        for fixture in stable_success_fixtures:
+        # WS-1 EBC-1 loudness (recorded expectation break, batch I-13 step (e)):
+        # golden fixtures with invocation-bearing custom stages now fail
+        # loudly instead of silently succeeding.
+        #
+        # simple/governance: single-stage, no outgoing transitions — the
+        # pre-existing no-transitions router path still terminates the run
+        # normally (run-level status "terminated" despite the loud stage
+        # error recorded in canonical_errors; see batch record limitation).
+        no_transition_fixtures = ("simple", "governance")
+        for fixture in no_transition_fixtures:
             with self.subTest(fixture=fixture):
                 source_path = GOLDEN_ROOT / fixture / "input.chord"
                 source = _load_text(source_path)
@@ -213,14 +221,28 @@ class TestXM7UnifiedPipeline(unittest.TestCase):
                 self.assertEqual(result["status"], "terminated")
                 self.assertIn("trace", result)
 
-        # Multi-stage fixture is valid but can terminate with runtime error status
-        # due deterministic precedence conflict on dual outgoing transitions.
+        # expansions: invocation-bearing stage WITH an outgoing transition;
+        # the loud 3b stage error now triggers the pre-existing error guard,
+        # terminating unhandled_error instead of silently reaching Sink.
+        expansions_path = GOLDEN_ROOT / "expansions" / "input.chord"
+        expansions_result = to_canonical_dict(
+            run_chord_source(_load_text(expansions_path), filename=str(expansions_path))
+        )
+        self.assertEqual(expansions_result["status"], "error")
+        self.assertEqual(expansions_result["termination_reason"], "unhandled_error")
+        self.assertIn("trace", expansions_result)
+
+        # Multi-stage fixture previously terminated precedence_conflict — a
+        # termination reachable only because Init's invocation was silently
+        # no-op'd.  It now fails loudly at Init (runtime.stage.
+        # invocations_unexecuted) and the error guard terminates
+        # unhandled_error before Process is reached.
         multi_stage_path = GOLDEN_ROOT / "multi_stage" / "input.chord"
         multi_stage_result = to_canonical_dict(
             run_chord_source(_load_text(multi_stage_path), filename=str(multi_stage_path))
         )
         self.assertEqual(multi_stage_result["status"], "error")
-        self.assertEqual(multi_stage_result["termination_reason"], "precedence_conflict")
+        self.assertEqual(multi_stage_result["termination_reason"], "unhandled_error")
 
     def test_runtime_context_and_plan_are_linked(self) -> None:
         source_path = GOLDEN_ROOT / "simple" / "input.chord"

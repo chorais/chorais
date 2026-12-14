@@ -1,6 +1,28 @@
 {
-  "accumulated_outputs": {},
-  "canonical_errors": [],
+  "accumulated_outputs": {
+    "__last_error__": {
+      "code": "runtime.stage.invocations_unexecuted",
+      "message": "Custom stage 'stage_Guarded' declares 1 invocation(s) that the runtime does not execute; authored execution semantics are not silently discarded",
+      "metadata": {
+        "invocation_count": 1,
+        "stage_id": "stage_Guarded"
+      },
+      "origin": "stage_executor",
+      "severity": "error"
+    }
+  },
+  "canonical_errors": [
+    {
+      "code": "runtime.stage.invocations_unexecuted",
+      "message": "Custom stage 'stage_Guarded' declares 1 invocation(s) that the runtime does not execute; authored execution semantics are not silently discarded",
+      "metadata": {
+        "invocation_count": 1,
+        "stage_id": "stage_Guarded"
+      },
+      "origin": "stage_executor",
+      "severity": "error"
+    }
+  ],
   "debug_snapshots": [],
   "final_stage_id": "stage_Guarded",
   "memory_deltas": {
@@ -14,12 +36,12 @@
         "stage_Guarded": {
           "memory_operations": 0,
           "policy_violations": 0,
-          "status": "success",
+          "status": "error",
           "tool_invocations": 0
         }
       },
       "stage_status_counts": {
-        "success": 1
+        "error": 1
       }
     },
     "logical_time_end": 11,
@@ -105,7 +127,7 @@
       "logical_time": 6,
       "metadata": {
         "stage_id": "stage_Guarded",
-        "status": "success"
+        "status": "error"
       },
       "source": "stage_executor"
     },
@@ -115,7 +137,7 @@
       "logical_time": 7,
       "metadata": {
         "stage_id": "stage_Guarded",
-        "status": "success"
+        "status": "error"
       },
       "source": "runtime_loop"
     },
@@ -127,7 +149,7 @@
         "memory_operations": 0,
         "policy_violations": 0,
         "stage_id": "stage_Guarded",
-        "status": "success",
+        "status": "error",
         "tool_invocations": 0
       },
       "source": "runtime_loop"

@@ -1,12 +1,32 @@
 {
-  "accumulated_outputs": {},
-  "canonical_errors": [],
+  "accumulated_outputs": {
+    "__last_error__": {
+      "code": "runtime.stage.invocations_unexecuted",
+      "message": "Custom stage 'stage_A' declares 1 invocation(s) that the runtime does not execute; authored execution semantics are not silently discarded",
+      "metadata": {
+        "invocation_count": 1,
+        "stage_id": "stage_A"
+      },
+      "origin": "stage_executor",
+      "severity": "error"
+    }
+  },
+  "canonical_errors": [
+    {
+      "code": "runtime.stage.invocations_unexecuted",
+      "message": "Custom stage 'stage_A' declares 1 invocation(s) that the runtime does not execute; authored execution semantics are not silently discarded",
+      "metadata": {
+        "invocation_count": 1,
+        "stage_id": "stage_A"
+      },
+      "origin": "stage_executor",
+      "severity": "error"
+    }
+  ],
   "debug_snapshots": [],
-  "final_stage_id": "stage_C",
+  "final_stage_id": "stage_A",
   "memory_deltas": {
-    "stage_A": [],
-    "stage_B": [],
-    "stage_C": []
+    "stage_A": []
   },
   "observability_report": {
     "diagnostics": {
@@ -16,75 +36,39 @@
         "stage_A": {
           "memory_operations": 0,
           "policy_violations": 0,
-          "status": "success",
-          "tool_invocations": 0
-        },
-        "stage_B": {
-          "memory_operations": 0,
-          "policy_violations": 0,
-          "status": "success",
-          "tool_invocations": 0
-        },
-        "stage_C": {
-          "memory_operations": 0,
-          "policy_violations": 0,
-          "status": "success",
+          "status": "error",
           "tool_invocations": 0
         }
       },
       "stage_status_counts": {
-        "success": 3
+        "error": 1
       }
     },
-    "logical_time_end": 25,
+    "logical_time_end": 11,
     "policy_violations": 0,
-    "routing_decisions": 3,
-    "termination_reason": "normal_no_transitions",
+    "routing_decisions": 1,
+    "termination_reason": "unhandled_error",
     "total_memory_operations": 0,
-    "total_stages_executed": 3,
+    "total_stages_executed": 1,
     "total_tool_invocations": 0
   },
   "state_transition_snapshot": {
-    "records": [
-      {
-        "from_stage_id": "stage_A",
-        "predicate_expression": null,
-        "predicate_kind": "always",
-        "predicate_raw": null,
-        "priority": 0,
-        "state_digest": "c12b687dab34cafb0cc427daeae236020762b157bf40cf709ad745015daa487a",
-        "to_stage_id": "stage_B",
-        "transition_id": "stage_A:stage_B:0"
-      },
-      {
-        "from_stage_id": "stage_B",
-        "predicate_expression": "should_finish",
-        "predicate_kind": "conditional",
-        "predicate_raw": "should_finish",
-        "priority": 1,
-        "state_digest": "07f0f6cfa5111f600d5e970fb9d1d95507845c22e67852d7dbce6d8ee4653173",
-        "to_stage_id": "stage_C",
-        "transition_id": "stage_B:stage_C:1"
-      }
-    ],
+    "records": [],
     "state": {
       "accumulated_outputs": {},
-      "current_stage_id": "stage_C",
+      "current_stage_id": "stage_A",
       "logical_time": 0,
       "memory_deltas": {},
       "recursion_depth": 0,
-      "stage_counter": 2,
+      "stage_counter": 0,
       "stage_locals": {},
       "terminated": false,
       "tool_invocation_counter": 0
     },
-    "transition_digests": [
-      "c12b687dab34cafb0cc427daeae236020762b157bf40cf709ad745015daa487a",
-      "07f0f6cfa5111f600d5e970fb9d1d95507845c22e67852d7dbce6d8ee4653173"
-    ]
+    "transition_digests": []
   },
-  "status": "terminated",
-  "termination_reason": "normal_no_transitions",
+  "status": "error",
+  "termination_reason": "unhandled_error",
   "trace": [
     {
       "event_id": "runtime_loop:00000001:runtime_loop_start",
@@ -145,7 +129,7 @@
       "logical_time": 6,
       "metadata": {
         "stage_id": "stage_A",
-        "status": "success"
+        "status": "error"
       },
       "source": "stage_executor"
     },
@@ -155,7 +139,7 @@
       "logical_time": 7,
       "metadata": {
         "stage_id": "stage_A",
-        "status": "success"
+        "status": "error"
       },
       "source": "runtime_loop"
     },
@@ -167,7 +151,7 @@
         "memory_operations": 0,
         "policy_violations": 0,
         "stage_id": "stage_A",
-        "status": "success",
+        "status": "error",
         "tool_invocations": 0
       },
       "source": "runtime_loop"
@@ -177,177 +161,31 @@
       "event_kind": "routing_observability",
       "logical_time": 9,
       "metadata": {
-        "next_stage_id": "stage_B",
-        "next_step_kind": "next_stage",
+        "next_stage_id": "",
+        "next_step_kind": "terminate_error",
         "stage_id": "stage_A",
-        "termination_reason": ""
+        "termination_reason": "unhandled_error"
       },
       "source": "runtime_loop"
     },
     {
-      "event_id": "stage_B:00000010:stage_execution_start",
-      "event_kind": "stage_execution_start",
+      "event_id": "stage_A:00000010:runtime_loop_observability_end",
+      "event_kind": "runtime_loop_observability_end",
       "logical_time": 10,
       "metadata": {
-        "stage_id": "stage_B"
+        "stage_id": "stage_A",
+        "termination_reason": "unhandled_error"
       },
       "source": "runtime_loop"
     },
     {
-      "event_id": "stage_B:00000011:stage_observability_start",
-      "event_kind": "stage_observability_start",
+      "event_id": "stage_A:00000011:runtime_loop_terminated",
+      "event_kind": "runtime_loop_terminated",
       "logical_time": 11,
       "metadata": {
-        "stage_id": "stage_B"
-      },
-      "source": "runtime_loop"
-    },
-    {
-      "event_id": "stage_B:00000012:stage_start",
-      "event_kind": "stage_start",
-      "logical_time": 12,
-      "metadata": {
-        "stage_id": "stage_B",
-        "stage_type": "custom"
-      },
-      "source": "stage_executor"
-    },
-    {
-      "event_id": "stage_B:00000013:stage_end",
-      "event_kind": "stage_end",
-      "logical_time": 13,
-      "metadata": {
-        "stage_id": "stage_B",
-        "status": "success"
-      },
-      "source": "stage_executor"
-    },
-    {
-      "event_id": "stage_B:00000014:stage_execution_end",
-      "event_kind": "stage_execution_end",
-      "logical_time": 14,
-      "metadata": {
-        "stage_id": "stage_B",
-        "status": "success"
-      },
-      "source": "runtime_loop"
-    },
-    {
-      "event_id": "stage_B:00000015:stage_observability_end",
-      "event_kind": "stage_observability_end",
-      "logical_time": 15,
-      "metadata": {
-        "memory_operations": 0,
-        "policy_violations": 0,
-        "stage_id": "stage_B",
-        "status": "success",
-        "tool_invocations": 0
-      },
-      "source": "runtime_loop"
-    },
-    {
-      "event_id": "stage_B:00000016:routing_observability",
-      "event_kind": "routing_observability",
-      "logical_time": 16,
-      "metadata": {
-        "next_stage_id": "stage_C",
-        "next_step_kind": "next_stage",
-        "stage_id": "stage_B",
-        "termination_reason": ""
-      },
-      "source": "runtime_loop"
-    },
-    {
-      "event_id": "stage_C:00000017:stage_execution_start",
-      "event_kind": "stage_execution_start",
-      "logical_time": 17,
-      "metadata": {
-        "stage_id": "stage_C"
-      },
-      "source": "runtime_loop"
-    },
-    {
-      "event_id": "stage_C:00000018:stage_observability_start",
-      "event_kind": "stage_observability_start",
-      "logical_time": 18,
-      "metadata": {
-        "stage_id": "stage_C"
-      },
-      "source": "runtime_loop"
-    },
-    {
-      "event_id": "stage_C:00000019:stage_start",
-      "event_kind": "stage_start",
-      "logical_time": 19,
-      "metadata": {
-        "stage_id": "stage_C",
-        "stage_type": "custom"
-      },
-      "source": "stage_executor"
-    },
-    {
-      "event_id": "stage_C:00000020:stage_end",
-      "event_kind": "stage_end",
-      "logical_time": 20,
-      "metadata": {
-        "stage_id": "stage_C",
-        "status": "success"
-      },
-      "source": "stage_executor"
-    },
-    {
-      "event_id": "stage_C:00000021:stage_execution_end",
-      "event_kind": "stage_execution_end",
-      "logical_time": 21,
-      "metadata": {
-        "stage_id": "stage_C",
-        "status": "success"
-      },
-      "source": "runtime_loop"
-    },
-    {
-      "event_id": "stage_C:00000022:stage_observability_end",
-      "event_kind": "stage_observability_end",
-      "logical_time": 22,
-      "metadata": {
-        "memory_operations": 0,
-        "policy_violations": 0,
-        "stage_id": "stage_C",
-        "status": "success",
-        "tool_invocations": 0
-      },
-      "source": "runtime_loop"
-    },
-    {
-      "event_id": "stage_C:00000023:routing_observability",
-      "event_kind": "routing_observability",
-      "logical_time": 23,
-      "metadata": {
-        "next_stage_id": "",
-        "next_step_kind": "terminate_success",
-        "stage_id": "stage_C",
-        "termination_reason": "normal_no_transitions"
-      },
-      "source": "runtime_loop"
-    },
-    {
-      "event_id": "stage_C:00000024:runtime_loop_observability_end",
-      "event_kind": "runtime_loop_observability_end",
-      "logical_time": 24,
-      "metadata": {
-        "stage_id": "stage_C",
-        "termination_reason": "normal_no_transitions"
-      },
-      "source": "runtime_loop"
-    },
-    {
-      "event_id": "stage_C:00000025:runtime_loop_terminated",
-      "event_kind": "runtime_loop_terminated",
-      "logical_time": 25,
-      "metadata": {
-        "stage_id": "stage_C",
-        "status": "terminated",
-        "termination_reason": "normal_no_transitions"
+        "stage_id": "stage_A",
+        "status": "error",
+        "termination_reason": "unhandled_error"
       },
       "source": "runtime_loop"
     }

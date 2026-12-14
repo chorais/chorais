@@ -1,0 +1,508 @@
+- generic [ref=f8e1]:
+  - link "Skip to content" [ref=f8e2] [cursor=pointer]:
+    - /url: "#main"
+  - complementary [ref=f8e3]:
+    - link "Lattice Evidence-aware documentation" [ref=f8e4] [cursor=pointer]:
+      - /url: ../../index.html
+      - img "Lattice" [ref=f8e5]
+      - generic [ref=f8e6]: Evidence-aware documentation
+    - navigation "Main navigation" [ref=f8e7]:
+      - list [ref=f8e8]:
+        - listitem [ref=f8e9]:
+          - link "Docs Home" [ref=f8e10] [cursor=pointer]:
+            - /url: ../index.html
+        - listitem [ref=f8e11]:
+          - link "Architecture" [ref=f8e12] [cursor=pointer]:
+            - /url: ../architecture/index.html
+        - listitem [ref=f8e13]:
+          - link "Concepts" [ref=f8e14] [cursor=pointer]:
+            - /url: index.html
+        - listitem [ref=f8e15]:
+          - link "Interview Programme" [ref=f8e16] [cursor=pointer]:
+            - /url: ../interviews/index.html
+        - listitem [ref=f8e17]:
+          - link "Authority & Governance" [ref=f8e18] [cursor=pointer]:
+            - /url: ../governance/index.html
+        - listitem [ref=f8e19]:
+          - link "Open Questions" [ref=f8e20] [cursor=pointer]:
+            - /url: ../questions/index.html
+        - listitem [ref=f8e21]:
+          - link "Examples & Narratives" [ref=f8e22] [cursor=pointer]:
+            - /url: ../examples/index.html
+        - listitem [ref=f8e23]:
+          - link "ADR & Evidence Explorer" [ref=f8e24] [cursor=pointer]:
+            - /url: ../evidence/index.html
+    - paragraph [ref=f8e25]:
+      - link "Publication model & regeneration" [ref=f8e26] [cursor=pointer]:
+        - /url: ../publication/index.html
+    - paragraph [ref=f8e27]: V1 · Documentation reflects source state. It does not determine it.
+  - main [ref=f8e28]:
+    - generic [ref=f8e29]:
+      - generic [ref=f8e30]: Explore the documentation
+      - searchbox "Explore the documentation" [ref=f8e31]
+      - generic [ref=f8e32]: Publication status
+      - combobox "Publication status" [ref=f8e33]:
+        - option "All states" [selected]
+        - option "Ratified"
+        - option "Working Position"
+        - option "Draft"
+        - option "Held"
+        - option "Missing Evidence"
+        - option "Unknown"
+    - generic [ref=f8e34]:
+      - paragraph [ref=f8e35]: concept · Active
+      - heading "Engram" [level=1] [ref=f8e36]
+      - generic [ref=f8e37]: Draft
+      - generic [ref=f8e38]: "Implementation: Implemented"
+      - paragraph [ref=f8e39]:
+        - text: "Interview / artefact lifecycle:"
+        - strong [ref=f8e40]: Active
+    - complementary [ref=f8e41]: Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.
+    - generic [ref=f8e42]:
+      - heading "Meaning" [level=2] [ref=f8e43]
+      - generic [ref=f8e44]:
+        - generic [ref=f8e45]: Draft
+        - paragraph [ref=f8e46]: Discovery-recorded description; scoped and not a canonical lexicon promotion
+        - blockquote [ref=f8e47]:
+          - paragraph [ref=f8e48]: Engram = Persistent Understanding Trace
+        - paragraph [ref=f8e49]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/8/definition" [ref=f8e50] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f8e51]:
+      - heading "Why It Matters" [level=2] [ref=f8e52]
+      - generic [ref=f8e53]:
+        - generic [ref=f8e54]: Draft
+        - paragraph [ref=f8e55]: Recorded scope and boundary
+        - blockquote [ref=f8e56]:
+          - paragraph [ref=f8e57]: "Not Knowledge, an Assertion, a Relationship, a derived view or replacement knowledge store. FA-ENGRAM is distinct from ECOS-UNDERSTANDING; the current Understanding boundary forbids automatic construction, staging or lifecycle coupling. Pass 03: WS-B-5 realisation completed the FA-ENGRAM lens/evidence reference contracts; the operator craft path requires a real Understanding Event reference (DP-UE-F, the retired placeholder identity is refused) and RS-14 constructs Engram Candidates under governance handoff."
+        - paragraph [ref=f8e58]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/8/boundary" [ref=f8e59] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f8e60]:
+      - heading "Implementation of record" [level=2] [ref=f8e61]
+      - generic [ref=f8e62]:
+        - generic [ref=f8e63]: Draft
+        - paragraph [ref=f8e64]: Recorded implementation state of record; the cited code paths were verified to exist at discovery
+        - blockquote [ref=f8e65]:
+          - table [ref=f8e66]:
+            - rowgroup [ref=f8e67]:
+              - row [ref=f8e68]:
+                - cell "engram" [ref=f8e69]
+                - cell [ref=f8e70]:
+                  - code [ref=f8e71]: type Engram
+                  - text: in
+                  - code [ref=f8e72]: internal/journal/journal.go
+                  - text: + contract gen; candidate generation in
+                  - code [ref=f8e73]: internal/generation/engram.go
+                  - text: ; attribution/lineage in
+                  - code [ref=f8e74]: internal/operator/attribution.go
+        - paragraph [ref=f8e75]:
+          - text: "Source:"
+          - link "lattice/docs/contracts/implementation-register.md:74" [ref=f8e76] [cursor=pointer]:
+            - /url: ../evidence/src-e938ca115c21f614061e.html#L74
+    - generic [ref=f8e77]:
+      - heading "Related Concepts" [level=2] [ref=f8e78]
+      - generic [ref=f8e79]:
+        - generic [ref=f8e80]: Draft
+        - paragraph [ref=f8e81]: Candidate navigation associations, not confirmed semantic edges
+        - blockquote [ref=f8e82]:
+          - list [ref=f8e83]:
+            - listitem [ref=f8e84]:
+              - paragraph [ref=f8e85]: assertion
+            - listitem [ref=f8e86]:
+              - paragraph [ref=f8e87]: perspective
+            - listitem [ref=f8e88]:
+              - paragraph [ref=f8e89]: relationship
+            - listitem [ref=f8e90]:
+              - paragraph [ref=f8e91]: understanding
+            - listitem [ref=f8e92]:
+              - paragraph [ref=f8e93]: understanding-artefact
+            - listitem [ref=f8e94]:
+              - paragraph [ref=f8e95]: understanding-event
+            - listitem [ref=f8e96]:
+              - paragraph [ref=f8e97]: understanding-generation
+        - paragraph [ref=f8e98]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/8/related" [ref=f8e99] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f8e100]:
+      - heading "Related Patterns" [level=2] [ref=f8e101]
+      - generic [ref=f8e102]:
+        - generic [ref=f8e103]: Draft
+        - paragraph [ref=f8e104]: Derived from recorded pattern associations; candidate navigation, not confirmed semantic edges — pattern-reference-never-embed
+        - blockquote [ref=f8e105]:
+          - list [ref=f8e106]:
+            - listitem [ref=f8e107]:
+              - paragraph [ref=f8e108]: assertion
+            - listitem [ref=f8e109]:
+              - paragraph [ref=f8e110]: relationship
+            - listitem [ref=f8e111]:
+              - paragraph [ref=f8e112]: engram
+            - listitem [ref=f8e113]:
+              - paragraph [ref=f8e114]: understanding-artefact
+            - listitem [ref=f8e115]:
+              - paragraph [ref=f8e116]: identity
+        - paragraph [ref=f8e117]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/docs-discover-07/discovered-patterns.json /patterns/12/related" [ref=f8e118] [cursor=pointer]:
+            - /url: ../evidence/src-d33b01eb1ef8b5ec73ce.html
+    - generic [ref=f8e119]:
+      - heading "Related Journeys" [level=2] [ref=f8e120]
+      - generic [ref=f8e121]:
+        - generic [ref=f8e122]: Draft
+        - paragraph [ref=f8e123]: Derived from recorded journey associations; candidate navigation, not confirmed semantic edges — journey-understanding-lifecycle
+        - blockquote [ref=f8e124]:
+          - list [ref=f8e125]:
+            - listitem [ref=f8e126]:
+              - paragraph [ref=f8e127]: understanding-artefact
+            - listitem [ref=f8e128]:
+              - paragraph [ref=f8e129]: understanding
+            - listitem [ref=f8e130]:
+              - paragraph [ref=f8e131]: engram
+            - listitem [ref=f8e132]:
+              - paragraph [ref=f8e133]: identity
+            - listitem [ref=f8e134]:
+              - paragraph [ref=f8e135]: provenance
+            - listitem [ref=f8e136]:
+              - paragraph [ref=f8e137]: trust
+            - listitem [ref=f8e138]:
+              - paragraph [ref=f8e139]: context
+            - listitem [ref=f8e140]:
+              - paragraph [ref=f8e141]: pattern-pinned-replay
+            - listitem [ref=f8e142]:
+              - paragraph [ref=f8e143]: pattern-reference-never-embed
+            - listitem [ref=f8e144]:
+              - paragraph [ref=f8e145]: pattern-trust-at-use-visibility-at-access
+            - listitem [ref=f8e146]:
+              - paragraph [ref=f8e147]: reference-understanding-cli
+            - listitem [ref=f8e148]:
+              - paragraph [ref=f8e149]: journey-lrv-validation
+        - paragraph [ref=f8e150]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/docs-discover-07/discovered-journeys.json /journeys/10/related" [ref=f8e151] [cursor=pointer]:
+            - /url: ../evidence/src-1e39a01f1a9d6bd65f05.html
+      - generic [ref=f8e152]:
+        - generic [ref=f8e153]: Draft
+        - paragraph [ref=f8e154]: Derived from recorded journey associations; candidate navigation, not confirmed semantic edges — journey-lrv-validation
+        - blockquote [ref=f8e155]:
+          - list [ref=f8e156]:
+            - listitem [ref=f8e157]:
+              - paragraph [ref=f8e158]: understanding-artefact
+            - listitem [ref=f8e159]:
+              - paragraph [ref=f8e160]: perspective
+            - listitem [ref=f8e161]:
+              - paragraph [ref=f8e162]: lens
+            - listitem [ref=f8e163]:
+              - paragraph [ref=f8e164]: engram
+            - listitem [ref=f8e165]:
+              - paragraph [ref=f8e166]: confidence
+            - listitem [ref=f8e167]:
+              - paragraph [ref=f8e168]: provenance
+            - listitem [ref=f8e169]:
+              - paragraph [ref=f8e170]: trust
+            - listitem [ref=f8e171]:
+              - paragraph [ref=f8e172]: pattern-pinned-replay
+            - listitem [ref=f8e173]:
+              - paragraph [ref=f8e174]: reference-lrv-harness
+            - listitem [ref=f8e175]:
+              - paragraph [ref=f8e176]: reference-lrv-journal
+            - listitem [ref=f8e177]:
+              - paragraph [ref=f8e178]: reference-generation-runtime
+            - listitem [ref=f8e179]:
+              - paragraph [ref=f8e180]: reference-perspective-lens-runtime
+            - listitem [ref=f8e181]:
+              - paragraph [ref=f8e182]: journey-understanding-lifecycle
+        - paragraph [ref=f8e183]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/docs-discover-07/discovered-journeys.json /journeys/15/related" [ref=f8e184] [cursor=pointer]:
+            - /url: ../evidence/src-1e39a01f1a9d6bd65f05.html
+    - generic [ref=f8e185]:
+      - heading "Open Questions" [level=2] [ref=f8e186]
+      - generic [ref=f8e187]:
+        - generic [ref=f8e188]: Draft
+        - paragraph [ref=f8e189]: Recorded definition status; not a new semantic determination
+        - blockquote [ref=f8e190]:
+          - paragraph [ref=f8e191]: Found
+        - paragraph [ref=f8e192]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/8/definition_status" [ref=f8e193] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+      - generic [ref=f8e194]:
+        - generic [ref=f8e195]: Draft
+        - paragraph [ref=f8e196]: Recorded lexicon standing
+        - blockquote [ref=f8e197]:
+          - paragraph [ref=f8e198]: Missing
+        - paragraph [ref=f8e199]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/8/lexicon_entry_state" [ref=f8e200] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f8e201]:
+      - heading "Evidence Gaps" [level=2] [ref=f8e202]
+      - generic [ref=f8e203]:
+        - generic [ref=f8e204]: Missing Evidence
+        - paragraph [ref=f8e205]: Recorded missing material
+        - blockquote [ref=f8e206]:
+          - list [ref=f8e207]:
+            - listitem [ref=f8e208]:
+              - paragraph [ref=f8e209]: canonical lexicon entry
+            - listitem [ref=f8e210]:
+              - paragraph [ref=f8e211]: canonical diagram
+            - listitem [ref=f8e212]:
+              - paragraph [ref=f8e213]: human and organisational example pair
+        - paragraph [ref=f8e214]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/8/missing_material" [ref=f8e215] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f8e216]:
+      - heading "Examples" [level=2] [ref=f8e217]
+      - paragraph [ref=f8e218]: Missing Evidence — no source-backed content recorded for this section.
+    - generic [ref=f8e219]:
+      - heading "Diagram" [level=2] [ref=f8e220]
+      - generic [ref=f8e221]:
+        - generic [ref=f8e222]: Missing Evidence
+        - paragraph [ref=f8e223]: Canonical diagram and example standing remain as recorded
+        - blockquote [ref=f8e224]:
+          - list [ref=f8e225]:
+            - listitem [ref=f8e226]:
+              - paragraph [ref=f8e227]: canonical lexicon entry
+            - listitem [ref=f8e228]:
+              - paragraph [ref=f8e229]: canonical diagram
+            - listitem [ref=f8e230]:
+              - paragraph [ref=f8e231]: human and organisational example pair
+        - paragraph [ref=f8e232]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/8/missing_material" [ref=f8e233] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f8e234]:
+      - heading "Latest discovery qualification" [level=2] [ref=f8e235]
+      - generic [ref=f8e236]:
+        - generic [ref=f8e237]: Draft
+        - paragraph [ref=f8e238]: Discovery refresh; does not approve the candidate
+        - blockquote [ref=f8e239]:
+          - generic [ref=f8e240]:
+            - term [ref=f8e241]: id
+            - definition [ref=f8e242]:
+              - paragraph [ref=f8e243]: engram
+            - term [ref=f8e244]: title
+            - definition [ref=f8e245]:
+              - paragraph [ref=f8e246]: Engram
+            - term [ref=f8e247]: type
+            - definition [ref=f8e248]:
+              - paragraph [ref=f8e249]: Concept
+            - term [ref=f8e250]: status
+            - definition [ref=f8e251]:
+              - paragraph [ref=f8e252]: Recorded
+            - term [ref=f8e253]: found
+            - definition [ref=f8e254]:
+              - paragraph [ref=f8e255]: Found
+            - term [ref=f8e256]: definition status
+            - definition [ref=f8e257]:
+              - paragraph [ref=f8e258]: Found
+            - term [ref=f8e259]: definition
+            - definition [ref=f8e260]:
+              - paragraph [ref=f8e261]: Engram = Persistent Understanding Trace
+            - term [ref=f8e262]: boundary
+            - definition [ref=f8e263]:
+              - paragraph [ref=f8e264]: "Not Knowledge, an Assertion, a Relationship, a derived view or replacement knowledge store. FA-ENGRAM is distinct from ECOS-UNDERSTANDING; the current Understanding boundary forbids automatic construction, staging or lifecycle coupling. Pass 03: WS-B-5 realisation completed the FA-ENGRAM lens/evidence reference contracts; the operator craft path requires a real Understanding Event reference (DP-UE-F, the retired placeholder identity is refused) and RS-14 constructs Engram Candidates under governance handoff."
+            - term [ref=f8e265]: audience
+            - definition [ref=f8e266]:
+              - list [ref=f8e267]:
+                - listitem [ref=f8e268]:
+                  - paragraph [ref=f8e269]: audience-ai-builder
+                - listitem [ref=f8e270]:
+                  - paragraph [ref=f8e271]: audience-researcher
+                - listitem [ref=f8e272]:
+                  - paragraph [ref=f8e273]: audience-architect
+            - term [ref=f8e274]: related
+            - definition [ref=f8e275]:
+              - list [ref=f8e276]:
+                - listitem [ref=f8e277]:
+                  - paragraph [ref=f8e278]: assertion
+                - listitem [ref=f8e279]:
+                  - paragraph [ref=f8e280]: perspective
+                - listitem [ref=f8e281]:
+                  - paragraph [ref=f8e282]: relationship
+                - listitem [ref=f8e283]:
+                  - paragraph [ref=f8e284]: understanding
+                - listitem [ref=f8e285]:
+                  - paragraph [ref=f8e286]: understanding-artefact
+                - listitem [ref=f8e287]:
+                  - paragraph [ref=f8e288]: understanding-event
+                - listitem [ref=f8e289]:
+                  - paragraph [ref=f8e290]: understanding-generation
+            - term [ref=f8e291]: sources
+            - definition [ref=f8e292]:
+              - list [ref=f8e293]:
+                - listitem [ref=f8e294]:
+                  - paragraph [ref=f8e295]: ../chorais/docs/adr/ADR-0122-engram-model.md#L269
+                - listitem [ref=f8e296]:
+                  - paragraph [ref=f8e297]: ../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/implementation-architecture/IA-05-understanding-and-evaluation-contract.md#L701
+                - listitem [ref=f8e298]:
+                  - paragraph [ref=f8e299]: docs/contracts/generated/ECOS-UNDERSTANDING.md#L38
+                - listitem [ref=f8e300]:
+                  - paragraph [ref=f8e301]: docs/contracts/generated/FA-ENGRAM.md#L5
+                - listitem [ref=f8e302]:
+                  - paragraph [ref=f8e303]: internal/operator/attribution.go#L10
+                - listitem [ref=f8e304]:
+                  - paragraph [ref=f8e305]: internal/generation/doc.go#L27
+            - term [ref=f8e306]: canonical id
+            - definition [ref=f8e307]:
+              - paragraph [ref=f8e308]: concept:engram
+            - term [ref=f8e309]: association state
+            - definition [ref=f8e310]:
+              - paragraph [ref=f8e311]: Candidate
+            - term [ref=f8e312]: association boundary
+            - definition [ref=f8e313]:
+              - paragraph [ref=f8e314]: Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.
+            - term [ref=f8e315]: protection
+            - definition [ref=f8e316]:
+              - paragraph [ref=f8e317]: protected
+            - term [ref=f8e318]: protection state
+            - definition [ref=f8e319]:
+              - paragraph [ref=f8e320]: Found
+            - term [ref=f8e321]: lexicon entry state
+            - definition [ref=f8e322]:
+              - paragraph [ref=f8e323]: Missing
+            - term [ref=f8e324]: definition state
+            - definition [ref=f8e325]:
+              - paragraph [ref=f8e326]: Found
+            - term [ref=f8e327]: meaning state
+            - definition [ref=f8e328]:
+              - paragraph [ref=f8e329]: Found within stated scope
+            - term [ref=f8e330]: missing material
+            - definition [ref=f8e331]:
+              - list [ref=f8e332]:
+                - listitem [ref=f8e333]:
+                  - paragraph [ref=f8e334]: canonical lexicon entry
+                - listitem [ref=f8e335]:
+                  - paragraph [ref=f8e336]: canonical diagram
+                - listitem [ref=f8e337]:
+                  - paragraph [ref=f8e338]: human and organisational example pair
+        - paragraph [ref=f8e339]:
+          - text: "Source:"
+          - link "lattice/design-concerns/generated/docs-discover-07/discovered-concepts.json /concepts/8" [ref=f8e340] [cursor=pointer]:
+            - /url: ../evidence/src-14d4dab2437096eb9a63.html
+    - generic [ref=f8e341]:
+      - heading "Recorded relationship evidence" [level=2] [ref=f8e342]
+      - paragraph [ref=f8e343]: Draft documentation mappings, not semantic ratification.
+      - article [ref=f8e344]:
+        - link "engram" [ref=f8e345] [cursor=pointer]:
+          - /url: engram.html
+        - strong [ref=f8e346]: related_to
+        - link "understanding-event" [ref=f8e347] [cursor=pointer]:
+          - /url: understanding-event.html
+        - paragraph [ref=f8e348]: Persistent trace records the outcome and producing-event lineage; later amendment separates construction.
+        - paragraph [ref=f8e349]: "Recorded scope: Explicit source assertion; discovery evidence only, not a generated graph edge."
+        - paragraph [ref=f8e350]: "Discovery confidence: high; not a ratification."
+        - paragraph [ref=f8e351]:
+          - link "lattice/design-concerns/generated/discovered-concepts.json /relationship_evidence/4" [ref=f8e352] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+      - article [ref=f8e353]:
+        - link "understanding-artefact" [ref=f8e354] [cursor=pointer]:
+          - /url: understanding-artefact.html
+        - strong [ref=f8e355]: related_to
+        - link "engram" [ref=f8e356] [cursor=pointer]:
+          - /url: engram.html
+        - paragraph [ref=f8e357]: Boundary References are outbound declarative typed links, never automatic construction or authority transfer.
+        - paragraph [ref=f8e358]: "Recorded scope: Explicit source assertion; discovery evidence only, not a generated graph edge."
+        - paragraph [ref=f8e359]: "Discovery confidence: high; not a ratification."
+        - paragraph [ref=f8e360]:
+          - link "lattice/design-concerns/generated/discovered-concepts.json /relationship_evidence/5" [ref=f8e361] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+      - article [ref=f8e362]:
+        - link "tension" [ref=f8e363] [cursor=pointer]:
+          - /url: tension.html
+        - strong [ref=f8e364]: related_to
+        - link "engram" [ref=f8e365] [cursor=pointer]:
+          - /url: engram.html
+        - paragraph [ref=f8e366]: "Bearing object of record (TEN-R105 tension-bearing set): engrams bear tension."
+        - paragraph [ref=f8e367]: "Recorded scope: Draft tension-bearing attribution of record (TEN-R105); candidate graph edge, not canonical ratification"
+        - paragraph [ref=f8e368]: "Discovery confidence: medium; not a ratification."
+        - paragraph [ref=f8e369]:
+          - link "lattice/design-concerns/generated/discovered-concepts.json /relationship_evidence/12" [ref=f8e370] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f8e371]:
+      - heading "Evidence Gaps and Unknowns" [level=2] [ref=f8e372]
+      - paragraph [ref=f8e373]: Source-record uncertainty units; context mentions and historical snapshots are not automatically current open investigations.
+      - article [ref=f8e374]:
+        - paragraph [ref=f8e375]:
+          - strong [ref=f8e376]: Uncertainty context reference; not automatically an open issue
+          - text: · Source snapshot / historical or derived context; not a new active investigation
+        - blockquote [ref=f8e377]: Missing
+        - paragraph [ref=f8e378]:
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/8/lexicon_entry_state" [ref=f8e379] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+      - article [ref=f8e380]:
+        - paragraph [ref=f8e381]:
+          - strong [ref=f8e382]: Recorded gap/unknown field
+          - text: · Source snapshot / historical or derived context; not a new active investigation
+        - blockquote [ref=f8e383]: canonical lexicon entry
+        - paragraph [ref=f8e384]:
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/8/missing_material/0" [ref=f8e385] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+      - article [ref=f8e386]:
+        - paragraph [ref=f8e387]:
+          - strong [ref=f8e388]: Recorded gap/unknown field
+          - text: · Source snapshot / historical or derived context; not a new active investigation
+        - blockquote [ref=f8e389]: canonical diagram
+        - paragraph [ref=f8e390]:
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/8/missing_material/1" [ref=f8e391] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+      - article [ref=f8e392]:
+        - paragraph [ref=f8e393]:
+          - strong [ref=f8e394]: Recorded gap/unknown field
+          - text: · Source snapshot / historical or derived context; not a new active investigation
+        - blockquote [ref=f8e395]: human and organisational example pair
+        - paragraph [ref=f8e396]:
+          - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/8/missing_material/2" [ref=f8e397] [cursor=pointer]:
+            - /url: ../evidence/src-87f352dbdd070576109b.html
+    - generic [ref=f8e398]:
+      - heading "Authority and provenance" [level=2] [ref=f8e399]
+      - generic [ref=f8e400]:
+        - term [ref=f8e401]: Ownership
+        - definition [ref=f8e402]: Unknown — no assignment established for this page
+        - term [ref=f8e403]: Stewardship
+        - definition [ref=f8e404]: Unknown — no assignment established for this page
+        - term [ref=f8e405]: Review ownership
+        - definition [ref=f8e406]: Unknown — no assignment established for this page
+        - term [ref=f8e407]: Approval authority
+        - definition [ref=f8e408]: Unknown — no assignment established for this page
+      - paragraph [ref=f8e409]: "Authority status: Unknown. Evidence strength: Unknown."
+      - paragraph [ref=f8e410]:
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/8" [ref=f8e411] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/generated/docs-discover-07/discovered-concepts.json /concepts/8" [ref=f8e412] [cursor=pointer]:
+          - /url: ../evidence/src-14d4dab2437096eb9a63.html
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/8/definition" [ref=f8e413] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/8/boundary" [ref=f8e414] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/docs/contracts/implementation-register.md:74" [ref=f8e415] [cursor=pointer]:
+          - /url: ../evidence/src-e938ca115c21f614061e.html#L74
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/8/related" [ref=f8e416] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/generated/docs-discover-07/discovered-patterns.json /patterns/12/related" [ref=f8e417] [cursor=pointer]:
+          - /url: ../evidence/src-d33b01eb1ef8b5ec73ce.html
+        - link "lattice/design-concerns/generated/docs-discover-07/discovered-journeys.json /journeys/10/related" [ref=f8e418] [cursor=pointer]:
+          - /url: ../evidence/src-1e39a01f1a9d6bd65f05.html
+        - link "lattice/design-concerns/generated/docs-discover-07/discovered-journeys.json /journeys/15/related" [ref=f8e419] [cursor=pointer]:
+          - /url: ../evidence/src-1e39a01f1a9d6bd65f05.html
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/8/definition_status" [ref=f8e420] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/8/lexicon_entry_state" [ref=f8e421] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/8/missing_material" [ref=f8e422] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/generated/discovered-concepts.json /concepts/8/missing_material" [ref=f8e423] [cursor=pointer]:
+          - /url: ../evidence/src-87f352dbdd070576109b.html
+        - link "lattice/design-concerns/generated/docs-discover-07/discovered-concepts.json /concepts/8" [ref=f8e424] [cursor=pointer]:
+          - /url: ../evidence/src-14d4dab2437096eb9a63.html
+    - group [ref=f8e425]:
+      - generic "Page metadata" [ref=f8e426] [cursor=pointer]
+    - generic [ref=f8e427]:
+      - text: "Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 ·"
+      - link "Regeneration and validation" [ref=f8e428] [cursor=pointer]:
+        - /url: ../publication/index.html
+      - text: Not a semantic approval or production-readiness certification.

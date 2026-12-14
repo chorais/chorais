@@ -1,0 +1,113 @@
+- generic [active] [ref=f79e1]:
+  - link "Skip to content" [ref=f79e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f79e3]:
+    - link "chorais.dev" [ref=f79e4] [cursor=pointer]:
+      - /url: index.html
+    - generic [ref=f79e5]: A documentation family · draft (PRE-RC, pending review)
+  - main [ref=f79e6]:
+    - generic [ref=f79e9]:
+      - paragraph [ref=f79e10]: One discipline, four voices
+      - heading "Chorais, Lattice, Chord & Fugue" [level=1] [ref=f79e11]
+      - paragraph [ref=f79e12]:
+        - strong [ref=f79e13]: Chorais
+        - text: is a governance-first platform for organised intelligence.
+        - strong [ref=f79e14]: Lattice
+        - text: is a map of thought — knowledge, evidence and interpretation held together.
+        - strong [ref=f79e15]: Chord
+        - text: is the description language.
+        - strong [ref=f79e16]: Fugue
+        - text: is the orchestration method that governs how it is all built. Each has its own reading room below.
+    - generic [ref=f79e18]:
+      - article [ref=f79e19]:
+        - generic [ref=f79e20]:
+          - img "Chorais app icon" [ref=f79e21]
+          - generic [ref=f79e22]:
+            - heading "Chorais" [level=2] [ref=f79e23]
+            - paragraph [ref=f79e24]: The platform
+        - paragraph [ref=f79e25]:
+          - text: A governance-first platform for organised intelligence. From the Lithuanian
+          - emphasis [ref=f79e26]: chorais
+          - text: "— with choruses, by means of choruses: perspectives organised rather than simulated."
+        - 'generic "Chorais palette: five voices" [ref=f79e27]':
+          - generic "Knowledge" [ref=f79e28]
+          - generic "Perspective" [ref=f79e29]
+          - generic "Values" [ref=f79e30]
+          - generic "Constraints" [ref=f79e31]
+          - generic "Experience" [ref=f79e32]
+        - navigation "Chorais links" [ref=f79e33]:
+          - link "Enter Chorais →" [ref=f79e34] [cursor=pointer]:
+            - /url: chorais/index.html
+          - link "Audience routes" [ref=f79e35] [cursor=pointer]:
+            - /url: chorais/custom/audiences.html
+          - link "Draft library" [ref=f79e36] [cursor=pointer]:
+            - /url: chorais/master-index.html
+      - article [ref=f79e37]:
+        - generic [ref=f79e38]:
+          - img "Lattice app icon" [ref=f79e39]
+          - generic [ref=f79e40]:
+            - heading "Lattice" [level=2] [ref=f79e41]
+            - paragraph [ref=f79e42]: A map of thought
+        - paragraph [ref=f79e43]:
+          - text: Not a database of facts — a way of holding knowledge, evidence and interpretation together, so you can see not just what is believed, but
+          - strong [ref=f79e44]: why, how strongly, and from which point of view
+          - text: .
+        - generic "Lattice palette" [ref=f79e45]:
+          - generic "Navy" [ref=f79e46]
+          - generic "Cyan" [ref=f79e47]
+          - generic "Violet" [ref=f79e48]
+          - generic "Gold" [ref=f79e49]
+        - navigation "Lattice links" [ref=f79e50]:
+          - link "Enter Lattice →" [ref=f79e51] [cursor=pointer]:
+            - /url: lattice/index.html
+          - link "Capability map" [ref=f79e52] [cursor=pointer]:
+            - /url: lattice/custom/capability-map.html
+      - article [ref=f79e53]:
+        - generic [ref=f79e54]:
+          - img "Chord mark - three strands crossed by a gold chord" [ref=f79e55]
+          - generic [ref=f79e56]:
+            - heading "Chord" [level=2] [ref=f79e57]
+            - paragraph [ref=f79e58]: The language
+        - paragraph [ref=f79e59]:
+          - text: "The description language for Chorais orchestration: personas, choruses, scena and governance written down, compiled and validated. Its score is written"
+          - strong [ref=f79e60]: before the performance
+          - text: — on paper, the family's only light surface.
+        - generic "Chord palette (CHORD-THEME-01 Brand System v1.0, manuscript)" [ref=f79e61]:
+          - generic "Warm Ivory" [ref=f79e62]
+          - generic "Burgundy — Perspective" [ref=f79e63]
+          - generic "Violet — Interpretation" [ref=f79e64]
+          - generic "Sage — Context" [ref=f79e65]
+          - generic "Antique Gold — synthesis, connection" [ref=f79e66]
+        - navigation "Chord links" [ref=f79e67]:
+          - link "Enter Chord →" [ref=f79e68] [cursor=pointer]:
+            - /url: chord/index.html
+          - link "Examples" [ref=f79e69] [cursor=pointer]:
+            - /url: chord/examples.html
+          - link "Grammar source" [ref=f79e70] [cursor=pointer]:
+            - /url: https://github.com/chorais/tree-sitter-chord
+      - article [ref=f79e71]:
+        - generic [ref=f79e72]:
+          - img "Fugue mark" [ref=f79e73]
+          - generic [ref=f79e74]:
+            - heading "Fugue" [level=2] [ref=f79e75]
+            - paragraph [ref=f79e76]: The method
+        - paragraph [ref=f79e77]: "The governance-first orchestration method behind the family: deterministic, auditable, reproducible AI-assisted systems, built on four persistent conversations, nine personas and one semantic anchor, DECOR. Documented as two stacks: the v2.4 specification and the skills suite that runs today."
+        - 'generic "Fugue palette: brass and verdigris on a dark green console" [ref=f79e78]':
+          - generic "Console" [ref=f79e79]
+          - generic "Verdigris — continuity" [ref=f79e80]
+          - generic "Brass — authority" [ref=f79e81]
+          - generic "Parchment — the record" [ref=f79e82]
+        - navigation "Fugue links" [ref=f79e83]:
+          - link "Enter Fugue →" [ref=f79e84] [cursor=pointer]:
+            - /url: fugue/index.html
+          - link "Two stacks" [ref=f79e85] [cursor=pointer]:
+            - /url: fugue/two-stacks.html
+          - link "Method source" [ref=f79e86] [cursor=pointer]:
+            - /url: https://github.com/chorais/fugue
+  - contentinfo [ref=f79e87]:
+    - generic [ref=f79e88]:
+      - paragraph [ref=f79e89]: chorais.dev · hand-built static reading rooms. Each sub-site carries its own navigation and its own draft status.
+      - paragraph [ref=f79e90]:
+        - text: All published material is
+        - strong [ref=f79e91]: draft (PRE-RC, pending review)
+        - text: unless marked otherwise. No publication or authority approval is implied.

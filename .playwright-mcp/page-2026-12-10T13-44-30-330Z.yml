@@ -1,0 +1,166 @@
+- generic [active] [ref=f33e1]:
+  - link "Skip to content" [ref=f33e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f33e3]:
+    - link "Chord · the written score" [ref=f33e4] [cursor=pointer]:
+      - /url: index.html
+      - generic [ref=f33e5]: Chord
+      - generic [ref=f33e6]: · the written score
+    - navigation "Main" [ref=f33e7]:
+      - list [ref=f33e8]:
+        - listitem [ref=f33e9]:
+          - link "Why Chord?" [ref=f33e10] [cursor=pointer]:
+            - /url: why-chord.html
+        - listitem [ref=f33e11]:
+          - link "Why not Python?" [ref=f33e12] [cursor=pointer]:
+            - /url: why-not-python.html
+        - listitem [ref=f33e13]:
+          - link "Language" [ref=f33e14] [cursor=pointer]:
+            - /url: language.html
+        - listitem [ref=f33e15]:
+          - link "Interpolation" [ref=f33e16] [cursor=pointer]:
+            - /url: interpolation.html
+        - listitem [ref=f33e17]:
+          - link "Personas" [ref=f33e18] [cursor=pointer]:
+            - /url: personas.html
+        - listitem [ref=f33e19]:
+          - link "Clusters" [ref=f33e20] [cursor=pointer]:
+            - /url: clusters.html
+        - listitem [ref=f33e21]:
+          - link "Concurrency" [ref=f33e22] [cursor=pointer]:
+            - /url: concurrency.html
+        - listitem [ref=f33e23]:
+          - link "Scena" [ref=f33e24] [cursor=pointer]:
+            - /url: scena.html
+        - listitem [ref=f33e25]:
+          - link "CLI" [ref=f33e26] [cursor=pointer]:
+            - /url: cli.html
+        - listitem [ref=f33e27]:
+          - link "Editor" [ref=f33e28] [cursor=pointer]:
+            - /url: editor.html
+        - listitem [ref=f33e29]:
+          - link "Examples" [ref=f33e30] [cursor=pointer]:
+            - /url: examples.html
+  - main [ref=f33e31]:
+    - generic [ref=f33e34]:
+      - paragraph [ref=f33e35]: The host-language question
+      - heading "Why not Python?" [level=1] [ref=f33e36]
+      - paragraph [ref=f33e37]:
+        - text: Chorais runs on Python today — deliberately. Python has the strongest LLM and provider ecosystem in the world. But Chord is not written
+        - emphasis [ref=f33e38]: in
+        - text: Python; it is executed
+        - emphasis [ref=f33e39]: by
+        - text: it. That distinction is the whole strategy.
+    - generic [ref=f33e41]:
+      - paragraph [ref=f33e42]:
+        - link "Chord" [ref=f33e43] [cursor=pointer]:
+          - /url: index.html
+        - text: ·
+        - link "Why Chord?" [ref=f33e44] [cursor=pointer]:
+          - /url: why-chord.html
+      - heading "Python as the first runtime" [level=2] [ref=f33e45]
+      - paragraph [ref=f33e46]: The current Chorais runtime is Python, and that is a considered choice, not a compromise. Python has the deepest ecosystem for AI work — model providers, embeddings, tool protocols, and the rapid iteration the platform itself needs. The full compiler pipeline (grammar → AST → IR → EffectiveIR → runtime) is implemented and exercised there.
+      - paragraph [ref=f33e47]:
+        - text: "So the question is not \"why not Python\" as a runtime. It is:"
+        - strong [ref=f33e48]: why not make Python the language
+        - text: — why is orchestration not simply Python code calling a framework?
+      - heading "What describing buys over programming" [level=2] [ref=f33e49]
+      - paragraph [ref=f33e50]: "If orchestration lives in host-language code, then the language of the audit is the host language — its entire surface, its mutability, its runtime behaviour. A reviewer must read the whole program to see the plan. Extracting the description into its own language changes the terms:"
+      - table [ref=f33e51]:
+        - rowgroup [ref=f33e52]:
+          - row [ref=f33e53]:
+            - columnheader "As host-language code" [ref=f33e54]
+            - columnheader "As a Chord score" [ref=f33e55]
+        - rowgroup [ref=f33e56]:
+          - row [ref=f33e57]:
+            - cell "The contract is an entire programming language, versioned by whoever edits it" [ref=f33e58]
+            - cell [ref=f33e59]:
+              - text: The contract is a small, frozen language surface (
+              - code [ref=f33e60]: X.M.1
+              - text: )
+          - row [ref=f33e61]:
+            - cell "Validation is whatever the code happens to check" [ref=f33e62]
+            - cell "The compiler validates the whole score before execution" [ref=f33e63]
+          - row [ref=f33e64]:
+            - cell "Replay means re-running the same code and hoping" [ref=f33e65]
+            - 'cell "Replay is a standard: same score, same capabilities, same performance" [ref=f33e66]'
+          - row [ref=f33e67]:
+            - cell "The orchestration is welded to its runtime" [ref=f33e68]
+            - cell "The score outlives any one runtime — it is text, not machinery" [ref=f33e69]
+      - paragraph [ref=f33e70]:
+        - text: Python is excellent machinery. It is a poor
+        - emphasis [ref=f33e71]: description
+        - text: — too expressive to audit, too mutable to freeze, too entangled with its interpreter to port.
+      - heading "The stretch goal — one score, many orchestras" [level=2] [ref=f33e72]
+      - paragraph [ref=f33e73]:
+        - text: Chord's long-term goal is
+        - strong [ref=f33e74]: multi-runtime, multi-mesh execution
+        - text: ": the same score executed by different runtimes, each chosen for what it does best. The groundwork for this is architectural, and already in place — the language's single source of truth is the platform-agnostic EBNF spec ("
+        - code [ref=f33e75]: spec/chord.ebnf
+        - text: "), from which the ANTLR grammar is a generated, hash-stamped artifact. Any ANTLR target language can consume that grammar:"
+      - generic [ref=f33e76]:
+        - emphasis [ref=f33e78]: the grammar path, per the multi-runtime architecture
+        - code [ref=f33e80]: spec/chord.ebnf -- single source of truth │ ▼ chord/grammar/Chord.g4 -- generated, EBNF-hash stamped │ ├── Python -- today's runtime ├── Go -- stretch goal (v1.1+) ├── Rust -- stretch goal (v1.1+) ├── TypeScript -- stretch goal (v1.1+) └── Java -- stretch goal (v1.1+)
+      - paragraph [ref=f33e81]: "The ambition is to borrow each runtime's strengths without fragmenting the language:"
+      - list [ref=f33e82]:
+        - listitem [ref=f33e83]:
+          - strong [ref=f33e84]: Python
+          - text: "— LLM integration and provider breadth. Already real: it is the runtime Chorais ships with."
+        - listitem [ref=f33e85]:
+          - strong [ref=f33e86]: Go
+          - text: "— a concurrency model built from the language up: cheap lightweight threads and channels, natural for fan-out stages, joins and mesh nodes. Chord's"
+          - link "declared concurrency qualifiers" [ref=f33e87] [cursor=pointer]:
+            - /url: concurrency.html
+          - text: map cleanly onto that model.
+        - listitem [ref=f33e88]:
+          - strong [ref=f33e89]: Rust
+          - text: "— memory management without a garbage collector: predictable, low-footprint execution suited to embedded and edge runtimes where an orchestration language has rarely been welcome before."
+      - paragraph [ref=f33e90]: A score never changes to use them. The runtime changes underneath it.
+      - complementary [ref=f33e91]:
+        - paragraph [ref=f33e92]:
+          - strong [ref=f33e93]: "Status:"
+          - text: multi-runtime is a
+          - strong [ref=f33e94]: stretch goal, not a shipped feature
+          - text: . Phase 1 — consolidating EBNF as the single source of truth with hash-stamped grammar generation — is complete. Parser generation per target and cross-runtime equivalence validation are the planned v1.1+ phases. Today, the supported runtime is Python.
+      - 'heading "Multi-mesh: runtime choice becomes a deployment property" [level=2] [ref=f33e95]'
+      - paragraph [ref=f33e96]:
+        - text: Multi-runtime is what makes
+        - strong [ref=f33e97]: meshes
+        - text: interesting. A mesh is a fabric of nodes cooperating on execution; when runtimes differ, a score can run on the mesh whose runtime fits it — a Python mesh with the full provider ecosystem, a Go mesh for high-fan-out work, a Rust node at the edge — without the score knowing or caring.
+      - paragraph [ref=f33e98]:
+        - text: The node-and-mesh membership model already separates
+        - emphasis [ref=f33e99]: membership
+        - text: from
+        - emphasis [ref=f33e100]: implementation
+        - text: ": a node's standing in a fabric is independent of how it executes a score. The language itself deliberately carries no multi-mesh semantics — cross-mesh federation is deferred — precisely so that runtime and topology choices can evolve without changing the language or the scores written in it."
+      - complementary [ref=f33e101]:
+        - paragraph [ref=f33e102]:
+          - strong [ref=f33e103]: "Basis:"
+          - text: derived from
+          - code [ref=f33e104]: docs/audit/BATCH-G/MULTI-RUNTIME-ARCHITECTURE.md
+          - text: ","
+          - code [ref=f33e105]: docs/audit/BATCH-G/EBNF-AS-SOURCE-OF-TRUTH.md
+          - text: ","
+          - code [ref=f33e106]: docs/adr/ADR-0143-node-and-mesh-membership-model.md
+          - text: and
+          - code [ref=f33e107]: README.md
+          - text: in the chorais repository. Draft (PRE-RC, pending review).
+      - navigation [ref=f33e108]:
+        - link "← Why Chord?" [ref=f33e109] [cursor=pointer]:
+          - /url: why-chord.html
+        - link "The language →" [ref=f33e110] [cursor=pointer]:
+          - /url: language.html
+  - contentinfo [ref=f33e111]:
+    - generic [ref=f33e112]:
+      - paragraph [ref=f33e113]:
+        - text: Chord · the description language of the
+        - link "chorais.dev family" [ref=f33e114] [cursor=pointer]:
+          - /url: ../index.html
+        - text: ". Sibling sites:"
+        - link "Chorais" [ref=f33e115] [cursor=pointer]:
+          - /url: ../chorais/index.html
+        - text: (the platform) and
+        - link "Lattice" [ref=f33e116] [cursor=pointer]:
+          - /url: ../lattice/index.html
+        - text: (a map of thought).
+      - paragraph [ref=f33e117]: Language contract frozen (X.M.1). Documentation draft (PRE-RC, pending review).

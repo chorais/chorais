@@ -1,13 +1,13 @@
 {
-  "expected_replay_digest": "820a0bb70e23ca97efde941997b1cdfcaaf5d0a7daafe2112c2cde3aaa6eb2bf",
+  "expected_replay_digest": "4091787b17ec3de8badcee9cefb1fefd7da3e99ffdc7e5def491fc12cf96b6a3",
   "lowering_digests": [
     "660844a377da11217c8c4f4d27da64ee316ebaea48f42e0487d8ad9f075c5753",
     "660844a377da11217c8c4f4d27da64ee316ebaea48f42e0487d8ad9f075c5753"
   ],
   "lowering_digests_equal": true,
   "pipeline_replay_hashes": [
-    "820a0bb70e23ca97efde941997b1cdfcaaf5d0a7daafe2112c2cde3aaa6eb2bf",
-    "820a0bb70e23ca97efde941997b1cdfcaaf5d0a7daafe2112c2cde3aaa6eb2bf"
+    "4091787b17ec3de8badcee9cefb1fefd7da3e99ffdc7e5def491fc12cf96b6a3",
+    "4091787b17ec3de8badcee9cefb1fefd7da3e99ffdc7e5def491fc12cf96b6a3"
   ],
   "replay_equality": true,
   "stage": "EH-06"

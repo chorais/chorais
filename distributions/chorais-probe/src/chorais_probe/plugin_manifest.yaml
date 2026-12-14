@@ -1,0 +1,29 @@
+name: probe
+version: "0.1.0"
+namespace: plugins
+metadata:
+  summary: System Probe reference plugin for canonical plugin execution
+  commission: AUTHORITY-CHORAIS-MVP-ER-01-WS1-EXECUTION-IMPLEMENTATION-01
+  authority_class: CS-P1
+declarations:
+  operations:
+    - system_name
+    - greet
+    - read_fixture
+    - delayed_echo
+  execution_model: independent-shell-subprocess
+  argument_policy: fail-closed typed validation
+registrations:
+  - name: probe.provider
+    category: provider
+    payload:
+      entry_point_group: chorus.providers
+      entry_point_name: probe@0.1.0
+      adapter: chorais_probe.adapter:ProbeProviderAdapter
+      operations:
+        - system_name
+        - greet
+        - read_fixture
+        - delayed_echo
+distribution:
+  distribution_id: chorais-probe

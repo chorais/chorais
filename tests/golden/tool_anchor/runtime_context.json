@@ -1,0 +1,99 @@
+{
+  "execution_state": {},
+  "governance": {},
+  "initial_stage_id": "stage_Generate",
+  "memory_registry": {},
+  "provider_registry": {},
+  "scena_id": "ToolAnchor",
+  "scena_metadata": {},
+  "scena_name": "ToolAnchor",
+  "scena_version": "1.0.0",
+  "stage_graph": {
+    "stage_End": {
+      "config": {
+        "invocations": [],
+        "kind": "custom",
+        "source_order": 1,
+        "stage_id": "end__1",
+        "transitions": []
+      },
+      "id": "stage_End",
+      "index": 1,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "End",
+      "origin": {
+        "path": "stages.End",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "custom"
+    },
+    "stage_Generate": {
+      "config": {
+        "invocations": [
+          {
+            "arguments": {
+              "prompt": "hello tool anchor"
+            },
+            "kind": "tool",
+            "provider_id": "provider.default",
+            "source_order": 0,
+            "target": "llm_generate"
+          }
+        ],
+        "kind": "tool",
+        "provider_id": "provider.default",
+        "sequential_only": true,
+        "source_order": 0,
+        "stage_id": "generate__0",
+        "tool_ids": [
+          "llm_generate"
+        ],
+        "transitions": [
+          {
+            "kind": "goto",
+            "predicate": null,
+            "source_order": 0,
+            "target_stage": "End"
+          }
+        ]
+      },
+      "id": "stage_Generate",
+      "index": 0,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "Generate",
+      "origin": {
+        "path": "stages.Generate",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "tool"
+    }
+  },
+  "tool_registry": {
+    "llm_generate": {
+      "args_schema": {
+        "prompt": "hello tool anchor"
+      },
+      "stage_id": "stage_Generate"
+    }
+  },
+  "transition_graph": {
+    "stage_End": [],
+    "stage_Generate": [
+      "stage_End"
+    ]
+  }
+}

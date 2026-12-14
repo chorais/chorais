@@ -1,0 +1,141 @@
+- generic [active] [ref=f102e1]:
+  - link "Skip to content" [ref=f102e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f102e3]:
+    - link "Fugue · the orchestration method" [ref=f102e4] [cursor=pointer]:
+      - /url: index.html
+      - generic [ref=f102e5]: Fugue
+      - generic [ref=f102e6]: · the orchestration method
+    - navigation "Main" [ref=f102e7]:
+      - list [ref=f102e8]:
+        - listitem [ref=f102e9]:
+          - link "The Method" [ref=f102e10] [cursor=pointer]:
+            - /url: the-method.html
+        - listitem [ref=f102e11]:
+          - link "Conversations" [ref=f102e12] [cursor=pointer]:
+            - /url: conversation-orchestration.html
+        - listitem [ref=f102e13]:
+          - link "Personas" [ref=f102e14] [cursor=pointer]:
+            - /url: personas.html
+        - listitem [ref=f102e15]:
+          - link "Skills Suite" [ref=f102e16] [cursor=pointer]:
+            - /url: skills-suite.html
+        - listitem [ref=f102e17]:
+          - link "Concepts" [ref=f102e18] [cursor=pointer]:
+            - /url: concepts.html
+        - listitem [ref=f102e19]:
+          - link "Two Stacks" [ref=f102e20] [cursor=pointer]:
+            - /url: two-stacks.html
+  - main [ref=f102e21]:
+    - generic [ref=f102e24]:
+      - paragraph [ref=f102e25]: Concepts · the record that survives
+      - heading "Project History" [level=1] [ref=f102e26]
+      - paragraph [ref=f102e27]:
+        - text: "Conversations end. The method's answer is a record that does not: the"
+        - strong [ref=f102e28]: History Root
+        - text: ", guarded by the record-class model, where programme evidence becomes durable history instead of scrollback."
+    - generic [ref=f102e29]:
+      - generic [ref=f102e30]:
+        - paragraph [ref=f102e31]:
+          - link "← Concepts" [ref=f102e32] [cursor=pointer]:
+            - /url: concepts.html
+        - heading "Why history is the method" [level=2] [ref=f102e33]
+        - paragraph [ref=f102e34]:
+          - text: "Fugue exists because AI-assisted work loses state: a session ends, and its context, decisions and authority are gone. The method's founding move is to invert that. The score is the repository, and the repository keeps history that survives every session boundary. Everything else in the method, restartability, auditable claims, recorded authority, is downstream of one commitment:"
+          - strong [ref=f102e35]: state lives in records, not in memory
+          - text: .
+        - heading "The History Root" [level=2] [ref=f102e36]
+        - paragraph [ref=f102e37]: "The History Root is where the durable records live. It holds eight record families:"
+        - generic [ref=f102e38]:
+          - listitem [ref=f102e39]: programme records
+          - listitem [ref=f102e40]: tranche records
+          - listitem [ref=f102e41]: authority records
+          - listitem [ref=f102e42]: reconciliation records
+          - listitem [ref=f102e43]: ratification records
+          - listitem [ref=f102e44]: closure records
+          - listitem [ref=f102e45]: determination records
+          - listitem [ref=f102e46]: governance records
+        - paragraph [ref=f102e47]:
+          - text: "Skills never hard-code its location. The canonical path is resolved by documented precedence: configuration in"
+          - code [ref=f102e48]: .fugue/fugue-config.yaml
+          - text: first, then
+          - code [ref=f102e49]: .fugue/history/
+          - text: ", then legacy"
+          - code [ref=f102e50]: conversation_history/
+          - text: paths for compatibility with earlier repositories. A relocation note in the governance core records that the legacy locations map to the new ones and the originals were retired, so old and new repositories read the same way.
+        - heading "Five classes of record" [level=2] [ref=f102e51]
+        - paragraph [ref=f102e52]: "Not all records are equally changeable, and the mutation rules differ by class. This is the governance core's record-class model:"
+        - table [ref=f102e53]:
+          - rowgroup [ref=f102e54]:
+            - row [ref=f102e55]:
+              - columnheader "Class" [ref=f102e56]
+              - columnheader "Location" [ref=f102e57]
+              - columnheader "Mutation rule" [ref=f102e58]
+          - rowgroup [ref=f102e59]:
+            - row [ref=f102e60]:
+              - cell "Working State" [ref=f102e61]
+              - cell [ref=f102e62]:
+                - code [ref=f102e63]: .fugue/state/
+              - cell [ref=f102e64]:
+                - text: Mutable. The current operational view, rebuilt by
+                - code [ref=f102e65]: fugue-startup
+            - row [ref=f102e66]:
+              - cell "Programme Records" [ref=f102e67]
+              - cell [ref=f102e68]:
+                - text: history root plus
+                - code [ref=f102e69]: docs/
+              - cell "Mutable only while a tranche is open" [ref=f102e70]
+            - row [ref=f102e71]:
+              - cell "Ratified" [ref=f102e72]
+              - cell "protected" [ref=f102e73]
+              - cell "Change requires a recorded authority act" [ref=f102e74]
+            - row [ref=f102e75]:
+              - cell "Archived" [ref=f102e76]
+              - cell [ref=f102e77]:
+                - code [ref=f102e78]: archive/
+              - cell "Never modified" [ref=f102e79]
+            - row [ref=f102e80]:
+              - cell "Project Artefacts" [ref=f102e81]
+              - cell "informative" [ref=f102e82]
+              - cell "Never create authority by themselves" [ref=f102e83]
+        - paragraph [ref=f102e84]: The classes give the method its gradation of trust. Working state is a convenience. Programme records are commitments while work is live. Ratified records are authority. Archived records are history, and the rule "never modified" is what makes them history rather than an editable narrative.
+        - heading "How history is made" [level=2] [ref=f102e85]
+        - paragraph [ref=f102e86]: "Two lifecycle skills do the writing, at the end of each scale:"
+        - list [ref=f102e87]:
+          - listitem [ref=f102e88]:
+            - strong [ref=f102e89]:
+              - link "fugue-tranche-closure" [ref=f102e90] [cursor=pointer]:
+                - /url: skills/fugue-tranche-closure.html
+            - text: "closes a ratified tranche and, in its own words, converts \"complete lifecycle evidence into durable programme history\": fourteen phases that reconstruct state, authority, execution, reconciliation and capability evidence from the record, then derive the historical interpretation and the successor's starting point."
+          - listitem [ref=f102e91]:
+            - strong [ref=f102e92]:
+              - link "programme-close" [ref=f102e93] [cursor=pointer]:
+                - /url: skills/programme-close.html
+            - text: "retires a completed programme: it verifies closure preconditions (determination exists, completion authority recorded, no active tranches, successor state known), freezes and archives programme artefacts into the History Root, and retires operational state."
+        - paragraph [ref=f102e94]:
+          - text: Both consume the reconciliation evidence prepared by
+          - link "reconciliation" [ref=f102e95] [cursor=pointer]:
+            - /url: reconciliation.html
+          - text: ". Neither invents history: closure interprets evidence that the record already holds."
+        - heading "Why it matters" [level=2] [ref=f102e96]
+        - paragraph [ref=f102e97]: "Project history is what makes the rest of the method honest. A successor programme opens by reading inherited obligations from the record, not from anyone's recollection. A startup briefing reconstructs state from evidence, not from a summary someone wrote from memory. Authority claims are checked against authority records, not asserted. When the record and a claim disagree, the record wins, and if the record itself is silent, that silence is recorded as such: absence of evidence is not acceptance."
+        - generic [ref=f102e98]:
+          - paragraph [ref=f102e99]:
+            - strong [ref=f102e100]: Recorded sources
+          - paragraph [ref=f102e101]:
+            - code [ref=f102e102]: fugue/agents/fugue-governance/SKILL.md
+            - text: §7 (History Root), §8 (record-class model) ·
+            - code [ref=f102e103]: fugue/agents/fugue-tranche-closure/SKILL.md
+            - text: (purpose) ·
+            - code [ref=f102e104]: fugue/agents/programme-close/SKILL.md
+            - text: (preconditions, archiving)
+      - navigation "Concept pages" [ref=f102e105]:
+        - link "← Reconciliation" [ref=f102e106] [cursor=pointer]:
+          - /url: reconciliation.html
+  - contentinfo [ref=f102e107]:
+    - generic [ref=f102e108]:
+      - paragraph [ref=f102e109]: Fugue · hand-built static reading room. Part of the chorais.dev documentation family.
+      - paragraph [ref=f102e110]:
+        - text: All published material is
+        - strong [ref=f102e111]: draft (PRE-RC, pending review)
+        - text: unless marked otherwise.

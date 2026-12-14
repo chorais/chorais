@@ -1,0 +1,193 @@
+- generic [active] [ref=f35e1]:
+  - link "Skip to content" [ref=f35e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f35e3]:
+    - link "Chord · the written score" [ref=f35e4] [cursor=pointer]:
+      - /url: index.html
+      - generic [ref=f35e5]: Chord
+      - generic [ref=f35e6]: · the written score
+    - navigation "Main" [ref=f35e7]:
+      - list [ref=f35e8]:
+        - listitem [ref=f35e9]:
+          - link "Why Chord?" [ref=f35e10] [cursor=pointer]:
+            - /url: why-chord.html
+        - listitem [ref=f35e11]:
+          - link "Language" [ref=f35e12] [cursor=pointer]:
+            - /url: language.html
+        - listitem [ref=f35e13]:
+          - link "Scena" [ref=f35e14] [cursor=pointer]:
+            - /url: scena.html
+        - listitem [ref=f35e15]:
+          - link "CLI" [ref=f35e16] [cursor=pointer]:
+            - /url: cli.html
+        - listitem [ref=f35e17]:
+          - link "Examples" [ref=f35e18] [cursor=pointer]:
+            - /url: examples.html
+  - main [ref=f35e19]:
+    - generic [ref=f35e22]:
+      - paragraph [ref=f35e23]: The description language
+      - heading "Chord" [level=1] [ref=f35e24]
+      - paragraph [ref=f35e25]:
+        - text: The configuration and orchestration language used by
+        - link "Chorais" [ref=f35e26] [cursor=pointer]:
+          - /url: ../chorais/index.html
+        - text: . Personas, choruses, scena and governance are written in Chord — then parsed, validated and performed by the platform.
+        - strong [ref=f35e27]: The score is written before the performance.
+    - generic [ref=f35e29]:
+      - paragraph [ref=f35e30]:
+        - link "← The family" [ref=f35e31] [cursor=pointer]:
+          - /url: ../index.html
+      - heading "What is written in Chord" [level=2] [ref=f35e32]
+      - paragraph [ref=f35e33]: Every performing part of a Chorais host is declared in Chord. A Chord file is a flat set of top-level declarations; each names and versions itself, and the platform compiles them together before anything executes.
+      - generic [ref=f35e34]:
+        - generic [ref=f35e35]:
+          - code [ref=f35e36]: persona > cognition Name@Version
+          - paragraph [ref=f35e37]:
+            - text: A cognitive voice, and its configuration (
+            - code [ref=f35e38]: persona > config
+            - text: ).
+        - generic [ref=f35e39]:
+          - code [ref=f35e40]: cluster > cognition Name@Version
+          - paragraph [ref=f35e41]:
+            - text: The cluster-scoped forms of the same declarations (
+            - code [ref=f35e42]: cluster > config
+            - text: ).
+        - generic [ref=f35e43]:
+          - code [ref=f35e44]: chorus > Name@Version
+          - paragraph [ref=f35e45]: System-level orchestration.
+        - generic [ref=f35e46]:
+          - code [ref=f35e47]: scena > Name@Version
+          - paragraph [ref=f35e48]: "Staged execution: stages, transitions and invocations."
+        - generic [ref=f35e49]:
+          - code [ref=f35e50]: assembly Name@Version
+          - paragraph [ref=f35e51]: Declarative graphs of nodes, inputs and events.
+        - generic [ref=f35e52]:
+          - code [ref=f35e53]: profile Name@Version
+          - text: /
+          - code [ref=f35e54]: posture Name@Version
+          - paragraph [ref=f35e55]: "Governance envelopes: reusable policy and its selection."
+        - generic [ref=f35e56]:
+          - code [ref=f35e57]: expansion > <category> Name@Version
+          - paragraph [ref=f35e58]: Additive ecosystem categories.
+      - heading "From source to performance" [level=2] [ref=f35e59]
+      - paragraph [ref=f35e60]: "Everything written in Chord follows one pipeline. Nothing skips a stage:"
+      - img "Parse, build IR, validate, build Effective IR, execute via runtime" [ref=f35e61]:
+        - generic [ref=f35e62]: parse → AST
+        - generic [ref=f35e63]: ·
+        - generic [ref=f35e64]: build IR
+        - generic [ref=f35e65]: ·
+        - generic [ref=f35e66]: validate IR
+        - generic [ref=f35e67]: ·
+        - generic [ref=f35e68]: build EffectiveIR
+        - generic [ref=f35e69]: ·
+        - generic [ref=f35e70]: execute via runtime
+      - paragraph [ref=f35e71]:
+        - text: The CLI (
+        - link [ref=f35e72] [cursor=pointer]:
+          - /url: cli.html
+          - code [ref=f35e73]: chord run
+        - text: ","
+        - code [ref=f35e74]: chord test
+        - text: ) drives this same pipeline, and the diagnostics commands (
+        - code [ref=f35e75]: chord explain
+        - text: ","
+        - code [ref=f35e76]: chord inspect
+        - text: ) expose each stage's artefact without executing anything.
+      - heading "A first look" [level=2] [ref=f35e77]
+      - generic [ref=f35e78]:
+        - generic [ref=f35e79]:
+          - text: ResearchPipeline.chord ·
+          - emphasis [ref=f35e80]: scena, personas, assembly
+        - code [ref=f35e82]: "scena > ResearchPipeline@1.0.0 { entry_stage: \"Gather\" description: \"Research, debate, then synthesise\" stage Gather @policy(strict) > parallel timeout 30s continue { invocation SearchDocs -> provider.local persona Researcher (topic: \"agents\", depth: 3) transition goto Debate } stage Debate > barrier consensus { persona Skeptic persona Advocate transition on_error HumanReview } }"
+      - paragraph [ref=f35e83]:
+        - text: Stages name the flow; invocations and personas fill it; governance travels with the declarations rather than being bolted on afterwards. The
+        - link "examples page" [ref=f35e84] [cursor=pointer]:
+          - /url: examples.html
+        - text: shows the complete file, including an assembly and a persona with overrides.
+      - heading "Where to go next" [level=2] [ref=f35e85]
+      - paragraph [ref=f35e86]: Everything on this site is one jump away from here. The top menu keeps the essential score; the cards below carry the rest.
+      - generic [ref=f35e87]:
+        - generic [ref=f35e88]:
+          - link [ref=f35e89] [cursor=pointer]:
+            - /url: why-chord.html
+            - strong [ref=f35e90]: Why Chord?
+          - paragraph [ref=f35e91]: The case for a description language — AI as a first-class construct.
+        - generic [ref=f35e92]:
+          - link [ref=f35e93] [cursor=pointer]:
+            - /url: why-not-python.html
+            - strong [ref=f35e94]: Why not Python?
+          - paragraph [ref=f35e95]: The host-language question, and the multi-runtime, multi-mesh stretch goal.
+        - generic [ref=f35e96]:
+          - link [ref=f35e97] [cursor=pointer]:
+            - /url: language.html
+            - strong [ref=f35e98]: The language
+          - paragraph [ref=f35e99]: Declarations, identifiers versus references, and the dotted-name policy.
+        - generic [ref=f35e100]:
+          - link [ref=f35e101] [cursor=pointer]:
+            - /url: interpolation.html
+            - strong [ref=f35e102]: Interpolation
+          - paragraph [ref=f35e103]: Markers, filter chains, and fail-closed resolution.
+        - generic [ref=f35e104]:
+          - link [ref=f35e105] [cursor=pointer]:
+            - /url: personas.html
+            - strong [ref=f35e106]: Personas
+          - paragraph [ref=f35e107]: Cognition, configuration and the seven composition sections.
+        - generic [ref=f35e108]:
+          - link [ref=f35e109] [cursor=pointer]:
+            - /url: clusters.html
+            - strong [ref=f35e110]: Clusters
+          - paragraph [ref=f35e111]: Coordinated voices, consensus behaviour and fan-out config.
+        - generic [ref=f35e112]:
+          - link [ref=f35e113] [cursor=pointer]:
+            - /url: concurrency.html
+            - strong [ref=f35e114]: Concurrency
+          - paragraph [ref=f35e115]: Parallel stages, timeouts, joins and barriers.
+        - generic [ref=f35e116]:
+          - link [ref=f35e117] [cursor=pointer]:
+            - /url: scena.html
+            - strong [ref=f35e118]: Scena
+          - paragraph [ref=f35e119]: Staging an execution, section by section.
+        - generic [ref=f35e120]:
+          - link [ref=f35e121] [cursor=pointer]:
+            - /url: cli.html
+            - strong [ref=f35e122]: The CLI
+          - paragraph [ref=f35e123]: Running, testing and inspecting Chord files deterministically.
+        - generic [ref=f35e124]:
+          - link [ref=f35e125] [cursor=pointer]:
+            - /url: editor.html
+            - strong [ref=f35e126]: In the editor
+          - paragraph [ref=f35e127]: The tree-sitter grammar and the Zed extension.
+        - generic [ref=f35e128]:
+          - link [ref=f35e129] [cursor=pointer]:
+            - /url: examples.html
+            - strong [ref=f35e130]: Examples
+          - paragraph [ref=f35e131]: Complete, runnable programs from the pattern library.
+      - complementary [ref=f35e132]:
+        - paragraph [ref=f35e133]:
+          - strong [ref=f35e134]: "Basis:"
+          - text: derived from the Chord documentation suite in the chorais repository (
+          - code [ref=f35e135]: docs/chord/
+          - text: ","
+          - code [ref=f35e136]: docs/spec/chord/
+          - text: ). The language contract is
+          - strong [ref=f35e137]: frozen (X.M.1)
+          - text: . This site is
+          - strong [ref=f35e138]: draft (PRE-RC, pending review)
+          - text: ; no publication approval is implied.
+      - navigation [ref=f35e139]:
+        - link "Start with the language →" [ref=f35e140] [cursor=pointer]:
+          - /url: language.html
+  - contentinfo [ref=f35e141]:
+    - generic [ref=f35e142]:
+      - paragraph [ref=f35e143]:
+        - text: Chord · the description language of the
+        - link "chorais.dev family" [ref=f35e144] [cursor=pointer]:
+          - /url: ../index.html
+        - text: ". Sibling sites:"
+        - link "Chorais" [ref=f35e145] [cursor=pointer]:
+          - /url: ../chorais/index.html
+        - text: (the platform) and
+        - link "Lattice" [ref=f35e146] [cursor=pointer]:
+          - /url: ../lattice/index.html
+        - text: (a map of thought).
+      - paragraph [ref=f35e147]: Language contract frozen (X.M.1). Documentation draft (PRE-RC, pending review).

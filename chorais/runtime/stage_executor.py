@@ -2,12 +2,22 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from string import Formatter
-from typing import Any, Mapping, Protocol
+from typing import Any, Callable, Mapping, Protocol
 
 from .error_registry import classify_recoverability
 from .executable_plan import ExecutableTransition, PredicateIR, StagePolicy, ToolPolicy
 from .memory_adapter import MemoryAdapterProtocol
 from .memory_governance import DefaultMemoryGovernanceEnforcer, MemoryGovernanceEnforcerProtocol
+from .parallel_coordinator import (
+    Participant,
+    ParticipantOutcome,
+    ParallelCoordinator,
+    StrategyError,
+    assert_quorum_attainable,
+    merge_participant_events,
+    parse_strategy,
+    resolve_join_deadlines,
+)
 from .predicate_evaluator import PredicateEvaluatorProtocol
 from .tool_invoker import ToolInvokerProtocol
 from .runtime_classes import (
@@ -26,6 +36,13 @@ from .runtime_classes import (
     sort_runtime_trace_events,
     to_canonical_dict,
 )
+
+
+# WS-4 L-JOIN: a parallel block stage stashes its join evidence under this
+# stage_locals key; ``execute`` pops it into the ``stage_end`` event metadata.
+# No new trace event kind is introduced — ``RuntimeTraceEventKind`` is a frozen
+# vocabulary and widening it would be a pinned-file vocabulary change.
+WS4_JOIN_EVIDENCE_KEY = "__ws4_join_evidence__"
 
 
 class StageExecutor(Protocol):
@@ -136,13 +153,17 @@ class DefaultStageExecutor:
         if result.errors:
             state.accumulated_outputs["__last_error__"] = result.errors[-1]
 
+        stage_end_metadata: dict[str, Any] = {"status": result.status}
+        join_evidence = state.stage_locals.pop(WS4_JOIN_EVIDENCE_KEY, None)
+        if join_evidence is not None:
+            stage_end_metadata["join_evidence"] = join_evidence
         self._emit_event(
             state,
             events,
             event_kind="stage_end",
             source="stage_executor",
             stage_id=stage_id,
-            metadata={"status": result.status},
+            metadata=stage_end_metadata,
         )
 
         result.events = sort_runtime_trace_events([*body_events, *events])
@@ -156,6 +177,19 @@ class DefaultStageExecutor:
         state: RuntimeState,
         stage: ExecutableStage,
     ) -> StageResult:
+        # WS-4 L-FANOUT-I (D2 §5): a materialised parallel block stage carries
+        # its block invocations exclusively in ``parallel_invocations``.
+        # Interception precedes kind dispatch so an unanchored parallel stage
+        # (e.g. one that would otherwise silently succeed through the
+        # declarative custom-stage walk) is routed to the parallel executor
+        # rather than having its authored coordination semantics discarded.
+        config_probe = stage.config if isinstance(stage.config, Mapping) else {}
+        parallel_invocations = config_probe.get("parallel_invocations")
+        # NB: ExecutableStage deep-freezes payload lists into tuples, so the
+        # check must accept both list and tuple shapes.
+        if isinstance(parallel_invocations, (list, tuple)) and parallel_invocations:
+            return self._execute_parallel_block_stage(context, plan, state, stage)
+
         stage_type = stage.stage_type
         if stage_type == "prompt":
             return self._execute_prompt_stage(context, plan, state, stage)
@@ -181,13 +215,37 @@ class DefaultStageExecutor:
         return StageResult(status="error", errors=[error])
 
     def _execute_custom_stage(self, stage: ExecutableStage) -> StageResult:
-        """Walk a custom stage without live-executing its invocations.
+        """Walk a declarative custom stage; fail loudly on executable invocations.
 
-        Custom stages carry declarative invocations; the ratified contract walks
-        the stage, emits wrapper events, and lets loop machinery handle routing
-        and transitions.  Live invocation execution (tool registry / memory ops)
-        is ECOS-scope follow-up, not Batch L.
+        EBC-1A/1F (WS-1): a custom stage whose config carries non-empty
+        ``invocations`` declares executable behaviour that the bootstrap loop
+        does not live-execute.  Silent success would discard authored execution
+        semantics, so the stage must emit a loud typed diagnostic instead.
+        Genuinely declarative custom stages (no invocations) remain successful.
+        Loudness keys on invocation presence, never on ``stage_kind`` alone.
         """
+        config = stage.config if isinstance(stage.config, Mapping) else {}
+        invocations = config.get("invocations") or []
+        if invocations:
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.invocations_unexecuted",
+                        message=(
+                            f"Custom stage {stage.stage_id!r} declares "
+                            f"{len(invocations)} invocation(s) that the runtime "
+                            "does not execute; authored execution semantics are "
+                            "not silently discarded"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage.stage_id,
+                            "invocation_count": len(invocations),
+                        },
+                    )
+                ],
+            )
         return StageResult(status="success")
 
     def _execute_prompt_stage(
@@ -261,6 +319,45 @@ class DefaultStageExecutor:
         stage: ExecutableStage,
     ) -> StageResult:
         config = dict(stage.config)
+        # EBC-1A (WS-1): non-tool invocation rows inside a tool-anchored stage
+        # declare executable behaviour the tool executor does not run.  Silent
+        # skip would discard authored execution semantics (non-tool rows are
+        # skipped by the row filter below), so the stage fails loudly before
+        # any execution, preserving refusal-before-execution semantics.  The
+        # check precedes the ``tool_ids`` gate so a stage holding only persona/
+        # cluster/memory/custom rows is diagnosed for its unexecuted invocations
+        # rather than mislabelled as missing a tool_id.
+        unexecuted_kinds: list[str] = []
+        for invocation in config.get("invocations") or []:
+            if not isinstance(invocation, Mapping):
+                unexecuted_kinds.append("unstructured")
+                continue
+            kind = str(invocation.get("kind") or "")
+            if kind != "tool":
+                unexecuted_kinds.append(kind or "untyped")
+                continue
+        if unexecuted_kinds:
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.invocations_unexecuted",
+                        message=(
+                            f"Tool stage {stage.stage_id!r} declares "
+                            f"{len(unexecuted_kinds)} non-tool invocation(s) "
+                            f"of kind(s) {sorted(set(unexecuted_kinds))} that "
+                            "the runtime does not execute; authored execution "
+                            "semantics are not silently discarded"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage.stage_id,
+                            "invocation_count": len(unexecuted_kinds),
+                            "invocation_kinds": sorted(set(unexecuted_kinds)),
+                        },
+                    )
+                ],
+            )
         tool_ids = tuple(str(tool_id) for tool_id in config.get("tool_ids", ()))
         if not tool_ids:
             return self._result_from_error(
@@ -294,11 +391,34 @@ class DefaultStageExecutor:
         handling = config.get("error_handling", {}) if isinstance(config.get("error_handling"), Mapping) else {}
         on_error = str(handling.get("on_error") or "fail")
 
-        for tool_id in tool_ids:
+        # EBC-1B (WS-1): authored invocation arguments are the primary argument
+        # source.  Each kind-"tool" invocation contributes its target, typed
+        # arguments and (when authored) its provider selection.  When the config
+        # carries only synthetic ``tool_ids`` (no invocation payloads), the row
+        # arguments are empty and behaviour matches the pre-carriage contract.
+        execution_rows: list[tuple[str, dict[str, Any], Any]] = []
+        for invocation in config.get("invocations") or []:
+            if not isinstance(invocation, Mapping) or str(invocation.get("kind") or "") != "tool":
+                continue
+            authored = invocation.get("arguments")
+            execution_rows.append(
+                (
+                    str(invocation.get("target") or ""),
+                    dict(authored) if isinstance(authored, Mapping) else {},
+                    invocation.get("provider_id"),
+                )
+            )
+        if not execution_rows:
+            execution_rows = [(tool_id, {}, None) for tool_id in tool_ids]
+
+        for tool_id, authored_arguments, authored_provider in execution_rows:
+            if not tool_id:
+                continue
             self._increment_stage_tool_counter(state)
 
             provider_id = str(
-                config.get("provider_id")
+                authored_provider
+                or config.get("provider_id")
                 or context.provider_bindings.get(tool_id)
                 or context.provider_bindings.get("default")
                 or "tool-provider"
@@ -312,6 +432,9 @@ class DefaultStageExecutor:
                 stage_id=stage.stage_id,
                 events=events,
             )
+            # Precedence (recorded): the binding layer is the interpolation/
+            # override vehicle, so resolved bindings override authored arguments.
+            arguments = {**authored_arguments, **arguments}
             binding_error = self._extract_binding_error(arguments)
             if binding_error is not None:
                 errors.append(binding_error)
@@ -369,6 +492,388 @@ class DefaultStageExecutor:
                 events=events,
             )
         return StageResult(status="error", outputs=outputs, tool_results=tool_results, errors=errors, events=events)
+
+    def _execute_parallel_block_stage(
+        self,
+        context: PersonaRuntimeContext,
+        plan: ExecutablePlan,
+        state: RuntimeState,
+        stage: ExecutableStage,
+    ) -> StageResult:
+        """WS-4 L-FANOUT-I: execute a materialised parallel block stage.
+
+        The stage's block invocations (Level-I participants, D3 §2) are
+        dispatched concurrently through :class:`ParallelCoordinator`; the
+        stage's own strategy governs the join. Existing per-participant
+        machinery — binding resolution, governance preflight, provenance — is
+        reused unchanged: the runtime adds coordination, not a second
+        execution pathway (D2 §2).
+        """
+        config = dict(stage.config)
+        rows = list(config.get("parallel_invocations") or [])
+
+        # EBC-1A posture: non-tool rows inside a parallel block declare
+        # executable behaviour the coordinator does not run; fail loudly
+        # before any dispatch.
+        unexecuted_kinds: list[str] = []
+        tool_rows: list[Mapping[str, Any]] = []
+        for row in rows:
+            if not isinstance(row, Mapping):
+                unexecuted_kinds.append("unstructured")
+                continue
+            kind = str(row.get("kind") or "")
+            if kind != "tool":
+                unexecuted_kinds.append(kind or "untyped")
+                continue
+            tool_rows.append(row)
+        if unexecuted_kinds:
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.invocations_unexecuted",
+                        message=(
+                            f"Parallel stage {stage.stage_id!r} declares "
+                            f"{len(unexecuted_kinds)} non-tool participant(s) "
+                            f"of kind(s) {sorted(set(unexecuted_kinds))} that "
+                            "the parallel coordinator does not execute; "
+                            "authored execution semantics are not silently "
+                            "discarded"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage.stage_id,
+                            "invocation_count": len(unexecuted_kinds),
+                            "invocation_kinds": sorted(set(unexecuted_kinds)),
+                        },
+                    )
+                ],
+            )
+        if not tool_rows:
+            return self._result_from_error(
+                state,
+                stage.stage_id,
+                canonical_error(
+                    code="runtime.stage.parallel_block_empty",
+                    message=(
+                        f"Parallel stage {stage.stage_id!r} carries no "
+                        "executable tool participants"
+                    ),
+                    origin="stage_executor",
+                    metadata={"stage_id": stage.stage_id},
+                ),
+            )
+
+        # Strategy (D3 §3): an absent strategy means the derived default ``all``.
+        strategy_raw = config.get("parallel_strategy")
+        if strategy_raw is None:
+            strategy, quorum_n = "all", None
+        else:
+            try:
+                strategy, quorum_n = parse_strategy(strategy_raw)
+            except StrategyError as exc:
+                return StageResult(
+                    status="error",
+                    errors=[
+                        canonical_error(
+                            code=exc.code,
+                            message=str(exc),
+                            origin="stage_executor",
+                            metadata={"stage_id": stage.stage_id, **dict(exc.metadata)},
+                        )
+                    ],
+                )
+        if strategy == "named":
+            # D3 §6: Level-I NAMED is DEFERRED-EXPLICIT — wait_for resolves
+            # against stages, so a named join over block invocations has no
+            # resolvable required set. L-ADMIT refuses this composition; this
+            # is the defensive runtime mirror (never silently complete-empty).
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.join.named_required_set_unresolvable",
+                        message=(
+                            f"Parallel stage {stage.stage_id!r} declares "
+                            "strategy 'named', but invocation participants "
+                            "cannot be named (wait_for resolves against "
+                            "stages; D3 §6 Level-I NAMED is deferred-explicit)"
+                        ),
+                        origin="stage_executor",
+                        metadata={"stage_id": stage.stage_id, "strategy": strategy},
+                    )
+                ],
+            )
+        if quorum_n is not None:
+            try:
+                assert_quorum_attainable(quorum_n, len(tool_rows), stage_id=stage.stage_id)
+            except StrategyError as exc:
+                return StageResult(
+                    status="error",
+                    errors=[
+                        canonical_error(
+                            code=exc.code,
+                            message=str(exc),
+                            origin="stage_executor",
+                            metadata={"stage_id": stage.stage_id, **dict(exc.metadata)},
+                        )
+                    ],
+                )
+
+        # Timeout mapping (D2 §7): ``continue`` bounds participants
+        # individually; ``partial``/``freeze`` bound the join scope. An
+        # authored timeout without a mode defaults to ``continue``. The host
+        # stage policy cannot be loosened by an authored timeout (D2 §7
+        # reconciliation): a tighter host limit clamps the authored deadline.
+        stage_policy = plan.stage_policies.get(stage.stage_id)
+        host_ms = (
+            int(stage_policy.timeout_ms)
+            if isinstance(stage_policy, StagePolicy) and stage_policy.timeout_ms is not None
+            else None
+        )
+        try:
+            timeout_mode, participant_deadline_s, scope_deadline_s = resolve_join_deadlines(
+                config,
+                stage_id=stage.stage_id,
+                host_timeout_ms=host_ms,
+            )
+        except StrategyError as exc:
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code=exc.code,
+                        message=str(exc),
+                        origin="stage_executor",
+                        metadata={"stage_id": stage.stage_id, **dict(exc.metadata)},
+                    )
+                ],
+            )
+
+        # Participant identity keys follow D3 §2: ``tool:<target>#<index>``
+        # with the index pre-assigned in authored source order. Output keys
+        # collapse to the bare target when it is unique within the block.
+        targets = [str(row.get("target") or "") for row in tool_rows]
+        target_counts: dict[str, int] = {}
+        for target in targets:
+            target_counts[target] = target_counts.get(target, 0) + 1
+        base_counter = int(state.tool_invocation_counter)
+        redaction = self._redaction_metadata(config)
+        raw_bindings = config.get("input_bindings", {})
+        deterministic = bool(config.get("deterministic"))
+
+        participants: list[Participant] = []
+        for index, row in enumerate(tool_rows):
+            target = targets[index]
+            output_key = target if target_counts[target] == 1 else f"{target}#{index}"
+            authored_arguments = (
+                dict(row.get("arguments"))
+                if isinstance(row.get("arguments"), Mapping)
+                else {}
+            )
+            tool_bindings = (
+                raw_bindings.get(target, raw_bindings)
+                if isinstance(raw_bindings, Mapping)
+                else {}
+            )
+            provider_id = str(
+                row.get("provider_id")
+                or config.get("provider_id")
+                or context.provider_bindings.get(target)
+                or context.provider_bindings.get("default")
+                or "tool-provider"
+            )
+            # Per-participant state isolation (D2 §6): each participant works
+            # on a forked RuntimeState. All counter allocation happens here on
+            # the dispatching thread; pool threads only mutate their own fork.
+            fork = RuntimeState(
+                current_stage_id=stage.stage_id,
+                logical_time=state.logical_time,
+                stage_counter=state.stage_counter,
+                tool_invocation_counter=base_counter + index,
+                recursion_depth=state.recursion_depth,
+                accumulated_outputs=dict(state.accumulated_outputs),
+                memory_deltas={key: list(value) for key, value in state.memory_deltas.items()},
+                stage_locals={"__tool_call_count__": index + 1},
+            )
+            work = self._parallel_tool_work(
+                context=context,
+                stage=stage,
+                fork=fork,
+                target=target,
+                output_key=output_key,
+                authored_arguments=authored_arguments,
+                tool_bindings=tool_bindings if isinstance(tool_bindings, Mapping) else {},
+                provider_id=provider_id,
+                invocation_index=index,
+                policies=self._request_policies(plan, stage.stage_id, target),
+                redaction=redaction,
+            )
+            participants.append(
+                Participant(
+                    key=f"tool:{target}#{index}",
+                    authored_order=index,
+                    work=work,
+                )
+            )
+
+        # Participants fork at the parent's logical time, so their locally
+        # numbered events begin one slot after the stage_start event; the
+        # merged stream continues the global sequence from that same slot.
+        base_logical_time = int(state.logical_time)
+        try:
+            result = ParallelCoordinator().join(
+                participants,
+                strategy=strategy,
+                quorum_n=quorum_n,
+                required_set=frozenset(),
+                timeout_mode=timeout_mode,
+                scope_deadline_s=scope_deadline_s,
+                participant_deadline_s=participant_deadline_s,
+                deterministic=deterministic,
+            )
+        except StrategyError as exc:
+            # e.g. the deterministic merge-order assertion; loud, in-stage.
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code=exc.code,
+                        message=str(exc),
+                        origin="parallel_coordinator",
+                        metadata={"stage_id": stage.stage_id, **dict(exc.metadata)},
+                    )
+                ],
+            )
+        state.tool_invocation_counter = base_counter + len(tool_rows)
+
+        # Evidence completeness (recorded in the D11 addendum): participant
+        # trace events are merged for every participant that produced an
+        # outcome — including refused/failed participants and post-join
+        # drained stragglers — so governance refusals (P4-11) remain
+        # attributable in the stage's event stream. Output aggregation still
+        # follows join semantics exclusively (result.merged_outputs); this
+        # widens only evidence, never results.
+        evidence_keys = [record.key for record in result.records if record.outcome is not None]
+        merged_events, next_logical_time = merge_participant_events(
+            result.records,
+            base_logical_time=base_logical_time + 1,
+            aggregated_keys=evidence_keys,
+        )
+        state.logical_time = next_logical_time - 1
+
+        outputs: dict[str, Any] = dict(result.merged_outputs)
+        tool_results: list[ToolInvocationResult] = []
+        for record in result.records:  # authored source order
+            outcome = record.outcome
+            if outcome is None or record.post_join or record.status != "succeeded":
+                continue
+            if outcome.native_result is not None:
+                tool_results.append(outcome.native_result)
+            for output_key in outcome.outputs:
+                if output_key in result.merged_outputs:
+                    arguments = outcome.metadata.get("arguments")
+                    if isinstance(arguments, Mapping):
+                        state.stage_locals[f"tool:{output_key}"] = dict(arguments)
+        errors = [dict(error) for error in result.errors]
+
+        state.stage_locals[WS4_JOIN_EVIDENCE_KEY] = dict(result.join_evidence)
+        return StageResult(
+            status="success" if result.status == "success" else "error",
+            outputs=outputs,
+            tool_results=tool_results,
+            errors=errors,
+            events=merged_events,
+        )
+
+    def _parallel_tool_work(
+        self,
+        *,
+        context: PersonaRuntimeContext,
+        stage: ExecutableStage,
+        fork: RuntimeState,
+        target: str,
+        output_key: str,
+        authored_arguments: dict[str, Any],
+        tool_bindings: Mapping[str, Any],
+        provider_id: str,
+        invocation_index: int,
+        policies: Mapping[str, Any],
+        redaction: Mapping[str, str] | None,
+    ) -> Callable[[], ParticipantOutcome]:
+        """Build one Level-I participant work callable.
+
+        Setup happens on the dispatching thread; the returned callable runs on
+        the coordinator's pool thread and touches only its own ``fork``.
+        """
+        stage_id = stage.stage_id
+
+        def work() -> ParticipantOutcome:
+            participant_events: list[RuntimeTraceEvent] = []
+            resolved = self._resolve_bindings(
+                bindings=tool_bindings,
+                context=context,
+                state=fork,
+                stage_id=stage_id,
+                events=participant_events,
+            )
+            # Binding precedence matches the sequential tool path (EBC-1B):
+            # resolved bindings override authored arguments.
+            arguments = {**authored_arguments, **resolved}
+            binding_error = self._extract_binding_error(arguments)
+            if binding_error is not None:
+                return ParticipantOutcome(
+                    status="failed",
+                    errors=(dict(binding_error),),
+                    events=tuple(dict(event) for event in participant_events),
+                    metadata={"tool_id": target, "output_key": output_key},
+                )
+            fork.stage_locals[f"tool:{output_key}"] = arguments
+            request = ToolInvocationRequest(
+                tool_id=target,
+                provider_id=provider_id,
+                arguments=arguments,
+                stage_id=stage_id,
+                invocation_index=invocation_index,
+                call_kind="tool",
+                persona_id=context.persona_id,
+                policies=dict(policies),
+                redaction_metadata=redaction,
+            )
+            tool_result, invoke_events, error = self._invoke_tool(request, context, fork, stage_id)
+            all_events = tuple(dict(event) for event in [*participant_events, *invoke_events])
+            metadata = {
+                "tool_id": target,
+                "arguments": dict(arguments),
+                "output_key": output_key,
+            }
+            if error is not None:
+                # Governance refusals (``runtime.policy.*``) are classified
+                # separately from execution failures (D3 §5): the refused
+                # participant never aggregates and its attribution events are
+                # preserved for P4-11 evidence.
+                status = (
+                    "refused"
+                    if str(error.get("code") or "").startswith("runtime.policy.")
+                    else "failed"
+                )
+                return ParticipantOutcome(
+                    status=status,
+                    errors=(dict(error),),
+                    events=all_events,
+                    native_result=tool_result,
+                    metadata=metadata,
+                )
+            payload = dict(tool_result.payload) if tool_result is not None else {}
+            return ParticipantOutcome(
+                status="succeeded",
+                outputs={output_key: payload},
+                events=all_events,
+                native_result=tool_result,
+                metadata=metadata,
+            )
+
+        return work
 
     def _execute_decision_stage(
         self,

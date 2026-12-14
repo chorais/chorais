@@ -1,0 +1,80 @@
+- generic [active] [ref=f98e1]:
+  - link "Skip to content" [ref=f98e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f98e3]:
+    - link "Fugue · the orchestration method" [ref=f98e4] [cursor=pointer]:
+      - /url: index.html
+      - generic [ref=f98e5]: Fugue
+      - generic [ref=f98e6]: · the orchestration method
+    - navigation "Main" [ref=f98e7]:
+      - list [ref=f98e8]:
+        - listitem [ref=f98e9]:
+          - link "The Method" [ref=f98e10] [cursor=pointer]:
+            - /url: the-method.html
+        - listitem [ref=f98e11]:
+          - link "Conversations" [ref=f98e12] [cursor=pointer]:
+            - /url: conversation-orchestration.html
+        - listitem [ref=f98e13]:
+          - link "Personas" [ref=f98e14] [cursor=pointer]:
+            - /url: personas.html
+        - listitem [ref=f98e15]:
+          - link "Skills Suite" [ref=f98e16] [cursor=pointer]:
+            - /url: skills-suite.html
+        - listitem [ref=f98e17]:
+          - link "Concepts" [ref=f98e18] [cursor=pointer]:
+            - /url: concepts.html
+        - listitem [ref=f98e19]:
+          - link "Two Stacks" [ref=f98e20] [cursor=pointer]:
+            - /url: two-stacks.html
+  - main [ref=f98e21]:
+    - generic [ref=f98e24]:
+      - paragraph [ref=f98e25]: Concepts · shared across both stacks
+      - heading "Concepts" [level=1] [ref=f98e26]
+      - paragraph [ref=f98e27]:
+        - text: "Three ideas carry the method:"
+        - strong [ref=f98e28]: DECOR
+        - text: ", the semantic anchor both stacks share;"
+        - strong [ref=f98e29]: reconciliation
+        - text: ", the discipline that turns declared work into closure evidence; and"
+        - strong [ref=f98e30]: project history
+        - text: ", the record that survives when the conversation ends."
+    - generic [ref=f98e32]:
+      - paragraph [ref=f98e33]:
+        - link "← The family" [ref=f98e34] [cursor=pointer]:
+          - /url: ../index.html
+      - heading "Why these three" [level=2] [ref=f98e35]
+      - paragraph [ref=f98e36]: "Fugue's v2.4 specification and its skills suite disagree on plenty: personas versus one agent, four conversations versus a position chain. But both stacks anchor on the same three concepts, which is why they can be read as one method rather than two unrelated systems."
+      - generic [ref=f98e37]:
+        - link [ref=f98e38] [cursor=pointer]:
+          - /url: decor.html
+          - heading "DECOR" [level=3] [ref=f98e39]
+          - paragraph [ref=f98e40]: "The Declarative Contract of Record: Design, Extensions, Considerations, Opportunities, Risks. One anchor across every persona, conversation and substrate."
+        - link [ref=f98e41] [cursor=pointer]:
+          - /url: reconciliation.html
+          - heading "Reconciliation" [level=3] [ref=f98e42]
+          - paragraph [ref=f98e43]: "Five disposition states, one citation rule, and a hard line: absence of evidence is not acceptance."
+        - link [ref=f98e44] [cursor=pointer]:
+          - /url: project-history.html
+          - heading "Project History" [level=3] [ref=f98e45]
+          - paragraph [ref=f98e46]: "The History Root and the record-class model: five classes of record with different mutation rules, and one rule for archived records."
+      - paragraph [ref=f98e48]:
+        - strong [ref=f98e49]: Scope.
+        - text: These pages describe each concept as both stacks hold it, and mark where the two readings differ. Everything is sourced from the v2.4 contract suite and the skills suite in
+        - code [ref=f98e50]: fugue/
+        - text: .
+      - generic [ref=f98e51]:
+        - paragraph [ref=f98e52]:
+          - strong [ref=f98e53]: Recorded sources
+        - paragraph [ref=f98e54]:
+          - code [ref=f98e55]: fugue/contracts/decor-specification.md
+          - text: ·
+          - code [ref=f98e56]: fugue/agents/fugue-reconcile/SKILL.md
+          - text: ·
+          - code [ref=f98e57]: fugue/agents/fugue-governance/SKILL.md
+  - contentinfo [ref=f98e58]:
+    - generic [ref=f98e59]:
+      - paragraph [ref=f98e60]: Fugue · hand-built static reading room. Part of the chorais.dev documentation family.
+      - paragraph [ref=f98e61]:
+        - text: All published material is
+        - strong [ref=f98e62]: draft (PRE-RC, pending review)
+        - text: unless marked otherwise.

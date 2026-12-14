@@ -113,4 +113,91 @@ Evidence:             tests/results/FCQR/XM8-REFREEZE-EXECUTION-01/
 **REGISTER STATUS:** OPEN · ACTIVE · AUTHORITATIVE · CURRENT AS OF 2026-11-25
 
 ---
+
+# ADDENDUM — Stream G entry (2026-12-13)
+
+Authority act:
+`AUTHORITY-CHORAIS-MVP-ER-01-WS4-ACCEPTANCE-AND-FUTURE-CONCERNS-DISPOSITION-01`
+(§5/§6, D-8; verbatim receipt at
+`.fugue/history/CHORAIS-MVP-ER/programme-history/`).
+
+- **Stream G — CHORAIS-MVP-ER-01 Inheritance** added to `INDEX.md`: three
+  deferred WS-4 residual concerns entered by authority act per change rule 2 —
+  **RC-WS4-1** (deterministic qualifier authoring → language evolution + ECOS-J
+  consultation), **RC-WS4-4** (concurrency entry-point parity → R5 validation
+  successor; gates any R5 concurrency claim), **RC-WS4-5** (concurrent replay
+  golden digests → replay/conformance successor). Each row is by-reference to
+  `WS4-RESIDUAL-CONCERNS-REGISTER-01.md` in the WS-4 work dir, which remains the
+  underlying authoritative record.
+- **Provenance distinction recorded:** Stream G is the first stream sourced from an
+  ACTIVE programme (CHORAIS-MVP-ER-01), entered by authority act rather than
+  programme closure — unlike Streams A–F (historical-programme inheritance).
+- **Deliberately NOT entered:** RC-WS4-2 (zero-deferral wait) and RC-WS4-3
+  (partial/freeze timeout consumption) remain retained pre-closure corrective gates
+  owned by CHORAIS-MVP-ER-01 / WS-4 — disposition §5 prohibits transferring them to
+  a future programme merely to permit closure. They are not register items and are
+  not deferrals.
+- **Untouched:** Streams A–F, the disposition log, the priority queue, successor
+  initiatives, and the strategic-review evidence corpus (`.fugue/future/` views
+  outside `fcqr/`). RC-I11-1 and RC-P4-1 routing unchanged.
+- **Executor routing ledger:**
+  `.fugue/work/AUTHORITY-CHORAIS-MVP-ER-01-WS4-PARALLELISM-AND-COORDINATION-01/WS4-FUTURE-CONCERN-ROUTING-LEDGER-01.md`
+  (includes the conflict finding on FCQR's historical-programme charter and its
+  additive resolution).
+
+Register items: 34 numbered + §B family (31 OPEN · 3 CLOSED · Stream G 3 OPEN).
+
+---
+
+# ADDENDUM — Stream G entry RC-WS4-6 (2026-12-13)
+
+Authority act: the Authority's WS-4 corrective-phase review (verbatim receipt at
+`WS4-AUTHORITY-CORRECTIVE-REVIEW-RECORD-01.md` §2–§4, WS-4 work dir), which
+directed the Level-S timeout authoring gap be preserved as a **separate,
+PRIORITISED language-evolution future concern** rather than reopening
+RC-WS4-3 (CLOSED).
+
+- **RC-WS4-6** added to Stream G: Level-S timeout authoring — the runtime
+  consumes Level-S coordination-scope timeouts (RC-WS4-3 evidence, payload
+  injection) but Chord cannot author a timeout on `> wait` / `> aggregate`
+  (`ScenaWaitQualifier`/`ScenaAggregateQualifier` carry no `TimeoutClause`;
+  Level-I `> parallel timeout …` can). Priority **High (PRIORITISED)**;
+  destination Chorais language evolution. By-reference to
+  `WS4-RESIDUAL-CONCERNS-REGISTER-01.md` (RC-WS4-6), which remains the
+  underlying authoritative record.
+- **Explicitly not a WS-4 closure prerequisite:** the Authority directed the
+  grammar enhancement is not gating; the unsupported authoring form remains
+  loud and distinguishable.
+- **RC-WS4-2 and RC-WS4-3 are CLOSED** (Authority review, 2026-12-13) and
+  were never register items — their retained-gate ownership is resolved; no
+  Stream G row exists or is created for them.
+- **Untouched:** Streams A–F, existing Stream G rows, the disposition log,
+  the priority queue, successor initiatives, and the strategic-review corpus.
+  RC-I11-1 and RC-P4-1 routing unchanged.
+
+Register items: 35 numbered + §B family (32 OPEN · 3 CLOSED · Stream G 4 OPEN).
+
+---
+END OF BRIEFING
+
+# ADDENDUM — RC-WS4-6 consuming activity recorded (2026-12-14)
+
+**Trigger:** AUTHORITY-CHORAIS-MVP-ER-01-WS4-GRAMMAR-BLAST-RADIUS-PRESERVATION-01 (recorded verbatim at
+`../../history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS4-GRAMMAR-BLAST-RADIUS-PRESERVATION-01.md`)
+and the subsequent consuming commission AUTHORITY-CHORAIS-MVP-ER-01-RC-WS4-6-LEVEL-S-TIMEOUT-LANGUAGE-REALISATION-01
+(recorded verbatim in the same programme-history directory).
+
+- **RC-WS4-6 status UNCHANGED: OPEN · PRIORITISED · FCQR Stream G.** Its authoritative identifier, priority and
+  destination are preserved; the INDEX.md row and the by-reference source record
+  (`../../work/AUTHORITY-CHORAIS-MVP-ER-01-WS4-PARALLELISM-AND-COORDINATION-01/WS4-RESIDUAL-CONCERNS-REGISTER-01.md`)
+  remain authoritative. No duplicate concern is created.
+- **Consuming activity recorded:** the Level-S timeout language-realisation commission is recorded as the
+  commission that consumes RC-WS4-6. Authoritative design input:
+  `../../work/AUTHORITY-CHORAIS-MVP-ER-01-WS4-PARALLELISM-AND-COORDINATION-01/WS4-GRAMMAR-BLAST-RADIUS-REPORT-01.md`
+  (SHA-256 `7faa693d64020c6da3ab134314834c7c53aba3b899f88554a3a8c64477619256`, preserved byte-for-byte;
+  preservation record `WS4-GBR-PRESERVATION-RECORD-01.md` in the same work dir).
+- **Commissioning is NOT concern closure:** RC-WS4-6 remains OPEN until the Authority separately determines
+  implementation acceptance and closure after the language commission returns its evidence.
+- **Untouched:** all other Stream G rows, Streams A–F, the priority queue, and all other registers.
+
 END OF BRIEFING

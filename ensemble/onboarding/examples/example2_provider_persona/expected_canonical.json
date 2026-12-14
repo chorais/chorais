@@ -1,6 +1,6 @@
 {
   "canonical_scena_digest": "1edfff90e7e95a714655564c30162d7ebc4780d599c1cdfc1ef4e3f46f764710",
   "example_id": "example2_provider_persona",
-  "runtime_result_digest": "93cc296d7d3b05d9fd67105203e97e67cefb1aa94b545909b41a92db922cca0a",
+  "runtime_result_digest": "f070a567aec407dd5f12ef2c15ccc473a031e72b367d51d6e30627c3fa5d7863",
   "source": "ensemble/onboarding/examples/example2_provider_persona/input.chord"
 }

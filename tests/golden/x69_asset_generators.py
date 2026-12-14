@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from textwrap import dedent
+from types import SimpleNamespace
 
 
 def render_architecture_diagrams() -> str:
@@ -415,7 +416,12 @@ def render_x710_contract_wiring_snapshot() -> str:
         def __init__(self, name: str, value: str) -> None:
             self.name = name
             self.value = value
-            self.version = "1.0.0"
+            # X710 re-baseline (AUTHORITY-CHORAIS-MVP-ER-01-WS1-X710-REBASELINE-01):
+            # the A-1 three-source version carrier requires a Name@Version-encoded
+            # name plus a `dist` distribution metadata object; the pre-A-1
+            # synthetic `self.version` attribute is no longer a valid carrier
+            # and would fail closed at _resolve_entry_point_identity_version.
+            self.dist = SimpleNamespace(version="1.0.0")
             self.provenance_chain = ["workspace", "entry_point_scan"]
             self.signature_status = "signed"
             self.signature_authority = "registry-hub"
@@ -457,7 +463,7 @@ def render_x710_contract_wiring_snapshot() -> str:
 
     admission_loader = RegistryExtensionLoader()
     admission_loader._load_entry_point(
-        _FakeEntryPoint("demo-provider", "demo.module:Adapter"),
+        _FakeEntryPoint("demo-provider@1.0.0", "demo.module:Adapter"),
         "provider",
         "_providers",
     )

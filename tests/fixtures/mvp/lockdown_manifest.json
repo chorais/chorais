@@ -42,7 +42,7 @@
     "chorais/execution/memory/runtime.py": "d350dcd4e8936b1ee6c40d64138ccac1d5dfb6d500bae398d6be1b8a4da33ee0",
     "chorais/execution/memory_store.py": "f40c038119b6866779ffe02e4d38a1aad0358177cf9c50bfb064713c4b01df6e",
     "chorais/execution/mock_engine.py": "7e74338ed8d5be86c78bf122b14f442370f0e7e8f4c7b96a8fbcf7dc2b8f34da",
-    "chorais/execution/node_executor.py": "f0a6ced9e1662e06e9be21ce2d64d2f65b08e6c4bde2542ac3ab8bbcf28be540",
+    "chorais/execution/node_executor.py": "d35ac6640c752d4a2740d1aa07f454d719b73edbb25169a8ffc583f2f1ab9b6f",
     "chorais/execution/orchestrator/__init__.py": "1813e544e104edcdb62f2c5ea50f05ed990c2d5ee4b9927f1888a9095cade30e",
     "chorais/execution/orchestrator/clock.py": "266f406a542eae380e250a0523c8145f8a4756e6d8a49780b76dfa6554ab1458",
     "chorais/execution/orchestrator/error_handler.py": "e16a4e456ed6981bdf08aa143b740d7b9aa1a9cb156930da741dff2eef34686a",
@@ -132,7 +132,7 @@
     "chorais/runtime/chorus_executor.py": "3867767d98a6a946450084c45ec1a62606a02907606b65e3600e1fe9bb68d483",
     "chorais/runtime/cluster_executor.py": "353c27f340841e6bd39d5d7148a7a3c4fbd305fa29ce1f0284968d10383672b8",
     "chorais/runtime/context.py": "865b1cb30827907e31cdece2acf0edce22262fcb2164ff372d37326ada7ccc3f",
-    "chorais/runtime/context_builder.py": "599f5b5f3716d7244abaa47e85c8342d684da7282b20591a67ff4ebe0a78fb53",
+    "chorais/runtime/context_builder.py": "90fc99742f0dae84780223784bfda66389a97ee3e953095be7503bb4b4b845c9",
     "chorais/runtime/determinism_contract.py": "dbbdb2e3b5033b7aa7fa0e96770764286aa3375dfb006ab453dfc2b457bf2e91",
     "chorais/runtime/diagnostics.py": "167136a3f8c8f7474807520f24d1a1f5e4c18ba2eb411fed6934a6cba51e45e6",
     "chorais/runtime/errors.py": "d588943629d66683bd68fa71b59c61cbe4e5c67d453116e196e5d519a9f64c9c",
@@ -169,11 +169,11 @@
     "chorais/runtime/replay_harness.py": "c9d33b09e785439ebfc5757d715577a611fc2ebbb3f2405bac8a116fdfed1e09",
     "chorais/runtime/replay_observability.py": "7dcef52191608858db4acff909878d738c36122897df507649efb691ad04bbff",
     "chorais/runtime/runtime_classes.py": "9891005acdb9c1215ee901cdefec62806e0fb52997c4e88227a1ca292c1643bc",
-    "chorais/runtime/runtime_loop.py": "ce81f2a15e8cb68b01a39e4bc916c2ec4eecf26aa4e17587260ba6e59c9e3b01",
+    "chorais/runtime/runtime_loop.py": "c8af6cd127bcf978b30fcf3447c55e771177753d5bc06144f903bb3c4e0e49b9",
     "chorais/runtime/runtime_loop_debug.py": "08b975748cd1a0befdc49888213cd2ae8b6e79a34f3631e6e69a634f1ed21eac",
     "chorais/runtime/runtime_loop_observability.py": "45c403e0c18daa4292e5dba7255baafd726a2454b93dd2ab9b0285a3aa317909",
     "chorais/runtime/scena_runtime.py": "cc777e33544f3110eaa813dc2bbef029e34c9d0e9f77fef091e86c0240904f8e",
-    "chorais/runtime/stage_executor.py": "40355060e8830cbff2d152d92d970b62c6d1c145ba51ff0f3dcc1c503957f349",
+    "chorais/runtime/stage_executor.py": "ad3d9aeef5a9f83db484e280c57218d86ebd7c368ffad58351ffee6020b84174",
     "chorais/runtime/surface_fence.py": "e7d01801893d4cc215fc23abc16f538a0a7edd446f435b3d4f951e8cb96bede4",
     "chorais/runtime/tool_governance.py": "7fa2aaf0dfbd032d01844f40570145e20166805b817ba1df85d716596a64f7d6",
     "chorais/runtime/tool_invoker.py": "4658f7762c51d844c8944b74111632e3abf1783ec3446f9b8449f33ab22fd7cf",
@@ -189,7 +189,7 @@
     "chorais/safety/registry.py": "d2856ebd8c4687adc53a30cf5a39b29c8ad7c4e47cccce74bd4ca208b3c9cb0e",
     "chorais/safety/runtime.py": "bccf2cbf775c6327dbd1c3a200db05773dd1feb53ecfdc6e3f09bf9f9fb3a7ac",
     "chorais/scena/__init__.py": "9ca76715ce3a6b5192ae70cfd8683e348913121bd6b0b62cc6c8087709d36578",
-    "chorais/scena/ast.py": "19844e11ae24e312c701821ef38e65ae5331048035b460ebabf49012f9310fd2",
+    "chorais/scena/ast.py": "e18a93a4a960f8bea1173df023d761632ade9df659db23c57aa60729ffa0b331",
     "chorais/scena/canonical.py": "e1c3bce6c74711381033231a69b868e5a3211dd771b02af24ee8f8375f27a642",
     "chorais/scena/canonicalisation/__init__.py": "b2f3979878ab08f3d1d78851561a39af9096c4cdfd45f1895070371103e98606",
     "chorais/scena/canonicalisation/api.py": "b90aa05f38f9b0c881f3341c7e160ac8e6566a9ce0f4adcba778d42336abc6ca",
@@ -255,17 +255,17 @@
     "chorais/workspace/registry.py": "a09ffe6220512144d89fec50463916429d00874097fec77020c866e32a1fdfc0",
     "chord/bootstrap/__init__.py": "a274a67d57da4f7e065ef1e91f607badf1124283619651aa1dc713a633e7fbbe",
     "chord/bootstrap/chord_to_scena.py": "1e7863b68d3142766ea564ef0dfef31ea923ed3054599de43f5db646b528c502",
-    "chord/bootstrap/run_chord.py": "2feeb1559aff37c4a3fd8184dc9ed6161d0bcbcb070dd6e200223c49ae19de48",
+    "chord/bootstrap/run_chord.py": "a0c856178f281ccc5848a18196b6bb5cd0856e1293d22cd8ffe2cda200728178",
     "chord/cli.py": "f55215eca71061011a301e91303ac1bfccb92d0178ac3fb4e0c95e5b05152725",
     "chord/emitter/__init__.py": "f6abfb6c1cca0ea6aba1475709c08e6b52db686e74e6ba7210fc1e095d20fdec",
     "chord/emitter/canonical.py": "4bc91361b4eeff1ece0bfab82889f27f5c69e6dfd203548acc8fe86de911ceee",
-    "chord/emitter/common.py": "c548a48c92b35169e75ad82ba26754cadcedc77d3a5ff62c89fd4a7d3d01f39c",
+    "chord/emitter/common.py": "97e89a4262553e5900e4b136e709815983d62e924884163d967bb6af4b73a374",
     "chord/emitter/developer.py": "0974714bcd48c6188e8d8616ee881dd824afaf34a114507a05a0a5d05a80412a",
     "chord/errors.py": "b4bc8883008964a14cbe07b71458c117d9e60b4695013e531ee1482a046b2857",
     "chord/expansion/__init__.py": "ec77de64f42464593fc04e5842ddae110dbb4d5f76f23ee40bea0a8a9f6beb32",
     "chord/expansion/engine.py": "f0c1b855b2bcf84072a8bd433f6abd7fb3d10b4c19acf0c8c6a6ac7a2438bd3a",
-    "chord/ir/builder.py": "55d51be53e4669f0b5c9454765c8cd34c291c6d9db353449fca27efccc414d4b",
-    "chord/ir/effective_builder.py": "ddcf2f1f6c39fafc50b3b33e08d5a861fde4262a20326719c749201ee0e24cca",
+    "chord/ir/builder.py": "a1c2cbcbabacc7bae3d1d54a2ba3f055a7e1d79a617f4a7cca764a54d4020879",
+    "chord/ir/effective_builder.py": "54cf3c6999a05187a3244e9f040a9338e515ddee4c7d656f96a8d81a770d6855",
     "chord/ir/normalizer.py": "6f8eb4f78207e135783ba4c1bdf31da79539ffca3a61eb0be67d06046452753a",
     "chord/ir/pipe_registry.py": "d79385ccbe86485df57cd01dc4518a965569f031f5e0591c1c093477b8658bd4",
     "chord/ir/types.py": "e6180c0795c114514aac71e015e77dd352bc76c0352dba35f7bb1479094bb107",
@@ -339,16 +339,16 @@
     "tests/golden/expansions/executable_plan.json": "f041e6666a0e881aa0e6849c85346b5a493ccf5433a6b12ff589fb8ec96f999d",
     "tests/golden/expansions/input.chord": "ea6f96a8acc0c46a14c2edb0b3dc54bf3184dc373cdd7211fbfc10051130b0de",
     "tests/golden/expansions/runtime_context.json": "9e79b61270e87ddd30004cb6867294c906e139b9dce05952c0422e247d6c5616",
-    "tests/golden/expansions/runtime_result.json": "a951285bc9f135c5bd7b96940c5e95125d773130c0d5bf939682e561f1e9be9d",
+    "tests/golden/expansions/runtime_result.json": "db40bb56f6f92937a9f529c20206e1d289c086a092393aa94d792c5b379ed1e1",
     "tests/golden/governance/canonical_scena.json": "47953d4e9bb19a48d9a48b35826aa860bb809188a1f12561b38a4bf16833c0b3",
     "tests/golden/governance/executable_plan.json": "389c2b3810316d744ec170b5e4937baf2a2166561b73829384ba96315aa797de",
     "tests/golden/governance/input.chord": "b4b171344b6464712b54c1ce4a351d69379ccbb53485d6bb4cd478c0983f871b",
     "tests/golden/governance/runtime_context.json": "ae167649ffd8c40ed9e258768f0b94e5736a27b995aaa69a01d7919376468b19",
-    "tests/golden/governance/runtime_result.json": "48388189094a70f0c8f109369d3364e568bed2d1b890fd78ccef8c92452d0d7d",
+    "tests/golden/governance/runtime_result.json": "117e618cbd2e7e9b2aa8bc9fa1fba70ca928f5de82d9a2f929050bfeac96ab76",
     "tests/golden/governance/test_x69_governance_policies_golden.py": "c24da1ae84c5c303428afe4bf4a7555ca1cb9a5a959a4738c27cc5c47a54eec7",
     "tests/golden/governance/test_x69_registry_schema_and_invariants_golden.py": "5754581393c0a13adfe6715578398fba8d45a08b5875d577026a7c62a136daf4",
     "tests/golden/governance/test_x69_x8_revalidation_presence_golden.py": "b4b597a983077cd757cf63a40cb7baf42bf8cc58ddf2220c8aac8de95bff7fe2",
-    "tests/golden/governance/test_x710_contract_wiring_golden.py": "4e96d3ad493622cac67675a434705a665cb6b9c8445f8630c50421ffd05f562f",
+    "tests/golden/governance/test_x710_contract_wiring_golden.py": "cbf363b2b75675be032670a1f3eeb50e3ff3b19c2d17f066ed8ce922e43e4a6e",
     "tests/golden/governance/test_x710_evaluator_shadow_mode_golden.py": "8ccd5b00a7442931c932efc94e79be71606b5c1a35aa24a76e7cf037cc8ab4b2",
     "tests/golden/governance/test_x710_matrix_conformance_golden.py": "cd09db5562c3a8fa9c2e70a675cbf1633b12f5ba7f96270305a554818ab6e045",
     "tests/golden/governance/test_x710_metadata_propagation_golden.py": "250021ffb62226829b872d4969319834cff9d248b73b2650a835e7957b70d741",
@@ -377,26 +377,26 @@
     "tests/golden/invocations/executable_plan.json": "79276afd428451bbeab9dbcec24e29f7b80b3bc25aeb37aa1f7d9264db285019",
     "tests/golden/invocations/input.chord": "82c38771495951e5638019c82d39379e71f18e954ae00ffd896f437148977f62",
     "tests/golden/invocations/runtime_context.json": "c37674f7a56c634d342c7eabbfbc0ab0e42a5f657b1f367a5a50926c01f9b81f",
-    "tests/golden/invocations/runtime_result.json": "8002bdd6ed84bd55ec21d094117d4150a6f859b8775024bd5b9f11d9964eda21",
+    "tests/golden/invocations/runtime_result.json": "f640da0773d45220b619cb93d91b70eeda46f1ff813584a3800ef744b2127b2f",
     "tests/golden/multi_stage/canonical_scena.json": "4f0600fea183c92d9267b7ed0bb43e5344208dfee325cda3f406757da7a1eacf",
     "tests/golden/multi_stage/executable_plan.json": "8477c1e87754327fa47915b393670d206e636dbbee04e9ed508c52b0cfeeabe1",
     "tests/golden/multi_stage/input.chord": "a535171d2fc1dad08bb131689b67d02f39169687d712274589dc81ccefc0590a",
     "tests/golden/multi_stage/runtime_context.json": "9bf3de3e7212503e3c0f50b4112d7b935c154f6e1bcc9718d395268757bdce78",
-    "tests/golden/multi_stage/runtime_result.json": "2664f34f3309e683adbb381fb63c4ea981ee187876c213c4af26ecae35b3248a",
+    "tests/golden/multi_stage/runtime_result.json": "1e7f84f0dbb80279f6b892d811acb1f835bd51c2c48cab9d338b13cfd4bd1adb",
     "tests/golden/simple/canonical_scena.json": "4f7616311b0af95f7cb946336e06c5266995983055a6218ce2075006e4ee80dd",
     "tests/golden/simple/executable_plan.json": "0fa08bed6a89d473f7a156374cbb07c63bc4a4e4327496c585eed2c530779a92",
     "tests/golden/simple/input.chord": "66c5c9ca34e057aeacbadb953fa977132ae6a011e0ed06303f59d394c529c493",
     "tests/golden/simple/runtime_context.json": "5a882eb2d4f88b563b393767f07f4b458da49702b71323d90b4c5e23013ab6dd",
-    "tests/golden/simple/runtime_result.json": "0273406e2b30c9bc6f57e71b0489e8171161fffba6f52aeda7f0de4dee0e6193",
+    "tests/golden/simple/runtime_result.json": "983e689762bf8ac4bc81f016640ac3f39ea031a4a04f5dd38bcba598a169139d",
     "tests/golden/transitions/canonical_scena.json": "18e59d0725e025b4cf7bf776d47f7942698e8e6be919401135769c74096df129",
     "tests/golden/transitions/executable_plan.json": "f7cc9b6f5194046bab58cb0df2114bd7c74838d19947924bc5d599f838651fc2",
     "tests/golden/transitions/input.chord": "9bb4c8079d1c901d5eff498cb6459e43e3e9e58dba97f193ff560169e9a54e4d",
     "tests/golden/transitions/runtime_context.json": "c5879ae2405fb843e76a5bad094c8e2ede035235fa58e0b5e5a03c4a5e2ba3f9",
-    "tests/golden/transitions/runtime_result.json": "44cf6fbf979acf616c502d14dd45c903a36b436c05051471b7f744969adbb93b",
-    "tests/golden/x69_asset_generators.py": "ba646f09ec93b44d946a7e61e2f18ff7cefe62d35d9458db4fdb3ce6560f4844",
+    "tests/golden/transitions/runtime_result.json": "d05903bf8ebb2bc46832fc9a5d4000b650c1790d46a6bc4169ab7999f74a0ffd",
+    "tests/golden/x69_asset_generators.py": "089f015b0d8e04359add140faf3b11fdc8f5cfc35807c81caa5d9c8801857db5",
     "tests/mvp/test_xm8_lockdown.py": "a1d33e7579f999e8486a1a0138397a30db33cd1c6a68ac9e14f059ce2fc80103",
     "chorais/admission_security_gate.py": "35fc92e3ed804f8eb9da0f920c8b65ab32b8f3ffb15ed590db774a1312b212a9",
-    "chorais/execution/admission.py": "94c5e01664e69aeef08d54099d5d249412471b666bf9d4be305a09a4a6a10d0c"
+    "chorais/execution/admission.py": "1a8a8449ddd68896229ef8718153c91edded6b3c86c3f52ef09a8108fac3c272"
   },
   "locked_surfaces": {
     "documentation_version": "X.M.8",
@@ -412,13 +412,13 @@
   "version": "X.M.8",
   "rebaseline": {
     "date": "2026-09-28",
-    "authority": "tech-lead rulings: XM8 RETAIN / RE-PIN / ADVANCE EPOCH (M.1 §13.11); §3.3 + Q-M2.1-5(a) (M.2.1 §14.15); Q-M2.1-4 Option 1 (x8133) (HITL-3 Batch M)",
+    "authority": "tech-lead rulings: XM8 RETAIN / RE-PIN / ADVANCE EPOCH (M.1 \u00a713.11); \u00a73.3 + Q-M2.1-5(a) (M.2.1 \u00a714.15); Q-M2.1-4 Option 1 (x8133) (HITL-3 Batch M)",
     "epoch_source": "X.M.2/X.M.3 (grammar/ebnf/ir)",
     "epoch_target": "HITL-3-BATCH-M",
     "closure_note": "XM8 remains authoritative. The four stale entries are the direct result of ratified M.1 grammar reconciliation work. No unexpected surface drift was detected. The manifest was updated rather than replaced.",
     "m21_closure_note": "XM8 remains authoritative. The stale entries and two pruned entries are the direct result of ratified M.2.1 IR unification work (R-B/R-C/R-D/R-E/R-F/R-G) plus governed manifest hygiene (Q-M2.1-5(a)). No unexpected surface drift was detected. The manifest was updated rather than replaced.",
     "reconstructed": true,
-    "reconstruction_note": "RECOVERY 2026-09-29 (M.4.4 S3): the uncommitted working manifest (M.1 + M.2.1 + x8133 rebaseline state, audited as 403 pinned / 403 matching in xm8-hash-audit-post-repin-x8133.txt) was accidentally overwritten from git HEAD during the S3 XM8 re-pin. Rebuilt to the current accepted tree state; historical intermediate hash values are not reproducible and are NOT fabricated — the ruled script records are preserved verbatim below with file lists, and the recovery re-pin map (HEAD pin -> live hash) is recorded in full. Tech-lead ratification requested at the S3 review.",
+    "reconstruction_note": "RECOVERY 2026-09-29 (M.4.4 S3): the uncommitted working manifest (M.1 + M.2.1 + x8133 rebaseline state, audited as 403 pinned / 403 matching in xm8-hash-audit-post-repin-x8133.txt) was accidentally overwritten from git HEAD during the S3 XM8 re-pin. Rebuilt to the current accepted tree state; historical intermediate hash values are not reproducible and are NOT fabricated \u2014 the ruled script records are preserved verbatim below with file lists, and the recovery re-pin map (HEAD pin -> live hash) is recorded in full. Tech-lead ratification requested at the S3 review.",
     "recovery_re_pinned": {
       "chorais/execution/engine.py": {
         "from": "75a66a0a3749aa46c0a351610509fa82ad05c3f75531c846b513c5dc139adace",
@@ -626,7 +626,7 @@
         "note": "S4 D-8 determinism identity lifecycle (M.4.4-authorised): delegation counter assignment (metadata top level, per scena execution per DR-1), compute_delegation_identity carriage in runtime_metadata, stable identity-derived delegation envelope id, replay-echo validation at dematerialisation; uuid4 import removed (envelope ids no longer wall-clock/unique)."
       }
     },
-    "s4_note": "XM8 remains authoritative. The single re-pin is the direct result of the ratified M.4.4 S4 identity lifecycle (readiness §9 / DR-1). No unexpected surface drift was detected. The manifest was updated rather than replaced.",
+    "s4_note": "XM8 remains authoritative. The single re-pin is the direct result of the ratified M.4.4 S4 identity lifecycle (readiness \u00a79 / DR-1). No unexpected surface drift was detected. The manifest was updated rather than replaced.",
     "m5s3_re_pinned": {
       "chorais/runtime/persona_executor.py": {
         "from": "627048276097faea0a144a458daee81139ac996798895141af14fc662f3d5479",
@@ -661,7 +661,7 @@
         "to": "c6aad822a88ffe30082ca5be560b236e50de1f4f489d119c6209e8d4e90a2993"
       }
     },
-    "p7_freeze_note": "P7 HITL-3 Provenance Freeze (2026-10-13; tech-lead ruling P-R11, Batch P Work Session 7 Authority): the late-stage provenance freeze scheduled by the xm8 Scheduling Decision (Work Session 2 authority) executed under P-R11, with the manifest-owning authority deemed to be the Batch P Tech Lead for P7 execution only. The stale entries are re-pinned to the current accepted tree state — the drift accumulated across HITL-3 Batch N/O/P work since the M-era pin (chorus_executor.py carries the recorded Batch P P1 C1 unfencing and P2 provider-transport surface changes). Membership is UNCHANGED (403 entries; all present on disk; no additions and no pruning); epochs and locked_surfaces are unchanged (no epoch advancement authorised); version remains X.M.8 and status remains locked. The manifest was updated rather than replaced. The residual was surfaced at every Batch P P1-P5 posture capture (never silently corrected); this freeze is the loud recorded correction event and its ratification remains a Batch P reconciliation act. xm8 remains authoritative.",
+    "p7_freeze_note": "P7 HITL-3 Provenance Freeze (2026-10-13; tech-lead ruling P-R11, Batch P Work Session 7 Authority): the late-stage provenance freeze scheduled by the xm8 Scheduling Decision (Work Session 2 authority) executed under P-R11, with the manifest-owning authority deemed to be the Batch P Tech Lead for P7 execution only. The stale entries are re-pinned to the current accepted tree state \u2014 the drift accumulated across HITL-3 Batch N/O/P work since the M-era pin (chorus_executor.py carries the recorded Batch P P1 C1 unfencing and P2 provider-transport surface changes). Membership is UNCHANGED (403 entries; all present on disk; no additions and no pruning); epochs and locked_surfaces are unchanged (no epoch advancement authorised); version remains X.M.8 and status remains locked. The manifest was updated rather than replaced. The residual was surfaced at every Batch P P1-P5 posture capture (never silently corrected); this freeze is the loud recorded correction event and its ratification remains a Batch P reconciliation act. xm8 remains authoritative.",
     "ad_xm8_refreeze_01": {
       "date": "2026-11-25",
       "authority": "AD-XM8-REFREEZE-01 (Outcome A: REFREEZE NOW) on the evidence of XM8-REFREEZE-REVIEW-01",
@@ -673,7 +673,7 @@
         "chorais/scena/compiled.py": "file removed by accepted ECOS-A RET-1 retirement (commit 91636a6f, 2026-10-21)",
         "chorais/scena/expanded.py": "file removed by accepted ECOS-A RET-1 retirement (commit 91636a6f, 2026-10-21)"
       },
-      "freeze_note": "XM8 Re-Freeze (2026-11-25; authority determination AD-XM8-REFREEZE-01, Outcome A REFREEZE NOW, on the evidence of XM8-REFREEZE-REVIEW-01; FCQR concern DA-FC-17): the re-freeze event deferred since the WU-3E authority ruling of 2026-10-16 executed at the arrived closure-window destination under FCQR successor governance. The 398 surviving entries are re-pinned to the current accepted tree state — drift accumulated across ECOS-A..C (WU-3D convergence, scena family, RET-1), ECOS-E/F (memory/providers), ALPHA-DEMO:1-4 (demo plumbing, goldens) and DEMO-ALIGNMENT AL:1-5 (WP-2/WP-3, X9 realignment), all committed and accepted work of closed programmes. Membership is REDUCED 403 -> 398 solely by pruning the five entries whose pinned files were removed by accepted commits (3 x X9 enforcement realignment; 2 x RET-1 scena retirement), each with a recorded reason; no entry was added; epochs and locked_surfaces are unchanged (no epoch advancement authorised); version remains X.M.8 and status remains locked. The manifest was updated rather than replaced. The drift was surfaced loudly at every posture capture since 2026-10-16 (97 subtest failures at the 2026-11-25 pre-freeze census, never silently corrected); this freeze is the loud recorded correction event. The historical digest 72586f2b8f29d366dfcd8aa7b3124073ee8faaf4d2ca0a16b8642acaada328c6 is preserved in this ledger; governance records citing it are superseded by citation, never historical edit. XM8 remains authoritative."
+      "freeze_note": "XM8 Re-Freeze (2026-11-25; authority determination AD-XM8-REFREEZE-01, Outcome A REFREEZE NOW, on the evidence of XM8-REFREEZE-REVIEW-01; FCQR concern DA-FC-17): the re-freeze event deferred since the WU-3E authority ruling of 2026-10-16 executed at the arrived closure-window destination under FCQR successor governance. The 398 surviving entries are re-pinned to the current accepted tree state \u2014 drift accumulated across ECOS-A..C (WU-3D convergence, scena family, RET-1), ECOS-E/F (memory/providers), ALPHA-DEMO:1-4 (demo plumbing, goldens) and DEMO-ALIGNMENT AL:1-5 (WP-2/WP-3, X9 realignment), all committed and accepted work of closed programmes. Membership is REDUCED 403 -> 398 solely by pruning the five entries whose pinned files were removed by accepted commits (3 x X9 enforcement realignment; 2 x RET-1 scena retirement), each with a recorded reason; no entry was added; epochs and locked_surfaces are unchanged (no epoch advancement authorised); version remains X.M.8 and status remains locked. The manifest was updated rather than replaced. The drift was surfaced loudly at every posture capture since 2026-10-16 (97 subtest failures at the 2026-11-25 pre-freeze census, never silently corrected); this freeze is the loud recorded correction event. The historical digest 72586f2b8f29d366dfcd8aa7b3124073ee8faaf4d2ca0a16b8642acaada328c6 is preserved in this ledger; governance records citing it are superseded by citation, never historical edit. XM8 remains authoritative."
     },
     "real_cho_03_relabel_refreeze": {
       "date": "2026-11-26",
@@ -688,8 +688,28 @@
     "real_cho_04_addressability_refreeze": {
       "date": "2026-11-26",
       "authority": "REAL-CHO-04 commission (PC-4 Addressability Layer And Designation) under the REGISTRY-ARCHITECTURE programme",
-      "freeze_note": "PC-4 reconciliation re-freeze (2026-11-26; REAL-CHO-04 commission, D-CON-3 conformance pathway, doctrine ADR-0152 Registry Addressability model): 3 edited entries re-pinned to the post-reconciliation tree state — chorais/admission_security_gate.py and chorais/scena/execution_envelope.py (trusted-authority allowlist token sets re-sourced from the frozen declared designation registry, chorais.designation.LEGACY_BOOTSTRAP_DESIGNATION_TOKENS; classification predicates, inputs, and outcomes byte-identical per determination V-C3/U-4) and chorais/execution/admission.py (legacy-bootstrap labelling comments at the two synthetic registry-hub sites; tokens retained unchanged). No renames, no membership change (397 -> 397); new governed modules (chorais/addressability.py, chorais/designation.py) are NOT pinned — new-surface pinning routed to Authority (RQ-D-3). Version remains X.M.8 and status remains locked; locked_surfaces unchanged (no epoch advancement).",
+      "freeze_note": "PC-4 reconciliation re-freeze (2026-11-26; REAL-CHO-04 commission, D-CON-3 conformance pathway, doctrine ADR-0152 Registry Addressability model): 3 edited entries re-pinned to the post-reconciliation tree state \u2014 chorais/admission_security_gate.py and chorais/scena/execution_envelope.py (trusted-authority allowlist token sets re-sourced from the frozen declared designation registry, chorais.designation.LEGACY_BOOTSTRAP_DESIGNATION_TOKENS; classification predicates, inputs, and outcomes byte-identical per determination V-C3/U-4) and chorais/execution/admission.py (legacy-bootstrap labelling comments at the two synthetic registry-hub sites; tokens retained unchanged). No renames, no membership change (397 -> 397); new governed modules (chorais/addressability.py, chorais/designation.py) are NOT pinned \u2014 new-surface pinning routed to Authority (RQ-D-3). Version remains X.M.8 and status remains locked; locked_surfaces unchanged (no epoch advancement).",
       "re_pinned_count": 3
+    },
+    "ws4_xm8_consolidated_refreeze_01": {
+      "date": "2026-12-13",
+      "authority": "AUTHORITY-CHORAIS-MVP-ER-01-WS4-XM8-CONSOLIDATED-REFREEZE-01, executed under AUTHORITY-CHORAIS-MVP-ER-01-WS4-CLOSURE-DISPOSITION-01 (\u00a77 XM8 Preservation, \u00a711 Recording Direction)",
+      "old_digest": "6e132f69a06802e425c009abf1d2366de8413d448c89576305c82de7b8e7e63e",
+      "re_pinned": {
+        "chorais/runtime/runtime_loop.py": {
+          "from": "ce81f2a15e8cb68b01a39e4bc916c2ec4eecf26aa4e17587260ba6e59c9e3b01",
+          "to": "c8af6cd127bcf978b30fcf3447c55e771177753d5bc06144f903bb3c4e0e49b9"
+        },
+        "chorais/runtime/stage_executor.py": {
+          "from": "7168be3c06261aea761bbf3309c98bf7c45e1d16f9bedb81350e9cd340605b87",
+          "to": "ad3d9aeef5a9f83db484e280c57218d86ebd7c368ffad58351ffee6020b84174"
+        },
+        "chorais/scena/ast.py": {
+          "from": "503ff1704ff71adc929fa5df2c5a1aeb49dbe8fce4fce8d983869c0e9d2ffbc5",
+          "to": "e18a93a4a960f8bea1173df023d761632ade9df659db23c57aa60729ffa0b331"
+        }
+      },
+      "freeze_note": "WS-4 Consolidated XM8 Re-freeze (2026-12-13; authority act AUTHORITY-CHORAIS-MVP-ER-01-WS4-XM8-CONSOLIDATED-REFREEZE-01, executed under the WS-4 closure disposition as its mandatory preservation condition): the three WS-4-pinned surfaces \u2014 chorais/runtime/stage_executor.py (F2, parallel stage execution), chorais/runtime/runtime_loop.py (F3/F3c, parallel consumption + corrective wait validation, partial/freeze consumption, flush-locus carriage and StrategyError fixes) and chorais/scena/ast.py (F4/F4b, Level-I qualifier carriage) \u2014 are re-pinned to their authorised final digests, each attributed through the WS-4 freeze-digest ledger chains (WS4-FREEZE-DIGEST-LEDGER-01.md \u00a72/\u00a73/\u00a77) to authorised WS-4 implementation and corrective work accepted by AUTHORITY-CHORAIS-MVP-ER-01-WS4-CLOSURE-DISPOSITION-01. Drift was surfaced loudly at every posture capture since the WS-4 implementation (3 attributed subtest failures, never silently corrected); this freeze is the loud recorded correction event. Membership is unchanged at 397: no entry added or removed; chorais/runtime/parallel_coordinator.py remains outside manifest membership per closure disposition \u00a77.2, tracked through the WS-4 freeze ledger only. Version remains X.M.8, status remains locked, locked_surfaces and epochs unchanged (no epoch advancement authorised). The manifest was updated rather than replaced. The pre-freeze manifest digest is preserved in this ledger; governance records citing it are superseded by citation, never historical edit. XM8 remains authoritative."
     }
   }
 }

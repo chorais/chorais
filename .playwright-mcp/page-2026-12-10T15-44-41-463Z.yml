@@ -1,0 +1,111 @@
+- generic [active] [ref=f68e1]:
+  - link "Skip to content" [ref=f68e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f68e3]:
+    - link [ref=f68e4] [cursor=pointer]:
+      - /url: ../index.html
+      - img "Lattice" [ref=f68e5]
+    - link "A living cognitive fabric" [ref=f68e6] [cursor=pointer]:
+      - /url: ../index.html
+    - navigation "Main" [ref=f68e8]:
+      - list [ref=f68e9]:
+        - listitem [ref=f68e10]:
+          - link "Home" [ref=f68e11] [cursor=pointer]:
+            - /url: ../index.html
+        - listitem [ref=f68e12]:
+          - link "Examples" [ref=f68e13] [cursor=pointer]:
+            - /url: example-scenarios.html
+        - listitem [ref=f68e14]:
+          - link "Walkthroughs" [ref=f68e15] [cursor=pointer]:
+            - /url: lrv-walkthroughs.html
+        - listitem [ref=f68e16]:
+          - link "Capability map" [ref=f68e17] [cursor=pointer]:
+            - /url: capability-map.html
+        - listitem [ref=f68e18]:
+          - link "Full documentation" [ref=f68e19] [cursor=pointer]:
+            - /url: ../generated/index.html
+  - main [ref=f68e20]:
+    - generic [ref=f68e22]:
+      - paragraph [ref=f68e23]: Deep dive
+      - heading "Cognitive tension" [level=1] [ref=f68e24]
+      - paragraph [ref=f68e25]: When knowledge is pulled in competing directions, the strain is visible, and that visibility is a feature.
+    - generic [ref=f68e27]:
+      - paragraph [ref=f68e28]:
+        - text: "Real knowledge systems do not enjoy permanent agreement. Claims lean against each other, evidence arrives on both sides of a question, and different understandings of the same fabric compete for attention. Lattice's answer to this is not to hide it or to treat it as a malfunction, but to name it:"
+        - strong [ref=f68e29]: tension
+        - text: .
+      - heading "What tension is, and what it is not" [level=2] [ref=f68e30]
+      - paragraph [ref=f68e31]:
+        - text: The corpus describes tension as
+        - emphasis [ref=f68e32]: a condition arising when competing factors exert opposing influence upon relationships, understandings or connected knowledge structures
+        - text: ". It is deliberately an umbrella idea, and it is explicit about its neighbours: tension is"
+        - strong [ref=f68e33]: not
+        - text: the same as contradiction, conflict, dissonance, uncertainty or disagreement. Those concepts can
+        - emphasis [ref=f68e34]: contribute to
+        - text: tension (they are among the forces acting on a piece of knowledge), but none of them is the whole story.
+      - paragraph [ref=f68e35]: "It is equally important what tension is not in the codebase: it is not a stored artefact, not a class, not a table of records. Nothing in the canonical models is called \"a tension\". That restraint is deliberate, and the next section explains why it works anyway."
+      - 'heading "Derivable forces: the push and pull of the fabric" [level=2] [ref=f68e36]'
+      - paragraph [ref=f68e37]:
+        - text: Instead of being stored, tension is
+        - strong [ref=f68e38]: derivable
+        - text: ": it can be worked out, at any moment, from the forces acting on a piece of knowledge, and working it out again gives the same answer. The forces are best pictured as"
+        - strong [ref=f68e39]: pull
+        - text: ", acting in both directions:"
+      - list [ref=f68e40]:
+        - listitem [ref=f68e41]:
+          - strong [ref=f68e42]: Pull away
+          - text: ": conditions dragging the knowledge toward divergence and dispute, such as an opposing claim, a contradiction, a challenged interpretation;"
+        - listitem [ref=f68e43]:
+          - strong [ref=f68e44]: Pull toward
+          - text: ": conditions drawing it toward settlement and consolidation, such as corroboration, agreement, review that went well."
+      - paragraph [ref=f68e45]:
+        - text: Both kinds of pull accumulate on the same object (an assertion, a relationship, an engram) and the accumulation is
+        - emphasis [ref=f68e46]: signed
+        - text: ": pulls in opposing directions cancel in terms of net direction, but they do not cancel in terms of load. Resolving a condition releases its pull, so when a dispute is settled, the tension genuinely goes down rather than being renamed."
+      - 'heading "Strain: the honest measure" [level=2] [ref=f68e47]'
+      - paragraph [ref=f68e48]:
+        - text: "Here is the insight that makes the model careful. Net pull alone would mislead you. The corpus's example:"
+        - emphasis [ref=f68e49]: equal and opposite pulls give zero net and maximum strain
+        - text: . An assertion being tugged equally hard by strong evidence on both sides has almost no net direction, but it is the
+        - strong [ref=f68e50]: most contested object in the fabric
+        - text: . So the honest measure of load is
+        - strong [ref=f68e51]: strain
+        - text: ": the magnitude of the opposed pulls, not the net. A claim with a big net pull and no opposition is merely trending; a claim with a big strain is where attention should go."
+      - paragraph [ref=f68e52]:
+        - text: And because tension is derived rather than stored,
+        - emphasis [ref=f68e53]: tension history is free
+        - text: ": you can reconstruct what the forces were at any past moment from the records that still exist."
+      - heading "A signal, not an error" [level=2] [ref=f68e54]
+      - paragraph [ref=f68e55]:
+        - text: When tension is surfaced, it is presented as an indicator (agreement, weak conflict, strong conflict)
+        - emphasis [ref=f68e56]: without treating conflict as an error
+        - text: ". That framing changes what you do with it. A tension signal is not a bug report; it is a pointer to a place in the fabric where understanding is genuinely unsettled and a human decision might be worth making. The narrative stage of the analysis may describe the contest, but describing does not ratify anything: no process is created, nothing is promoted, nothing changes status just because tension was noticed."
+      - heading "Where this stands" [level=2] [ref=f68e57]
+      - paragraph [ref=f68e58]:
+        - text: "Honesty requires the small print: the model described here (tension as a derivable, idempotent facet of knowledge, built from bidirectional signed pull and measured as strain) is a"
+        - strong [ref=f68e59]: working position
+        - text: "developed through recorded interviews and analysis. It has been accepted as the working basis for design conversation, but it has not been promoted to canonical ratification, and the worked examples attached to it remain unapproved. The design instinct behind that restraint is \"least commitment\": keep the model derivable and cheap to change until the evidence justifies promoting it."
+      - paragraph [ref=f68e60]:
+        - text: For the neighbouring concepts that feed into tension, see
+        - link "conflict and dissonance" [ref=f68e61] [cursor=pointer]:
+          - /url: conflict-and-dissonance.html
+        - text: . And for what happens when the pulls
+        - emphasis [ref=f68e62]: toward
+        - text: settlement win over time (corroboration accumulating, confidence climbing), that is the story of the final deep dive,
+        - link "evolving knowledge" [ref=f68e63] [cursor=pointer]:
+          - /url: evolving-knowledge.html
+        - text: .
+      - paragraph [ref=f68e65]:
+        - strong [ref=f68e66]: "One habit worth remembering:"
+        - text: disagreement in the fabric is information. The system's job is to make the strain visible, not to make it go away quietly.
+      - navigation "Deep dive order" [ref=f68e67]:
+        - 'link "Previous: emerging understanding" [ref=f68e68] [cursor=pointer]':
+          - /url: emerging-understanding.html
+        - 'link "Next: evolving knowledge" [ref=f68e69] [cursor=pointer]':
+          - /url: evolving-knowledge.html
+  - contentinfo [ref=f68e70]:
+    - paragraph [ref=f68e72]:
+      - text: Lattice · human-written guides for end users. For the full reference, see the
+      - link "generated documentation" [ref=f68e73] [cursor=pointer]:
+        - /url: ../generated/index.html
+      - text: .

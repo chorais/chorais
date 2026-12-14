@@ -116,6 +116,27 @@ register rather than reopening either programme.
 
 ---
 
+## Stream G — CHORAIS-MVP-ER-01 Inheritance (added by authority act, 2026-12-13)
+
+> **Provenance note:** unlike Streams A–F (concerns inherited from CLOSED programmes),
+> this stream records deferred residual concerns from the **ACTIVE** programme
+> CHORAIS-MVP-ER-01, entered by authority act
+> `AUTHORITY-CHORAIS-MVP-ER-01-WS4-ACCEPTANCE-AND-FUTURE-CONCERNS-DISPOSITION-01`
+> (§5/§6, D-8) per change rule 2. Underlying record wins on contradiction. Recorded
+> concerns are catalogue positions only — no implementation authority is conferred.
+> The retaining workstream's pre-closure corrective gates (RC-WS4-2, RC-WS4-3) are
+> deliberately **not** entered here: they remain owned by CHORAIS-MVP-ER-01 / WS-4
+> and shall not be transferred to a future programme merely to permit closure.
+
+| ID | Type | Origin | Description | Priority | Destination | Underlying record |
+|---|---|---|---|---|---|---|
+| RC-WS4-1 | FC | CHORAIS-MVP-ER-01 / WS-4 | Deterministic qualifier authoring — `> deterministic` cannot be combined with `> parallel` on one stage; deterministic join evidence is default-produced, not authored | Low | Chorais language/contract evolution; ECOS-J consultation where execution-contract formalisation is affected | `../../work/AUTHORITY-CHORAIS-MVP-ER-01-WS4-PARALLELISM-AND-COORDINATION-01/WS4-RESIDUAL-CONCERNS-REGISTER-01.md` (RC-WS4-1) |
+| RC-WS4-4 | FC | CHORAIS-MVP-ER-01 / WS-4 | Concurrency entry-point parity — WS-4 concurrency is R4 RUNTIME-REALISED; equivalent execution through the five accepted CLI/HTTP entry points is undemonstrated; blocks any R5 concurrency claim | Medium | CHORAIS-MVP-ER-01 / dedicated R5 validation successor (WS-1 Phase-5 precedent) | `../../work/AUTHORITY-CHORAIS-MVP-ER-01-WS4-PARALLELISM-AND-COORDINATION-01/WS4-RESIDUAL-CONCERNS-REGISTER-01.md` (RC-WS4-4) |
+| RC-WS4-5 | FC | CHORAIS-MVP-ER-01 / WS-4 | Concurrent replay golden digests — join-level replay demonstrated via execution evidence; dedicated concurrent-replay golden-digest preservation population not established | Low | Chorais runtime replay/conformance successor (consult existing RC lineage; do not reopen automatically) | `../../work/AUTHORITY-CHORAIS-MVP-ER-01-WS4-PARALLELISM-AND-COORDINATION-01/WS4-RESIDUAL-CONCERNS-REGISTER-01.md` (RC-WS4-5) |
+| RC-WS4-6 | FC | CHORAIS-MVP-ER-01 / WS-4 | Level-S timeout authoring — runtime consumes coordination-scope timeouts for Level-S joins (RC-WS4-3 evidence, payload-injected) but Chord cannot author a timeout on `> wait` / `> aggregate` (`ScenaWaitQualifier`/`ScenaAggregateQualifier` carry no `TimeoutClause`; Level-I `> parallel timeout …` can). Language-authorability gap; NOT a WS-4 closure prerequisite (explicit Authority direction) | **High (PRIORITISED)** | Chorais language evolution — strongest candidate for a future narrow Chord language commission | `../../work/AUTHORITY-CHORAIS-MVP-ER-01-WS4-PARALLELISM-AND-COORDINATION-01/WS4-RESIDUAL-CONCERNS-REGISTER-01.md` (RC-WS4-6) |
+
+---
+
 ## Initial Priority Queue (AD-FCQR-OPEN-01)
 
 | Priority | Items |

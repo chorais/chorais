@@ -1,0 +1,97 @@
+{
+  "instrument": "WS4-STRATEGY-PARSE-PROBE (strategy_parse_probe.py)",
+  "date": "2026-12-13",
+  "commission": "AUTHORITY-CHORAIS-MVP-ER-01-WS4-PARALLELISM-AND-COORDINATION-01",
+  "determination": "AUTHORITY-CHORAIS-MVP-ER-01-WS4-STRATEGY-SEMANTICS-DETERMINATION-01",
+  "method": "Actual parser chain execution per sample: parse_chord_text -> AST walk -> IRBuilder.build_file_ir -> EffectiveIRBuilder.build_scena_effective_ir -> ScenaAST.from_effective_ir. No inference; observed behaviour only.",
+  "samples": 8,
+  "summary": {
+    "strategy_ALL_upper": "PARSE PASS; AST PASS; L1-IR PASS (parallel_strategy='ALL', str); EffectiveIR PASS; materialisation LOUD-REFUSAL (parallel, parallel-actions, parallel-strategy)",
+    "strategy_all_lower": "PARSE FAIL (reserved token ALL lexed for lowercase 'all'; expected IDENTIFIER after strategy)",
+    "strategy_first": "PARSE PASS; AST PASS; L1-IR PASS ('first'); EffectiveIR PASS; materialisation LOUD-REFUSAL",
+    "strategy_any": "PARSE PASS; AST PASS; L1-IR PASS ('any'); EffectiveIR PASS; materialisation LOUD-REFUSAL",
+    "strategy_named": "PARSE PASS; AST PASS; L1-IR PASS ('named'); EffectiveIR PASS; materialisation LOUD-REFUSAL",
+    "strategy_quorum_bare": "PARSE PASS; AST PASS; L1-IR PASS ('quorum'); EffectiveIR PASS; materialisation LOUD-REFUSAL",
+    "strategy_quorum_paren": "PARSE FAIL (mismatched input '(' after strategy identifier; expected '{' or '}')",
+    "strategy_quorum_underscore": "PARSE PASS; AST PASS; L1-IR PASS ('quorum_2', str); EffectiveIR PASS; materialisation LOUD-REFUSAL"
+  },
+  "determination_s5_answers": {
+    "parenthesised_strategy_arguments_authored_today": "NO — QUORUM(2) fails at '(' with expected_tokens=['{', '}']",
+    "such_forms_parse": "NO",
+    "survive_AST": "N/A (never parses)",
+    "survive_EffectiveIR": "N/A (never parses)",
+    "strategy_name_alone_encodes_semantics": "YES — 'quorum_2' parses as IDENTIFIER and survives to EffectiveIR.parallel_strategy as a str",
+    "runtime_metadata_carries_quorum_value": "YES — StageIR.parallel_strategy is str|None (types.py:788); a convention-encoded identifier carries the quorum value with no parser change",
+    "parser_change_genuinely_required": "NO for the convention-encoded form (quorum_2); YES only if the Authority requires the parenthesised surface form QUORUM(2), which the current grammar cannot express (STRATEGY IDENTIFIER with no argument production)"
+  },
+  "raw_output": [
+    {
+      "sample": "strategy_ALL_upper.chord",
+      "stg01_parse": "PASS",
+      "stg02_ast": "PASS",
+      "stg02_ast_values": [{"path": "ast.declarations[3].body[1].stages[0].qualifier", "value": "ALL"}],
+      "l1_ir": {"JoinAllUpper": {"parallel_mode": true, "parallel_strategy": "ALL", "strategy_type": "str"}},
+      "effective_ir": {"JoinAllUpper": {"parallel_mode": true, "parallel_strategy": "ALL", "strategy_type": "str"}},
+      "stg03_effective_ir": "PASS",
+      "stg04_materialisation": "LOUD-REFUSAL: ValueError: scena.materialisation.unsupported_scheduling_qualifier: stage 'JoinAllUpper' declares scheduling qualifier(s) parallel, parallel-actions, parallel-strategy whose execution semantics are not realised in WS-1 (realisation is reserved for WS-4); executing the stage sequentially would silently discard the authored scheduling semantics, so materialisation fails explicitly (EBC-1: no silent executable-construct disappearance)."
+    },
+    {
+      "sample": "strategy_all.chord",
+      "stg01_parse": "FAIL: ChordParseError: [chord.parse_error] mismatched input near 'all' expected '>', IDENTIFIER at line 18:36 | kind=mismatched_input; offending_token=all; expected_tokens=['>', IDENTIFIER]"
+    },
+    {
+      "sample": "strategy_any.chord",
+      "stg01_parse": "PASS",
+      "stg02_ast": "PASS",
+      "stg02_ast_values": [{"path": "ast.declarations[3].body[1].stages[0].qualifier", "value": "any"}],
+      "l1_ir": {"AnyWin": {"parallel_mode": true, "parallel_strategy": "any", "strategy_type": "str"}},
+      "effective_ir": {"AnyWin": {"parallel_mode": true, "parallel_strategy": "any", "strategy_type": "str"}},
+      "stg03_effective_ir": "PASS",
+      "stg04_materialisation": "LOUD-REFUSAL: (same token family: parallel, parallel-actions, parallel-strategy)"
+    },
+    {
+      "sample": "strategy_first.chord",
+      "stg01_parse": "PASS",
+      "stg02_ast": "PASS",
+      "stg02_ast_values": [{"path": "ast.declarations[3].body[1].stages[0].qualifier", "value": "first"}],
+      "l1_ir": {"LeadFirst": {"parallel_mode": true, "parallel_strategy": "first", "strategy_type": "str"}},
+      "effective_ir": {"LeadFirst": {"parallel_mode": true, "parallel_strategy": "first", "strategy_type": "str"}},
+      "stg03_effective_ir": "PASS",
+      "stg04_materialisation": "LOUD-REFUSAL: (same token family)"
+    },
+    {
+      "sample": "strategy_named.chord",
+      "stg01_parse": "PASS",
+      "stg02_ast": "PASS",
+      "stg02_ast_values": [{"path": "ast.declarations[3].body[1].stages[0].qualifier", "value": "named"}],
+      "l1_ir": {"NamedJoin": {"parallel_mode": true, "parallel_strategy": "named", "strategy_type": "str"}},
+      "effective_ir": {"NamedJoin": {"NamedJoin": {"parallel_mode": true, "parallel_strategy": "named", "strategy_type": "str"}}},
+      "stg03_effective_ir": "PASS",
+      "stg04_materialisation": "LOUD-REFUSAL: (same token family)"
+    },
+    {
+      "sample": "strategy_quorum_bare.chord",
+      "stg01_parse": "PASS",
+      "stg02_ast": "PASS",
+      "stg02_ast_values": [{"path": "ast.declarations[3].body[1].stages[0].qualifier", "value": "quorum"}],
+      "l1_ir": {"QuorumBare": {"parallel_mode": true, "parallel_strategy": "quorum", "strategy_type": "str"}},
+      "effective_ir": {"QuorumBare": {"parallel_mode": true, "parallel_strategy": "quorum", "strategy_type": "str"}},
+      "stg03_effective_ir": "PASS",
+      "stg04_materialisation": "LOUD-REFUSAL: (same token family)"
+    },
+    {
+      "sample": "strategy_quorum_paren.chord",
+      "stg01_parse": "FAIL: ChordParseError: [chord.parse_error] mismatched input near '(' expected '{', '}' at line 18:46 | kind=mismatched_input; offending_token=(; expected_tokens=['{', '}']"
+    },
+    {
+      "sample": "strategy_quorum_underscore.chord",
+      "stg01_parse": "PASS",
+      "stg02_ast": "PASS",
+      "stg02_ast_values": [{"path": "ast.declarations[3].body[1].stages[0].qualifier", "value": "quorum_2"}],
+      "l1_ir": {"QuorumUnderscore": {"parallel_mode": true, "parallel_strategy": "quorum_2", "strategy_type": "str"}},
+      "effective_ir": {"QuorumUnderscore": {"parallel_mode": true, "parallel_strategy": "quorum_2", "strategy_type": "str"}},
+      "stg03_effective_ir": "PASS",
+      "stg04_materialisation": "LOUD-REFUSAL: (same token family)"
+    }
+  ]
+}

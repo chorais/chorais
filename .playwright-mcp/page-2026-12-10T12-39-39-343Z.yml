@@ -1,0 +1,625 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - complementary [ref=e3]:
+    - link "Lattice Evidence-aware documentation" [ref=e4] [cursor=pointer]:
+      - /url: ../../index.html
+      - img "Lattice" [ref=e5]
+      - generic [ref=e6]: Evidence-aware documentation
+    - navigation "Main navigation" [ref=e7]:
+      - list [ref=e8]:
+        - listitem [ref=e9]:
+          - link "Docs Home" [ref=e10] [cursor=pointer]:
+            - /url: ../index.html
+        - listitem [ref=e11]:
+          - link "Architecture" [ref=e12] [cursor=pointer]:
+            - /url: ../architecture/index.html
+        - listitem [ref=e13]:
+          - link "Concepts" [ref=e14] [cursor=pointer]:
+            - /url: index.html
+        - listitem [ref=e15]:
+          - link "Interview Programme" [ref=e16] [cursor=pointer]:
+            - /url: ../interviews/index.html
+        - listitem [ref=e17]:
+          - link "Authority & Governance" [ref=e18] [cursor=pointer]:
+            - /url: ../governance/index.html
+        - listitem [ref=e19]:
+          - link "Open Questions" [ref=e20] [cursor=pointer]:
+            - /url: ../questions/index.html
+        - listitem [ref=e21]:
+          - link "Examples & Narratives" [ref=e22] [cursor=pointer]:
+            - /url: ../examples/index.html
+        - listitem [ref=e23]:
+          - link "ADR & Evidence Explorer" [ref=e24] [cursor=pointer]:
+            - /url: ../evidence/index.html
+    - paragraph [ref=e25]:
+      - link "Publication model & regeneration" [ref=e26] [cursor=pointer]:
+        - /url: ../publication/index.html
+    - paragraph [ref=e27]: V1 · Documentation reflects source state. It does not determine it.
+  - main [ref=e28]:
+    - generic [ref=e29]:
+      - generic [ref=e30]: Explore the documentation
+      - searchbox "Explore the documentation" [ref=e31]
+      - generic [ref=e32]: Publication status
+      - combobox "Publication status" [ref=e33]:
+        - option "All states" [selected]
+        - option "Ratified"
+        - option "Working Position"
+        - option "Draft"
+        - option "Held"
+        - option "Missing Evidence"
+        - option "Unknown"
+    - generic [ref=e34]:
+      - paragraph [ref=e35]: index · Active
+      - heading "Concepts" [level=1] [ref=e36]
+      - generic [ref=e37]: Draft
+      - paragraph [ref=e38]:
+        - text: "Interview / artefact lifecycle:"
+        - strong [ref=e39]: Active
+    - complementary [ref=e40]: Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.
+    - generic [ref=e41]:
+      - article [ref=e42]:
+        - link "Assertion" [ref=e43] [cursor=pointer]:
+          - /url: assertion.html
+        - generic [ref=e44]: Draft
+        - generic [ref=e45]: "Implementation: Implemented"
+        - paragraph [ref=e46]: "Lifecycle: Active"
+      - article [ref=e47]:
+        - link "Evidence" [ref=e48] [cursor=pointer]:
+          - /url: evidence.html
+        - generic [ref=e49]: Draft
+        - generic [ref=e50]: "Implementation: Implemented"
+        - paragraph [ref=e51]: "Lifecycle: Active"
+      - article [ref=e52]:
+        - link "Confidence" [ref=e53] [cursor=pointer]:
+          - /url: confidence.html
+        - generic [ref=e54]: Draft
+        - generic [ref=e55]: "Implementation: Implemented"
+        - paragraph [ref=e56]: "Lifecycle: Active"
+      - article [ref=e57]:
+        - link "Perspective" [ref=e58] [cursor=pointer]:
+          - /url: perspective.html
+        - generic [ref=e59]: Draft
+        - generic [ref=e60]: "Implementation: Implemented"
+        - paragraph [ref=e61]: "Lifecycle: Active"
+      - article [ref=e62]:
+        - link "Lens" [ref=e63] [cursor=pointer]:
+          - /url: lens.html
+        - generic [ref=e64]: Draft
+        - generic [ref=e65]: "Implementation: Implemented"
+        - paragraph [ref=e66]: "Lifecycle: Active"
+      - article [ref=e67]:
+        - link "Relationship" [ref=e68] [cursor=pointer]:
+          - /url: relationship.html
+        - generic [ref=e69]: Draft
+        - generic [ref=e70]: "Implementation: Implemented"
+        - paragraph [ref=e71]: "Lifecycle: Active"
+      - article [ref=e72]:
+        - link "Knowledge" [ref=e73] [cursor=pointer]:
+          - /url: knowledge.html
+        - generic [ref=e74]: Draft
+        - generic [ref=e75]: "Implementation: Partial"
+        - paragraph [ref=e76]: "Lifecycle: Active"
+      - article [ref=e77]:
+        - link "Understanding" [ref=e78] [cursor=pointer]:
+          - /url: understanding.html
+        - generic [ref=e79]: Draft
+        - generic [ref=e80]: "Implementation: Implemented"
+        - paragraph [ref=e81]: "Lifecycle: Active"
+      - article [ref=e82]:
+        - link "Engram" [ref=e83] [cursor=pointer]:
+          - /url: engram.html
+        - generic [ref=e84]: Draft
+        - generic [ref=e85]: "Implementation: Implemented"
+        - paragraph [ref=e86]: "Lifecycle: Active"
+      - article [ref=e87]:
+        - link "Topology" [ref=e88] [cursor=pointer]:
+          - /url: topology.html
+        - generic [ref=e89]: Draft
+        - generic [ref=e90]: "Implementation: Implemented"
+        - paragraph [ref=e91]: "Lifecycle: Complete"
+      - article [ref=e92]:
+        - link "Cluster" [ref=e93] [cursor=pointer]:
+          - /url: cluster.html
+        - generic [ref=e94]: Draft
+        - generic [ref=e95]: "Implementation: NotStarted"
+        - paragraph [ref=e96]: "Lifecycle: Active"
+      - article [ref=e97]:
+        - link "Narrative" [ref=e98] [cursor=pointer]:
+          - /url: narrative.html
+        - generic [ref=e99]: Draft
+        - generic [ref=e100]: "Implementation: NotStarted"
+        - paragraph [ref=e101]: "Lifecycle: Active"
+      - article [ref=e102]:
+        - link "Tension" [ref=e103] [cursor=pointer]:
+          - /url: tension.html
+        - generic [ref=e104]: Working Position
+        - generic [ref=e105]: "Implementation: NotStarted"
+        - paragraph [ref=e106]: "Lifecycle: Closed"
+      - article [ref=e107]:
+        - link "Conflict" [ref=e108] [cursor=pointer]:
+          - /url: conflict.html
+        - generic [ref=e109]: Draft
+        - generic [ref=e110]: "Implementation: Implemented"
+        - paragraph [ref=e111]: "Lifecycle: Active"
+      - article [ref=e112]:
+        - link "Resolution" [ref=e113] [cursor=pointer]:
+          - /url: resolution.html
+        - generic [ref=e114]: Draft
+        - generic [ref=e115]: "Implementation: Implemented"
+        - paragraph [ref=e116]: "Lifecycle: Active"
+      - article [ref=e117]:
+        - link "Belief" [ref=e118] [cursor=pointer]:
+          - /url: belief.html
+        - generic [ref=e119]: Draft
+        - generic [ref=e120]: "Implementation: NotStarted"
+        - paragraph [ref=e121]: "Lifecycle: Active"
+      - article [ref=e122]:
+        - link "Context" [ref=e123] [cursor=pointer]:
+          - /url: context.html
+        - generic [ref=e124]: Draft
+        - generic [ref=e125]: "Implementation: Implemented"
+        - paragraph [ref=e126]: "Lifecycle: Active"
+      - article [ref=e127]:
+        - link "Signal" [ref=e128] [cursor=pointer]:
+          - /url: signal.html
+        - generic [ref=e129]: Draft
+        - generic [ref=e130]: "Implementation: Partial"
+        - paragraph [ref=e131]: "Lifecycle: Active"
+      - article [ref=e132]:
+        - link "Observation" [ref=e133] [cursor=pointer]:
+          - /url: observation.html
+        - generic [ref=e134]: Draft
+        - generic [ref=e135]: "Implementation: Partial"
+        - paragraph [ref=e136]: "Lifecycle: Active"
+      - article [ref=e137]:
+        - link "Provenance" [ref=e138] [cursor=pointer]:
+          - /url: provenance.html
+        - generic [ref=e139]: Draft
+        - generic [ref=e140]: "Implementation: Implemented"
+        - paragraph [ref=e141]: "Lifecycle: Active"
+      - article [ref=e142]:
+        - link "Memory" [ref=e143] [cursor=pointer]:
+          - /url: memory.html
+        - generic [ref=e144]: Draft
+        - generic [ref=e145]: "Implementation: Partial"
+        - paragraph [ref=e146]: "Lifecycle: Active"
+      - article [ref=e147]:
+        - link "Consensus" [ref=e148] [cursor=pointer]:
+          - /url: consensus.html
+        - generic [ref=e149]: Draft
+        - generic [ref=e150]: "Implementation: NotStarted"
+        - paragraph [ref=e151]: "Lifecycle: Active"
+      - article [ref=e152]:
+        - link "Dissonance" [ref=e153] [cursor=pointer]:
+          - /url: dissonance.html
+        - generic [ref=e154]: Draft
+        - generic [ref=e155]: "Implementation: Implemented"
+        - paragraph [ref=e156]: "Lifecycle: Active"
+      - article [ref=e157]:
+        - link "Evolution" [ref=e158] [cursor=pointer]:
+          - /url: evolution.html
+        - generic [ref=e159]: Draft
+        - generic [ref=e160]: "Implementation: Implemented"
+        - paragraph [ref=e161]: "Lifecycle: Active"
+      - article [ref=e162]:
+        - link "Fact Status" [ref=e163] [cursor=pointer]:
+          - /url: fact-status.html
+        - generic [ref=e164]: Draft
+        - generic [ref=e165]: "Implementation: Partial"
+        - paragraph [ref=e166]: "Lifecycle: Active"
+      - article [ref=e167]:
+        - link "Collection" [ref=e168] [cursor=pointer]:
+          - /url: collection.html
+        - generic [ref=e169]: Draft
+        - generic [ref=e170]: "Implementation: Implemented"
+        - paragraph [ref=e171]: "Lifecycle: Active"
+      - article [ref=e172]:
+        - link "Knowledge Fabric" [ref=e173] [cursor=pointer]:
+          - /url: knowledge-fabric.html
+        - generic [ref=e174]: Draft
+        - generic [ref=e175]: "Implementation: Implemented"
+        - paragraph [ref=e176]: "Lifecycle: Active"
+      - article [ref=e177]:
+        - link "Understanding Event" [ref=e178] [cursor=pointer]:
+          - /url: understanding-event.html
+        - generic [ref=e179]: Draft
+        - generic [ref=e180]: "Implementation: Implemented"
+        - paragraph [ref=e181]: "Lifecycle: Active"
+      - article [ref=e182]:
+        - link "Understanding Artefact (ECOS-UNDERSTANDING)" [ref=e183] [cursor=pointer]:
+          - /url: understanding-artefact.html
+        - generic [ref=e184]: Draft
+        - generic [ref=e185]: "Implementation: Implemented"
+        - paragraph [ref=e186]: "Lifecycle: Active"
+      - article [ref=e187]:
+        - link "Maturity" [ref=e188] [cursor=pointer]:
+          - /url: maturity.html
+        - generic [ref=e189]: Draft
+        - generic [ref=e190]: "Implementation: Partial"
+        - paragraph [ref=e191]: "Lifecycle: Active"
+      - article [ref=e192]:
+        - link "Query" [ref=e193] [cursor=pointer]:
+          - /url: query.html
+        - generic [ref=e194]: Draft
+        - generic [ref=e195]: "Implementation: Implemented"
+        - paragraph [ref=e196]: "Lifecycle: Active"
+      - article [ref=e197]:
+        - link "Discovery" [ref=e198] [cursor=pointer]:
+          - /url: discovery.html
+        - generic [ref=e199]: Draft
+        - generic [ref=e200]: "Implementation: Implemented"
+        - paragraph [ref=e201]: "Lifecycle: Active"
+      - article [ref=e202]:
+        - link "Trust" [ref=e203] [cursor=pointer]:
+          - /url: trust.html
+        - generic [ref=e204]: Draft
+        - generic [ref=e205]: "Implementation: Implemented"
+        - paragraph [ref=e206]: "Lifecycle: Active"
+      - article [ref=e207]:
+        - link "Visibility" [ref=e208] [cursor=pointer]:
+          - /url: visibility.html
+        - generic [ref=e209]: Draft
+        - generic [ref=e210]: "Implementation: Implemented"
+        - paragraph [ref=e211]: "Lifecycle: Active"
+      - article [ref=e212]:
+        - link "Canonical Contract Register" [ref=e213] [cursor=pointer]:
+          - /url: canonical-contract-register.html
+        - generic [ref=e214]: Draft
+        - generic [ref=e215]: "Implementation: Implemented"
+        - paragraph [ref=e216]: "Lifecycle: Active"
+      - article [ref=e217]:
+        - link "Identity" [ref=e218] [cursor=pointer]:
+          - /url: identity.html
+        - generic [ref=e219]: Draft
+        - generic [ref=e220]: "Implementation: Implemented"
+        - paragraph [ref=e221]: "Lifecycle: Active"
+      - article [ref=e222]:
+        - link "Content" [ref=e223] [cursor=pointer]:
+          - /url: content.html
+        - generic [ref=e224]: Draft
+        - generic [ref=e225]: "Implementation: NotStarted"
+        - paragraph [ref=e226]: "Lifecycle: Active"
+      - article [ref=e227]:
+        - link "Information" [ref=e228] [cursor=pointer]:
+          - /url: information.html
+        - generic [ref=e229]: Draft
+        - generic [ref=e230]: "Implementation: NotStarted"
+        - paragraph [ref=e231]: "Lifecycle: Active"
+      - article [ref=e232]:
+        - link "Addressing" [ref=e233] [cursor=pointer]:
+          - /url: addressing.html
+        - generic [ref=e234]: Draft
+        - generic [ref=e235]: "Implementation: Implemented"
+        - paragraph [ref=e236]: "Lifecycle: Active"
+      - article [ref=e237]:
+        - link "Discovery Chain" [ref=e238] [cursor=pointer]:
+          - /url: discovery-chain.html
+        - generic [ref=e239]: Draft
+        - generic [ref=e240]: "Implementation: Implemented"
+        - paragraph [ref=e241]: "Lifecycle: Active"
+      - article [ref=e242]:
+        - link "Repository Layer" [ref=e243] [cursor=pointer]:
+          - /url: repository-layer.html
+        - generic [ref=e244]: Draft
+        - generic [ref=e245]: "Implementation: Implemented"
+        - paragraph [ref=e246]: "Lifecycle: Active"
+      - article [ref=e247]:
+        - link "Registry (WS-14-A Realisation)" [ref=e248] [cursor=pointer]:
+          - /url: registry.html
+        - generic [ref=e249]: Draft
+        - generic [ref=e250]: "Implementation: Implemented"
+        - paragraph [ref=e251]: "Lifecycle: Active"
+      - article [ref=e252]:
+        - link "Lifecycle Machinery (ECOS-LIFECYCLE)" [ref=e253] [cursor=pointer]:
+          - /url: lifecycle-machinery.html
+        - generic [ref=e254]: Draft
+        - generic [ref=e255]: "Implementation: Implemented"
+        - paragraph [ref=e256]: "Lifecycle: Active"
+      - article [ref=e257]:
+        - link "Re-Evaluation (RE-EVALUATE)" [ref=e258] [cursor=pointer]:
+          - /url: reevaluation.html
+        - generic [ref=e259]: Draft
+        - generic [ref=e260]: "Implementation: Implemented"
+        - paragraph [ref=e261]: "Lifecycle: Active"
+      - article [ref=e262]:
+        - link "Operator Estate" [ref=e263] [cursor=pointer]:
+          - /url: operator-estate.html
+        - generic [ref=e264]: Draft
+        - generic [ref=e265]: "Implementation: Implemented"
+        - paragraph [ref=e266]: "Lifecycle: Active"
+      - article [ref=e267]:
+        - link "Governance Role Foundation" [ref=e268] [cursor=pointer]:
+          - /url: governance-role.html
+        - generic [ref=e269]: Draft
+        - generic [ref=e270]: "Implementation: Implemented"
+        - paragraph [ref=e271]: "Lifecycle: Active"
+      - article [ref=e272]:
+        - link "Stimulus Surface" [ref=e273] [cursor=pointer]:
+          - /url: stimulus-surface.html
+        - generic [ref=e274]: Draft
+        - generic [ref=e275]: "Implementation: Implemented"
+        - paragraph [ref=e276]: "Lifecycle: Active"
+      - article [ref=e277]:
+        - link "Behaviour Handler Framework" [ref=e278] [cursor=pointer]:
+          - /url: behaviour-handler-framework.html
+        - generic [ref=e279]: Draft
+        - generic [ref=e280]: "Implementation: Implemented"
+        - paragraph [ref=e281]: "Lifecycle: Active"
+      - article [ref=e282]:
+        - link "Governance Decision Execution" [ref=e283] [cursor=pointer]:
+          - /url: governance-decision-execution.html
+        - generic [ref=e284]: Draft
+        - generic [ref=e285]: "Implementation: Implemented"
+        - paragraph [ref=e286]: "Lifecycle: Active"
+      - article [ref=e287]:
+        - link "Understanding Generation" [ref=e288] [cursor=pointer]:
+          - /url: understanding-generation.html
+        - generic [ref=e289]: Draft
+        - generic [ref=e290]: "Implementation: Implemented"
+        - paragraph [ref=e291]: "Lifecycle: Active"
+      - article [ref=e292]:
+        - link "Perspective Execution" [ref=e293] [cursor=pointer]:
+          - /url: perspective-execution.html
+        - generic [ref=e294]: Draft
+        - generic [ref=e295]: "Implementation: Implemented"
+        - paragraph [ref=e296]: "Lifecycle: Active"
+      - article [ref=e297]:
+        - link "Lens Chain Execution" [ref=e298] [cursor=pointer]:
+          - /url: lens-chain-execution.html
+        - generic [ref=e299]: Draft
+        - generic [ref=e300]: "Implementation: Implemented"
+        - paragraph [ref=e301]: "Lifecycle: Active"
+      - article [ref=e302]:
+        - link "Lattice Realisation Validation (LRV)" [ref=e303] [cursor=pointer]:
+          - /url: lrv.html
+        - generic [ref=e304]: Draft
+        - generic [ref=e305]: "Implementation: Implemented"
+        - paragraph [ref=e306]: "Lifecycle: Active"
+      - article [ref=e307]:
+        - link "Confidence Family Registry" [ref=e308] [cursor=pointer]:
+          - /url: confidence-family-registry.html
+        - generic [ref=e309]: Draft
+        - generic [ref=e310]: "Implementation: Implemented"
+        - paragraph [ref=e311]: "Lifecycle: Active"
+      - article [ref=e312]:
+        - link "Fidelity Check (C-12)" [ref=e313] [cursor=pointer]:
+          - /url: fidelity-check.html
+        - generic [ref=e314]: Draft
+        - generic [ref=e315]: "Implementation: Implemented"
+        - paragraph [ref=e316]: "Lifecycle: Active"
+      - article [ref=e317]:
+        - link "Structural Absence" [ref=e318] [cursor=pointer]:
+          - /url: structural-absence.html
+        - generic [ref=e319]: Draft
+        - generic [ref=e320]: "Implementation: Implemented"
+        - paragraph [ref=e321]: "Lifecycle: Active"
+      - article [ref=e322]:
+        - link "Platform Surface" [ref=e323] [cursor=pointer]:
+          - /url: platform-surface.html
+        - generic [ref=e324]: Draft
+        - generic [ref=e325]: "Implementation: Implemented"
+        - paragraph [ref=e326]: "Lifecycle: Active"
+      - article [ref=e327]:
+        - link "Determination Record" [ref=e328] [cursor=pointer]:
+          - /url: determination-record.html
+        - generic [ref=e329]: Draft
+        - generic [ref=e330]: "Implementation: Implemented"
+        - paragraph [ref=e331]: "Lifecycle: Active"
+    - generic [ref=e332]:
+      - heading "Implementation register — status of record" [level=2] [ref=e333]
+      - generic [ref=e334]:
+        - generic [ref=e335]: Draft
+        - paragraph [ref=e336]: Dispositioned implementation states of record; re-verifiable by the register's recorded scan method
+        - blockquote [ref=e337]:
+          - paragraph [ref=e338]:
+            - strong [ref=e339]: "Status:"
+            - text: Recorded — dispositioned by the Authority on 2026-12-10. The
+          - paragraph [ref=e340]: states below are the recorded implementation states of record. They remain
+          - paragraph [ref=e341]: re-verifiable at any time by re-running the mechanical scan described under
+          - paragraph [ref=e342]: Method; a state that no longer matches the code is a register defect and must
+          - paragraph [ref=e343]: be corrected by the same authority act that introduced the change.
+        - paragraph [ref=e344]:
+          - text: "Source:"
+          - link "lattice/docs/contracts/implementation-register.md:3" [ref=e345] [cursor=pointer]:
+            - /url: ../evidence/src-e938ca115c21f614061e.html#L3
+    - generic [ref=e346]:
+      - heading "Implementation register — recorded totals" [level=2] [ref=e347]
+      - generic [ref=e348]:
+        - generic [ref=e349]: Draft
+        - paragraph [ref=e350]: Mechanical-scan totals of record; per-concept states render on each concept page
+        - blockquote [ref=e351]:
+          - paragraph [ref=e352]:
+            - strong [ref=e353]: "Totals:"
+            - text: 58 concepts — 45 Implemented · 6 Partial · 7 NotStarted.
+        - paragraph [ref=e354]:
+          - text: "Source:"
+          - link "lattice/docs/contracts/implementation-register.md:130" [ref=e355] [cursor=pointer]:
+            - /url: ../evidence/src-e938ca115c21f614061e.html#L130
+    - generic [ref=e356]:
+      - heading "Not-yet-realised concepts (register, carried verbatim)" [level=2] [ref=e357]
+      - generic [ref=e358]:
+        - generic [ref=e359]: Draft
+        - paragraph [ref=e360]: Register — NotStarted — 7 rows (source lines 120–128; carried verbatim)
+        - blockquote [ref=e361]:
+          - table [ref=e362]:
+            - rowgroup [ref=e363]:
+              - row [ref=e364]:
+                - columnheader "Concept" [ref=e365]
+                - columnheader "Scan finding" [ref=e366]
+                - columnheader "Note" [ref=e367]
+            - rowgroup [ref=e368]:
+              - row [ref=e369]:
+                - cell "belief" [ref=e370]
+                - cell [ref=e371]:
+                  - text: 14 incidental refs (mostly "strength of belief" wording in
+                  - code [ref=e372]: internal/confidence
+                  - text: )
+                - cell "No independent realisation; canonical Confidence records belief strength, per the recorded boundary" [ref=e373]
+              - row [ref=e374]:
+                - cell "cluster" [ref=e375]
+                - cell "0 identifier refs" [ref=e376]
+                - cell "Graph/visual grouping motif only, per the recorded boundary" [ref=e377]
+              - row [ref=e378]:
+                - cell "consensus" [ref=e379]
+                - cell [ref=e380]:
+                  - text: 5 incidental refs in
+                  - code [ref=e381]: internal/confidence
+                - cell "Recorded boundary states no implemented consensus engine exists" [ref=e382]
+              - row [ref=e383]:
+                - cell "content" [ref=e384]
+                - cell [ref=e385]:
+                  - text: ~500 refs, all "content-free denial" semantics (
+                  - code [ref=e386]: TestVisibilityDeniedContentFree
+                  - text: etc.)
+                - cell "No content-ingestion surface; the recorded boundary itself says ontology description ≠ implemented ingestion" [ref=e387]
+              - row [ref=e388]:
+                - cell "information" [ref=e389]
+                - cell "1 incidental ref" [ref=e390]
+                - cell "Broadest ontology category; no code realisation" [ref=e391]
+              - row [ref=e392]:
+                - cell "narrative" [ref=e393]
+                - cell "3 incidental refs" [ref=e394]
+                - cell "No canonical definition found in the registry; no code" [ref=e395]
+              - row [ref=e396]:
+                - cell "tension" [ref=e397]
+                - cell "0 refs" [ref=e398]
+                - cell "Draft umbrella working position (TEN R2 reopened); children (conflict, dissonance) are implemented — see above" [ref=e399]
+        - paragraph [ref=e400]:
+          - text: "Source:"
+          - link "lattice/docs/contracts/implementation-register.md:120" [ref=e401] [cursor=pointer]:
+            - /url: ../evidence/src-e938ca115c21f614061e.html#L120
+    - generic [ref=e402]:
+      - heading "Partially realised concepts (register, carried verbatim)" [level=2] [ref=e403]
+      - generic [ref=e404]:
+        - generic [ref=e405]: Draft
+        - paragraph [ref=e406]: Register — Partial — 6 rows (source lines 109–116; carried verbatim)
+        - blockquote [ref=e407]:
+          - table [ref=e408]:
+            - rowgroup [ref=e409]:
+              - row [ref=e410]:
+                - columnheader "Concept" [ref=e411]
+                - columnheader "Present" [ref=e412]
+                - columnheader "Missing / scoped" [ref=e413]
+            - rowgroup [ref=e414]:
+              - row [ref=e415]:
+                - cell "fact-status" [ref=e416]
+                - cell [ref=e417]:
+                  - text: Acceptance ladder (
+                  - code [ref=e418]: Supposed
+                  - text: …
+                  - code [ref=e419]: Authorised
+                  - text: …
+                  - code [ref=e420]: Incontrovertible
+                  - text: ) carried in
+                  - code [ref=e421]: internal/contract/gen/latticecontracts_gen.go:1052,1076
+                  - text: and the
+                  - code [ref=e422]: Assertion
+                  - text: contract
+                - cell "Runtime evaluation *proposing* status changes (never assigning) not separately verified by this scan" [ref=e423]
+              - row [ref=e424]:
+                - cell "knowledge" [ref=e425]
+                - cell [ref=e426]:
+                  - text: "Realised indirectly:"
+                  - code [ref=e427]: KnowledgeCreationRefused
+                  - text: gates across
+                  - code [ref=e428]: internal/perspective
+                  - text: ","
+                  - code [ref=e429]: internal/lens
+                  - text: ;
+                  - code [ref=e430]: WithInputKnowledge
+                  - text: in
+                  - code [ref=e431]: internal/understandingevent
+                  - text: ; knowledge scheme resolution in
+                  - code [ref=e432]: internal/registryseam
+                - cell "No independent Knowledge object — consistent with the recorded boundary (\"Knowledge may exist as a single Assertion\")" [ref=e433]
+              - row [ref=e434]:
+                - cell "maturity" [ref=e435]
+                - cell [ref=e436]:
+                  - code [ref=e437]: MaturityEvidence
+                  - text: ","
+                  - code [ref=e438]: MaturityNomination
+                  - text: in
+                  - code [ref=e439]: internal/stimulus/behaviour/maturity.go
+                  - text: ; assessment in
+                  - code [ref=e440]: internal/assessment
+                - cell "Governance-configured automatic grading not implemented (recorded boundary says the same)" [ref=e441]
+              - row [ref=e442]:
+                - cell "memory" [ref=e443]
+                - cell [ref=e444]:
+                  - text: "Runtime ledgers:"
+                  - code [ref=e445]: MemoryCandidateLedger
+                  - text: ","
+                  - code [ref=e446]: MemoryDecisionLedger
+                  - text: ","
+                  - code [ref=e447]: MemoryExecutionLedger
+                  - text: ","
+                  - code [ref=e448]: MemoryReplayLedger
+                  - text: in
+                  - code [ref=e449]: internal/stimulus/behaviour/
+                  - text: ; persistent storage in
+                  - code [ref=e450]: internal/store
+                  - text: (sqlite, postgres)
+                - cell "No unified Memory object spanning the recorded Runtime/Storage distinction" [ref=e451]
+              - row [ref=e452]:
+                - cell "observation" [ref=e453]
+                - cell [ref=e454]:
+                  - text: "Specific record classes:"
+                  - code [ref=e455]: DriftObservationRecords
+                  - text: ","
+                  - code [ref=e456]: AnalyticsObservationRecords
+                  - text: ","
+                  - code [ref=e457]: AggregateObservationRecords
+                  - text: (contract gen),
+                  - code [ref=e458]: FailurePathObservation
+                  - text: (
+                  - code [ref=e459]: internal/understanding/evidence.go
+                  - text: )
+                - cell "No general observation pipeline from content (the concept's recorded input path)" [ref=e460]
+              - row [ref=e461]:
+                - cell "signal" [ref=e462]
+                - cell [ref=e463]:
+                  - code [ref=e464]: type Signal
+                  - text: in
+                  - code [ref=e465]: internal/assessment/outcome.go
+                  - text: ; signal-handler candidates across
+                  - code [ref=e466]: internal/stimulus/behaviour
+                  - text: ;
+                  - code [ref=e467]: machineSignalKeys
+                  - text: in
+                  - code [ref=e468]: internal/behaviour/machine.go
+                - cell "No generic canonical Signal object — recorded boundary notes Understanding Signals are descriptive outputs only" [ref=e469]
+        - paragraph [ref=e470]:
+          - text: "Source:"
+          - link "lattice/docs/contracts/implementation-register.md:109" [ref=e471] [cursor=pointer]:
+            - /url: ../evidence/src-e938ca115c21f614061e.html#L109
+    - generic [ref=e472]:
+      - heading "Authority and provenance" [level=2] [ref=e473]
+      - generic [ref=e474]:
+        - term [ref=e475]: Ownership
+        - definition [ref=e476]: Unknown — no assignment established for this page
+        - term [ref=e477]: Stewardship
+        - definition [ref=e478]: Unknown — no assignment established for this page
+        - term [ref=e479]: Review ownership
+        - definition [ref=e480]: Unknown — no assignment established for this page
+        - term [ref=e481]: Approval authority
+        - definition [ref=e482]: Unknown — no assignment established for this page
+      - paragraph [ref=e483]: "Authority status: Unknown. Evidence strength: Unknown."
+      - paragraph [ref=e484]:
+        - link "website/lattice/publication-policy.json /purpose" [ref=e485] [cursor=pointer]:
+          - /url: ../evidence/src-78fd5ce0c8c7d16474de.html
+        - link "lattice/docs/contracts/implementation-register.md:3" [ref=e486] [cursor=pointer]:
+          - /url: ../evidence/src-e938ca115c21f614061e.html#L3
+        - link "lattice/docs/contracts/implementation-register.md:130" [ref=e487] [cursor=pointer]:
+          - /url: ../evidence/src-e938ca115c21f614061e.html#L130
+        - link "lattice/docs/contracts/implementation-register.md:120" [ref=e488] [cursor=pointer]:
+          - /url: ../evidence/src-e938ca115c21f614061e.html#L120
+        - link "lattice/docs/contracts/implementation-register.md:109" [ref=e489] [cursor=pointer]:
+          - /url: ../evidence/src-e938ca115c21f614061e.html#L109
+    - group [ref=e490]:
+      - generic "Page metadata" [ref=e491] [cursor=pointer]
+    - generic [ref=e492]:
+      - text: "Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 ·"
+      - link "Regeneration and validation" [ref=e493] [cursor=pointer]:
+        - /url: ../publication/index.html
+      - text: Not a semantic approval or production-readiness certification.

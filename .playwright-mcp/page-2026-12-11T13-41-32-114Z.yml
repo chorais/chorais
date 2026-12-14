@@ -1,0 +1,199 @@
+- generic [active] [ref=f103e1]:
+  - link "Skip to content" [ref=f103e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f103e3]:
+    - link "Fugue · the orchestration method" [ref=f103e4] [cursor=pointer]:
+      - /url: index.html
+      - generic [ref=f103e5]: Fugue
+      - generic [ref=f103e6]: · the orchestration method
+    - navigation "Main" [ref=f103e7]:
+      - list [ref=f103e8]:
+        - listitem [ref=f103e9]:
+          - link "The Method" [ref=f103e10] [cursor=pointer]:
+            - /url: the-method.html
+        - listitem [ref=f103e11]:
+          - link "Conversations" [ref=f103e12] [cursor=pointer]:
+            - /url: conversation-orchestration.html
+        - listitem [ref=f103e13]:
+          - link "Personas" [ref=f103e14] [cursor=pointer]:
+            - /url: personas.html
+        - listitem [ref=f103e15]:
+          - link "Skills Suite" [ref=f103e16] [cursor=pointer]:
+            - /url: skills-suite.html
+        - listitem [ref=f103e17]:
+          - link "Concepts" [ref=f103e18] [cursor=pointer]:
+            - /url: concepts.html
+        - listitem [ref=f103e19]:
+          - link "Two Stacks" [ref=f103e20] [cursor=pointer]:
+            - /url: two-stacks.html
+  - main [ref=f103e21]:
+    - generic [ref=f103e24]:
+      - paragraph [ref=f103e25]: Concepts · the semantic anchor
+      - heading "DECOR" [level=1] [ref=f103e26]
+      - paragraph [ref=f103e27]:
+        - text: The
+        - strong [ref=f103e28]: Declarative Contract of Record
+        - text: ": not a design document, but the structural, governance, constraint and risk artefact every persona, conversation and substrate reads from."
+    - generic [ref=f103e29]:
+      - generic [ref=f103e30]:
+        - paragraph [ref=f103e31]:
+          - link "← Concepts" [ref=f103e32] [cursor=pointer]:
+            - /url: concepts.html
+        - heading "What DECOR is" [level=2] [ref=f103e33]
+        - paragraph [ref=f103e34]: "The name unpacks into the five things a governance layer must declare:"
+        - generic [ref=f103e35]:
+          - listitem [ref=f103e36]:
+            - strong [ref=f103e37]: D
+            - text: esign
+          - listitem [ref=f103e38]:
+            - strong [ref=f103e39]: E
+            - text: xtensions
+          - listitem [ref=f103e40]:
+            - strong [ref=f103e41]: C
+            - text: onsiderations
+          - listitem [ref=f103e42]:
+            - strong [ref=f103e43]: O
+            - text: pportunities
+          - listitem [ref=f103e44]:
+            - strong [ref=f103e45]: R
+            - text: isks
+        - paragraph [ref=f103e46]: "The specification is explicit about what DECOR is not: it is not a design document. It is the source of truth for invariants, governance envelopes, architectural constraints, identity propagation rules, structural risks, feasibility boundaries, metadata-driven persona routing, Ticket Map metadata, documentation requirements, naming and namespace constraints, and hierarchy-level inheritance. That is a long list for a five-letter word, and it is the point: DECOR is the single semantic anchor, so nothing else has to hold the truth on its own."
+        - heading "Four layers, one inheritance chain" [level=2] [ref=f103e47]
+        - paragraph [ref=f103e48]: "In v2.4 DECOR exists at four governance layers, each with its own scope, each inheriting from the layer above:"
+        - table [ref=f103e49]:
+          - rowgroup [ref=f103e50]:
+            - row [ref=f103e51]:
+              - columnheader "Layer" [ref=f103e52]
+              - columnheader "Scope" [ref=f103e53]
+          - rowgroup [ref=f103e54]:
+            - row [ref=f103e55]:
+              - cell [ref=f103e56]:
+                - strong [ref=f103e57]: Project
+              - cell "Global invariants, constraints, envelopes, naming and namespace roots, identity propagation rules, global risks. The root substrate." [ref=f103e58]
+            - row [ref=f103e59]:
+              - cell [ref=f103e60]:
+                - strong [ref=f103e61]: Branch
+              - cell "Branch-level architectural direction within the project's invariants" [ref=f103e62]
+            - row [ref=f103e63]:
+              - cell [ref=f103e64]:
+                - strong [ref=f103e65]: Theme
+              - cell "Theme-level structure within the branch's direction" [ref=f103e66]
+            - row [ref=f103e67]:
+              - cell [ref=f103e68]:
+                - strong [ref=f103e69]: Tranche
+              - cell "The active tranche's concrete DECOR, informed by Implementer ingress analysis" [ref=f103e70]
+        - paragraph [ref=f103e71]: All lower layers must inherit from the ones above. A tranche cannot declare an invariant that contradicts its project.
+        - heading "The six sections" [level=2] [ref=f103e72]
+        - paragraph [ref=f103e73]: "Every DECOR surface, at every layer, carries the same six sections:"
+        - table [ref=f103e74]:
+          - rowgroup [ref=f103e75]:
+            - row [ref=f103e76]:
+              - columnheader "Section" [ref=f103e77]
+              - columnheader "Carries" [ref=f103e78]
+              - columnheader "Standing" [ref=f103e79]
+          - rowgroup [ref=f103e80]:
+            - row [ref=f103e81]:
+              - cell "Design" [ref=f103e82]
+              - cell "System shape, architectural direction, structural patterns, identity propagation model, evaluator semantics, runtime invariants" [ref=f103e83]
+              - cell "Intent extracted from preambles and context" [ref=f103e84]
+            - row [ref=f103e85]:
+              - cell "Extensions" [ref=f103e86]
+              - cell "Extension points, future capabilities, optional refactors, potential abstractions" [ref=f103e87]
+              - cell "MUST NOT be implemented unless explicitly ticketed" [ref=f103e88]
+            - row [ref=f103e89]:
+              - cell "Considerations" [ref=f103e90]
+              - cell "Invariants, architectural constraints, governance envelopes, dependency and sequencing constraints, trade-offs, assumptions" [ref=f103e91]
+              - 'cell "The governance and invariants core: the thinking boundaries for all personas" [ref=f103e92]'
+            - row [ref=f103e93]:
+              - cell "Opportunities" [ref=f103e94]
+              - cell "Performance, simplification, consolidation, developer-experience and test-harness improvements" [ref=f103e95]
+              - cell "Not commitments" [ref=f103e96]
+            - row [ref=f103e97]:
+              - cell "Risks" [ref=f103e98]
+              - cell "Architectural, governance, feasibility, ambiguity, dependency and identity-propagation risks, drift surfaces" [ref=f103e99]
+              - cell "Explicit, never implied" [ref=f103e100]
+            - row [ref=f103e101]:
+              - cell "Open Questions" [ref=f103e102]
+              - cell "Unresolved issues" [ref=f103e103]
+              - cell "Clarification is requested from the Conductor" [ref=f103e104]
+        - heading "Surface metadata" [level=2] [ref=f103e105]
+        - paragraph [ref=f103e106]:
+          - text: "Each DECOR surface may declare three metadata flags:"
+          - code [ref=f103e107]: content-required
+          - text: ","
+          - code [ref=f103e108]: implementation-required
+          - text: and
+          - code [ref=f103e109]: architect-required
+          - text: . These govern Ticket Map persona routing, Architect Fill Phase scope, documentation routing, Auditor enforcement, and Conductor lifecycle transitions, and must be preserved in all updates.
+        - heading "Who may touch it" [level=2] [ref=f103e110]
+        - paragraph [ref=f103e111]: "The persona boundaries are the sharpest part of the specification, and they are one-directional on purpose:"
+        - table [ref=f103e112]:
+          - rowgroup [ref=f103e113]:
+            - row [ref=f103e114]:
+              - columnheader "Persona" [ref=f103e115]
+              - columnheader "May" [ref=f103e116]
+              - columnheader "May not" [ref=f103e117]
+          - rowgroup [ref=f103e118]:
+            - row [ref=f103e119]:
+              - cell "Architect" [ref=f103e120]
+              - cell "Derive and update Design, Extensions, Considerations, Opportunities and Risks" [ref=f103e121]
+              - 'cell "Nothing else may do this: the Architect is the only persona allowed" [ref=f103e122]'
+            - row [ref=f103e123]:
+              - cell "Sponsor" [ref=f103e124]
+              - cell "Define mission, boundaries, acceptance criteria, governance posture" [ref=f103e125]
+              - cell "Derive, modify or interpret DECOR" [ref=f103e126]
+            - row [ref=f103e127]:
+              - cell "Conductor" [ref=f103e128]
+              - cell "Interpret, enforce, route, refine tickets based on DECOR" [ref=f103e129]
+              - cell "Modify DECOR" [ref=f103e130]
+            - row [ref=f103e131]:
+              - cell "Implementer" [ref=f103e132]
+              - cell "Read, follow invariants, surface contradictions and feasibility issues" [ref=f103e133]
+              - cell "Derive or modify DECOR" [ref=f103e134]
+            - row [ref=f103e135]:
+              - cell "Auditor" [ref=f103e136]
+              - cell "Read, classify drift, surface contradictions" [ref=f103e137]
+              - cell "Modify DECOR" [ref=f103e138]
+        - paragraph [ref=f103e139]:
+          - text: "One exception is marked as non-canonical:"
+          - strong [ref=f103e140]: Implementer ingress analysis
+          - text: may inform DECOR but must never produce or modify it. It is evidence, not authority.
+        - heading "DECOR in the skills suite" [level=2] [ref=f103e141]
+        - paragraph [ref=f103e142]:
+          - text: The lighter stack uses the same anchor with less ceremony.
+          - code [ref=f103e143]: fugue-startup
+          - text: generates Initial Decor for a session,
+          - code [ref=f103e144]: fugue-tranche-open
+          - text: creates tranche-level DECOR as part of the authoritative opening state, and
+          - code [ref=f103e145]: fugue-reconcile
+          - text: "dispositions every DECOR item against recorded outputs. The persona boundaries collapse, because there are no personas, but the structural role survives: DECOR remains the thing declared work is reconciled against."
+        - heading "Reconciled DECOR" [level=2] [ref=f103e146]
+        - paragraph [ref=f103e147]:
+          - text: "After reconciliation, drift is classified against DECOR as the baseline: what was declared, what was recorded, and what the difference means. That discipline is documented on"
+          - link "Reconciliation" [ref=f103e148] [cursor=pointer]:
+            - /url: reconciliation.html
+          - text: .
+        - paragraph [ref=f103e150]:
+          - strong [ref=f103e151]: Reading note.
+          - text: "The specification's Considerations section and the adr-decor skill's five lenses use slightly different third-letter words (Considerations versus Constraints). Both are recorded as written: the contract is authoritative for DECOR structure, the skill for its own assessment lenses."
+        - generic [ref=f103e152]:
+          - paragraph [ref=f103e153]:
+            - strong [ref=f103e154]: Recorded sources
+          - paragraph [ref=f103e155]:
+            - code [ref=f103e156]: fugue/contracts/decor-specification.md
+            - text: §2, §3, §6, §7, §8, §11 ·
+            - code [ref=f103e157]: fugue/agents/fugue-startup/SKILL.md
+            - text: ·
+            - code [ref=f103e158]: fugue/agents/fugue-tranche-open/SKILL.md
+            - text: ·
+            - code [ref=f103e159]: fugue/agents/adr-decor/SKILL.md
+      - navigation "Concept pages" [ref=f103e160]:
+        - link "Reconciliation →" [ref=f103e161] [cursor=pointer]:
+          - /url: reconciliation.html
+  - contentinfo [ref=f103e162]:
+    - generic [ref=f103e163]:
+      - paragraph [ref=f103e164]: Fugue · hand-built static reading room. Part of the chorais.dev documentation family.
+      - paragraph [ref=f103e165]:
+        - text: All published material is
+        - strong [ref=f103e166]: draft (PRE-RC, pending review)
+        - text: unless marked otherwise.

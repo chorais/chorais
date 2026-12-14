@@ -20,6 +20,7 @@ _RUNTIME_FIXTURES = (
     "governance",
     "expansions",
     "host_style",
+    "tool_anchor",
 )
 
 

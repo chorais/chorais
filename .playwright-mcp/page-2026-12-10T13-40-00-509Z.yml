@@ -1,0 +1,184 @@
+- generic [active] [ref=f25e1]:
+  - link "Skip to content" [ref=f25e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f25e3]:
+    - link "Chord · the written score" [ref=f25e4] [cursor=pointer]:
+      - /url: index.html
+      - generic [ref=f25e5]: Chord
+      - generic [ref=f25e6]: · the written score
+    - navigation "Main" [ref=f25e7]:
+      - list [ref=f25e8]:
+        - listitem [ref=f25e9]:
+          - link "Language" [ref=f25e10] [cursor=pointer]:
+            - /url: language.html
+        - listitem [ref=f25e11]:
+          - link "Interpolation" [ref=f25e12] [cursor=pointer]:
+            - /url: interpolation.html
+        - listitem [ref=f25e13]:
+          - link "Personas" [ref=f25e14] [cursor=pointer]:
+            - /url: personas.html
+        - listitem [ref=f25e15]:
+          - link "Clusters" [ref=f25e16] [cursor=pointer]:
+            - /url: clusters.html
+        - listitem [ref=f25e17]:
+          - link "Concurrency" [ref=f25e18] [cursor=pointer]:
+            - /url: concurrency.html
+        - listitem [ref=f25e19]:
+          - link "Scena" [ref=f25e20] [cursor=pointer]:
+            - /url: scena.html
+        - listitem [ref=f25e21]:
+          - link "CLI" [ref=f25e22] [cursor=pointer]:
+            - /url: cli.html
+        - listitem [ref=f25e23]:
+          - link "Editor" [ref=f25e24] [cursor=pointer]:
+            - /url: editor.html
+        - listitem [ref=f25e25]:
+          - link "Examples" [ref=f25e26] [cursor=pointer]:
+            - /url: examples.html
+  - main [ref=f25e27]:
+    - generic [ref=f25e30]:
+      - paragraph [ref=f25e31]: Stages in parallel
+      - heading "Concurrency" [level=1] [ref=f25e32]
+      - paragraph [ref=f25e33]: Scena stages are sequential by default. Stage qualifiers turn that sequence into a scored ensemble — fan-out, joins, aggregation, barriers and sealed deterministic steps — all written declaratively, none bolted on at runtime.
+    - generic [ref=f25e35]:
+      - paragraph [ref=f25e36]:
+        - link "Chord" [ref=f25e37] [cursor=pointer]:
+          - /url: index.html
+      - heading "The five qualifiers" [level=2] [ref=f25e38]
+      - paragraph [ref=f25e39]:
+        - text: Concurrency lives in the
+        - link "scena stage qualifier" [ref=f25e40] [cursor=pointer]:
+          - /url: scena.html
+        - text: "— the part after the stage name. There are five:"
+      - table [ref=f25e41]:
+        - rowgroup [ref=f25e42]:
+          - row [ref=f25e43]:
+            - columnheader "Qualifier" [ref=f25e44]
+            - columnheader "Meaning" [ref=f25e45]
+        - rowgroup [ref=f25e46]:
+          - row [ref=f25e47]:
+            - cell [ref=f25e48]:
+              - code [ref=f25e49]: "> parallel"
+            - cell "Fan out — the stage's invocations run concurrently" [ref=f25e50]
+          - row [ref=f25e51]:
+            - cell [ref=f25e52]:
+              - code [ref=f25e53]: "> wait A, B"
+            - cell "Join — run only after the named stages complete" [ref=f25e54]
+          - row [ref=f25e55]:
+            - cell [ref=f25e56]:
+              - code [ref=f25e57]: "> aggregate"
+            - cell "Collect and combine the results of prior parallel work" [ref=f25e58]
+          - row [ref=f25e59]:
+            - cell [ref=f25e60]:
+              - code [ref=f25e61]: "> barrier X"
+            - cell "Synchronise behind stage X before proceeding" [ref=f25e62]
+          - row [ref=f25e63]:
+            - cell [ref=f25e64]:
+              - code [ref=f25e65]: "> deterministic"
+            - cell "Sealed, replay-deterministic step — no concurrency" [ref=f25e66]
+      - heading "Parallel with timeouts" [level=2] [ref=f25e67]
+      - paragraph [ref=f25e68]: "A parallel stage can carry a deadline and an expiry mode, plus an optional explicit strategy:"
+      - generic [ref=f25e69]:
+        - emphasis [ref=f25e71]: spec · parallel qualifier
+        - code [ref=f25e73]: ScenaParallelQualifier ::= ">" "parallel" [ TimeoutClause ] [ StrategyQualifier ] ; TimeoutClause ::= "timeout" Duration timeoutMode ; timeoutMode ::= "continue" | "partial" | "freeze" ; StrategyQualifier ::= "strategy" Identifier ;
+      - paragraph [ref=f25e74]: "The three expiry modes decide what happens when the clock runs out:"
+      - table [ref=f25e75]:
+        - rowgroup [ref=f25e76]:
+          - row [ref=f25e77]:
+            - columnheader "Mode" [ref=f25e78]
+            - columnheader "On expiry" [ref=f25e79]
+        - rowgroup [ref=f25e80]:
+          - row [ref=f25e81]:
+            - cell [ref=f25e82]:
+              - code [ref=f25e83]: continue
+            - cell "Move on with whatever the stage has produced" [ref=f25e84]
+          - row [ref=f25e85]:
+            - cell [ref=f25e86]:
+              - code [ref=f25e87]: partial
+            - cell "Proceed with partial results, marked as partial" [ref=f25e88]
+          - row [ref=f25e89]:
+            - cell [ref=f25e90]:
+              - code [ref=f25e91]: freeze
+            - cell "Stop and hold — the run freezes at the expired stage" [ref=f25e92]
+      - generic [ref=f25e93]:
+        - emphasis [ref=f25e95]: timeout modes in use
+        - code [ref=f25e97]: "stage ResearchA > parallel timeout 2m continue strategy fanout {} stage ResearchB > parallel timeout 10s partial {} stage ResearchC > parallel timeout 5s freeze {}"
+      - heading "Fan-out, join, aggregate, barrier, seal" [level=2] [ref=f25e98]
+      - paragraph [ref=f25e99]: "The full concurrency shape, from the fixture corpus — a research pipeline that fans out, synchronises, joins, aggregates and seals:"
+      - generic [ref=f25e100]:
+        - generic [ref=f25e101]:
+          - text: concurrency/full.chord ·
+          - emphasis [ref=f25e102]: fixture corpus
+        - code [ref=f25e104]: "scena > ConcurrencyFull@1.0 { run { chorus: MainSuite@1.0 } stage Ingest > parallel { tool FetchMetrics tool FetchLogs tool FetchTraces } stage ResearchA > parallel timeout 2m continue strategy fanout {} stage ResearchB > parallel timeout 10s partial {} stage ResearchC > parallel timeout 5s freeze {} stage BarrierSync > barrier ResearchC { tool VerifyCheckpoint } stage JoinAll > wait ResearchA, ResearchB { tool ProcessResults } stage AggregateResults > aggregate { tool Normalize tool Summarize } stage Seal > deterministic { tool CanonHash } entry_stage: Ingest }"
+      - paragraph [ref=f25e105]:
+        - text: "Reading the flow:"
+        - code [ref=f25e106]: Ingest
+        - text: fans three fetches out concurrently; the three research stages run against independent deadlines with different expiry postures;
+        - code [ref=f25e107]: BarrierSync
+        - text: refuses to proceed until
+        - code [ref=f25e108]: ResearchC
+        - text: lands;
+        - code [ref=f25e109]: JoinAll
+        - text: waits for both
+        - code [ref=f25e110]: ResearchA
+        - text: and
+        - code [ref=f25e111]: ResearchB
+        - text: ;
+        - code [ref=f25e112]: AggregateResults
+        - text: normalises and summarises the combined output; and
+        - code [ref=f25e113]: Seal
+        - text: runs deterministically — replay-sealed, no concurrency — to hash the canon.
+      - heading "Barriers vs waits" [level=3] [ref=f25e114]
+      - paragraph [ref=f25e115]:
+        - text: Both
+        - code [ref=f25e116]: barrier
+        - text: and
+        - code [ref=f25e117]: wait
+        - text: "synchronise, but they read differently on the page: a"
+        - code [ref=f25e118]: barrier X
+        - text: is a checkpoint — "nothing past here until stage X is verified" — and it is the natural place for verification work (
+        - code [ref=f25e119]: VerifyCheckpoint
+        - text: above). A
+        - code [ref=f25e120]: wait A, B
+        - text: is a data join — this stage's invocations consume the outputs of the named stages. Use the barrier when ordering must be enforced; use the wait when values must be available.
+      - heading "Minimal fan-out" [level=3] [ref=f25e121]
+      - generic [ref=f25e122]:
+        - generic [ref=f25e123]: concurrency/parallel_fanout.chord
+        - code [ref=f25e125]: "scena > ParallelFanout@1.0 { run { chorus: MainSuite@1.0 } stage ResearcherA > parallel {} stage ResearcherB > parallel {} stage ResearcherC > parallel {} entry_stage: ResearcherA }"
+      - paragraph [ref=f25e126]:
+        - text: Every stage here is declared parallel and the entry stage starts the run; the declarative shape
+        - emphasis [ref=f25e127]: is
+        - text: the concurrency policy — the runtime follows the score rather than improvising scheduling.
+      - complementary [ref=f25e128]:
+        - paragraph [ref=f25e129]:
+          - strong [ref=f25e130]: "Basis:"
+          - text: derived from
+          - code [ref=f25e131]: chord/grammar/Chord.g4
+          - text: (
+          - code [ref=f25e132]: scenaStageQualifier
+          - text: ","
+          - code [ref=f25e133]: timeoutClause
+          - text: ","
+          - code [ref=f25e134]: timeoutMode
+          - text: ) and the fixture corpus
+          - code [ref=f25e135]: tests/fixtures/concurrency/
+          - text: in the chorais repository. Draft (PRE-RC, pending review).
+      - navigation [ref=f25e136]:
+        - link "← Clusters" [ref=f25e137] [cursor=pointer]:
+          - /url: clusters.html
+        - link "Scena →" [ref=f25e138] [cursor=pointer]:
+          - /url: scena.html
+  - contentinfo [ref=f25e139]:
+    - generic [ref=f25e140]:
+      - paragraph [ref=f25e141]:
+        - text: Chord · the description language of the
+        - link "chorais.dev family" [ref=f25e142] [cursor=pointer]:
+          - /url: ../index.html
+        - text: ". Sibling sites:"
+        - link "Chorais" [ref=f25e143] [cursor=pointer]:
+          - /url: ../chorais/index.html
+        - text: (the platform) and
+        - link "Lattice" [ref=f25e144] [cursor=pointer]:
+          - /url: ../lattice/index.html
+        - text: (a map of thought).
+      - paragraph [ref=f25e145]: Language contract frozen (X.M.1). Documentation draft (PRE-RC, pending review).

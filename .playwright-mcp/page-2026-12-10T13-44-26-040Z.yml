@@ -1,0 +1,152 @@
+- generic [active] [ref=f32e1]:
+  - link "Skip to content" [ref=f32e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f32e3]:
+    - link "Chord · the written score" [ref=f32e4] [cursor=pointer]:
+      - /url: index.html
+      - generic [ref=f32e5]: Chord
+      - generic [ref=f32e6]: · the written score
+    - navigation "Main" [ref=f32e7]:
+      - list [ref=f32e8]:
+        - listitem [ref=f32e9]:
+          - link "Why Chord?" [ref=f32e10] [cursor=pointer]:
+            - /url: why-chord.html
+        - listitem [ref=f32e11]:
+          - link "Why not Python?" [ref=f32e12] [cursor=pointer]:
+            - /url: why-not-python.html
+        - listitem [ref=f32e13]:
+          - link "Language" [ref=f32e14] [cursor=pointer]:
+            - /url: language.html
+        - listitem [ref=f32e15]:
+          - link "Interpolation" [ref=f32e16] [cursor=pointer]:
+            - /url: interpolation.html
+        - listitem [ref=f32e17]:
+          - link "Personas" [ref=f32e18] [cursor=pointer]:
+            - /url: personas.html
+        - listitem [ref=f32e19]:
+          - link "Clusters" [ref=f32e20] [cursor=pointer]:
+            - /url: clusters.html
+        - listitem [ref=f32e21]:
+          - link "Concurrency" [ref=f32e22] [cursor=pointer]:
+            - /url: concurrency.html
+        - listitem [ref=f32e23]:
+          - link "Scena" [ref=f32e24] [cursor=pointer]:
+            - /url: scena.html
+        - listitem [ref=f32e25]:
+          - link "CLI" [ref=f32e26] [cursor=pointer]:
+            - /url: cli.html
+        - listitem [ref=f32e27]:
+          - link "Editor" [ref=f32e28] [cursor=pointer]:
+            - /url: editor.html
+        - listitem [ref=f32e29]:
+          - link "Examples" [ref=f32e30] [cursor=pointer]:
+            - /url: examples.html
+  - main [ref=f32e31]:
+    - generic [ref=f32e34]:
+      - paragraph [ref=f32e35]: The case for a description language
+      - heading "Why Chord?" [level=1] [ref=f32e36]
+      - paragraph [ref=f32e37]:
+        - text: "Every AI system today is orchestration code — prompts, providers, agents and guardrails tangled in a host language's control flow. Chord takes the orchestration out of the code and puts it in a language: a written score,"
+        - strong [ref=f32e38]: compiled, governed and replayable
+        - text: .
+    - generic [ref=f32e40]:
+      - paragraph [ref=f32e41]:
+        - link "Chord" [ref=f32e42] [cursor=pointer]:
+          - /url: index.html
+      - heading "Orchestration is code today — and that is the problem" [level=2] [ref=f32e43]
+      - paragraph [ref=f32e44]:
+        - text: Most AI frameworks are libraries for a host language. You assemble agents as objects, wire providers with builders, and express sequencing with loops. It works — but the
+        - strong [ref=f32e45]: plan
+        - text: becomes indistinguishable from the
+        - strong [ref=f32e46]: implementation
+        - text: ":"
+      - list [ref=f32e47]:
+        - listitem [ref=f32e48]: The intent is buried in implementation detail. You cannot diff a decision; you can only diff a codebase.
+        - listitem [ref=f32e49]: Nothing stands between you and the runtime. Mistakes surface during execution, not before it.
+        - listitem [ref=f32e50]:
+          - text: Every audit is archaeology — reconstructing
+          - emphasis [ref=f32e51]: what ran, under which capabilities, and why
+          - text: from stack traces and logs.
+        - listitem [ref=f32e52]: The orchestration is only portable to another runtime by rewrite, because it was never written down as anything but host-language code.
+      - heading "AI as a first-class construct" [level=2] [ref=f32e53]
+      - paragraph [ref=f32e54]:
+        - text: Chord's top-level declarations are AI constructs, not library types. Personas, clusters, choruses, assemblies, scena, profiles and postures are
+        - strong [ref=f32e55]: syntax of the language itself
+        - text: "— each one parsed, validated and lowered through the same compiler pipeline as any other:"
+      - generic [ref=f32e56]:
+        - emphasis [ref=f32e58]: examples/chord/basic.chord
+        - code [ref=f32e60]: "persona > cognition BasicWorker@1.0.0 { profile: \"chorais@1.0\" description: \"basic intrinsic persona\" } scena > BasicIntrinsicScena@1.0.0 { stage ReadFile { tool FileRead(path: \"tests/fixtures/scena/minimal.chord\", provider_id: \"intrinsic.local\") goto ValidateAndSplit } stage ValidateAndSplit { tool JsonValidate(json_text: \"{\\\"alpha\\\":1}\", provider_id: \"intrinsic.local\") on_error Complete } stage Complete {} }"
+      - paragraph [ref=f32e61]:
+        - text: "This is the core idea:"
+        - strong [ref=f32e62]: tools, personas, LLM providers, content and knowledge are declared together
+        - text: — in one file, under one grammar, resolved in one pipeline. They are not glued together at runtime by framework code; they meet each other in the score, where the compiler can see all of them at once. A persona's cognition is a declaration. A tool call is a declaration with typed arguments and a governed provider binding. An LLM generation is a capability, not a REST client. Interpolation is compile-time, not string formatting (see
+        - link "Interpolation" [ref=f32e63] [cursor=pointer]:
+          - /url: interpolation.html
+        - text: ).
+      - heading "What the language layer buys you" [level=2] [ref=f32e64]
+      - paragraph [ref=f32e65]: "Because the orchestration is a language, it inherits everything a language can do that a framework cannot:"
+      - table [ref=f32e66]:
+        - rowgroup [ref=f32e67]:
+          - row [ref=f32e68]:
+            - columnheader "Property" [ref=f32e69]
+            - columnheader "What it means in practice" [ref=f32e70]
+        - rowgroup [ref=f32e71]:
+          - row [ref=f32e72]:
+            - cell [ref=f32e73]:
+              - strong [ref=f32e74]: Compilation
+            - cell "Grammar → AST → IR → EffectiveIR. The whole score is validated before a single token reaches a model. A typo in a reference path is a compile error, not a runtime surprise." [ref=f32e75]
+          - row [ref=f32e76]:
+            - cell [ref=f32e77]:
+              - strong [ref=f32e78]: Deterministic resolution
+            - cell "Interpolation, filter chains and concurrency qualifiers are resolved by declared rules — no hidden control flow, no wall-clock, no randomness." [ref=f32e79]
+          - row [ref=f32e80]:
+            - cell [ref=f32e81]:
+              - strong [ref=f32e82]: Governance that travels
+            - cell "Capabilities are bound by contract — canonical tool ids to canonical capabilities to providers — not by convention. Governance is part of the declaration, not bolted on afterwards." [ref=f32e83]
+          - row [ref=f32e84]:
+            - cell [ref=f32e85]:
+              - strong [ref=f32e86]: Replay
+            - cell "A scena can be re-executed under strict replay and proven to have produced the same performance. \"It worked\" becomes provable." [ref=f32e87]
+          - row [ref=f32e88]:
+            - cell [ref=f32e89]:
+              - strong [ref=f32e90]: Portability
+            - cell [ref=f32e91]:
+              - text: The score is a text artifact. It diffs, reviews, versions and transfers like any other source file — and it does not belong to any one runtime. See
+              - link "Why not Python?" [ref=f32e92] [cursor=pointer]:
+                - /url: why-not-python.html
+              - text: .
+      - heading "The score, not the improvisation" [level=2] [ref=f32e93]
+      - paragraph [ref=f32e94]:
+        - text: The name is the metaphor. A scena is a
+        - strong [ref=f32e95]: written score
+        - text: ": every voice (persona), every entrance (stage), every chord of concurrent activity is notated before the performance begins. The runtime is the orchestra — it executes what is written, and replay proves the performance matched the notation."
+      - paragraph [ref=f32e96]: A framework gives you instruments. Chord gives you the score.
+      - complementary [ref=f32e97]:
+        - paragraph [ref=f32e98]:
+          - strong [ref=f32e99]: "Basis:"
+          - text: derived from
+          - code [ref=f32e100]: docs/chord/language_overview.md
+          - text: ","
+          - code [ref=f32e101]: README.md
+          - text: ("Why Chorais exists") and
+          - code [ref=f32e102]: examples/chord/basic.chord
+          - text: in the chorais repository. Draft (PRE-RC, pending review).
+      - navigation [ref=f32e103]:
+        - link "← Chord" [ref=f32e104] [cursor=pointer]:
+          - /url: index.html
+        - link "Why not Python? →" [ref=f32e105] [cursor=pointer]:
+          - /url: why-not-python.html
+  - contentinfo [ref=f32e106]:
+    - generic [ref=f32e107]:
+      - paragraph [ref=f32e108]:
+        - text: Chord · the description language of the
+        - link "chorais.dev family" [ref=f32e109] [cursor=pointer]:
+          - /url: ../index.html
+        - text: ". Sibling sites:"
+        - link "Chorais" [ref=f32e110] [cursor=pointer]:
+          - /url: ../chorais/index.html
+        - text: (the platform) and
+        - link "Lattice" [ref=f32e111] [cursor=pointer]:
+          - /url: ../lattice/index.html
+        - text: (a map of thought).
+      - paragraph [ref=f32e112]: Language contract frozen (X.M.1). Documentation draft (PRE-RC, pending review).
