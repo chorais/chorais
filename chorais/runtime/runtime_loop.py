@@ -939,6 +939,48 @@ class DefaultRuntimeLoop:
                         base_evidence,
                         True,
                     )
+                # C-7a (AUTHORITY-CHORAIS-MVP-ER-01-C7A-NAMED-AGGREGATE-
+                # CORRECTION-01 §2.2): an aggregate declaring ``strategy named``
+                # has no authored required-participant set — the aggregate
+                # language provides no contract that names one. Reaching the
+                # coordinator's NAMED decider with an empty required set would
+                # interpret the join as silently satisfied. The invalid
+                # combination is therefore refused loudly here, before any
+                # participant execution or timeout resolution, with no
+                # synthetic required set and no fallback to ALL. The wait
+                # branch above legitimately derives strategy="named" from
+                # wait_for and never reaches this refusal (D3 §4 guard already
+                # rejects any authored strategy beside wait_for).
+                if strategy == "named":
+                    return (
+                        {},
+                        [
+                            canonical_error(
+                                origin="runtime",
+                                code="runtime.join.aggregate_named_strategy_unsupported",
+                                message=(
+                                    f"stage {join_stage_id!r} declares > aggregate "
+                                    f"strategy {strategy_raw!r}, but the aggregate "
+                                    "language provides no authored required-participant "
+                                    "set; an aggregate join cannot execute under NAMED "
+                                    "semantics without one, so the composition is "
+                                    "refused before any participant executes (C-7a)"
+                                ),
+                                metadata={
+                                    "stage_id": join_stage_id,
+                                    "parallel_strategy": str(strategy_raw),
+                                    "available_deferred_participants": list(deferred_stage_ids),
+                                    "reason": (
+                                        "named strategy requires an authored "
+                                        "required-participant set; no accepted contract "
+                                        "provides one for > aggregate"
+                                    ),
+                                },
+                            )
+                        ],
+                        base_evidence,
+                        True,
+                    )
         if quorum_n is not None:
             try:
                 assert_quorum_attainable(quorum_n, len(deferred_stage_ids), stage_id=join_stage_id)

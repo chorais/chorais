@@ -44,7 +44,13 @@ Recorded holes deliberately NOT enshrined as passing tests (mirroring the
 WS-4 precedent for the zero-deferral wait):
 
     - ``> aggregate strategy named`` with a non-empty deferral buffer
-      silently succeeds (empty required set; D7 C-7a, returned for Authority).
+      silently succeeded (empty required set; D7 C-7a, returned for
+      Authority) — since CORRECTED by
+      AUTHORITY-CHORAIS-MVP-ER-01-C7A-NAMED-AGGREGATE-CORRECTION-01:
+      the composition is now refused loudly at the flush locus with
+      ``runtime.join.aggregate_named_strategy_unsupported`` before any
+      participant execution. Acceptance family:
+      ``tests/unit/test_c7a_named_aggregate.py`` (C7A-01..14).
     - ``{{name}}``-style references in aggregate bodies are carried as
       literal ``${name}`` text with no resolution and no diagnostic
       (D8 C-8a; pinned explicitly, not presented as realisation).

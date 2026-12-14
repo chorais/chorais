@@ -1,0 +1,38 @@
+// C-7a runtime-negative documentation fixture (mirrors the
+// aggregate_strategy_unknown.chord treatment). ``strategy named`` is
+// STRUCTURALLY VALID Chord — the aggregate strategy qualifier accepts an
+// identifier — but the aggregate language provides no authored
+// required-participant set, and NAMED join semantics without one would let
+// the coordinator interpret an empty required set as a satisfied join. The
+// runtime therefore refuses the composition explicitly at the flush locus
+// with ``runtime.join.aggregate_named_strategy_unsupported`` BEFORE any
+// participant execution or timeout resolution; there is no synthetic
+// required set and no fallback to ALL. ``> wait A, B, C`` retains its D3 §4
+// NAMED semantics unchanged (AUTHORITY-CHORAIS-MVP-ER-01-C7A-NAMED-
+// AGGREGATE-CORRECTION-01 §2.3). Runtime refusal conformance: unit
+// test_c7a_named_aggregate.py (C7A-01..14). This fixture must remain
+// structurally valid: it pins the parse/lower acceptance boundary, not a
+// runtime capability.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > MainSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > AggregateStrategyNamed@1.0 {
+  run {
+    chorus: MainSuite@1.0
+  }
+  stage Fan > parallel { goto Alt }
+  stage Alt > parallel { goto Join }
+  stage Join > aggregate strategy named { goto Report }
+  stage Report {}
+  entry_stage: Fan
+}

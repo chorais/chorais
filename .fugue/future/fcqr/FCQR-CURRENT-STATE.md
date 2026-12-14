@@ -302,3 +302,49 @@ Register items: 36 numbered + §B family (33 OPEN · 3 CLOSED · Stream G 5 OPEN
 unchanged; consumption of 1A is recorded but closure is Authority-reserved.
 
 END OF BRIEFING
+
+---
+
+# ADDENDUM — C-7a resolution and C-8a/C-8b WS-3 routing (2026-12-14)
+
+**Trigger:** AUTHORITY-CHORAIS-MVP-ER-01-C7A-NAMED-AGGREGATE-CORRECTION-01,
+executed by Zed with evidence package
+`../../work/AUTHORITY-CHORAIS-MVP-ER-01-C7A-NAMED-AGGREGATE-CORRECTION-01/`
+(D1–D11).
+
+- **C-7a — NAMED aggregate silent success: CORRECTED.** An aggregate declaring
+  `strategy named` is refused loudly at the runtime flush locus
+  (`chorais/runtime/runtime_loop.py` `_flush_deferred_participants`, aggregate
+  strategy-resolution branch) with
+  `runtime.join.aggregate_named_strategy_unsupported` BEFORE any participant
+  execution, timeout resolution or coordinator dispatch. No synthetic required
+  set; no fallback to ALL; the aggregate body never executes. The correction
+  locus honours the accepted WS-4 L-ADMIT single-validator decision
+  (materialisation stays strategy-neutral). C7A-01..14 acceptance family green
+  (including System Probe end-to-end no-subprocess-start evidence). The
+  coordinator is pinned and untouched. C-7a closure is **eligible upon
+  Authority acceptance**; the Executor does not self-certify.
+- **Wait NAMED semantics unchanged** (D3 §4 binding): the wait branch derives
+  `strategy="named"` from `wait_for` without `parse_strategy` and is
+  structurally unreachable from the refusal; AG-18 / C7A-10 green.
+- **C-8a and C-8b entered into Stream G** per commission §6/§8 (binding routing
+  schedule): both are mandatory design and acceptance obligations of the
+  planned, UNOPENED **WS-3 Data Flow, Interpolation and Memory** workstream,
+  with future acceptance requirements WS3-C8A-01..06 and WS3-C8B-01..10
+  recorded in the underlying records
+  (`../../work/AUTHORITY-CHORAIS-MVP-ER-01-C7A-NAMED-AGGREGATE-CORRECTION-01/`
+  D5/D6). Catalogue positions only — no implementation authority conferred.
+- **Original evidence preserved:** the RC-FCP-1A commission's D7/D8/D16
+  residual-concern records (where C-7a/C-7b/C-8a/C-8b were first recorded) are
+  untouched; this addendum records current state only.
+- **XM8 re-freeze NOT executed:** this commission's runtime_loop.py edit lands
+  inside the already-prepared RC-FCP-1A four-surface re-freeze REQUEST
+  population; the request is extended (no new population member) in D9 of the
+  C-7a package. Manifest unchanged; execution remains a separate Authority act.
+
+**Untouched:** all other Stream G rows, Streams A–F, the priority queue,
+successor initiatives and all other registers.
+
+Register items: 38 numbered + §B family (35 OPEN · 3 CLOSED · Stream G 7 OPEN).
+
+END OF BRIEFING
