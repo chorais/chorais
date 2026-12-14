@@ -65,9 +65,11 @@ WS4_JOIN_EVIDENCE_KEY = "__ws4_join_evidence__"
 # introduced.
 WS3A_MARKER_RE = re.compile(r"\$\{([^{}]*)\}|\{\{([^{}]*)\}\}")
 WS3A_BINDING_ROOTS = frozenset({"inputs", "stages", "joins", "memory", "error"})
-# Vocabulary-only roots: present in the AD-1 namespace but operationally
-# gated to WS3-D (memory). ``joins`` became operational under WS3-B.
-WS3A_VOCABULARY_ONLY_ROOTS = frozenset({"memory"})
+# Vocabulary-only roots (historical). ``joins`` became operational under
+# WS3-B and ``memory`` became operational under WS3-D, so the set is now
+# empty. The constant is retained as an accepted WS3-A surface; the memory
+# routing lives in ``_ws3a_resolve_reference`` (WS3-D2).
+WS3A_VOCABULARY_ONLY_ROOTS = frozenset()
 # B-G-1: reserved runtime keys are never author-accessible through
 # author-facing bindings, regardless of governance posture.
 WS3A_RESERVED_KEYS = frozenset(
@@ -99,6 +101,31 @@ WS3B_JOIN_CATEGORIES = frozenset({"winner", "selected", "participants", "evidenc
 WS3B_PLAN_STAGE_PREFIX = "stage_"
 
 # ---------------------------------------------------------------------------
+# WS3-D (commission AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-
+# AND-OUTPUT-REALISATION-01): governed ``memory.`` root resolution through
+# the unchanged WS3-A binding contract, and the absence semantics consumed
+# by the ``default``/``exists`` filters (RC-WS3C-1). An authorised-but-
+# missing memory value is represented internally by the sentinel below so
+# WS3-C filter chains can distinguish absence (commission §8.1) from an
+# explicit null value, an empty string/collection, a governance refusal and
+# an operational failure. The sentinel never escapes the executor: filter
+# chains intercept it in ``_ws3c_apply_chain`` and whole-marker carriage
+# normalises it to ``None``.
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True, slots=True)
+class _WS3DMissingValue:
+    """Internal marker for an authorised-but-missing memory value.
+
+    Distinct from ``None`` (an explicit null value stored in memory) and
+    from any refusal or failure (which propagate as canonical errors and
+    are never converted into a value — WS3-D §8.4 safety rule).
+    """
+
+
+_WS3D_MISSING = _WS3DMissingValue()
+
+# ---------------------------------------------------------------------------
 # WS3-C (commission AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-INTERPOLATOR-
 # REALISATION-01): runtime interpolation-filter consumption. Marker content
 # is parsed into (reference path, ordered filter chain) mirroring the
@@ -118,6 +145,32 @@ WS3B_PLAN_STAGE_PREFIX = "stage_"
 # compile-time contract). Stdlib-only module; import verified non-circular
 # at the WS3-C opening gate.
 _WS3C_FILTER_REGISTRY = FilterRegistry()
+
+# WS3-D (RC-WS3C-1): ``default`` and ``exists`` are registered in the
+# runtime FilterRegistry alongside the builtins. In the runtime chain they
+# are almost always intercepted in ``_ws3c_apply_chain`` while the resolved
+# value is the WS3-D absence sentinel (a missing memory value); the
+# functions below define the non-absent (present-value) contract:
+# ``default`` keeps a present value unchanged (null and empty are present
+# values and are never silently replaced — ABS-02/03/04) and ``exists``
+# reports True for any value that reached the chain. Governance refusals
+# and operational failures never reach the chain at all — they propagate
+# as canonical errors — so a refusal can never become a successful default
+# value (WS3-D §8.4).
+
+
+def _ws3d_filter_default(value: Any, fallback: Any) -> Any:
+    """Present-value contract for ``default``: keep the resolved value."""
+    return value
+
+
+def _ws3d_filter_exists(value: Any) -> bool:
+    """Present-value contract for ``exists``: the value exists."""
+    return True
+
+
+_WS3C_FILTER_REGISTRY.register("default", _ws3d_filter_default)
+_WS3C_FILTER_REGISTRY.register("exists", _ws3d_filter_exists)
 
 # Accepted authored filter-call grammar: ``name`` or ``name(args)``
 # (mirrors ``chord/ir/builder.py::_parse_filter_call_ir``).
@@ -1602,7 +1655,18 @@ class DefaultStageExecutor:
         state: RuntimeState,
         stage_id: str,
         events: list[RuntimeTraceEvent],
-    ) -> dict[str, Any]:
+        return_value: bool = False,
+    ) -> Any:
+        """Execute one governed memory operation (existing admission pathway).
+
+        Returns the binding payload (``{"scope": ..., "records"/...}``) or,
+        in value mode (``return_value=True``), the resolved value itself.
+        Value mode is the WS3-D consumer contract for the ``memory.``
+        reference root: it yields the true stored value for value-capable
+        adapters (result objects exposing ``success``/``value``); a
+        records-shaped legacy adapter yields its records envelope instead —
+        values are never reconstructed from records.
+        """
         self._emit_event(
             state,
             events,
@@ -1672,6 +1736,24 @@ class DefaultStageExecutor:
             return {"__binding_error__": error}
 
         postflight_payload = self._memory_postflight_payload(operation, scope, request_payload, adapter_result)
+        # WS3-D (g): a value-capable adapter wraps a non-mapping backend
+        # value as ``{"value": value}`` before admission; mirror that here
+        # so the postflight redaction stage — which operates on mapping
+        # payloads — never receives a raw scalar (an unhandled diagnostic
+        # would otherwise surface from the redaction path). ``_wrapped``
+        # tracks the synthetic envelope so the unwrap below is exact: a
+        # stored mapping that itself carries a single ``value`` key is NOT
+        # unwrapped twice. Redaction note: a ``memory_redaction_fields``
+        # rule naming ``"value"`` masks the wrapped scalar, so the unwrapped
+        # value is the mask — consistent with dict-field masking semantics.
+        _wrapped = False
+        if (
+            operation == "read"
+            and not isinstance(postflight_payload, (Mapping, list))
+            and postflight_payload is not None
+        ):
+            postflight_payload = {"value": postflight_payload}
+            _wrapped = True
         sanitized = self._governance_postflight(
             operation=operation,
             scope=scope,
@@ -1696,11 +1778,18 @@ class DefaultStageExecutor:
             return {"__binding_error__": postflight_error}
 
         sanitized_output = getattr(sanitized, "output", None)
+        output_value = sanitized_output if sanitized_output is not None else postflight_payload
+        # WS3-D (g): remove the synthetic envelope added above. Unwrapping is
+        # gated on ``_wrapped`` so a stored ``{"value": x}`` mapping (which
+        # the adapter unwraps by the same single-key rule) is returned as-is
+        # and never unwrapped twice.
+        if _wrapped and isinstance(output_value, Mapping) and set(output_value.keys()) == {"value"}:
+            output_value = output_value["value"]
         binding_payload = self._memory_binding_payload(
             operation=operation,
             scope=scope,
             request_payload=request_payload,
-            output=sanitized_output if sanitized_output is not None else postflight_payload,
+            output=output_value,
         )
         self._increment_memory_counter(state, scope)
         self._append_memory_delta(
@@ -1717,7 +1806,7 @@ class DefaultStageExecutor:
             stage_id,
             {"operation": operation, "scope": scope, "status": "success"},
         )
-        return binding_payload
+        return output_value if return_value else binding_payload
 
     def _governance_preflight(
         self,
@@ -2243,6 +2332,11 @@ class DefaultStageExecutor:
             state=state,
             stage_id=stage_id,
             invocation_index=invocation_index,
+            # WS3-D: the memory root resolves through the governed
+            # memory-operation pathway, which emits its own trace events;
+            # they join the binding evidence stream rather than being
+            # dropped.
+            events=events,
         )
         if error is not None:
             self._ws3a_emit_refusal(
@@ -2267,6 +2361,16 @@ class DefaultStageExecutor:
                 )
                 return None, filter_error, reference
             resolved = filtered
+        # WS3-D: an absence sentinel that survived resolution (no chain, or a
+        # chain already consumed by the interception above) carriages as a
+        # typed ``None``: an embedded marker then fails through the existing
+        # ``binding.interpolation.absent_value`` refusal in
+        # ``_ws3a_resolve_authored_value`` (never substituted as literal
+        # text), and a whole marker becomes typed absence carriage (AD-1
+        # R7). The sentinel never escapes into tool arguments, provenance or
+        # rendered text.
+        if resolved is _WS3D_MISSING:
+            resolved = None
         extra = dict(provenance)
         if chain:
             extra.update(
@@ -2277,8 +2381,18 @@ class DefaultStageExecutor:
                             {"name": name, "args": list(args)}
                             for name, args in chain
                         ],
-                        "input_type": type(original).__name__,
-                        "output_type": type(resolved).__name__,
+                        # WS3-D: the absence sentinel carriages as "absent"
+                        # rather than leaking an internal class name.
+                        "input_type": (
+                            "absent"
+                            if original is _WS3D_MISSING
+                            else type(original).__name__
+                        ),
+                        "output_type": (
+                            "absent"
+                            if resolved is _WS3D_MISSING
+                            else type(resolved).__name__
+                        ),
                     },
                 }
             )
@@ -2351,6 +2465,48 @@ class DefaultStageExecutor:
         """
         current = value
         for filter_name, filter_args in chain:
+            # WS3-D (RC-WS3C-1): absence interception precedes the registry.
+            # The sentinel can never pass through ``registry.execute`` (its
+            # primitive-value gate refuses it), so a missing memory value is
+            # consumed here. ``default`` consumes absence with its fallback;
+            # ``exists`` reports False; any other filter fails loudly with
+            # ``binding.interpolation.absent_value`` — absence is never
+            # coerced into an empty string, null, or literal text (§5.4),
+            # and refusal/failure errors never arrive here at all (§8.4).
+            if current is _WS3D_MISSING:
+                if filter_name == "default":
+                    if len(filter_args) != 1:
+                        return None, self._ws3c_interpolation_error(
+                            "binding.interpolation.invalid_arguments",
+                            (
+                                f"Filter 'default' in marker {marker!r} requires "
+                                "exactly one fallback argument; received "
+                                f"{len(filter_args)}"
+                            ),
+                            marker=marker,
+                            reference=reference,
+                            stage_id=stage_id,
+                            invocation_index=invocation_index,
+                            filter_name=filter_name,
+                        )
+                    current = filter_args[0]
+                    continue
+                if filter_name == "exists":
+                    current = False
+                    continue
+                return None, self._ws3c_interpolation_error(
+                    "binding.interpolation.absent_value",
+                    (
+                        f"Marker {marker!r} resolved to an absent value that "
+                        f"cannot be consumed by filter {filter_name!r}; an "
+                        "absent value is never coerced"
+                    ),
+                    marker=marker,
+                    reference=reference,
+                    stage_id=stage_id,
+                    invocation_index=invocation_index,
+                    filter_name=filter_name,
+                )
             try:
                 current = self._ws3c_filter_registry().execute(
                     filter_name, current, *filter_args
@@ -2442,6 +2598,7 @@ class DefaultStageExecutor:
         state: RuntimeState,
         stage_id: str,
         invocation_index: int,
+        events: list[RuntimeTraceEvent],
     ) -> tuple[Any, CanonicalError | None, dict[str, Any]]:
         """Resolve one qualified reference through the AD-1 root vocabulary.
 
@@ -2552,13 +2709,106 @@ class DefaultStageExecutor:
                 state=state,
                 base_metadata=base_metadata,
             )
+        # WS3-D (D2): the ``memory`` root resolves through the existing
+        # governed memory-operation pathway — the same governance preflight,
+        # adapter invocation and postflight sanitisation as ``memory_read``
+        # bindings. No second resolver and no new admission mechanism.
+        if root == "memory":
+            return self._ws3d_resolve_memory_reference(
+                reference,
+                segments=segments,
+                unresolved=unresolved,
+                context=context,
+                state=state,
+                stage_id=stage_id,
+                invocation_index=invocation_index,
+                events=events,
+            )
         if root in WS3A_VOCABULARY_ONLY_ROOTS:
-            gate = "WS3-D" if root == "memory" else "a separately commissioned workstream"
             return None, unresolved(
                 f"the {root!r} root is reserved in the AD-1 vocabulary and "
-                f"becomes operational under {gate}"
+                "becomes operational under a separately commissioned workstream"
             ), {}
         return None, unresolved("unsupported binding root"), {}
+
+    def _ws3d_resolve_memory_reference(
+        self,
+        reference: str,
+        *,
+        segments: list[str],
+        unresolved: Callable[[str], CanonicalError],
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage_id: str,
+        invocation_index: int,
+        events: list[RuntimeTraceEvent],
+    ) -> tuple[Any, CanonicalError | None, dict[str, Any]]:
+        """Resolve ``memory.<scope>.<key>[.<field>...]`` (WS3-D2).
+
+        The accepted reference form is explicit — scope and key are authored;
+        there is no default-scope sugar and a reference with fewer than three
+        segments fails with ``binding.reference.unresolved_path`` naming the
+        required form (via the caller's ``unresolved`` closure so error
+        metadata stays byte-consistent with the other roots).
+
+        The read executes through :meth:`_memory_operation` in value mode:
+        governance preflight, adapter invocation and postflight sanitisation
+        are the same pathway ``memory_read`` bindings use, and the trace
+        events join the caller's binding evidence stream.
+
+        Absence classification (commission §8.1):
+        ``runtime.memory.not_found`` is the WS3-D *missing* sentinel — never
+        a synthetic value; ``runtime.policy.*`` refusals and every other
+        memory error propagate as canonical errors (a refusal can never
+        become a successful default value — §8.4). A successful read that
+        returns ``None`` is an explicit null value; empty strings and
+        collections are present, non-absent values.
+        """
+        if len(segments) < 3:
+            return None, unresolved(
+                "the memory root requires an explicit "
+                "'memory.<scope>.<key>[.<field>...]' reference"
+            ), {}
+        scope = segments[1]
+        key = segments[2]
+        result = self._memory_operation(
+            operation="read",
+            scope=scope,
+            payload={"key": key},
+            binding={"source": "memory_read", "scope": scope, "query": {"key": key}},
+            context=context,
+            state=state,
+            stage_id=stage_id,
+            events=events,
+            return_value=True,
+        )
+        if isinstance(result, Mapping) and set(result.keys()) == {"__binding_error__"}:
+            error = dict(result["__binding_error__"])
+            code = str(error.get("code") or "")
+            if code == "runtime.memory.not_found":
+                provenance: dict[str, Any] = {
+                    "absence": "missing",
+                    "root": "memory",
+                    "reference": reference,
+                    "memory_scope": scope,
+                    "memory_key": key,
+                    "stage_id": stage_id,
+                    "invocation_index": invocation_index,
+                    "governance_outcome": "allowed",
+                }
+                return _WS3D_MISSING, None, provenance
+            # runtime.policy.* refusals and every other operational failure
+            # propagate unchanged — never converted into absence or a value.
+            return None, error, {}
+        value = result
+        field_path = ".".join(segments[3:])
+        if field_path:
+            value = self._lookup_path(value, field_path)
+            if value is None:
+                return None, unresolved(
+                    f"memory value at {scope}.{key} has no such field"
+                ), {}
+        return value, None, {}
 
     def _ws3b_resolve_stage_outputs(
         self,

@@ -282,10 +282,13 @@ class WS3ABindingRealisationTest(unittest.TestCase):
         self.assertIn("inputs", result.errors[0]["message"])
         self.assertIn("stages", result.errors[0]["message"])
 
-    def test_vocabulary_only_roots_deferred_to_ws3d(self) -> None:
+    def test_vocabulary_roots_operational_status(self) -> None:
         # WS3-B update (commission §16/WS3-B1): ``joins.`` is now operational,
-        # so an unknown join id fails loudly through the WS3-B join contract;
-        # ``memory.`` remains vocabulary-only until WS3-D.
+        # so an unknown join id fails loudly through the WS3-B join contract.
+        # WS3-D2 update (memory commission §6): ``memory.`` is now operational
+        # through the governed memory-operation pathway; an under-specified
+        # reference fails with the required explicit 'memory.<scope>.<key>'
+        # form (no default-scope sugar).
         result, _ = self._run(self._tool_stage({"value": "${joins.join1.selected}"}))
         self.assertEqual(result.status, "error")
         self.assertEqual(result.errors[0]["code"], "binding.reference.unknown_join")
@@ -293,7 +296,7 @@ class WS3ABindingRealisationTest(unittest.TestCase):
         self.assertEqual(result.status, "error")
         self.assertEqual(result.errors[0]["code"], "binding.reference.unresolved_path")
         self.assertIn("memory", result.errors[0]["message"])
-        self.assertIn("WS3-D", result.errors[0]["message"])
+        self.assertIn("memory.<scope>.<key>", result.errors[0]["message"])
 
     def test_error_root_reads_last_error(self) -> None:
         invoker = RecordingToolInvoker()
