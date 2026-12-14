@@ -198,9 +198,16 @@ def build_runtime_context(
     )
 
     # ── 7. Tool registry (from stage invocations, kind=tool) ──────────────────
+    # Parallel-block tool rows share the invocation row shape but are carried
+    # in ``parallel_invocations``; they MUST register too, otherwise any
+    # composition mixing a parallel tool block with a sequential tool stage
+    # yields an allowlist that omits the parallel targets (WS3-B SP-B
+    # discovery; interim XM8 ledger row 13).
     tool_registry: dict[str, Any] = {}
     for stage in sorted(scena.stages, key=lambda s: s.id):
-        for inv in stage.config.get("invocations", ()):
+        invocations = list(stage.config.get("invocations", ()))
+        invocations.extend(stage.config.get("parallel_invocations", ()))
+        for inv in invocations:
             if not isinstance(inv, Mapping):
                 continue
             if inv.get("kind") == "tool":

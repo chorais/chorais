@@ -305,6 +305,87 @@ surface touched; no production runtime change:
 5. Record the current drift population in the WS-3 session evidence.
 6. Preserve the original manifest unchanged (digest must remain `c29c6aeb…`).
 
+## WS3-B authorisation rows (recorded BEFORE modification, 2026-12-14)
+
+Per the issued commission AUTHORITY-CHORAIS-MVP-ER-01-WS3-B-JOIN-RESULT-BINDING-REALISATION-01
+(formally issued by AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-FINAL-ACCEPTANCE-AND-WS3-B-ISSUE-01,
+D-9; WS3-B0 opening record determination PASS WITH CONDITIONS, conditions C-1..C-3):
+ledger rows are recorded before any pinned-surface modification.
+
+### Row 10 extension — `chorais/runtime/stage_executor.py` (WS3-B)
+
+| Field | Value |
+|---|---|
+| File | `chorais/runtime/stage_executor.py` |
+| Pre-edit digest (WS3-B baseline, accepted WS3-A end-state) | `cb76021829f8708dcc2d510331e36307232116360bdf4cd4a5e7d4cc1c2aa180` |
+| Origin | WS3-B implementation commission (above); ledger row appended BEFORE modification per commission §12 |
+| Planned change | `joins.` root activation (C-8b): join-result record construction in `_execute_parallel_block_stage` derived from coordinator evidence (`merge_order`, `decision.winner`) carried via `JoinResult`; reserved join-results carriage key `__ws3b_join_results__` added to `WS3A_RESERVED_KEYS` (B-G-1); author-facing participant identities from block output keys; `stages.` authored-identity → plan-id mapping (RC-WS3A-1, condition C-1) with explicit ambiguity/unmapped diagnostics; additive binding-resolved provenance metadata (condition C-3) |
+| Status | AUTHORISED, PENDING CONSOLIDATED RE-FREEZE |
+| Evidence | WS3-B commission §2 (B-1..B-5), §5, §11; WS3-B0 opening record C-1..C-3; design ratification AD-1/AD-5/AD-6/AD-12 |
+| Destination | Consolidated post-WS-3 re-freeze |
+
+### Row 13 — `chorais/runtime/context_builder.py` (WS3-B, SP-B enabling correction)
+
+| Field | Value |
+|---|---|
+| File | `chorais/runtime/context_builder.py` |
+| Pre-edit digest | `90fc99742f0dae84780223784bfda66389a97ee3e953095be7503bb4b4b845c9` |
+| Origin | WS3-B implementation commission (above); SP-B acceptance discovery; ledger row appended BEFORE modification per commission §12 |
+| Defect | Latent Chorais defect first exercised by SP-B (first mixed parallel+sequential tool composition): the §7 tool-registry scan reads only `stage.config["invocations"]`, so parallel-block tool rows (carried in `parallel_invocations`, same row shape) never register in `tool_registry`. Because `run_chord` derives `capability_profile.tools` and governance `tool_allowlist` from `tool_registry`, any composition containing both a `> parallel` tool block and any sequential tool stage produces a non-empty allowlist that omits the parallel targets — spurious `runtime.tool.schema_error: Unknown tool` (tool_invoker gate) and `runtime.policy.tool_disallowed` (tool_governance gate) refusals. WS-4's parallel-only compositions passed only vacuously (empty profile ⇒ both gates skipped). |
+| Planned change | Strictly additive: extend the §7 registry scan to also consider `parallel_invocations` rows of `kind == "tool"` (same `target`/`arguments` shape as `invocations`). No coordinator, resolver, governance-engine or strategy change; no new registration mechanism — the existing single registry is completed. |
+| Status | AUTHORISED, PENDING CONSOLIDATED RE-FREEZE |
+| Evidence | WS3-B commission §7 (SP-B1..B5 mandatory System Probe evidence); commission §13 exclusions checked (none implicated: no grammar/parser change, no second resolver, no join-strategy/coordinator change, no System Probe modification, no new governance engine); B0-7 surface table did not enumerate this file (defect unknown at opening time); full disclosure in WS3-B D2/D10 deliverables |
+| Resulting digest | `9136411de5a6457a038be62e0b42462dc6e941d6043b7a07fd80e899e595f435` (functional edit) → `ca1725124b239ae77cf7134affc2356e5b41badcef46b79b7b1c0f684549f068` (additive comment-only correction, WS3-B D2 preparation 2026-12-14: in-code ledger cross-reference corrected `row 11` → `row 13`; no behavioural change; lockdown re-run and unit baseline re-verified at the WS3-B fixture gate) |
+| Destination | Consolidated post-WS-3 re-freeze |
+
+### Unpinned WS3-B surfaces (planned, additive)
+
+| File | Pre-edit digest | Origin | Planned change |
+|---|---|---|---|
+| `tests/unit/test_ws3b_join_result_binding.py` | (new) | WS3-B commission §6, §8, §11 | C8B-01..12 + NB-01..10 + governance/replay/stage-mapping conformance |
+| `tests/unit/test_ws3b_system_probe_sp_b.py` | (new) | WS3-B commission §7 | SP-B1..B5 end-to-end System Probe evidence (three `delayed_echo` participants A=0.6s/B=0.2s/C=0.4s) |
+| `tests/fixtures/runtime/ws3b/*.chord` | (new/additive) | WS3-B commission §10 | Positive join-binding fixtures; sanity count grows by the recorded amount |
+
+## §6.3 gate record — WS3-B implementation gate (2026-12-14)
+
+1. XM8 lockdown: `pytest tests/mvp/test_xm8_lockdown.py -q` → **13 failed, 3 passed, 390
+   subtests passed**. Every failure reconciled by exact path against this ledger:
+   Rows 1–12 (unchanged populations) + Row 13 (`context_builder.py`, this gate).
+   Zero unexplained drift. Zero manifest changes — manifest digest verified unchanged:
+   `c29c6aebd0158d61f069e45f0f0faae811dee7a0e6a959158dad7ab7587894ad`.
+2. Resulting digests recorded:
+   - `chorais/runtime/stage_executor.py` (Row 10 extension):
+     pre-edit `cb76021829f8708dcc2d510331e36307232116360bdf4cd4a5e7d4cc1c2aa180`
+     → **`ba0e8b97d7ea7fa755cf6d668337b5057531295b53fd00fc3c7370956bc5b1ce`**
+   - `chorais/runtime/context_builder.py` (Row 13):
+     pre-edit `90fc99742f0dae84780223784bfda66389a97ee3e953095be7503bb4b4b845c9`
+     → **`9136411de5a6457a038be62e0b42462dc6e941d6043b7a07fd80e899e595f435`**
+3. Current drift population: **13 authorised pinned surfaces** (Rows 1–13, with Row 10
+   extended by WS3-B and Row 13 new) + unpinned WS3-A/WS3-B surfaces + WS3-B test files
+   and fixtures.
+4. Canonical unit baseline: `pytest tests/unit -q` → **10,341 passed, 12 skipped,
+   0 failed** (accepted WS3-A baseline 10,307 + 29 WS3-B component + 5 SP-B).
+5. WS3-B SP-B System Probe discovery recorded under Row 13: latent tool-registry
+   incompleteness for mixed parallel+sequential compositions (first exercised by SP-B;
+   WS-4 parallel-only compositions were unaffected because the empty capability
+   profile made both the invoker and tool-governance allowlist gates vacuous).
+6. WS3-B fixture-corpus gate (2026-12-14): four additive positive fixtures under
+   `tests/fixtures/runtime/ws3b/` (fb01..fb04, commission §10) plus the FB-AC-01..10
+   conformance suite (`tests/unit/test_ws3b_fixture_corpus_fb.py`). All fixtures are
+   UNPINNED additive surfaces (no manifest member). Chord sanity (canonical
+   `scripts/chord-sanity-all`, cross-checked via `scripts/chord-sanity tests`) grew
+   **114 → 118 passed, 0 failed**. Re-run lockdown after fixture addition:
+   `pytest tests/mvp/test_xm8_lockdown.py -q` → **13 failed, 3 passed, 390 subtests**
+   — identical reconciliation (Rows 1–13), manifest digest verified unchanged
+   `c29c6aebd0158d61f069e45f0f0faae811dee7a0e6a959158dad7ab7587894ad`. Canonical unit
+   baseline after fixture addition: `pytest tests/unit -q` → **10,351 passed, 12
+   skipped, 0 failed** (accepted WS3-B population 10,341 + 10 FB-AC conformance).
+   During D2 preparation a comment-only correction was applied to Row 13's surface
+   (in-code ledger cross-reference `row 11` → `row 13`; no behavioural change); Row 13
+   resulting digest is now `ca1725124b239ae77cf7134affc2356e5b41badcef46b79b7b1c0f684549f068`
+   and lockdown plus the unit baseline were re-run after the correction with identical
+   results (13 reconciled, manifest unchanged, 10,351 passed).
+
 ## Destination
 
 Consolidated post-WS-3 re-freeze (disposition §9): one preservation package including aggregate-strategy

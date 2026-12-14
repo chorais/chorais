@@ -1,0 +1,33 @@
+// FB-03 (WS3-B commission §10): participant-qualified reference under an ALL
+// join — one eligible participant's actual output value (C's echoed
+// identifier) consumed by a later stage. Every participant completes under
+// ALL; each remains individually addressable.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FB03Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FB03ParticipantQualifiedReference@1.0 {
+  stage Fan : tool > parallel {
+    tool delayed_echo(identifier: "A", delay: 0.6, provider_id: "probe@0.1.0")
+    tool delayed_echo(identifier: "B", delay: 0.2, provider_id: "probe@0.1.0")
+    tool delayed_echo(identifier: "C", delay: 0.4, provider_id: "probe@0.1.0")
+    goto Greet
+  }
+  stage Greet : tool {
+    tool greet(value: "${joins.Fan.participants.delayed_echo#2.delayed_echo#2.output_text}", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: FB03Suite@1.0
+  }
+}

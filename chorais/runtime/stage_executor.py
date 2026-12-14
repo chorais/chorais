@@ -10,6 +10,7 @@ from .executable_plan import ExecutableTransition, PredicateIR, StagePolicy, Too
 from .memory_adapter import MemoryAdapterProtocol
 from .memory_governance import DefaultMemoryGovernanceEnforcer, MemoryGovernanceEnforcerProtocol
 from .parallel_coordinator import (
+    JoinResult,
     Participant,
     ParticipantOutcome,
     ParallelCoordinator,
@@ -56,8 +57,8 @@ WS4_JOIN_EVIDENCE_KEY = "__ws4_join_evidence__"
 WS3A_MARKER_RE = re.compile(r"\$\{([^{}]*)\}|\{\{([^{}]*)\}\}")
 WS3A_BINDING_ROOTS = frozenset({"inputs", "stages", "joins", "memory", "error"})
 # Vocabulary-only roots: present in the AD-1 namespace but operationally
-# gated to WS3-B (joins) and WS3-D (memory). Resolution refuses them for now.
-WS3A_VOCABULARY_ONLY_ROOTS = frozenset({"joins", "memory"})
+# gated to WS3-D (memory). ``joins`` became operational under WS3-B.
+WS3A_VOCABULARY_ONLY_ROOTS = frozenset({"memory"})
 # B-G-1: reserved runtime keys are never author-accessible through
 # author-facing bindings, regardless of governance posture.
 WS3A_RESERVED_KEYS = frozenset(
@@ -68,8 +69,25 @@ WS3A_RESERVED_KEYS = frozenset(
         "__binding_error__",
         "__tool_call_count__",
         "__ws4_join_evidence__",
+        "__ws3b_join_results__",
     }
 )
+
+# WS3-B (commission AUTHORITY-CHORAIS-MVP-ER-01-WS3-B-JOIN-RESULT-BINDING-
+# REALISATION-01): completed parallel joins record their eligible result
+# population under this reserved accumulated-outputs key, keyed by authored
+# join identity. Eligibility derives exclusively from coordinator join
+# evidence (``merge_order`` / ``decision.winner``) — never from scanning
+# accumulated runtime outputs (B-2). The key is reserved: author-facing
+# bindings cannot address it; only the ``joins.`` root consumes it.
+WS3B_JOIN_RESULTS_KEY = "__ws3b_join_results__"
+# Author-facing ``joins.`` result categories (commission §3). The raw join
+# record itself is never exposed: no arbitrary runtime-state object becomes
+# author-visible merely because it is present internally.
+WS3B_JOIN_CATEGORIES = frozenset({"winner", "selected", "participants", "evidence"})
+# Plan-stage identity prefix produced by Chord lowering (RC-WS3A-1): authored
+# node identity ``X`` lowers to plan stage id ``stage_X``.
+WS3B_PLAN_STAGE_PREFIX = "stage_"
 
 
 class StageExecutor(Protocol):
@@ -728,6 +746,11 @@ class DefaultStageExecutor:
         deterministic = bool(config.get("deterministic"))
 
         participants: list[Participant] = []
+        # WS3-B: author-facing participant identity = the block's output key
+        # (bare target when unique, ``<target>#<index>`` otherwise) mapped
+        # from the internal coordinator participant key. Internal keys such
+        # as ``tool:<target>#<index>`` remain implementation details (B-3).
+        pid_by_participant_key: dict[str, str] = {}
         for index, row in enumerate(tool_rows):
             target = targets[index]
             output_key = target if target_counts[target] == 1 else f"{target}#{index}"
@@ -781,6 +804,7 @@ class DefaultStageExecutor:
                     work=work,
                 )
             )
+            pid_by_participant_key[f"tool:{target}#{index}"] = output_key
 
         # Participants fork at the parent's logical time, so their locally
         # numbered events begin one slot after the stage_start event; the
@@ -843,6 +867,21 @@ class DefaultStageExecutor:
         errors = [dict(error) for error in result.errors]
 
         state.stage_locals[WS4_JOIN_EVIDENCE_KEY] = dict(result.join_evidence)
+
+        # WS3-B (C-8b / B-2): record the eligible join-result population for
+        # the ``joins.`` root. Eligibility derives exclusively from the
+        # coordinator's join evidence — ``merge_order`` (participants whose
+        # outputs merged under the completed decision) and
+        # ``decision.winner`` — never from scanning accumulated outputs.
+        # Failed, refused, abandoned and post-join drained participants stay
+        # in evidence only and never become successful result values.
+        self._ws3b_record_join_results(
+            context,
+            state,
+            stage=stage,
+            result=result,
+            pid_by_participant_key=pid_by_participant_key,
+        )
         return StageResult(
             status="success" if result.status == "success" else "error",
             outputs=outputs,
@@ -850,6 +889,69 @@ class DefaultStageExecutor:
             errors=errors,
             events=merged_events,
         )
+
+    def _ws3b_record_join_results(
+        self,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        *,
+        stage: ExecutableStage,
+        result: JoinResult,
+        pid_by_participant_key: Mapping[str, str],
+    ) -> None:
+        """WS3-B (C-8b): record the eligible join-result population.
+
+        The record is keyed by the parallel stage's authored join identity
+        (plan prefix stripped per RC-WS3A-1) and stored under the reserved
+        key ``__ws3b_join_results__`` — author-facing bindings can only
+        reach it through the ``joins.`` root (B-G-1). Eligibility derives
+        exclusively from ``result.join_evidence``: ``merge_order`` lists the
+        participants whose outputs merged under the completed decision and
+        ``decision.winner`` names the winning participant where the strategy
+        defines one. Failed, refused, abandoned and post-join drained
+        participants remain evidence-only and never enter ``selected``.
+        """
+        join_id = stage.stage_id
+        if join_id.startswith(WS3B_PLAN_STAGE_PREFIX):
+            join_id = join_id[len(WS3B_PLAN_STAGE_PREFIX):]
+        evidence = result.join_evidence
+        merge_order = [
+            str(key) for key in (evidence.get("merge_order") or []) if isinstance(key, str)
+        ]
+        selected: dict[str, Any] = {}
+        eligible: list[str] = []
+        for record in result.records:
+            if record.key not in merge_order:
+                continue
+            pid = pid_by_participant_key.get(record.key)
+            if pid is None:
+                continue
+            eligible.append(pid)
+            outcome = record.outcome
+            outputs = (
+                dict(outcome.outputs)
+                if outcome is not None and isinstance(outcome.outputs, Mapping)
+                else {}
+            )
+            selected[pid] = canonical_payload(outputs)
+        winner_pid = (
+            pid_by_participant_key.get(result.winner) if result.winner is not None else None
+        )
+        join_record: dict[str, Any] = {
+            "join_id": join_id,
+            "plan_stage_id": stage.stage_id,
+            "strategy": result.strategy,
+            "decision_kind": result.decision_kind,
+            "stage_status": result.status,
+            "winner_pid": winner_pid,
+            "eligible_participants": eligible,
+            "selected": selected,
+            "evidence": canonical_payload(dict(evidence)),
+        }
+        existing = state.accumulated_outputs.get(WS3B_JOIN_RESULTS_KEY)
+        records: dict[str, Any] = dict(existing) if isinstance(existing, Mapping) else {}
+        records[join_id] = join_record
+        state.accumulated_outputs[WS3B_JOIN_RESULTS_KEY] = records
 
     def _parallel_tool_work(
         self,
@@ -1867,7 +1969,7 @@ class DefaultStageExecutor:
         whole = WS3A_MARKER_RE.fullmatch(value)
         if whole is not None:
             reference = self._ws3a_marker_reference(whole)
-            resolved, error = self._ws3a_resolve_reference(
+            resolved, error, provenance = self._ws3a_resolve_reference(
                 reference,
                 context=context,
                 state=state,
@@ -1884,6 +1986,7 @@ class DefaultStageExecutor:
                 state, events, stage_id,
                 reference=reference, resolved=resolved,
                 invocation_index=invocation_index,
+                extra=provenance,
             )
             return resolved, None
         matches = list(WS3A_MARKER_RE.finditer(value))
@@ -1892,7 +1995,7 @@ class DefaultStageExecutor:
         substitutions: list[tuple[str, str]] = []
         for match in matches:
             reference = self._ws3a_marker_reference(match)
-            resolved, error = self._ws3a_resolve_reference(
+            resolved, error, provenance = self._ws3a_resolve_reference(
                 reference,
                 context=context,
                 state=state,
@@ -1909,6 +2012,7 @@ class DefaultStageExecutor:
                 state, events, stage_id,
                 reference=reference, resolved=resolved,
                 invocation_index=invocation_index,
+                extra=provenance,
             )
             substitutions.append((match.group(0), str(resolved)))
         rendered = value
@@ -1931,8 +2035,15 @@ class DefaultStageExecutor:
         state: RuntimeState,
         stage_id: str,
         invocation_index: int,
-    ) -> tuple[Any, CanonicalError | None]:
-        """Resolve one qualified reference through the AD-1 root vocabulary."""
+    ) -> tuple[Any, CanonicalError | None, dict[str, Any]]:
+        """Resolve one qualified reference through the AD-1 root vocabulary.
+
+        Returns ``(value, error, provenance)``. ``provenance`` carries
+        additive binding-provenance metadata (WS3-B condition C-3): identity
+        mappings, join identity/strategy/participant selection status. It is
+        empty for references with no additional attribution beyond the
+        reference itself.
+        """
         base_metadata: dict[str, Any] = {
             "reference": reference,
             "stage_id": stage_id,
@@ -1944,7 +2055,7 @@ class DefaultStageExecutor:
                 message="Authored reference marker carries an empty reference path",
                 origin="stage_executor",
                 metadata={**base_metadata, "root": "", "governance_outcome": "not_applicable"},
-            )
+            ), {}
         segments = reference.split(".")
         root = segments[0]
         base_metadata["root"] = root
@@ -1957,7 +2068,7 @@ class DefaultStageExecutor:
                 ),
                 origin="stage_executor",
                 metadata={**base_metadata, "governance_outcome": "not_applicable"},
-            )
+            ), {}
         # MVP-GOV1-01 / B-G-1: reserved runtime keys are never author-accessible
         # through author-facing bindings, before any governance or lookup.
         for segment in segments:
@@ -1974,7 +2085,7 @@ class DefaultStageExecutor:
                         "reserved_key": segment,
                         "governance_outcome": "reserved_key_refused",
                     },
-                )
+                ), {}
         governance_error = self._ws3a_check_root_governance(root, context)
         if governance_error is not None:
             return None, canonical_error(
@@ -1982,7 +2093,7 @@ class DefaultStageExecutor:
                 message=str(governance_error["message"]),
                 origin=str(governance_error["origin"]),
                 metadata={**base_metadata, **dict(governance_error.get("metadata", {}))},
-            )
+            ), {}
         governance_outcome = "allowed"
 
         # WS3-C boundary: interpolation filters (`${name:fmt}`) are declared
@@ -1997,7 +2108,7 @@ class DefaultStageExecutor:
                 ),
                 origin="stage_executor",
                 metadata={**base_metadata, "governance_outcome": governance_outcome},
-            )
+            ), {}
 
         def unresolved(reason: str) -> CanonicalError:
             return canonical_error(
@@ -2010,34 +2121,279 @@ class DefaultStageExecutor:
         if root == "inputs":
             value = self._lookup_path(context.initial_payload, ".".join(segments[1:]))
             if value is None:
-                return None, unresolved("no such input value is available")
-            return value, None
+                return None, unresolved("no such input value is available"), {}
+            return value, None, {}
         if root == "stages":
             if len(segments) < 2:
-                return None, unresolved("the stages root requires a stage identifier")
+                return None, unresolved("the stages root requires a stage identifier"), {}
             stage_ref = segments[1]
-            outputs = state.accumulated_outputs.get(stage_ref)
+            outputs, identity_provenance = self._ws3b_resolve_stage_outputs(state, stage_ref)
             if outputs is None:
-                return None, unresolved(f"stage {stage_ref!r} has no recorded output")
+                return None, unresolved(
+                    f"stage {stage_ref!r} has no recorded output; authored stage "
+                    f"identities map to plan identifiers of the form "
+                    f"'{WS3B_PLAN_STAGE_PREFIX}<authored_id>'"
+                ), {}
             value = self._lookup_path(outputs, ".".join(segments[2:]))
             if value is None:
-                return None, unresolved(f"stage {stage_ref!r} output has no such field")
-            return value, None
+                return None, unresolved(f"stage {stage_ref!r} output has no such field"), {}
+            return value, None, identity_provenance
         if root == "error":
             last_error = state.accumulated_outputs.get("__last_error__")
             if last_error is None:
-                return None, unresolved("no attributable error is available in this execution")
+                return None, unresolved("no attributable error is available in this execution"), {}
             value = self._lookup_path(last_error, ".".join(segments[1:]))
             if value is None:
-                return None, unresolved("the attributable error has no such field")
-            return value, None
+                return None, unresolved("the attributable error has no such field"), {}
+            return value, None, {}
+        if root == "joins":
+            return self._ws3b_resolve_join_reference(
+                reference,
+                segments=segments,
+                state=state,
+                base_metadata=base_metadata,
+            )
         if root in WS3A_VOCABULARY_ONLY_ROOTS:
-            gate = "WS3-B" if root == "joins" else "WS3-D"
+            gate = "WS3-D" if root == "memory" else "a separately commissioned workstream"
             return None, unresolved(
                 f"the {root!r} root is reserved in the AD-1 vocabulary and "
                 f"becomes operational under {gate}"
-            )
-        return None, unresolved("unsupported binding root")
+            ), {}
+        return None, unresolved("unsupported binding root"), {}
+
+    def _ws3b_resolve_stage_outputs(
+        self,
+        state: RuntimeState,
+        stage_ref: str,
+    ) -> tuple[Any, dict[str, Any]]:
+        """RC-WS3A-1 / condition C-1: authored stage identity mapping.
+
+        An exact accumulated-outputs key match is authoritative (no
+        substitution — the author addressed the runtime result identity
+        directly). Otherwise an authored node identity ``X`` maps to the
+        plan identifier ``stage_X`` produced by Chord lowering. The mapping
+        is recorded in binding provenance; an unmappable identity fails
+        loudly upstream (no silent fallback to arbitrary plan ids).
+        """
+        outputs = state.accumulated_outputs.get(stage_ref)
+        if outputs is not None:
+            return outputs, {}
+        if stage_ref.startswith(WS3B_PLAN_STAGE_PREFIX):
+            return None, {}
+        plan_stage_id = f"{WS3B_PLAN_STAGE_PREFIX}{stage_ref}"
+        mapped = state.accumulated_outputs.get(plan_stage_id)
+        if mapped is None:
+            return None, {}
+        return mapped, {
+            "identity_source": "authored_stage_mapping",
+            "authored_stage_ref": stage_ref,
+            "plan_stage_id": plan_stage_id,
+        }
+
+    def _ws3b_resolve_join_reference(
+        self,
+        reference: str,
+        *,
+        segments: list[str],
+        state: RuntimeState,
+        base_metadata: dict[str, Any],
+    ) -> tuple[Any, CanonicalError | None, dict[str, Any]]:
+        """WS3-B / C-8b: the ``joins.`` root over evidence-derived records.
+
+        Supported paths (commission §3):
+
+        - ``joins.<join_id>.winner`` — winning eligible participant's
+          author-facing identity (where the join decision defines one).
+        - ``joins.<join_id>.selected`` — mapping of eligible participant
+          identity to that participant's result outputs.
+        - ``joins.<join_id>.participants[.<pid>[.<field>]]`` — eligible
+          participant-qualified results.
+        - ``joins.<join_id>.evidence[.<field>...]`` — attributable join
+          decision metadata, subject to root governance.
+
+        Eligibility comes exclusively from the recorded join evidence; the
+        raw record is never exposed as a category value.
+        """
+        if len(segments) < 2:
+            return None, canonical_error(
+                code="binding.reference.unresolved_path",
+                message=(
+                    f"Reference {reference!r} requires a join identifier; the "
+                    "joins root addresses completed parallel joins by their "
+                    "authored stage identity"
+                ),
+                origin="stage_executor",
+                metadata={**base_metadata, "governance_outcome": "allowed"},
+            ), {}
+        join_ref = segments[1]
+        record, join_provenance = self._ws3b_join_record(state, join_ref)
+        if record is not None:
+            join_provenance = {
+                **join_provenance,
+                "producing_stage": record["plan_stage_id"],
+                "join_id": record["join_id"],
+            }
+        if record is None:
+            return None, canonical_error(
+                code="binding.reference.unknown_join",
+                message=(
+                    f"Reference {reference!r} addresses no completed join "
+                    f"{join_ref!r}; a joins reference is available only after "
+                    "its parallel stage completes, and is addressed by the "
+                    "parallel stage's authored identity"
+                ),
+                origin="stage_executor",
+                metadata={
+                    **base_metadata,
+                    "join_ref": join_ref,
+                    "governance_outcome": "allowed",
+                },
+            ), {}
+        if len(segments) < 3:
+            return None, canonical_error(
+                code="binding.reference.unresolved_path",
+                message=(
+                    f"Reference {reference!r} requires a result category; "
+                    "supported categories: " + ", ".join(sorted(WS3B_JOIN_CATEGORIES))
+                ),
+                origin="stage_executor",
+                metadata={
+                    **base_metadata,
+                    "join_id": record["join_id"],
+                    "governance_outcome": "allowed",
+                },
+            ), {**join_provenance, "join_id": record["join_id"]}
+        category = segments[2]
+        category_provenance: dict[str, Any] = {
+            **join_provenance,
+            "join_id": record["join_id"],
+            "join_strategy": record["strategy"],
+            "category": category,
+        }
+        if category == "winner":
+            winner_pid = record.get("winner_pid")
+            if winner_pid is None:
+                return None, canonical_error(
+                    code="binding.reference.unresolved_path",
+                    message=(
+                        f"Reference {reference!r} could not be resolved: the "
+                        f"{record['strategy']!r} join recorded no winning "
+                        "participant"
+                    ),
+                    origin="stage_executor",
+                    metadata={
+                        **base_metadata,
+                        **category_provenance,
+                        "governance_outcome": "allowed",
+                    },
+                ), category_provenance
+            category_provenance["participant"] = winner_pid
+            category_provenance["selection_status"] = "winner"
+            return winner_pid, None, category_provenance
+        if category in ("selected", "participants"):
+            participants = record["selected"]
+            remaining = ".".join(segments[3:])
+            if remaining:
+                pid = segments[3]
+                if pid not in participants:
+                    eligible = ", ".join(sorted(participants)) or "none"
+                    return None, canonical_error(
+                        code="binding.reference.unknown_participant",
+                        message=(
+                            f"Reference {reference!r} addresses participant "
+                            f"{pid!r} which is not eligible under the completed "
+                            f"{record['strategy']!r} join; eligible participants: "
+                            f"{eligible}"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            **base_metadata,
+                            **category_provenance,
+                            "participant": pid,
+                            "eligible_participants": sorted(participants),
+                            "governance_outcome": "allowed",
+                        },
+                    ), category_provenance
+                category_provenance["participant"] = pid
+                category_provenance["selection_status"] = "eligible"
+                value = self._lookup_path(participants[pid], ".".join(segments[4:]))
+                if value is None:
+                    return None, canonical_error(
+                        code="binding.reference.unresolved_path",
+                        message=(
+                            f"Reference {reference!r} could not be resolved: "
+                            f"participant {pid!r} result has no such field"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            **base_metadata,
+                            **category_provenance,
+                            "governance_outcome": "allowed",
+                        },
+                    ), category_provenance
+                return value, None, category_provenance
+            return participants, None, category_provenance
+        if category == "evidence":
+            value = self._lookup_path(record["evidence"], ".".join(segments[3:]))
+            if value is None:
+                return None, canonical_error(
+                    code="binding.reference.unresolved_path",
+                    message=(
+                        f"Reference {reference!r} could not be resolved: the "
+                        "join evidence has no such field"
+                    ),
+                    origin="stage_executor",
+                    metadata={
+                        **base_metadata,
+                        **category_provenance,
+                        "governance_outcome": "allowed",
+                    },
+                ), category_provenance
+            category_provenance["selection_status"] = "evidence"
+            return value, None, category_provenance
+        return None, canonical_error(
+            code="binding.reference.unresolved_path",
+            message=(
+                f"Reference {reference!r} names unsupported joins category "
+                f"{category!r}; supported categories: "
+                + ", ".join(sorted(WS3B_JOIN_CATEGORIES))
+            ),
+            origin="stage_executor",
+            metadata={
+                **base_metadata,
+                "join_id": record["join_id"],
+                "governance_outcome": "allowed",
+            },
+        ), {**join_provenance, "join_id": record["join_id"]}
+
+    def _ws3b_join_record(
+        self,
+        state: RuntimeState,
+        join_ref: str,
+    ) -> tuple[Mapping[str, Any] | None, dict[str, Any]]:
+        """Locate a completed join record by authored or plan identity.
+
+        Mirrors the ``stages.`` identity posture (RC-WS3A-1): exact record
+        key is authoritative; otherwise an authored identity ``X`` maps to
+        the parallel stage's plan identifier ``stage_X`` whose recorded join
+        id is ``X``. No silent fallback to arbitrary plan ids.
+        """
+        records = state.accumulated_outputs.get(WS3B_JOIN_RESULTS_KEY)
+        if not isinstance(records, Mapping):
+            return None, {}
+        record = records.get(join_ref)
+        if isinstance(record, Mapping):
+            return record, {}
+        if join_ref.startswith(WS3B_PLAN_STAGE_PREFIX):
+            authored = join_ref[len(WS3B_PLAN_STAGE_PREFIX):]
+            mapped = records.get(authored)
+            if isinstance(mapped, Mapping):
+                return mapped, {
+                    "identity_source": "authored_join_mapping",
+                    "authored_join_ref": join_ref,
+                    "join_id": authored,
+                }
+        return None, {}
 
     def _ws3a_check_root_governance(
         self,
@@ -2099,22 +2455,29 @@ class DefaultStageExecutor:
         reference: str,
         resolved: Any,
         invocation_index: int,
+        extra: Mapping[str, Any] | None = None,
     ) -> None:
         root = reference.split(".", 1)[0]
+        metadata: dict[str, Any] = {
+            "reference": reference,
+            "root": root,
+            "resolved_type": type(resolved).__name__,
+            "invocation_index": invocation_index,
+            "origin": "authored_marker",
+            "governance_outcome": "allowed",
+        }
+        # WS3-B condition C-3: additive provenance (identity mappings, join
+        # identity/strategy/participant selection status) merges into the
+        # existing binding_resolved event — no trace-vocabulary change.
+        if extra:
+            metadata.update(dict(extra))
         self._emit_event(
             state,
             events,
             event_kind="binding_resolved",
             source="stage_executor",
             stage_id=stage_id,
-            metadata={
-                "reference": reference,
-                "root": root,
-                "resolved_type": type(resolved).__name__,
-                "invocation_index": invocation_index,
-                "origin": "authored_marker",
-                "governance_outcome": "allowed",
-            },
+            metadata=metadata,
         )
 
     def _ws3a_emit_refusal(

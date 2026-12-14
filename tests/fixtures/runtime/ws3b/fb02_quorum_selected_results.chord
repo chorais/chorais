@@ -1,0 +1,37 @@
+// FB-02 (WS3-B commission §10): QUORUM(2) selected results — both quorum
+// members (B=0.2s, C=0.4s) are eligible and consumable through the ratified
+// Level-I bare-identity participant form (<target>#<index>); the late
+// participant A stays evidence-only.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FB02Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FB02QuorumSelectedResults@1.0 {
+  stage Fan : tool > parallel strategy quorum_2 {
+    tool delayed_echo(identifier: "A", delay: 0.6, provider_id: "probe@0.1.0")
+    tool delayed_echo(identifier: "B", delay: 0.2, provider_id: "probe@0.1.0")
+    tool delayed_echo(identifier: "C", delay: 0.4, provider_id: "probe@0.1.0")
+    goto GreetB
+  }
+  stage GreetB : tool {
+    tool greet(value: "${joins.Fan.participants.delayed_echo#1.delayed_echo#1.output_text}", provider_id: "probe@0.1.0")
+    goto GreetC
+  }
+  stage GreetC : tool {
+    tool greet(value: "${joins.Fan.participants.delayed_echo#2.delayed_echo#2.output_text}", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: FB02Suite@1.0
+  }
+}
