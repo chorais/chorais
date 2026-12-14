@@ -412,3 +412,19 @@ End of addendum.
 **Unchanged by this addendum:** R-01..R-10, R-14..R-19 keep their recorded statuses, including RC-I11-1 and RC-P4-1 → ECOS-J, C-7b and RC-FCP-1B → FCQR Stream G, and the aggregate-body (R-16) and Level-S (R-17) boundaries reaffirmed by disposition §§3.4 and 6.3 (single resolver; existing WS-4 coordinator authoritative; parallel participants → join result → subsequent tool stage; `__ws3b_join_results__` remains a reserved internal key). WS3-B acceptance evidence (Executor-reported, accepted §2): C8B-01..12 12/12; SP-B1..B5 5/5; FB-AC-01..10 passing; sanity 118/118; full unit regression 10,351 passed / 12 skipped / 0 failed; XM8 13 individually attributed discrepancies, all reconciled.
 
 End of addendum.
+
+---
+
+## Register addendum — ECOS-J documentation concern (additive, 2026-12-14)
+
+**Authority instrument:** AUTHORITY-CHORAIS-MVP-ER-01-ECOS-J-DOCUMENTATION-FUTURE-CONCERN-01 (+ ADDENDUM DOC-MATRIX-01), recorded verbatim at `.fugue/history/CHORAIS-MVP-ER/programme-history/`. This addendum is additive recording only; the R-01..R-20 rows above and all prior addenda are preserved unchanged. The same addendum is recorded on the state copy at `.fugue/state/CHORAIS-MVP-ER/MVP-RESIDUAL-CONCERNS-REGISTER-01.md`.
+
+| Entry | Recording |
+|---|---|
+| R-20 · ECOS-J-DEVELOPER-DOCUMENTATION-01 | **ESSENTIAL · OPEN · DEFERRED TO ECOS-J COMMISSIONING · owner ECOS-J, Plugin Formalisation** — Chord and Chorais Developer Documentation, Examples, Tutorials and Walkthroughs. Recorded **by reference** to the authoritative Fugue entry `.fugue/future/ecos/FUTURE-DOC-ECOS-J-DEVELOPER-DOCUMENTATION-01.md`; this register references but does not supersede it (parent instrument §12). Reconsideration trigger: ECOS-J commissioning, any MVP workstream acceptance materially changing developer-facing capabilities (DOC-MATRIX-01 §15), or earlier Authority direction. Documentation acceptance requirements: DOC-01..DOC-14 and DM-AC-01..16 |
+
+**Deliverables supporting the concern (planning corpus only):** documentation instruction/planning corpus D1–D10 and three additive designator matrices `docs/examples-matrix.md` / `docs/walkthrough-matrix.md` / `docs/tutorials-matrix.md` — 50 designators, 43 READY-FOR-GENERATION / 7 EVIDENCE-PENDING. The matrices are catalogues and generation instructions for a **future docs-examples skill that does not exist**; no documentation production, no skill implementation and no ECOS-J opening are authorised or claimed.
+
+**Commission §11 cross-programme deferred-concern reconciliation performed** (D8): 17 deferred MVP concerns reconciled against `.fugue/future/` — 9 mismatches flagged to the Authority for disposition (including RC-I11-1/RC-P4-1 routed to ECOS-J but recorded nowhere in `.fugue/future/`; R-16 successor locus; R-18 owner; RC-FCP-1B FCQR row). **No concern is closed, reopened, reassigned or re-prioritised by this addendum**; Fugue's authoritative future-concern process retains exclusive authority over those acts, and RC-I11-1/RC-P4-1 retain their plugin-formalisation routing (complementary to this documentation concern, not merged).
+
+End of addendum.
