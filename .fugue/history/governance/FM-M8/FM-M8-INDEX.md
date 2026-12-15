@@ -59,3 +59,21 @@ See FM-D12 §3: R-1 ratify/amend/reject the directive · R-2 confirm FM-M6-CANDI
 **Adoption:** FORWARD-ONLY (R-6). Existing records, session logs, holds, and open-tranche statuses unchanged.
 
 **Standing governance unchanged:** all thirteen standing pauses IN FORCE · R-17-4 and R-17-6 BINDING · CHORAIS-MVP-ER-01 OPEN AND ACTIVE · ECOS-F:17 OPEN AND ACTIVE · WS-5 NOT OPENED · no remote push (either repository).
+
+## Implementation Status
+
+**Status (additive, 2026-12-15):** FM-M8 governance implementation EXECUTED under formally issued AUTHORITY-FUGUE-FM-M8-GOVERNANCE-IMPLEMENTATION-01 (issued by AUTHORITY-FUGUE-FM-M8-GOVERNANCE-IMPLEMENTATION-ISSUE-01). **Acceptance is Authority-reserved — not self-certified.**
+
+**Executed surfaces (Option A existing-skill amendment, both repositories, byte-identical text):**
+
+- `fugue-governance/SKILL.md` v1.7→v1.8 — §8 subsection "Project Working Artefact Lifecycle (FM-M8)": recognition within existing record classes (no new class, no archive location); amended O-1 verbatim; transition authority discipline; ten-stage Work-State Preservation Pattern.
+- `fugue-governance/work-model.md` v1.2→v1.3 — "Tranche Session Log (FM-M8)": narrative-only scope, path+locator citation, governed evidence placement, mid-tranche establishment (disclose, never backfill), Working-State primacy.
+- `fugue-tranche-open/SKILL.md` v1.9→v1.10 — "Project working artefact alignment (FM-M8)": artefact existence never commissioning or implementation authority.
+- `fugue-reconcile/SKILL.md` v1.3→v1.4 — "Work-State Preservation and Retirement Gates (FM-M8)": preservation-verified, Authority-authorised retirement only; additive reference mappings; owner-gated transfer.
+- `.fugue/work/README.md` (Chorais-only) — FM-M8 governance cross-reference; PWA-1..PWA-8 unchanged; no Fugue counterpart (documented).
+
+**Equivalence:** all four shared skill files byte-identical across Chorais (`.agents/skills/`) and Fugue (`agents/`) pre- and post-change (`cmp`); O-1 mechanically verified verbatim against RAT-D2. Commits: Chorais `f2fefa6c`, Fugue `dd847f7` (local only; no push, publication or tagging). `.fugue/fugue-config.yaml` digest unchanged (`469ea00b…`).
+
+**Evidence package:** `IMPL-D1-8-IMPLEMENTATION-EVIDENCE-01.md` — SD-D1..D8 + FM8-I01..I16 + FM8-SD-01..SD-14, all PASS, returned for Authority acceptance.
+
+**Adoption:** FORWARD-ONLY (R-6 unchanged). Standing governance unchanged: thirteen pauses IN FORCE · R-17-4/R-17-6 BINDING · CHORAIS-MVP-ER-01 and ECOS-F:17 OPEN AND ACTIVE · WS-5 NOT OPENED.
