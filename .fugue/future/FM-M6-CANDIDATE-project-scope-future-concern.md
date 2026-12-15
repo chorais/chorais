@@ -261,3 +261,26 @@ Do not pursue.
 ---
 
 End of FM-M6-CANDIDATE — Future Concern. STATUS = FUTURE CONCERN (recorded; do not pursue)
+
+---
+
+## ADDENDUM 01 — Design-Input Linkage to D-ACT-1 and WR Evidence (additive, 2026-12-15)
+
+**Authority basis:** AUTHORITY-CHORAIS-MVP-ER-01-FUGUE-D-ACT-4-WORK-STATE-GOVERNANCE-CLARIFICATION-01 §3 and §7 ("FM-M6 SHALL consume the D-ACT-1 execution evidence and WR-D1..D12 assessment as design inputs"; "Link FM-M6 to the completed D-ACT-1 evidence"). Additive note only; the concern's status (FUTURE CONCERN, recorded; do not pursue) is unchanged and FM-M6 remains unimplemented.
+
+**Design inputs consumed by reference (not copied):**
+
+- D-ACT-1 execution evidence: DACT1-D1..D12 in `.fugue/work/AUTHORITY-CHORAIS-MVP-ER-01-FUGUE-D-ACT-1-HISTORICAL-PRESERVATION-01/` — including the locked source-population manifest, historical-destination authority assessment, preservation execution record, source-to-history reference mapping, retirement eligibility register, and post-execution work inventory.
+- WR assessment: WR-D1..D12 in `.fugue/work/AUTHORITY-CHORAIS-MVP-ER-01-FUGUE-WORK-STATE-RECONCILIATION-01/` — including the W-A..W-I classification model, artefact inventory and digest manifest, ownership matrix, reference-integrity report, and consolidated authority decision register.
+- D-ACT-2 assessment deliverables D2-D1..D6 (cross-programme ownership and owner-gated transfer).
+- D-ACT-3 retirement verification record (bounded retirement precedent).
+
+**Future-formalisation scope per D-ACT-4 §3:** working-artefact lifecycle; programme and tranche ownership; promotion into authoritative history; historical preservation; reference migration; working-copy retirement; cross-programme transfer; retention and reproducibility; archive protection; authority and approval requirements.
+
+**Interim governance (binding until FM-M6 is separately accepted):** the eight D-ACT-4 §4 interim rules apply — `.fugue/work/` remains the working surface, `.fugue/state/` remains authoritative for active state, `.fugue/history/` remains the historical surface; promotion, retirement and cross-programme transfer each require explicit applicable Authority; ADR/FCQR/XM8 specialised lifecycles retained; no accepted evidence silently discarded, rewritten or made untraceable. D-ACT-1 (Preserve → Verify → Map → Assess Retirement → Retire Only When Eligible) is recognised as a bounded precedent, not standing permission.
+
+PWA-6/CR-05 remains the governing mechanism for individual work-state dispositions until an accepted Fugue lifecycle supersedes or supplements it.
+
+---
+
+End of FM-M6-CANDIDATE — Future Concern. STATUS = FUTURE CONCERN (recorded; do not pursue; unimplemented; design inputs linked 2026-12-15 per D-ACT-4)
