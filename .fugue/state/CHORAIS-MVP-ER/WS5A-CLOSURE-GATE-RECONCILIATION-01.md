@@ -63,3 +63,17 @@ Manifest at the re-frozen baseline `761abb80…`; membership 398; zero unexplain
 The Executor awaits the Authority's formal issue of the closure determination (with the §2 reconciliation points incorporated at issue) and the separate determinations on T10 acceptance and WS5-A closure with the carried concerns of draft §6.
 
 End of WS5A-CLOSURE-GATE-RECONCILIATION-01.
+
+---
+
+## 6. Additive addendum — closure confirmed (2026-12-15)
+
+AUTHORITY-CHORAIS-MVP-ER-01-WS5A-FINAL-CLOSURE-CONFIRMATION-01 has been ISSUED and recorded verbatim at `.fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS5A-FINAL-CLOSURE-CONFIRMATION-01.md`.
+
+- **CL-A09 DISCHARGED**: instrument §2 — "The Authority ACCEPTS T10 AS PASS ... T10: SATISFIED."
+- **CLOSURE GATES 12/12 SATISFIED** (instrument §3): "CL-A01..CL-A12 are now satisfied ... The previously outstanding CL-A09 is discharged through the T10 determination above."
+- **WS5-A: ACCEPTED AND CLOSED WITH CARRIED CONCERNS** (instrument §8); realisation **R4 RUNTIME-REALISED**, no R5 determination made (§4); carried concerns preserved per §5; documentation accepted per §6 with DOC-WT-006 and DOC-TUT-009 EVIDENCE-PENDING; PA-04 qualification preserved.
+- **Cessation**: no further implementation authority remains active under WS5-A (instrument §8/§9); the accepted single-persona execution contract is a mandatory foundation for WS5-B; WS5-B and WS-6 remain NOT OPENED.
+- This addendum is additive; §1–§5 above are preserved unmodified as the returned pre-confirmation state.
+
+End of additive addendum §6, WS5A-CLOSURE-GATE-RECONCILIATION-01.

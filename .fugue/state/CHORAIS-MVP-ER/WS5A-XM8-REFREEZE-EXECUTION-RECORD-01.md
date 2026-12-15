@@ -119,3 +119,17 @@ Thirteen standing pauses remain in force (with the one narrow persona-dispatch c
 The Executor awaits separate Authority determination on: (a) T10 acceptance, (b) WS5-A closure with the carried concerns of §9.2, and (c) WS5-B commissioning.
 
 End of WS5A-XM8-REFREEZE-EXECUTION-RECORD-01.
+
+---
+
+## 12. Additive addendum — T10 ACCEPTED, WS5-A CLOSED (2026-12-15)
+
+AUTHORITY-CHORAIS-MVP-ER-01-WS5A-FINAL-CLOSURE-CONFIRMATION-01 has been ISSUED and recorded verbatim at `.fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS5A-FINAL-CLOSURE-CONFIRMATION-01.md`.
+
+- **Item (a) RESOLVED**: §11's T10 acceptance request — the Authority "ACCEPTS T10 AS PASS" (instrument §2); T10 is recorded AS PASS.
+- **Item (b) RESOLVED**: WS5-A closure — "WS5-A: ACCEPTED AND CLOSED WITH CARRIED CONCERNS" (instrument §8); closure gates CL-A01..CL-A12 12/12 satisfied (§3); realisation R4 RUNTIME-REALISED (§4); the §9.2 carried concerns are preserved per instrument §5 (RC-WS5A-P-1..4; RC-WS5A-TOOL-BINDING-01 as R-27; R-17 OPEN with Level-S work assigned to WS5-B; C-7b OPEN; PA-04 qualification recorded; DOC-WT-006/DOC-TUT-009 EVIDENCE-PENDING).
+- **Preservation reverified read-only immediately pre-recording**: manifest `761abb8090bcfed734571e0f330ea66ea13defb49c42d8e336e8fad973720eab` MATCH; `persona_executor.py` `f0588c91…` MATCH; all three re-pinned digests (`81ea7c10…`, `d9390b09…`, `1280925b…`) MATCH; membership 398.
+- **Item (c) UNCHANGED**: WS5-B commissioning remains with the Authority; WS5-B and WS-6 remain NOT OPENED. No further implementation authority is active under WS5-A.
+- This addendum is additive; §1–§11 above are preserved unmodified.
+
+End of additive addendum §12, WS5A-XM8-REFREEZE-EXECUTION-RECORD-01.
