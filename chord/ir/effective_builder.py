@@ -3388,6 +3388,15 @@ class EffectiveIRBuilder:
         are name-only; exactly one authored persona must match. Zero or
         multiple matches, and reserved-key collisions, fail loudly at lowering.
 
+        Phase P2 (WS5-A2/PA-03, supplementary commission §5): the carriage map
+        additionally carries the authored ``PersonaIR.cognition`` and
+        ``PersonaIR.config`` maps verbatim (deep-copied ``ValueIR`` trees), so
+        authored cognition configuration — including the accepted
+        ``io_schema`` response-schema channel — reaches the runtime dispatch
+        boundary instead of being dropped at lowering. The runtime bridge
+        consumes only accepted top-level keys (provider/model/temperature are
+        not authorable), so carriage is behaviour-neutral for execution.
+
         ``stage.parallel_actions`` rows are deliberately untouched (PA-21):
         parallel persona participation is WS5-B scope and unsupported parallel
         persona rows must continue to fail explicitly at the runtime boundary.
@@ -3431,6 +3440,14 @@ class EffectiveIRBuilder:
             entries={
                 "name": StringIR(value=persona.name),
                 "version": StringIR(value=persona.version),
+                "cognition": MapIR(
+                    entries=copy.deepcopy(persona.cognition),
+                    provenance="derived",
+                ),
+                "config": MapIR(
+                    entries=copy.deepcopy(persona.config),
+                    provenance="derived",
+                ),
             },
             provenance="derived",
         )

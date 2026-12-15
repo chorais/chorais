@@ -16,13 +16,17 @@ class construction contract.
 
 from __future__ import annotations
 
+import json
+import textwrap
 import unittest
+from collections.abc import Mapping
 
 from chord.bootstrap.chord_to_scena import chord_to_scena
 from chord.ir.effective_builder import WS5A_AUTHORED_PERSONA_ARGUMENT_KEY
+from chord.ir.types import PersonaIR
 from chorais.providers.mock_provider import MockProviderAdapter
 from chorais.providers.registry import ProviderRegistry
-from chorais.runtime.executable_plan import ExecutablePlanBuilder
+from chorais.runtime.executable_plan import ExecutablePlan, ExecutablePlanBuilder
 from chorais.runtime.persona_executor import PersonaExecutor
 from chorais.runtime.runtime_classes import (
     CapabilityProfile,
@@ -437,6 +441,438 @@ class TestWS5APersonaDispatchLoudFailures(unittest.TestCase):
                 provenance = event.get("metadata", {}).get("persona_provenance")
         assert provenance is not None
         self.assertEqual(provenance["status"], "failed")
+
+
+# ---------------------------------------------------------------------------
+# WS5-A Phase P2: authored cognition/config carriage (WS5-A2/PA-03) and
+# persona response materialisation (addendum WS5-A2-P Part B; supplementary
+# commission §6). Canonical-path scenarios declare the response schema
+# through the accepted ``persona > config { io_schema { ... } } }`` authoring
+# vocabulary — no new Chord syntax is introduced.
+# ---------------------------------------------------------------------------
+
+
+def _schema_persona_src(config_body: str) -> str:
+    """Canonical Chord source declaring persona cognition AND config blocks
+    (the closed enums merge them into one ``PersonaIR``) with an authored
+    ``io_schema`` response-schema declaration."""
+    return f"""
+persona > cognition Analyst@1.0.0 {{
+  description: "Deterministic conformance persona."
+  reasoning_modality: "analytical"
+}}
+
+persona > config Analyst@1.0.0 {{
+{textwrap.indent(config_body, "  ")}
+}}
+
+scena > Demo@1.0.0 {{
+  providers {{
+    mock-llm: {{
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }}
+  }}
+  stage Invoke : persona {{
+    Analyst(question: "hi")
+    goto End
+  }}
+  stage End {{
+  }}
+  run {{
+    chorus: PatternChorus@1.0.0
+  }}
+}}
+
+chorus > PatternChorus@1.0.0 {{}}
+"""
+
+
+def _canonical_plan_for(src: str, context: PersonaRuntimeContext) -> ExecutablePlan:
+    builder = ExecutablePlanBuilder(
+        governance_resolver=lambda _sid: {"stage_policies": {}},
+        tool_registry={},
+    )
+    return builder.build(chord_to_scena(src), context)
+
+
+class _SpyPersonaExecutor:
+    """Wraps the real PersonaExecutor and captures the PersonaIR the bridge
+    dispatches (PA-03 runtime-side carriage fidelity)."""
+
+    def __init__(self, inner: PersonaExecutor) -> None:
+        self._inner = inner
+        self.captured: list[PersonaIR] = []
+
+    @property
+    def compatibility_diagnostics(self) -> list:
+        return self._inner.compatibility_diagnostics
+
+    def execute(self, persona_ir: PersonaIR, arguments: dict, context: object) -> object:
+        self.captured.append(persona_ir)
+        return self._inner.execute(persona_ir, arguments, context)
+
+
+class TestWS5APersonaCarriageFidelity(unittest.TestCase):
+    """PA-03: authored cognition/config survive lowering into the dispatched
+    PersonaIR (carriage MapIR extended in Phase P2)."""
+
+    def test_lowering_carries_authored_cognition_and_config(self) -> None:
+        context = _persona_context({"default": "mock-llm"})
+        plan = _canonical_plan_for(_SRC, context)
+        stage = plan.stages_by_id[plan.entry_stage_id]
+        row = next(
+            invocation
+            for invocation in stage.config["invocations"]
+            if invocation["kind"] == "persona"
+        )
+        carriage = row["arguments"][WS5A_AUTHORED_PERSONA_ARGUMENT_KEY]
+        self.assertEqual(
+            set(carriage), {"name", "version", "cognition", "config"}
+        )
+        self.assertEqual(
+            carriage["cognition"],
+            {
+                "description": "Deterministic conformance persona.",
+                "reasoning_modality": "analytical",
+            },
+        )
+        self.assertEqual(carriage["config"], {})
+
+    def test_runtime_persona_ir_carries_authored_cognition_and_config(self) -> None:
+        schema_src = _schema_persona_src(
+            "io_schema {\n"
+            "  outputs {\n"
+            "    fields {\n"
+            '      summary: "string"\n'
+            "    }\n"
+            "  }\n"
+            "}"
+        )
+        context = _persona_context({"default": "mock-llm"})
+        plan = _canonical_plan_for(schema_src, context)
+        spy = _SpyPersonaExecutor(_make_executor({"mock-llm": '{"summary": "ok"}'}))
+        result, _ = _run(spy, plan, context)
+        self.assertEqual(result.status, "success")
+        self.assertEqual(len(spy.captured), 1)
+        persona_ir = spy.captured[0]
+        self.assertEqual(persona_ir.name, "Analyst")
+        self.assertEqual(persona_ir.version, "1.0.0")
+        self.assertEqual(
+            persona_ir.cognition,
+            {
+                "description": "Deterministic conformance persona.",
+                "reasoning_modality": "analytical",
+            },
+        )
+        io_schema = persona_ir.config.get("io_schema")
+        assert isinstance(io_schema, Mapping)
+        fields = io_schema["outputs"]["fields"]
+        self.assertEqual(fields, {"summary": "string"})
+
+
+class TestWS5APersonaResponseMaterialisation(unittest.TestCase):
+    """Persona response materialisation against the declared authored IO
+    schema (PM-01..PM-20 subset over canonical execution; the IOValidator is
+    the existing CIET machinery, never reimplemented bridge-side)."""
+
+    _FIELDS_SCHEMA = (
+        "io_schema {\n"
+        "  outputs {\n"
+        "    type: \"single\"\n"
+        "    metadata {\n"
+        '      contract: \"research-result\"\n'
+        "    }\n"
+        "    fields {\n"
+        '      summary: "string"\n'
+        '      score: "number"\n'
+        "      tags {\n"
+        '        type: "list"\n'
+        "        required: false\n"
+        "      }\n"
+        "    }\n"
+        "  }\n"
+        "}"
+    )
+
+    def _scenario(
+        self,
+        output: str,
+        config_body: str | None = None,
+        bindings: dict[str, str] | None = None,
+        schema_version: str | None = None,
+        allowlist: list[str] | None = None,
+    ) -> tuple[object, dict[str, object] | None, ExecutablePlan, _SpyPersonaExecutor]:
+        src = _schema_persona_src(
+            config_body if config_body is not None else self._FIELDS_SCHEMA
+        )
+        context = _persona_context(
+            bindings if bindings is not None else {"default": "mock-llm"},
+            schema_version=schema_version,
+            allowlist=allowlist,
+        )
+        plan = _canonical_plan_for(src, context)
+        spy = _SpyPersonaExecutor(_make_executor({"mock-llm": output}))
+        result, provenance = _run(spy, plan, context)
+        return result, provenance, plan, spy
+
+    def test_structured_envelope_success(self) -> None:
+        # PM-02/PM-07/PM-09/PM-10/PM-12/PM-16: a valid structured response is
+        # parsed, validated and materialised into the additive ``structured``
+        # envelope; persona-specific fields are preserved, common metadata is
+        # consistent, authored identity is preserved, JSON types round-trip.
+        output = json.dumps(
+            {"summary": "all good", "score": 0.75, "tags": ["a"], "extra": "kept"}
+        )
+        result, provenance, _, _ = self._scenario(output)
+        self.assertEqual(result.status, "success")
+        # PM-18 complement: the raw ``output`` stays the byte-identical text.
+        self.assertEqual(result.outputs["output"], output)
+        structured = result.outputs["structured"]
+        self.assertEqual(structured["persona"], {"name": "Analyst", "version": "1.0.0"})
+        self.assertEqual(structured["status"], "success")
+        self.assertEqual(
+            structured["content"],
+            {"summary": "all good", "score": 0.75, "tags": ["a"], "extra": "kept"},
+        )
+        self.assertIsInstance(structured["content"]["score"], float)
+        self.assertIsInstance(structured["content"]["tags"], list)
+        self.assertIsInstance(structured["content"]["extra"], str)
+        schema = structured["schema"]
+        self.assertEqual(schema["source"], "authored_persona_config_io_schema")
+        self.assertEqual(schema["declared_fields"], ["score", "summary", "tags"])
+        self.assertEqual(
+            schema["type_tokens"], {"summary": "string", "score": "number", "tags": "list"}
+        )
+        self.assertEqual(schema["payload_kind"], "single")
+        self.assertEqual(schema["metadata"], {"contract": "research-result"})
+        self.assertFalse(structured["trailing_prose"])
+        assert provenance is not None
+        self.assertEqual(provenance["materialisation"], "validated")
+        self.assertEqual(provenance["status"], "executed")
+
+    def test_invalid_json_fails_loud(self) -> None:
+        # PM-03: invalid JSON is an explicit parsing failure; no successful
+        # output is published.
+        result, provenance, _, _ = self._scenario("definitely not json at all")
+        self.assertEqual(result.status, "error")
+        self.assertFalse(result.outputs)
+        self.assertEqual(
+            _error_code(result), "runtime.stage.persona_output_parse_failed"
+        )
+        metadata = _error_metadata(result)
+        self.assertEqual(metadata.get("reason"), "invalid_json")
+        self.assertEqual(metadata.get("output_length"), len("definitely not json at all"))
+        self.assertNotIn("output", metadata)
+        assert provenance is not None
+        self.assertEqual(provenance["status"], "materialisation_failed")
+        self.assertEqual(provenance["materialisation"], "parse_failed")
+
+    def test_missing_required_field_fails_loud(self) -> None:
+        # PM-04: a declared required field absent from the response is an
+        # explicit validation failure (constraint_violation).
+        output = json.dumps({"score": 0.5})
+        result, provenance, _, _ = self._scenario(output)
+        self.assertEqual(result.status, "error")
+        self.assertEqual(
+            _error_code(result), "runtime.stage.persona_output_schema_failed"
+        )
+        metadata = _error_metadata(result)
+        self.assertEqual(metadata.get("reason"), "constraint_violation")
+        self.assertIn("summary", str(metadata.get("detail")))
+        assert provenance is not None
+        self.assertEqual(provenance["status"], "materialisation_failed")
+        self.assertEqual(provenance["materialisation"], "constraint_violation")
+
+    def test_wrong_field_type_fails_loud(self) -> None:
+        # PM-05: a declared-type mismatch is an explicit validation failure
+        # (schema_violation).
+        output = json.dumps({"summary": "ok", "score": "high"})
+        result, provenance, _, _ = self._scenario(output)
+        self.assertEqual(result.status, "error")
+        self.assertEqual(
+            _error_code(result), "runtime.stage.persona_output_schema_failed"
+        )
+        metadata = _error_metadata(result)
+        self.assertEqual(metadata.get("reason"), "schema_violation")
+        self.assertIn("score", str(metadata.get("detail")))
+        assert provenance is not None
+        self.assertEqual(provenance["status"], "materialisation_failed")
+        self.assertEqual(provenance["materialisation"], "schema_violation")
+
+    def test_optional_field_absent_accepted(self) -> None:
+        # PM-06: an authored ``required: false`` field may be absent; the
+        # declared field is still recorded in the envelope schema.
+        output = json.dumps({"summary": "ok", "score": 1})
+        result, provenance, _, _ = self._scenario(output)
+        self.assertEqual(result.status, "success")
+        structured = result.outputs["structured"]
+        self.assertNotIn("tags", structured["content"])
+        self.assertIn("tags", structured["schema"]["declared_fields"])
+        assert provenance is not None
+        self.assertEqual(provenance["materialisation"], "validated")
+
+    def test_two_personas_different_schemas_independent(self) -> None:
+        # PM-08: two persona definitions with different content schemas are
+        # supported independently through the same common materialisation
+        # boundary (separate single-persona executions; WS5-B not authorised).
+        researcher = self._scenario(
+            json.dumps({"summary": "findings", "score": 2}),
+        )
+        reviewer_schema = (
+            "io_schema {\n"
+            "  outputs {\n"
+            "    fields {\n"
+            '      assessment: "string"\n'
+            "      approved {\n"
+            '        type: "boolean"\n'
+            "      }\n"
+            "    }\n"
+            "  }\n"
+            "}"
+        )
+        reviewer = self._scenario(
+            json.dumps({"assessment": "fine", "approved": True}),
+            config_body=reviewer_schema,
+        )
+        self.assertEqual(researcher[0].status, "success")
+        self.assertEqual(reviewer[0].status, "success")
+        researcher_content = researcher[0].outputs["structured"]["content"]
+        reviewer_content = reviewer[0].outputs["structured"]["content"]
+        self.assertEqual(set(researcher_content), {"summary", "score"})
+        self.assertEqual(set(reviewer_content), {"assessment", "approved"})
+        self.assertEqual(
+            researcher[0].outputs["structured"]["schema"]["declared_fields"],
+            ["score", "summary", "tags"],
+        )
+        self.assertEqual(
+            reviewer[0].outputs["structured"]["schema"]["declared_fields"],
+            ["approved", "assessment"],
+        )
+
+    def test_list_element_constraint_is_declarative_only(self) -> None:
+        # ``list<X>`` maps to the IOValidator ``array`` type; the element
+        # constraint is recorded as a declarative-only note, never enforced at
+        # the materialisation boundary.
+        schema = (
+            "io_schema {\n"
+            "  outputs {\n"
+            "    fields {\n"
+            '      tags: "list<string>"\n'
+            "    }\n"
+            "  }\n"
+            "}"
+        )
+        result, provenance, _, _ = self._scenario(
+            json.dumps({"tags": ["a", "b"]}), config_body=schema
+        )
+        self.assertEqual(result.status, "success")
+        structured = result.outputs["structured"]
+        self.assertEqual(structured["schema"]["type_tokens"], {"tags": "list<string>"})
+        notes = structured["schema"]["notes"]
+        self.assertEqual(len(notes), 1)
+        self.assertIn("declarative-only", notes[0])
+        assert provenance is not None
+        self.assertEqual(provenance["materialisation"], "validated")
+
+    def test_unknown_type_token_fails_loud_when_present(self) -> None:
+        # Unknown tokens pass verbatim to the IOValidator, which raises its own
+        # loud SchemaViolation when the field is present.
+        schema = (
+            "io_schema {\n"
+            "  outputs {\n"
+            "    fields {\n"
+            '      mood: "vibes"\n'
+            "    }\n"
+            "  }\n"
+            "}"
+        )
+        result, provenance, _, _ = self._scenario(
+            json.dumps({"mood": "sunny"}), config_body=schema
+        )
+        self.assertEqual(result.status, "error")
+        self.assertEqual(
+            _error_code(result), "runtime.stage.persona_output_schema_failed"
+        )
+        metadata = _error_metadata(result)
+        self.assertEqual(metadata.get("reason"), "schema_violation")
+        self.assertIn("Unsupported schema type", str(metadata.get("detail")))
+        assert provenance is not None
+        self.assertEqual(provenance["materialisation"], "schema_violation")
+
+    def test_malformed_declared_schema_fails_before_execution(self) -> None:
+        # A malformed authored IO schema declaration fails loudly BEFORE any
+        # execution side effect (fail-closed); the provider is never invoked.
+        schema = (
+            "io_schema {\n"
+            "  outputs {\n"
+            "    fields {\n"
+            "      broken: 5\n"
+            "    }\n"
+            "  }\n"
+            "}"
+        )
+        result, provenance, _, spy = self._scenario(
+            json.dumps({"broken": "x"}), config_body=schema
+        )
+        self.assertEqual(result.status, "error")
+        self.assertEqual(
+            _error_code(result), "runtime.stage.authored_io_schema_invalid"
+        )
+        self.assertEqual(spy.captured, [])
+        assert provenance is None
+
+    def test_validation_decision_reproducible(self) -> None:
+        # PM-17: the same response against the same declared schema yields the
+        # same validation decision (deterministic materialisation).
+        output = json.dumps({"summary": "ok", "score": 0.5})
+        first, first_prov, _, _ = self._scenario(output)
+        second, second_prov, _, _ = self._scenario(output)
+        self.assertEqual(first.status, second.status)
+        self.assertEqual(first.status, "success")
+        self.assertEqual(
+            first.outputs["structured"], second.outputs["structured"]
+        )
+        assert first_prov is not None and second_prov is not None
+        self.assertEqual(
+            first_prov["materialisation"], second_prov["materialisation"]
+        )
+
+    def test_no_schema_outputs_unchanged(self) -> None:
+        # PM-18: without an authored io_schema the D2 opaque-text output shape
+        # is byte-identical (no ``structured`` key) and provenance records the
+        # opaque materialisation posture.
+        context = _persona_context({"default": "mock-llm"})
+        plan = _canonical_plan(context)
+        executor = _make_executor()
+        result, provenance = _run(executor, plan, context)
+        self.assertEqual(result.status, "success")
+        self.assertEqual(
+            set(result.outputs), {"output", "persona", "provider_metadata"}
+        )
+        assert provenance is not None
+        self.assertEqual(provenance["materialisation"], "opaque_text")
+
+    def test_governance_refusal_never_materialises(self) -> None:
+        # PM-13: a governance refusal happens before provider execution and
+        # before materialisation; no structured result and no successful
+        # output is published.
+        result, provenance, _, spy = self._scenario(
+            json.dumps({"summary": "ok", "score": 1}),
+            schema_version=_GOVERNANCE_SCHEMA_VERSION,
+            allowlist=["other-llm"],
+        )
+        self.assertEqual(result.status, "error")
+        self.assertFalse(result.outputs)
+        self.assertEqual(
+            _error_code(result), "runtime.stage.persona_execution_failed"
+        )
+        # The refusal is the executor's admission gate (X9.E002 recorded in
+        # metadata, refused_before_provider_execution); the provider is never
+        # invoked and materialisation never runs.
+        assert provenance is not None
+        self.assertEqual(provenance["status"], "refused")
+        self.assertNotIn("materialisation", provenance)
 
 
 if __name__ == "__main__":

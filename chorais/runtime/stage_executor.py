@@ -57,6 +57,7 @@ from .runtime_classes import (
     sort_runtime_trace_events,
     to_canonical_dict,
 )
+from .structured_consumption import parse_leading_json
 
 
 # WS-4 L-JOIN: a parallel block stage stashes its join evidence under this
@@ -70,6 +71,26 @@ WS4_JOIN_EVIDENCE_KEY = "__ws4_join_evidence__"
 # event metadata. Same precedent as the WS-4 join-evidence key above — the
 # frozen trace-event vocabulary is unchanged (no new event kind).
 WS5A_PERSONA_PROVENANCE_KEY = "__ws5a_persona_provenance__"
+
+# WS5-A Phase P2: authored IO-schema type tokens accepted by the
+# materialisation bridge, mapped onto the IOValidator's accepted type
+# vocabulary (cognition/prompt_builder/persona.py ``_TYPE_INTERPRETATIONS``
+# — the same accepted token set). Unknown tokens pass through verbatim so
+# IOValidator raises its own loud ``SchemaViolation`` when the field is
+# present; ``list<X>`` element constraints are declarative-only (recorded
+# as a note, never enforced at this boundary).
+WS5A_IO_SCHEMA_TYPE_TOKENS: dict[str, str] = {
+    "string": "string",
+    "float": "number",
+    "number": "number",
+    "int": "integer",
+    "integer": "integer",
+    "boolean": "boolean",
+    "bool": "boolean",
+    "object": "object",
+    "null": "null",
+    "list": "array",
+}
 
 
 class _WS5APersonaDispatchContext:
@@ -698,6 +719,36 @@ class DefaultStageExecutor:
                 ],
             )
 
+        # P2 carriage fidelity (PA-03): the lowering carriage carries the
+        # authored cognition/config maps. Absent entries mean an empty
+        # authored map (D2-era minimal carriage); present-but-non-mapping
+        # entries are an internal carriage inconsistency and fail loudly.
+        carriage_cognition = carriage.get("cognition")
+        carriage_config = carriage.get("config")
+        if (carriage_cognition is not None and not isinstance(carriage_cognition, Mapping)) or (
+            carriage_config is not None and not isinstance(carriage_config, Mapping)
+        ):
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.authored_persona_carriage_invalid",
+                        message=(
+                            f"Persona stage {stage.stage_id!r} carries an "
+                            "authored persona carriage argument whose "
+                            "cognition/config entries are not mappings"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage.stage_id,
+                            "carriage_key": WS5A_AUTHORED_PERSONA_ARGUMENT_KEY,
+                            "cognition_type": type(carriage_cognition).__name__,
+                            "config_type": type(carriage_config).__name__,
+                        },
+                    )
+                ],
+            )
+
         provider_name = str(
             config.get("model_provider_id") or config.get("provider_id") or ""
         )
@@ -716,7 +767,22 @@ class DefaultStageExecutor:
             )
         model_name = str(config.get("model_id") or "")
 
-        persona_ir = PersonaIR(name=name, version=version, cognition={}, config={})
+        # P2: the declared response-schema plan is prepared BEFORE any
+        # execution side effect (fail-closed); a malformed declared schema
+        # never reaches provider dispatch.
+        io_schema_plan = self._ws5a_prepare_io_schema(
+            carriage_config if isinstance(carriage_config, Mapping) else {},
+            stage.stage_id,
+        )
+        if isinstance(io_schema_plan, StageResult):
+            return io_schema_plan
+
+        persona_ir = PersonaIR(
+            name=name,
+            version=version,
+            cognition=dict(carriage_cognition) if isinstance(carriage_cognition, Mapping) else {},
+            config=dict(carriage_config) if isinstance(carriage_config, Mapping) else {},
+        )
 
         executor = self.persona_executor
         if executor is None:
@@ -779,11 +845,45 @@ class DefaultStageExecutor:
             return self._result_from_error(state, stage.stage_id, error)
 
         provenance["status"] = "executed"
+        if io_schema_plan is None:
+            # PM-18: no authored io_schema — the D2 opaque-text output shape is
+            # byte-identical (no ``structured`` key).
+            provenance["materialisation"] = "opaque_text"
+            state.stage_locals[WS5A_PERSONA_PROVENANCE_KEY] = provenance
+            outputs = {
+                "output": result.output,
+                "persona": {"name": name, "version": version},
+                "provider_metadata": canonical_payload(dict(result.provider_metadata)),
+            }
+            return StageResult(status="success", outputs=outputs)
+
+        materialised = self._ws5a_materialise_persona_result(
+            context=context,
+            plan=io_schema_plan,
+            result=result,
+            provenance=provenance,
+            name=name,
+            version=version,
+            provider_name=provider_name,
+            model_name=model_name,
+            stage_id=stage.stage_id,
+            governance_schema_version=(
+                str(governance_envelope["governance_schema_version"])
+                if governance_envelope is not None
+                else str(getattr(context, "default_governance_schema_version", "") or "")
+            ),
+        )
+        if isinstance(materialised, StageResult):
+            state.stage_locals[WS5A_PERSONA_PROVENANCE_KEY] = provenance
+            return self._result_from_error(state, stage.stage_id, materialised.errors[0])
+
+        provenance["materialisation"] = "validated"
         state.stage_locals[WS5A_PERSONA_PROVENANCE_KEY] = provenance
         outputs = {
             "output": result.output,
             "persona": {"name": name, "version": version},
             "provider_metadata": canonical_payload(dict(result.provider_metadata)),
+            "structured": materialised,
         }
         return StageResult(status="success", outputs=outputs)
 
@@ -858,6 +958,290 @@ class DefaultStageExecutor:
                 if allowlist:
                     envelope["provider_allowlist"] = allowlist
         return envelope
+
+    def _ws5a_declared_schema_error(self, stage_id: str, reason: str) -> StageResult:
+        """Loud refusal for a malformed declared authored IO schema.
+
+        Distinct from ``persona_output_schema_failed`` (which classifies a
+        provider response failing a well-formed declared schema): this code
+        fires before any execution — the authored declaration itself is not a
+        well-formed IO schema.
+        """
+        return StageResult(
+            status="error",
+            errors=[
+                canonical_error(
+                    code="runtime.stage.authored_io_schema_invalid",
+                    message=(
+                        f"Persona stage {stage_id!r} declares a malformed "
+                        f"authored IO schema: {reason}"
+                    ),
+                    origin="stage_executor",
+                    metadata={"stage_id": stage_id, "reason": reason},
+                )
+            ],
+        )
+
+    def _ws5a_prepare_io_schema(
+        self,
+        authored_config: Mapping[str, Any],
+        stage_id: str,
+    ) -> StageResult | dict[str, Any] | None:
+        """Normalise the authored ``config.io_schema`` into IOValidator rules.
+
+        Returns None when no ``io_schema`` is declared (opaque-text persona,
+        PM-18), a normalisation plan dict when a (possibly vacuous) schema is
+        declared, or a loud ``StageResult`` when the declared shape is
+        malformed (fail-closed before any execution side effect).
+
+        Required-ness contract (recorded for Authority adjudication in the
+        P-D7 materialisation contract): a string-token field declaration
+        (``field: "string"``) implies ``required: true`` — the declared
+        expectation is part of the authored output contract; a map-rule field
+        declaration carries its authored ``required`` flag, defaulting to
+        true when absent. Authored ``io_multiplicity`` is NOT mapped here: it
+        is CIET IO-contract vocabulary about persona invocation cardinality,
+        not payload multiplicity enforcement, and stays inventory-only.
+        """
+        io_schema = authored_config.get("io_schema")
+        if io_schema is None:
+            return None
+        if not isinstance(io_schema, Mapping):
+            return self._ws5a_declared_schema_error(stage_id, "io_schema must be a mapping")
+        outputs = io_schema.get("outputs")
+        if outputs is None:
+            outputs = {}
+        if not isinstance(outputs, Mapping):
+            return self._ws5a_declared_schema_error(
+                stage_id, "io_schema.outputs must be a mapping"
+            )
+        fields = outputs.get("fields")
+        if fields is None:
+            fields = {}
+        if not isinstance(fields, Mapping):
+            return self._ws5a_declared_schema_error(
+                stage_id, "io_schema.outputs.fields must be a mapping"
+            )
+
+        rules: dict[str, Any] = {}
+        type_tokens: dict[str, str] = {}
+        notes: list[str] = []
+        for field_name in fields:
+            declaration = fields[field_name]
+            required = True
+            preserved: dict[str, Any] = {}
+            if isinstance(declaration, str):
+                token = declaration
+            elif isinstance(declaration, Mapping):
+                raw_type = declaration.get("type")
+                if raw_type is not None and not isinstance(raw_type, str):
+                    return self._ws5a_declared_schema_error(
+                        stage_id,
+                        f"io_schema.outputs.fields.{field_name}.type must be a string",
+                    )
+                token = str(raw_type) if raw_type is not None else ""
+                raw_required = declaration.get("required")
+                if raw_required is not None:
+                    if not isinstance(raw_required, bool):
+                        return self._ws5a_declared_schema_error(
+                            stage_id,
+                            f"io_schema.outputs.fields.{field_name}.required must be a boolean",
+                        )
+                    required = raw_required
+                # Authored rule keys beyond type/required are preserved
+                # verbatim (never silently dropped).
+                preserved = {
+                    key: value
+                    for key, value in declaration.items()
+                    if key not in ("type", "required")
+                }
+            else:
+                return self._ws5a_declared_schema_error(
+                    stage_id,
+                    (
+                        f"io_schema.outputs.fields.{field_name} must be a string "
+                        "type token or a mapping rule"
+                    ),
+                )
+            type_tokens[str(field_name)] = token
+            if token.startswith("list<") and token.endswith(">"):
+                mapped_type = "array"
+                notes.append(
+                    f"field '{field_name}': element constraint '{token}' is "
+                    "declarative-only and is not enforced at the materialisation boundary"
+                )
+            else:
+                mapped_type = WS5A_IO_SCHEMA_TYPE_TOKENS.get(token, token)
+            rule: dict[str, Any] = {
+                "type": mapped_type,
+                "required": required,
+            }
+            rule.update(preserved)
+            rules[str(field_name)] = rule
+
+        return {
+            "rules": rules,
+            "type_tokens": type_tokens,
+            "payload_kind": outputs.get("type"),
+            "outputs_metadata": outputs.get("metadata"),
+            "notes": notes,
+        }
+
+    def _ws5a_materialise_persona_result(
+        self,
+        context: PersonaRuntimeContext,
+        plan: Mapping[str, Any],
+        result: Any,
+        provenance: dict[str, Any],
+        name: str,
+        version: str,
+        provider_name: str,
+        model_name: str,
+        stage_id: str,
+        governance_schema_version: str,
+    ) -> StageResult | dict[str, Any]:
+        """WS5-A Phase P2: materialise a persona result against the declared
+        authored IO schema.
+
+        Stages of interpretation (addendum WS5-A2-P §6): raw provider response
+        (``result.output``), parsed response (``parse_leading_json``),
+        validated response (the existing CIET ``IOValidator`` — reused, never
+        reimplemented; no second validator is introduced, supplementary
+        commission §8), and the persona-specific ``structured`` output
+        envelope. A refused or failed execution never reaches this boundary.
+
+        The bridge constructs minimal frozen-contract attribution objects
+        (``PersonaModel`` / ``PersonaExecutionResult`` / ``ExecutionContext``):
+        the IOValidator reads only persona identity and the output payload, so
+        the context values are attribution-only. ``PersonaRuntimeContext``
+        carries no ``execution_id``; the execution identity is derived from
+        ``trace_id`` (recorded P-D7 decision). Failures classify by exception
+        type only (never message parsing): ``MultiplicityViolation`` →
+        ``multiplicity_violation``, other ``IOConstraintViolation`` →
+        ``constraint_violation`` (e.g. missing required field),
+        ``SchemaViolation`` → ``schema_violation`` (e.g. wrong type).
+        """
+        from cognition.engine.contracts import (
+            ExecutionContext,
+            GovernanceContext,
+            PersonaExecutionResult,
+            PersonaModel,
+        )
+        from cognition.engine.exceptions import (
+            IOConstraintViolation,
+            MultiplicityViolation,
+            SchemaViolation,
+        )
+        from cognition.io.validator import IOValidator
+
+        ok, doc, trailing = parse_leading_json(result.output)
+        if not ok:
+            provenance["status"] = "materialisation_failed"
+            provenance["materialisation"] = "parse_failed"
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.persona_output_parse_failed",
+                        message=(
+                            f"Persona stage {stage_id!r} produced output that "
+                            "does not begin with parseable JSON; no structured "
+                            "persona result is materialised and no successful "
+                            "output is published"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage_id,
+                            "persona": f"{name}@{version}",
+                            "provider": provider_name,
+                            "model": model_name or None,
+                            "reason": "invalid_json",
+                            "output_length": len(result.output),
+                        },
+                    )
+                ],
+            )
+
+        persona_model = PersonaModel(
+            persona_id=name,
+            version=version,
+            cognition={},
+            config={"io_schema": dict(plan["rules"])},
+        )
+        execution_result = PersonaExecutionResult(
+            persona_id=name,
+            output_payload=doc,
+            metadata={},
+            confidence=None,
+            dissent=None,
+            trace_event_ids=[],
+        )
+        execution_context = ExecutionContext(
+            execution_id=str(getattr(context, "trace_id", "") or ""),
+            request_id=str(getattr(context, "correlation_id", "") or ""),
+            input_payload={},
+            user_intent="",
+            risk_level="",
+            cluster_type=None,
+            governance=GovernanceContext(
+                profile_id=str(getattr(context, "governance_profile_id", "") or ""),
+                policy_version=governance_schema_version,
+                rights={},
+            ),
+            determinism_seed=str(getattr(context, "randomness_seed", "") or ""),
+            routing_metadata={},
+        )
+
+        try:
+            IOValidator().validate_persona_output(
+                persona_model, execution_result, execution_context
+            )
+        except (SchemaViolation, IOConstraintViolation) as exc:
+            if isinstance(exc, MultiplicityViolation):
+                classification = "multiplicity_violation"
+            elif isinstance(exc, IOConstraintViolation):
+                classification = "constraint_violation"
+            else:
+                classification = "schema_violation"
+            provenance["status"] = "materialisation_failed"
+            provenance["materialisation"] = classification
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.persona_output_schema_failed",
+                        message=str(exc),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage_id,
+                            "persona": f"{name}@{version}",
+                            "provider": provider_name,
+                            "model": model_name or None,
+                            "reason": classification,
+                            "detail": str(exc),
+                            "output_length": len(result.output),
+                        },
+                    )
+                ],
+            )
+
+        schema_section: dict[str, Any] = {
+            "source": "authored_persona_config_io_schema",
+            "declared_fields": sorted(plan["rules"].keys()),
+            "type_tokens": dict(plan["type_tokens"]),
+            "payload_kind": plan.get("payload_kind"),
+            "metadata": plan.get("outputs_metadata"),
+        }
+        notes = plan.get("notes") or []
+        if notes:
+            schema_section["notes"] = list(notes)
+        return {
+            "persona": {"name": name, "version": version},
+            "status": "success",
+            "content": doc,
+            "schema": schema_section,
+            "trailing_prose": bool(trailing),
+        }
 
     def _execute_prompt_stage(
         self,
