@@ -3325,16 +3325,31 @@ class EffectiveIRBuilder:
                     }
                 )
 
+            # WS5-B (certified-surface disposition §3.2, surface 1):
+            # persona-kind parallel_actions rows now receive the same
+            # authored persona carriage as stage invocation rows, so Level-I
+            # parallel persona participants reach the runtime dispatch
+            # boundary with their authored identity and cognition carriage
+            # intact. The PA-21 deliberate exclusion is lifted for persona
+            # rows only; unsupported parallel kinds remain carriage-free and
+            # continue to fail loudly at the runtime boundary. Carriage
+            # loudness is unchanged: zero/multiple authored-persona matches
+            # and reserved-key collisions raise PersonaCarriageError at
+            # lowering, exactly as for stage invocation rows.
             parallel_actions = sorted(
                 [
                     InvocationIR(
                         kind=inv.kind,
                         target=inv.target,
                         dsl_name=inv.dsl_name,
-                        arguments={
-                            key: copy.deepcopy(inv.arguments[key])
-                            for key in sorted(inv.arguments)
-                        },
+                        arguments=(
+                            self._ws5a_persona_carriage_arguments(inv)
+                            if inv.kind == "persona"
+                            else {
+                                key: copy.deepcopy(inv.arguments[key])
+                                for key in sorted(inv.arguments)
+                            }
+                        ),
                         source_order=inv.source_order,
                         seq=inv.seq,
                         logical_tick=inv.logical_tick,
@@ -3397,9 +3412,13 @@ class EffectiveIRBuilder:
         consumes only accepted top-level keys (provider/model/temperature are
         not authorable), so carriage is behaviour-neutral for execution.
 
-        ``stage.parallel_actions`` rows are deliberately untouched (PA-21):
-        parallel persona participation is WS5-B scope and unsupported parallel
-        persona rows must continue to fail explicitly at the runtime boundary.
+        WS5-B (certified-surface disposition §3.2, surface 1): persona-kind
+        ``stage.parallel_actions`` rows receive the identical carriage so
+        Level-I parallel persona participants execute through the accepted
+        WS5-A persona pathway with authored identity and cognition intact.
+        Non-persona parallel rows remain carriage-free and unsupported
+        parallel kinds must continue to fail explicitly at the runtime
+        boundary (PA-21 loudness retained for non-persona kinds).
         """
         arguments: dict[str, ValueIR] = {
             key: copy.deepcopy(inv.arguments[key])

@@ -599,10 +599,11 @@ class DefaultStageExecutor:
         runtime carries the authored persona — attached at lowering as the
         reserved ``__ws5a_authored_persona__`` carriage argument — to the
         existing persona execution machinery. No second persona engine,
-        binding resolver or governance mechanism is introduced. General
-        parallel persona participation remains WS5-B; unsupported parallel
-        persona rows are intercepted earlier in ``_execute_stage`` and fail
-        loudly (PA-21).
+        binding resolver or governance mechanism is introduced. WS5-B
+        (certified-surface disposition §3.2, surface 2): Level-I parallel
+        persona participants reuse this SAME dispatch boundary through
+        ``_parallel_persona_work``; non-tool, non-persona parallel rows
+        retain their loud failure (EBC-1A).
         """
         # First-use import: see the module-head note — a module-level import
         # of the carriage key would close the effective_builder initialisation
@@ -1566,20 +1567,27 @@ class DefaultStageExecutor:
         config = dict(stage.config)
         rows = list(config.get("parallel_invocations") or [])
 
-        # EBC-1A posture: non-tool rows inside a parallel block declare
-        # executable behaviour the coordinator does not run; fail loudly
-        # before any dispatch.
+        # EBC-1A posture: rows whose kind the coordinator does not execute
+        # declare behaviour that would be silently discarded; fail loudly
+        # before any dispatch. WS5-B (certified-surface disposition §3.2,
+        # surface 2): persona-kind rows are additionally dispatched through
+        # the accepted WS5-A persona pathway; every other non-tool kind
+        # retains its loud failure unchanged.
         unexecuted_kinds: list[str] = []
         tool_rows: list[Mapping[str, Any]] = []
+        persona_rows: list[Mapping[str, Any]] = []
         for row in rows:
             if not isinstance(row, Mapping):
                 unexecuted_kinds.append("unstructured")
                 continue
             kind = str(row.get("kind") or "")
-            if kind != "tool":
+            if kind == "tool":
+                tool_rows.append(row)
+            elif kind == "persona":
+                persona_rows.append(row)
+            else:
                 unexecuted_kinds.append(kind or "untyped")
                 continue
-            tool_rows.append(row)
         if unexecuted_kinds:
             return StageResult(
                 status="error",
@@ -1603,7 +1611,7 @@ class DefaultStageExecutor:
                     )
                 ],
             )
-        if not tool_rows:
+        if not tool_rows and not persona_rows:
             return self._result_from_error(
                 state,
                 stage.stage_id,
@@ -1660,7 +1668,9 @@ class DefaultStageExecutor:
             )
         if quorum_n is not None:
             try:
-                assert_quorum_attainable(quorum_n, len(tool_rows), stage_id=stage.stage_id)
+                assert_quorum_attainable(
+                    quorum_n, len(tool_rows) + len(persona_rows), stage_id=stage.stage_id
+                )
             except StrategyError as exc:
                 return StageResult(
                     status="error",
@@ -1705,9 +1715,14 @@ class DefaultStageExecutor:
             )
 
         # Participant identity keys follow D3 §2: ``tool:<target>#<index>``
-        # with the index pre-assigned in authored source order. Output keys
-        # collapse to the bare target when it is unique within the block.
-        targets = [str(row.get("target") or "") for row in tool_rows]
+        # with the index pre-assigned in authored source order. WS5-B adds
+        # the parallel ``persona:<target>#<index>`` convention for persona
+        # rows; both use a single block-wide index in authored source order,
+        # which is identical to the prior within-tool indexing for
+        # pure-tool blocks. Output keys collapse to the bare target when it
+        # is unique across the whole block (tool and persona rows together,
+        # so mixed blocks cannot collide in the join ``selected`` map).
+        targets = [str(row.get("target") or "") for row in rows]
         target_counts: dict[str, int] = {}
         for target in targets:
             target_counts[target] = target_counts.get(target, 0) + 1
@@ -1721,27 +1736,13 @@ class DefaultStageExecutor:
         # (bare target when unique, ``<target>#<index>`` otherwise) mapped
         # from the internal coordinator participant key. Internal keys such
         # as ``tool:<target>#<index>`` remain implementation details (B-3).
+        # WS5-B: persona rows join the same block-wide source-order indexing
+        # with the internal ``persona:<target>#<index>`` key convention.
         pid_by_participant_key: dict[str, str] = {}
-        for index, row in enumerate(tool_rows):
-            target = targets[index]
+        for index, row in enumerate(rows):
+            kind = str(row.get("kind") or "")
+            target = str(row.get("target") or "")
             output_key = target if target_counts[target] == 1 else f"{target}#{index}"
-            authored_arguments = (
-                dict(row.get("arguments"))
-                if isinstance(row.get("arguments"), Mapping)
-                else {}
-            )
-            tool_bindings = (
-                raw_bindings.get(target, raw_bindings)
-                if isinstance(raw_bindings, Mapping)
-                else {}
-            )
-            provider_id = str(
-                row.get("provider_id")
-                or config.get("provider_id")
-                or context.provider_bindings.get(target)
-                or context.provider_bindings.get("default")
-                or "tool-provider"
-            )
             # Per-participant state isolation (D2 §6): each participant works
             # on a forked RuntimeState. All counter allocation happens here on
             # the dispatching thread; pool threads only mutate their own fork.
@@ -1755,27 +1756,63 @@ class DefaultStageExecutor:
                 memory_deltas={key: list(value) for key, value in state.memory_deltas.items()},
                 stage_locals={"__tool_call_count__": index + 1},
             )
-            work = self._parallel_tool_work(
-                context=context,
-                stage=stage,
-                fork=fork,
-                target=target,
-                output_key=output_key,
-                authored_arguments=authored_arguments,
-                tool_bindings=tool_bindings if isinstance(tool_bindings, Mapping) else {},
-                provider_id=provider_id,
-                invocation_index=index,
-                policies=self._request_policies(plan, stage.stage_id, target),
-                redaction=redaction,
-            )
+            if kind == "tool":
+                authored_arguments = (
+                    dict(row.get("arguments"))
+                    if isinstance(row.get("arguments"), Mapping)
+                    else {}
+                )
+                tool_bindings = (
+                    raw_bindings.get(target, raw_bindings)
+                    if isinstance(raw_bindings, Mapping)
+                    else {}
+                )
+                provider_id = str(
+                    row.get("provider_id")
+                    or config.get("provider_id")
+                    or context.provider_bindings.get(target)
+                    or context.provider_bindings.get("default")
+                    or "tool-provider"
+                )
+                work = self._parallel_tool_work(
+                    context=context,
+                    stage=stage,
+                    fork=fork,
+                    target=target,
+                    output_key=output_key,
+                    authored_arguments=authored_arguments,
+                    tool_bindings=tool_bindings if isinstance(tool_bindings, Mapping) else {},
+                    provider_id=provider_id,
+                    invocation_index=index,
+                    policies=self._request_policies(plan, stage.stage_id, target),
+                    redaction=redaction,
+                )
+                participant_key = f"tool:{target}#{index}"
+            else:
+                # WS5-B (certified-surface disposition §3.2, surface 2): the
+                # persona participant reuses the accepted WS5-A dispatch
+                # boundary unchanged (admission, provider resolution,
+                # provenance, materialisation). No persona-specific
+                # execution mechanism, resolver or result store is
+                # introduced.
+                work = self._parallel_persona_work(
+                    context=context,
+                    plan=plan,
+                    stage=stage,
+                    fork=fork,
+                    row=row,
+                    output_key=output_key,
+                    invocation_index=index,
+                )
+                participant_key = f"persona:{target}#{index}"
             participants.append(
                 Participant(
-                    key=f"tool:{target}#{index}",
+                    key=participant_key,
                     authored_order=index,
                     work=work,
                 )
             )
-            pid_by_participant_key[f"tool:{target}#{index}"] = output_key
+            pid_by_participant_key[participant_key] = output_key
 
         # Participants fork at the parent's logical time, so their locally
         # numbered events begin one slot after the stage_start event; the
@@ -2033,6 +2070,88 @@ class DefaultStageExecutor:
                 events=all_events,
                 native_result=tool_result,
                 metadata=metadata,
+            )
+
+        return work
+
+    def _parallel_persona_work(
+        self,
+        *,
+        context: PersonaRuntimeContext,
+        plan: ExecutablePlan,
+        stage: ExecutableStage,
+        fork: RuntimeState,
+        row: Mapping[str, Any],
+        output_key: str,
+        invocation_index: int,
+    ) -> Callable[[], ParticipantOutcome]:
+        """Build one Level-I persona participant work callable (WS5-B).
+
+        Certified-surface provision (WS5-B disposition §3.2, surface 2): the
+        persona row dispatches through the SAME accepted WS5-A persona
+        pathway used by sequential persona stages
+        (``_execute_persona_stage``) — admission, governed provider
+        resolution, authored identity carriage, provenance and response
+        materialisation are reused unchanged. No second persona executor,
+        resolver or result store is introduced.
+
+        The row must carry its authored persona carriage
+        (``__ws5a_authored_persona__``); rows without it fail loudly through
+        the shared dispatch (``runtime.stage.authored_persona_missing``) —
+        authored identity is never synthetically replaced.
+
+        Participant status follows the accepted Level-S flush mapping
+        precedent: success → succeeded; ``runtime.policy.*`` errors and
+        persona-site admission refusals (``runtime.stage.persona_execution_failed``
+        carrying ``refused_before_provider_execution``) → refused; every
+        other failure → failed. A refused or failed participant never enters
+        the join's eligible population (WS3-B eligibility is evidence-
+        derived and unchanged).
+        """
+        stage_id = stage.stage_id
+
+        def work() -> ParticipantOutcome:
+            # The WS5-A dispatch reads exactly one persona invocation from
+            # the stage config; the participant's row is presented through a
+            # single-persona view of the SAME authored stage identity so
+            # attribution and error metadata remain stage-attributable.
+            persona_stage = ExecutableStage(
+                stage_id=stage_id,
+                stage_kind="persona",
+                payload={"invocations": [dict(row)]},
+            )
+            result = self._execute_persona_stage(
+                context=context,
+                plan=plan,
+                state=fork,
+                stage=persona_stage,
+            )
+            if result.status == "success":
+                participant_status = "succeeded"
+            else:
+                refused = False
+                for error in result.errors:
+                    code = str(error.get("code") or "")
+                    if code.startswith("runtime.policy."):
+                        refused = True
+                        break
+                    if code == "runtime.stage.persona_execution_failed":
+                        metadata = error.get("metadata") or {}
+                        if metadata.get("refused_before_provider_execution"):
+                            refused = True
+                            break
+                participant_status = "refused" if refused else "failed"
+            return ParticipantOutcome(
+                status=participant_status,
+                outputs={output_key: canonical_payload(dict(result.outputs))},
+                errors=tuple(dict(error) for error in result.errors),
+                events=tuple(dict(event) for event in result.events),
+                native_result=result,
+                metadata={
+                    "stage_id": stage_id,
+                    "output_key": output_key,
+                    "stage_status": result.status,
+                },
             )
 
         return work

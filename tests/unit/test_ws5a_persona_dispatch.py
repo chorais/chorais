@@ -36,7 +36,7 @@ from chorais.runtime.runtime_classes import (
     RuntimeClock,
     RuntimeState,
 )
-from chorais.runtime.stage_executor import DefaultStageExecutor
+from chorais.runtime.stage_executor import WS3B_JOIN_RESULTS_KEY, DefaultStageExecutor
 
 _SRC = """
 persona > cognition Analyst@1.0.0 {
@@ -133,9 +133,11 @@ def _hand_persona_stage(
     )
 
 
-def _carriage_arguments(**extra: object) -> dict[str, object]:
+def _carriage_arguments(
+    name: str = "Analyst", version: str = "1.0.0", **extra: object
+) -> dict[str, object]:
     arguments: dict[str, object] = {
-        WS5A_AUTHORED_PERSONA_ARGUMENT_KEY: {"name": "Analyst", "version": "1.0.0"}
+        WS5A_AUTHORED_PERSONA_ARGUMENT_KEY: {"name": name, "version": version}
     }
     arguments.update(extra)
     return arguments
@@ -394,24 +396,6 @@ class TestWS5APersonaDispatchLoudFailures(unittest.TestCase):
         self.assertEqual(result.status, "error")
         self.assertEqual(_error_code(result), "runtime.policy.provider_missing")
 
-    def test_parallel_persona_rows_fail_loud(self) -> None:
-        # PA-21: parallel interception precedes kind dispatch; persona
-        # participants in a parallel block are not executed and fail loudly
-        # (general parallel persona execution remains WS5-B).
-        payload = {
-            "parallel_invocations": [
-                {"kind": "persona", "arguments": _carriage_arguments(question="hi")}
-            ]
-        }
-        result, _ = _run(
-            self._executor(),
-            _hand_persona_stage(payload),
-            _persona_context({"default": "mock-a"}),
-        )
-        self.assertEqual(result.status, "error")
-        self.assertEqual(_error_code(result), "runtime.stage.invocations_unexecuted")
-        self.assertEqual(_error_metadata(result)["invocation_kinds"], ["persona"])
-
     def test_uninjected_persona_executor_fails_loud(self) -> None:
         # PRM-D1 structural disposition: with no injected executor the bridge
         # self-constructs one over an empty ProviderRegistry; adapter lookup
@@ -441,6 +425,200 @@ class TestWS5APersonaDispatchLoudFailures(unittest.TestCase):
                 provenance = event.get("metadata", {}).get("persona_provenance")
         assert provenance is not None
         self.assertEqual(provenance["status"], "failed")
+
+
+# ---------------------------------------------------------------------------
+# WS5-B Level-I persona participants (certified-surface disposition §3.2,
+# surface 2; AUTHORITY-CHORAIS-MVP-ER-01-WS5B-CERTIFIED-SURFACE-AND-
+# IMPLEMENTATION-DIRECTION-01). Persona-kind rows in ``parallel_invocations``
+# dispatch through the SAME accepted WS5-A persona pathway. The superseded
+# PA-21 posture (parallel persona rows fail loudly) is replaced by
+# Authority-authorised positive dispatch (WS5-B1); non-tool, non-persona
+# kinds retain their loud failure (EBC-1A).
+# ---------------------------------------------------------------------------
+
+
+class TestWS5BLevelIPersonaParticipants(unittest.TestCase):
+    """Level-I persona participants execute through the WS5-A pathway."""
+
+    def _executor(self) -> PersonaExecutor:
+        return _make_executor(
+            {"mock-a": "FROM-CONFIG", "mock-b": "FROM-BINDING", "mock-llm": "MOCK-OK"}
+        )
+
+    def _run_parallel(
+        self,
+        payload: dict[str, object],
+        context: PersonaRuntimeContext,
+        executor: PersonaExecutor | None = None,
+    ) -> tuple[object, RuntimeState]:
+        # The WS3-B join record is written to the RuntimeState (not the
+        # StageResult), so the state is held explicitly here.
+        dex = _stage_executor(executor or self._executor())
+        plan = _hand_persona_stage(payload)
+        state = RuntimeState(current_stage_id=plan.entry_stage_id)
+        result = dex.execute(context, plan, state, plan.entry_stage_id)
+        return result, state
+
+    def _join_record(self, state: RuntimeState) -> dict[str, object]:
+        records = state.accumulated_outputs.get(WS3B_JOIN_RESULTS_KEY)
+        assert isinstance(records, dict), records
+        record = records.get("personarow")
+        assert isinstance(record, dict), record
+        return record
+
+    def test_persona_participant_dispatches_and_succeeds(self) -> None:
+        # PP-01/PP-02: a persona row with carriage and target dispatches the
+        # existing PersonaExecutor; authored identity is preserved in the
+        # participant payload; the eligible join result is recorded through
+        # the existing WS3-B contract at the Level-B locus.
+        payload = {
+            "parallel_invocations": [
+                {
+                    "kind": "persona",
+                    "target": "Analyst",
+                    "arguments": _carriage_arguments(question="hi"),
+                }
+            ]
+        }
+        result, state = self._run_parallel(
+            payload, _persona_context({"default": "mock-a"})
+        )
+        self.assertEqual(result.status, "success")
+        # FROM-CONFIG is the mock-a adapter output: the governed default
+        # binding resolved to the mock-a provider identity, not the literal
+        # alias and not another provider.
+        self.assertEqual(result.outputs["Analyst"]["output"], "FROM-CONFIG")
+        self.assertEqual(
+            result.outputs["Analyst"]["persona"], {"name": "Analyst", "version": "1.0.0"}
+        )
+        record = self._join_record(state)
+        self.assertEqual(record["eligible_participants"], ["Analyst"])
+        # Accepted WS3-B shape: selected[pid] carries the participant's
+        # outputs mapping keyed by output key.
+        self.assertEqual(
+            record["selected"]["Analyst"]["Analyst"]["output"], "FROM-CONFIG"
+        )
+
+    def test_two_persona_participants_both_execute_under_all(self) -> None:
+        # PP-01/PP-02 (population): two authored personas participate under
+        # the default ``all`` strategy, each preserving its own carriage
+        # identity; both enter the eligible join population.
+        payload = {
+            "parallel_invocations": [
+                {
+                    "kind": "persona",
+                    "target": "Analyst",
+                    "arguments": _carriage_arguments(question="hi"),
+                },
+                {
+                    "kind": "persona",
+                    "target": "Reviewer",
+                    "arguments": _carriage_arguments(
+                        name="Reviewer", version="2.0.0", question="ho"
+                    ),
+                },
+            ]
+        }
+        result, state = self._run_parallel(
+            payload, _persona_context({"default": "mock-a"})
+        )
+        self.assertEqual(result.status, "success")
+        self.assertEqual(
+            result.outputs["Analyst"]["persona"], {"name": "Analyst", "version": "1.0.0"}
+        )
+        self.assertEqual(
+            result.outputs["Reviewer"]["persona"],
+            {"name": "Reviewer", "version": "2.0.0"},
+        )
+        record = self._join_record(state)
+        self.assertEqual(record["eligible_participants"], ["Analyst", "Reviewer"])
+        self.assertEqual(sorted(record["selected"]), ["Analyst", "Reviewer"])
+
+    def test_persona_participant_resolves_provider_from_default_binding(self) -> None:
+        # PP-03 (dispatch-level posture): persona participants resolve their
+        # provider through the governed default binding only — no tool-stage
+        # ``provider_id`` inheritance (block config carries none here).
+        payload = {
+            "parallel_invocations": [
+                {
+                    "kind": "persona",
+                    "target": "Analyst",
+                    "arguments": _carriage_arguments(question="hi"),
+                }
+            ]
+        }
+        result, _ = self._run_parallel(
+            payload, _persona_context({"default": "mock-b"})
+        )
+        self.assertEqual(result.status, "success")
+        self.assertEqual(result.outputs["Analyst"]["output"], "FROM-BINDING")
+
+    def test_governed_refused_persona_participant_excluded_from_join(self) -> None:
+        # PP-04/PP-11: a governed participant whose provider is outside the
+        # derived allowlist is refused with X9.E002 before provider execution;
+        # the refusal is attributable and the refused participant never enters
+        # the eligible ``selected`` population.
+        payload = {
+            "parallel_invocations": [
+                {
+                    "kind": "persona",
+                    "target": "Analyst",
+                    "arguments": _carriage_arguments(question="hi"),
+                }
+            ],
+            "parallel_strategy": "any",
+        }
+        context = _persona_context(
+            {"default": "mock-a"},
+            schema_version=_GOVERNANCE_SCHEMA_VERSION,
+            allowlist=["other-llm"],
+        )
+        result, state = self._run_parallel(payload, context)
+        self.assertEqual(result.status, "error")
+        refusals = [
+            error
+            for error in result.errors
+            if error.get("metadata", {}).get("admission_code") == "X9.E002"
+        ]
+        self.assertTrue(refusals)
+        self.assertTrue(refusals[0]["metadata"]["refused_before_provider_execution"])
+        record = self._join_record(state)
+        self.assertEqual(record["eligible_participants"], [])
+        self.assertEqual(record["selected"], {})
+
+    def test_persona_row_without_carriage_fails_loud(self) -> None:
+        # Authored identity is never synthetically replaced: a persona
+        # participant row without the carriage argument fails loudly through
+        # the shared dispatch boundary.
+        payload = {
+            "parallel_invocations": [
+                {"kind": "persona", "target": "Analyst", "arguments": {"question": "hi"}}
+            ],
+            "parallel_strategy": "any",
+        }
+        result, _ = self._run_parallel(
+            payload, _persona_context({"default": "mock-a"})
+        )
+        self.assertEqual(result.status, "error")
+        codes = {error.get("code") for error in result.errors}
+        self.assertIn("runtime.stage.authored_persona_missing", codes)
+
+    def test_unsupported_parallel_kind_fails_loud(self) -> None:
+        # Loudness regression preserved from the superseded PA-21 test: a
+        # participant kind the coordinator does not execute (neither tool nor
+        # persona) still fails loudly before any dispatch (EBC-1A).
+        payload = {
+            "parallel_invocations": [
+                {"kind": "memory", "target": "scratch", "arguments": {}}
+            ]
+        }
+        result, _ = self._run_parallel(
+            payload, _persona_context({"default": "mock-a"})
+        )
+        self.assertEqual(result.status, "error")
+        self.assertEqual(_error_code(result), "runtime.stage.invocations_unexecuted")
+        self.assertEqual(_error_metadata(result)["invocation_kinds"], ["memory"])
 
 
 # ---------------------------------------------------------------------------
