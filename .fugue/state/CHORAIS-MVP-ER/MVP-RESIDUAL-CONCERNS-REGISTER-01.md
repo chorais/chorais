@@ -580,3 +580,35 @@ End of addendum.
 | R-25 · RC-SUTARTI-1 / Q6 recording | DEFERRED, NO MODIFICATION | **RC-SUTARTI-1 recorded as an OPEN deferred future concern** (Q6): `sutarti exec` remains outside the present CLI alignment; the five-point required scope above is preserved for the destination commission; **no Sutarti surface was modified** and none is authorised by the ratification disposition; the wider formatter population classification (H4-D5) retains Sutarti-adjacent formatters in the excluded/uncatalogued population |
 
 **Unchanged by this addendum:** R-01..R-24 keep their recorded statuses. This addendum records a deferral with ownership, **not an implementation authorisation**; no existing Fugue future-concern identifier, owner or destination is superseded.
+
+### New entry R-26 (H4 CLI-A16 residual, first recorded here — AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-H4-CLI-ACCEPTANCE-DISPOSITION-01 §6)
+
+## R-26 · RC-CLI-A16-1
+
+| Field | Record |
+|---|---|
+| Identifier | RC-CLI-A16-1 |
+| Title | H4 CLI-A16 residual — stale `CHORAIS_OUTPUT_FORMAT` help-text claims in out-of-schedule surfaces (R1/R2), unratified snapshot Row 2 attribution (R4) and unclassified wider formatter population (R3) preserved as a bounded owned concern |
+| Origin | WS3-D H4 CLI alignment implementation (H4-D12-AUTHORITY-COMPLETION-RECOMMENDATION-01.md CLI-A matrix, 2026-12-15); accepted WITH RESIDUAL CONCERNS by AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-H4-CLI-ACCEPTANCE-DISPOSITION-01 (§2, §6) |
+| Exact CLI-A identifier | **CLI-A16** — "Help text accurately describes implemented behaviour" — classified **PASS WITH RESIDUALS** in the authoritative H4-D12 completion report; **NOT silently promoted to PASS** (disposition §6 acceptance boundary) |
+| Observed limitation | (R1) `chorais/cli/argparse_utils.py` L60–70 retains an unsupported `CHORAIS_OUTPUT_FORMAT` env-var precedence claim — surface outside the H4 permitted schedule; (R2) `chord/cli.py` L51 "overrides CHORAIS_OUTPUT_FORMAT" claim is stale relative to implemented behaviour — XM8-pinned surface; (R4) snapshot fixture Row 2 (`chorais/runtime/cli_lsp_schema_snapshot.json`) awaits Authority ratification as a ledgered attribution; (R3) wider formatter population (H4-D5 §4) contains additional formatter surfaces that may warrant fail-explicit treatment in future. In-schedule Q5 help corrections were completed (H4-D6); none of R1–R4 is a behavioural defect in the ratified scope (H4-D12 §1) |
+| Effect on users | **Documentation-level only.** A user reading the R1/R2 help text may be misled into believing an env-var override exists that the implementation does not provide; no runtime behaviour changes. R4 is an XM8 ledger bookkeeping act (the change itself is implemented, tested and ledgered). R3 is a forward-looking classification gap; the in-schedule formatters are fail-explicit and no silent substitution is observed in accepted behaviour |
+| Acceptance-boundary assessment (disposition §6) | The residual does **NOT** affect output correctness, governance refusal, type preservation, CLI compatibility or exit-code integrity: CP-01..CP-12 parity (18 tests), SP-H4-01..05 probe evidence, fail-explicit negative tests and the full unit regression (10,541/12/0) all demonstrate accepted behaviour in those five areas. **Accordingly carried as a bounded, explicitly owned concern** per the disposition's "otherwise" clause — NOT returned for an additional pre-closure decision on behavioural grounds |
+| Determination | ACCEPTED WITH RESIDUAL CONCERNS (H4 disposition §2/§10). R1/R2 corrections require separate narrow Authority approval (out-of-schedule and pinned surfaces respectively); R4 ratification recommended at the final WS-3 preservation/re-freeze act; R3 deferred to a future formatter-classification commission |
+| Owner | Authority figurativelycthulhu (disposition authority); Executor executes any approved correction |
+| Future destination | R1/R2 → separate narrow help-text correction approval or explicit accepted-stale disposition; R3 → future formatter-classification commission; R4 → snapshot Row 2 ratification within the final WS-3 consolidated XM8 preservation act |
+| Test required for final resolution | R1/R2: CLI help-text assertion tests asserting `--help` output contains no `CHORAIS_OUTPUT_FORMAT` precedence claim for the affected commands; R4: XM8 lockdown recomputation with Row 2 carried as a ratified attribution row; R3: per-formatter negative-path format tests for each newly classified formatter |
+| Priority | MEDIUM (documentation/scope residual; not blocking WS3-D or WS-3 closure on behavioural grounds) |
+| Closure authority | Authority determination approving R1/R2 corrections (or accepted-stale disposition), ratifying R4, and commissioning R3 classification |
+| Fugue reference | H4-D12 CLI-A matrix (CLI-A16 row) and §4 residual table; H4-D6 §3–§5; H4-D5 §4; H4-D10 §2.2/§4 and ledger Row 2; disposition AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-H4-CLI-ACCEPTANCE-DISPOSITION-01 §6 |
+| Last determination | H4 acceptance disposition §6 (2026-12-15) |
+
+### Acceptance determinations recorded by this addendum (R-26)
+
+---
+
+| Entry | Change | Determination |
+|---|---|---|
+| R-26 · RC-CLI-A16-1 / CLI-A16 residual | RECORDED, NO MODIFICATION | **H4 ACCEPTED WITH RESIDUAL CONCERNS; the single CLI-A qualification (CLI-A16, residuals R1–R4) is preserved as a bounded explicitly owned concern and NOT promoted to PASS**; no behavioural defect in the ratified scope; R1/R2 remain out-of-schedule/pinned pending separate approval; R4 ratification reserved to the final WS-3 preservation act; R3 deferred. **No surface modified by this addendum**; the accepted CLI compatibility contract (disposition §4) is preserved unchanged |
+
+**Unchanged by this addendum:** R-01..R-25 keep their recorded statuses. This addendum records an acceptance qualification with ownership, **not a correction authorisation**; no existing Fugue future-concern identifier, owner or destination is superseded.
