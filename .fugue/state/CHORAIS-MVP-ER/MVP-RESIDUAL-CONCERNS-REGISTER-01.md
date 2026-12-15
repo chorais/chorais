@@ -643,3 +643,35 @@ No `.fugue/future/` view or FCQR row was created by this addendum. Reconciliatio
 **Unchanged by this addendum:** R-01..R-26 keep their recorded statuses. This addendum records a ratification and lifecycle promotion, **not an implementation authorisation**; no existing Fugue future-concern identifier, owner or destination is superseded; ED-15 remains separate.
 
 End of addendum.
+
+---
+
+## Register addendum — WS3-D final acceptance; RC-WS3C-1 closed by Authority determination (additive, 2026-12-15)
+
+**Recording instrument:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-FINAL-ACCEPTANCE-DISPOSITION-01 (recorded verbatim at `.fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-FINAL-ACCEPTANCE-DISPOSITION-01.md`). This addendum is **additive Executor recording only** under disposition §9. No concern is closed by WS3-D acceptance itself (§6); the single closure recorded here is the **explicit Authority determination of §4**.
+
+### Closure determination — R-21 · RC-WS3C-1 (disposition §4)
+
+| Field | Record |
+|---|---|
+| Determination | **RC-WS3C-1: RESOLVED AND CLOSED** by explicit Authority determination (disposition §4: "RC-WS3C-1: RESOLVED AND CLOSED") |
+| Closure scope | "The closure applies to the accepted absence-semantics contract" — missing-value fallback, explicit null and empty-value treatment, governance-refusal preservation (refusal never converted into a default), typed fallback, chained transformation, provenance and replay — all established by the accepted WS3-D D4 evidence (ABS-01..12 family; integrated journey) |
+| Realisation level | R4 RUNTIME-REALISED (disposition §2; no broader R5 determination made) |
+| Original entry | The R-21 row above is **preserved unchanged** as the historical record; this section is the closure record |
+| Closure authority | AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-FINAL-ACCEPTANCE-DISPOSITION-01 §4 (2026-12-15) |
+
+### Acceptance determinations recorded by this addendum
+
+| Entry | Change | Determination |
+|---|---|---|
+| WS3-D | **ACCEPTED AND COMPLETE WITH CARRIED CONCERNS** | Disposition §2/§8: governed memory access, `memory.` resolution, cross-execution persistence, `default`/`exists`, typed transformation, declarative composition output, CLI/programmatic output, integrated System Probe execution, provenance/replay — **R4 RUNTIME-REALISED**, no R5 claim. Accepted evidence: 10,525/12/0 unit, 141/141 sanity, 18 journey tests, 14 DIRECT / 2 COMPOSED, 18 attributed XM8 discrepancies zero unexplained |
+| R-21 · RC-WS3C-1 | **CLOSED** (Authority determination §4) | See closure determination above; closure authority is the disposition, not WS3-D acceptance generically |
+| R-26 · RC-CLI-A16-1 (H4 residual) | PRESERVED, NOT PROMOTED | Disposition §3: "The H4 residual acceptance criterion SHALL remain explicitly recorded. It SHALL NOT be silently promoted to an unconditional PASS" — CLI-A16 / residuals R1–R4 keep their exact identifier, limitation, owner and resolution conditions in the R-26 row above |
+| R-24 · RC-WS3D-1 | Status unchanged | Disposition §5 continuing restrictions: RC-WS3D-1 remains OPEN; Runtime Resilience uncommissioned; no recovery implementation; REC-01..REC-14 remain future acceptance requirements; ADR-0113 remains binding; WS-5 unopened |
+| ADR-0162 | PROMOTION ACCEPTED | Disposition §5: lifecycle execution accepted; "ADR-0162: ACCEPTED AND ARCHITECTURALLY RATIFIED"; the recorded numbering (ADR-0161 unallocated), candidate-history and FCQR qualifications are accepted by the Authority |
+| RC-WS3A-1, RC-WS3A-2, RC-WS3C-2, RC-WS3C-3, RC-I11-1, RC-P4-1 | Preserved per disposition §6 | No concern closed merely by accepting WS3-D; dispositions recorded in the disposition §6 table (authoring ergonomics deferred; OPEN MVP-GOV1-01; OPEN Chord language evolution; OPEN separate maintenance triage; OPEN ECOS-J; OPEN ECOS-J) |
+| XM8 | PRESERVATION PENDING | Disposition §7: interim ledger preserved; consolidated re-freeze request to be prepared under AUTHORITY-CHORAIS-MVP-ER-01-WS3-XM8-CONSOLIDATED-REFREEZE-PREPARATION-01; **no manifest modification authorised by this disposition** |
+
+**Unchanged by this addendum:** all other register rows keep their recorded statuses. No implementation authorisation is granted by this addendum; no Fugue future-concern identifier, owner or destination is superseded; no manifest modification.
+
+End of addendum.

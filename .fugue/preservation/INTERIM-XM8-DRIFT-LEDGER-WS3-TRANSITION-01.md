@@ -791,3 +791,33 @@ construction) — no code file was modified after these digests were taken.
 6. Unexplained drift: **NONE**. Consolidated post-WS-3 re-freeze remains deferred.
    Current drift population: **18 authorised pinned surfaces** (Rows 1–14 + the 4
    D5-attributed members) + unpinned WS3-A/B/C/D/H4 surfaces recorded above.
+
+## Consolidated re-freeze preparation reconciliation note (2026-12-15)
+
+Recorded under AUTHORITY-CHORAIS-MVP-ER-01-WS3-XM8-CONSOLIDATED-REFREEZE-PREPARATION-01
+(additive ledger maintenance only; manifest untouched).
+
+1. Live recomputation (`shasum -a 256`, 2026-12-15) of all 18 drift paths, the manifest and the
+   unpinned H4 surfaces confirms **zero drift since the WS3-D-H4 close-out gate record**: every
+   recomputed value equals the most recent ledger-recorded resulting digest, the manifest digest
+   remains `c29c6aebd0158d61f069e45f0f0faae811dee7a0e6a959158dad7ab7587894ad` with 397 members,
+   and `tests/golden/errors/scena_validation_error.chord` remains at `ac96e0bf3b6151a093c3c9ed5deb4616a5fdf68692c5439935f15d61a6591127`.
+
+2. **Ledger-gap correction (intermediate digest attribution).** The WS3-D-G3 close-out §1 table
+   recorded resulting digests for four of the six pinned files modified in the WS3-D implementation
+   phase but omitted `chord/parser/ast.py` and `chord/ir/builder.py`, both of which carry WS3-D
+   authorisation rows ("New row (WS3-D)") with pre-edit baselines `5dab9f084915dd1e1945544a814a3e9ac4bda44ab759ee12369d522dd526a5e8`
+   and `2bf83b4210f45335731dac98451161b9e82422cf28269f35b67d9077dc146c2e`. The missing resulting
+   digests are recorded here:
+
+   | File | Pre-edit (WS3-D baseline) | Resulting digest (WS3-D D5) | Attribution |
+   |---|---|---|---|
+   | `chord/parser/ast.py` | `5dab9f084915dd1e1945544a814a3e9ac4bda44ab759ee12369d522dd526a5e8` | `33b2fe43a95f4a262eedbd02e3eb70ee15310566539da2252b822e95993e224b` | WS3-D D5 Option B: `outputs` attribute on `ScenaDecl` + ordered body entry + `visitScenaOutputsField` visitor (authorisation row "New row (WS3-D)"); implemented in commit `12e9ceee` ("WS3-D D5: declarative Scena-level composition output (Option B)") |
+   | `chord/ir/builder.py` | `2bf83b4210f45335731dac98451161b9e82422cf28269f35b67d9077dc146c2e` | `ec025cb090c2f321860916997fa0a7f310c9b85dd607de1c3c2ef8bb4cbf4927` | WS3-D D5 Option B: `outputs` section dispatch in `build_scena_ir` + `_determine_scena_block_presence` enumeration + output-map lowering to `ValueIR` (authorisation row "New row (WS3-D)"); implemented in commit `12e9ceee` |
+
+   Both resulting digests were verified live against the committed HEAD working tree at
+   recomputation. The gap was one of recording, not of authority or drift: the lockdown failing-path
+   population at every subsequent gate (16 → 18) already contained both paths, and the path-level
+   reconciliation claims at WS3-D-G3 close-out and H4 close-out remain correct. With this note,
+   every one of the 18 drift paths has a complete frozen-baseline → current-digest chain recorded
+   in this ledger. Status of both paths remains **AUTHORISED, PENDING CONSOLIDATED RE-FREEZE**.
