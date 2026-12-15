@@ -283,4 +283,24 @@ PWA-6/CR-05 remains the governing mechanism for individual work-state dispositio
 
 ---
 
-End of FM-M6-CANDIDATE — Future Concern. STATUS = FUTURE CONCERN (recorded; do not pursue; unimplemented; design inputs linked 2026-12-15 per D-ACT-4)
+## ADDENDUM 02 — Authority Disposition: CONSUMED-BY-FM-M8 for work-state and tranche-lifecycle formalisation (additive, 2026-12-15)
+
+**Authority basis:** AUTHORITY-FUGUE-FM-M8-RATIFICATION-AND-IMPLEMENTATION-DIRECTION-01 §4 (R-2) and §5 (R-3 — "CONSUMED BY FM-M8, WITH RESIDUAL SCOPE PRESERVED"). Additive entry only; historical content above remains intact. Disposition record: `.fugue/history/governance/FM-M8/RAT-D3-FM-M6-CANDIDATE-DISPOSITION-01.md`.
+
+**Consumed scope** (now governed by the ratified FM-M8 directive — Fugue Work-State and Tranche Lifecycle Model, ratified text at `.fugue/history/governance/FM-M8/RAT-D2-FM-M8-RATIFIED-DIRECTIVE-01.md`): project working artefact recognition; programme and tranche alignment; cross-programme ownership; historical promotion; reference migration; working-copy retirement; session-log integration; preservation governance.
+
+**Residual scope PRESERVED within this concern** (not established by FM-M8; no covering future concern exists; per the disposition's anti-duplication instruction these remain recorded here rather than in a new concern):
+
+- Project Scope as a first-class operational model.
+- Themes (cross-cutting concerns / strategic threads spanning programmes, tranches and ADRs).
+- Project-level ownership models for cross-cutting outputs (cross-programme ADRs, repository architecture decisions, strategic reviews).
+- Cross-cutting ADR representation.
+- Project-level provenance and discovery surfaces.
+
+FM-M8 establishes no new record class; the question "Are Project Working Artefacts a distinct record class?" is answered by FM-M8's ratification boundary (working artefacts recognised within existing classes).
+
+**Interim governance update:** ADDENDUM 01's interim rules were framed "until FM-M6 is separately accepted". The FM-M8 ratification resolves that framing for the work-state lifecycle: FM-M8 is RATIFIED and, once operationalised via AUTHORITY-FUGUE-FM-M8-GOVERNANCE-IMPLEMENTATION-01, governs new work-state transitions (forward-only). PWA-6/CR-05 remains binding where FM-M8 does not apply (ratification R-8). The eight D-ACT-4 §4 interim rules remain in force for anything FM-M8 does not cover.
+
+---
+
+End of FM-M6-CANDIDATE — Future Concern. STATUS = CONSUMED-BY-FM-M8 (work-state and tranche-lifecycle scope) · RESIDUAL FUTURE CONCERN (themes, project scope, cross-cutting ownership/ADR representation, project-level provenance) — recorded; do not pursue pending the Recommended Future Trigger; unimplemented residual scope; design inputs linked 2026-12-15 per D-ACT-4 (ADDENDUM 01); disposition recorded 2026-12-15 per FM-M8 ratification (ADDENDUM 02)
