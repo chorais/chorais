@@ -1,0 +1,363 @@
+{
+ "AUTHORITY-CHORAIS-MVP-DESTINATION-ASSESSMENT-01": {
+  "citing_records": 3,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/assessment/ASSESSMENT-PACKAGE.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-charter.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-CONSOLIDATED-RATIFICATION-01.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-AGGREGATE-XM8-SIX-ENTRY-PRESERVATION-01": {
+  "citing_records": 5,
+  "cited_files_sample": [
+   ".fugue/future/fcqr/FCQR-CURRENT-STATE.md",
+   ".fugue/future/fcqr/INDEX.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-AGGREGATE-XM8-SIX-ENTRY-PRESERVATION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-XM8-BLOCKER-EVIDENCE-COMMISSION-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/active-tranche.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-C7A-NAMED-AGGREGATE-CORRECTION-01": {
+  "citing_records": 4,
+  "cited_files_sample": [
+   ".fugue/future/fcqr/FCQR-CURRENT-STATE.md",
+   ".fugue/future/fcqr/INDEX.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-C7A-CLOSURE-DISPOSITION-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/active-tranche.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-ADR-QUALITY-REVIEW-01": {
+  "citing_records": 4,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-ADR-QUALITY-REVIEW-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-RATIFICATION-DISPOSITION-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/active-tranche.md",
+   "docs/adr/ADR-0162-execution-suspension-checkpointing-rehydration-recovery.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-RATIFICATION-DISPOSITION-01": {
+  "citing_records": 8,
+  "cited_files_sample": [
+   ".fugue/future/fcqr/INDEX.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-RATIFICATION-DISPOSITION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-RATIFICATION-DISPOSITION-01\u2014ADDENDUM-ADR-0162-GOVERNANCE-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-FINAL-ACCEPTANCE-DISPOSITION-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/MVP-RESIDUAL-CONCERNS-REGISTER-01.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01": {
+  "citing_records": 3,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-LIMITATIONS-RESOLUTION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-RC-WS4-6-IMPLEMENTATION-ACCEPTANCE-01.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-LIMITATIONS-RESOLUTION-01": {
+  "citing_records": 4,
+  "cited_files_sample": [
+   ".fugue/future/fcqr/FCQR-CURRENT-STATE.md",
+   ".fugue/future/fcqr/INDEX.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-LIMITATIONS-RESOLUTION-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/active-tranche.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-ECOS-J-DOCUMENTATION-FUTURE-CONCERN-01": {
+  "citing_records": 8,
+  "cited_files_sample": [
+   ".fugue/future/ecos/FUTURE-DOC-ECOS-J-DEVELOPER-DOCUMENTATION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-ECOS-J-DOCUMENTATION-FUTURE-CONCERN-01-ADDENDUM-DOC-MATRIX-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-ECOS-J-DOCUMENTATION-FUTURE-CONCERN-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/MVP-RESIDUAL-CONCERNS-REGISTER-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/active-tranche.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-FUGUE-WORK-STATE-RECONCILIATION-01": {
+  "citing_records": 1,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-FUGUE-WORK-STATE-RECONCILIATION-01.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-MVP-RESIDUAL-CONCERNS-REGISTER-01": {
+  "citing_records": 6,
+  "cited_files_sample": [
+   ".fugue/future/fcqr/FCQR-CURRENT-STATE.md",
+   ".fugue/future/fcqr/INDEX.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-MVP-RESIDUAL-CONCERNS-REGISTER-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-FINAL-ACCEPTANCE-AND-WS3-B-ISSUE-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/MVP-RESIDUAL-CONCERNS-REGISTER-01.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-RC-FCP-1-AGGREGATE-STRATEGY-REALISATION-01": {
+  "citing_records": 4,
+  "cited_files_sample": [
+   ".fugue/future/fcqr/FCQR-CURRENT-STATE.md",
+   ".fugue/future/fcqr/INDEX.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-C7A-CLOSURE-DISPOSITION-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/active-tranche.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-RC-WS4-6-LEVEL-S-TIMEOUT-LANGUAGE-REALISATION-01": {
+  "citing_records": 4,
+  "cited_files_sample": [
+   ".fugue/future/fcqr/FCQR-CURRENT-STATE.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-RC-WS4-6-IMPLEMENTATION-ACCEPTANCE-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-RC-WS4-6-LEVEL-S-TIMEOUT-LANGUAGE-REALISATION-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/active-tranche.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-STANDING-PAUSES-REVIEW-01": {
+  "citing_records": 1,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-STANDING-PAUSES-REVIEW-01.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-WS1-CERTIFIED-SURFACE-DETERMINATION-COMMISSION-01": {
+  "citing_records": 6,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/programme-charter.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-TRANCHE-OPENING-AND-RECORD-PROMOTION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS1-CERTIFIED-SURFACE-RATIFICATION-01.md",
+   ".fugue/programmes/INDEX.md",
+   ".fugue/state/CHORAIS-MVP-ER/active-tranche.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-WS1-EXECUTION-IMPLEMENTATION-01": {
+  "citing_records": 9,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS1-EXECUTION-IMPLEMENTATION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS1-I11-ACCEPTANCE-DISPOSITION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS1-PHASE4-ACCEPTANCE-DISPOSITION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS1-PHASE4-PROCEED-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS1-PHASE5-ACCEPTANCE-DISPOSITION-01.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-WS1-IMPLEMENTATION-READINESS-01": {
+  "citing_records": 2,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS1-CERTIFIED-SURFACE-RATIFICATION-01.md",
+   ".fugue/programmes/INDEX.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-BINDING-REALISATION-01": {
+  "citing_records": 6,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-BINDING-REALISATION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-IMPLEMENTATION-ISSUE-DISPOSITION-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/active-tranche.md",
+   "docs/examples-matrix.md",
+   "docs/tutorials-matrix.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-FINAL-ACCEPTANCE-AND-WS3-B-ISSUE-01": {
+  "citing_records": 7,
+  "cited_files_sample": [
+   ".fugue/future/fcqr/FCQR-CURRENT-STATE.md",
+   ".fugue/future/fcqr/INDEX.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-FINAL-ACCEPTANCE-AND-WS3-B-ISSUE-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/MVP-RESIDUAL-CONCERNS-REGISTER-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/active-tranche.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-WS3-B-JOIN-RESULT-BINDING-REALISATION-01": {
+  "citing_records": 7,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-FINAL-ACCEPTANCE-AND-WS3-B-ISSUE-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-B-ACCEPTANCE-DISPOSITION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-B-JOIN-RESULT-BINDING-REALISATION-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/active-tranche.md",
+   "docs/examples-matrix.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-INTERPOLATOR-REALISATION-01": {
+  "citing_records": 5,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-INTERPOLATOR-REALISATION-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/active-tranche.md",
+   "docs/examples-matrix.md",
+   "docs/tutorials-matrix.md",
+   "docs/walkthrough-matrix.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-ASSESSMENT-01": {
+  "citing_records": 1,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-ASSESSMENT-01.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-DISPOSITION-01": {
+  "citing_records": 3,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-CONFIRMATION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-DISPOSITION-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/active-tranche.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-COMPLETION-HARDENING-01": {
+  "citing_records": 7,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-COMPLETION-HARDENING-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-HARDENING-ACCEPTANCE-AND-CLI-RATIFICATION-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/MVP-RESIDUAL-CONCERNS-REGISTER-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/active-tranche.md",
+   "docs/adr/ADR-0162-execution-suspension-checkpointing-rehydration-recovery.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-HARDENING-ACCEPTANCE-AND-CLI-RATIFICATION-01": {
+  "citing_records": 9,
+  "cited_files_sample": [
+   ".fugue/future/fcqr/INDEX.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-COMPLETION-HARDENING-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-H4-CLI-ACCEPTANCE-DISPOSITION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-HARDENING-ACCEPTANCE-AND-CLI-RATIFICATION-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/MVP-RESIDUAL-CONCERNS-REGISTER-01.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01": {
+  "citing_records": 5,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/active-tranche.md",
+   "docs/examples-matrix.md",
+   "docs/tutorials-matrix.md",
+   "docs/walkthrough-matrix.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01": {
+  "citing_records": 7,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-BINDING-REALISATION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-B-ACCEPTANCE-DISPOSITION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-B-JOIN-RESULT-BINDING-REALISATION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-INTERPOLATOR-REALISATION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-WS3-DESIGN-ACCEPTANCE-AND-ARCHITECTURE-RATIFICATION-01": {
+  "citing_records": 4,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-DESIGN-ACCEPTANCE-AND-ARCHITECTURE-RATIFICATION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3A-REFERENCE-RESOLUTION-IMPLEMENTATION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/MVP-GOV1-01-RESOLUTION-LOCUS-DETERMINATION-AND-DESIGNATION-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/active-tranche.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-WS3-FCQR-CURRENCY-AND-PRESERVATION-01": {
+  "citing_records": 6,
+  "cited_files_sample": [
+   ".fugue/future/fcqr/FCQR-CURRENT-STATE.md",
+   ".fugue/future/fcqr/INDEX.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-DISPOSITION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-FCQR-CURRENCY-AND-PRESERVATION-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/MVP-RESIDUAL-CONCERNS-REGISTER-01.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-WS3-TRANSITION-AND-XM8-DEFERRAL-01": {
+  "citing_records": 2,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-TRANSITION-AND-XM8-DEFERRAL-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/active-tranche.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-WS3-XM8-CONSOLIDATED-REFREEZE-01": {
+  "citing_records": 3,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-DISPOSITION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-XM8-CONSOLIDATED-REFREEZE-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/active-tranche.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-WS3-XM8-CONSOLIDATED-REFREEZE-PREPARATION-01": {
+  "citing_records": 2,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-XM8-CONSOLIDATED-REFREEZE-PREPARATION-01.md",
+   ".fugue/state/CHORAIS-MVP-ER/MVP-RESIDUAL-CONCERNS-REGISTER-01.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-WS4-PARALLELISM-AND-COORDINATION-01": {
+  "citing_records": 6,
+  "cited_files_sample": [
+   ".fugue/future/fcqr/FCQR-CURRENT-STATE.md",
+   ".fugue/future/fcqr/INDEX.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS4-ACCEPTANCE-AND-FUTURE-CONCERNS-DISPOSITION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS4-CLOSURE-DISPOSITION-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS4-PARALLELISM-AND-COORDINATION-01.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-01-XM8-BLOCKER-EVIDENCE-COMMISSION-01": {
+  "citing_records": 2,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-TRANSITION-AND-XM8-DEFERRAL-01.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-XM8-BLOCKER-EVIDENCE-COMMISSION-01.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-WS1-PREIMPLEMENTATION-DECISIONS-01": {
+  "citing_records": 3,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/preimplementation/DECISION-PACKAGE.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-charter.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-CONSOLIDATED-RATIFICATION-01.md"
+  ]
+ },
+ "AUTHORITY-CHORAIS-MVP-ER-WS1-SEMANTIC-REALISATION-AUDIT-01": {
+  "citing_records": 4,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/audit/AUDIT-PACKAGE.md",
+   ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/preimplementation/DECISION-PACKAGE.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-charter.md",
+   ".fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-CONSOLIDATED-RATIFICATION-01.md"
+  ]
+ },
+ "REGISTRY-ARCHITECTURE": {
+  "citing_records": 195,
+  "cited_files_sample": [
+   ".fugue/future/fcqr/FCQR-CURRENT-STATE-AUTHORITY-RECEIPT.md",
+   ".fugue/future/fcqr/FCQR-REFRESH-01-REVIEW.md",
+   ".fugue/future/fcqr/INDEX.md",
+   ".fugue/future/future-concern-register.md",
+   ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/assessment/ASSESSMENT-PACKAGE.md"
+  ]
+ },
+ "WS3-COMMISSIONING-INPUTS": {
+  "citing_records": 1,
+  "cited_files_sample": [
+   ".fugue/state/CHORAIS-MVP-ER/active-tranche.md"
+  ]
+ },
+ "adr-candidates": {
+  "citing_records": 103,
+  "cited_files_sample": [
+   ".fugue/future/future-concern-register.md",
+   ".fugue/history/DEMO-ALIGNMENT/DEMO-AL-1/session-log.md",
+   ".fugue/history/DEMO-ALIGNMENT/DEMO-AL-1/state/active-tranche.md",
+   ".fugue/history/DEMO-ALIGNMENT/DEMO-AL-1/state/initial-decor.md",
+   ".fugue/history/DEMO-ALIGNMENT/DEMO-AL-1/state/startup-report.md"
+  ]
+ },
+ "adr-extraction": {
+  "citing_records": 30,
+  "cited_files_sample": [
+   ".fugue/history/ECOS-ecosystem-expansion/ECOS-F/ECOS-F-TRANCHE-A-charter.md",
+   ".fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-A/DECOR.md",
+   "docs/adr/ADR-0115-knowledge-ontology-stewardship-foundations.md",
+   "docs/adr/ADR-0116-knowledge-assertion-model.md",
+   "docs/adr/ADR-0117-fact-status-and-behaviour-profiles.md"
+  ]
+ },
+ "tmp-wsb5-preserve": {
+  "citing_records": 1,
+  "cited_files_sample": [
+   ".fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-15-Understanding-Realisation/session-log.md"
+  ]
+ },
+ "tranche-candidates": {
+  "citing_records": 95,
+  "cited_files_sample": [
+   ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/audit/AUDIT-PACKAGE.md",
+   ".fugue/history/ECOS-ecosystem-expansion/AUTHORITY-ECOS-F-17-PRESERVATION-AND-TRANSITION-01.md",
+   ".fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-OPENING-COMMISSION-ADDENDUM-02.md",
+   ".fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-OPENING-COMMISSION-ADDENDUM-03.md",
+   ".fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-WS-B-2-PRESERVATION-RECEIPT-01.md"
+  ]
+ }
+}
