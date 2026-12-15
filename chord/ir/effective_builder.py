@@ -123,6 +123,25 @@ class EffectiveIRBuilderError(EffectiveIRError):
     pass
 
 
+class PersonaCarriageError(EffectiveIRBuilderError):
+    """WS5-A: authored persona carriage could not be resolved during lowering.
+
+    Raised when a persona-kind stage invocation row cannot be bound to exactly
+    one authored persona declaration, or when the reserved carriage argument
+    key collides with an authored argument. Failure is loud by design
+    (PA-08/PA-21 family): carriage absence must never fall through to a
+    synthetic default persona.
+    """
+
+    pass
+
+
+# WS5-A reserved argument key carrying authored persona identity through
+# lowering to the runtime dispatch boundary. Cannot collide with a resolvable
+# authored reference namespace; collisions raise PersonaCarriageError.
+WS5A_AUTHORED_PERSONA_ARGUMENT_KEY = "__ws5a_authored_persona__"
+
+
 class ReferenceResolutionError(EffectiveIRBuilderError):
     pass
 
@@ -3275,10 +3294,7 @@ class EffectiveIRBuilder:
                         kind=inv.kind,
                         target=inv.target,
                         dsl_name=inv.dsl_name,
-                        arguments={
-                            key: copy.deepcopy(inv.arguments[key])
-                            for key in sorted(inv.arguments)
-                        },
+                        arguments=self._ws5a_persona_carriage_arguments(inv),
                         source_order=inv.source_order,
                     )
                     for inv in stage.invocations
@@ -3361,6 +3377,65 @@ class EffectiveIRBuilder:
 
         return copied
 
+    def _ws5a_persona_carriage_arguments(self, inv: InvocationIR) -> dict[str, ValueIR]:
+        """WS5-A: copy invocation arguments, attaching authored persona carriage.
+
+        Certified-surface provision (disposition §3.3, ``effective_builder.py``
+        authored persona carriage): persona-kind stage invocation rows carry
+        their authored persona identity (name + version, verbatim from the
+        unique matching authored ``PersonaIR``) into the effective IR as a
+        reserved ``__ws5a_authored_persona__`` map entry. Stage invocation rows
+        are name-only; exactly one authored persona must match. Zero or
+        multiple matches, and reserved-key collisions, fail loudly at lowering.
+
+        ``stage.parallel_actions`` rows are deliberately untouched (PA-21):
+        parallel persona participation is WS5-B scope and unsupported parallel
+        persona rows must continue to fail explicitly at the runtime boundary.
+        """
+        arguments: dict[str, ValueIR] = {
+            key: copy.deepcopy(inv.arguments[key])
+            for key in sorted(inv.arguments)
+        }
+        if inv.kind != "persona":
+            return arguments
+
+        if WS5A_AUTHORED_PERSONA_ARGUMENT_KEY in arguments:
+            raise PersonaCarriageError(
+                f"Reserved persona carriage key '{WS5A_AUTHORED_PERSONA_ARGUMENT_KEY}' "
+                f"collides with an authored argument on persona invocation "
+                f"target '{inv.target}'"
+            )
+
+        matches = [
+            persona
+            for persona in self.file_ir.personas.values()
+            if persona.name == inv.target
+        ]
+        if not matches:
+            raise PersonaCarriageError(
+                f"Persona invocation target '{inv.target}' does not match any "
+                f"authored persona declaration"
+            )
+        if len(matches) > 1:
+            versions = ", ".join(
+                sorted(f"{persona.name}@{persona.version}" for persona in matches)
+            )
+            raise PersonaCarriageError(
+                f"Persona invocation target '{inv.target}' matches multiple "
+                f"authored persona declarations ({versions}); stage invocation "
+                f"rows are name-only and must resolve to exactly one persona"
+            )
+
+        persona = matches[0]
+        arguments[WS5A_AUTHORED_PERSONA_ARGUMENT_KEY] = MapIR(
+            entries={
+                "name": StringIR(value=persona.name),
+                "version": StringIR(value=persona.version),
+            },
+            provenance="derived",
+        )
+        return {key: arguments[key] for key in sorted(arguments)}
+
 
 __all__ = [
     "AmbiguousOverrideTargetError",
@@ -3374,6 +3449,7 @@ __all__ = [
     "InvalidReferencePathError",
     "MetadataPropagationError",
     "OverrideResolutionError",
+    "PersonaCarriageError",
     "ReferenceResolutionError",
     "ReferenceToNonValueError",
     "ResolutionContext",

@@ -54,3 +54,13 @@ intended modification and the authorising provision. Post-edit current digests a
 gate-level reconciliation reports (A-D11) and re-verified at each XM8 lockdown gate run.
 
 <!-- Rows appended below during WS5-A implementation. -->
+
+## Drift row 1 — chord/ir/effective_builder.py (Phase P1, carriage D1)
+
+- **File**: `chord/ir/effective_builder.py`
+- **Original (pre-edit) digest**: `54cf3c6999a05187a3244e9f040a9338e515ddee4c7d656f96a8d81a770d6855` (matches manifest)
+- **Authorising provision**: certified-surface disposition §3.3 surface schedule row "`chord/ir/effective_builder.py` — Authored persona carriage"; disposition D-7 (WS5-A behavioural implementation authorised within approved surfaces); parent commission §5 (authored persona carriage) and supplementary commission §11 Phase P1
+- **Exact intended modification**: additive carriage of authored persona identity into persona-kind stage invocation rows during lowering — a new module-level reserved key `__ws5a_authored_persona__` attached as a `MapIR` entry in `InvocationIR.arguments` (name + version copied verbatim from the unique matching authored `PersonaIR` in `file_ir.personas`); exactly-one name match enforced with loud `PersonaCarriageError` (new additive `EffectiveIRBuilderError` subclass) on zero or multiple matches or on reserved-key collision; `stage.parallel_actions` rows untouched (PA-21 parallel boundary); no other behaviour changed
+- **Status**: AUTHORISED, PENDING CONSOLIDATED WS5-A RE-FREEZE
+- **Recorded**: 2026-12-15, before modification
+- **Post-edit digest (verified)**: `a9db83a3384bc97c3ef1e2c6aa09ea0fbc76379fe01deebaff726609d76be365` — XM8 lockdown re-run after the D1 carriage edit and after sanity 141/141, lowering unit suites 82/82, golden+dark 650+14 subtests green, full unit 10,541/12/0 (baseline-exact): 1 subfailure = THIS row only (`chord/ir/effective_builder.py`); 403 other subtests MATCH; no unexplained drift (§7.2 reconciliation clean)
