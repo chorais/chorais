@@ -132,7 +132,7 @@
     "chorais/runtime/chorus_executor.py": "3867767d98a6a946450084c45ec1a62606a02907606b65e3600e1fe9bb68d483",
     "chorais/runtime/cluster_executor.py": "353c27f340841e6bd39d5d7148a7a3c4fbd305fa29ce1f0284968d10383672b8",
     "chorais/runtime/context.py": "865b1cb30827907e31cdece2acf0edce22262fcb2164ff372d37326ada7ccc3f",
-    "chorais/runtime/context_builder.py": "90fc99742f0dae84780223784bfda66389a97ee3e953095be7503bb4b4b845c9",
+    "chorais/runtime/context_builder.py": "ca1725124b239ae77cf7134affc2356e5b41badcef46b79b7b1c0f684549f068",
     "chorais/runtime/determinism_contract.py": "dbbdb2e3b5033b7aa7fa0e96770764286aa3375dfb006ab453dfc2b457bf2e91",
     "chorais/runtime/diagnostics.py": "167136a3f8c8f7474807520f24d1a1f5e4c18ba2eb411fed6934a6cba51e45e6",
     "chorais/runtime/errors.py": "d588943629d66683bd68fa71b59c61cbe4e5c67d453116e196e5d519a9f64c9c",
@@ -168,12 +168,12 @@
     "chorais/runtime/replay_contract.py": "0903ab4602a4112ad00f9fc25229e94133427a813616fd05abfbd3136bee0010",
     "chorais/runtime/replay_harness.py": "c9d33b09e785439ebfc5757d715577a611fc2ebbb3f2405bac8a116fdfed1e09",
     "chorais/runtime/replay_observability.py": "7dcef52191608858db4acff909878d738c36122897df507649efb691ad04bbff",
-    "chorais/runtime/runtime_classes.py": "9891005acdb9c1215ee901cdefec62806e0fb52997c4e88227a1ca292c1643bc",
-    "chorais/runtime/runtime_loop.py": "c8af6cd127bcf978b30fcf3447c55e771177753d5bc06144f903bb3c4e0e49b9",
+    "chorais/runtime/runtime_classes.py": "050f1b1c64d2ca554fff16e9272fa0f45b94a5be18c47e89a6d8398d559042f6",
+    "chorais/runtime/runtime_loop.py": "0b4dacd9c5dfb838912c0a93983b388ef34ebaf863510b0147970870ada10ea7",
     "chorais/runtime/runtime_loop_debug.py": "08b975748cd1a0befdc49888213cd2ae8b6e79a34f3631e6e69a634f1ed21eac",
     "chorais/runtime/runtime_loop_observability.py": "45c403e0c18daa4292e5dba7255baafd726a2454b93dd2ab9b0285a3aa317909",
     "chorais/runtime/scena_runtime.py": "cc777e33544f3110eaa813dc2bbef029e34c9d0e9f77fef091e86c0240904f8e",
-    "chorais/runtime/stage_executor.py": "ad3d9aeef5a9f83db484e280c57218d86ebd7c368ffad58351ffee6020b84174",
+    "chorais/runtime/stage_executor.py": "86f6dd2a61ad63df51146f7fad37031fb2a157798ea3a3e062a62f979e025594",
     "chorais/runtime/surface_fence.py": "e7d01801893d4cc215fc23abc16f538a0a7edd446f435b3d4f951e8cb96bede4",
     "chorais/runtime/tool_governance.py": "7fa2aaf0dfbd032d01844f40570145e20166805b817ba1df85d716596a64f7d6",
     "chorais/runtime/tool_invoker.py": "4658f7762c51d844c8944b74111632e3abf1783ec3446f9b8449f33ab22fd7cf",
@@ -189,7 +189,7 @@
     "chorais/safety/registry.py": "d2856ebd8c4687adc53a30cf5a39b29c8ad7c4e47cccce74bd4ca208b3c9cb0e",
     "chorais/safety/runtime.py": "bccf2cbf775c6327dbd1c3a200db05773dd1feb53ecfdc6e3f09bf9f9fb3a7ac",
     "chorais/scena/__init__.py": "9ca76715ce3a6b5192ae70cfd8683e348913121bd6b0b62cc6c8087709d36578",
-    "chorais/scena/ast.py": "e18a93a4a960f8bea1173df023d761632ade9df659db23c57aa60729ffa0b331",
+    "chorais/scena/ast.py": "3363393ab7cf421f7e437513acaabb4132d0dfd94bf093348d99b3e4a46f104b",
     "chorais/scena/canonical.py": "e1c3bce6c74711381033231a69b868e5a3211dd771b02af24ee8f8375f27a642",
     "chorais/scena/canonicalisation/__init__.py": "b2f3979878ab08f3d1d78851561a39af9096c4cdfd45f1895070371103e98606",
     "chorais/scena/canonicalisation/api.py": "b90aa05f38f9b0c881f3341c7e160ac8e6566a9ce0f4adcba778d42336abc6ca",
@@ -254,9 +254,9 @@
     "chorais/workspace/__init__.py": "1317a0f96a2a4adb4ac74fd49147472c1611383c287d1cbc03589d6030d4d5d4",
     "chorais/workspace/registry.py": "a09ffe6220512144d89fec50463916429d00874097fec77020c866e32a1fdfc0",
     "chord/bootstrap/__init__.py": "a274a67d57da4f7e065ef1e91f607badf1124283619651aa1dc713a633e7fbbe",
-    "chord/bootstrap/chord_to_scena.py": "1e7863b68d3142766ea564ef0dfef31ea923ed3054599de43f5db646b528c502",
-    "chord/bootstrap/run_chord.py": "a0c856178f281ccc5848a18196b6bb5cd0856e1293d22cd8ffe2cda200728178",
-    "chord/cli.py": "f55215eca71061011a301e91303ac1bfccb92d0178ac3fb4e0c95e5b05152725",
+    "chord/bootstrap/chord_to_scena.py": "fc3ec6161f01315416185788814946f84bb7c95598e781dc6568578f3176e9e1",
+    "chord/bootstrap/run_chord.py": "6ebbb09fa7ebf7c7d7dfeb377cd89449bc637d29cdb184f2dd06b0e46321a916",
+    "chord/cli.py": "383526505816a49b9761782763117faf7f8432a0da95c9e8148dd3ecec63af39",
     "chord/emitter/__init__.py": "f6abfb6c1cca0ea6aba1475709c08e6b52db686e74e6ba7210fc1e095d20fdec",
     "chord/emitter/canonical.py": "4bc91361b4eeff1ece0bfab82889f27f5c69e6dfd203548acc8fe86de911ceee",
     "chord/emitter/common.py": "97e89a4262553e5900e4b136e709815983d62e924884163d967bb6af4b73a374",
@@ -264,16 +264,16 @@
     "chord/errors.py": "b4bc8883008964a14cbe07b71458c117d9e60b4695013e531ee1482a046b2857",
     "chord/expansion/__init__.py": "ec77de64f42464593fc04e5842ddae110dbb4d5f76f23ee40bea0a8a9f6beb32",
     "chord/expansion/engine.py": "f0c1b855b2bcf84072a8bd433f6abd7fb3d10b4c19acf0c8c6a6ac7a2438bd3a",
-    "chord/ir/builder.py": "0a0dc79b8de3557fab12e4e0f58739afbe1530d303237de3183577796b3e7c25",
+    "chord/ir/builder.py": "ec025cb090c2f321860916997fa0a7f310c9b85dd607de1c3c2ef8bb4cbf4927",
     "chord/ir/effective_builder.py": "54cf3c6999a05187a3244e9f040a9338e515ddee4c7d656f96a8d81a770d6855",
     "chord/ir/normalizer.py": "6f8eb4f78207e135783ba4c1bdf31da79539ffca3a61eb0be67d06046452753a",
     "chord/ir/pipe_registry.py": "d79385ccbe86485df57cd01dc4518a965569f031f5e0591c1c093477b8658bd4",
-    "chord/ir/types.py": "e6180c0795c114514aac71e015e77dd352bc76c0352dba35f7bb1479094bb107",
+    "chord/ir/types.py": "1bf012689caee1b6d512c99f016376f7469e3fbc376faed38e6d5569163c81a9",
     "chord/ir/validator.py": "d892b2cc740f8882910acefaa135a20144f460775d8d2d24243b422575365ecb",
-    "chord/parser/ast.py": "d466f393ad5f10e91aa3a5a5f7d4797ee78f2dfe0e53986aecb0254957ada768",
+    "chord/parser/ast.py": "33b2fe43a95f4a262eedbd02e3eb70ee15310566539da2252b822e95993e224b",
     "chord/parser/generated/ChordLexer.py": "cfc9c0c6e87ccb0bd0c96796bea383549a78135e886da808b16346e1a600eb25",
-    "chord/parser/generated/ChordParser.py": "6345a1020332dcc887a128b3a462f7a411e5758895c366ab192979af8529e825",
-    "chord/parser/generated/ChordVisitor.py": "87f3a29ef08d1cd7788b2d7bf28d930be02e97fd8102d7dfb60cf2f9042ecfe7",
+    "chord/parser/generated/ChordParser.py": "dbaaa60f3ec61bcce4f8f73f903dd7206a78b15d084cbf8300e8adfb82513419",
+    "chord/parser/generated/ChordVisitor.py": "d75fff33c7a6294f0f9a8e63da1e38f3fcbe63bcf3da5f3e127d721d9174d7dc",
     "chord/stdlib/__init__.py": "4f7721becb8a7da75f0092c81c371b69ff3f508b320f0c3e6c053c97141b38ac",
     "chord/stdlib/import_graph.py": "4bd44f46242ef82771ddc6cc74a4c16794033c19b29332b5b3052a65198eb84b",
     "chord/stdlib/loader.py": "edcf29cba58723854a01ba118a3c2645cca28431516c31adf11a13b050325877",
@@ -324,17 +324,17 @@
     "docs/spec/runtime/scena-creation-ingestion-materialization-spec.md": "f1674ceda35720c65921bb17c8b9dcf6d93cc087752594834b32a3fab4c9a3ac",
     "docs/spec/runtime/trace-minimum-contract.md": "a81a224efb7e4abe1dc481702f2c48b6b49b0bc5505773eb3411869492cd6843",
     "tests/fixtures/mvp/dark/governance_metadata_error.chord": "49c7ea43f7606552f6f9bb6c443bbf02ea242c4d09a1683e75832f8b5c847883",
-    "tests/fixtures/mvp/golden_artifact_fingerprints.json": "b87107dc707aa2b0e8fe41984bbeed68de10c391692cf153294c47d87484a417",
+    "tests/fixtures/mvp/golden_artifact_fingerprints.json": "9f26bc989de675b174dc9923eb875bac1746627ec87f20caf4092a130f078e1f",
     "tests/golden/architecture/test_x69_architecture_diagrams_golden.py": "dfef1284f7c5a13e487a5835f1aec4380a05ce1525154d9a500e7c959983607c",
     "tests/golden/errors/canonicalisation_error.json": "aa79e5141e7bd1a2c035247344268d26ee44d2fe93b8759f8e62c071d0783ba3",
     "tests/golden/errors/expansion_error.json": "f2990a0574494a97c10f9cb9d7ede2fd5c89250c8642a643d9d59132e209270c",
-    "tests/golden/errors/ir_error.chord": "15f1e03b6f347a0bfbbd259a7bbca3bca9a9e467ce6a4aab96cde117e6b3605e",
-    "tests/golden/errors/ir_error.json": "62ba34b33ebeaf5e667ea26abf95b23331fef491c6cc0bfb559bc65b2b4c4314",
+    "tests/golden/errors/ir_error.chord": "89c15117bd5e87b419fafe9333321a6d279c4dde09d2fa60a2d6fb27780cacba",
+    "tests/golden/errors/ir_error.json": "d87032f0e0d00c697cdb6ef720370601306e31fd8b7b6e1e46d2ddc7b776fd42",
     "tests/golden/errors/parse_error.chord": "c6027ef47ed30e513bc666323c0add9ccf2681d02ec65c18ff693d9a6ba1b433",
     "tests/golden/errors/parse_error.json": "277fb23c283b3c489983e44651b04daa371616263020565c1d0eac045a78c5ce",
     "tests/golden/errors/runtime_error.json": "5b06491470a27760d3f47f693af1c64f61f5c6abd7a5a488afb80a5f5fe92a34",
-    "tests/golden/errors/validation_error.chord": "ac96e0bf3b6151a093c3c9ed5deb4616a5fdf68692c5439935f15d61a6591127",
-    "tests/golden/errors/validation_error.json": "7b38ca108c0e1632957f62d32d509f47a077e8aa0ff8b565a339ef0f3f342735",
+    "tests/golden/errors/validation_error.chord": "583ab00952dbcdc38b0c89ce91134efb1adaec916619192b4d2a94a0862d9333",
+    "tests/golden/errors/validation_error.json": "1fb006164381ff98ae7da26799f8571296e6c710d9d128ce846bec6c9c6e9386",
     "tests/golden/expansions/canonical_scena.json": "7a228d54b12f6feb6a7cdebce45373b3591eed3457b5dbbcdbe3ebe489eaab18",
     "tests/golden/expansions/executable_plan.json": "f041e6666a0e881aa0e6849c85346b5a493ccf5433a6b12ff589fb8ec96f999d",
     "tests/golden/expansions/input.chord": "ea6f96a8acc0c46a14c2edb0b3dc54bf3184dc373cdd7211fbfc10051130b0de",
@@ -396,7 +396,8 @@
     "tests/golden/x69_asset_generators.py": "089f015b0d8e04359add140faf3b11fdc8f5cfc35807c81caa5d9c8801857db5",
     "tests/mvp/test_xm8_lockdown.py": "a1d33e7579f999e8486a1a0138397a30db33cd1c6a68ac9e14f059ce2fc80103",
     "chorais/admission_security_gate.py": "35fc92e3ed804f8eb9da0f920c8b65ab32b8f3ffb15ed590db774a1312b212a9",
-    "chorais/execution/admission.py": "1a8a8449ddd68896229ef8718153c91edded6b3c86c3f52ef09a8108fac3c272"
+    "chorais/execution/admission.py": "1a8a8449ddd68896229ef8718153c91edded6b3c86c3f52ef09a8108fac3c272",
+    "tests/golden/errors/scena_validation_error.chord": "ac96e0bf3b6151a093c3c9ed5deb4616a5fdf68692c5439935f15d61a6591127"
   },
   "locked_surfaces": {
     "documentation_version": "X.M.8",
@@ -710,6 +711,90 @@
         }
       },
       "freeze_note": "WS-4 Consolidated XM8 Re-freeze (2026-12-13; authority act AUTHORITY-CHORAIS-MVP-ER-01-WS4-XM8-CONSOLIDATED-REFREEZE-01, executed under the WS-4 closure disposition as its mandatory preservation condition): the three WS-4-pinned surfaces \u2014 chorais/runtime/stage_executor.py (F2, parallel stage execution), chorais/runtime/runtime_loop.py (F3/F3c, parallel consumption + corrective wait validation, partial/freeze consumption, flush-locus carriage and StrategyError fixes) and chorais/scena/ast.py (F4/F4b, Level-I qualifier carriage) \u2014 are re-pinned to their authorised final digests, each attributed through the WS-4 freeze-digest ledger chains (WS4-FREEZE-DIGEST-LEDGER-01.md \u00a72/\u00a73/\u00a77) to authorised WS-4 implementation and corrective work accepted by AUTHORITY-CHORAIS-MVP-ER-01-WS4-CLOSURE-DISPOSITION-01. Drift was surfaced loudly at every posture capture since the WS-4 implementation (3 attributed subtest failures, never silently corrected); this freeze is the loud recorded correction event. Membership is unchanged at 397: no entry added or removed; chorais/runtime/parallel_coordinator.py remains outside manifest membership per closure disposition \u00a77.2, tracked through the WS-4 freeze ledger only. Version remains X.M.8, status remains locked, locked_surfaces and epochs unchanged (no epoch advancement authorised). The manifest was updated rather than replaced. The pre-freeze manifest digest is preserved in this ledger; governance records citing it are superseded by citation, never historical edit. XM8 remains authoritative."
+    },
+    "consolidated_ws3_refreeze": {
+      "date": "2026-12-15",
+      "authority": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-XM8-CONSOLIDATED-REFREEZE-01 (\u00a72 Authorised Preservation Population, \u00a76 Execution Authority), prepared by AUTHORITY-CHORAIS-MVP-ER-01-WS3-XM8-CONSOLIDATED-REFREEZE-PREPARATION-01 (XM8-D1..D8)",
+      "old_digest": "c29c6aebd0158d61f069e45f0f0faae811dee7a0e6a959158dad7ab7587894ad",
+      "re_pinned": {
+        "chorais/runtime/runtime_loop.py": {
+          "from": "c8af6cd127bcf978b30fcf3447c55e771177753d5bc06144f903bb3c4e0e49b9",
+          "to": "0b4dacd9c5dfb838912c0a93983b388ef34ebaf863510b0147970870ada10ea7"
+        },
+        "chord/ir/builder.py": {
+          "from": "0a0dc79b8de3557fab12e4e0f58739afbe1530d303237de3183577796b3e7c25",
+          "to": "ec025cb090c2f321860916997fa0a7f310c9b85dd607de1c3c2ef8bb4cbf4927"
+        },
+        "chord/parser/ast.py": {
+          "from": "d466f393ad5f10e91aa3a5a5f7d4797ee78f2dfe0e53986aecb0254957ada768",
+          "to": "33b2fe43a95f4a262eedbd02e3eb70ee15310566539da2252b822e95993e224b"
+        },
+        "chord/parser/generated/ChordParser.py": {
+          "from": "6345a1020332dcc887a128b3a462f7a411e5758895c366ab192979af8529e825",
+          "to": "dbaaa60f3ec61bcce4f8f73f903dd7206a78b15d084cbf8300e8adfb82513419"
+        },
+        "tests/fixtures/mvp/golden_artifact_fingerprints.json": {
+          "from": "b87107dc707aa2b0e8fe41984bbeed68de10c391692cf153294c47d87484a417",
+          "to": "9f26bc989de675b174dc9923eb875bac1746627ec87f20caf4092a130f078e1f"
+        },
+        "tests/golden/errors/ir_error.chord": {
+          "from": "15f1e03b6f347a0bfbbd259a7bbca3bca9a9e467ce6a4aab96cde117e6b3605e",
+          "to": "89c15117bd5e87b419fafe9333321a6d279c4dde09d2fa60a2d6fb27780cacba"
+        },
+        "tests/golden/errors/ir_error.json": {
+          "from": "62ba34b33ebeaf5e667ea26abf95b23331fef491c6cc0bfb559bc65b2b4c4314",
+          "to": "d87032f0e0d00c697cdb6ef720370601306e31fd8b7b6e1e46d2ddc7b776fd42"
+        },
+        "tests/golden/errors/validation_error.chord": {
+          "from": "ac96e0bf3b6151a093c3c9ed5deb4616a5fdf68692c5439935f15d61a6591127",
+          "to": "583ab00952dbcdc38b0c89ce91134efb1adaec916619192b4d2a94a0862d9333"
+        },
+        "tests/golden/errors/validation_error.json": {
+          "from": "7b38ca108c0e1632957f62d32d509f47a077e8aa0ff8b565a339ef0f3f342735",
+          "to": "1fb006164381ff98ae7da26799f8571296e6c710d9d128ce846bec6c9c6e9386"
+        },
+        "chorais/runtime/stage_executor.py": {
+          "from": "ad3d9aeef5a9f83db484e280c57218d86ebd7c368ffad58351ffee6020b84174",
+          "to": "86f6dd2a61ad63df51146f7fad37031fb2a157798ea3a3e062a62f979e025594"
+        },
+        "chorais/runtime/runtime_classes.py": {
+          "from": "9891005acdb9c1215ee901cdefec62806e0fb52997c4e88227a1ca292c1643bc",
+          "to": "050f1b1c64d2ca554fff16e9272fa0f45b94a5be18c47e89a6d8398d559042f6"
+        },
+        "chord/bootstrap/run_chord.py": {
+          "from": "a0c856178f281ccc5848a18196b6bb5cd0856e1293d22cd8ffe2cda200728178",
+          "to": "6ebbb09fa7ebf7c7d7dfeb377cd89449bc637d29cdb184f2dd06b0e46321a916"
+        },
+        "chorais/runtime/context_builder.py": {
+          "from": "90fc99742f0dae84780223784bfda66389a97ee3e953095be7503bb4b4b845c9",
+          "to": "ca1725124b239ae77cf7134affc2356e5b41badcef46b79b7b1c0f684549f068"
+        },
+        "chorais/scena/ast.py": {
+          "from": "e18a93a4a960f8bea1173df023d761632ade9df659db23c57aa60729ffa0b331",
+          "to": "3363393ab7cf421f7e437513acaabb4132d0dfd94bf093348d99b3e4a46f104b"
+        },
+        "chord/bootstrap/chord_to_scena.py": {
+          "from": "1e7863b68d3142766ea564ef0dfef31ea923ed3054599de43f5db646b528c502",
+          "to": "fc3ec6161f01315416185788814946f84bb7c95598e781dc6568578f3176e9e1"
+        },
+        "chord/cli.py": {
+          "from": "f55215eca71061011a301e91303ac1bfccb92d0178ac3fb4e0c95e5b05152725",
+          "to": "383526505816a49b9761782763117faf7f8432a0da95c9e8148dd3ecec63af39"
+        },
+        "chord/ir/types.py": {
+          "from": "e6180c0795c114514aac71e015e77dd352bc76c0352dba35f7bb1479094bb107",
+          "to": "1bf012689caee1b6d512c99f016376f7469e3fbc376faed38e6d5569163c81a9"
+        },
+        "chord/parser/generated/ChordVisitor.py": {
+          "from": "87f3a29ef08d1cd7788b2d7bf28d930be02e97fd8102d7dfb60cf2f9042ecfe7",
+          "to": "d75fff33c7a6294f0f9a8e63da1e38f3fcbe63bcf3da5f3e127d721d9174d7dc"
+        }
+      },
+      "added": {
+        "tests/golden/errors/scena_validation_error.chord": "ac96e0bf3b6151a093c3c9ed5deb4616a5fdf68692c5439935f15d61a6591127"
+      },
+      "membership": "397 -> 398 (exactly one authorised membership addition, XM8-D4 separately justified)",
+      "freeze_note": "WS-3 Consolidated XM8 Re-freeze (2026-12-15; authority act AUTHORITY-CHORAIS-MVP-ER-01-WS3-XM8-CONSOLIDATED-REFREEZE-01): the 18 WS-3-affected pinned surfaces are re-pinned to their authorised final digests and the accepted historical Scena-validation example tests/golden/errors/scena_validation_error.chord is admitted to membership (397 -> 398), each change attributed through the XM8-D2 digest-and-attribution matrix chains to authorised WS-3 implementation work (aggregate-strategy realisation, C-7a correction, golden-fixture re-authoring and companion corrections, fingerprint reconciliation, WS3-A binding, WS3-B join-result binding, WS3-C interpolator, WS3-D memory/persistence/output, H4 CLI alignment) accepted by AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-FINAL-ACCEPTANCE-DISPOSITION-01. Drift was surfaced loudly at every posture capture since the WS-3 implementation (18 attributed subtest discrepancies at the pre-freeze lockdown census, never silently corrected); this freeze is the loud recorded correction event. This re-freeze supersedes, by citation and completion, the six-entry interim re-pin obligations recorded under earlier interim acts; those interim records are preserved in the interim drift ledger and are superseded by citation, never historical edit. Version remains X.M.8 and status remains locked; locked_surfaces and epochs are unchanged (no epoch advancement authorised). The manifest was updated rather than replaced. The pre-freeze manifest digest is preserved in this block and in the interim ledger; governance records citing it are superseded by citation, never historical edit. XM8 remains authoritative."
     }
   }
 }
