@@ -5,7 +5,7 @@ description: Shared governance core binding all Fugue skills — skill contract,
 
 # Fugue Governance Core
 
-**Version: 1.7**
+**Version: 1.8**
 
 ## Purpose
 
@@ -365,6 +365,54 @@ amendment over replacement.
 At adoption, `.fugue/project-roadmap.md` is the sole recognised member.
 Classification of `codebase-guide.md`, `repository-map.md`, and
 `fugue-config.yaml` under this class is deferred to future governance.
+
+### Project Working Artefact Lifecycle (FM-M8)
+
+Adopted 2026-12-15 per the methodology amendment **FM-M8 — Work-State and
+Tranche Lifecycle Model**, ratified by
+AUTHORITY-FUGUE-FM-M8-RATIFICATION-AND-IMPLEMENTATION-DIRECTION-01
+(`.fugue/history/governance/FM-M8/RAT-D2-FM-M8-RATIFIED-DIRECTIVE-01.md`;
+issued for implementation by
+AUTHORITY-FUGUE-FM-M8-GOVERNANCE-IMPLEMENTATION-ISSUE-01).
+Work-state lifecycle rules only: the five record classes, the evidence
+hierarchy, DECOR, closure, ratification and mutation discipline are
+unchanged. Adoption is forward-only — existing records, session logs and
+completed Authority acts are unaffected.
+
+Project working artefacts (for example, transient project-scoped work
+products under governed working-artefact surfaces) are recognised within
+existing record classes; FM-M8 creates **no new record class and no new
+archive location**.
+
+**Ownership (O-1, amended wording).** Ownership of a project working
+artefact SHALL be established through: (1) an applicable Authority
+instrument explicitly identifying the artefact population or its owning
+commission; (2) the owning programme's authoritative state-domain records.
+Where those sources do not establish ownership, the following MAY inform an
+ownership recommendation: the programme registry; the future-concern
+register; existing historical provenance; related programme or tranche
+records. However, derived registry information, future-concern routing and
+directory proximity SHALL NOT independently establish ownership or
+authorise transfer. Where authoritative ownership remains unresolved,
+O-2 SHALL APPLY: RETAIN WITHOUT MUTATION AND RETURN FOR AUTHORITY
+DETERMINATION.
+
+**Transitions.** Any work-state transition — classification, routing,
+historical promotion/preservation, reference migration, working-copy
+retirement, or cross-programme transfer — requires its applicable Authority
+and lifecycle controls (PWA-6/CR-05 where applicable). Classification is
+never commissioning and never implementation authority. Cross-programme
+transfer requires the owning programme's authority. Historical records are
+never rewritten to repair references; reference corrections use additive
+mapping records.
+
+**Preservation.** Work-state preservation follows the ten-stage
+Work-State Preservation Pattern of the ratified FM-M8 directive: inventory
+→ classify → verify ownership → authorise an existing permitted destination
+→ preserve byte-faithfully → verify destination digests → establish
+additive reference mappings → assess dependencies → determine retirement
+eligibility → retire only under applicable Authority. The pattern
+establishes required controls, not permission to execute them.
 
 ### Executive Summaries (FM-M1)
 
@@ -884,3 +932,22 @@ work-unit lifecycle semantics are altered.
   dormancy rule or mutation rule is modified.
 - Applied under FM-M5-APPLICATION-02 (project-local skills only). Records:
   `chorais/.fugue/history/governance/FM-M5/APPLICATION-02/`.
+
+## v1.8 — Work-state and tranche lifecycle model (FM-M8) (2026-12-15)
+
+- New §8 subsection "Project Working Artefact Lifecycle (FM-M8)":
+  recognition of project working artefacts within existing record classes
+  (no new record class, no new archive location); the amended O-1
+  Authoritative Ownership Determination (ownership established only by an
+  applicable Authority instrument or the owning programme's authoritative
+  state-domain records; registry, future-concern register, provenance and
+  directory proximity are recommendation-informing only; unresolved
+  ownership routes to O-2 — retain without mutation, return for Authority
+  determination); work-state transition authority discipline; and the
+  ten-stage Work-State Preservation Pattern (controls, not permission).
+- Adopted per the ratified FM-M8 directive
+  (`.fugue/history/governance/FM-M8/RAT-D2-FM-M8-RATIFIED-DIRECTIVE-01.md`)
+  under AUTHORITY-FUGUE-FM-M8-GOVERNANCE-IMPLEMENTATION-01 (issued by
+  AUTHORITY-FUGUE-FM-M8-GOVERNANCE-IMPLEMENTATION-ISSUE-01). Forward-only:
+  no existing rule, record class, lifecycle or mutation discipline is
+  modified or weakened; historical records are untouched.

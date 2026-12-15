@@ -5,7 +5,7 @@ description: Reconcile an active tranche approaching closure — verify declared
 
 # Fugue Reconcile
 
-**Version: 1.3**
+**Version: 1.4**
 
 ## Purpose
 
@@ -374,6 +374,31 @@ Rules:
 - Validation work declared without corresponding
   `tests/results/<BRANCH_NAME>/<TRANCHE_ID>/` artefacts is at best
   `PARTIAL-RECORDED`; note the missing results explicitly.
+
+### Work-State Preservation and Retirement Gates (FM-M8)
+
+Adopted 2026-12-15 per the methodology amendment **FM-M8 — Work-State and
+Tranche Lifecycle Model** (ratified directive:
+`.fugue/history/governance/FM-M8/RAT-D2-FM-M8-RATIFIED-DIRECTIVE-01.md`).
+Gate consultation only: no reconciliation phase, disposition state or
+closure rule is modified.
+
+When reconciliation encounters project working artefacts, retained working
+copies, or preservation obligations:
+
+- Historical preservation follows the ten-stage Work-State Preservation
+  Pattern of the ratified FM-M8 directive (inventory → classify → verify
+  ownership → authorise destination → preserve byte-faithfully → verify
+  digests → additive reference mappings → dependency assessment →
+  retirement eligibility → retire only under applicable Authority).
+- Working-copy retirement is authorised only by its applicable Authority
+  instrument, and only after preservation is verified; absence of
+  dependencies is not permission to delete.
+- Historical records are never rewritten to repair references; reference
+  corrections use additive mapping records.
+- Cross-programme transfer requires the owning programme's authority;
+  unresolved ownership is retained without mutation and returned for
+  Authority determination.
 
 ---
 
@@ -811,6 +836,22 @@ unexercised tech-lead authority decision.
 ---
 
 ## Changelog
+
+## v1.4 — Work-state preservation and retirement gates (FM-M8) (2026-12-15)
+
+- New Phase 3 gate subsection "Work-State Preservation and Retirement
+  Gates (FM-M8)": reconciliation consults the ten-stage Work-State
+  Preservation Pattern for project working artefacts; working-copy
+  retirement requires applicable Authority after verified preservation;
+  historical records are never rewritten to repair references (additive
+  mapping records only); cross-programme transfer remains owner-gated;
+  unresolved ownership is retained without mutation and returned for
+  Authority determination.
+- Adopted per the ratified FM-M8 directive
+  (`.fugue/history/governance/FM-M8/RAT-D2-FM-M8-RATIFIED-DIRECTIVE-01.md`)
+  under AUTHORITY-FUGUE-FM-M8-GOVERNANCE-IMPLEMENTATION-01. Gate
+  consultation only — no reconciliation phase, disposition taxonomy or
+  closure rule is modified.
 
 ## v1.3 — DECOR five-section conformance check (FM-M6-T1) (2026-11-19)
 

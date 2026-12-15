@@ -43,6 +43,22 @@ Current occupants:
    created by this surface; the sixth-class/§8-subclass question is flagged for the
    successor formalisation effort (FM-M6), not decided here
 
+## FM-M8 governance cross-reference
+
+Ratified 2026-12-15: the Fugue Work-State and Tranche Lifecycle Model
+(FM-M8 —
+`.fugue/history/governance/FM-M8/RAT-D2-FM-M8-RATIFIED-DIRECTIVE-01.md`)
+now governs future work-state transitions, forward-only; the PWA-1..PWA-8
+standing rules above are unchanged and continue to bind this surface. Under
+FM-M8: a new working-artefact population is not created by default where an
+existing governed record location is suitable; a substantial in-flight
+artefact without a compliant home requires a narrow Authority working-surface
+determination; ownership follows the amended O-1 Authoritative Ownership
+Determination (an applicable Authority instrument or the owning programme's
+authoritative state-domain records only — directory proximity and derived
+registries never establish ownership); unresolved ownership is retained
+without mutation pending Authority determination.
+
 ---
 
 End of `.fugue/work/` README.

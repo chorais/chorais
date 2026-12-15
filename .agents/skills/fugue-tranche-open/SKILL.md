@@ -5,7 +5,7 @@ description: Open a new tranche and perform the inter-tranche → active-tranche
 
 # Fugue Tranche Open
 
-**Version: 1.9**
+**Version: 1.10**
 
 ## Purpose
 
@@ -594,6 +594,17 @@ records exactly one tranche and lives in exactly one place:
 - When targeting an existing tranche directory, use it as found on disk
   (including casing, e.g. `Batch-L`); never create a parallel or
   differently-cased directory.
+
+**Project working artefact alignment (FM-M8).** A tranche opens only
+through this lifecycle under its own commissioning authority. The
+existence of project working artefacts, candidate material, or a work
+directory never creates a tranche, activates an uncommissioned tranche, or
+constitutes implementation authority (O-1/O-2 and A-1..A-4 of the ratified
+FM-M8 Work-State and Tranche Lifecycle Model). Ownership of related
+artefacts is established only by an applicable Authority instrument or the
+owning programme's authoritative state-domain records — never by directory
+proximity or open status. Where an artefact's ownership is unresolved, it
+is retained without mutation and returned for Authority determination.
 
 If the target programme-record directory already exists and contains records:
 **STOP** — surface the conflict. Never overwrite existing records.
@@ -1512,3 +1523,16 @@ ratified) — informational, non-authoritative, non-scope-creating.
   authority gate, transition verification, evidence/confidence framework,
   contradiction handling, uncertainty handling, anti-hallucination rules,
   artefact templates, restrictions, validation checklist.
+
+## v1.10 — Work-state alignment cross-reference (FM-M8) (2026-12-15)
+
+- Added the "Project working artefact alignment (FM-M8)" note to the
+  Record Locations and Naming interview section: tranche opening remains
+  the only lifecycle path for new tranches; the existence of working
+  artefacts, candidate material or a work directory never constitutes
+  commissioning or implementation authority; ownership follows the amended
+  O-1 Authoritative Ownership Determination of the ratified FM-M8
+  directive
+  (`.fugue/history/governance/FM-M8/RAT-D2-FM-M8-RATIFIED-DIRECTIVE-01.md`).
+- Cross-reference addition only: no opening phase, precondition, record
+  location, session-log rule or authority gate is modified.

@@ -1,6 +1,12 @@
 # Fugue Work Model
 
-Version: 1.2
+Version: 1.3
+
+> **v1.3 (2026-12-15):** Added the Tranche Session Log section (§1, FM-M8)
+> — narrative-only session-log scope, path+locator evidence citation,
+> governed evidence placement, and the mid-tranche establishment
+> procedure. Work-state lifecycle addition only: no Work Unit field,
+> state, disposition or closure semantics are altered.
 
 > **v1.2 (2026-10-19):** Added the Canonical Work Item Identifier
 > (§1, FM-M2) — globally unique
@@ -80,6 +86,40 @@ Implementation itself belongs to the codebase.
 Work Unit creation, state transitions, authority changes, reconciliation outcomes, and material governance observations must be recorded in the owning tranche session log.
 
 Implementation detail remains outside the Work Unit and outside the governance record unless required as evidence.
+
+### Tranche Session Log (FM-M8)
+
+Adopted 2026-12-15 per the methodology amendment **FM-M8 — Work-State and
+Tranche Lifecycle Model** (ratified directive:
+`.fugue/history/governance/FM-M8/RAT-D2-FM-M8-RATIFIED-DIRECTIVE-01.md`).
+Session-log recording rules only: no Work Unit field, state, disposition,
+closure rule or authority semantics are altered.
+
+**Scope.** The tranche session log records the execution and governance
+narrative: work-unit creation, implementation transitions, authority
+changes, material governance observations, reconciliation outcomes,
+evidence references, and acceptance/closure milestones. It SHALL NOT
+duplicate the implementation evidence corpus.
+
+**Evidence citation.** Every substantial evidence artefact outside the
+session log is cited by exact repository path and a stable evidence
+identifier or locator, plus its originating work unit, relevant authority
+instrument, validation or acceptance status, and digest where preservation
+requires it. Evidence is never duplicated into the session log.
+
+**Evidence placement.** Substantial evidence uses existing governed record
+locations (programme records, `tests/results/<BRANCH_NAME>/<TRANCHE_ID>/`,
+approval-gated `docs/` locations, working state). A new working-artefact
+population is not created by default where an existing governed record
+location is suitable; a substantial in-flight artefact without a compliant
+home requires a narrow Authority working-surface determination.
+
+**Mid-tranche establishment.** Where an open tranche has no session log,
+establishment is disclosed, never backfilled: record the tranche identity
+anchor, disclose that no opening log exists, and cite the
+pre-establishment records that cover the missing period. Historical
+content is never retrospectively duplicated or rewritten, and the
+active-tranche Working-State record remains authoritative throughout.
 
 ## Canonical Work Item Identifier (FM-M2)
 
