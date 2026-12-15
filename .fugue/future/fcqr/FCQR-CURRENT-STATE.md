@@ -480,3 +480,25 @@ was created; the seven FCQR rows map to existing register rows R-01, R-02, R-22,
 R-25, R-26.
 
 END OF ADDENDUM
+
+---
+
+## ADDENDUM — D-REQ-1 satisfied and administratively closed (2026-12-15)
+
+**D-REQ-1** (golden-fixture preservation dependency, recorded in the fixture-corpus
+limitations commission D-REQ-1 request and the six-entry re-freeze act's §4.3 stop,
+not a numbered Stream G concern): **SATISFIED AND ADMINISTRATIVELY CLOSED** by
+AUTHORITY-CHORAIS-MVP-ER-01-WS5A-CERTIFIED-SURFACE-AND-DREQ1-DISPOSITION-01 §6.2/§6.3
+(D-5/D-6). The accepted WS-3 consolidated re-freeze re-pinned both golden fixtures
+(B1 `ir_error.chord` → `89c15117…`, B2 `validation_error.chord` → `583ab009…`) and the
+fingerprint file (→ `9f26bc98…`), verbatim-superseding the six-entry act's §4.3 stop;
+live lockdown verified zero-drift at manifest digest `0cb17142…` (398 members).
+Historical OPEN statements (including the "D-REQ-1 remains OPEN" statements in prior
+addenda of this file) are PRESERVED UNCHANGED for provenance. Closure record:
+`../../state/CHORAIS-MVP-ER/D-REQ-1-CLOSURE-RECORD-01.md`. No fixture modification,
+no re-pin, no manifest change.
+
+**Untouched:** all Stream G rows, Streams A–F, the priority queue, successor initiatives
+and all other registers.
+
+END OF ADDENDUM
