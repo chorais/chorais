@@ -1,0 +1,18 @@
+L-1 EQUIVALENCE EVIDENCE (2026-12-14)
+HEAD: 07f98492 (baseline) — tooling changes uncommitted at run time
+
+1. Entry-point availability:
+   .venv/bin/python -c 'from chord.tools.chord_sanity import main_all' -> main_all importable
+   pyproject [project.scripts] adds: chord-sanity-all = "chord.tools.chord_sanity:main_all"
+   (venv registration materialises at next install; wrapper scripts/chord-sanity-all used as evidence entry point)
+
+2. Invocation equivalence (pre-fixture-correction state):
+   scripts/chord-sanity tests --json         -> exit 1, 95 scanned, 94 passed, 1 failed (ir_error.chord UnexpectedSuccess)
+   scripts/chord-sanity-all --json          -> exit 1, identical file list, same single failure
+   scripts/chord-sanity-all tests --json    -> exit 1, byte-identical to first run
+   diff(sanity_old.json, sanity_all_explicit.json) -> EMPTY (byte-identical)
+   diff(sanity_old.json, sanity_all_bare.json)     -> only path prefix: 'tests/...' vs absolute '<root>/tests/...'
+   (bare invocation inserts absolute canonical corpus root; same corpus, same counts, same errors)
+
+3. Post-fixture-correction state (see sanity-post-fixture-fix.json):
+   scripts/chord-sanity-all tests --json    -> exit 0, 95 scanned / 95 passed / 0 failed / 0 errors

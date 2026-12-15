@@ -1,0 +1,337 @@
+{
+  "commission": "AUTHORITY-CHORAIS-MVP-ER-01-FUGUE-D-ACT-1-HISTORICAL-PRESERVATION-01",
+  "deliverable": "DACT1-D9 supporting artefact: pre-removal retirement manifest (Commission \u00a712)",
+  "recorded": "2026-12-15T13:36:34.790324+00:00",
+  "digest_method": "WR-D2 method: sha256 over sorted '<fugue:work/<relpath>> <file-sha256>' lines, newline-joined, no trailing newline",
+  "snapshot": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-FUGUE-D-ACT-1-HISTORICAL-PRESERVATION-01/phase-b-retirement-source-snapshot-01.tar.gz",
+  "populations": [
+    {
+      "population": "AUTHORITY-CHORAIS-MVP-DESTINATION-ASSESSMENT-01",
+      "directory_digest": "b343aad355c8f5c8ca3d95ad40f4b2d057e108b5a462556421047147a6527f7f",
+      "wrd2_baseline_digest": "b343aad355c8f5c8ca3d95ad40f4b2d057e108b5a462556421047147a6527f7f",
+      "baseline_match": true,
+      "files": [
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-DESTINATION-ASSESSMENT-01/ASSESSMENT-PACKAGE.md",
+          "sha256": "34de0e2c8ff799171365cca30010a7348f60d0a0bd7cb2165a71e76766b59e3a"
+        }
+      ]
+    },
+    {
+      "population": "AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01",
+      "directory_digest": "fba963af871833f748349a9a68c87a91dbdfcc583fd897a00a6e3ef15fdf276e",
+      "wrd2_baseline_digest": "fba963af871833f748349a9a68c87a91dbdfcc583fd897a00a6e3ef15fdf276e",
+      "baseline_match": true,
+      "files": [
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/D1-EXISTING-FIXTURE-AND-COVERAGE-INVENTORY.md",
+          "sha256": "fc0ba2b25f0669b16ad93bb1e34c1b5d5e80315ee51395e27379e9d17707da76"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/D10-AUTHORITY-COMPLETION-RECOMMENDATION.md",
+          "sha256": "5544f13d9ef614efe9b8400dbfe73e09c305842d4382aaf41a49120f9a04a3ef"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/D2-SANITY-COMMAND-BEHAVIOUR-ASSESSMENT.md",
+          "sha256": "cb1bd3396022925dab37df6090653cf8aa8d69ec23e64d78b4f99bedd20e39e2"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/D3-FIXTURE-ORGANISATION-AND-NAMING-PLAN.md",
+          "sha256": "9f3cb9df8e88cb10fcf7d577e658f0eeb5526448f47167a44dedace904417e02"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/D4-NEW-AND-REUSED-FIXTURE-CORPUS.md",
+          "sha256": "9efa1ab917671282c5ba92ffebfa196b863fd1f6d952035f506a122c6b9f26e0"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/D5-LANGUAGE-TO-FIXTURE-TRACEABILITY-MATRIX.md",
+          "sha256": "7ac3742c96011dd27451e3bb7265d716ac68f076d027831e724578a1cae1f74c"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/D6-FIXTURE-TO-RUNTIME-EVIDENCE-MATRIX.md",
+          "sha256": "bd6f18da1d337f1dba3b662c0bf8bc588f7199d602f61f84a2e25d2560a88d0c"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/D7-SANITY-EXECUTION-REPORT.md",
+          "sha256": "df656b1547721ded26909cbfb6d35fdb8f8d52ca941f9844269ba94a430740e5"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/D8-REGRESSION-AND-PRESERVATION-REPORT.md",
+          "sha256": "10d4183d4128721160fb290b7e3568d1412561ce61460ae4a617c6da57623488"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/D9-FUTURE-PARSER-REBUILD-BASELINE-RECORD.md",
+          "sha256": "2e9a9265ccf33f59ff4fae2c7cd437c117759df8a71f7e32f67de393173a27de"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/ER-01-CHORD-FIXTURES-ALL.md",
+          "sha256": "67d284b2d90f40538eaafaf04c9c3fd55b9753dfbf82a99683cad6c3651174ee"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/FIXTURE-MANIFEST-01.md",
+          "sha256": "c173a9f2cecf4035099b16579c82cbd3a46e38ff6c2adcdd177b3cc3a9ac808b"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/guard-demo-case1.log",
+          "sha256": "398755eee84d95a1dc4b73b74507f7dd2a503f7990dde1ff1c8bd21a7529f20b"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/guard-demo-case1.txt",
+          "sha256": "ded069d9cb0bba65bf5a178da4b9cf9de07821fb8b6b7a7e758de999b28332a8"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/guard-demo-case2.log",
+          "sha256": "e6ccf7ad6d949e041db3c445144dbfe25dd8e92059183c6c559e68d79bad078f"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/sanity-post-change-repeat.json",
+          "sha256": "ffef1e275fc6f315a76da2c68b6cc3376d35e9d3d45dc8b4715edca392fc8b58"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/sanity-post-change.json",
+          "sha256": "ffef1e275fc6f315a76da2c68b6cc3376d35e9d3d45dc8b4715edca392fc8b58"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/sanity-post-change.log",
+          "sha256": "cf0fe19f38614e9c20b2f9e0e6df375737725e3734519214224a4932c9a7be11"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/sanity-pre-change.json",
+          "sha256": "14c18e2638a08758916ad971f33cb5d35ac061209bd65dcb9241d4830ce6f6aa"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/sanity-pre-change.log",
+          "sha256": "ae5562edfc1a4d7ffbf2f1c02cd4dcbb1c584e0162831c4ea2f218acefc6e843"
+        }
+      ]
+    },
+    {
+      "population": "AUTHORITY-CHORAIS-MVP-ER-01-STANDING-PAUSES-REVIEW-01",
+      "directory_digest": "51437425a943d79947e9fe7d8bd857b9ade28b2c50771576e3937c3c600c0d55",
+      "wrd2_baseline_digest": "51437425a943d79947e9fe7d8bd857b9ade28b2c50771576e3937c3c600c0d55",
+      "baseline_match": true,
+      "files": [
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-STANDING-PAUSES-REVIEW-01/P-D1-STANDING-PAUSE-INVENTORY-01.md",
+          "sha256": "71d7d841d1d8877e965042c79b92d91ed4d4dbd8d0bf143ed50b11c9ce191ec5"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-STANDING-PAUSES-REVIEW-01/P-D2-RELEASE-GATE-ASSESSMENT-MATRIX-01.md",
+          "sha256": "d97f4fe186fbcefe49a8e7da807da0e139d331a17bb02e1814aea64140567892"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-STANDING-PAUSES-REVIEW-01/P-D3-GOVERNANCE-AND-REGRESSION-IMPACT-01.md",
+          "sha256": "8789ca63a2f47686a50e5c453eedbe66c6a29442e4a89fabc30e8e998cb03498"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-STANDING-PAUSES-REVIEW-01/P-D4-PROPOSED-LIFT-NARROW-RETAIN-DETERMINATIONS-01.md",
+          "sha256": "f2bdf15902db66e152f3d5a936b52c069f2d5b2cb792810097d02cdcea9a6016"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-STANDING-PAUSES-REVIEW-01/P-D5-AUTHORITY-DECISION-BRIEFING-01.md",
+          "sha256": "fc0591e24edec6aa8dc6cbe1dfa8fe8f4ddfa675bd30aa9a6d40afae4ffddc4e"
+        }
+      ]
+    },
+    {
+      "population": "AUTHORITY-CHORAIS-MVP-ER-01-WS1-IMPLEMENTATION-READINESS-01",
+      "directory_digest": "2dba0d38c07c8c0f5aa0023f65901dcb0b8afb087b564a4609c7a80cef05b9db",
+      "wrd2_baseline_digest": "2dba0d38c07c8c0f5aa0023f65901dcb0b8afb087b564a4609c7a80cef05b9db",
+      "baseline_match": true,
+      "files": [
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS1-IMPLEMENTATION-READINESS-01/READINESS-PACKAGE.md",
+          "sha256": "9fbd9f9a590c40ba0976249c1b253869c8cb764ae722bbd3f90aff2165a80c0f"
+        }
+      ]
+    },
+    {
+      "population": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-ASSESSMENT-01",
+      "directory_digest": "05476b912e59998d64687928d06d06d23fe66cb6f479e029d779f59445fbdbd6",
+      "wrd2_baseline_digest": "05476b912e59998d64687928d06d06d23fe66cb6f479e029d779f59445fbdbd6",
+      "baseline_match": true,
+      "files": [
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-ASSESSMENT-01/CL-D1-WS3-ACCEPTANCE-MATRIX-01.md",
+          "sha256": "5c783a33fb6600637b135b83eaa179533aa84c24821a513cafaf23efc9291793"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-ASSESSMENT-01/CL-D10-EXECUTIVE-CLOSURE-RECOMMENDATION-01.md",
+          "sha256": "88753476e3f81c09cba70a08d04a6194460d1f20f23a855208b33fe8056c8ffb"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-ASSESSMENT-01/CL-D2-END-TO-END-REALISATION-ASSESSMENT-01.md",
+          "sha256": "359170cf72929b350a02a3d2ffd022040d2cb35ed234a37ba544ded452b0955d"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-ASSESSMENT-01/CL-D3-REGRESSION-AND-PRESERVATION-ASSESSMENT-01.md",
+          "sha256": "4019ba4be0390ee74c59c2ccb8abf9c92d69a811495dba068115ca4b7ce70bb8"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-ASSESSMENT-01/CL-D4-STANDING-PAUSES-SUMMARY-01.md",
+          "sha256": "a6cd799748b8cd4df93234fa0879003742af7ca243a4e980fc17ee2a6eab8ee3"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-ASSESSMENT-01/CL-D5-RESIDUAL-AND-FORWARD-CONCERNS-REGISTER-01.md",
+          "sha256": "f704c5260bfe7ad42b75b00672a52c89aae706ca029629473bf8651622a7f996"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-ASSESSMENT-01/CL-D6-FUGUE-FUTURE-CONCERN-RECONCILIATION-01.md",
+          "sha256": "f0dc6a8b97f22b7c45cf7a58d37896d757897c35fb7dc5f9d8d1216bf40c108b"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-ASSESSMENT-01/CL-D7-DOCUMENTATION-AND-FIXTURE-COVERAGE-ASSESSMENT-01.md",
+          "sha256": "044cddae666258f673e2f992832491ec01a9bd7e1b5e5ab59cb928007f6e081e"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-ASSESSMENT-01/CL-D8-SUCCESSOR-DEPENDENCY-MATRIX-01.md",
+          "sha256": "0a962c96c573ef146aca7f48188aae135c38ae93e1d35e84eecbb642a3c3ef52"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-ASSESSMENT-01/CL-D9-OUTSTANDING-AUTHORITY-DECISIONS-01.md",
+          "sha256": "e666abcfcb5430bcc0a026f680d2ceaac0662a3015820254a604be0fef56a686"
+        }
+      ]
+    },
+    {
+      "population": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01",
+      "directory_digest": "56d69a0f0b77af444f4e4e73e606a53b4dc17705b33868ec8d834393a40fe603",
+      "wrd2_baseline_digest": "56d69a0f0b77af444f4e4e73e606a53b4dc17705b33868ec8d834393a40fe603",
+      "baseline_match": true,
+      "files": [
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01/D1-binding-dataflow-architecture-audit.md",
+          "sha256": "7e95ea5ed8d2b78794708f4afd4d037b19cd1266750fd125ea0c2d95cb067a6e"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01/D10-end-to-end-acceptance-test-specification.md",
+          "sha256": "ab50346427044f534900cda15a91b0741802523f4a1d240432bac4e0eb55c7c5"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01/D11-risk-dependency-authority-register.md",
+          "sha256": "6edc064d548f53bbdab149c100b72e02176fc684c56f7af6c18c7c07f697841d"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01/D12-interim-xm8-preservation-ledger.md",
+          "sha256": "f55b81b0a49b045439e54b741761bceaac5d41916189a735afb69a31a4a8488c"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01/D13-implementation-sequence-and-commission-boundaries.md",
+          "sha256": "d0dfdc328b4c9e66a721c5634de4045b913cbfc0fa3338d3d976240ce62c04f3"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01/D14-executive-architecture-recommendation.md",
+          "sha256": "321de4d791865207e8eae84e9cf177462f37660557b350ed1ee64af9a226b449"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01/D2-user-facing-value-scope-model.md",
+          "sha256": "892f85c26f74f9ce7112cb2ba51482e1f1010d8b9e156c5cba173606206db40d"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01/D3-binding-design-options-decision-matrix.md",
+          "sha256": "02df8839b709b151e9188f9135b21061a285aff339077bcfe4e8dfc3942a5668"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01/D4-c8a-reference-resolution-contract.md",
+          "sha256": "fbbba2004be89dc143a1dd645c54c33b6f32c6f600f8f1bc24bb5e9d3b715740"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01/D5-c8b-participant-join-result-contract.md",
+          "sha256": "2f4b74f438c7f4887cce856f0d58c9519418d03c55fd6f6b805349b9acdb07f1"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01/D6-interpolator-consumption-design.md",
+          "sha256": "7075e3c39d00615a248894a769eb3224c256b626fdd10179b524e588f8a800dc"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01/D7-memory-persistence-integration-design.md",
+          "sha256": "d368eb7c81e7460f312e67dbd714dbe90d0a83f1140e9043934b7e2b7562f0e2"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01/D8-system-probe-sufficiency-extension-assessment.md",
+          "sha256": "11239551f84b25103c858dfb5b218a6ffe315c14df4f0f76740604936175a17b"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01/D9-user-facing-chord-examples-authoring-guidance.md",
+          "sha256": "274ef12b5d7face0314a4b93cc4bda516333743f3f6c6486c7ea73251f987e37"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01/WS3-DESIGN-PACKAGE-CONSOLIDATED-DIGEST-01.md",
+          "sha256": "6d656d13ad060c9d2b6bc3a57ed94b358ceee59c820fde0fb59ede0ffa5a4eab"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01/investigation-A-chord-side.md",
+          "sha256": "c7ab1a10bd9fe4f5beceede519a96597e1ec1d530505a5e5af1d311203a01dff"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01/investigation-B-runtime-side.md",
+          "sha256": "6f9cf9a5cd7299258b8c73ef1d67d1843cd7fd80bc8edf2064ef5973484745a5"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01/investigation-C-memory-governance.md",
+          "sha256": "56fd79ab914613377138d413552240bbc1e03663fe11e929f50034281979ba0c"
+        }
+      ]
+    },
+    {
+      "population": "AUTHORITY-CHORAIS-MVP-ER-01-XM8-BLOCKER-EVIDENCE-COMMISSION-01",
+      "directory_digest": "6c9728c386b05c82561242b1a3afdeb28684108972420749a01f9c1b487c63fb",
+      "wrd2_baseline_digest": "6c9728c386b05c82561242b1a3afdeb28684108972420749a01f9c1b487c63fb",
+      "baseline_match": true,
+      "files": [
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-XM8-BLOCKER-EVIDENCE-COMMISSION-01/D1-VALIDATION-LAYER-EVIDENCE-REPORT.md",
+          "sha256": "f5bfe616f827d74807edd6048debd717a7c3840925f9637bae25e0efafa815d3"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-XM8-BLOCKER-EVIDENCE-COMMISSION-01/D2-HISTORICAL-FIXTURE-TEST-CONTRACT-COMPARISON.md",
+          "sha256": "708ed499e1cf7a68efb92cbaedfdc5092f84444978a92ed336ad4e4a16ca3da5"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-XM8-BLOCKER-EVIDENCE-COMMISSION-01/D3-VALIDATION-LAYER-CORRECTIVE-DISPOSITION.md",
+          "sha256": "5ebe07505c7585086e3b44f97d4559dc02006ba8893cb9830e45ce7b814e8bdb"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-XM8-BLOCKER-EVIDENCE-COMMISSION-01/D4-GOLDEN-FINGERPRINT-ATTRIBUTION-REPORT.md",
+          "sha256": "337ca2a5669d9bcbeee3b7c92a7b1218ecb5ad573bfcf7cff0b515f609b55d39"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-XM8-BLOCKER-EVIDENCE-COMMISSION-01/D5-FINGERPRINT-CORRECTIVE-DISPOSITION.md",
+          "sha256": "01a02b7f29a25e71a7a5cf595d3c398a8e9b9c82f1e14634992136369b0eb407"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-XM8-BLOCKER-EVIDENCE-COMMISSION-01/D6-COMBINED-REGRESSION-PRESERVATION-IMPACT-MATRIX.md",
+          "sha256": "4f4d962279e48f8301f990470ab4e416fb94c1084b3067b9848284ab49b10dda"
+        },
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-01-XM8-BLOCKER-EVIDENCE-COMMISSION-01/D7-AUTHORITY-DECISION-BRIEFING.md",
+          "sha256": "e0c0771afb48e7084b0fb2f12c484cac198899d0bb938fe62003b9b6e6062a38"
+        }
+      ]
+    },
+    {
+      "population": "AUTHORITY-CHORAIS-MVP-ER-WS1-PREIMPLEMENTATION-DECISIONS-01",
+      "directory_digest": "7ad1afe1a69abd37c669bb5d383758bd2bf9b3f32beda1d62eeb89d4eff34aaa",
+      "wrd2_baseline_digest": "7ad1afe1a69abd37c669bb5d383758bd2bf9b3f32beda1d62eeb89d4eff34aaa",
+      "baseline_match": true,
+      "files": [
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-WS1-PREIMPLEMENTATION-DECISIONS-01/DECISION-PACKAGE.md",
+          "sha256": "78a9fa493de6e02f6c1c91c38e237c4225103690310e675c923e6dba1a153c29"
+        }
+      ]
+    },
+    {
+      "population": "AUTHORITY-CHORAIS-MVP-ER-WS1-SEMANTIC-REALISATION-AUDIT-01",
+      "directory_digest": "08ae36bc47e44316f5008e153acf6bc4a53dd5e3439a8a2fee3146f6fe57d1da",
+      "wrd2_baseline_digest": "08ae36bc47e44316f5008e153acf6bc4a53dd5e3439a8a2fee3146f6fe57d1da",
+      "baseline_match": true,
+      "files": [
+        {
+          "path": "fugue:work/AUTHORITY-CHORAIS-MVP-ER-WS1-SEMANTIC-REALISATION-AUDIT-01/AUDIT-PACKAGE.md",
+          "sha256": "c83db0a0a0cbd43ea36f7d965920609ee452631e2519dd89b50c70a6e10b7ce5"
+        }
+      ]
+    }
+  ]
+}

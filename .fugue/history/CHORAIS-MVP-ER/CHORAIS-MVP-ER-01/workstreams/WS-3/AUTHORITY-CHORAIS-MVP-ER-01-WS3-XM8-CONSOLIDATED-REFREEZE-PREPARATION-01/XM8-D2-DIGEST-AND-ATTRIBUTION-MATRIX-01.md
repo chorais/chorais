@@ -1,0 +1,43 @@
+# XM8-D2 — Digest and Attribution Matrix
+
+Commission: AUTHORITY-CHORAIS-MVP-ER-01-WS3-XM8-CONSOLIDATED-REFREEZE-PREPARATION-01 (§2, §6 XM8-D2).
+All "Final digest" values recomputed live via `shasum -a 256` on 2026-12-15 against the committed working tree.
+"Manifest value" = current `tests/fixtures/mvp/lockdown_manifest.json` entry (frozen baseline).
+Chains cite the interim ledger rows and gate records (`.fugue/preservation/INTERIM-XM8-DRIFT-LEDGER-WS3-TRANSITION-01.md`).
+Every row: Classification = **AUTHORISED DRIFT, PENDING CONSOLIDATED RE-FREEZE**; Proposed action = **Re-pin**.
+
+| # | Path | Manifest value | Final digest | Change history (intermediate digests) | Authority | Tests evidence | Proposed action |
+|---|---|---|---|---|---|---|---|
+| 1 | `chorais/runtime/runtime_loop.py` | `c8af6cd127bcf978b30fcf3447c55e771177753d5bc06144f903bb3c4e0e49b9` | `0b4dacd9c5dfb838912c0a93983b388ef34ebaf863510b0147970870ada10ea7` | aggregate → C-7a supersede (Row 1) | Aggregate-strategy realisation; C-7a corrective commission (closure disposition §7) | C-7a 15/15, aggregate D-suite, unit 10,541/12/0 | Re-pin |
+| 2 | `chord/ir/builder.py` | `0a0dc79b8de3557fab12e4e0f58739afbe1530d303237de3183577796b3e7c25` | `ec025cb090c2f321860916997fa0a7f310c9b85dd607de1c3c2ef8bb4cbf4927` | `0a0dc79b…` → `2bf83b42…` (aggregate, Row 2) → `ec025cb0…` (WS3-D D5; resulting digest recorded via 2026-12-15 ledger reconciliation note — G3 close-out omission, attribution intact) | Aggregate-strategy (six-entry act A2); WS3-D output determination + authorisation rows; commit `12e9ceee` | WS3-D FD corpus, OUT/OUT-B suites, unit regression | Re-pin |
+| 3 | `chord/parser/ast.py` | `d466f393ad5f10e91aa3a5a5f7d4797ee78f2dfe0e53986aecb0254957ada768` | `33b2fe43a95f4a262eedbd02e3eb70ee15310566539da2252b822e95993e224b` | `d466f393…` → `5dab9f08…` (aggregate, Row 3) → `33b2fe43…` (WS3-D D5; recorded via 2026-12-15 ledger reconciliation note — G3 close-out omission, attribution intact) | Aggregate-strategy (A3); WS3-D output determination §2/§5 controls; commit `12e9ceee` | Canonical rebuild preservation reports; FD corpus; unit regression | Re-pin |
+| 4 | `chord/parser/generated/ChordParser.py` | `6345a1020332dcc887a128b3a462f7a411e5758895c366ab192979af8529e825` | `dbaaa60f3ec61bcce4f8f73f903dd7206a78b15d084cbf8300e8adfb82513419` | `6345a102…` → `9d5ba6c2…` (aggregate, Row 4) → `dbaaa60f…` (WS3-D G3 regen close-out §3) | Aggregate-strategy (A4); WS3-D G3 regen under §5 controls | FD-AC-09 live pin + three test-suite parser pins; sanity 141/141 | Re-pin |
+| 5 | `tests/fixtures/mvp/golden_artifact_fingerprints.json` | `b87107dc707aa2b0e8fe41984bbeed68de10c391692cf153294c47d87484a417` | `9f26bc989de675b174dc9923eb875bac1746627ec87f20caf4092a130f078e1f` | `b87107dc…` → `9f26bc98…` (Row 5, three-value surgical re-pin) | WS3-TRANSITION disposition §4 (D5 RE-PIN JUSTIFIED); earlier ECOS-F-8/WS-4 lineage | Targeted fingerprint tests; golden suite green modulo ledgered RC-WS3C-3 population | Re-pin |
+| 6 | `tests/golden/errors/ir_error.chord` | `15f1e03b6f347a0bfbbd259a7bbca3bca9a9e467ce6a4aab96cde117e6b3605e` | `89c15117bd5e87b419fafe9333321a6d279c4dde09d2fa60a2d6fb27780cacba` | `15f1e03b…` → `89c15117…` (Row 6) | Fixture-corpus corrective commission (B1); six-entry act B1 | Golden-error suite; dark-pipeline 766/0 | Re-pin |
+| 7 | `tests/golden/errors/ir_error.json` | `62ba34b33ebeaf5e667ea26abf95b23331fef491c6cc0bfb559bc65b2b4c4314` | `d87032f0e0d00c697cdb6ef720370601306e31fd8b7b6e1e46d2ddc7b776fd42` | `62ba34b3…` → `d87032f0…` (Row 7) | WS3-TRANSITION §3 C1 (Option C additive split) | Golden-error suite; dark-pipeline repoint | Re-pin |
+| 8 | `tests/golden/errors/validation_error.chord` | `ac96e0bf3b6151a093c3c9ed5deb4616a5fdf68692c5439935f15d61a6591127` | `583ab00952dbcdc38b0c89ce91134efb1adaec916619192b4d2a94a0862d9333` | `ac96e0bf…` → `583ab009…` (Row 8) | Fixture-corpus corrective commission (B2); six-entry act B2 | Golden-error suite; dark-pipeline repoint | Re-pin |
+| 9 | `tests/golden/errors/validation_error.json` | `7b38ca108c0e1632957f62d32d509f47a077e8aa0ff8b565a339ef0f3f342735` | `1fb006164381ff98ae7da26799f8571296e6c710d9d128ce846bec6c9c6e9386` | `7b38ca10…` → `1fb00616…` (Row 9) | WS3-TRANSITION §3 C2 | Golden-error suite; dark-pipeline repoint | Re-pin |
+| 10 | `chorais/runtime/stage_executor.py` | `ad3d9aeef5a9f83db484e280c57218d86ebd7c368ffad58351ffee6020b84174` | `86f6dd2a61ad63df51146f7fad37031fb2a157798ea3a3e062a62f979e025594` | `ad3d9aee…` → `cb760218…` (WS3-A G1, Row 10) → `06956485…` (WS3-C end-state) → `3de5e8c6…` (WS3-D G1) → `86f6dd2a…` (WS3-D G3) | WS3-A commission; WS3-C commission; WS3-D commission D2/D4 + output determination D5 (`authored_value`) | MEM/ABS/OUT/OUT-B/FD suites; journey 18; unit regression | Re-pin |
+| 11 | `chorais/runtime/runtime_classes.py` | `9891005acdb9c1215ee901cdefec62806e0fb52997c4e88227a1ca292c1643bc` | `050f1b1c64d2ca554fff16e9272fa0f45b94a5be18c47e89a6d8398d559042f6` | `9891005a…` → `050f1b1c…` (WS3-A G1, Row 11) | WS3-A commission §4.5 (trace kinds) | C8A/GOV1 suites; trace-schema drift correction | Re-pin |
+| 12 | `chord/bootstrap/run_chord.py` | `a0c856178f281ccc5848a18196b6bb5cd0856e1293d22cd8ffe2cda200728178` | `6ebbb09fa7ebf7c7d7dfeb377cd89449bc637d29cdb184f2dd06b0e46321a916` | `a0c85617…` → `a13d3e7e…` (WS3-A G1, Row 12) → `6ebbb09f…` (WS3-D D3 persistence + D5 lowering) | WS3-A commission AD-16; WS3-D commission §7 D3 + output determination | D3 persistence/cross-execution suites; journey 18; unit regression | Re-pin |
+| 13 | `chorais/runtime/context_builder.py` | `90fc99742f0dae84780223784bfda66389a97ee3e953095be7503bb4b4b845c9` | `ca1725124b239ae77cf7134affc2356e5b41badcef46b79b7b1c0f684549f068` | `90fc9974…` → `ca172512…` (WS3-C era) | WS3-C interpolator commission | WS3-C INT suites; unit regression | Re-pin |
+| 14 | `chorais/scena/ast.py` | `e18a93a4a960f8bea1173df023d761632ade9df659db23c57aa60729ffa0b331` | `3363393ab7cf421f7e437513acaabb4132d0dfd94bf093348d99b3e4a46f104b` | `e18a93a4…` → `b449366f…` (WS3-C Row 14) → `3363393a…` (WS3-D G3 EBC-1A memory-scopes normalisation) | WS3-C commission; WS3-D D5 root-cause fix (G3 pre-impl record) | MEM governance suites; journey 18; sanity 141/141 | Re-pin |
+| 15 | `chord/bootstrap/chord_to_scena.py` | `1e7863b68d3142766ea564ef0dfef31ea923ed3054599de43f5db646b528c502` | `fc3ec6161f01315416185788814946f84bb7c95598e781dc6568578f3176e9e1` | `1e7863b6…` → `fc3ec616…` (WS3-D G3; additive `lower_scena_outputs` wiring) | WS3-D output determination (G3 close-out §1) | Golden byte-identity for no-outputs sources; FD corpus | Re-pin |
+| 16 | `chord/cli.py` | `f55215eca71061011a301e91303ac1bfccb92d0178ac3fb4e0c95e5b05152725` | `383526505816a49b9761782763117faf7f8432a0da95c9e8148dd3ecec63af39` | `f55215ec…` → `7398fc7c…` (WS3-D G3 `--output` help) → `38352650…` (H4 Q5 help-text corrections) | WS3-D addendum WS3-D-OUTPUT-01 §12; H4 disposition Q5 | CP parity 18; CLI regression; unit regression | Re-pin |
+| 17 | `chord/ir/types.py` | `e6180c0795c114514aac71e015e77dd352bc76c0352dba35f7bb1479094bb107` | `1bf012689caee1b6d512c99f016376f7469e3fbc376faed38e6d5569163c81a9` | `e6180c07…` → `1bf01268…` (WS3-D D5 new drift member; G3 pre-impl attribution) | WS3-D output determination §2 (additive `ScenaIR.outputs`) | FD corpus; unit regression; IR schema unchanged | Re-pin |
+| 18 | `chord/parser/generated/ChordVisitor.py` | `87f3a29ef08d1cd7788b2d7bf28d930be02e97fd8102d7dfb60cf2f9042ecfe7` | `d75fff33c7a6294f0f9a8e63da1e38f3fcbe63bcf3da5f3e127d721d9174d7dc` | `87f3a29e…` → `d75fff33…` (WS3-D D5 new drift member; +5 visitor methods via canonical rebuild) | WS3-D output determination §2/§5 | Canonical rebuild evidence; FD-AC-09; sanity 141/141 | Re-pin |
+
+## Verification statements
+
+- Manifest digest recomputed `c29c6aebd0158d61f069e45f0f0faae811dee7a0e6a959158dad7ab7587894ad` — UNCHANGED.
+- XM8 lockdown run 2026-12-15: **18 failed / 3 passed / 385 subtests** — every failing path appears in the
+  table above; **zero unexplained drift**.
+- ChordLexer verified digest-identical to its manifest value (`cfc9c0c6…`) — not re-pinned.
+- No frozen RuntimeResult structure was modified (H4 and WS3-D records; CLI-A18 ledger).
+
+## Ledger-gap disclosure
+
+Rows 2 and 3: the WS3-D-G3 close-out gate record omitted the D5 resulting digests for these two files. The gap
+was one of recording, not of authority: both files carry WS3-D authorisation rows and the change is committed as
+`12e9ceee`. The missing resulting digests were recorded additively in the 2026-12-15 consolidation-reconciliation
+note of the interim ledger. XM8-P2 is satisfied with this disclosure.

@@ -1,0 +1,179 @@
+{
+  "deliverable": "DACT1-D10 supporting artefact: post-execution work-state inventory",
+  "commission": "AUTHORITY-CHORAIS-MVP-ER-01-FUGUE-D-ACT-1-HISTORICAL-PRESERVATION-01",
+  "recorded": "2026-12-15T13:36:59.497593+00:00",
+  "digest_method": "WR-D2 method",
+  "total_files": 920,
+  "entries": [
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-AGGREGATE-XM8-SIX-ENTRY-PRESERVATION-01",
+      "digest": "75e3708acd1db82fc6c1272256ab74e9b9cbf46f9f4670d081e77974062b8fca",
+      "files": 1
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-C7A-NAMED-AGGREGATE-CORRECTION-01",
+      "digest": "afecd79cf00234f5cebbaf5b112413210f3b594d1abebaa4b08de1dcf73cf3a0",
+      "files": 11
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-ADR-QUALITY-REVIEW-01",
+      "digest": "d3c484c35c5f9788a421d6f10b99a2ba127064c3e54661978622c00ad5e25ea6",
+      "files": 11
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-RATIFICATION-DISPOSITION-01",
+      "digest": "00c45b772ceda73f2cff5e3ad964ceaa8e400b9514e72648ea25a057cb54b63a",
+      "files": 1
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-LIMITATIONS-RESOLUTION-01",
+      "digest": "a4a82928c573bbc52d1a49ce7d43afa39f72d817b15e37a3c24be111e424abe1",
+      "files": 21
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-ECOS-J-DOCUMENTATION-FUTURE-CONCERN-01",
+      "digest": "05ca2b211fe8f211a12752daeb5695c35fdfbf48b43bcc1b9f04b6662fb7a43c",
+      "files": 12
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-FUGUE-D-ACT-1-HISTORICAL-PRESERVATION-01",
+      "digest": "71deb98eae6a64e352f8c5fa9233ed9b29a3507a934dd3d37d207a69143a64bf",
+      "files": 16
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-FUGUE-WORK-STATE-RECONCILIATION-01",
+      "digest": "912fb53539516958afbbec20deae99f1478acae96c81676da8a9a5d6e4450a46",
+      "files": 16
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-MVP-RESIDUAL-CONCERNS-REGISTER-01",
+      "digest": "c334688615915cd041224abdaab50fd0fdb70496053ec474d5089630a66a9c72",
+      "files": 7
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-RC-FCP-1-AGGREGATE-STRATEGY-REALISATION-01",
+      "digest": "85cdcd71138aeff37503b964608a3b207f396f18ba35ca19915a48f4460ae322",
+      "files": 17
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-RC-WS4-6-LEVEL-S-TIMEOUT-LANGUAGE-REALISATION-01",
+      "digest": "6749ccb4fc8bf9ae0675a0d4f548e93afe2598507a8c31d5730e668db3123463",
+      "files": 31
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-WS1-CERTIFIED-SURFACE-DETERMINATION-COMMISSION-01",
+      "digest": "61a823bb3826465d832a919eb3b5892f64e4f6c629d94bf65f0fee4952566b25",
+      "files": 1
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-WS1-EXECUTION-IMPLEMENTATION-01",
+      "digest": "9cf0e515586911fa9d956ac616b05d0a97a9a6491311d55c5c679f364b6185b1",
+      "files": 35
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-BINDING-REALISATION-01",
+      "digest": "8ef93b563b4cf5457581778962184c7040f2b995a540af5d0264cd41c496bb30",
+      "files": 13
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-FINAL-ACCEPTANCE-AND-WS3-B-ISSUE-01",
+      "digest": "09b2548abe531ecfbe063b1951b0e35ab155a6337e1c569e9a1ccaa5ef089c42",
+      "files": 2
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-B-JOIN-RESULT-BINDING-REALISATION-01",
+      "digest": "80c98dfd8938863816d7805e8bd4e5730b08580d7d84f4734a90a6c95b9f8656",
+      "files": 11
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-INTERPOLATOR-REALISATION-01",
+      "digest": "00995ffab7eb5f4e0cfc090220db8b3cb871bda9c5f673233259f062286983cb",
+      "files": 14
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-DISPOSITION-01",
+      "digest": "a173639a65c1a991943a622dfc003c3516b577a48dec540593890805d304732c",
+      "files": 1
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-COMPLETION-HARDENING-01",
+      "digest": "42fec9d99254d2c0a76211ec2397b17d5882e4b5c95c45f742629194496082c9",
+      "files": 26
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-HARDENING-ACCEPTANCE-AND-CLI-RATIFICATION-01",
+      "digest": "f4e831b55ebf7d31c8d7b4e4606a81467ac3c60b1278f90a5d4bf343d1158b49",
+      "files": 12
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01",
+      "digest": "215bb43c61a681e305b535ddc70b846e651f54c579c8ec61e1ee6e62edb91724",
+      "files": 32
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-DESIGN-ACCEPTANCE-AND-ARCHITECTURE-RATIFICATION-01",
+      "digest": "038a48cc33599e23bece16c7bbd90ed73c65b8033cebd0d55198edc70181d6ed",
+      "files": 4
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-FCQR-CURRENCY-AND-PRESERVATION-01",
+      "digest": "1c730e7c35f5270da237410724465a508f6191669f14ebf8ee35676ce64d93e0",
+      "files": 7
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-TRANSITION-AND-XM8-DEFERRAL-01",
+      "digest": "b42a96db9074cbfe5c5f0dc4a4a77aad2b40f3abd3a50b8efb1846e6081393d3",
+      "files": 1
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-XM8-CONSOLIDATED-REFREEZE-01",
+      "digest": "46d81994bf565ee5388c95673763496f2e7e3aad70a2ea08ff44888be9a7535f",
+      "files": 3
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-XM8-CONSOLIDATED-REFREEZE-PREPARATION-01",
+      "digest": "9b1d6a8aaf60c488f5012d23c721692ea966cfbaa3dcf7be6f441267ac4b6686",
+      "files": 8
+    },
+    {
+      "entry": "AUTHORITY-CHORAIS-MVP-ER-01-WS4-PARALLELISM-AND-COORDINATION-01",
+      "digest": "d883063640fcf8ad11caeb0d1e901523a99cd8856b8245f7e9dfcf798ed7b69f",
+      "files": 49
+    },
+    {
+      "entry": "README.md",
+      "digest": "8fe91cbc2eccc15eccfbc4bab2dba3bf5d7bf17f98269c43a17fcd9145316d6b",
+      "files": 1
+    },
+    {
+      "entry": "REGISTRY-ARCHITECTURE",
+      "digest": "bde7efdb9434970877fb61db24a1572a7f457509e7c225d5347ddd5c5f84d734",
+      "files": 50
+    },
+    {
+      "entry": "WS3-COMMISSIONING-INPUTS",
+      "digest": "ec9177bc0693c9e3b668b8be5047e573531dac447576e6a029043a444b457c24",
+      "files": 1
+    },
+    {
+      "entry": "adr-candidates",
+      "digest": "ef46cf43ad933abcef353431ea548c1001b5d0d90aec23308e50c0e9930972be",
+      "files": 132
+    },
+    {
+      "entry": "adr-extraction",
+      "digest": "906c1794b6bcf726b9416ac92b94f7a0959a8d98ce1bd6ed122f0bd57bce5989",
+      "files": 11
+    },
+    {
+      "entry": "semantic-matrix-capture.txt",
+      "digest": "3c9f125c596132c8df4a4697325871d1cc1292e53502a551d96e0135e1584dfb",
+      "files": 1
+    },
+    {
+      "entry": "tranche-candidates",
+      "digest": "7210fc5627d21e1c06008384c95e5cb64b9a244bfbfd5f71a2aff519b84d4044",
+      "files": 361
+    }
+  ]
+}

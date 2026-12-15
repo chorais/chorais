@@ -1,0 +1,17 @@
+FIXTURE DIGESTS (SHA-256), BEFORE AND AFTER L-3 INTENT-RESTORING CORRECTION (2026-12-14)
+
+BEFORE (pre-change, matches XM8 manifest pinned values):
+15f1e03b6f347a0bfbbd259a7bbca3bca9a9e467ce6a4aab96cde117e6b3605e  tests/golden/errors/ir_error.chord
+ac96e0bf3b6151a093c3c9ed5deb4616a5fdf68692c5439935f15d61a6591127  tests/golden/errors/validation_error.chord
+
+AFTER (re-authored to declared intent):
+89c15117bd5e87b419fafe9333321a6d279c4dde09d2fa60a2d6fb27780cacba  tests/golden/errors/ir_error.chord
+583ab00952dbcdc38b0c89ce91134efb1adaec916619192b4d2a94a0862d9333  tests/golden/errors/validation_error.chord
+
+Paired golden JSON outputs (untouched, XM8-pinned, still MATCH manifest):
+62ba34b33ebeaf5e667ea26abf95b23331fef491c6cc0bfb559bc65b2b4c4314  tests/golden/errors/ir_error.json (stale: records XM7-era error text 'no choruses declared in source')
+7b38ca108c0e1632957f62d32d509f47a077e8aa0ff8b565a339ef0f3f342735  tests/golden/errors/validation_error.json (stale: records error-free older validation surface)
+
+Historical fixture preserved byte-for-byte:
+51b3dbf7db92d132e1325edad710c915680526426b046cf819cafc04dc330bbf  tests/fixtures/concurrency/parallel_strategy.chord
+git status confirms no modification to parallel_strategy.chord (tracked, unmodified).

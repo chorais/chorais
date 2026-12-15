@@ -1,0 +1,224 @@
+{
+  "phase": "A \u2014 historical preservation",
+  "commission": "AUTHORITY-CHORAIS-MVP-ER-01-FUGUE-D-ACT-1-HISTORICAL-PRESERVATION-01",
+  "executed": "2026-12-15T13:30:47+00:00",
+  "populations": [
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-DESTINATION-ASSESSMENT-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/AUTHORITY-CHORAIS-MVP-DESTINATION-ASSESSMENT-01/",
+      "files_preserved": 1,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-AGGREGATE-XM8-SIX-ENTRY-PRESERVATION-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/AUTHORITY-CHORAIS-MVP-ER-01-AGGREGATE-XM8-SIX-ENTRY-PRESERVATION-01/",
+      "files_preserved": 1,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-C7A-NAMED-AGGREGATE-CORRECTION-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/AUTHORITY-CHORAIS-MVP-ER-01-C7A-NAMED-AGGREGATE-CORRECTION-01/",
+      "files_preserved": 11,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-ADR-QUALITY-REVIEW-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-ADR-QUALITY-REVIEW-01/",
+      "files_preserved": 11,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-RATIFICATION-DISPOSITION-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-RATIFICATION-DISPOSITION-01/",
+      "files_preserved": 1,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/",
+      "files_preserved": 20,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-LIMITATIONS-RESOLUTION-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-LIMITATIONS-RESOLUTION-01/",
+      "files_preserved": 21,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-ECOS-J-DOCUMENTATION-FUTURE-CONCERN-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/AUTHORITY-CHORAIS-MVP-ER-01-ECOS-J-DOCUMENTATION-FUTURE-CONCERN-01/",
+      "files_preserved": 12,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-MVP-RESIDUAL-CONCERNS-REGISTER-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/AUTHORITY-CHORAIS-MVP-ER-01-MVP-RESIDUAL-CONCERNS-REGISTER-01/",
+      "files_preserved": 7,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-RC-FCP-1-AGGREGATE-STRATEGY-REALISATION-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/AUTHORITY-CHORAIS-MVP-ER-01-RC-FCP-1-AGGREGATE-STRATEGY-REALISATION-01/",
+      "files_preserved": 17,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-RC-WS4-6-LEVEL-S-TIMEOUT-LANGUAGE-REALISATION-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-4/AUTHORITY-CHORAIS-MVP-ER-01-RC-WS4-6-LEVEL-S-TIMEOUT-LANGUAGE-REALISATION-01/",
+      "files_preserved": 31,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-STANDING-PAUSES-REVIEW-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/AUTHORITY-CHORAIS-MVP-ER-01-STANDING-PAUSES-REVIEW-01/",
+      "files_preserved": 5,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-WS1-CERTIFIED-SURFACE-DETERMINATION-COMMISSION-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-1/AUTHORITY-CHORAIS-MVP-ER-01-WS1-CERTIFIED-SURFACE-DETERMINATION-COMMISSION-01/",
+      "files_preserved": 1,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-WS1-EXECUTION-IMPLEMENTATION-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-1/AUTHORITY-CHORAIS-MVP-ER-01-WS1-EXECUTION-IMPLEMENTATION-01/",
+      "files_preserved": 35,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-WS1-IMPLEMENTATION-READINESS-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-1/AUTHORITY-CHORAIS-MVP-ER-01-WS1-IMPLEMENTATION-READINESS-01/",
+      "files_preserved": 1,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-BINDING-REALISATION-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-3/AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-BINDING-REALISATION-01/",
+      "files_preserved": 13,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-FINAL-ACCEPTANCE-AND-WS3-B-ISSUE-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-3/AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-FINAL-ACCEPTANCE-AND-WS3-B-ISSUE-01/",
+      "files_preserved": 2,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-B-JOIN-RESULT-BINDING-REALISATION-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-3/AUTHORITY-CHORAIS-MVP-ER-01-WS3-B-JOIN-RESULT-BINDING-REALISATION-01/",
+      "files_preserved": 11,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-INTERPOLATOR-REALISATION-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-3/AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-INTERPOLATOR-REALISATION-01/",
+      "files_preserved": 14,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-ASSESSMENT-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-3/AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-ASSESSMENT-01/",
+      "files_preserved": 10,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-DISPOSITION-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-3/AUTHORITY-CHORAIS-MVP-ER-01-WS3-CLOSURE-DISPOSITION-01/",
+      "files_preserved": 1,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-COMPLETION-HARDENING-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-3/AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-COMPLETION-HARDENING-01/",
+      "files_preserved": 26,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-HARDENING-ACCEPTANCE-AND-CLI-RATIFICATION-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-3/AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-HARDENING-ACCEPTANCE-AND-CLI-RATIFICATION-01/",
+      "files_preserved": 12,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-3/AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01/",
+      "files_preserved": 32,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-3/AUTHORITY-CHORAIS-MVP-ER-01-WS3-DATA-FLOW-AND-BINDING-REALISATION-01/",
+      "files_preserved": 18,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-DESIGN-ACCEPTANCE-AND-ARCHITECTURE-RATIFICATION-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-3/AUTHORITY-CHORAIS-MVP-ER-01-WS3-DESIGN-ACCEPTANCE-AND-ARCHITECTURE-RATIFICATION-01/",
+      "files_preserved": 4,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-FCQR-CURRENCY-AND-PRESERVATION-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-3/AUTHORITY-CHORAIS-MVP-ER-01-WS3-FCQR-CURRENCY-AND-PRESERVATION-01/",
+      "files_preserved": 7,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-TRANSITION-AND-XM8-DEFERRAL-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-3/AUTHORITY-CHORAIS-MVP-ER-01-WS3-TRANSITION-AND-XM8-DEFERRAL-01/",
+      "files_preserved": 1,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-XM8-CONSOLIDATED-REFREEZE-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-3/AUTHORITY-CHORAIS-MVP-ER-01-WS3-XM8-CONSOLIDATED-REFREEZE-01/",
+      "files_preserved": 3,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-WS3-XM8-CONSOLIDATED-REFREEZE-PREPARATION-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-3/AUTHORITY-CHORAIS-MVP-ER-01-WS3-XM8-CONSOLIDATED-REFREEZE-PREPARATION-01/",
+      "files_preserved": 8,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-WS4-PARALLELISM-AND-COORDINATION-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-4/AUTHORITY-CHORAIS-MVP-ER-01-WS4-PARALLELISM-AND-COORDINATION-01/",
+      "files_preserved": 49,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-01-XM8-BLOCKER-EVIDENCE-COMMISSION-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/AUTHORITY-CHORAIS-MVP-ER-01-XM8-BLOCKER-EVIDENCE-COMMISSION-01/",
+      "files_preserved": 7,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-WS1-PREIMPLEMENTATION-DECISIONS-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-1/AUTHORITY-CHORAIS-MVP-ER-WS1-PREIMPLEMENTATION-DECISIONS-01/",
+      "files_preserved": 1,
+      "all_verified": true
+    },
+    {
+      "directory": "AUTHORITY-CHORAIS-MVP-ER-WS1-SEMANTIC-REALISATION-AUDIT-01",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-1/AUTHORITY-CHORAIS-MVP-ER-WS1-SEMANTIC-REALISATION-AUDIT-01/",
+      "files_preserved": 1,
+      "all_verified": true
+    },
+    {
+      "directory": "WS3-COMMISSIONING-INPUTS",
+      "destination": ".fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/workstreams/WS-3/WS3-COMMISSIONING-INPUTS/",
+      "files_preserved": 1,
+      "all_verified": true
+    }
+  ],
+  "files_copied": 396,
+  "all_destination_digests_match": true,
+  "pre_existing_destination_records": 399,
+  "pre_existing_modified": [],
+  "pre_existing_deleted": [],
+  "unexpected_new_files": [],
+  "failures": []
+}

@@ -1,0 +1,18 @@
+{
+  "summary": {
+    "files_scanned": 95,
+    "files_passed": 94,
+    "files_failed": 1,
+    "total_errors": 1
+  },
+  "failures": [
+    {
+      "file": "tests/golden/errors/ir_error.chord",
+      "error_type": "UnexpectedSuccess",
+      "message": "File lowered to IR successfully but was expected to fail at the IR layer",
+      "suggestion": "Remove the // @expect_ir_error comment if the file should lower correctly",
+      "details": null
+    }
+  ],
+  "status": "fail"
+}

@@ -1,0 +1,16 @@
+07f98492 fixtures(chord-corpus): canonical WS-1/WS-4 fixture corpus with sanity integration and marked parser negatives (commission D1-D10)
+?? .fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-LIMITATIONS-RESOLUTION-01.md
+?? .fugue/work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/ER-01-CHORD-FIXTURES-ALL.md
+?? .fugue/work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-LIMITATIONS-RESOLUTION-01/
+--- digests ---
+caf62473f0275960d6069c7063b7485afa427d7fc378826dfeb08e19ccbdeb1d  chord/grammar/Chord.g4
+ef4d6566e27d5654043922c20cf7034af85a720f21a81e6a384c0ba11b6c92cf  spec/chord.ebnf
+d466f393ad5f10e91aa3a5a5f7d4797ee78f2dfe0e53986aecb0254957ada768  chord/parser/ast.py
+0a0dc79b8de3557fab12e4e0f58739afbe1530d303237de3183577796b3e7c25  chord/ir/builder.py
+6345a1020332dcc887a128b3a462f7a411e5758895c366ab192979af8529e825  chord/parser/generated/ChordParser.py
+87f3a29ef08d1cd7788b2d7bf28d930be02e97fd8102d7dfb60cf2f9042ecfe7  chord/parser/generated/ChordVisitor.py
+cfc9c0c6e87ccb0bd0c96796bea383549a78135e886da808b16346e1a600eb25  chord/parser/generated/ChordLexer.py
+c29c6aebd0158d61f069e45f0f0faae811dee7a0e6a959158dad7ab7587894ad  tests/fixtures/mvp/lockdown_manifest.json
+--- corpus ---
+      95
+       8
