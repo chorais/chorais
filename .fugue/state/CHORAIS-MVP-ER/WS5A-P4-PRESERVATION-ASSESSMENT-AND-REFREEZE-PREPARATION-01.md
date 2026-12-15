@@ -126,4 +126,53 @@ Post-application expected state: 398 members, 0 drift, 0 missing; lockdown 0 fai
 
 P4 COMPLETE as preservation assessment and re-freeze preparation. The manifest remains UNMODIFIED at `0cb171421964b80d88c3ca043218858f27bbf5d412144cebe098bb8b1c5c9a3c` (398 members, lockdown at the authorised two-row posture). D-REQ-1 closure preserved intact. Structural findings AUTHORITY-RESERVED. PA-16 REMAINS QUALIFIED. Phase P5 (PRM-D1..D14 consolidated Authority return) next; the draft re-freeze act awaits P5 acceptance and adjudication before any execution request. WS5-A closure NOT authorised; WS5-B NOT OPENED; WS-6 NOT OPENED; thirteen standing pauses in force with the one narrow certified-surface exception; no remote push.
 
-End of WS5A-P4-PRESERVATION-ASSESSMENT-AND-REFREEZE-PREPARATION-01.
+## 10. SF-3(b) corrective-phase addendum (2026-12-15, post-P5 disposition) — §1/§2/§3/§6/§7 SUPERSEDED IN PART
+
+Under AUTHORITY-CHORAIS-MVP-ER-01-WS5A-P5-STRUCTURAL-FINDINGS-AND-CORRECTIVE-DIRECTION-01 (D-5 narrow bootstrap correction; §9 "Recompute all affected digests after correction … Update the proposed re-freeze diff only where justified"), the corrective phase produced the following additive changes to this package. Sections 1–9 above are preserved unchanged as the P4 historical state.
+
+### 10.1 Drift row 3 — `chord/bootstrap/run_chord.py` (SF-3(b), newly authorised surface)
+
+| Field | Value |
+| --- | --- |
+| Original (manifest) digest | `6ebbb09fa7ebf7c7d7dfeb377cd89449bc637d29cdb184f2dd06b0e46321a916` (manifest pin, verified pre-edit) |
+| Current digest | `1280925bce7d5a9b1a60fb3b716cd5d67474cf239f3cdf638f74b404a7446555` (live-recomputed post-edit) |
+| Authorising provision | P5 disposition D-5 + §5.2 (`run_chord.py` `DefaultStageExecutor` construction, `_build_persona_executor` + `persona_executor=` injection) |
+| Modification | Minimum dependency wiring: `_build_persona_executor(runtime_context)` materialising the existing `PersonaExecutor` over mock-first `MockProviderAdapter` registrations; `persona_executor=` passed to the existing `DefaultStageExecutor` construction |
+| Full attribution | Ledger row 3 (`.fugue/preservation/INTERIM-XM8-DRIFT-LEDGER-WS5A-PERSONA-DISPATCH-01.md`) |
+
+### 10.2 Row 2 digest refresh — `chorais/runtime/stage_executor.py` (SF-4 revalidation extension)
+
+The P5 disposition §6 (SF-4 "RETURN FOR BOUNDED REVALIDATION") requires demonstrating downstream persona consumption through the accepted WS-3 binding model. Authored persona ARGUMENTS were verified to pass through unresolved (pre-edit negative probe silently `terminated`), so `_execute_persona_stage` now resolves arguments through the EXISTING `_ws3a_resolve_authored_container` (the same resolver as tool/prompt stages — no second resolver, no new syntax, no grammar change). **This extension is recorded as an implementation action requiring Authority adjudication** (D-5 authorised the run_chord.py wiring specifically; the extension applies the already-authorised stage_executor surface). Ledger row 2 SF-4 addendum carries the full attribution; the supersession chain is now `86f6dd2a…` → `dee52caf…` → `d2d1e864…` → `d9390b09b800cff43a8c59a77a20edeb47659011e10eba454cc7228417da73eb` (live-recomputed).
+
+### 10.3 Updated proposed manifest diff (SUPERSEDES §6) — P4-03/§9
+
+Exactly THREE digest re-pins. **Membership 398 → 398; no new entries; no deletions; no other field.** D-9: re-freeze execution remains Authority-RESERVED.
+
+```diff
+--- tests/fixtures/mvp/lockdown_manifest.json (current baseline 0cb171421964b80d88c3ca043218858f27bbf5d412144cebe098bb8b1c5c9a3c)
++++ tests/fixtures/mvp/lockdown_manifest.json (proposed re-frozen state)
+@@ files @@
+-  "chord/ir/effective_builder.py": "54cf3c6999a05187a3244e9f040a9338e515ddee4c7d656f96a8d81a770d6855"
++  "chord/ir/effective_builder.py": "81ea7c10a27daf804c620b8eeec12969c263c861c2ed979d1c823286fd8c1700"
+-  "chorais/runtime/stage_executor.py": "86f6dd2a61ad63df51146f7fad37031fb2a157798ea3a3e062a62f979e025594"
++  "chorais/runtime/stage_executor.py": "d9390b09b800cff43a8c59a77a20edeb47659011e10eba454cc7228417da73eb"
+-  "chord/bootstrap/run_chord.py": "6ebbb09fa7ebf7c7d7dfeb377cd89449bc637d29cdb184f2dd06b0e46321a916"
++  "chord/bootstrap/run_chord.py": "1280925bce7d5a9b1a60fb3b716cd5d67474cf239f3cdf638f74b404a7446555"
+```
+
+Post-application expected state: 398 members, 0 drift, 0 missing; lockdown 0 failed / 404 subtests. `chorais/runtime/persona_executor.py` remains UNMODIFIED at `f0588c91…` (no re-pin). Manifest verified UNMODIFIED at baseline `0cb17142…` post-correction (live-recomputed, membership 398 recounted).
+
+### 10.4 Post-correction validation battery (replaces §4 reconciliation for the corrective state)
+
+| Evidence | Pre-correction (P4 §4) | Post-correction re-run | Delta attribution |
+| --- | --- | --- | --- |
+| Chord sanity | 147/147 | **149/149**, 0 errors | +2 = additive fixtures `ws5a_persona_cli_downstream.chord`, `ws5a_persona_cli_missing_field.chord` |
+| Golden + dark | 650 + 14 | **650 passed + 14 subtests** | unchanged (exact) |
+| Full unit | 10,579 / 12 / 0 | **10,590 passed / 12 skipped / 0 failed** | +11 = exactly the eleven tests in `tests/unit/test_ws5a_sf3b_cli_conformance.py` |
+| XM8 lockdown | 2 failed (rows 1+2) / 3 passed / 402 subtests | **3 failed (rows 1+2+3) / 3 passed / 401 subtests passed** | +1 failure = exactly drift row 3 (`run_chord.py`); 401+3 = 404 subtests total, unchanged; zero unexplained drift |
+
+### 10.5 Sequencing condition (unchanged)
+
+The updated THREE-re-pin diff represents the FINAL corrected WS5-A implementation baseline. Re-freeze execution remains Authority-RESERVED (P5 disposition D-9) until the Authority accepts the corrective completion package and any further adjudicated implementation is complete; if the Authority directs corrections touching any pinned surface, this diff is superseded again by addendum.
+
+End of WS5A-P4-PRESERVATION-ASSESSMENT-AND-REFREEZE-PREPARATION-01 (with §10 corrective-phase addendum).

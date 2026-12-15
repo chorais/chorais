@@ -30,6 +30,8 @@
 
 **H4 CLI-alignment update (2026-12-15).** DOC-TUT-011 was updated additively at the WS3-D-H4 CLI-alignment gate (ADDENDUM WS3-D-H4 under AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-HARDENING-ACCEPTANCE-AND-CLI-RATIFICATION-01): the ratified `--output text|json|yaml` vocabulary on both canonical run commands (Q1/Q2), per-command/global precedence, fail-explicit format handling (Q4), the T2 text presentation (Q3), the Q7 exit-code qualification (exit 0 does not prove every declared output resolved) and the Q5 env-var correction (no `CHORAIS_OUTPUT_FORMAT` precedence exists) are now represented. No designator identifier was renumbered; no tutorial generation is authorised.
 
+**WS5-A single-persona update (2026-12-15).** The WS5-A SF-3(b) corrective phase (AUTHORITY-CHORAIS-MVP-ER-01-WS5A-P5-STRUCTURAL-FINDINGS-AND-CORRECTIVE-DIRECTION-01, §10/D-6) added the WS5-A single-persona family as R4 RUNTIME-REALISED designators in the sibling matrices: DOC-EX-051–055 in `docs/examples-matrix.md` and DOC-WT-011 in `docs/walkthrough-matrix.md`. No tutorial designator was created, renumbered or updated: **DOC-TUT-009 and DOC-WT-006 remain EVIDENCE-PENDING** — WS5-A realises single-persona execution only (R4-labelled content, WS5-A closure Authority-reserved); multi-persona tutorial content remains blocked on WS5-B (UNOPENED) and cluster cognition remains excluded (WS-6 UNOPENED). No tutorial generation is authorised.
+
 ---
 
 ## Designator index

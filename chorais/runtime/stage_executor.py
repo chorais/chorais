@@ -798,6 +798,27 @@ class DefaultStageExecutor:
         # C-8a ordering: the persona execution is the dependent operation, so
         # the stage tool counter is allocated before dispatch.
         self._increment_stage_tool_counter(state)
+        invocation_index = int(state.stage_locals.get("__tool_call_count__", 1)) - 1
+        # WS5-A SF-4 revalidation (P5 disposition §6): authored persona
+        # arguments resolve through the SAME canonical WS-3 marker contract
+        # used by the tool/prompt stage paths — the existing
+        # _ws3a_resolve_authored_container resolver, no second resolver and no
+        # new syntax. Without this, an unresolved ${stages.…} marker would be
+        # silently serialised into the persona invocation instead of failing
+        # loudly, defeating downstream-consumption conformance (SF4-T4, SF4-T7).
+        # Plain non-marker arguments pass through the resolver unchanged, so
+        # existing persona behaviour is preserved.
+        resolved_arguments, marker_error = self._ws3a_resolve_authored_container(
+            arguments,
+            context=context,
+            state=state,
+            stage_id=stage.stage_id,
+            invocation_index=invocation_index,
+            events=[],
+        )
+        if marker_error is not None:
+            return self._result_from_error(state, stage.stage_id, marker_error)
+        arguments = resolved_arguments
 
         dispatch_metadata: dict[str, Any] = {"provider": provider_name, "overrides": {}}
         if model_name:

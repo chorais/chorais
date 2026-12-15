@@ -1,0 +1,59 @@
+// WS5-A SF-3(b) corrective fixture — persona-argument marker resolution
+// negative (SF4-T7). The source parses cleanly; the runtime negative is
+// enforced by tests/unit/test_ws5a_sf3b_cli_conformance.py: authored persona
+// arguments resolve through the canonical WS-3 marker contract before
+// persona dispatch, so the unresolvable field-keyed reference
+// `${stages.Invoke.nonexistent_field}` fails loud
+// `binding.reference.unresolved_path` and never reaches provider execution
+// or publishes a value. The `// @expect_parse_error` marker mechanism is
+// parse-level only and does not apply. Level-S parallel persona execution
+// is NOT authorised (WS5-B remains unopened).
+persona > cognition Analyst@1.0.0 {
+  description: "Deterministic conformance persona."
+  reasoning_modality: "analytical"
+}
+
+persona > cognition Reviewer@1.0.0 {
+  description: "Deterministic downstream review persona."
+  reasoning_modality: "evaluative"
+}
+
+scena > Probe@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Invoke : persona {
+    Analyst(question: "hi")
+    goto Consume
+  }
+  stage Consume : persona {
+    Reviewer(question: "${stages.Invoke.nonexistent_field}")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    reviewer_output: "${stages.Consume.output}"
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}

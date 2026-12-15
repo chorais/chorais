@@ -552,6 +552,30 @@ def _to_persona_runtime_context(runtime_context: RuntimeContext) -> PersonaRunti
     )
 
 
+def _build_persona_executor(runtime_context: RuntimeContext) -> Any:
+    """Build the canonical persona-execution dependency (SF-3(b) correction).
+
+    AUTHORITY-CHORAIS-MVP-ER-01-WS5A-P5-STRUCTURAL-FINDINGS-AND-CORRECTIVE-
+    DIRECTION-01 D-5 authorises the minimum dependency-wiring change that
+    supplies the existing ``PersonaExecutor`` to the canonical stage executor.
+    The registry materialises a deterministic ``MockProviderAdapter`` backend
+    under each provider name declared by the scena (mock/injectable provider
+    first; real transport remains default OFF — no live cognition transport is
+    registered, and the mock's provider metadata honestly records the
+    "mock" backend identity). Provider selection, governance admission and
+    refusal are unaffected: resolution and admission stay inside the existing
+    ``PersonaExecutor`` contract.
+    """
+    from chorais.providers.mock_provider import MockProviderAdapter
+    from chorais.providers.registry import ProviderRegistry
+    from chorais.runtime.persona_executor import PersonaExecutor
+
+    registry = ProviderRegistry()
+    for provider_name in sorted(str(k) for k in runtime_context.provider_registry.keys()):
+        registry.register(provider_name, MockProviderAdapter(), identity_version="1.0")
+    return PersonaExecutor(registry)
+
+
 def _build_executable_plan(runtime_context: RuntimeContext, canonical_scena: Any) -> Any:
     """Build a deterministic executable plan from canonical scena + context."""
 
@@ -804,6 +828,9 @@ def run_chord_source(
 
     # Create default stage executor with real tool invocation and memory adapters
     # (all governance gates are enforced by _GovernedBootstrapStageExecutor wrapper)
+    # SF-3(b) narrow correction: the existing PersonaExecutor dependency is
+    # supplied through the accepted injection contract so Chord-authored
+    # personas execute through the canonical bootstrap pathway.
     memory_adapter = DefaultMemoryAdapter(backend=resolved_memory_backend)
     default_stage_executor = DefaultStageExecutor(
         tool_invoker=DefaultToolInvoker(
@@ -812,6 +839,7 @@ def run_chord_source(
         ),
         memory_adapter=memory_adapter,
         predicate_evaluator=DefaultPredicateEvaluator(memory_adapter=memory_adapter),
+        persona_executor=_build_persona_executor(runtime_context),
     )
     
     loop = DefaultRuntimeLoop(

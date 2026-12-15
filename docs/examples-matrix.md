@@ -80,6 +80,11 @@
 | DOC-EX-048 | CLI OUTPUTS block | R4 | READY-FOR-GENERATION |
 | DOC-EX-049 | Governance refusal at output (negative) | R4 | READY-FOR-GENERATION |
 | DOC-EX-050 | Integrated memory-output execution journey | R4 | READY-FOR-GENERATION |
+| DOC-EX-051 | First Chord-authored persona execution (literal CLI) | R4 | READY-FOR-GENERATION |
+| DOC-EX-052 | Authored persona identity and cognition carriage | R4 | READY-FOR-GENERATION |
+| DOC-EX-053 | Persona provider selection and attribution (mock-first) | R4 | READY-FOR-GENERATION |
+| DOC-EX-054 | Persona governance refusal (negative) | R4 | READY-FOR-GENERATION |
+| DOC-EX-055 | Persona result binding and downstream consumption | R4 | READY-FOR-GENERATION |
 
 ---
 
@@ -1109,6 +1114,108 @@
 - **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
 - **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-COMPLETION-HARDENING-01 (ADDENDUM WS3-D-H2 §3–§6, §8).
 
+### DOC-EX-051 — First Chord-authored persona execution (literal CLI)
+- **ID:** DOC-EX-051
+- **Title:** First Chord-authored persona execution (literal CLI)
+- **Type:** Example
+- **Scenario:** Execute a composition containing persona stages via the canonical `chord run` CLI and observe each authored persona dispatch through the EXISTING `PersonaExecutor`, with attributable stage results in the canonical CLI JSON.
+- **Audience:** Developers executing Chord-authored personas.
+- **Learning objective:** Understand that a Chord-authored persona reaches runtime dispatch through the canonical lowering carriage and the existing persona execution machinery (Option A bounded delegation — no second persona engine); stage results are consumable through the generic WS-3 binding model; Level-S parallel persona execution is NOT authorised (WS5-B remains unopened).
+- **Capabilities:** Persona stage-kind dispatch; authored persona carriage; existing `PersonaExecutor` delegation; canonical CLI result presentation (`--output-format json`); sequential two-persona chain (single-persona dispatch per stage).
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS5-A (SF-3(b) corrective phase).
+- **Realisation:** R4 RUNTIME-REALISED (labelled content). R5 end-user operational content NOT claimed.
+- **Dependencies:** DOC-EX-001, DOC-EX-003, DOC-EX-010.
+- **Fixture references:** `tests/fixtures/persona/ws5a_persona_cli_downstream.chord`.
+- **Runtime evidence:** `tests/unit/test_ws5a_sf3b_cli_conformance.py` COR-04/SF4-T1/SF4-T2 (actual canonical CLI execution — component-only tests are NOT the evidence for this designator); `chord-sanity` 149/149 (WS5-A corrective gate).
+- **Expected outcome:** Both persona stages execute sequentially (cumulative provider invocation counts 1 and 2); status `terminated`; no canonical errors; results under the plain stage keys.
+- **Negative cases:** Unsupported parallel persona rows fail loudly (PA-21); personas without carriage fail loud (`runtime.stage.authored_persona_missing`).
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/chord-example-first-persona-execution.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS5-SCOPE-AND-PHASE-BOUNDARY-01 (§3); AUTHORITY-CHORAIS-MVP-ER-01-WS5A-PERSONA-EXECUTION-REALISATION-01 (§7); AUTHORITY-CHORAIS-MVP-ER-01-WS5A-P5-STRUCTURAL-FINDINGS-AND-CORRECTIVE-DIRECTION-01 (§5.2, D-5/D-6).
+
+### DOC-EX-052 — Authored persona identity and cognition carriage
+- **ID:** DOC-EX-052
+- **Title:** Authored persona identity and cognition carriage
+- **Type:** Example
+- **Scenario:** Declare a persona with authored name@version and cognition/config (including an accepted `io_schema` response-shape channel) and observe identity preserved verbatim in stage outputs and provenance, and cognition configuration CONSUMED (structured-versus-opaque materialisation differential).
+- **Audience:** Developers authoring personas.
+- **Learning objective:** Understand PA-02/PA-03 carriage fidelity: authored identity/version never replaced by a synthetic default; supported cognition fields survive lowering and drive runtime behaviour; unsupported authored fields are not silently accepted (PA-04 QUALIFIED — inert passthrough of non-consumed keys, recorded limitation).
+- **Capabilities:** Authored persona identity carriage; cognition/config carriage (deepcopied MapIR, provenance "derived"); `io_schema` structured materialisation; opaque-text D2 shape when no schema is declared (PM-18).
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS5-A (P2 carriage; SF-3(b) corrective CLI evidence).
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-EX-051.
+- **Fixture references:** `tests/fixtures/persona/ws5a_persona_identity_cognition.chord`, `tests/fixtures/persona/ws5a_persona_cli_downstream.chord` (identity via literal CLI).
+- **Runtime evidence:** `tests/unit/test_ws5a_persona_dispatch.py` PA-01..PA-04; `tests/unit/test_ws5a_persona_e2e.py` E2E-P3/P4 (io_schema personas); `tests/unit/test_ws5a_sf3b_cli_conformance.py` COR-09 (identity via CLI) and COR-10 (io_schema carriage differential through the literal CLI).
+- **Expected outcome:** Persona dicts `{"name": ..., "version": ...}` byte-faithful in outputs and provenance (`source: authored_chord_persona`); io_schema personas drive structured materialisation; schema-less personas materialise opaque_text.
+- **Negative cases:** Malformed declared io_schema fails loud before any execution side effect (`runtime.stage.authored_io_schema_invalid`); non-JSON mock output against a declared schema fails loud `runtime.stage.persona_output_parse_failed` (PM-03, no successful publish).
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/chord-example-persona-identity-cognition.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS5A-CERTIFIED-SURFACE-AND-DREQ1-DISPOSITION-01 (§5, §8); WS5-A2-P-PROVIDER-AND-MATERIALISATION-01 (Part B); AUTHORITY-CHORAIS-MVP-ER-01-WS5A-P5-STRUCTURAL-FINDINGS-AND-CORRECTIVE-DIRECTION-01 (D-1, D-2).
+
+### DOC-EX-053 — Persona provider selection and attribution (mock-first)
+- **ID:** DOC-EX-053
+- **Title:** Persona provider selection and attribution (mock-first)
+- **Type:** Example
+- **Scenario:** Declare scena providers; a persona stage executes against the resolved provider; provenance records the ACTUAL resolved provider identity; an unauthorised provider binding is refused before execution.
+- **Audience:** Developers wiring persona providers.
+- **Learning objective:** Understand the governed provider-resolution contract: the cognition engine receives an explicitly resolved provider (never a hard-coded one); the literal "default" alias is never passed as a provider identity (PR-04); the actual provider id is attributable in provenance (PR-10); real transport remains default OFF (PA-11) with deterministic mock behaviour for acceptance (PA-09).
+- **Capabilities:** Scena `providers {}` declarations; provider binding resolution (`provider_bindings["default"]`); `MockProviderAdapter` backend registration; provider provenance attribution; provider-missing loud policy failure (`runtime.policy.provider_missing`).
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS5-A (supplementary commission; SF-3(b) bootstrap materialisation).
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-EX-051, DOC-EX-003.
+- **Fixture references:** `tests/fixtures/persona/ws5a_persona_provider_selection.chord`, `tests/fixtures/persona/ws5a_persona_cli_downstream.chord` (CLI provenance attribution).
+- **Runtime evidence:** `tests/unit/test_ws5a_persona_e2e.py` E2E-P1/P2; `tests/unit/test_ws5a_sf3b_cli_conformance.py` COR-05/COR-06 (provider metadata honestly records the mock backend; provenance records the declared provider id).
+- **Recorded limitation (SF-1 / RC-WS5A-P-1):** the existing Chord authoring vocabulary does NOT establish general provider/model authorability — runtime provider injection is NOT represented as Chord-authored provider selection; any generated example must carry this limitation verbatim.
+- **Negative cases:** Unknown/unavailable provider fails explicitly (PR-06/PR-07); unauthorised provider refused before execution (PA-10); provider failure never silently substituted (PR-11).
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/chord-example-persona-provider-selection.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS5A-PROVIDER-RESOLUTION-AND-MATERIALISATION-IMPLEMENTATION-01 (§3–§5); WS5-A2-P-PROVIDER-AND-MATERIALISATION-01 (Part A); AUTHORITY-CHORAIS-MVP-ER-01-WS5A-P5-STRUCTURAL-FINDINGS-AND-CORRECTIVE-DIRECTION-01 (§3 SF-1).
+
+### DOC-EX-054 — Persona governance refusal (negative)
+- **ID:** DOC-EX-054
+- **Title:** Persona governance refusal (negative)
+- **Type:** Example
+- **Scenario:** A governance-narrowed provider allowlist refuses a persona BEFORE provider execution (X9.E002); the refused persona produces attributable refusal evidence and cannot publish a successful output; a downstream consumer can never receive a successful value from a refused persona.
+- **Audience:** Developers reasoning about persona governance.
+- **Learning objective:** Understand admission-before-execution (PA-12..PA-14): governance is evaluated inside the existing admission mechanism before any provider invocation; refusal preserves authored identity; refused execution cannot materialise as success (PM-13); the downstream chain terminates so no successful value is consumed (SF4-T8).
+- **Capabilities:** Governance admission (`governanceMetadata` provider allowlist); X9.E002 refusal classification; `refused_before_provider_execution` attribution; provenance status `refused`.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS5-A (P3 refusal integrity; SF-3(b) corrective revalidation).
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-EX-051, DOC-EX-053, DOC-EX-014 (tool-stage refusal contrast).
+- **Fixture references:** `tests/fixtures/persona/ws5a_persona_governance_refusal.chord`.
+- **Runtime evidence:** `tests/unit/test_ws5a_persona_e2e.py` E2E-P7 (X9.E002, refused-before-provider-execution, no materialisation); `tests/unit/test_ws5a_sf3b_cli_conformance.py` COR-08/SF4-T8 (refusal prevents downstream consumption).
+- **Recorded limitation (SF-1):** governance narrowing is not authorable from Chord syntax on the WS5-A path; refusal is demonstrated at harness level via the authorised `persona_executor` injection seam. Generated examples must state this limitation.
+- **Negative cases:** Refused persona cannot publish successful output (PA-14); refusal metadata shape per SF-3(a) (ACCEPTED, no correction); refused chain never reaches the downstream stage.
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/chord-example-persona-governance-refusal.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS5-A-PERSONA-EXECUTION-REALISATION-01 (§9); AUTHORITY-CHORAIS-MVP-ER-01-WS5A-P5-STRUCTURAL-FINDINGS-AND-CORRECTIVE-DIRECTION-01 (§4 SF-2, §5 SF-3(a), §7).
+
+### DOC-EX-055 — Persona result binding and downstream consumption
+- **ID:** DOC-EX-055
+- **Title:** Persona result binding and downstream consumption
+- **Type:** Example
+- **Scenario:** A sequential second persona stage consumes the upstream persona result through the accepted WS-3 field-keyed reference (`${stages.Invoke.output}`) inside its authored arguments; declared composition outputs present both persona results; unresolvable references fail loud.
+- **Audience:** Developers composing persona results into downstream stages.
+- **Learning objective:** Understand that persona results enter the GENERIC WS-3 stage binding model (field-keyed `output`/`persona`/`provider_metadata`; no persona-specific namespace); authored persona arguments resolve through the SAME canonical WS-3 marker resolver as tool/prompt stages (no second resolver); unresolvable references fail loud before persona dispatch (SF4-T7); wrong-form persona-name-keyed references fail loud (SF4-T6).
+- **Capabilities:** WS-3 field-keyed persona result binding; persona-argument marker resolution; declared composition outputs; loud binding failures (`binding.reference.unresolved_path`).
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS5-A (SF-4 bounded revalidation, P5 disposition §6).
+- **Realisation:** PA-16 RECOMMENDED FOR PASS following literal-CLI revalidation (Authority adjudication pending; never self-certified).
+- **Dependencies:** DOC-EX-010, DOC-EX-051.
+- **Fixture references:** `tests/fixtures/persona/ws5a_persona_cli_downstream.chord` (positive), `tests/fixtures/persona/ws5a_persona_cli_missing_field.chord` (negative), `tests/fixtures/persona/ws5a_persona_result_binding_downstream.chord` (structured, pipeline), `tests/fixtures/persona/ws5a_persona_wrong_form_reference.chord` (wrong-form, pipeline).
+- **Runtime evidence:** `tests/unit/test_ws5a_sf3b_cli_conformance.py` COR-11/COR-12/SF4-T2..T7 (actual CLI execution); `tests/unit/test_ws5a_persona_e2e.py` E2E-P4/P8.
+- **Recorded qualification:** downstream TOOL-stage consumption is unreachable on the literal CLI path (frozen provider-binding layer admits no composition-declarable plugin provider ids) — recorded as a residual concern for Authority adjudication; downstream consumption is evidenced through sequential persona stages and declared outputs.
+- **Negative cases:** Missing field fails loud (SF4-T7); wrong-form reference fails loud (SF4-T6); refused results cannot be consumed as successful values (SF4-T8).
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/chord-example-persona-result-binding.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS5A-P5-STRUCTURAL-FINDINGS-AND-CORRECTIVE-DIRECTION-01 (§6 SF-4, D-6, §8 COR gates).
+
+Attributable correction (2026-12-15, WS5-A SF-3(b) corrective documentation gate): the DOC-EX-050 entry had been truncated after its Dependencies field by the DOC-EX-051..055 additive edit, with its remaining fields duplicated onto the DOC-EX-055 tail; DOC-EX-050's fields are restored above and the duplicated block removed. No designator identifier changed; DOC-EX-050 content is otherwise unchanged from its WS3-D-hardening record.
+
 ---
 
 ## Cross-references (addendum §11, DM-AC-10)
@@ -1123,7 +1230,8 @@
 | DOC-EX-027–DOC-EX-033 | WS3-B family; 027 depends on DOC-EX-020; 028 on 021 + 027; 029 on 026 + 027; 030 on 027 + DOC-EX-002; 033 contrasts DOC-EX-014 |
 | DOC-EX-035–DOC-EX-040 | WS3-C family; 035 builds on 008 + 009; 036 on 035; 037 on 035 + 012; 038 on 010 + 032 + 035; 039 on 027 + 029 + 035; 040 contrasts 035 and pairs with 016 |
 | DOC-EX-041–DOC-EX-050 | WS3-D family; 041 pairs with 046; 042 on 041 + 035; 043 contrasts 044 and pairs with 016; 044 on 042 + 035; 045 on 042 + 044; 046 on 001; 047 on 046 + 028 + 039; 048 on 046; 049 contrasts 014 and pairs with 043 + 048; 050 integrates 041–049 |
-| Walkthroughs consuming examples | WT-001 (001–007), WT-002 (002, 021), WT-003 (010, 011), WT-004 (020, 021, 027–029), WT-008 (041, 042, 044, 046), WT-009 (041–043, 046–048), WT-010 (041–049) — see `docs/walkthrough-matrix.md` |
+| DOC-EX-051–DOC-EX-055 | WS5-A single-persona family (SF-3(b) corrective gate): 052–055 build on 051; 053 and 054 build on 051's provider/governance surfaces; 054 contrasts DOC-EX-014 (tool-stage refusal); 055 builds on 051 + 010; the legacy persona-compatibility example is NOT WS5-A evidence and is consumed by none of these designators |
+| Walkthroughs consuming examples | WT-001 (001–007), WT-002 (002, 021), WT-003 (010, 011), WT-004 (020, 021, 027–029), WT-008 (041, 042, 044, 046), WT-009 (041–043, 046–048), WT-010 (041–049), WT-011 (051–055) — see `docs/walkthrough-matrix.md` |
 | Tutorials consuming examples | TUT-001 (002, 018, 021, WT-001, WT-002), TUT-002 (002–004), TUT-003 (018, 021, 027, 028), TUT-004 (008, 010, 023, 027–030), TUT-007 (006, 014, 030), TUT-008 (001, 003), TUT-011 (041–049, WT-008, WT-009) — see `docs/tutorials-matrix.md` |
 
 ---
@@ -1132,16 +1240,18 @@
 
 | Generation status | Count |
 |---|---|
-| READY-FOR-GENERATION | 49 |
+| READY-FOR-GENERATION | 54 |
 | EVIDENCE-PENDING | 1 |
 | DESIGNATED | 0 |
 | GENERATED | 0 |
 | VALIDATED | 0 |
 | PUBLISHED | 0 |
-| **Total designators** | **50** |
+| **Total designators** | **55** |
 
 Corpus status at record date: `chord-sanity-all` 138/138 (2026-12-15, WS3-D gate; 124 + 14 WS3-D fd fixtures); full unit suite 10,499 passed / 12 skipped / 0 failed (WS3-D gate).
 
 Corpus status at hardening gate: `chord-sanity-all` 141/141 (2026-12-15, WS3-D Completion Hardening gate; fd15–fd17 journey fixtures added); full unit suite 10,525 passed / 12 skipped / 0 failed (hardening gate, 2026-12-15).
 
-End of examples-matrix.
+Corpus status at WS5-A SF-3(b) corrective gate: `chord-sanity tests` 149/149 (2026-12-15; the two additive `ws5a_persona_cli_*.chord` fixtures included); full unit suite 10,590 passed / 12 skipped / 0 failed (corrective gate, 2026-12-15). DOC-WT-006 and DOC-TUT-009 remain EVIDENCE-PENDING; the WS5-A single-persona family (DOC-EX-051–055, DOC-WT-011) is R4-labelled runtime-realised content, NOT R5 end-user content.
+
+End of examples-matrix (with WS5-A SF-3(b) corrective-gate additive update).

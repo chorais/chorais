@@ -1,0 +1,62 @@
+// WS5-A SF-3(b) corrective fixture — literal-CLI downstream persona
+// consumption (COR-12 / SF4-T2 / SF4-T4 / SF4-T5). A second SEQUENTIAL
+// persona stage consumes the upstream persona result through the accepted
+// WS-3 field-keyed binding model (`${stages.Invoke.output}`) inside its
+// authored persona arguments, which are resolved through the canonical
+// WS-3 marker contract before persona dispatch. Personas are opaque-text
+// (no io_schema): the mock output is not JSON, so the D2 opaque-text
+// materialisation shape applies (PM-18). Declared composition outputs
+// present both persona results. Level-S parallel persona execution is NOT
+// authorised (WS5-B remains unopened).
+// Canonical conformance execution:
+// tests/unit/test_ws5a_sf3b_cli_conformance.py (literal CLI).
+persona > cognition Analyst@1.0.0 {
+  description: "Deterministic conformance persona."
+  reasoning_modality: "analytical"
+}
+
+persona > cognition Reviewer@1.0.0 {
+  description: "Deterministic downstream review persona."
+  reasoning_modality: "evaluative"
+}
+
+scena > Probe@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Invoke : persona {
+    Analyst(question: "hi")
+    goto Consume
+  }
+  stage Consume : persona {
+    Reviewer(question: "${stages.Invoke.output}")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    analyst_output: "${stages.Invoke.output}"
+    reviewer_output: "${stages.Consume.output}"
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}
