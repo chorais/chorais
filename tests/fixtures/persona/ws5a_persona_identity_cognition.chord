@@ -1,0 +1,31 @@
+// WS5-A fixture — authored persona identity and cognition carriage.
+// The persona declares identity (Analyst@1.0.0) and a cognition block only;
+// with no config block the runtime result is the opaque-text WS-3 binding
+// path (PM-18). Canonical conformance execution:
+// tests/unit/test_ws5a_persona_e2e.py (E2E-P1) asserts the dispatched
+// PersonaIR carries the authored name/version and the provenance names the
+// actually selected provider (PA-02, PA-18).
+persona > cognition Analyst@1.0.0 {
+  description: "Deterministic conformance persona."
+  reasoning_modality: "analytical"
+}
+
+scena > Demo@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Invoke : persona {
+    Analyst(question: "hi")
+    goto End
+  }
+  stage End {
+  }
+  run {
+    chorus: PatternChorus@1.0.0
+  }
+}
+
+chorus > PatternChorus@1.0.0 {}

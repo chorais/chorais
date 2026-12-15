@@ -1,0 +1,45 @@
+// WS5-A fixture — successful Chord-authored single-persona execution shape.
+// Commission AUTHORITY-CHORAIS-MVP-ER-01-WS5A-PROVIDER-RESOLUTION-AND-
+// MATERIALISATION-IMPLEMENTATION-01 (parent WS5-A commission, certified-surface
+// disposition §3.3). Canonical conformance execution of this source is carried
+// by tests/unit/test_ws5a_persona_e2e.py (E2E-P3): the authored persona
+// dispatches to the existing PersonaExecutor through the canonical runtime,
+// the io_schema-declared response is materialised into the additive
+// `structured` envelope, and the declared composition output resolves.
+persona > cognition Analyst@1.0.0 {
+  description: "Deterministic conformance persona."
+  reasoning_modality: "analytical"
+}
+
+persona > config Analyst@1.0.0 {
+  io_schema {
+    outputs {
+      fields {
+        summary: "string"
+      }
+    }
+  }
+}
+
+scena > Demo@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Invoke : persona {
+    Analyst(question: "hi")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    result: "${stages.Invoke.structured.content.summary}"
+  }
+  run {
+    chorus: PatternChorus@1.0.0
+  }
+}
+
+chorus > PatternChorus@1.0.0 {}

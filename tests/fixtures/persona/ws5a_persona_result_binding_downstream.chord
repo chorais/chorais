@@ -1,0 +1,64 @@
+// WS5-A fixture — persona result binding and downstream consumption.
+// Two SEQUENTIAL persona stages with different authored io_schemas consume
+// persona results through the WS-3 declared composition-output model via the
+// authored-identity stage mapping (`stages.Invoke` / `stages.Review` field
+// keys). Level-S parallel persona execution is NOT authorised (WS5-B remains
+// unopened). Canonical conformance execution:
+// tests/unit/test_ws5a_persona_e2e.py (E2E-P4).
+persona > cognition Analyst@1.0.0 {
+  description: "Deterministic conformance persona."
+  reasoning_modality: "analytical"
+}
+
+persona > config Analyst@1.0.0 {
+  io_schema {
+    outputs {
+      fields {
+        summary: "string"
+      }
+    }
+  }
+}
+
+persona > cognition Reviewer@1.0.0 {
+  description: "Deterministic review persona."
+  reasoning_modality: "evaluative"
+}
+
+persona > config Reviewer@1.0.0 {
+  io_schema {
+    outputs {
+      fields {
+        verdict: "string"
+      }
+    }
+  }
+}
+
+scena > Demo@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Invoke : persona {
+    Analyst(question: "hi")
+    goto Review
+  }
+  stage Review : persona {
+    Reviewer(text: "hi")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    analysis: "${stages.Invoke.structured.content.summary}"
+    review: "${stages.Review.structured.content.verdict}"
+  }
+  run {
+    chorus: PatternChorus@1.0.0
+  }
+}
+
+chorus > PatternChorus@1.0.0 {}

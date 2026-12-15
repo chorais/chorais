@@ -1,0 +1,35 @@
+// WS5-A fixture — wrong-form persona-result reference (runtime negative).
+// The source parses cleanly; the runtime negative is enforced by
+// tests/unit/test_ws5a_persona_e2e.py: persona results are FIELD-keyed in the
+// WS-3 binding model (`output`/`structured`/`persona`/`provider_metadata`),
+// so the persona-name-keyed form `${stages.stage_Invoke.Analyst.output}`
+// fails loud `binding.reference.unresolved_path` and never publishes a value
+// (recorded structural finding 4; the `// @expect_parse_error` marker
+// mechanism is parse-level only and does not apply).
+persona > cognition Analyst@1.0.0 {
+  description: "Deterministic conformance persona."
+  reasoning_modality: "analytical"
+}
+
+scena > Demo@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Invoke : persona {
+    Analyst(question: "hi")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    result: "${stages.stage_Invoke.Analyst.output}"
+  }
+  run {
+    chorus: PatternChorus@1.0.0
+  }
+}
+
+chorus > PatternChorus@1.0.0 {}
