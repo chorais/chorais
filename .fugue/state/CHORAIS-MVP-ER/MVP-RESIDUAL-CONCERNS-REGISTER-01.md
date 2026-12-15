@@ -612,3 +612,34 @@ End of addendum.
 | R-26 · RC-CLI-A16-1 / CLI-A16 residual | RECORDED, NO MODIFICATION | **H4 ACCEPTED WITH RESIDUAL CONCERNS; the single CLI-A qualification (CLI-A16, residuals R1–R4) is preserved as a bounded explicitly owned concern and NOT promoted to PASS**; no behavioural defect in the ratified scope; R1/R2 remain out-of-schedule/pinned pending separate approval; R4 ratification reserved to the final WS-3 preservation act; R3 deferred. **No surface modified by this addendum**; the accepted CLI compatibility contract (disposition §4) is preserved unchanged |
 
 **Unchanged by this addendum:** R-01..R-25 keep their recorded statuses. This addendum records an acceptance qualification with ownership, **not a correction authorisation**; no existing Fugue future-concern identifier, owner or destination is superseded.
+
+---
+
+## Register addendum — CAND-0162 ratified with conditions; ADR-0162 promoted; RC-WS3D-1 deferred to Runtime Resilience commissioning (additive, 2026-12-15)
+
+**Recording instrument:** AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-RATIFICATION-DISPOSITION-01 (+ ADDENDUM ADR-0162-GOVERNANCE-01 — mandatory use of established ADR skills, lifecycle and ratification governance). This addendum is **additive Executor recording only**: CAND-0162 was RATIFIED WITH CONDITIONS by the Authority (§2) and promoted to `docs/adr/ADR-0162-execution-suspension-checkpointing-rehydration-recovery.md` under disposition §13 through the established CM-1..CM-5 ADR lifecycle (lifecycle execution record: `.fugue/work/AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-RATIFICATION-DISPOSITION-01/ADR-LIFECYCLE-EXECUTION-RECORD-01.md`). **No recovery implementation is authorised or performed**; the Runtime Resilience successor tranche is NOT opened; no XM8 manifest change; no remote push.
+
+### Updated entry R-24 (status and destination updated; original R-24 row above preserved unchanged)
+
+| Field | Updated record (ratification disposition §9, D-7) |
+|---|---|
+| Current status | **OPEN, DEFERRED TO RUNTIME RESILIENCE COMMISSIONING** (was: OPEN, RECORDED — ADR CANDIDATE ALLOCATED) |
+| Dependency | CAND-0162 **RATIFIED WITH CONDITIONS** as **ADR-0162** (architecturally ratified, implementation pending); D-1..D-7 binding determinations adopted; REC-P1..P8 safety principles binding; REC-01..REC-14 / REC-G1..G12 adopted as the minimum future acceptance baseline (disposition §12); ADR-0113 remains binding (disposition §10.1); CAND-0144 remains an independent candidate / compatibility watch-item (§10.2); ED-15 and TOC-ECOS-01 unaffected (§10.3) |
+| Destination | **ADOPTED (D-7): Chorais Runtime Resilience successor tranche.** Recovery SHALL NOT be absorbed into WS3-D, WS-5 Persona Execution, WS-6 Cluster Cognition or ECOS-J Plugin Formalisation. The disposition establishes the destination but **does not open the successor tranche** — identifier, implementation scope and schedule require separate Authority commissioning (disposition §9 commissioning boundary) |
+| Closure authority | Separate Authority commission opening the Runtime Resilience successor tranche, following ADR-0162 as the ratified architecture; ratification of the architecture is complete, implementation authorisation remains reserved |
+| Fugue reference | Promoted ADR `docs/adr/ADR-0162-execution-suspension-checkpointing-rehydration-recovery.md`; lifecycle execution record; disposition recorded at `.fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-RATIFICATION-DISPOSITION-01.md` (addendum alongside); retained H1-D6 concern record and ADR-D1..D10 review corpus |
+| Last determination | AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-RATIFICATION-DISPOSITION-01 §§2, 9, D-1..D-7 (2026-12-15) |
+
+### Destination reconciliation — no FCQR row created
+
+No `.fugue/future/` view or FCQR row was created by this addendum. Reconciliation reasoning (per H1-D6 RECOVERY FUTURE CONCERN RECORD §4 and the destination-establishing-act rule): **FCQR entries are mutated only by the authority act that establishes the destination programme.** The ratification disposition ADOPTS the Runtime Resilience destination (D-7) but explicitly does **not** open or commission the successor tranche (§9: "This disposition establishes the destination but does not open the successor tranche"). Accordingly the reconciliation required by disposition §9 is recorded here and in the lifecycle execution record only; promotion of RC-WS3D-1 to `.fugue/future/` or an FCQR row occurs via the future destination-establishing Authority act. No duplicate concern was created: RC-WS3D-1 (this entry R-24) is the single authoritative record.
+
+### Acceptance determinations recorded by this addendum (R-24 update)
+
+| Entry | Change | Determination |
+|---|---|---|
+| R-24 · RC-WS3D-1 / CAND-0162 ratification | STATUS AND DESTINATION UPDATED | **CAND-0162 RATIFIED WITH CONDITIONS** (disposition §2): stage-boundary checkpointing adopted (D-1); execution-private durable Provider-Memory-backed checkpoint persistence adopted subject to lifecycle/retention controls (D-2); ExecutionIdentity wiring and recovery lineage adopted (D-3); dual-mechanism side-effect protection adopted with conditions (D-4); concurrent recovery excluded from minimum viability (D-5); governance reauthorisation and cumulative-budget reconciliation mandatory (D-6); Chorais Runtime Resilience successor tranche adopted as destination (D-7). Controlled promotion to **ADR-0162** executed through the established ADR lifecycle (addendum ADR-0162-GOVERNANCE-01); candidate file removed from `.fugue/work/adr-candidates/` per the CM-2 ACCEPTED rule with provenance preserved in the corpus Origin field, retained review corpus and git history. **All recovery capabilities remain specified, not demonstrated** (disposition §12); **no recovery implementation is authorised** (D-12); WS-3 closure and WS-5 commissioning remain separately reserved (D-13) |
+
+**Unchanged by this addendum:** R-01..R-26 keep their recorded statuses. This addendum records a ratification and lifecycle promotion, **not an implementation authorisation**; no existing Fugue future-concern identifier, owner or destination is superseded; ED-15 remains separate.
+
+End of addendum.

@@ -1,25 +1,29 @@
 # Execution Suspension, Checkpointing, Rehydration and Recovery Model
-## CAND-0162 (Execution Recovery Model)
+## ADR-0162 (Execution Recovery Model)
 
-**Status:** CANDIDATE / PROPOSED ONLY
+**Status:** ACCEPTED / ARCHITECTURALLY RATIFIED — IMPLEMENTATION PENDING
 **Date:** 2026-12-15
-**Executor (draft):** Zed
+**Category:** Runtime architecture — execution recovery, checkpointing, rehydration
+**Supersedes:** none
+**Depends On:** ADR-0113 (memory lifecycle, persistence and recovery model — P2/P3/P4/P9 consumed); ADR-0110 (memory boundary layer — boundary realisation consumed)
+**Blocks:** none (future Runtime Resilience implementation commissions consume this ADR by reference)
+**Origin:** authority-act — RATIFIED WITH CONDITIONS by `AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-RATIFICATION-DISPOSITION-01` (figurativelycthulhu, 2026-12-15), promoted under ADDENDUM ADR-0162-GOVERNANCE-01 through the CM-2/CM-4 lifecycle; promoted from candidate CAND-0162 (drafted under AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-COMPLETION-HARDENING-01 + ADDENDUM WS3-D-H1; quality review AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-ADR-QUALITY-REVIEW-01, ADR-D1..D10, classification READY FOR RATIFICATION; in-place quality-review revisions recorded 2026-12-15); Programme: Chorais MVP Execution Realisation, Tranche CHORAIS-MVP-ER-01; evidence deliverables H1-D1..H1-D8 in `.fugue/work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-COMPLETION-HARDENING-01/`; review deliverables ADR-D1..D10 in `.fugue/work/AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-ADR-QUALITY-REVIEW-01/`
 
-**Provenance:**
-- Origin: authority-act
-- Source Refs: AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-COMPLETION-HARDENING-01 + ADDENDUM WS3-D-H1 (Failure Recovery Architecture, ADR Candidate Allocation, Future-Concern Preservation); Programme: Chorais MVP Execution Realisation, Tranche CHORAIS-MVP-ER-01; evidence deliverables H1-D1..H1-D8 in `.fugue/work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-COMPLETION-HARDENING-01/`
-- Disposition Authority: external
+**Authority ratification determinations (D-1..D-7, binding — disposition §§3–9):**
 
-**Candidate Number:** 0162
-**Created:** 2026-12-15
+- **D-1 ADOPTED:** Option A — stage-boundary checkpointing as the minimum viable recovery model. Exclusions: no arbitrary mid-operation suspension, no general operation-boundary checkpointing, no replay-based recovery, no unrestricted concurrent execution recovery. Options B and C remain future architectural alternatives.
+- **D-2 ADOPTED:** Execution-private, durable Provider-Memory-backed checkpoint persistence (through Provider Memory as an Execution Memory facility per ADR-0113 P2; SHALL NOT become ordinary Provider Memory records; reuse the authorised durable backend — prefer the existing opt-in SQLite-class implementation; reject configurations without a suitable durable substrate; derive continuity classification; existing continuity classes remain authoritative — no new class adopted merely because persistence exists). Retention/lifecycle policy (creation, replacement, expiry, deletion, recovery eligibility, storage cleanup) is specified by the successor commission before implementation.
+- **D-3 ADOPTED:** `ExecutionIdentity` wiring; stable execution lineage, fresh `run_id` for the recovered run, explicit recovery-event attribution, correlation with the originating execution, preserved provenance and replay anchors. The `play_id` contract SHALL NOT be extended to represent recovery; recovery and replay remain distinct operations; no recovered run may be represented as an uninterrupted continuation of the original process.
+- **D-4 ADOPTED WITH CONDITIONS:** dual-mechanism side-effect protection — tool-boundary idempotency identity `(execution_id, stage_id, invocation_index)` plus a bounded invocation journal distinguishing completed / interrupted / previously observed external effects / reconciliation-required / unsafe-to-repeat invocations. An idempotency key does not establish that an external tool honours idempotency: without an accepted idempotency contract or an authorised reconciliation mechanism, recovery SHALL fail explicitly or require separately authorised intervention rather than automatically repeat a potentially non-idempotent external operation. Mandatory key support across the general tool contract remains a reserved separate Authority determination; no frozen tool surface is modified by this ADR.
+- **D-5 ADOPTED (EXCLUSION):** concurrent recovery EXCLUDED from minimum viability — checkpoint creation SHALL be refused while deferred parallel participants remain outstanding; the refusal is attributable; no partial participant state is a valid checkpoint; no incomplete join is represented as completed. Deferred-participant queue journalling is the preferred first bounded extension, requiring separate commissioning (participant reconstruction, join eligibility, cancellation state, late-result exclusion, timeout/freeze semantics, governance reauthorisation).
+- **D-6 ADOPTED:** current-governance reauthorisation mandatory — recovered execution re-enters through existing governance mechanisms; previously granted permissions do not automatically remain valid; current policy re-evaluated; prior attributable resource consumption remains recorded; cumulative usage is NOT silently reset; remaining allowances reconciled against current policy; recovery fails closed where prior usage cannot be reliably established. Precise budget accounting (consumed operations, current limits, remaining allowances, recovery-attributable operations, exhaustion) is an implementation-design gate of the successor commission. No stored budget allocation is an enduring grant of authority.
+- **D-7 ADOPTED:** Chorais Runtime Resilience successor tranche is the future commissioning destination. Recovery SHALL NOT be absorbed into WS3-D, WS-5 Persona Execution, WS-6 Cluster Cognition or ECOS-J Plugin Formalisation. RC-WS3D-1 remains OPEN, DEFERRED TO RUNTIME RESILIENCE COMMISSIONING (register R-24). The destination is established; the successor tranche itself is NOT opened — identifier, implementation scope and schedule require separate Authority commissioning.
 
-> **Voice note.** This document is a CANDIDATE ADR: a draft architectural decision
-> record awaiting quality review, strategic assessment, readiness determination and
-> disposition by an external authority. It is not an authoritative architectural
-> record; the authoritative corpus is `docs/adr/`. It proposes, recommends and
-> records; it does not adopt, ratify, implement or override. All recommendations
-> herein — including the recommended option — are RECOMMENDATION ONLY. No recovery
-> implementation is authorised by this candidate or by the commissioning addendum.
+**Binding safety principles (disposition §11):** REC-P1 persistence is not checkpointing · REC-P2 replay is not recovery · REC-P3 restart does not imply idempotence · REC-P4 rehydrated state confers no execution authority · REC-P5 external side effects must not be repeated without an accepted safety or reconciliation contract · REC-P6 incompatible checkpoints fail closed · REC-P7 recovered execution preserves attributable provenance · REC-P8 concurrent recovery must preserve participant identity and join eligibility before it can be authorised.
+
+**Future acceptance baseline (disposition §12):** the REC-01..REC-14 test family (§14 below) and the REC-G1..G12 gates are adopted as the minimum future conformance baseline, together with the additional mandatory controls: rejection of incompatible schema versions; rejection of mismatched execution-plan digests; refusal when required provenance is missing; refusal when prior resource consumption cannot be established; refusal of unsafe non-idempotent invocation repetition; refusal of checkpointing with outstanding deferred participants; no disclosure of restricted checkpoint contents; no bypass of current governance. **These tests are specified, not demonstrated.**
+
+> **Scope note (ratified).** This ADR establishes architectural authority only. It grants no permission to modify runtime code: no recovery implementation may begin without a separate Runtime Resilience commission (disposition §§13, 14). All implementation-relevant statements below are the ratified architecture, not implemented behaviour.
 
 ---
 
@@ -444,20 +448,40 @@ REC-01..14 acceptance matrix. Promotion of the concern record RC-WS3D-1 to a
 `.fugue/future/` view or FCQR row occurs via the destination-establishing authority
 act (H1-D6 DESTINATION RECONCILIATION).
 
-## 16. Ratification requirements
+## 16. Ratification and promotion record
 
-Disposition of this candidate is **external-authority-reserved** (CM-5 / AC-06 /
-PWA-6). Before any implementation:
+Disposition of this candidate was **external-authority-reserved** (CM-5 / AC-06 /
+PWA-6). That act has now occurred.
 
-1. The disposition Authority ratifies, amends or rejects this candidate (optionally
-   after quality-review / readiness sidecars per CM-3).
-2. The UNRESOLVED items — REC-AD-03 (substrate), REC-AD-04 (identity adoption),
-   REC-AD-07 (idempotency mechanism), REC-AD-08 (journal depth), REC-AD-10 (budget
-   and delta semantics) — are decided by the Authority.
-3. The destination workstream is commissioned (or an alternative destination chosen).
-4. On ACCEPT: promotion to `docs/adr/ADR-0162-execution-suspension-checkpointing-rehydration-recovery.md`
-   per CM-2/CM-4 (provenance collapses into the corpus `Origin:` field, DA-5). This
-   candidate remains CANDIDATE / PROPOSED ONLY until that act.
+**Ratification (2026-12-15).** `AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-RATIFICATION-DISPOSITION-01`
+(figurativelycthulhu) RATIFIED this candidate WITH CONDITIONS (§2) and adopted the
+binding determinations D-1..D-7 (recorded in the header above), the safety principles
+REC-P1..P8 (§11 of the disposition), and the future acceptance baseline REC-01..14 /
+REC-G1..G12 (§12 of the disposition). The previously UNRESOLVED items — REC-AD-03
+(substrate), REC-AD-04 (identity adoption), REC-AD-07 (idempotency mechanism),
+REC-AD-08 (journal depth), REC-AD-10 (budget and delta semantics) — were adjudicated
+by D-2, D-3, D-4 and D-6 respectively; where a determination defers precise semantics
+(e.g. retention/lifecycle policy under D-2, budget accounting under D-6), that
+deferral is an implementation-design gate of the successor commission, not an open
+architectural question.
+
+**Promotion (2026-12-15).** Executed under ADDENDUM ADR-0162-GOVERNANCE-01
+exclusively through the established ADR lifecycle skills and CM-1..CM-5 conventions:
+this corpus file is the promoted ADR-0162; the original candidate file was removed
+from `.fugue/work/adr-candidates/` per the CM-2 ACCEPTED rule (preservation via the
+`Origin:` provenance above, retained review deliverables ADR-D1..D10, and git
+history); the lifecycle sidecar is retained beside the former candidate location.
+Lifecycle evidence: `.fugue/work/AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-RATIFICATION-DISPOSITION-01/ADR-LIFECYCLE-EXECUTION-RECORD-01.md`.
+
+**Numbering note.** Promoted as ADR-0162 under explicit Authority allocation
+(ratification target named in the disposition), consistent with AD-NR-2/AD-NR-3
+precedent. ADR-0161 remains unallocated/available; CAND-0161 remains SUBMITTED
+(unratified) and is unaffected.
+
+**Status boundary.** This ADR is architecturally ratified, implementation pending.
+No recovery implementation is authorised by this ADR (see Scope note). The Runtime
+Resilience successor tranche is NOT opened by ratification — D-7 establishes the
+destination only; commissioning requires a separate Authority act.
 
 ---
 
@@ -470,8 +494,10 @@ corrected to keep recovery lineage distinct from `play_id` replay semantics; all
 runtime evidence file:line claims spot-verified against source. Substance unchanged;
 status unchanged.
 
-**Status: CANDIDATE / PROPOSED ONLY. Nothing herein is adopted, ratified or
-implemented. No recovery implementation is authorised. No write to `docs/adr/` has
-occurred or is authorised by this candidate.**
+**Status: ACCEPTED / ARCHITECTURALLY RATIFIED — IMPLEMENTATION PENDING.** Ratified
+WITH CONDITIONS by `AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-RATIFICATION-DISPOSITION-01`
+(figurativelycthulhu, 2026-12-15); promoted under ADDENDUM ADR-0162-GOVERNANCE-01
+through the established CM-1..CM-5 ADR lifecycle. No recovery implementation is
+authorised or performed; the Runtime Resilience successor tranche is not opened.
 
-End of CAND-0162.
+End of ADR-0162.

@@ -111,6 +111,7 @@ Status: Ratified — AUTHORITY-ADR-CONVERGENCE-REVIEW-01 (AD-CONV-4..9, 2026-12-
 - [ADR-0158 Registry Family Governance Model](ADR-0158-registry-family-governance-model.md)
 - [ADR-0159 Registry Family Federation Model](ADR-0159-registry-family-federation-model.md)
 - [ADR-0160 Tension Primitive](ADR-0160-tension-primitive.md)
+- [ADR-0162 Execution Recovery Model (Execution Suspension, Checkpointing, Rehydration and Failure Recovery)](ADR-0162-execution-suspension-checkpointing-rehydration-recovery.md) — ARCHITECTURALLY RATIFIED, IMPLEMENTATION PENDING
 
 ## Numbering Notes
 
@@ -120,6 +121,8 @@ ECOS-F candidate/corpus numbering offset (authority-recorded, see the Numbering 
 **ADR-0123**, CAND-0126 as **ADR-0124**, CAND-0128 as **ADR-0125**, CAND-0130 as **ADR-0126**, CAND-0131 as
 **ADR-0127**, CAND-0132 as **ADR-0128**, CAND-0134 as **ADR-0129**, CAND-0135 as **ADR-0130**, CAND-0136 as **ADR-0131**, and CAND-0137 as **ADR-0132**. No candidate numbered
 CAND-0129 appears in the ECOS-F-01 register. The optional-track candidate CAND-0116 (Declaration, Storage and Execution Independence, not yet drafted) will take the next available corpus identifier at the time of its ratification.
+
+CAND-0162 was promoted as **ADR-0162** (2026-12-15) under **explicit Authority allocation** — the ratification disposition AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-RATIFICATION-DISPOSITION-01 names "Ratification target: ADR-0162" — superseding the continue-from-highest convention for this promotion (consistent with the AD-NR-2/AD-NR-3 authority-allocation precedent). At the time of promotion the highest ratified corpus number was ADR-0160; **ADR-0161 remains unallocated and available**, and candidate CAND-0161 (Registry Conformance Pathways, SUBMITTED, unratified) is unaffected.
 
 ## Related Categories
 
