@@ -14,7 +14,17 @@ from chord.ir.filter_registry import (
     FilterTypeError,
 )
 
+# WS5-A (AUTHORITY-CHORAIS-MVP-ER-01-WS5-A-PERSONA-EXECUTION-REALISATION-01):
+# the persona IR shape is owned by the chord.ir layer; importing it follows
+# the established chord.ir -> chorais.runtime direction. The reserved
+# authored-persona carriage key is imported lazily in _execute_persona_stage:
+# chord.ir.effective_builder itself imports chorais.runtime.deterministic_merge,
+# so a module-level import here would close an initialisation cycle when the
+# chord bootstrap chain imports chord.ir before chorais.runtime has loaded.
+from chord.ir.types import PersonaIR
+
 from .error_registry import classify_recoverability
+from .errors import PersonaExecutionError, PersonaProviderError, PersonaSafetyError
 from .executable_plan import ExecutableTransition, PredicateIR, StagePolicy, ToolPolicy
 from .memory_adapter import MemoryAdapterProtocol
 from .memory_governance import DefaultMemoryGovernanceEnforcer, MemoryGovernanceEnforcerProtocol
@@ -54,6 +64,37 @@ from .runtime_classes import (
 # No new trace event kind is introduced — ``RuntimeTraceEventKind`` is a frozen
 # vocabulary and widening it would be a pinned-file vocabulary change.
 WS4_JOIN_EVIDENCE_KEY = "__ws4_join_evidence__"
+
+# WS5-A: a persona stage stashes its authored-persona execution provenance
+# under this stage_locals key; ``execute`` pops it into the ``stage_end``
+# event metadata. Same precedent as the WS-4 join-evidence key above — the
+# frozen trace-event vocabulary is unchanged (no new event kind).
+WS5A_PERSONA_PROVENANCE_KEY = "__ws5a_persona_provenance__"
+
+
+class _WS5APersonaDispatchContext:
+    """WS5-A canonical persona-dispatch context carrier.
+
+    The existing PersonaExecutor consumes object execution contexts through
+    two ``metadata`` surfaces: provider/model selection and overrides
+    (``_context_override``) and the X.9 provider-admission envelope under
+    ``metadata["governanceMetadata"]``
+    (``_build_admission_persona_provider_metadata``). The canonical
+    PersonaRuntimeContext carries governance as a top-level attribute, not
+    under ``metadata``, so the bridge presents this wrapper: the two
+    contract surfaces are composed bridge-side from canonical sources and
+    every other attribute read delegates to the wrapped context. No second
+    governance mechanism is introduced — the envelope is consumed by the
+    existing admission gate.
+    """
+
+    def __init__(self, inner: Any, metadata: dict[str, Any]) -> None:
+        object.__setattr__(self, "_ws5a_inner", inner)
+        object.__setattr__(self, "metadata", metadata)
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(object.__getattribute__(self, "_ws5a_inner"), name)
+
 
 # WS3-A (commission AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-BINDING-REALISATION-01):
 # authored interpolation markers in invocation arguments and prompt templates
@@ -327,6 +368,11 @@ class DefaultStageExecutor:
     memory_adapter: MemoryAdapterProtocol
     predicate_evaluator: PredicateEvaluatorProtocol
     memory_governance: MemoryGovernanceEnforcerProtocol = field(default_factory=DefaultMemoryGovernanceEnforcer)
+    # WS5-A: optional persona execution machinery injection (PRM-D1 structural
+    # disposition). When unset, a default PersonaExecutor over an empty
+    # ProviderRegistry is constructed lazily; adapter lookup then fails loudly
+    # rather than silently substituting a provider.
+    persona_executor: Any | None = None
 
     def execute(
         self,
@@ -422,6 +468,9 @@ class DefaultStageExecutor:
         join_evidence = state.stage_locals.pop(WS4_JOIN_EVIDENCE_KEY, None)
         if join_evidence is not None:
             stage_end_metadata["join_evidence"] = join_evidence
+        persona_provenance = state.stage_locals.pop(WS5A_PERSONA_PROVENANCE_KEY, None)
+        if persona_provenance is not None:
+            stage_end_metadata["persona_provenance"] = persona_provenance
         self._emit_event(
             state,
             events,
@@ -470,6 +519,8 @@ class DefaultStageExecutor:
             return self._execute_error_stage(context, plan, state, stage)
         if stage_type == "custom":
             return self._execute_custom_stage(stage)
+        if stage_type == "persona":
+            return self._execute_persona_stage(context, plan, state, stage)
 
         error = canonical_error(
             code="runtime.stage.unsupported_stage_type",
@@ -512,6 +563,301 @@ class DefaultStageExecutor:
                 ],
             )
         return StageResult(status="success")
+
+    def _execute_persona_stage(
+        self,
+        context: PersonaRuntimeContext,
+        plan: ExecutablePlan,
+        state: RuntimeState,
+        stage: ExecutableStage,
+    ) -> StageResult:
+        """WS5-A: dispatch a Chord-authored persona stage to the existing
+        PersonaExecutor.
+
+        Option A bounded delegation (scoping determination §2): the canonical
+        runtime carries the authored persona — attached at lowering as the
+        reserved ``__ws5a_authored_persona__`` carriage argument — to the
+        existing persona execution machinery. No second persona engine,
+        binding resolver or governance mechanism is introduced. General
+        parallel persona participation remains WS5-B; unsupported parallel
+        persona rows are intercepted earlier in ``_execute_stage`` and fail
+        loudly (PA-21).
+        """
+        # First-use import: see the module-head note — a module-level import
+        # of the carriage key would close the effective_builder initialisation
+        # cycle (effective_builder -> chorais.runtime -> stage_executor).
+        from chord.ir.effective_builder import (
+            WS5A_AUTHORED_PERSONA_ARGUMENT_KEY,
+        )
+
+        config = stage.config if isinstance(stage.config, Mapping) else {}
+        invocations = config.get("invocations") or []
+        persona_rows: list[Mapping[str, Any]] = []
+        unexecuted_kinds: list[str] = []
+        for invocation in invocations:
+            if not isinstance(invocation, Mapping):
+                unexecuted_kinds.append("unstructured")
+                continue
+            kind = str(invocation.get("kind") or "")
+            if kind != "persona":
+                # EBC-1A (WS-1): non-persona rows inside a persona-anchored
+                # stage declare executable behaviour the persona dispatcher
+                # does not run. Loud refusal before any execution; no silent
+                # skip discarding authored execution semantics.
+                unexecuted_kinds.append(kind or "untyped")
+                continue
+            persona_rows.append(invocation)
+        if unexecuted_kinds:
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.invocations_unexecuted",
+                        message=(
+                            f"Persona stage {stage.stage_id!r} declares "
+                            f"{len(unexecuted_kinds)} non-persona invocation(s) "
+                            f"of kind(s) {sorted(set(unexecuted_kinds))} that "
+                            "the runtime does not execute; authored execution "
+                            "semantics are not silently discarded"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage.stage_id,
+                            "invocation_count": len(unexecuted_kinds),
+                            "invocation_kinds": sorted(set(unexecuted_kinds)),
+                        },
+                    )
+                ],
+            )
+        if len(persona_rows) != 1:
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.persona_invocation_ambiguous",
+                        message=(
+                            f"Persona stage {stage.stage_id!r} must declare "
+                            f"exactly one persona invocation; found "
+                            f"{len(persona_rows)}"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage.stage_id,
+                            "persona_row_count": len(persona_rows),
+                        },
+                    )
+                ],
+            )
+        row = persona_rows[0]
+        arguments = dict(row.get("arguments") or {})
+        carriage = arguments.pop(WS5A_AUTHORED_PERSONA_ARGUMENT_KEY, None)
+        if carriage is None:
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.authored_persona_missing",
+                        message=(
+                            f"Persona stage {stage.stage_id!r} carries no "
+                            f"authored persona carriage argument "
+                            f"({WS5A_AUTHORED_PERSONA_ARGUMENT_KEY!r}); "
+                            "authored identity is not silently replaced by a "
+                            "synthetic default persona"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage.stage_id,
+                            "carriage_key": WS5A_AUTHORED_PERSONA_ARGUMENT_KEY,
+                        },
+                    )
+                ],
+            )
+        carriage_type = type(carriage).__name__ if carriage is not None else "None"
+        if not isinstance(carriage, Mapping):
+            carriage = None
+        name = str(carriage.get("name") or "") if carriage else ""
+        version = str(carriage.get("version") or "") if carriage else ""
+        if not name or not version:
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.authored_persona_invalid",
+                        message=(
+                            f"Persona stage {stage.stage_id!r} carries an "
+                            "authored persona carriage argument without "
+                            "non-empty string name and version"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage.stage_id,
+                            "carriage_key": WS5A_AUTHORED_PERSONA_ARGUMENT_KEY,
+                            "carriage_type": carriage_type,
+                        },
+                    )
+                ],
+            )
+
+        provider_name = str(
+            config.get("model_provider_id") or config.get("provider_id") or ""
+        )
+        if not provider_name:
+            bindings = getattr(context, "provider_bindings", None) or {}
+            provider_name = str(bindings.get("default") or "")
+        if not provider_name:
+            # The literal alias is never passed as a provider identity: an
+            # unresolvable default is a loud policy failure (PR-05).
+            return self._policy_error_result(
+                state,
+                stage.stage_id,
+                origin="provider_adapter",
+                code="runtime.policy.provider_missing",
+                message="Persona stage requires provider_id or a default provider binding",
+            )
+        model_name = str(config.get("model_id") or "")
+
+        persona_ir = PersonaIR(name=name, version=version, cognition={}, config={})
+
+        executor = self.persona_executor
+        if executor is None:
+            # PRM-D1 structural disposition: no provider backend materialises
+            # on the default canonical path, so a self-constructed executor has
+            # no adapters; provider resolution then fails loudly at adapter
+            # lookup instead of silently substituting a provider.
+            from chorais.providers.registry import ProviderRegistry
+            from chorais.runtime.persona_executor import PersonaExecutor
+
+            executor = PersonaExecutor(ProviderRegistry())
+
+        # C-8a ordering: the persona execution is the dependent operation, so
+        # the stage tool counter is allocated before dispatch.
+        self._increment_stage_tool_counter(state)
+
+        dispatch_metadata: dict[str, Any] = {"provider": provider_name, "overrides": {}}
+        if model_name:
+            dispatch_metadata["model"] = model_name
+        governance_envelope = self._ws5a_persona_governance_metadata(context)
+        if governance_envelope is not None:
+            dispatch_metadata["governanceMetadata"] = governance_envelope
+        provenance: dict[str, Any] = {
+            "persona": {"name": name, "version": version},
+            "provider": provider_name,
+            "model": model_name or None,
+            "source": "authored_chord_persona",
+            "governance": "governed" if governance_envelope is not None else "ungoverned",
+        }
+        if governance_envelope is not None:
+            provenance["governance_schema_version"] = governance_envelope["governance_schema_version"]
+        persona_context = _WS5APersonaDispatchContext(context, dispatch_metadata)
+
+        diagnostics_before = len(getattr(executor, "compatibility_diagnostics", []) or [])
+        try:
+            result = executor.execute(persona_ir, arguments, persona_context)
+        except (PersonaProviderError, PersonaSafetyError, PersonaExecutionError) as exc:
+            admission_code = self._ws5a_persona_admission_refusal_code(
+                executor, diagnostics_before
+            )
+            provenance["status"] = "refused" if admission_code else "failed"
+            state.stage_locals[WS5A_PERSONA_PROVENANCE_KEY] = provenance
+            metadata: dict[str, Any] = {
+                "stage_id": stage.stage_id,
+                "persona": f"{name}@{version}",
+                "provider": provider_name,
+                "model": model_name or None,
+                "error_type": exc.__class__.__name__,
+                "reason": str(exc),
+            }
+            if admission_code:
+                metadata["admission_code"] = admission_code
+                metadata["refused_before_provider_execution"] = True
+            error = canonical_error(
+                code="runtime.stage.persona_execution_failed",
+                message=str(exc) or exc.__class__.__name__,
+                origin="stage_executor",
+                metadata=metadata,
+            )
+            return self._result_from_error(state, stage.stage_id, error)
+
+        provenance["status"] = "executed"
+        state.stage_locals[WS5A_PERSONA_PROVENANCE_KEY] = provenance
+        outputs = {
+            "output": result.output,
+            "persona": {"name": name, "version": version},
+            "provider_metadata": canonical_payload(dict(result.provider_metadata)),
+        }
+        return StageResult(status="success", outputs=outputs)
+
+    def _ws5a_persona_admission_refusal_code(self, executor: Any, before: int) -> str | None:
+        """Return X9.E002 when the diagnostics delta records a persona-site
+        admission refusal (PA-13); otherwise None."""
+        diagnostics = list(getattr(executor, "compatibility_diagnostics", []) or [])
+        for diagnostic in diagnostics[before:]:
+            if not isinstance(diagnostic, Mapping):
+                continue
+            if str(diagnostic.get("code") or "") == "X9.E002" and str(
+                diagnostic.get("call_site") or ""
+            ) == "persona":
+                return "X9.E002"
+        return None
+
+    def _ws5a_persona_governance_metadata(self, context: Any) -> dict[str, Any] | None:
+        """Compose the X.9 provider-admission envelope for authored persona
+        dispatch from existing canonical governance surfaces.
+
+        Schema-version sources, in precedence order: the authored scena
+        governance map (``initial_payload['metadata']['governance']``,
+        bootstrap-canonical) then the runtime default governance posture
+        (``default_governance_schema_version``, G3-H2) carried on the context.
+        The provider allowlist is the canonical derived allowlist of declared
+        providers (``governanceMetadata['provider_allowlist']``); provider
+        allowlists are not authored Chord governance vocabulary and are never
+        synthesised here.
+
+        Returns None when no schema version is available: the dispatch stays
+        ungoverned (the admission gate's default-allow posture for ungoverned
+        metadata, preserved canonical behaviour) rather than attaching a
+        governed marker the gate would refuse wholesale for a missing schema
+        version (X9.E001 refuse-all).
+        """
+        governance_map: Mapping[str, Any] = {}
+        initial_payload = getattr(context, "initial_payload", None)
+        if isinstance(initial_payload, Mapping):
+            payload_metadata = initial_payload.get("metadata")
+            if isinstance(payload_metadata, Mapping):
+                raw_governance = payload_metadata.get("governance")
+                if isinstance(raw_governance, Mapping):
+                    governance_map = raw_governance
+
+        schema_version = (
+            str(governance_map.get("governance_schema_version") or "").strip() or None
+        )
+        if not schema_version:
+            schema_version = (
+                str(getattr(context, "default_governance_schema_version", None) or "").strip()
+                or None
+            )
+        if not schema_version:
+            return None
+
+        governance_id = str(governance_map.get("governanceId") or "").strip() or str(
+            getattr(context, "governance_profile_id", "") or ""
+        ).strip()
+
+        envelope: dict[str, Any] = {
+            "governance_schema_version": schema_version,
+            "governanceId": governance_id,
+            "governance_profile_id": governance_id,
+        }
+        governance_metadata = getattr(context, "governanceMetadata", None)
+        if isinstance(governance_metadata, Mapping):
+            raw_allowlist = governance_metadata.get("provider_allowlist")
+            if isinstance(raw_allowlist, (list, tuple)):
+                allowlist = sorted(
+                    {str(item).strip() for item in raw_allowlist if str(item).strip()}
+                )
+                if allowlist:
+                    envelope["provider_allowlist"] = allowlist
+        return envelope
 
     def _execute_prompt_stage(
         self,

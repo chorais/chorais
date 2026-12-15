@@ -470,12 +470,24 @@ _add(
 )
 _add(
     _AN + "persona",
-    "Persona-anchored stage: no persona stage-kind dispatch in WS-1; fails "
-    "loudly at runtime dispatch.",
-    "REJECTED-LOUD",
+    "Persona-anchored stage: dispatched through the WS5-A persona bridge to "
+    "the existing PersonaExecutor with authored identity carriage "
+    "(__ws5a_authored_persona__); unsupported persona situations fail loudly "
+    "(parallel persona participation remains WS5-B and fails loudly, PA-21).",
+    "CONSUMED",
     "LOUD",
-    evidence=(_E_AUDIT, "L3 dispatch row", "stage_executor.py:159–181"),
-    diagnostic_token=_TOKEN_STAGE_TYPE,
+    evidence=(
+        _E_AUDIT,
+        "L3 dispatch row",
+        "stage_executor.py:159–181",
+        "AUTHORITY-CHORAIS-MVP-ER-01-WS5A-PERSONA-EXECUTION-REALISATION-01 "
+        "(Option A bounded delegation; certified-surface disposition "
+        "AUTHORITY-CHORAIS-MVP-ER-01-WS5A-CERTIFIED-SURFACE-AND-DREQ1-DISPOSITION-01 §3.3)",
+    ),
+    ws1_change=_ST_WS1
+    + " → WS-5 persona dispatch (WS5-A D2: single-persona dispatch via the "
+    "existing PersonaExecutor; pre-WS5-A loud route "
+    "runtime.stage.unsupported_stage_type retired for the persona kind only)",
 )
 _add(
     _AN + "cluster",
@@ -578,14 +590,17 @@ _E_INV_TOKEN = (
 _add(_IV + "tool", "Tool-kind invocation row consumed by the tool-stage executor (3a/5a).", "CONSUMED", "CARRIED-NOT-CONSUMED (zero consumers at HEAD 5ddbb88c)", evidence=(_E_AUDIT, "A4 invocation args row", _E_READ_D6 + " areas 3a/5a"), ws1_change="3a/5a")
 _add(
     _IV + "persona",
-    "Persona-kind invocation row: persona execution excluded from WS-1; rows "
-    "inside tool-anchored stages fail loudly (mixed-row route), persona-anchored "
-    "stages fail at dispatch.",
-    "REJECTED-LOUD",
+    "Persona-kind invocation row: consumed by the WS5-A persona-stage dispatch "
+    "(authored identity carriage via __ws5a_authored_persona__); rows inside "
+    "tool-anchored stages still fail loudly (mixed-row route retained).",
+    "CONSUMED",
     "SILENTLY-DISCARDED in effect",
-    evidence=_E_INV_TOKEN,
+    evidence=(
+        _E_INV_TOKEN,
+        "AUTHORITY-CHORAIS-MVP-ER-01-WS5A-PERSONA-EXECUTION-REALISATION-01 (WS5-A D2 dispatch)",
+    ),
     diagnostic_token=_TOKEN_INVOCATIONS,
-    ws1_change="3b + 3b-companion (mixed-row loud fix)",
+    ws1_change="3b + 3b-companion (mixed-row loud fix) → WS-5 persona dispatch (WS5-A D2)",
 )
 _add(
     _IV + "cluster",
