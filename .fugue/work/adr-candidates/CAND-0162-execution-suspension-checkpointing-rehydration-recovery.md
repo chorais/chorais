@@ -113,29 +113,55 @@ state and **component-supported** for memory/identity; governance reauthorisatio
 - **ADR-0113 — Memory Lifecycle, Persistence and Recovery Model (RATIFIED,
   promoted to `docs/adr/ADR-0113-memory-lifecycle-persistence-recovery-model.md`,
   ratified 2026-11-06).** This candidate **honours ADR-0113 and is constrained by it**:
+  - **P2 (persistent execution memory):** "Execution Snapshots, Execution Recovery,
+    Execution Restoration, Execution Hibernation, and PersistentExecutionMemory are
+    valid Execution Memory facilities. These facilities persist **through** Provider
+    Memory and SHALL NOT become Provider Memory (AP-10; C-5); execution-private
+    namespaces key on execution-unique identity outside L-2 shared space names;
+    restored state re-enters through governance re-validation." Execution-level
+    checkpointing under this candidate is an **Execution Memory facility** under P2 —
+    pre-authorised in kind by ADR-0113, never a Provider Memory record.
   - **P3 (replay-not-resume):** replay is deterministic reconstruction by selection —
     never private-state resume, checkpoint resurrection or execution continuation.
     Realised at `chorais/memory/boundary.py` (doctrine L24–26; continuity classes
     L208–218 deliberately omit "Replay-Survivable"). Nothing in this candidate may
     overturn P3 for memory surfaces: memory state is never resurrected from a
     checkpoint; restored memory references re-enter only through the boundary.
+    Rehydration under this candidate routes through the **P2 execution-facility path**,
+    never through the replay path.
   - **P4 (governance-revalidated recovery source):** Provider Memory is the sole
     recovery source; boundary-owned recovery requires attribution, governance
     validation, valid space and reachable substrate. Any checkpoint persistence of
     execution state that touches memory must route through these paths.
-  - Scope distinction: ADR-0113 governs **memory** surfaces; this candidate addresses
-    **execution-level** loop suspension/resumption of `RuntimeState`. Complementary,
-    not superseding.
+  - **P9 (continuity classes):** the lattice Execution-Only ⊂ Restart-Survivable ⊂
+    Deployment-Survivable ⊆ Permanent, with Replay-Survivable a distinct
+    identity-carriage property. Continuity class "derives from substrate durability +
+    identity carriage + retention declaration — never assigned by fiat"; a checkpoint
+    facility under this candidate inherits its continuity class by derivation, and any
+    new named class requires that derivation, not declaration.
+  - Scope distinction: ADR-0113 governs **memory** surfaces (and, via P2, ratifies the
+    *kind* of execution-memory facility this candidate details); this candidate
+    addresses **execution-level** loop suspension/resumption of `RuntimeState` —
+    when/how suspension occurs, checkpoint granularity and rehydration triggers, which
+    no ratified ADR governs. Complementary, not superseding.
 - **ADR-0160 — Tension Primitive (`docs/adr/ADR-0160-tension-primitive.md`):** the
   highest-numbered accepted corpus entry at allocation time (allocation evidence:
   H1-D4 §1). This candidate allocates the next corpus number under CM-1
   highest-existing-number discipline.
-- Adjacent candidates noted (no conflict identified at filename level):
-  CAND-0144 (preservation/snapshot/backup — memory preservation scope, distinguished),
-  CAND-0111 (identity carriage), CAND-0110 (memory boundary layer). Related federation
-  lineage: ED-15 ("Carry heterogeneous federation proof boundaries",
-  `.fugue/future/future-concern-register.md` ~L406 — heterogeneous governed
-  outcomes/recovery Unsupported) is federation-scoped and related but not equivalent.
+- Adjacent candidates noted (composition verified at the WS3-D ADR quality review,
+  ADR-D7): **CAND-0144** (preservation/snapshot/backup — knowledge-estate preservation
+  scope, distinguished; status *Candidate/Draft* with a 2026-11-12 readiness
+  determination READY, promotion target ADR-0137 — it is a **candidate, not a ratified
+  or proposed ADR**, and its Determination 2 classifies runtime state as Tier 4
+  "transient; need not survive restart … never authoritative" within the *preservation*
+  envelope; execution checkpoints under this candidate reconcile against that boundary
+  via ADR-0113 P2, not via CAND-0144's preservation machinery), CAND-0111 (identity
+  carriage — adjacent to REC-AD-04, consumed not replaced), CAND-0110 (memory boundary
+  layer). Related federation lineage: **ED-15** ("Carry heterogeneous federation proof
+  boundaries", `.fugue/future/future-concern-register.md` ~L406 — heterogeneous
+  governed outcomes/recovery Unsupported) is federation-scoped and related but not
+  equivalent; ED-15 is a **Mandatory Opening Constraint (TOC-ECOS-01) on joint
+  federation claims** and this candidate neither consumes nor resolves it.
 
 ## 4. Decision drivers
 
@@ -320,18 +346,31 @@ identity, governance-context reference, replay/digest anchors, plan binding (H1-
 values — fail-closed on unserialisable state proposed (REC-P6).
 
 **REC-AD-03 — Checkpoint persistence location. PROPOSED: Provider Memory via the
-boundary per ADR-0113 P4** (attribution, governance validation, valid space, reachable
-substrate; `chorais/memory/boundary.py` realisation). **UNRESOLVED — Authority
-decision required:** the concrete substrate (which memory scope/backend, retention
-class, and whether checkpoints are a new continuity class distinct from
-`RESTART_SURVIVABLE`/`DEPLOYMENT_SURVIVABLE`).
+boundary per ADR-0113 P2/P4.** ADR-0113 P2 (ratified) pre-authorises the *kind* of
+facility: checkpoints are an Execution Memory facility that persists **through**
+Provider Memory and SHALL NOT become Provider Memory (AP-10; C-5); the checkpoint
+namespace is execution-private and keys on execution-unique identity outside L-2
+shared-space names; restored state re-enters only through governance re-validation.
+ADR-0113 P4 supplies the boundary mechanism (`chorais/memory/boundary.py`):
+attribution, governance validation, valid space, reachable substrate. The continuity
+class is **derived per ADR-0113 P9, never assigned by fiat**. **UNRESOLVED — Authority
+decision required:** the concrete substrate (recommended: the durable opt-in backend —
+the SQLite-class store already realised in WS3-D3 — since in-memory storage cannot by
+definition satisfy cross-restart recovery), retention class, and whether checkpoints
+warrant a distinct derived continuity class alongside
+`RESTART_SURVIVABLE`/`DEPLOYMENT_SURVIVABLE`.
 
 **REC-AD-04 — Execution identity. PROPOSED: wire `ExecutionIdentity`
 (`natos/execution_identity.py:24–38`) into the loop; recovered runs consume
 `from_existing()` (L91–107)** to inherit lineage from the interrupted run while
-allocating a distinct per-recovery identity. **UNRESOLVED — Authority decision
-required:** adoption of the wiring and whether `play_id` semantics extend to recovery
-lineages.
+allocating a fresh `run_id`. **Quality-review clarification:** `play_id` is a
+per-replay construct (`from_existing(is_replay=True)`); recovery is a distinct
+lineage from replay and SHOULD NOT be expressed by extending `play_id` semantics.
+Recovery lineage SHOULD instead be evidenced by explicit recovery events linking the
+distinct `execution_id` values, with provenance preserved through the replay/provenance
+anchors of REC-AD-12. **UNRESOLVED — Authority decision required:** adoption of the
+wiring and the lineage-evidence mechanism (recovery-event attribution vs. any
+extension of `play_id`).
 
 **REC-AD-05 — Completed vs interrupted stages. PROPOSED: a completed-stage ledger**
 (new architecture; none exists — only in-memory `stage_execution_end` events,
@@ -421,6 +460,15 @@ PWA-6). Before any implementation:
    candidate remains CANDIDATE / PROPOSED ONLY until that act.
 
 ---
+
+**Quality-review revision (2026-12-15).** Revised in place under
+AUTHORITY-CHORAIS-MVP-ER-01-CAND-0162-ADR-QUALITY-REVIEW-01: §3 aligned with the
+verbatim ratified text of ADR-0113 P2/P9 and CAND-0144 status corrected to
+Candidate/Draft (promotion target ADR-0137; runtime state Tier 4); §13 REC-AD-03
+enriched with the P2 facility mechanism and P9 derivation rule; §13 REC-AD-04
+corrected to keep recovery lineage distinct from `play_id` replay semantics; all
+runtime evidence file:line claims spot-verified against source. Substance unchanged;
+status unchanged.
 
 **Status: CANDIDATE / PROPOSED ONLY. Nothing herein is adopted, ratified or
 implemented. No recovery implementation is authorised. No write to `docs/adr/` has
