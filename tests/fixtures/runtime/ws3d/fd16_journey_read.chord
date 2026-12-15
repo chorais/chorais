@@ -1,0 +1,31 @@
+// FD-16 (hardening commission ADDENDUM WS3-D-H2, integrated journey
+// Execution B): retrieve and publish — a fresh, independent execution
+// reopens the same SQLite store and retrieves the value persisted by
+// FD-15 through the WS3-D2 memory. contract, applies a WS3-C
+// transformation, and publishes the transformed value as the declared
+// composition output (IE-04, IE-05, IE-06, IE-07; MEM-03, MEM-10).
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FD16Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FD16JourneyRead@1.0 {
+  memory {
+    note: { scope: "session" }
+  }
+  stage End {}
+  outputs {
+    restored: "${memory.session.note | upper}"
+  }
+  run {
+    chorus: FD16Suite@1.0
+  }
+}

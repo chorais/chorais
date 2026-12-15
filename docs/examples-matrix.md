@@ -79,6 +79,7 @@
 | DOC-EX-047 | Transformed and join-selected output | R4 | READY-FOR-GENERATION |
 | DOC-EX-048 | CLI OUTPUTS block | R4 | READY-FOR-GENERATION |
 | DOC-EX-049 | Governance refusal at output (negative) | R4 | READY-FOR-GENERATION |
+| DOC-EX-050 | Integrated memory-output execution journey | R4 | READY-FOR-GENERATION |
 
 ---
 
@@ -1077,14 +1078,34 @@
 - **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D (D4/D5 governance evidence).
 - **Realisation:** R4 RUNTIME-REALISED at executor level (labelled content); authored-permission authoring is NOT realised (RC-WS3A-2, owner MVP-GOV1-01).
 - **Dependencies:** DOC-EX-014, DOC-EX-043, DOC-EX-048.
-- **Fixture references:** `tests/fixtures/runtime/ws3d/fd10_missing_output_reference.chord` (companion loud-failure behaviour). UNRECORDED: no dedicated refusal fixture exists in the fd corpus — the executor-level evidence is test-based; flag for fixture addition at generation time if required by the future skill.
-- **Runtime evidence:** `test_ws3d_scena_output_realisation.py` `test_governance_refusal_never_becomes_output`; `test_ws3d_memory_absence_realisation.py` MEM-06/MEM-09/ABS-05/ABS-08; `chord-sanity-all`.
+- **Fixture references:** `tests/fixtures/runtime/ws3d/fd10_missing_output_reference.chord` (companion loud-failure behaviour); `tests/fixtures/runtime/ws3d/fd17_journey_refusal.chord` (dedicated refusal fixture — added at WS3-D Completion Hardening gate; attributable correction to the record-date note that no dedicated refusal fixture existed).
+- **Runtime evidence:** `test_ws3d_scena_output_realisation.py` `test_governance_refusal_never_becomes_output`; `test_ws3d_memory_absence_realisation.py` MEM-06/MEM-09/ABS-05/ABS-08; `test_ws3d_integrated_journey_h2.py` Execution C (IE-10/IE-11, refusal without disclosure, default never converts refusal); `chord-sanity-all`.
 - **Expected outcome:** Refusal preserved at transformation and publication; restricted value never disclosed; refusal status safely visible (OB-14).
 - **Negative cases:** Entire designator is negative-path content; a refusal must never become a default value (RC-WS3C-1 binding-safety rule).
 - **Generation status:** READY-FOR-GENERATION.
 - **Destination:** `docs/examples/chord-example-governance-refusal-at-output.md`
 - **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
 - **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01 (§18 Governance and Security); WS3-C ACCEPTANCE AND RESIDUAL DISPOSITION-01 §6 (RC-WS3A-2 routing).
+
+### DOC-EX-050 — Integrated memory-output execution journey
+- **ID:** DOC-EX-050
+- **Title:** Integrated memory-output execution journey
+- **Type:** Example
+- **Scenario:** Execute the three-phase WS3-D hardening journey with real CLI processes and a real System Probe subprocess: Execution A (`fd15`) produces a probe greet result and persists it through slot-paired declared output, then terminates; Execution B (`fd16`) — a separate process against the same SQLite store — retrieves the stored value via `memory.session.note`, applies an authored `upper` transformation, and publishes it as declared output `restored`; Execution C (`fd17`) attempts a governance-restricted retrieval and observes refusal-before-disclosure with no default conversion.
+- **Audience:** Developers who need a single reproducible demonstration that WS3-D memory, binding, transformation, output, CLI and governance capabilities genuinely work together across independent executions.
+- **Learning objective:** Understand the complete produce→persist→terminate→retrieve→transform→publish→present→refuse chain, including the recovery limitations: a persisted value is not a resumable execution (REC-P1), replay is not recovery (REC-P2), restart is not automatically idempotent (REC-P3); checkpointing/recovery remains PROPOSED (CAND-0162, RC-WS3D-1), not realised.
+- **Capabilities:** Governed memory write and read (MVP-GOV1-01); SQLite cross-execution persistence (fail-closed backend selection: set both `CHORAIS_MEMORY_BACKEND=sqlite` and `CHORAIS_MEMORY_DB_PATH`, or neither); slot-paired write vs unpaired read-only retrieval (MEM-13); `memory.` resolution through the WS3-A resolver; WS3-C transformation chains; canonical composition output; CLI OUTPUTS block in text and JSON modes; governance refusal preserved at transformation and output; absence semantics (`default` never converts a refusal).
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D Completion Hardening (ADDENDUM WS3-D-H2 §3–§6).
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-EX-041–049 (the WS3-D capability family this journey integrates).
+- **Fixture references:** `tests/fixtures/runtime/ws3d/fd15_journey_write.chord`, `tests/fixtures/runtime/ws3d/fd16_journey_read.chord`, `tests/fixtures/runtime/ws3d/fd17_journey_refusal.chord`.
+- **Runtime evidence:** `test_ws3d_integrated_journey_h2.py` (18 tests, IE-01..16); `test_ws3d_fixture_corpus_fd.py` (fd15–fd17 corpus verification); `chord-sanity-all` 141/141; full unit regression 10,525 passed / 12 skipped / 0 failed (hardening gate, 2026-12-15); journey execution record and evidence-classification matrix in `.fugue/work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-COMPLETION-HARDENING-01/` (H2-D4, H2-D6).
+- **Expected outcome:** The value produced and persisted in Execution A is retrieved with preserved type and provenance in independent Execution B, transformed and published as a declared output visible in both CLI presentation modes, with no write side effect during retrieval; the restricted retrieval in Execution C is refused with the value never disclosed.
+- **Negative cases:** fd17 governance refusal (`memory_scope_disallowed` — declared-slot vs referenced-scope mismatch is the designed refusal vehicle); IE-10/IE-11 refusal-without-disclosure; ABS-05 (refusal not defaulted); MEM-13 (no write on retrieval).
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/chord-example-integrated-memory-output-journey.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-COMPLETION-HARDENING-01 (ADDENDUM WS3-D-H2 §3–§6, §8).
 
 ---
 
@@ -1099,8 +1120,8 @@
 | DOC-EX-017–DOC-EX-026 | WS-4 family; 018–026 build on 017; 031 is the WS3-B negative of 018/024 |
 | DOC-EX-027–DOC-EX-033 | WS3-B family; 027 depends on DOC-EX-020; 028 on 021 + 027; 029 on 026 + 027; 030 on 027 + DOC-EX-002; 033 contrasts DOC-EX-014 |
 | DOC-EX-035–DOC-EX-040 | WS3-C family; 035 builds on 008 + 009; 036 on 035; 037 on 035 + 012; 038 on 010 + 032 + 035; 039 on 027 + 029 + 035; 040 contrasts 035 and pairs with 016 |
-| DOC-EX-041–DOC-EX-049 | WS3-D family; 041 pairs with 046; 042 on 041 + 035; 043 contrasts 044 and pairs with 016; 044 on 042 + 035; 045 on 042 + 044; 046 on 001; 047 on 046 + 028 + 039; 048 on 046; 049 contrasts 014 and pairs with 043 + 048 |
-| Walkthroughs consuming examples | WT-001 (001–007), WT-002 (002, 021), WT-003 (010, 011), WT-004 (020, 021, 027–029), WT-008 (041, 042, 044, 046), WT-009 (041–043, 046–048) — see `docs/walkthrough-matrix.md` |
+| DOC-EX-041–DOC-EX-050 | WS3-D family; 041 pairs with 046; 042 on 041 + 035; 043 contrasts 044 and pairs with 016; 044 on 042 + 035; 045 on 042 + 044; 046 on 001; 047 on 046 + 028 + 039; 048 on 046; 049 contrasts 014 and pairs with 043 + 048; 050 integrates 041–049 |
+| Walkthroughs consuming examples | WT-001 (001–007), WT-002 (002, 021), WT-003 (010, 011), WT-004 (020, 021, 027–029), WT-008 (041, 042, 044, 046), WT-009 (041–043, 046–048), WT-010 (041–049) — see `docs/walkthrough-matrix.md` |
 | Tutorials consuming examples | TUT-001 (002, 018, 021, WT-001, WT-002), TUT-002 (002–004), TUT-003 (018, 021, 027, 028), TUT-004 (008, 010, 023, 027–030), TUT-007 (006, 014, 030), TUT-008 (001, 003), TUT-011 (041–049, WT-008, WT-009) — see `docs/tutorials-matrix.md` |
 
 ---
@@ -1109,14 +1130,16 @@
 
 | Generation status | Count |
 |---|---|
-| READY-FOR-GENERATION | 48 |
+| READY-FOR-GENERATION | 49 |
 | EVIDENCE-PENDING | 1 |
 | DESIGNATED | 0 |
 | GENERATED | 0 |
 | VALIDATED | 0 |
 | PUBLISHED | 0 |
-| **Total designators** | **49** |
+| **Total designators** | **50** |
 
 Corpus status at record date: `chord-sanity-all` 138/138 (2026-12-15, WS3-D gate; 124 + 14 WS3-D fd fixtures); full unit suite 10,499 passed / 12 skipped / 0 failed (WS3-D gate).
+
+Corpus status at hardening gate: `chord-sanity-all` 141/141 (2026-12-15, WS3-D Completion Hardening gate; fd15–fd17 journey fixtures added); full unit suite 10,525 passed / 12 skipped / 0 failed (hardening gate, 2026-12-15).
 
 End of examples-matrix.

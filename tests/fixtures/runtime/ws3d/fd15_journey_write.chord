@@ -1,0 +1,35 @@
+// FD-15 (hardening commission ADDENDUM WS3-D-H2, integrated journey
+// Execution A): produce and persist — the greet tool is invoked with a
+// literal argument (the CLI surface has no query mechanism), the resolved
+// tool output is published as a declared composition output, and the
+// slot-paired memory declaration persists that value through the governed
+// memory pathway (IE-01, IE-02, IE-03; MEM-01, OUT-15).
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FD15Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FD15JourneyWrite@1.0 {
+  memory {
+    note: { scope: "session" }
+  }
+  stage Greet : tool {
+    tool greet(value: "Calum", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage End {}
+  outputs {
+    note: "${stages.stage_Greet.greet.output_text}"
+  }
+  run {
+    chorus: FD15Suite@1.0
+  }
+}

@@ -1,0 +1,429 @@
+# Execution Suspension, Checkpointing, Rehydration and Recovery Model
+## CAND-0162 (Execution Recovery Model)
+
+**Status:** CANDIDATE / PROPOSED ONLY
+**Date:** 2026-12-15
+**Executor (draft):** Zed
+
+**Provenance:**
+- Origin: authority-act
+- Source Refs: AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-COMPLETION-HARDENING-01 + ADDENDUM WS3-D-H1 (Failure Recovery Architecture, ADR Candidate Allocation, Future-Concern Preservation); Programme: Chorais MVP Execution Realisation, Tranche CHORAIS-MVP-ER-01; evidence deliverables H1-D1..H1-D8 in `.fugue/work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-COMPLETION-HARDENING-01/`
+- Disposition Authority: external
+
+**Candidate Number:** 0162
+**Created:** 2026-12-15
+
+> **Voice note.** This document is a CANDIDATE ADR: a draft architectural decision
+> record awaiting quality review, strategic assessment, readiness determination and
+> disposition by an external authority. It is not an authoritative architectural
+> record; the authoritative corpus is `docs/adr/`. It proposes, recommends and
+> records; it does not adopt, ratify, implement or override. All recommendations
+> herein — including the recommended option — are RECOMMENDATION ONLY. No recovery
+> implementation is authorised by this candidate or by the commissioning addendum.
+
+---
+
+## 1. Context and problem statement
+
+The canonical Chorais runtime (`chorais/runtime/`) has **no execution-level suspension,
+checkpoint, rehydration or mid-stage recovery machinery**. The runtime loop
+(`DefaultRuntimeLoop.run`, `chorais/runtime/runtime_loop.py:198–778`) unconditionally
+resets mutable execution state on every entry
+(`state.current_stage_id = entry_stage_id; state.stage_counter = 0; state.logical_time
+= 0; state.terminated = False`, `runtime_loop.py:274–277`); all execution state lives
+in an in-memory, mutable `RuntimeState` dataclass
+(`chorais/runtime/runtime_classes.py:468–490`) that nothing persists outside the
+process. A crash, suspension or process death therefore loses the entire execution:
+mid-stage work, deferred parallel participants (`deferred_stage_ids` is a local
+variable, `runtime_loop.py:291`), completed-stage knowledge, and accumulated outputs.
+
+What does exist: deterministic replay producing identical event-id sequences
+(`test_abs_12_replay_identical_event_ids`,
+`chorais/tests/unit/test_ws3d_memory_absence_realisation.py:422–430`), which is
+re-execution rather than restoration and is codified as *not* a recovery model by the
+ratified ADR-0113 (Principle 3); durable memory via boundary-routed backends (opt-in
+`SQLiteMemoryBackend`, `chorais/memory/backends/sqlite_memory.py:15–22`); and an
+unwired execution-identity primitive (`ExecutionIdentity`,
+`chorais/natos/execution_identity.py:24–38`, `from_existing()` L91–107 motivated for
+resume but consumed by no recovery path).
+
+The problem this candidate addresses: **what model should govern future execution-level
+suspension, checkpointing, rehydration and recovery** — such that recovery composes
+with (a) the existing replay/provenance model, (b) the ratified memory-lifecycle
+architecture (ADR-0113), and (c) the runtime's governance and admission boundaries —
+without being implemented or claimed under the current commission.
+
+## 2. Existing runtime evidence (capability baseline)
+
+Full inventory: H1-D1 (capability classification) and H1-D2 (state enumeration) in the
+hardening work dir. Summary, with file:line evidence:
+
+- **Loop and state.** `DefaultRuntimeLoop.run` (`runtime_loop.py:198–778`) executes a
+  frozen transition graph with published `stage_execution_start`/`stage_execution_end`
+  events (~L447, ~L503) and `transition_router.route()` (L580). `RuntimeState`
+  (`runtime_classes.py:468–490`): `current_stage_id`, `logical_time`, `stage_counter`,
+  `tool_invocation_counter`, `recursion_depth`, `accumulated_outputs`,
+  `memory_deltas`, `stage_locals`, `terminated`. Reserved `accumulated_outputs` keys
+  (`stage_executor.py:75–84, 94`): `_policy_state`, `__last_error__`, `__memory_ops__`,
+  `__binding_error__`, `__tool_call_count__`, `__ws4_join_evidence__`,
+  `__ws3b_join_results__`. No persistence/checkpoint notion exists in the loop.
+- **Parallelism.** WS-4 deferred participants fork per-participant `RuntimeState`
+  (`runtime_loop.py:1040–1049`), join via `ParallelCoordinator().join()` (L1086), merge
+  into `state.accumulated_outputs` (L1124–1125); the deferral queue is process-local
+  (L291). Join eligibility derives exclusively from coordinator evidence
+  (`merge_order` / `decision.winner`, `stage_executor.py:87–94`).
+- **Memory and governance.** Every memory operation passes
+  `DefaultMemoryGovernanceEnforcer.validate_request`
+  (`chorais/runtime/memory_adapter.py:245–262`); policy comes from per-execution
+  `context.governanceMetadata` (`chorais/runtime/memory_governance.py:74–98`) with a
+  per-stage budget `state.stage_locals["__memory_ops__"]` (L100–106). Governance
+  context is per-execution, not stored in `RuntimeState`; `_policy_state` in
+  `accumulated_outputs` is circuit-breaker state only (`stage_executor.py:3243–3284`).
+  Durable memory is opt-in (`SQLiteMemoryBackend`, `sqlite_memory.py:15–22`;
+  commit-per-write L87, L125).
+- **Identity.** `ExecutionIdentity` (`natos/execution_identity.py:24–38`): hash-derived
+  replay-stable `execution_id`, UUID `run_id`, per-replay `play_id`; `from_existing()`
+  (L91–107) is unwired.
+- **Replay.** Identical event-id determinism
+  (`test_ws3d_memory_absence_realisation.py:422–430`; chains:
+  `test_int_08_replay_identical_event_ids_with_chain`,
+  `tests/unit/test_ws3c_interpolator_realisation.py:301`); digest chain binds the
+  loop-entry state snapshot plus lossless transition records
+  (`runtime_loop.py:280–282`, `_snapshot_runtime_state` L1514–1532,
+  `_record_state_transition` L1534+).
+- **Restart vocabulary (non-recovery).** `RuntimeAdmissibilityEngine.restart_from_stasis`
+  (`chorais/runtime/admissibility.py:1324+`) is an audit-event-gated re-admission, not
+  state restoration; `restart_chain` provenance schemas
+  (`chorais/execution/canonical_registry_contract.py:149–159`) and `RestartEventChain`
+  (`cli/runtime_cli.py`) operate on event/audit lineage.
+- **Tool attribution.** `ToolInvocationRequest` (`runtime_classes.py:493–500`) carries
+  `stage_id`, `invocation_index`, `call_kind`, `persona_id`; `tool_invocation` /
+  `tool_result` events (`stage_executor.py:2078–2085, 2091–2098`). No idempotency key
+  or dedup ledger exists; duplicate invocation after mid-stage crash is undetectable
+  at runtime.
+
+Capability classification (H1-D1): stage-boundary suspension **requires bounded
+extension**; mid-stage interruption, partially-completed-stage restart and concurrent
+participant recovery are **unsupported**; rehydration is **unsupported** for execution
+state and **component-supported** for memory/identity; governance reauthorisation is
+**contract-supported**.
+
+## 3. Relevant accepted ADRs
+
+- **ADR-0113 — Memory Lifecycle, Persistence and Recovery Model (RATIFIED,
+  promoted to `docs/adr/ADR-0113-memory-lifecycle-persistence-recovery-model.md`,
+  ratified 2026-11-06).** This candidate **honours ADR-0113 and is constrained by it**:
+  - **P3 (replay-not-resume):** replay is deterministic reconstruction by selection —
+    never private-state resume, checkpoint resurrection or execution continuation.
+    Realised at `chorais/memory/boundary.py` (doctrine L24–26; continuity classes
+    L208–218 deliberately omit "Replay-Survivable"). Nothing in this candidate may
+    overturn P3 for memory surfaces: memory state is never resurrected from a
+    checkpoint; restored memory references re-enter only through the boundary.
+  - **P4 (governance-revalidated recovery source):** Provider Memory is the sole
+    recovery source; boundary-owned recovery requires attribution, governance
+    validation, valid space and reachable substrate. Any checkpoint persistence of
+    execution state that touches memory must route through these paths.
+  - Scope distinction: ADR-0113 governs **memory** surfaces; this candidate addresses
+    **execution-level** loop suspension/resumption of `RuntimeState`. Complementary,
+    not superseding.
+- **ADR-0160 — Tension Primitive (`docs/adr/ADR-0160-tension-primitive.md`):** the
+  highest-numbered accepted corpus entry at allocation time (allocation evidence:
+  H1-D4 §1). This candidate allocates the next corpus number under CM-1
+  highest-existing-number discipline.
+- Adjacent candidates noted (no conflict identified at filename level):
+  CAND-0144 (preservation/snapshot/backup — memory preservation scope, distinguished),
+  CAND-0111 (identity carriage), CAND-0110 (memory boundary layer). Related federation
+  lineage: ED-15 ("Carry heterogeneous federation proof boundaries",
+  `.fugue/future/future-concern-register.md` ~L406 — heterogeneous governed
+  outcomes/recovery Unsupported) is federation-scoped and related but not equivalent.
+
+## 4. Decision drivers
+
+1. **No recovery capability exists**, and crash-restart today silently loses execution
+   state and can duplicate side effects (no persistent invocation record).
+2. **Replay is not recovery** (REC-P2): identical-event-id re-execution cannot restore
+   an interrupted execution's state, and full re-execution re-runs every side effect.
+3. **ADR-0113 P3/P4 constraints** on memory surfaces must hold under any recovery model.
+4. **Governance is per-request** (`memory_adapter.py:245–262`), making reauthorisation
+   on resume natural — recovery must never bypass or short-circuit it.
+5. **Minimum viability matters:** the stage boundary is the natural lowest-risk
+   suspension locus; finer granularity carries materially higher cost and blast radius.
+6. **Evidence discipline:** recovered executions must remain attributable in the
+   provenance/evidence chain without breaking replay determinism for non-recovered runs.
+
+## 5. Architectural options considered
+
+Full comparison matrix: H1-D3 (work dir). Summary:
+
+### Option A — Stage-boundary checkpointing (minimum viable)
+
+Suspend only at stage boundaries; capture the complete `RuntimeState` (nine fields,
+`runtime_classes.py:470–478`) including reserved `accumulated_outputs` keys
+(`stage_executor.py:75–84, 94`) plus beyond-state needs (deferred-participant queue
+`runtime_loop.py:291`, completed-stage ledger, execution identity, governance-context
+reference, replay/digest anchors, plan binding — H1-D2 §4). Resume via a
+reset-skipping, plan-validated loop entrypoint (today's reset at `runtime_loop.py:274–277`
+becomes conditional). Interrupted stages restart from their beginning (REC-P3).
+
+### Option B — Operation-boundary checkpointing
+
+Suspend per tool invocation / memory operation inside a stage; requires partial-stage
+capture of `stage_locals` and in-flight tool cursors that today are ephemeral, plus
+mandatory per-operation idempotency. Highest fidelity, highest cost and blast radius
+(touches `stage_executor.execute` internals).
+
+### Option C — Replay-assisted recovery
+
+No state checkpoint; recover by deterministic re-execution from the beginning to the
+interruption point. Reuses replay machinery but re-runs all side effects and scales
+poorly; arguably not recovery in the REC-P2 sense (no state continuation).
+
+| Criterion | A — Stage-boundary | B — Operation-boundary | C — Replay-assisted |
+|---|---|---|---|
+| Complexity | Moderate | High | Low mechanically, high semantically |
+| Reliability | Good | Fragile (informal mid-stage state) | High determinism, unsafe side effects |
+| Determinism | Preserved (new lineage) | Preserved, more bookkeeping | Strongest (is replay) |
+| Recovery granularity | Whole stages | Per-operation | Whole execution prefix |
+| Storage | One checkpoint per boundary | Checkpoints + cursors | None (events only) |
+| Governance | Re-derived per execution (ADR-0113 P4-compatible) | Same, higher frequency | Trivially preserved |
+| Compatibility | Minimal loop change | Touches stage executor internals | Zero code, semantic-only |
+| Implementation cost | Bounded | High | Low code / high semantic cost |
+| Failure modes | Incompatible checkpoints (fail-closed, REC-P6); one-stage side-effect repetition | State-capture errors; idempotency collisions | Duplicate side effects across prefix; unbounded recovery time |
+
+## 6. Recommended option — RECOMMENDATION ONLY, NOT ADOPTED
+
+**Recommended: Option A — stage-boundary checkpointing, as the minimum viable recovery
+architecture.** The Authority preference recorded in the commissioning addendum
+(H1-D3 §4) is recorded as a *preference*, not an adopted decision; this candidate
+carries it as a recommendation. Rationale: lowest-risk suspension locus (the stage
+boundary is already an event-published, state-stable point in the loop); bounded
+implementation surface; compatible with REC-P2/P3 (interrupted-stage
+restart-from-beginning is acceptable at minimum viability); composes with ADR-0113
+P3/P4 (checkpoint persistence boundary-routed; no memory resurrection). Options B and
+C are not rejected and remain available to the disposition Authority.
+
+**This recommendation has no effect until the disposition Authority ratifies this
+candidate and commissions the destination workstream.**
+
+## 7. Consequences and trade-offs
+
+- **Positive:** crash/suspension resilience at stage granularity; a completed/pending
+  stage ledger; identity-coherent recovery; duplicate-invocation detection path.
+- **Negative / costs:** new checkpoint schema and persistence surface (storage and
+  governance implications §9); a second loop entry mode to keep deterministic; ledger
+  and journal maintenance; at most one stage of repeated work — acceptable at minimum
+  viability but not zero.
+- **Constraints honoured:** replay semantics for non-recovered runs unchanged;
+  memory-state resurrection forbidden (ADR-0113 P3); governance revalidation
+  mandatory (P4, REC-P4); incompatible checkpoints fail closed (REC-P6).
+
+## 8. Governance and security implications
+
+1. **Governance reauthorisation on resume (REC-AD-10).** Governance context is
+   per-execution (`context.governanceMetadata`, `memory_governance.py:74–98`) and
+   enforced per request (`memory_adapter.py:245–262`). Proposed: resume **mandatory
+   re-derives** governance context; governance state is never persisted into or
+   restored from a checkpoint as authority (REC-P4). The per-stage `__memory_ops__`
+   budget (`memory_governance.py:100–106`) resets each stage by design; whether a
+   resumed stage inherits a fresh or preserved budget is **UNRESOLVED — Authority
+   decision required** (see §13 REC-AD-10).
+2. **No authority from rehydrated state (REC-P4).** Restored state alone confers no
+   execution authority; every privileged action after resume passes normal
+   governance/admission gates (precedent: `restart_from_stasis` audit-event gate,
+   `admissibility.py:1324+`).
+3. **Checkpoint access is governed access (REC-AD-03).** Checkpoint persistence is
+   proposed to route through the memory boundary per ADR-0113 P4 — attribution,
+   governance validation, valid space, reachable substrate — never a private store
+   bypassing governance.
+4. **Fail-closed compatibility (REC-P6 / REC-AD-11).** Incompatible or unverifiable
+   checkpoints are refused, never silently reinterpreted.
+
+## 9. Replay and provenance implications (REC-P2)
+
+**Replay is deterministic re-execution, not state restoration.** Evidence: identical
+event-id sequences and resolved metadata across runs
+(`test_ws3d_memory_absence_realisation.py:422–430`); chain-level determinism
+(`test_ws3c_interpolator_realisation.py:301`); codified doctrine "deterministic
+reconstruction by selection — never private-state resume, never checkpoint
+resurrection" (`chorais/memory/boundary.py:24–26`, realising ADR-0113 P3). Recovery
+requires the opposite invariant: continuation from interrupted state with governance
+revalidation. These are different guarantees; neither substitutes for the other
+(REC-P2), and both must coexist (REC-AD-12):
+
+- **Recovered executions** are a distinct execution lineage: they enter the evidence
+  chain with attributable provenance (REC-P7) — checkpoint events, suspension events
+  and rehydration events are themselves evidence — linking back to the interrupted
+  run via execution identity (REC-AD-04).
+- **Non-recovered replay determinism is untouched:** no checkpoint machinery may alter
+  event production for ordinary runs; the existing identical-event-id tests must
+  remain green (REC-14).
+
+## 10. Compatibility and migration
+
+- `RuntimeState` and stage semantics are unchanged by Option A; the loop entrypoint
+  reset (`runtime_loop.py:274–277`) becomes conditional under a resume mode.
+- Existing replay, fixture, regression and XM8 disciplines continue unchanged
+  (REC-14); the interim XM8 drift ledger continues during any future realisation.
+- Checkpoints carry a **plan-binding digest and schema version** (REC-AD-11): a
+  checkpoint taken under one plan/schema refuses to rehydrate against another
+  (fail-closed, REC-P6). No back-compat obligation exists yet — no checkpoints exist
+  today; the first schema is defined by the future realisation.
+
+## 11. Implementation boundaries (excluded surfaces)
+
+This candidate, even if ratified, does **not** authorise changes to:
+
+- `docs/adr/` (promotion is a separate authority act);
+- the memory boundary's continuity classes (`chorais/memory/boundary.py:208–218`) —
+  ADR-0113 remains authoritative for memory surfaces;
+- XM8-pinned surfaces beyond whatever a future commission explicitly freezes and
+  re-freezes;
+- the governance enforcement model (`memory_governance.py`, `memory_adapter.py`) —
+  consumed, not replaced;
+- the replay model — non-recovered replay determinism is preserved verbatim (REC-14).
+
+## 12. Safety principles (REC-P1..P8)
+
+Any realisation under this candidate SHALL honour these principles:
+
+1. **REC-P1 — Persistence ≠ checkpointing.** Durable memory is not execution-state
+   checkpointing; the two are distinct capabilities.
+2. **REC-P2 — Replay ≠ recovery.** Replay is deterministic re-execution, not state
+   restoration; recovery is state continuation. Neither substitutes for the other.
+3. **REC-P3 — Restart ≠ idempotence.** Restarting an interrupted stage from its
+   beginning does not by itself make its side effects safe to repeat.
+4. **REC-P4 — Rehydrated state confers no execution authority.** Governance
+   revalidation is mandatory on resume.
+5. **REC-P5 — Completed side effects are not repeated without an accepted
+   retry/reconciliation contract.**
+6. **REC-P6 — Incompatible or unverifiable checkpoints fail closed.**
+7. **REC-P7 — Attributable provenance is preserved** through suspension,
+   checkpointing and rehydration.
+8. **REC-P8 — Concurrent recovery preserves join eligibility and participant
+   identity** (eligibility continues to derive exclusively from coordinator evidence).
+
+## 13. Open questions (REC-AD-01..12) — each with an evidence-backed proposed answer or UNRESOLVED
+
+**REC-AD-01 — Resumable boundary. PROPOSED: stage boundary.** The stage loop in
+`DefaultRuntimeLoop.run` (`runtime_loop.py:198–778`) publishes boundary events and the
+only state reset is the entrypoint reset (L274–277); state is a small validated
+dataclass (`runtime_classes.py:468–490`). Mid-stage suspension has no protocol today
+(H1-D1 D2). *Open aspect:* whether any mid-stage suspension need justifies Option B
+later — Authority disposition.
+
+**REC-AD-02 — Checkpoint contents. PROPOSED: the H1-D2 field list.** Nine
+`RuntimeState` fields (`runtime_classes.py:470–478`), seven reserved
+`accumulated_outputs` keys (`stage_executor.py:75–84, 94`), plus beyond-state needs:
+`deferred_stage_ids` (`runtime_loop.py:291`), completed-stage ledger, execution
+identity, governance-context reference, replay/digest anchors, plan binding (H1-D2 §4).
+*Open aspect:* serialisation profile for untyped `accumulated_outputs`/`stage_locals`
+values — fail-closed on unserialisable state proposed (REC-P6).
+
+**REC-AD-03 — Checkpoint persistence location. PROPOSED: Provider Memory via the
+boundary per ADR-0113 P4** (attribution, governance validation, valid space, reachable
+substrate; `chorais/memory/boundary.py` realisation). **UNRESOLVED — Authority
+decision required:** the concrete substrate (which memory scope/backend, retention
+class, and whether checkpoints are a new continuity class distinct from
+`RESTART_SURVIVABLE`/`DEPLOYMENT_SURVIVABLE`).
+
+**REC-AD-04 — Execution identity. PROPOSED: wire `ExecutionIdentity`
+(`natos/execution_identity.py:24–38`) into the loop; recovered runs consume
+`from_existing()` (L91–107)** to inherit lineage from the interrupted run while
+allocating a distinct per-recovery identity. **UNRESOLVED — Authority decision
+required:** adoption of the wiring and whether `play_id` semantics extend to recovery
+lineages.
+
+**REC-AD-05 — Completed vs interrupted stages. PROPOSED: a completed-stage ledger**
+(new architecture; none exists — only in-memory `stage_execution_end` events,
+`runtime_loop.py:~503`). The ledger derives completed/pending sets against
+`plan.transition_graph` (`runtime_classes.py:462–463`); the interrupted stage is the
+checkpoint's `current_stage_id` and restarts per REC-AD-06.
+
+**REC-AD-06 — Restart policy. PROPOSED: restart-from-beginning for interrupted
+stages** (REC-P3); no partial-stage continuation at minimum viability
+(`stage_locals` and in-flight tool state are ephemeral by design). Any
+restart-from-offset semantics would be a separate future decision.
+
+**REC-AD-07 — Duplicate side effects. PROPOSED (choice UNRESOLVED — Authority
+decision required):** either **invocation idempotency keys** derived from
+`(execution_id, stage_id, invocation_index)` — the fields exist on
+`ToolInvocationRequest` (`runtime_classes.py:493–500`) — or a **checkpoint-boundary
+invocation journal** persisting completed invocations outside the process. Either way,
+REC-P5 holds: completed side effects are not repeated without an accepted
+retry/reconciliation contract. Today no dedup exists (`stage_executor.py:2078–2085,
+2091–2098` attribute but nothing persists).
+
+**REC-AD-08 — Parallel participants. PROPOSED: journal the deferred-participant queue
+and participant states at checkpoint boundaries** (`deferred_stage_ids`,
+`runtime_loop.py:291`; forks L1040–1049), preserving join eligibility from coordinator
+evidence (`stage_executor.py:87–94`) and participant identity (REC-P8). **UNRESOLVED —
+Authority decision required:** journal depth (queue only vs full participant-state
+forks) — or an explicit fail-closed declaration that parallel recovery is out of scope
+at minimum viability.
+
+**REC-AD-09 — Memory rehydration. PROPOSED: restored memory references resolve only
+via `MemoryBackendProtocol` + governance-checked boundary paths**
+(`memory_adapter.py:245–262`); **never checkpoint resurrection** of memory state
+(ADR-0113 P3/P4; `memory/boundary.py:24–26`). Memory deltas recorded in
+`RuntimeState.memory_deltas` (L476) carry references, not state.
+
+**REC-AD-10 — Governance reauthorisation. PROPOSED: mandatory re-derivation of
+governance context on resume** — governance is per-request
+(`memory_adapter.py:245–262`) from per-execution `context.governanceMetadata`
+(`memory_governance.py:74–98`), so re-derivation is natural and REC-P4-compliant.
+**UNRESOLVED — Authority decision required:** `__memory_ops__` budget semantics for a
+resumed stage (fresh per current per-stage design, L100–106, vs preserved), and
+retention semantics for `memory_deltas` accumulated before suspension.
+
+**REC-AD-11 — Incompatible checkpoints. PROPOSED: plan-binding digest + schema
+version on every checkpoint; fail-closed refusal (REC-P6)** on mismatch or
+unverifiable state — no silent fallback, consistent with the runtime's explicit-failure
+doctrine (e.g. governance refusal never becomes default success,
+`test_ws3d_memory_absence_realisation.py` ABS-05 family).
+
+**REC-AD-12 — Recovery/replay/provenance interaction. PROPOSED: checkpoint,
+suspension and rehydration events enter the evidence chain with attributable
+provenance (REC-P7); replay determinism is preserved for non-recovered runs** — the
+identical-event-id guarantee (`test_ws3d_memory_absence_realisation.py:422–430`) and
+the digest chain (`runtime_loop.py:1514–1532`) apply unchanged to ordinary executions;
+recovered executions are a distinct lineage linked by identity (REC-AD-04), never
+spliced into a prior event stream.
+
+## 14. Acceptance requirements (REC-01..14 future matrix)
+
+The fourteen future acceptance criteria REC-01..REC-14 are specified standalone in
+**H1-D7-REC-01-14-ACCEPTANCE-SPECIFICATION-01.md** (work dir) and summarised in the
+concern record RC-WS3D-1 (H1-D6). They become testable only under a commissioned
+destination workstream after ratification of this candidate.
+
+## 15. Future commissioning destination
+
+**Chorais Runtime Resilience successor workstream or tranche** (proposed; to be
+established by the Authority — H1-D8). On establishment, the destination inherits this
+candidate, the H1-D1..D3 evidence corpus, the REC-P1..P8 safety principles and the
+REC-01..14 acceptance matrix. Promotion of the concern record RC-WS3D-1 to a
+`.fugue/future/` view or FCQR row occurs via the destination-establishing authority
+act (H1-D6 DESTINATION RECONCILIATION).
+
+## 16. Ratification requirements
+
+Disposition of this candidate is **external-authority-reserved** (CM-5 / AC-06 /
+PWA-6). Before any implementation:
+
+1. The disposition Authority ratifies, amends or rejects this candidate (optionally
+   after quality-review / readiness sidecars per CM-3).
+2. The UNRESOLVED items — REC-AD-03 (substrate), REC-AD-04 (identity adoption),
+   REC-AD-07 (idempotency mechanism), REC-AD-08 (journal depth), REC-AD-10 (budget
+   and delta semantics) — are decided by the Authority.
+3. The destination workstream is commissioned (or an alternative destination chosen).
+4. On ACCEPT: promotion to `docs/adr/ADR-0162-execution-suspension-checkpointing-rehydration-recovery.md`
+   per CM-2/CM-4 (provenance collapses into the corpus `Origin:` field, DA-5). This
+   candidate remains CANDIDATE / PROPOSED ONLY until that act.
+
+---
+
+**Status: CANDIDATE / PROPOSED ONLY. Nothing herein is adopted, ratified or
+implemented. No recovery implementation is authorised. No write to `docs/adr/` has
+occurred or is authorised by this candidate.**
+
+End of CAND-0162.

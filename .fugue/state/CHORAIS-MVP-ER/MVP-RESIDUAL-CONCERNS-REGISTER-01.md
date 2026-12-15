@@ -509,3 +509,39 @@ End of addendum.
 **Unchanged by this addendum:** R-04..R-10, R-14..R-20 keep their recorded statuses. This addendum records routing decisions, **not implementation authorisations** (disposition §6); no closed programme is reopened and no Fugue future-concern identifier, owner or destination is superseded (disposition §7). Historical dispositions are preserved unchanged.
 
 End of addendum.
+
+---
+
+## Register addendum — WS3-D Completion Hardening, Addendum H1 recovery concern (additive, 2026-12-15)
+
+**Recording instrument:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-COMPLETION-HARDENING-01 (+ ADDENDUM WS3-D-H1 — Failure Recovery Architecture, ADR Candidate Allocation, Future-Concern Preservation). This addendum is **additive Executor recording only** under the hardening commission's investigation-and-records mandate: **no recovery implementation is authorised**, no `docs/adr/` write occurred, no FCQR row was created (FCQR is mutated only by authority acts; promotion path recorded in the concern record's DESTINATION RECONCILIATION). Status changes occur only through Authority decisions (register RC-AC-10). The R-01..R-23 rows above and all prior addenda are preserved unchanged.
+
+### New entry R-24 (WS3-D hardening recovery concern, first recorded here)
+
+## R-24 · RC-WS3D-1
+
+| Field | Record |
+|---|---|
+| Identifier | RC-WS3D-1 |
+| Title | Execution checkpointing, rehydration and failure recovery — no execution-level suspension, checkpoint or rehydration machinery exists in the canonical runtime |
+| Origin | WS3-D Completion Hardening (ADDENDUM WS3-D-H1, 2026-12-15) |
+| Current status | OPEN, RECORDED — ADR CANDIDATE ALLOCATED, NO IMPLEMENTATION AUTHORISED |
+| Realisation level | Not applicable (future architecture; investigation-only under WS3-D hardening) |
+| Owner | Chorais Runtime Resilience successor workstream or tranche (to be established by Authority) |
+| Destination | Chorais Runtime Resilience successor workstream or tranche (to be established by Authority) |
+| Priority | HIGH (addendum §6) |
+| Dependency | CAND-0162 ratification; ADR-0113 P3/P4 honoured; no competing memory/binding/output architecture; REC-P1..P8 safety principles |
+| Acceptance criteria | REC-01..14 future acceptance matrix (addendum H1 §8 / H1-D7) |
+| Closure authority | Authority ratification of the allocated ADR candidate + commissioning of the destination workstream |
+| Fugue reference | `H1-D6-RECOVERY-FUTURE-CONCERN-RECORD-01.md` in the hardening work dir (authoritative concern record); promotion path to `.fugue/future/` or FCQR via the destination-establishing authority act |
+| Last determination | ADDENDUM WS3-D-H1 §6 (2026-12-15) |
+
+### Acceptance determinations recorded by this addendum
+
+| Entry | Change | Determination |
+|---|---|---|
+| R-24 · RC-WS3D-1 / H1 recording | RECORDED, NO IMPLEMENTATION | **RC-WS3D-1 recorded as an OPEN HIGH-priority future concern** (ADDENDUM WS3-D-H1 §6): ADR candidate **CAND-0162** allocated (`.fugue/work/adr-candidates/CAND-0162-execution-suspension-checkpointing-rehydration-recovery.md`, Status CANDIDATE / PROPOSED ONLY, disposition Authority external); evidence corpus H1-D1..H1-D8 recorded in the hardening work dir; REC-P1..P8 safety principles and REC-01..14 future acceptance matrix specified; **ratification of CAND-0162 is required before any implementation**; no competing recovery mechanism established, no corpus or FCQR write, no source change |
+
+**Unchanged by this addendum:** R-01..R-23 keep their recorded statuses. This addendum records an investigation-only future concern, **not an implementation authorisation**; no existing Fugue future-concern identifier, owner or destination is superseded; ED-15 (federation proof boundaries) is cited as related, not merged.
+
+End of addendum.

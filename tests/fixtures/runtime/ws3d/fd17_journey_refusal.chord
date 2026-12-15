@@ -1,0 +1,33 @@
+// FD-17 (hardening commission ADDENDUM WS3-D-H2, integrated journey
+// Execution C): negative governance control — the scena declares the
+// 'session' memory scope, but the output references the undeclared
+// 'private' scope, so retrieval is refused under the accepted governance
+// contract (runtime.policy.memory_scope_disallowed). The mandatory WS3-D4
+// safety rule is exercised: the declared default filter MUST NOT convert
+// the governance refusal into a successful fallback value, and no
+// restricted value may reach the output (IE-10, IE-11; MEM-09, ABS-05).
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FD17Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FD17JourneyRefusal@1.0 {
+  memory {
+    note: { scope: "session" }
+  }
+  stage End {}
+  outputs {
+    leaked: "${memory.private.stored_secret | default('fallback')}"
+  }
+  run {
+    chorus: FD17Suite@1.0
+  }
+}

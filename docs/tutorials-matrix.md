@@ -342,16 +342,16 @@
 - **Prior knowledge:** DOC-TUT-006 (memory-backed workflow) or DOC-WT-005/009 or equivalent; DOC-TUT-002 for basics.
 - **Learning objectives:** Design a stateful composition; persist and retrieve across executions; apply absence semantics with the refusal-safety rule; publish declared outputs; observe results through human and structured CLI modes; verify with repeatable tests.
 - **Concept progression:** stateful design → memory authoring → persistence → retrieval and transformation → absence handling → output publication → CLI observation → negative paths → extension and verification.
-- **Required examples:** DOC-EX-041–049. Required walkthroughs: DOC-WT-005, DOC-WT-008, DOC-WT-009.
-- **Fixture references:** `tests/fixtures/runtime/ws3d/fd01..fd10` (positives and the fd10 runtime negative); `tests/fixtures/runtime/ws3d/fd11..fd14` (lowering negatives, for the design-level discussion of what is rejected before runtime).
-- **Runtime evidence:** `tests/unit/test_ws3d_memory_absence_realisation.py`; `tests/unit/test_sqlite_scope_backend_d3.py`; `tests/unit/test_ws3d_scena_output_realisation.py` (OUT-B + OB gates); `tests/unit/test_ws3d_fixture_corpus_fd.py` FD-AC-01..09; `chord-sanity-all` 138/138.
+- **Required examples:** DOC-EX-041–050. Required walkthroughs: DOC-WT-005, DOC-WT-008, DOC-WT-009, DOC-WT-010.
+- **Fixture references:** `tests/fixtures/runtime/ws3d/fd01..fd10` (positives and the fd10 runtime negative); `tests/fixtures/runtime/ws3d/fd11..fd14` (lowering negatives, for the design-level discussion of what is rejected before runtime); `tests/fixtures/runtime/ws3d/fd15..fd17` (integrated journey — added at the WS3-D Completion Hardening gate; see DOC-WT-010 / DOC-EX-050).
+- **Runtime evidence:** `tests/unit/test_ws3d_memory_absence_realisation.py`; `tests/unit/test_sqlite_scope_backend_d3.py`; `tests/unit/test_ws3d_scena_output_realisation.py` (OUT-B + OB gates); `tests/unit/test_ws3d_fixture_corpus_fd.py` FD-AC-01..09; `tests/unit/test_ws3d_integrated_journey_h2.py` IE-01..16 (added at the hardening gate); `chord-sanity-all` 138/138 at the WS3-D gate, 141/141 at the hardening gate.
 - **Exercises:** UNRECORDED.
 - **Verification questions:** UNRECORDED.
 - **Common mistakes:** UNRECORDED (expected: conflating output with persistence (D-2/D-3); expecting transformation to rescue ineligible join participants; treating refusal as absence).
 - **Completion criteria:** Reader builds and verifies a complete stateful composition with declared outputs, absence handling and governance boundaries, extending the fd fixture family with their own validated example.
 - **Suggested next tutorial:** UNRECORDED (governance authoring awaits RC-WS3A-2; plugin formalisation awaits ECOS-J).
 - **Expected outcome:** Reader can independently design, implement, test and extend WS3-D-class Chorais applications.
-- **Negative cases:** fd10 + fd11–fd14 (lowering negatives); MEM-06/07/09/13; ABS-05/08/09; OUT-08/09/10; OB-13/14.
+- **Negative cases:** fd10 + fd11–fd14 (lowering negatives) + fd17 (governance-refusal journey negative); MEM-06/07/09/13; ABS-05/08/09; OUT-08/09/10; OB-13/14.
 - **Generation status:** READY-FOR-GENERATION.
 - **Destination:** `docs/examples/tutorials/chord-tutorial-memory-persistence-output-journey.md`
 - **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
@@ -372,8 +372,8 @@
 | DOC-TUT-006, DOC-TUT-009, DOC-TUT-010 | EVIDENCE-PENDING placeholders; no realised prerequisites yet; DOC-TUT-006 pairs with DOC-WT-005, DOC-TUT-009 pairs with DOC-WT-006 |
 | DOC-TUT-005 | requires DOC-TUT-002/003 (or equivalent), DOC-WT-007, DOC-EX-035–040; next: DOC-TUT-007 |
 | DOC-TUT-006 | requires DOC-TUT-002 (or equivalent), DOC-WT-005, DOC-WT-009, DOC-EX-041–045; next: DOC-TUT-011 |
-| DOC-TUT-011 | requires DOC-TUT-006 (or equivalent), DOC-WT-008, DOC-WT-009, DOC-EX-041–049 |
-| Placeholder coverage (DM-D6) | WS3-C → DOC-TUT-005 · WS3-D → DOC-WT-005 + DOC-WT-008 + DOC-WT-009 + DOC-TUT-006 + DOC-TUT-011 (realised R4 at WS3-D; placeholders promoted additively) · WS-5 → DOC-WT-006 + DOC-TUT-009 · WS-6/Lattice → DOC-TUT-010 · MCP → DOC-EX-034 (`docs/examples-matrix.md`) |
+| DOC-TUT-011 | requires DOC-TUT-006 (or equivalent), DOC-WT-008, DOC-WT-009, DOC-WT-010, DOC-EX-041–049 |
+| Placeholder coverage (DM-D6) | WS3-C → DOC-TUT-005 · WS3-D → DOC-WT-005 + DOC-WT-008 + DOC-WT-009 + DOC-WT-010 + DOC-TUT-006 + DOC-TUT-011 (realised R4 at WS3-D; DOC-WT-010 added at the WS3-D Completion Hardening gate; placeholders promoted additively) · WS-5 → DOC-WT-006 + DOC-TUT-009 · WS-6/Lattice → DOC-TUT-010 · MCP → DOC-EX-034 (`docs/examples-matrix.md`) |
 
 ---
 

@@ -41,6 +41,7 @@
 | DOC-WT-007 | Transforming resolved values across a composition | R4 | READY-FOR-GENERATION |
 | DOC-WT-008 | Publishing declared composition outputs | R4 | READY-FOR-GENERATION |
 | DOC-WT-009 | Building a memory persistence workflow | R4 | READY-FOR-GENERATION |
+| DOC-WT-010 | Integrated memory-output journey across executions | R4 | READY-FOR-GENERATION |
 
 ---
 
@@ -234,7 +235,7 @@
 - **Intermediate verification points:** Each stage resolves one binding with the expected `authored_marker` and `transformation` provenance.
 - **Final execution evidence:** All six fc fixtures green in sanity and runtime tests.
 - **Troubleshooting scenarios:** `binding.interpolation.filter_not_found` (unknown filter); `binding.interpolation.invalid_input_type` (type violation); `binding.interpolation.failed` (contract failure).
-- **Suggested extensions:** Interpolator filters on memory values (WS3-D, not realised — EVIDENCE-PENDING).
+- **Suggested extensions:** Interpolator filters on memory values (now realised — see DOC-WT-005, DOC-EX-042; historical note: recorded EVIDENCE-PENDING at WS3-C record date).
 - **Expected outcome:** Transformed values reach tools with correct types and attributable provenance; failures are loud and pre-execution.
 - **Negative cases:** fc06 runtime negative; INT-04/05/06/09/10/14 executable coverage.
 - **Generation status:** READY-FOR-GENERATION.
@@ -292,13 +293,41 @@
 - **Desired final state:** a durable, governed, typed workflow that persists, retrieves, defaults and publishes correctly, with loud failure on every prohibited or missing path.
 - **Final execution evidence:** fd06–fd10 green; MEM/ABS/OUT matrices passing.
 - **Troubleshooting scenarios:** absent_value (missing); memory_scope_disallowed (scope misconfiguration); fail-closed backend errors; refusal-not-default (RC-WS3C-1 safety rule).
-- **Suggested extensions:** join-selected publication of retrieved values; multi-scope memory layouts; structured JSON automation consumers.
+- **Suggested extensions:** join-selected publication of retrieved values; multi-scope memory layouts; structured JSON automation consumers; the full cross-execution journey is designed in DOC-WT-010.
 - **Expected outcome:** Complete governed persistence workflow demonstrated end-to-end.
 - **Negative cases:** fd10; MEM-06/09; ABS-05/08/09; OB-13/14.
 - **Generation status:** READY-FOR-GENERATION.
 - **Destination:** `docs/examples/walkthroughs/chord-walkthrough-memory-persistence-workflow.md`
 - **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
 - **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01 (§11–§14, §18).
+
+### DOC-WT-010 — Integrated memory-output journey across executions
+- **ID:** DOC-WT-010
+- **Title:** Integrated memory-output journey across executions
+- **Type:** Walkthrough
+- **Scenario:** Execute one repeatable three-phase journey with real CLI processes and a real System Probe subprocess: Execution A produces a probe result and persists it through slot-paired declared output, then terminates; Execution B — a separate process against the same SQLite store — retrieves the stored value through `memory.`, applies an authored `upper` transformation, and publishes it as a declared composition output; Execution C attempts a governance-restricted retrieval and verifies refusal-before-disclosure with no default fallback.
+- **Audience:** Developers who need proof that WS3-D memory, binding, transformation, output and CLI capabilities genuinely work together across independent executions.
+- **Learning objective:** Observe the complete capability chain end-to-end — produce, persist, terminate, rehydrate, transform, publish, present, refuse — and understand the documented recovery limitations: a persisted value is not a resumable execution (REC-P1), replay is not recovery (REC-P2), and restart is not automatically idempotent (REC-P3); execution suspension/checkpointing remains a proposed ADR (CAND-0162) and future concern (RC-WS3D-1), not a realised capability.
+- **Capabilities:** Governed memory write and read (MVP-GOV1-01); SQLite cross-execution persistence; declared-output slot-pairing (write) vs unpaired retrieval (read-only, MEM-13); `memory.` reference resolution through the WS3-A binding model; WS3-C transformation chains; canonical composition output; CLI OUTPUTS block (`chord run --output text|json`, `chorais --output-format json run`); governance refusal (`memory_scope_disallowed`) preserved at transformation and output; absence semantics (`default` never converts a refusal).
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D Completion Hardening (Work Unit C §C.2, ADDENDUM WS3-D-H2 §3).
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-WT-005, DOC-WT-008, DOC-WT-009, DOC-EX-041–049.
+- **Required examples:** DOC-EX-050 (integrated journey example); DOC-EX-041–049 as the capability family it integrates.
+- **Fixture references:** `tests/fixtures/runtime/ws3d/fd15_journey_write.chord`, `tests/fixtures/runtime/ws3d/fd16_journey_read.chord`, `tests/fixtures/runtime/ws3d/fd17_journey_refusal.chord`.
+- **Runtime evidence:** `tests/unit/test_ws3d_integrated_journey_h2.py` (18 tests, IE-01..16); `.fugue/work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-COMPLETION-HARDENING-01/H2-D4-*` journey execution record and `H2-D6-*` evidence-classification matrix; `chord-sanity-all` 141/141; full unit regression 10,525 passed / 12 skipped / 0 failed (hardening gate, 2026-12-15).
+- **Ordered implementation stages:** 1) configure an isolated SQLite memory backend for both CLI commands (both `CHORAIS_MEMORY_BACKEND=sqlite` and `CHORAIS_MEMORY_DB_PATH`, or neither — fail-closed); 2) run Execution A (`fd15`): probe `greet` result persisted via slot-paired output `note`; 3) verify the stored value directly in the store and confirm the write delta; 4) run Execution B (`fd16`) as a separate process: retrieve `memory.session.note`, apply authored `upper`, publish declared output `restored`; 5) verify the OUTPUTS block in text and JSON modes and confirm no additional memory write occurred during retrieval; 6) run Execution C (`fd17`): request a value in a scope the composition did not declare, observe the attributable refusal, confirm the `default` fallback is never disclosed; 7) revisit the failure cases and the recovery-limitation notes.
+- **Intermediate verification points:** value identity and provenance across the process boundary (IE-04/05); retrieval is read-only (MEM-13/OB-19); refusal is attributable at memory-governance origin and never reaches a tool or output (IE-10/11); declared output names and ordering are stable across repeats (IE-16).
+- **Initial state:** a working Chorais install with the System Probe plugin and either the default in-memory backend (same-execution only) or an explicitly configured SQLite backend (cross-execution); completion of DOC-WT-009.
+- **Desired final state:** one directly observed end-to-end journey proving memory persistence, binding resolution, transformation, declared output, CLI presentation and governance refusal all work together across independent executions.
+- **Final execution evidence:** fd15–fd17 green in sanity and the integrated journey suite; H2-G1..G8 gates SATISFIED (see H2-D6).
+- **Troubleshooting scenarios:** fail-closed backend misconfiguration (partial env: backend without path or path without backend); `memory_scope_disallowed` (declared slot scope vs referenced scope mismatch — this is the designed refusal vehicle, not a bug); refusal displayed in `outputs_failures` with exit status preserved (refused compositions still exit cleanly per CLI-PARITY-07 — always inspect the JSON envelope, never assert on exit code alone); probe wheel not built (build into an isolated target; never rely on a machine-global wheel).
+- **Suggested extensions:** multi-scope journeys (private/session); join-selected retrieval publication; structured automation consumers reading the JSON envelope; execution suspension and recovery (NOT realised — see CAND-0162, RC-WS3D-1, and the recovery-limitation principles REC-P1/P2/P3).
+- **Expected outcome:** A developer can reproduce, from clean isolated state, the full produce→persist→retrieve→transform→publish→present→refuse journey with attributable provenance and loud failures.
+- **Negative cases:** fd17 governance refusal; IE-10/11 refusal-without-disclosure; ABS-05 (refusal not defaulted); MEM-13 (no write on retrieval).
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/walkthroughs/chord-walkthrough-integrated-memory-output-journey.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-COMPLETION-HARDENING-01 (Work Unit C, §C.2; ADDENDUM WS3-D-H2 §3–§6, §8).
 
 ---
 
@@ -313,6 +342,7 @@
 | DOC-WT-007 | requires DOC-WT-003, DOC-WT-004, DOC-EX-035–040 |
 | DOC-WT-008 | requires DOC-WT-003, DOC-EX-041, DOC-EX-046–048 |
 | DOC-WT-009 | requires DOC-WT-003, DOC-EX-041–049, DOC-WT-008 |
+| DOC-WT-010 | requires DOC-WT-005, DOC-WT-008, DOC-WT-009, DOC-EX-041–049; required by TUT-006 (see `docs/tutorials-matrix.md`) |
 | DOC-WT-006 | EVIDENCE-PENDING placeholder (WS-5); no realised cross-references yet |
 | Tutorials consuming walkthroughs | TUT-001 (WT-001, WT-002), TUT-002 (WT-001), TUT-003 (WT-002, WT-004), TUT-004 (WT-004), TUT-006 (WT-005, WT-009), TUT-011 (WT-008, WT-009) — see `docs/tutorials-matrix.md` |
 

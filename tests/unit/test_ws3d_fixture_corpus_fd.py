@@ -4,7 +4,13 @@ Implements the mandatory fixture gate of
 AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01
 §16 and addendum WS3-D-OUTPUT-01 §11.
 
-Fixtures: tests/fixtures/runtime/ws3d/fd0[1-9]_*.chord, fd1[0-4]_*.chord
+Fixtures: tests/fixtures/runtime/ws3d/fd0[1-9]_*.chord, fd1[0-7]_*.chord
+
+fd15–fd17 are the integrated-journey fixtures (ADDENDUM WS3-D-H2): fd15 is
+slot-paired (its 'note' output pairs with the declared memory slot, so
+lowering synthesizes the governed memory-write binding); fd16/fd17 carry
+memory. references through declared WS3-C chains ('upper' and 'default')
+and are intentionally NOT slot-paired (retrieval must not write).
 
 Coverage:
 - FD-AC-01 every fixture parses.
@@ -66,11 +72,18 @@ _EXPECTED_OUTPUT_NAMES: dict[str, tuple[str, ...]] = {
     "fd05_scena_output_transformed.chord": ("shout",),
     "fd06_memory_write_output_pairing.chord": ("note",),
     "fd10_missing_output_reference.chord": ("broken",),
+    "fd15_journey_write.chord": ("note",),
+    "fd16_journey_read.chord": ("restored",),
+    "fd17_journey_refusal.chord": ("leaked",),
 }
 
-# fd06 is the slot-pairing fixture: its declared output pairs with the
-# memory slot 'note', so lowering synthesizes a memory-write binding.
-_SLOT_PAIRED = {"fd06_memory_write_output_pairing.chord"}
+# fd06 and fd15 are the slot-pairing fixtures: their declared outputs pair
+# with the declared memory slot 'note', so lowering synthesizes a
+# memory-write binding. fd16/fd17 read-only: no pairing, no write.
+_SLOT_PAIRED = {
+    "fd06_memory_write_output_pairing.chord",
+    "fd15_journey_write.chord",
+}
 
 # FD-AC-02 complement: memory fixtures declare no outputs, so the
 # scena_outputs metadata key must NOT appear.
@@ -95,12 +108,16 @@ _EXPECTED_MEMORY_REFERENCES: dict[str, tuple[str, ...]] = {
     "fd07_memory_read_transformed.chord": ("memory", "session", "note"),
     "fd08_memory_default_missing.chord": ("memory", "session", "absent_key"),
     "fd09_memory_exists_check.chord": ("memory", "session", "note"),
+    "fd16_journey_read.chord": ("memory", "session", "note"),
+    "fd17_journey_refusal.chord": ("memory", "private", "stored_secret"),
 }
 
 _EXPECTED_MEMORY_FILTERS: dict[str, tuple[str, ...]] = {
     "fd07_memory_read_transformed.chord": ("upper",),
     "fd08_memory_default_missing.chord": ("default",),
     "fd09_memory_exists_check.chord": ("exists",),
+    "fd16_journey_read.chord": ("upper",),
+    "fd17_journey_refusal.chord": ("default",),
 }
 
 _ALL_FIXTURES = tuple(
