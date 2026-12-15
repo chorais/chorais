@@ -71,3 +71,17 @@ Carried concerns remain owned under the FCQR process (`.fugue/future/fcqr/`, Str
   - Fugue distribution commit — `dd847f7` (4 byte-identical amendment files; previously-untracked `agents/` → only the four FM-M8 files tracked; no push/publication).
 - **Acceptance milestone**: none for CHORAIS-MVP-ER-01 workstreams — WS-1/WS-3/WS-4 remain CLOSED, WS-5 remains NOT OPENED. FM-M8 implementation acceptance is Authority-reserved and returned with the evidence package.
 - **Posture**: FM-M8 recording governance now operational for this tranche and all future workstreams; WS-5 NOT OPENED and separately commissionable; no implementation authority granted by this entry; no remote push (either repository).
+
+### 2026-12-15 — FM-M8 implementation ACCEPTED AND COMPLETE (Authority acceptance; methodology lifecycle closed)
+
+- **Authority instrument**: AUTHORITY-FUGUE-FM-M8-IMPLEMENTATION-ACCEPTANCE-DISPOSITION-01 (recorded verbatim at `.fugue/history/governance/FM-M8/AUTHORITY-FUGUE-FM-M8-IMPLEMENTATION-ACCEPTANCE-DISPOSITION-01.md`).
+- **Determination**: all thirty acceptance criteria SATISFIED; FM-M8 implementation ACCEPTED AND COMPLETE; dual-repository alignment SATISFIED; amended O-1 binding; forward-only adoption binding; FM-M8 methodology lifecycle closed.
+- **Publication restriction preserved**: acceptance does NOT authorise remote push, publication, release tagging, skill distribution, or unrelated untracked-file modification — recorded in the tranche session log for the avoidance of doubt; no push performed in either repository.
+- **Recording observation**: the FM-M8 recording governance adopted earlier this session is now the binding operational model for this tranche and all subsequent workstreams.
+- **Evidence references (C-3 format)**:
+  - Acceptance disposition — path `.fugue/history/governance/FM-M8/AUTHORITY-FUGUE-FM-M8-IMPLEMENTATION-ACCEPTANCE-DISPOSITION-01.md`, status RECORDED VERBATIM.
+  - Acceptance evidence — path `.fugue/history/governance/FM-M8/IMPL-D1-8-IMPLEMENTATION-EVIDENCE-01.md`, locator SD-D1..D8 + FM8-I01..I16 + FM8-SD-01..SD-14, status ACCEPTED.
+  - FM-M8 index — path `.fugue/history/governance/FM-M8/FM-M8-INDEX.md`, locator Acceptance Status section, status ADDITIVELY UPDATED.
+  - Commit references — Chorais `f2fefa6c` (skill amendments + issuance), `5bf2ae0` (evidence package), plus this acceptance commit; Fugue `dd847f7` (distribution amendments).
+- **Acceptance milestone**: FM-M8 methodology work ACCEPTED AND COMPLETE — methodology programme milestone only; **no CHORAIS-MVP-ER workstream acceptance occurred**. WS-1/WS-3/WS-4 remain CLOSED; WS-5 remains NOT OPENED.
+- **Posture**: no additional governance-skill modifications; thirteen standing pauses in force; R-17-4/R-17-6 binding; ECOS-F:17 OPEN AND ACTIVE preserved; no remote push (either repository).

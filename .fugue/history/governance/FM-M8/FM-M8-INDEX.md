@@ -77,3 +77,14 @@ See FM-D12 §3: R-1 ratify/amend/reject the directive · R-2 confirm FM-M6-CANDI
 **Evidence package:** `IMPL-D1-8-IMPLEMENTATION-EVIDENCE-01.md` — SD-D1..D8 + FM8-I01..I16 + FM8-SD-01..SD-14, all PASS, returned for Authority acceptance.
 
 **Adoption:** FORWARD-ONLY (R-6 unchanged). Standing governance unchanged: thirteen pauses IN FORCE · R-17-4/R-17-6 BINDING · CHORAIS-MVP-ER-01 and ECOS-F:17 OPEN AND ACTIVE · WS-5 NOT OPENED.
+
+## Acceptance Status
+
+**Status (additive, 2026-12-15):** FM-M8 governance implementation ACCEPTED AND COMPLETE by AUTHORITY-FUGUE-FM-M8-IMPLEMENTATION-ACCEPTANCE-DISPOSITION-01 (recorded verbatim in this directory).
+
+- All thirty mandatory acceptance criteria (FM8-I01..I16 + FM8-SD-01..SD-14) determined SATISFIED; dual-repository alignment SATISFIED (Chorais `.agents/skills/` and Fugue `agents/` byte-identical within the verified counterpart population).
+- FM-M8 lifecycle state: RATIFIED → IMPLEMENTED → **ACCEPTED AND COMPLETE**. The amended O-1 rule remains binding. FM-M8 lifecycle is closed; no further FM-M8 implementation activity is authorised.
+- Acceptance evidence preserved: `IMPL-D1-8-IMPLEMENTATION-EVIDENCE-01.md` (SD-D1..D8; the three documented repository-specific differences preserved unchanged); commit references Chorais `f2fefa6c` / `5bf2ae0` and Fugue `dd847f7`.
+- **Publication restriction BINDING: implementation acceptance does NOT authorise remote push, package publication, release tagging, skill distribution, or modification of unrelated untracked files** — release and distribution remain subject to separate governance.
+- No additional governance-skill modifications authorised or performed.
+- Standing governance unchanged: thirteen pauses IN FORCE · R-17-4/R-17-6 BINDING · CHORAIS-MVP-ER-01 and ECOS-F:17 OPEN AND ACTIVE · WS-5 NOT OPENED · forward-only adoption.
