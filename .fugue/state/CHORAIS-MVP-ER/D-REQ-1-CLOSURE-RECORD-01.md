@@ -63,3 +63,13 @@ Administrative Closure Recording per AUTHORITY-CHORAIS-MVP-ER-01-WS5A-CERTIFIED-
 D-REQ-1 CLOSED. The fixture-corpus preservation dependency recorded at C7A D7 ("BLOCKING PRESERVATION ITEM" with required outcome "authorised two-entry re-pin; green lockdown") is discharged: both re-pins executed under the accepted consolidated act and lockdown green. No further D-REQ-1 obligation remains. Thirteen standing pauses in force; no manifest change; no remote push.
 
 End of D-REQ-1-SATISFACTION-AND-CLOSURE-RECORD-01.
+
+## 8. Additive note — authorised WS5-A three-entry XM8 re-freeze (additive, 2026-12-15)
+
+**Recording basis:** AUTHORITY-CHORAIS-MVP-ER-01-WS5A-CORRECTIVE-ACCEPTANCE-AND-XM8-ISSUE-01 (§3 XM8 execution; recorded verbatim at `.fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS5A-CORRECTIVE-ACCEPTANCE-AND-XM8-ISSUE-01.md`). The Authority authorised exactly three digest re-pins in `tests/fixtures/mvp/lockdown_manifest.json` (`chord/ir/effective_builder.py`, `chorais/runtime/stage_executor.py`, `chord/bootstrap/run_chord.py`), with no membership change. The Executor executed the re-freeze: **manifest digest updated from `0cb171421964b80d88c3ca043218858f27bbf5d412144cebe098bb8b1c5c9a3c` to `761abb8090bcfed734571e0f330ea66ea13defb49c42d8e336e8fad973720eab`** (membership remains 398; `rebaseline`, `locked_surfaces`, `status` and `version` untouched).
+
+**D-REQ-1 currency re-verification post-re-freeze (2026-12-15):** all three D-REQ-1 rows re-verified unchanged and still MATCH against current on-disk content — `tests/golden/errors/ir_error.chord` → `89c15117bd5e87b419fafe9333321a6…` (MATCH); `tests/golden/errors/validation_error.chord` → `583ab00952dbcdc38b0c89ce…` (MATCH); `tests/fixtures/mvp/golden_artifact_fingerprints.json` (Row 5) → `9f26bc989de675b174dc9923eb875bac…` (MATCH). Post-re-freeze XM8 lockdown: 3 passed, 404 subtests, zero failures; golden/dark validation 650 passed + 14 subtests.
+
+**Scope of this note:** additive only. The closure in §5 is NOT reopened, NOT superseded and NOT modified — §4's "verified current" reference to `0cb17142…` is preserved as the historical verification record of the closure act; the WS5-A re-freeze was a separately authorised three-entry digest update that did not touch any D-REQ-1 row. No fixture modification and no re-pin of any D-REQ-1 fixture is authorised or performed.
+
+End of addendum.

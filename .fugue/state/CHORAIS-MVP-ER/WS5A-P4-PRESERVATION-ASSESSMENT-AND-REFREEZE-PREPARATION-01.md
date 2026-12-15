@@ -175,4 +175,12 @@ Post-application expected state: 398 members, 0 drift, 0 missing; lockdown 0 fai
 
 The updated THREE-re-pin diff represents the FINAL corrected WS5-A implementation baseline. Re-freeze execution remains Authority-RESERVED (P5 disposition D-9) until the Authority accepts the corrective completion package and any further adjudicated implementation is complete; if the Authority directs corrections touching any pinned surface, this diff is superseded again by addendum.
 
-End of WS5A-P4-PRESERVATION-ASSESSMENT-AND-REFREEZE-PREPARATION-01 (with §10 corrective-phase addendum).
+### 10.6 Execution annotation — three-entry re-freeze EXECUTED under the issued instrument (additive, 2026-12-15)
+
+**Authorising instrument:** AUTHORITY-CHORAIS-MVP-ER-01-WS5A-CORRECTIVE-ACCEPTANCE-AND-XM8-ISSUE-01, FORMALLY ISSUED (§3, recorded verbatim in programme history). The §6 THREE-re-pin proposed diff was applied EXACTLY as recorded: `chord/ir/effective_builder.py` → `81ea7c10…`, `chorais/runtime/stage_executor.py` → `d9390b09…`, `chord/bootstrap/run_chord.py` → `1280925b…`; membership 398 → 398; no membership change; no other manifest modification. All three on-disk digests were independently recomputed pre- and post-application and MATCH the authorised posts. Manifest digest updated `0cb17142…` → `761abb8090bcfed734571e0f330ea66ea13defb49c42d8e336e8fad973720eab`.
+
+Post-application battery (instrument §4) met exactly: XM8 lockdown 3 passed / 404 subtests / 0 failed; chord-sanity 149/149 / 0 errors; golden+dark 650 passed + 14 subtests; full unit 10,590 passed / 12 skipped / 0 failed; zero unexplained drift; D-REQ-1 closure preserved (all three rows re-verified MATCH; additive annotation in `D-REQ-1-CLOSURE-RECORD-01.md` §8); `persona_executor.py` unchanged `f0588c91…`. Full pre/post verification detail: ledger gate record `.fugue/preservation/INTERIM-XM8-DRIFT-LEDGER-WS5A-PERSONA-DISPATCH-01.md` (Re-freeze execution gate record) and execution record `.fugue/state/CHORAIS-MVP-ER/WS5A-XM8-REFREEZE-EXECUTION-RECORD-01.md`.
+
+**Status update:** this package's §6/§7 DRAFT status is discharged — the proposed diff is no longer DRAFT; it is EXECUTED under explicit Authority authorisation. P4-08 ("No manifest modification performed") was satisfied at P4 assessment time and has been superseded by the separately authorised execution act; no historical section above is rewritten. T10 remains PARTIAL as recorded pending the Executor's PASS recommendation and separate Authority determination of WS5-A completion (instrument §5).
+
+End of WS5A-P4-PRESERVATION-ASSESSMENT-AND-REFREEZE-PREPARATION-01 (with §10 corrective-phase addendum and §10.6 execution annotation).

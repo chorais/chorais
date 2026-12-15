@@ -708,3 +708,36 @@ End of addendum.
 **Unchanged by this addendum:** all register rows R-01..R-26 and all prior addenda keep their recorded statuses. This addendum records FCQR currency alignment, not an implementation authorisation; no Fugue future-concern identifier, owner or destination is superseded; no manifest or runtime change.
 
 End of addendum.
+
+## Register addendum — WS5-A corrective acceptance, tool-binding future concern (additive, 2026-12-15)
+
+**Recording instrument:** AUTHORITY-CHORAIS-MVP-ER-01-WS5A-CORRECTIVE-ACCEPTANCE-AND-XM8-ISSUE-01 (recorded verbatim at `.fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS5A-CORRECTIVE-ACCEPTANCE-AND-XM8-ISSUE-01.md`, §2 Future-concern registration). This addendum is **additive Executor recording only**: the Authority AUTHORISED registration of RC-WS5A-TOOL-BINDING-01; **no tool-layer implementation is authorised or performed**; no frozen contract is modified; EBC-1B is not weakened; the concern is NOT absorbed into RC-WS5A-P-1..4 (no equivalence determination exists). Equivalent-concern check EXECUTED before identifier allocation: this register (R-01..R-26) and `.fugue/future/` contain no equivalent persona/tool co-execution or provider-binding-impossibility concern; **RC-WS5A-TOOL-BINDING-01 verified unallocated**; next free register number = R-27.
+
+### New entry R-27 (WS5-A tool-layer provider-binding impossibility, first recorded here — issued instrument §2)
+
+## R-27 · RC-WS5A-TOOL-BINDING-01
+
+| Field | Record |
+|---|---|
+| Identifier | RC-WS5A-TOOL-BINDING-01 |
+| Title | Persona and Tool Co-execution Through Canonical Chord Provider Binding |
+| Origin | WS5-A SF-3(b) corrective completion tool-layer impossibility finding (`.fugue/state/CHORAIS-MVP-ER/WS5A-SF3B-CORRECTIVE-COMPLETION-COR01-COR18-01.md` §9, 2026-12-15); accepted and registration AUTHORISED by AUTHORITY-CHORAIS-MVP-ER-01-WS5A-CORRECTIVE-ACCEPTANCE-AND-XM8-ISSUE-01 (§2, Final Authority Direction "TOOL-LAYER FUTURE CONCERN: REGISTRATION AUTHORISED") |
+| Current status | OPEN, DEFERRED — NO TOOL-LAYER IMPLEMENTATION AUTHORISED |
+| Observed limitation | Within the current frozen provider/tool contracts, no literal-CLI Chord composition can execute both a governed persona stage and a successful downstream tool stage. Evidence basis (completion package §9, verified against source): three fixed provider-registry identities in `ProviderBackedWorkspaceAdapter.__post_init__` (`chorais/providers/provider_backed_tools.py` L681–703: `provider.default` / `provider.disabled` / `provider.embedding-only`); Chord `mapKey : IDENTIFIER | PERSONA | CLUSTER` grammar limitation (`Chord.g4` L956–961); fifteen fixed provider-backed tool capability identifiers with KeyError on unknown ids (`chorais/providers/provider_binding_v1.py` L9–25, L203–207); `DefaultProviderAdapter.bind_target` `_unbound_target` fallback → `runtime.tool.provider_not_found` (`provider_adapter.py` L214–227, L120–125); `IntrinsicToolExecutor` exists but is NOT wired into the canonical bootstrap (`chord/bootstrap/run_chord.py`); EBC-1B validates authored provider selection only when the registry is non-empty (`context_builder.py` L263–273/314–324) |
+| Effect on WS5-A | None — affects NO COR gate, NO SF4 result and NO PA-16 determination (the accepted WS-3 downstream consumer in the WS5-A conformance population is a persona stage). It bounds any future R5 multi-capability composition claim |
+| Owner | Existing provider-binding and frozen-contract governance owner. **Fugue owner verification (2026-12-15):** the affected surfaces are XM8-pinned frozen API/vocabulary surfaces (`_TOOL_CAPABILITY_IDS`, `capability_for_tool_id`, `provider_backed_tools.py` literals — per `WS1-XM8-CONSOLIDATED-REFREEZE-REQUEST-01.md` §4) governed under the CHORAIS-MVP-ER-01 Authority (figurativelycthulhu) and the XM8 manifest governance machinery; **no separately established successor provider-binding governance owner was found in `.fugue/`**. Final owner designation/verification remains with the destination-establishing Authority act |
+| Reconsideration trigger | Commissioning of a multi-capability Chord execution pathway requiring both persona and tool stages |
+| Closure requirement | Demonstrate a canonical Chord composition executing both a governed persona stage and a successful tool stage, without weakening EBC-1B or changing frozen contracts without Authority |
+| Priority | MEDIUM (deferred; does not affect WS5-A acceptance; bounds future multi-capability realisation claims) |
+| Fugue reference | Completion package §9 (`WS5A-SF3B-CORRECTIVE-COMPLETION-COR01-COR18-01.md`); issued instrument §2; this register entry (R-27); `.fugue/future/fcqr/INDEX.md` Stream G row (RC-WS5A-TOOL-BINDING-01) |
+| Last determination | AUTHORITY-CHORAIS-MVP-ER-01-WS5A-CORRECTIVE-ACCEPTANCE-AND-XM8-ISSUE-01 §2 (2026-12-15) |
+
+### Acceptance determinations recorded by this addendum
+
+| Entry | Change | Determination |
+|---|---|---|
+| R-27 · RC-WS5A-TOOL-BINDING-01 / tool-layer registration | RECORDED, NO IMPLEMENTATION | **RC-WS5A-TOOL-BINDING-01 registered as an OPEN DEFERRED future concern** per the issued instrument §2; reconsideration trigger and closure requirement preserved as directed; owner recorded with the Fugue verification caveat above; **no tool-layer implementation authorised**; no frozen contract modified; EBC-1B untouched; not absorbed into RC-WS5A-P-1..4 |
+
+**Unchanged by this addendum:** R-01..R-26 keep their recorded statuses. This addendum records a future-concern registration, **not an implementation authorisation**; no existing Fugue future-concern identifier, owner or destination is superseded.
+
+End of addendum.
