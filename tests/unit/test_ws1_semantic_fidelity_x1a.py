@@ -429,7 +429,16 @@ class TestProvidersMemoryCarriageX1A(unittest.TestCase):
             ast.metadata.values["providers"],
             {"vendor-a": "block-wins", "vendor-b": "meta2"},
         )
-        self.assertEqual(ast.metadata.values["memory_scopes"], {"session": "rw"})
+        # WS3-D D2 (AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-...-01 §6): memory
+        # values normalise into the canonical scope-keyed slot shape consumed
+        # by the runtime context builder (chorais/scena/ast.py::
+        # _memory_scopes_from_authored_block); a non-dict legacy value is an
+        # empty slot with session/writable defaults — accepted contract
+        # (test_ws3d_scena_output_realisation Part B).
+        self.assertEqual(
+            ast.metadata.values["memory_scopes"],
+            {"session": {"slots": {"session": {"writable": True}}}},
+        )
 
     def test_absent_blocks_leave_metadata_keys_absent(self) -> None:
         ast = ScenaAST.from_effective_ir(_tool_stage_effective([]))

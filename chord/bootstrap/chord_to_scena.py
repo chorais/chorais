@@ -43,6 +43,7 @@ from chord.ir.builder import IRBuilder
 from chord.ir.effective_builder import EffectiveIRBuilder
 from chord.ir.types import ScalarIR, ScenaIR, RunChorusIR
 from chord.bootstrap.assembly_lowering import lower_assembly_stages
+from chord.bootstrap.scena_output_lowering import lower_scena_outputs
 from chord.lowering.scena_provenance import build_canonical_provenance
 from chord.parser.ast import parse_chord_text
 
@@ -272,6 +273,12 @@ def canonical_scena_from_file_ir(
     # untouched; the _synthesize_default_stages fallback remains authoritative
     # for anything lowering does not apply to.
     canonical = lower_assembly_stages(canonical, file_ir, scena_ir, filename=filename)
+
+    # ── Scena-level declared-output lowering (WS3-D D5, Option B) ─────────
+    # Strictly additive: no outputs declared → unchanged (golden byte-identity
+    # preserved). Declared outputs lower into a synthesized terminal stage
+    # consuming the existing canonical output_bindings pathway.
+    canonical = lower_scena_outputs(canonical, file_ir, scena_ir, filename=filename)
 
     return canonical
 

@@ -1,0 +1,28 @@
+// FD-08 (WS3-D commission §16 / addendum WS3-D-OUTPUT-01 §11): default on a
+// missing memory value (ABS-01) — the referenced session slot does not
+// exist, so the accepted default fallback applies. Governance refusal is
+// distinct from absence and never becomes a successful default (WS3-D4
+// safety rule); this fixture exercises absence only.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FD08Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FD08MemoryDefaultMissing@1.0 {
+  stage Greet : tool {
+    tool greet(value: "${memory.session.absent_key | default('fallback-text')}", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: FD08Suite@1.0
+  }
+}

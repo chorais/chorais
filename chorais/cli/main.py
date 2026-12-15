@@ -43,6 +43,104 @@ from chorais.runtime.runtime_classes import to_canonical_dict
 from ensemble.workspace.loader import WorkspaceAssetLoader, WorkspaceAssetValidationError
 
 
+def _result_last_error_code(result_dict: Mapping[str, Any]) -> str | None:
+    """Attributable diagnostic code for unresolved declared outputs.
+
+    Permitted diagnostics only — never a prohibited value (OUT-BLOCK-6).
+    The canonical runtime result records execution failures in several
+    shapes: top-level ``last_error``, ``accumulated_outputs.__last_error__``
+    (present when the terminal output stage itself failed), and
+    ``canonical_errors`` entries.
+    """
+    last_error = result_dict.get("last_error")
+    if isinstance(last_error, Mapping) and last_error.get("code"):
+        return str(last_error["code"])
+    accumulated = result_dict.get("accumulated_outputs")
+    if isinstance(accumulated, Mapping):
+        stage_last_error = accumulated.get("__last_error__")
+        if isinstance(stage_last_error, Mapping) and stage_last_error.get("code"):
+            return str(stage_last_error["code"])
+    canonical_errors = result_dict.get("canonical_errors")
+    if isinstance(canonical_errors, list):
+        for entry in reversed(canonical_errors):
+            code = (
+                entry.get("code")
+                if isinstance(entry, Mapping)
+                else getattr(entry, "code", None)
+            )
+            if code:
+                return str(code)
+    return None
+
+
+def _envelope_declared_outputs(
+    path: str,
+    encoding: str,
+    result_dict: Mapping[str, Any],
+) -> dict[str, Any] | None:
+    """Derive declared scena outputs for the run envelope (WS3-D D5).
+
+    Addendum WS3-D-OUTPUT-01 §5/§7: declared names are derived READ-ONLY from
+    the source's first declared ``output``/``outputs`` block (authored order
+    preserved); when parsing is unavailable, they fall back to the resolved
+    terminal-stage keys. Values come only from the canonical resolved runtime
+    result — never re-resolved. Synthesized memory-write bindings
+    (``_<name>_memory_write``) are never presented as outputs. Returns None
+    when the composition declares no outputs (existing envelope unchanged;
+    OB-15). Failures degrade to no outputs carriage — this never alters run
+    behaviour, exit status or the frozen ``runtime_result`` shape.
+    """
+    declared: list[str] | None = None
+    accumulated = result_dict.get("accumulated_outputs")
+    stage_outputs = (
+        accumulated.get("stage_ScenaOutputs")
+        if isinstance(accumulated, Mapping)
+        else None
+    )
+    try:
+        from chord.ir.builder import IRBuilder
+        from chord.parser.ast import parse_chord_text
+
+        source_text = Path(path).read_text(encoding=encoding)
+        file_ir = IRBuilder().build_file_ir(
+            parse_chord_text(source_text, filename=str(path))
+        )
+        for scena in file_ir.scenas.values():
+            outputs = getattr(scena, "outputs", None)
+            if outputs:
+                declared = [str(name) for name in outputs.keys()]
+                break
+    except Exception:
+        declared = None
+    if declared is None and isinstance(stage_outputs, Mapping):
+        # Fallback: the synthesized terminal stage publishes exactly the
+        # declared names plus synthesized memory-write bindings.
+        declared = sorted(
+            str(key)
+            for key in stage_outputs.keys()
+            if not str(key).startswith("_")
+        )
+    if not declared:
+        return None
+
+    resolved: dict[str, Any] = {}
+    for name in declared:
+        if isinstance(stage_outputs, Mapping) and name in stage_outputs:
+            resolved[name] = stage_outputs[name]
+    failures: dict[str, Any] = {}
+    if len(resolved) < len(declared):
+        last_error_code = _result_last_error_code(result_dict)
+        for name in declared:
+            if name not in resolved:
+                reason = (
+                    "terminal output stage 'stage_ScenaOutputs' published no bindings"
+                    if stage_outputs is None
+                    else "output not resolved by the terminal output stage"
+                )
+                failures[name] = {"reason": reason, "last_error_code": last_error_code}
+    return {"resolved": resolved, "failures": failures}
+
+
 def _ensure_stdlib_registry_available() -> None:
     """
     Ensure the stdlib registry is available by checking CHORAIS_STD_DIR env var
@@ -1060,6 +1158,18 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "runtime_result": result_dict,
                 "source_file": str(args.path),
             }
+
+            # WS3-D D5 (addendum WS3-D-OUTPUT-01): additive declared-outputs
+            # carriage on the ENVELOPE — never inside the frozen
+            # ``runtime_result``. Structured values preserve their types;
+            # refused values are never disclosed (they cannot resolve).
+            envelope_outputs = _envelope_declared_outputs(
+                str(args.path), args.encoding, result_dict
+            )
+            if envelope_outputs is not None:
+                envelope_output["outputs"] = envelope_outputs["resolved"]
+                if envelope_outputs["failures"]:
+                    envelope_output["outputs_failures"] = envelope_outputs["failures"]
             
             # Print result
             output_format = getattr(args, 'output_format', 'json')

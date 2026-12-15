@@ -93,6 +93,8 @@ class ScenaMerger:
         merged_metadata = dict(parent.metadata.values) if parent and parent.metadata else {}
         merged_providers = dict(parent.providers.values) if parent and parent.providers else {}
         merged_memory = dict(parent.memory.values) if parent and parent.memory else {}
+        # WS3-D D5: declared scena outputs merge last-wins like memory slots.
+        merged_outputs = dict(parent.outputs) if parent else {}
         merged_safety = dict(parent.safety.values) if parent and parent.safety else {}
         merged_run = parent.run if parent and parent.run else None
 
@@ -179,6 +181,12 @@ class ScenaMerger:
                         override_map[f"memory.{k}"] = frag_id
                     merged_memory[k] = v
                     origins[f"memory.{k}"] = frag_id
+            if fragment.outputs:
+                for k, v in fragment.outputs.items():
+                    if k in merged_outputs:
+                        override_map[f"outputs.{k}"] = frag_id
+                    merged_outputs[k] = v
+                    origins[f"outputs.{k}"] = frag_id
             if fragment.safety:
                 for k, v in fragment.safety.values.items():
                     if k in merged_safety:
@@ -239,6 +247,7 @@ class ScenaMerger:
         merged_scena.providers = ProviderConfigIR(values=dict(merged_providers))
         merged_scena.memory = MemoryConfigIR(values=dict(merged_memory))
         merged_scena.safety = SafetyConfigIR(values=dict(merged_safety))
+        merged_scena.outputs = dict(merged_outputs)
         if merged_run:
             merged_scena.run = merged_run
 

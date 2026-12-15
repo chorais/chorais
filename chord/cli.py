@@ -84,13 +84,15 @@ def _build_parser() -> argparse.ArgumentParser:
             "Environment Variables:\n"
             "  CHORAIS_OUTPUT_FORMAT  Set default output format (text, json, yaml).\n"
             "                         A command's --output flag takes precedence.\n"
-            "                         Note: chord run and chord test do not consume\n"
-            "                         --output / CHORAIS_OUTPUT_FORMAT (run emits\n"
-            "                         canonical runtime JSON; test reports are fixed).\n"
-            "                         The global --envelope-version / --namespace /\n"
-            "                         --output-format flags are shared with the\n"
-            "                         chorais CLI; within chord commands they are\n"
-            "                         accepted but not consumed."
+            "                         Note: chord run consumes --output only for the\n"
+            "                         presentation of declared scena outputs (text\n"
+            "                         renders the OUTPUTS block; json/yaml render it\n"
+            "                         structured); runs without declared outputs emit\n"
+            "                         canonical runtime JSON. chord test reports are\n"
+            "                         fixed. The global --envelope-version /\n"
+            "                         --namespace / --output-format flags are shared\n"
+            "                         with the chorais CLI; within chord commands\n"
+            "                         they are accepted but not consumed."
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -124,8 +126,10 @@ def _build_parser() -> argparse.ArgumentParser:
         "--output",
         choices=["text", "json", "yaml"],
         help=(
-            "Reserved. Not consumed by chord run — run output is canonical "
-            "runtime JSON."
+            "Presentation of declared scena outputs (WS3-D). text renders a "
+            "human-readable OUTPUTS block; json/yaml render declared outputs "
+            "as a structured field on the run payload. Runs without declared "
+            "outputs emit canonical runtime JSON regardless."
         ),
     )
 
@@ -532,6 +536,11 @@ def main(argv: Sequence[str] | None = None) -> int:
                 encoding=args.encoding,
                 no_color=getattr(args, "no_color", False),
                 update_golden=False,
+                # WS3-D D5 (addendum WS3-D-OUTPUT-01): --output selects the
+                # presentation for declared scena outputs (text renders the
+                # OUTPUTS block; json/yaml structured). No declared outputs
+                # → canonical runtime JSON as before.
+                output_format=getattr(args, "output", None),
             )
         try:
             result = run_chord_file(args.path, encoding=args.encoding)

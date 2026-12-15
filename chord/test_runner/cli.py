@@ -62,6 +62,7 @@ def run_pipeline(
     update_golden: bool = False,
     generate_golden: bool = False,
     suppress_golden_warning: bool = False,
+    output_format: str | None = None,
 ) -> int:
     """Run the staged test-runner pipeline.
 
@@ -73,6 +74,9 @@ def run_pipeline(
         update_golden: Update golden output file instead of validating.
         generate_golden: Auto-create golden files when missing.
         suppress_golden_warning: Suppress warnings when golden files are missing.
+        output_format: Run-mode presentation format (text/json/yaml). Only
+            consumed for declared scena outputs (WS3-D addendum
+            WS3-D-OUTPUT-01); undeclared-output runs render as before.
 
     TODO: Add machine-readable stage telemetry output mode.
     """
@@ -175,7 +179,23 @@ def run_pipeline(
 
             reporter.success("pipeline completed")
         else:
-            reporter.report_run_result(canonical_runtime)
+            # WS3-D D5 (addendum WS3-D-OUTPUT-01): declared scena outputs are
+            # carried from the post-lowering canonical scena metadata into the
+            # run-mode presentation. Values originate only from the canonical
+            # resolved runtime result; exit logic below keeps consuming the
+            # unmodified canonical payload.
+            scena_outputs = None
+            # Tolerant read: the pipeline may present a scena-shaped object
+            # without canonical metadata carriage (e.g. stubbed adapters);
+            # absence of declared outputs then preserves the pre-D5 path.
+            canonical_metadata = getattr(canonical_scena, "metadata", None)
+            if canonical_metadata is not None:
+                scena_outputs = canonical_metadata.values.get("scena_outputs")
+            reporter.report_run_result(
+                canonical_runtime,
+                scena_outputs=scena_outputs,
+                output_format=output_format,
+            )
             # Run-evidence persistence (AL3-WP-3 Stream B): chord run now
             # terminates in persisted evidence, not stdout alone. Silent
             # side-channel file — the stdout determinism contract is locked;

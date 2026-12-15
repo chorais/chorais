@@ -1,0 +1,31 @@
+// FD-09 (WS3-D commission §16 / addendum WS3-D-OUTPUT-01 §11): exists on a
+// present memory value (ABS-06) — the exists filter returns true for a
+// present, authorised value through the WS3-C transformation chain. Missing
+// values yield false; governance refusal stays an explicit refusal (ABS-08)
+// and never masquerades as a boolean result.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FD09Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FD09MemoryExistsCheck@1.0 {
+  memory {
+    note: { scope: "session" }
+  }
+  stage Greet : tool {
+    tool greet(value: "${memory.session.note | exists}", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: FD09Suite@1.0
+  }
+}

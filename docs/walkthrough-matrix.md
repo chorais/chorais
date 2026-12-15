@@ -36,9 +36,11 @@
 | DOC-WT-002 | Parallel system checks with QUORUM | UNRECORDED (≤R4) | READY-FOR-GENERATION |
 | DOC-WT-003 | Passing tool outputs between stages | R4 | READY-FOR-GENERATION |
 | DOC-WT-004 | Collecting and selecting parallel results | R4 | READY-FOR-GENERATION |
-| DOC-WT-005 | Building a memory-backed workflow (FUTURE PLACEHOLDER) | NOT REALISED | EVIDENCE-PENDING |
+| DOC-WT-005 | Building a memory-backed workflow | R4 | READY-FOR-GENERATION |
 | DOC-WT-006 | Building a multi-persona assessment (FUTURE PLACEHOLDER) | NOT REALISED | EVIDENCE-PENDING |
 | DOC-WT-007 | Transforming resolved values across a composition | R4 | READY-FOR-GENERATION |
+| DOC-WT-008 | Publishing declared composition outputs | R4 | READY-FOR-GENERATION |
+| DOC-WT-009 | Building a memory persistence workflow | R4 | READY-FOR-GENERATION |
 
 ---
 
@@ -154,33 +156,33 @@
 - **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
 - **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-B-JOIN-RESULT-BINDING-REALISATION-01; acceptance AUTHORITY-CHORAIS-MVP-ER-01-WS3-B-ACCEPTANCE-DISPOSITION-01 (D-2 C-8b CLOSED; D-3 R4 RUNTIME-REALISED).
 
-### DOC-WT-005 — Building a memory-backed workflow (FUTURE PLACEHOLDER)
+### DOC-WT-005 — Building a memory-backed workflow
 - **ID:** DOC-WT-005
-- **Title:** Building a memory-backed workflow (placeholder)
+- **Title:** Building a memory-backed workflow
 - **Type:** Walkthrough
-- **Scenario:** UNRECORDED — WS3-D memory (execution memory, durable persistence) is NOT OPENED; no capability has been designed or realised.
-- **Audience:** UNRECORDED.
-- **Learning objective:** UNRECORDED.
-- **Capabilities:** WS3-D memory (execution memory, durable persistence) — NOT OPENED. Note: `memory.` root vocabulary was established in WS3-A but its consumption is deferred to WS3-D.
-- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D (not opened).
-- **Realisation:** NOT REALISED (deferred). May not be presented as an end-user walkthrough until R5.
-- **Dependencies:** None yet — workstream not opened.
-- **Required examples:** UNRECORDED (to be designated when WS3-D capabilities are accepted).
-- **Fixture references:** NONE (unrealised). (`tests/fixtures/scena/memory.chord` exists in the fixture corpus but predates WS3-D realisation and must not be cited as capability evidence.)
-- **Runtime evidence:** NONE (unrealised).
-- **Ordered implementation stages:** UNRECORDED.
-- **Intermediate verification points:** UNRECORDED.
-- **Initial state:** UNRECORDED.
-- **Desired final state:** UNRECORDED.
-- **Final execution evidence:** NONE (unrealised).
-- **Troubleshooting scenarios:** UNRECORDED.
-- **Suggested extensions:** UNRECORDED.
-- **Expected outcome:** UNRECORDED.
-- **Negative cases:** UNRECORDED.
-- **Generation status:** EVIDENCE-PENDING.
+- **Scenario:** Build a composition that writes a value into an authored `memory{}` block, retrieves it in an independent execution through a `memory.` reference, transforms it, and passes it to a consuming tool.
+- **Audience:** Developers comfortable with stages and outputs who want durable stateful compositions.
+- **Learning objective:** Understand WS3-D memory end-to-end: authored slot-keyed `memory{}` normalising to scope-keyed governance, `memory.<scope>.<key>` reference resolution through the WS3-A resolver, opt-in SQLite persistence, transformation on retrieved values, and absence/refusal semantics (`default`/`exists`).
+- **Capabilities:** Authored `memory{}` block (WS3-D D1); `memory.` root resolution (D2); cross-execution persistence (D3); `default`/`exists` absence semantics (D4); WS3-C transformation chains; governance before consumption (D-4).
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D.
+- **Realisation:** R4 RUNTIME-REALISED (labelled content; not end-user R5).
+- **Dependencies:** DOC-WT-003, DOC-EX-041–045.
+- **Required examples:** DOC-EX-041 (write/pairing), DOC-EX-042 (cross-execution retrieval), DOC-EX-043 (missing), DOC-EX-044 (`default`), DOC-EX-045 (`exists`).
+- **Fixture references:** `tests/fixtures/runtime/ws3d/fd06_memory_write_output_pairing.chord`, `fd07_memory_read_transformed.chord`, `fd08_memory_default_missing.chord`, `fd09_memory_exists_check.chord`. (`tests/fixtures/scena/memory.chord` still predates WS3-D realisation and must not be cited as capability evidence.)
+- **Runtime evidence:** `tests/unit/test_ws3d_memory_absence_realisation.py` (ABS-01..12, MEM subset); `tests/unit/test_sqlite_scope_backend_d3.py` (23 passed, cross-execution MEM-03/MEM-12); `tests/unit/test_ws3d_fixture_corpus_fd.py` FD-AC-01..09; `chord-sanity-all` 138/138.
+- **Ordered implementation stages:** 1) author the `memory{}` block with a declared output (slot-pairing); 2) execute and observe the write; 3) start an independent execution with the SQLite backend; 4) resolve `memory.session.<key> | upper` into a tool argument; 5) verify subprocess consumption and provenance; 6) introduce a missing key and observe the loud failure; 7) add `default` and re-run.
+- **Intermediate verification points:** governance scope allowlist contains scope names; resolved metadata carries `root="memory"`; absence fails with `binding.interpolation.absent_value`.
+- **Initial state:** a working staged composition with one tool stage (per DOC-WT-003).
+- **Desired final state:** value persisted in execution one, retrieved and consumed in independent execution two.
+- **Final execution evidence:** fd06–fd09 green in sanity and runtime tests; D3 cross-execution subprocess evidence.
+- **Troubleshooting scenarios:** `binding.interpolation.absent_value` (missing); `runtime.policy.memory_scope_disallowed` (scope misconfiguration); fail-closed backend selection errors (`sqlite` without db path).
+- **Suggested extensions:** declared-output publication of a retrieved memory value (DOC-WT-008, DOC-EX-046); join-selected memory publishing.
+- **Expected outcome:** Durable, governed, typed memory round-trip across independent executions.
+- **Negative cases:** MEM-06/MEM-09 (unauthorised write, read refusal); ABS-05/ABS-08 (refusal not converted to default/false); MEM-13 (no unintended writes on retrieval).
+- **Generation status:** READY-FOR-GENERATION.
 - **Destination:** `docs/examples/walkthroughs/chord-walkthrough-memory-backed-workflow.md`
 - **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
-- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-ECOS-J-DOCUMENTATION-FUTURE-CONCERN-01 — ADDENDUM DOC-MATRIX-01 §9.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01 (§6–§8, §11–§12).
 
 ### DOC-WT-006 — Building a multi-persona assessment (FUTURE PLACEHOLDER)
 - **ID:** DOC-WT-006
@@ -242,6 +244,64 @@
 
 ---
 
+### DOC-WT-008 — Publishing declared composition outputs
+- **ID:** DOC-WT-008
+- **Title:** Publishing declared composition outputs
+- **Type:** Walkthrough
+- **Scenario:** Build a composition that publishes a deliberately selected result set — starting from a literal, then an `inputs.` value, a `stages.` result, a QUORUM-selected `joins.` population, and a transformed value — and observe each through the canonical runtime and the CLI OUTPUTS block.
+- **Audience:** Developers who want compositions to return explicit, scriptable results.
+- **Learning objective:** Understand declarative composition-level output (Option B) incrementally: output bindings ride the existing terminal-stage contract (no second resolver); resolution, transformation, publication and presentation stay separate; output does not persist and persistence does not publish (D-2/D-3); the CLI OUTPUTS block is always visible and refusal-safe.
+- **Capabilities:** Scena-level `output`/`outputs` declarations; WS3-A/B/C binding stack in outputs; canonical composition output; CLI presentation (`chord run --output`, `chorais run` JSON); OUT-BLOCK visibility rules.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D (D5).
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-WT-003, DOC-EX-041, DOC-EX-046–048.
+- **Required examples:** DOC-EX-046 (literal/multiple/structured), DOC-EX-047 (transformed/join-selected), DOC-EX-048 (CLI OUTPUTS block).
+- **Fixture references:** `tests/fixtures/runtime/ws3d/fd01_scena_output_literal.chord` through `fd05_scena_output_transformed.chord` (fd04/fd05 for join-selected and transformed outputs).
+- **Runtime evidence:** `tests/unit/test_ws3d_scena_output_realisation.py` OUT-B01..B18 + OB-01..OB-20 gates; `tests/unit/test_ws3d_fixture_corpus_fd.py` FD-AC-01..09; `chord-sanity-all` 138/138.
+- **Ordered implementation stages:** 1) declare a literal output and execute; 2) publish an `inputs.*` value; 3) publish a `stages.*` result; 4) publish QUORUM-selected `joins.*` results; 5) publish a transformed value; 6) observe the OUTPUTS block in text and JSON modes; 7) break a reference and observe the explicit failure presentation.
+- **Intermediate verification points:** names preserve authored order; structured values keep type/structure; no memory write side effect (OUT-14); no-declared-outputs execution is byte-identical to pre-D5 behaviour (OUT-B03).
+- **Initial state:** a working composition with stages and a parallel join (per DOC-WT-003/004).
+- **Desired final state:** the composition returns a deliberately selected, typed, ordered result set through the canonical runtime and CLI.
+- **Final execution evidence:** fd01–fd05 green; OB/OUT-B gates passing; SP-OB probes recorded.
+- **Troubleshooting scenarios:** missing output reference (OUT-08/OUT-B10); refused output shown as attributable refusal without disclosure (OUT-BLOCK-6); failed output never shown as successful (OUT-BLOCK-5).
+- **Suggested extensions:** publish a retrieved memory value (DOC-WT-009); structured JSON automation consumers.
+- **Expected outcome:** Declared outputs resolved, authorised and returned through the canonical runtime; observable via CLI and programmatic modes.
+- **Negative cases:** fd10 missing-output-reference runtime negative; OUT-B10/OUT-B11 executable coverage.
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/walkthroughs/chord-walkthrough-publishing-declared-outputs.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-OUTPUT-ARCHITECTURE-DETERMINATION-01 (§2–§7); ADDENDUM WS3-D-OUTPUT-01; AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01 (§9–§10, §13).
+
+### DOC-WT-009 — Building a memory persistence workflow
+- **ID:** DOC-WT-009
+- **Title:** Building a memory persistence workflow
+- **Type:** Walkthrough
+- **Scenario:** Build and exercise a complete persistence workflow: write via declared-output slot-pairing, retrieve across independent executions, handle missing values with `default`/`exists`, and publish the retrieved value as a declared composition output — then refuse, fail and recover deliberately.
+- **Audience:** Developers building stateful, resilient, governed applications.
+- **Learning objective:** Combine all WS3-D capabilities (memory, persistence, absence semantics, composition output, CLI presentation) into one coherent workflow while preserving governance, provenance and replay evidence at every step.
+- **Capabilities:** All WS3-D D1–D5 capabilities; MVP-GOV1-01 binding governance; absence semantics; CLI OUTPUTS block.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D.
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-WT-003, DOC-EX-041–049, DOC-WT-008.
+- **Required examples:** DOC-EX-041–049 (the full WS3-D family).
+- **Fixture references:** `tests/fixtures/runtime/ws3d/fd06..fd10` (memory, persistence, absence, output, missing-reference); `tests/fixtures/runtime/ws3d/fd01..fd05` (output basics via DOC-WT-008).
+- **Runtime evidence:** `tests/unit/test_ws3d_memory_absence_realisation.py` ABS-01..12 + MEM subset; `tests/unit/test_sqlite_scope_backend_d3.py`; `tests/unit/test_ws3d_scena_output_realisation.py` OUT-B/OB gates; `tests/unit/test_ws3d_fixture_corpus_fd.py` FD-AC-01..09; `chord-sanity-all` 138/138.
+- **Ordered implementation stages:** 1) author memory block + declared output (write); 2) run execution one; 3) run independent execution two with the SQLite backend and retrieve with a filter; 4) apply `default` on a missing key; 5) apply `exists` for presence branching; 6) publish the retrieved value as composition output; 7) observe the CLI OUTPUTS block; 8) attempt a restricted retrieval and observe refusal end-to-end.
+- **Intermediate verification points:** value identity and provenance across executions; refusal preserved at transformation and output; no unintended writes during retrieval (MEM-13).
+- **Initial state:** a working composition with tool stages and declared outputs (per DOC-WT-008).
+- **Desired final state:** a durable, governed, typed workflow that persists, retrieves, defaults and publishes correctly, with loud failure on every prohibited or missing path.
+- **Final execution evidence:** fd06–fd10 green; MEM/ABS/OUT matrices passing.
+- **Troubleshooting scenarios:** absent_value (missing); memory_scope_disallowed (scope misconfiguration); fail-closed backend errors; refusal-not-default (RC-WS3C-1 safety rule).
+- **Suggested extensions:** join-selected publication of retrieved values; multi-scope memory layouts; structured JSON automation consumers.
+- **Expected outcome:** Complete governed persistence workflow demonstrated end-to-end.
+- **Negative cases:** fd10; MEM-06/09; ABS-05/08/09; OB-13/14.
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/walkthroughs/chord-walkthrough-memory-persistence-workflow.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01 (§11–§14, §18).
+
+---
+
 ## Cross-references (addendum §11, DM-AC-10)
 
 | Walkthrough | Depends on / relates to |
@@ -251,8 +311,10 @@
 | DOC-WT-003 | requires DOC-WT-001, DOC-EX-002/008/010/011; extended by DOC-WT-004 |
 | DOC-WT-004 | requires DOC-WT-002, DOC-WT-003, DOC-EX-020/021/027–032 |
 | DOC-WT-007 | requires DOC-WT-003, DOC-WT-004, DOC-EX-035–040 |
-| DOC-WT-005, DOC-WT-006 | EVIDENCE-PENDING placeholders; no realised cross-references yet |
-| Tutorials consuming walkthroughs | TUT-001 (WT-001, WT-002), TUT-002 (WT-001), TUT-003 (WT-002, WT-004), TUT-004 (WT-004) — see `docs/tutorials-matrix.md` |
+| DOC-WT-008 | requires DOC-WT-003, DOC-EX-041, DOC-EX-046–048 |
+| DOC-WT-009 | requires DOC-WT-003, DOC-EX-041–049, DOC-WT-008 |
+| DOC-WT-006 | EVIDENCE-PENDING placeholder (WS-5); no realised cross-references yet |
+| Tutorials consuming walkthroughs | TUT-001 (WT-001, WT-002), TUT-002 (WT-001), TUT-003 (WT-002, WT-004), TUT-004 (WT-004), TUT-006 (WT-005, WT-009), TUT-011 (WT-008, WT-009) — see `docs/tutorials-matrix.md` |
 
 ---
 
@@ -260,14 +322,14 @@
 
 | Generation status | Count |
 |---|---|
-| READY-FOR-GENERATION | 5 |
-| EVIDENCE-PENDING | 2 |
+| READY-FOR-GENERATION | 7 |
+| EVIDENCE-PENDING | 1 |
 | DESIGNATED | 0 |
 | GENERATED | 0 |
 | VALIDATED | 0 |
 | PUBLISHED | 0 |
-| **Total designators** | **7** |
+| **Total designators** | **9** |
 
-Corpus status at record date: `chord-sanity-all` 124/124 (2026-12-14, WS3-C gate); full unit suite 10,398 passed / 12 skipped / 0 failed (WS3-C gate).
+Corpus status at record date: `chord-sanity-all` 138/138 (2026-12-15, WS3-D gate; 124 + 14 WS3-D fd fixtures); full unit suite 10,499 passed / 12 skipped / 0 failed (WS3-D gate).
 
 End of walkthrough-matrix.

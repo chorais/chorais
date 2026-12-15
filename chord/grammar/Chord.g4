@@ -1,7 +1,7 @@
 /**
  * Chord ANTLR Grammar
  * Generated from spec/chord.ebnf
- * spec_sha256: fd30150ab5439374516c724cd5764e80ee6ca96b6c4274e8ada20b1ca00c5147
+ * spec_sha256: dfbcfd7358b8f08cb6a79ff49e27e6bca380dde3893c458e9706bfa833bd006f
  */
 
 grammar Chord;
@@ -444,6 +444,7 @@ scenaSection
     | scenaMetadataBlock
     | scenaGovernanceBlock
     | scenaCompatibilityBlock
+    | scenaOutputsField
     ;
 
 scenaStageDecl
@@ -656,6 +657,10 @@ scenaGovernanceBlock
 
 scenaCompatibilityBlock
     : COMPATIBILITY (COLON)? mapValue
+    ;
+
+scenaOutputsField
+    : (OUTPUT | OUTPUTS) (COLON)? mapValue
     ;
 
 // ---------- Expansions ----------

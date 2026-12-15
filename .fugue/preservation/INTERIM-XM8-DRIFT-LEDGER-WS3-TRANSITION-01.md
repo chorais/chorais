@@ -213,6 +213,7 @@ WS3-A planned unpinned modifications (rows to be populated with resulting digest
 | `tests/golden/errors/scena_validation_error.chord` | `ac96e0bf3b6151a093c3c9ed5deb4616a5fdf68692c5439935f15d61a6591127` | This disposition §3 C3 | New fixture, byte-identical to the historically verified reserved-name fixture (`git show 187dcde0:tests/golden/errors/validation_error.chord`); unmarked → sanity-positive. NOT in manifest — membership 397→398 required at consolidation |
 | `tests/mvp/test_xm7_full_system_validation.py` | `01f0c909528486869117cdbf7d886b999dc15ec7d4048fd877e35bd94decee91` | This disposition §3 C4 | Dark-pipeline cases repointed: `("scena_validation_error.chord", ChordScenaValidationError)` + `("validation_error.chord", ChordIRError)` |
 | `tests/test_golden_errors.py` | `5c07dc27aa26f4647639a6df9000ea71a9c5d260d67b2768a1de30487c98611d` | Golden-test alignment (D3-analysis correction) | `test_validation_error_matches_golden` `assertRaises` corrected `ChordScenaValidationError` → `ChordIRError`. **D3's C5 claim that the companion JSON drove this assertion was WRONG** — the assertion is code-level; the edit was necessary and is disclosed in the transition-readiness report |
+| `chord/test_runner/cli.py` | `e7578527a8de6b0491871cb9faa99090ed68a13582b88302ab3d3232f9beadbf` | WS3-D D5 (commission §9; addendum WS3-D-OUTPUT-01) | D5 scena-outputs injection made tolerant of pipeline-presented scena-shaped stubs lacking `.metadata` (`getattr(canonical_scena, "metadata", None)` read; AL3WP3 stubs `build_scena` → dict). No behavioural change on canonical scena objects. EDITED 2026-12-15; unpinned — verified no lockdown impact |
 
 ## Validation posture at ledger establishment (2026-12-14)
 
@@ -584,3 +585,123 @@ modifications, C-7a correction, D-REQ-1 fixture changes, C1–C2 companion corre
 addition, the three authorised fingerprint values, WS-3 modifications to protected surfaces, and any
 additional independently authorised changes — every population retaining its original attribution —
 returned for a separate Authority re-freeze act. No automatic re-freeze authority.
+
+### Gate record WS3-D-G3 — D5 declarative composition output (pre-implementation baseline, 2026-12-14)
+
+Pre-implementation pinned-path drift attribution (discovered by lockdown run immediately before
+this gate's modifications; lockdown 16 failed / 2 passed / 387 subtests, manifest unchanged):
+
+- `chord/ir/types.py` — manifest-pinned `e6180c0795c11451…` → current `1bf012689caee1b6…`.
+  Attribution: authorised D5 Option B parser-carriage scope (Output determination §2: "Carry
+  declarations through existing IR structures wherever possible") — additive `ScenaIR.outputs`
+  field (WS3-D D5 comment recorded in source). No behavioural code paths touched; dataclass
+  field addition only.
+- `chord/parser/generated/ChordVisitor.py` — manifest-pinned `87f3a29ef08d1cd7…` → current
+  `d75fff33c7a6294f…`. Attribution: same authorised D5 Option B carriage — +5 generated visitor
+  methods for the ratified Scena-level `output`/`outputs` grammar production (spec/chord.ebnf +
+  inline grammar_text amended first; canonical rebuild script executed; ChordLexer digest
+  unchanged `cfc9c0c6…`).
+- Both paths are NEW drift members beyond the accepted WS3-C 14-path set and are individually
+  attributed here; neither is unexplained. They join the interim ledger subject to the deferred
+  consolidated re-freeze like all other WS3 rows.
+
+Pre-edit digests of pinned files to be modified in the D5 implementation phase (recorded BEFORE
+any edit; full SHA-256):
+
+- `chord/bootstrap/chord_to_scena.py` — `1e7863b68d3142766ea564ef0dfef31ea923ed3054599de43f5db646b528c502`
+  Planned scope: strictly additive wiring only — import of
+  `chord.bootstrap.scena_output_lowering.lower_scena_outputs` (new unpinned module) and a single
+  call after `lower_assembly_stages`. No-outputs sources return unchanged (golden byte-identity
+  preserved).
+- `chord/cli.py` — `f55215eca71061011a301e91303ac1bfccb92d0178ac3fb4e0c95e5b05152725`
+  Planned scope: bounded CLI presentation (addendum WS3-D-OUTPUT-01 §12) — `chord run --output`
+  help text update (reserved → consumed: text renders the OUTPUTS block; json/yaml structured).
+  Presentation consumption itself lives in unpinned `chord/test_runner/*`.
+- `chorais/runtime/stage_executor.py` — `3de5e8c6eabfd47e1b2f134aed2c8eb220495d3ce60a2a8581f45a80869adced`
+  Planned scope: additive `authored_value` binding source in `_resolve_binding` delegating to the
+  unchanged `_ws3a_resolve_authored_value` WS3-A/WS3-C contract; refusal/absence surfaces as
+  `__binding_error__` (never a successful default). Resulting digest recorded at gate close.
+- `chorais/scena/ast.py` — `b449366fd5d68d62d8673a15d20723997631309f9bc140216943a0044cf71b97`
+  (= ledger Row 14 WS3-C resulting digest; file untouched since the WS3-C gate)
+  Planned scope: WS3-D D5 memory-pairing root-cause fix — the EBC-1A staged-scena `memory{}`
+  block merge (ast.py §EBC-1A Area 1b) normalises the authored slot-keyed block into the
+  canonical SCOPE-KEYED `memory_scopes` shape ratified by assembly lowering
+  (`assembly_lowering.py::_memory_scopes_metadata`). Without this, the runtime governance
+  scope allowlist (`run_chord.py` memory_scope_permissions = registry keys) contains slot
+  names instead of scope names and every authored memory write is refused
+  (`runtime.policy.memory_scope_disallowed`). Precedence preserved (metadata{}-embedded fills
+  the rest; authored block wins per scope key); unknown authored slot keys carried losslessly;
+  no grammar/AST/IR schema change; render/merge-only. Resulting digest recorded at gate close.
+
+### Gate record WS3-D-G3 — D5 declarative composition output (close-out, 2026-12-15)
+
+Executed per the §6.3 checklist after the complete D5 implementation phase
+(staged-scena output lowering, runtime `authored_value` binding source, EBC-1A
+memory-scopes normalisation, CLI OUTPUTS presentation, fd01–fd14 fixture corpus,
+FD conformance suite, parser-pin baseline move). All digests recomputed live via
+`shasum -a 256` at close-out:
+
+1. Resulting digests of pinned files modified in the D5 implementation phase
+   (pre-edit values from the G3 pre-implementation record above):
+
+   | File | Pre-edit digest | Resulting digest | Ledger row |
+   |---|---|---|---|
+   | `chord/bootstrap/chord_to_scena.py` | `1e7863b68d3142766ea564ef0dfef31ea923ed3054599de43f5db646b528c502` | `fc3ec6161f01315416185788814946f84bb7c95598e781dc6568578f3176e9e1` | New row (WS3-D D5) — additive `lower_scena_outputs` wiring only |
+   | `chord/cli.py` | `f55215eca71061011a301e91303ac1bfccb92d0178ac3fb4e0c95e5b05152725` | `7398fc7c5ca461732a8d2042a1d1460c4469e6bd18cc258913867c9e6cb03e62` | New row (WS3-D D5) — bounded CLI presentation (`--output` help reserved → consumed) |
+   | `chorais/runtime/stage_executor.py` | `3de5e8c6eabfd47e1b2f134aed2c8eb220495d3ce60a2a8581f45a80869adced` (G1 resulting) | `86f6dd2a61ad63df51146f7fad37031fb2a157798ea3a3e062a62f979e025594` | Row 10 ext (WS3-D D5 `authored_value` source) |
+   | `chorais/scena/ast.py` | `b449366fd5d68d62d8673a15d20723997631309f9bc140216943a0044cf71b97` (Row 14 WS3-C resulting) | `3363393ab7cf421f7e437513acaabb4132d0dfd94bf093348d99b3e4a46f104b` | Row 14 ext (WS3-D D5 EBC-1A memory-scopes normalisation) |
+
+2. The two NEW drift members attributed in the G3 pre-implementation record are
+   UNCHANGED at close-out (no further modification during the implementation phase):
+   `chord/ir/types.py` = `1bf012689caee1b6d512c99f016376f7469e3fbc376faed38e6d5569163c81a9`,
+   `chord/parser/generated/ChordVisitor.py` = `d75fff33c7a6294f0f9a8e63da1e38f3fcbe63bcf3da5f3e127d721d9174d7dc`.
+
+3. Parser regeneration close-out (§5 controls): `chord/parser/generated/ChordParser.py`
+   current digest `dbaaa60f3ec61bcce4f8f73f903dd7206a78b15d084cbf8300e8adfb82513419`
+   (Row 4 baseline superseded for the WS3-D era; manifest pin remains the frozen
+   `6345a102…` value pending consolidated re-freeze). `chord/parser/generated/ChordLexer.py`
+   digest unchanged `cfc9c0c6…` as planned (no new lexer tokens). Companion unpinned
+   regenerations: `spec/chord.ebnf` `dfbcfd7358b8f08cb6a79ff49e27e6bca380dde3893c458e9706bfa833bd006f`,
+   `chord/grammar/Chord.g4` `bdd3f55794ba7a32f5930f6e351f4d0b01485b21bd8d7dc2e61f791d2454789f`,
+   `ast_model_v2.json` `efcd4ed4a62e3888ee93caada719cce4e47014f1647f5054540d2e091abd9d2a`,
+   `ast_model_v2.py` `5494e67acda2f1e3f2b24c73ade671a4f2bb6fb1e38a90a456e4264a70f75335`.
+   The three test-suite parser pins (fa/fb/fc `*_ac_08`) and the new FD-AC-09 pin were
+   updated to the `dbaaa60f…` baseline with WS3-D-OUTPUT-ARCHITECTURE-DETERMINATION-01 §5
+   attribution comments; FD-AC-09 now owns the live pin.
+
+4. XM8 lockdown at gate (`pytest tests/mvp/test_xm8_lockdown.py -q`): **18 failed / 3
+   passed / 385 subtests**. Exact path-and-digest reconciliation of all 18 discrepancies:
+   the accepted WS3-C 14-path set (runtime_loop, ir/builder, parser/ast, generated/ChordParser,
+   golden_artifact_fingerprints, 4 golden-error files, stage_executor, runtime_classes,
+   run_chord, context_builder, scena/ast) PLUS the 4 D5-attributed paths (ir/types.py,
+   generated/ChordVisitor.py, bootstrap/chord_to_scena.py, chord/cli.py). Every failure
+   reconciles one-to-one to a ledger-attributed surface; **zero unexplained drift**.
+
+5. Manifest digest verified unchanged: `c29c6aebd0158d61f069e45f0f0faae811dee7a0e6a959158dad7ab7587894ad`.
+   No manifest modification performed.
+
+6. Unpinned D5 surfaces (no lockdown impact, recorded for traceability):
+   - `chord/bootstrap/scena_output_lowering.py` — NEW:
+     `bbb434d09b712416b2e52cda5da299fcf489b224b0629958eb344c12bd171ada`.
+   - `chord/test_runner/cli.py` — EDITED: D5 scena-outputs injection made tolerant of
+     scena-shaped stubs lacking `.metadata` (`getattr(..., None)` read; AL3WP3 pipeline
+     stubs `build_scena` → dict). Unpinned surface; recorded here and in the
+     "Changed but unpinned surfaces" section. Digest:
+     `e7578527a8de6b0491871cb9faa99090ed68a13582b88302ab3d3232f9beadbf`.
+   - `chorais/cli/main.py` — EDITED (ADDENDUM WS3-D-OUTPUT-01): digest
+     `d85f8f43f28cef67e4e7687ca75c4716d861a4dc9153c561acdbe1d5937fc434`
+     (pre-edit `c060900c885d4f5c…`).
+   - `chord/lowering/scena_merge.py` — EDITED: digest
+     `ace1943bcae53ec33a466362670fdf2d77e9a0429a97dd6e19573c89edebd112`
+     (pre-edit `fbc001538efdfb3e…`).
+   - Additive test/fixture corpus: `tests/unit/test_ws3d_scena_output_realisation.py`,
+     `tests/unit/test_ws3d_fixture_corpus_fd.py` (6 passed / 21 subtests),
+     `tests/fixtures/runtime/ws3d/fd01..fd14.chord` (all unpinned).
+
+7. Regression/sanity posture at gate: full unit regression `pytest tests/unit -q` →
+   **10,499 passed, 12 skipped, 0 failed**; `scripts/chord-sanity-all` → **138/138**
+   (124 + 14 new fd fixtures).
+
+8. Unexplained drift: **NONE**. Consolidated post-WS-3 re-freeze remains deferred.
+   Current drift population: **18 authorised pinned surfaces** (Rows 1–14 + the 4
+   D5-attributed members) + unpinned WS3-A/B/C/D surfaces recorded above.

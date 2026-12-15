@@ -750,6 +750,7 @@ class IRBuilder:
         identity: dict[str, ValueIR] = {}
         governance: dict[str, ValueIR] = {}
         compatibility: dict[str, ValueIR] = {}
+        outputs: dict[str, ValueIR] = {}
 
         body = ast_scena.get("body") or []
         if not isinstance(body, list):
@@ -870,6 +871,9 @@ class IRBuilder:
                 elif key == "compatibility":
                     if isinstance(value, dict):
                         compatibility = self.map_fields(value)
+                elif key == "outputs":
+                    if isinstance(value, dict):
+                        outputs = self.map_fields(value)
 
         if stages and entry_stage is None:
             entry_stage = next(iter(stages))
@@ -893,6 +897,7 @@ class IRBuilder:
             identity=identity,
             governance=governance,
             compatibility=compatibility,
+            outputs=outputs,
         )
 
         extends = None
@@ -926,6 +931,7 @@ class IRBuilder:
             identity=identity,
             governance=governance,
             compatibility=compatibility,
+            outputs=outputs,
             implicit_entry=implicit_entry,
             block_presence=block_presence,
             stage_order=stage_order,
@@ -949,6 +955,7 @@ class IRBuilder:
         identity: dict[str, ValueIR],
         governance: dict[str, ValueIR],
         compatibility: dict[str, ValueIR],
+        outputs: dict[str, ValueIR],
     ) -> dict[str, str]:
         """
         Determine presence status for each scena block.
@@ -1004,11 +1011,14 @@ class IRBuilder:
         if compatibility:
             block_presence["compatibility"] = "explicit"
         
+        if outputs:
+            block_presence["outputs"] = "explicit"
+        
         # Mark any missing blocks as "implicit" (using defaults)
         all_block_names = {
             "resources", "providers", "memory", "safety", "ingress",
             "allow", "deny", "registry", "run", "uses", "metadata",
-            "identity", "governance", "compatibility"
+            "identity", "governance", "compatibility", "outputs"
         }
         
         for block_name in all_block_names:

@@ -1,0 +1,31 @@
+// FD-07 (WS3-D commission §16 / addendum WS3-D-OUTPUT-01 §11): governed
+// memory read with transformation — a Chord-authored memory. reference
+// retrieves the stored session value through the WS3-D2 contract, passes
+// governance, and is transformed by the existing WS3-C chain before
+// reaching the consuming tool (MEM-10, MEM-11, SP-D3).
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FD07Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FD07MemoryReadTransformed@1.0 {
+  memory {
+    note: { scope: "session" }
+  }
+  stage Greet : tool {
+    tool greet(value: "${memory.session.note | upper}", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: FD07Suite@1.0
+  }
+}

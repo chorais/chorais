@@ -1522,6 +1522,23 @@ class DefaultStageExecutor:
             return self._memory_write(binding, context=context, state=state, stage_id=stage_id, events=events)
         if source == "memory_delete":
             return self._memory_delete(binding, context=context, state=state, stage_id=stage_id, events=events)
+        if source == "authored_value":
+            # WS3-D D5 (Option B): scena-declared composition outputs carry
+            # authored marker text (`${...}` / `{{...}}`, optionally with WS3-C
+            # filter chains). Resolution flows through the unchanged WS3-A
+            # marker contract; governance refusals and absence surface as
+            # binding errors — never as successful default values.
+            resolved, error = self._ws3a_resolve_authored_value(
+                binding.get("marker"),
+                context=context,
+                state=state,
+                stage_id=stage_id,
+                invocation_index=0,
+                events=events,
+            )
+            if error is not None:
+                return {"__binding_error__": error}
+            return resolved
         # WS3-A loudness (C-8a / AD-2): an authored binding declaring an
         # unknown source is a resolution failure, never silent verbatim
         # carriage of the binding spec into tool arguments.

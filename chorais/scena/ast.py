@@ -96,6 +96,34 @@ def _render_interpolation_part(part: Any) -> str:
     return rendered + "}"
 
 
+def _memory_scopes_from_authored_block(memory_values: dict[str, Any]) -> dict[str, Any]:
+    """Normalise an authored top-level ``memory{}`` block into the canonical
+    scope-keyed ``memory_scopes`` shape the runtime context builder consumes
+    (mirrors ``chord/bootstrap/assembly_lowering.py::_memory_scopes_metadata``).
+
+    Slot defaults mirror assembly lowering: ``scope="session"``,
+    ``writable=True``. Authored slot keys beyond scope/writable are carried
+    through losslessly (superset of the assembly shape) — never silently
+    discarded. Slot names are visited in sorted order for determinism.
+    """
+    scopes: dict[str, Any] = {}
+    for slot_name in sorted(memory_values.keys()):
+        slot = memory_values[slot_name] if isinstance(memory_values[slot_name], dict) else {}
+        scope = "session"
+        writable = True
+        extra: dict[str, Any] = {}
+        for key, value in slot.items():
+            if key == "scope":
+                scope = str(value) if value is not None else scope
+            elif key == "writable":
+                writable = bool(value)
+            else:
+                extra[key] = value
+        scopes.setdefault(scope, {"slots": {}})
+        scopes[scope]["slots"][slot_name] = {"writable": writable, **extra}
+    return scopes
+
+
 def _to_python_value(value: Any) -> Any:
     # EBC-1A (WS-1, D6 Area 2a): unresolved interpolation/heredoc IR must not
     # leak raw dataclass objects into stage config (the audit's raw-IR-object
@@ -659,13 +687,25 @@ class ScenaAST:
             )
             metadata_values["providers"] = merged_providers
         if stage_rows and effective_ir.memory.values:
+            # WS3-D (D5, memory pairing): the runtime context builder consumes
+            # "memory_scopes" SCOPE-KEYED (context_builder.py §8; governance
+            # allowlist = registry keys = scope names). The canonical shape is
+            # ratified by assembly lowering for stage-less scenas
+            # (assembly_lowering.py::_memory_scopes_metadata); staged scenas
+            # must normalise the authored slot-keyed block into the same shape
+            # or the scope allowlist would contain slot names and every
+            # authored memory write would be refused as scope-disallowed.
+            # Precedence (recorded): metadata{}-embedded values fill the rest;
+            # the authored top-level block wins per SCOPE key (per-key
+            # precedence preserved at scope granularity). Authored slot keys
+            # beyond scope/writable are carried through losslessly (superset
+            # of the assembly shape); no silent discard.
+            plain_memory = {
+                key: _to_python_value(value)
+                for key, value in effective_ir.memory.values.items()
+            }
             merged_memory = dict(metadata_values.get("memory_scopes") or {})
-            merged_memory.update(
-                {
-                    key: _to_python_value(value)
-                    for key, value in effective_ir.memory.values.items()
-                }
-            )
+            merged_memory.update(_memory_scopes_from_authored_block(plain_memory))
             metadata_values["memory_scopes"] = merged_memory
 
         # EBC-1A (WS-1, D6 Area 1d): the authored top-level entry stage is

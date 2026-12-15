@@ -968,6 +968,10 @@ class ScenaIR:
     identity: dict[str, ValueIR] = field(default_factory=dict)
     governance: dict[str, ValueIR] = field(default_factory=dict)
     compatibility: dict[str, ValueIR] = field(default_factory=dict)
+    # WS3-D D5 (Option B): scena-level declared composition outputs, mirroring
+    # AssemblyIR.outputs. Resolved/lowered into staged-scena output_bindings by the
+    # run bootstrap; output declaration never implies memory persistence.
+    outputs: dict[str, ValueIR] = field(default_factory=dict)
     # Metadata for raising (G.2.5):
     implicit_entry: bool = False  # Entry stage was inferred (not explicit)
     

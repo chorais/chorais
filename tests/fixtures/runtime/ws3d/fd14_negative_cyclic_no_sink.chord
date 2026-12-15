@@ -1,0 +1,32 @@
+// FD-14 (WS3-D commission §16 / addendum WS3-D-OUTPUT-01 §11): IR-NEGATIVE —
+// a cyclic stage graph has no sink stage for the synthesized outputs
+// terminal stage to extend; lowering fails loudly instead of silently
+// attaching the outputs stage to a mid-graph node (enforced by the fixture
+// corpus unit test at the chord_to_scena layer).
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FD14Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FD14NegativeCyclicNoSink@1.0 {
+  stage A {
+    goto B
+  }
+  stage B {
+    goto A
+  }
+  outputs {
+    x: "v"
+  }
+  run {
+    chorus: FD14Suite@1.0
+  }
+}

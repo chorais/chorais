@@ -1,0 +1,28 @@
+// FD-12 (WS3-D commission §16 / addendum WS3-D-OUTPUT-01 §11): IR-NEGATIVE —
+// an authored stage named ScenaOutputs collides with the synthesized
+// terminal stage id used by Scena-level output lowering. Lowering refuses
+// to clobber the collision loudly rather than silently merging (enforced by
+// the fixture corpus unit test at the chord_to_scena layer).
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FD12Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FD12NegativeTerminalStageCollision@1.0 {
+  stage ScenaOutputs {}
+  stage End {}
+  outputs {
+    x: "v"
+  }
+  run {
+    chorus: FD12Suite@1.0
+  }
+}

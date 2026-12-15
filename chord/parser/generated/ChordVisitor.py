@@ -639,6 +639,11 @@ class ChordVisitor(ParseTreeVisitor):
         return self.visitChildren(ctx)
 
 
+    # Visit a parse tree produced by ChordParser#scenaOutputsField.
+    def visitScenaOutputsField(self, ctx:ChordParser.ScenaOutputsFieldContext):
+        return self.visitChildren(ctx)
+
+
     # Visit a parse tree produced by ChordParser#expansionDecl.
     def visitExpansionDecl(self, ctx:ChordParser.ExpansionDeclContext):
         return self.visitChildren(ctx)

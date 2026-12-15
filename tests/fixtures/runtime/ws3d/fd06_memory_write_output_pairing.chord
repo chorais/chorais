@@ -1,0 +1,35 @@
+// FD-06 (WS3-D commission §16 / addendum WS3-D-OUTPUT-01 §11): memory
+// write/output slot pairing — the memory slot 'note' is declared in the
+// scena memory block and a same-named declared output pairs with it, so a
+// synthesised memory-write binding persists the resolved output value
+// (MEM-01, OUT-15: output publication does not implicitly write to other
+// slots; the write here comes from the declared pairing, not publication).
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FD06Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FD06MemoryWriteOutputPairing@1.0 {
+  memory {
+    note: { scope: "session" }
+  }
+  stage Greet : tool {
+    tool greet(value: "${inputs.query | upper}", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage End {}
+  outputs {
+    note: "${stages.stage_Greet.greet.output_text}"
+  }
+  run {
+    chorus: FD06Suite@1.0
+  }
+}

@@ -70,6 +70,15 @@
 | DOC-EX-038 | Stage-output transformation | R4 | READY-FOR-GENERATION |
 | DOC-EX-039 | Join-result transformation | R4 | READY-FOR-GENERATION |
 | DOC-EX-040 | Transformation failure (negative) | R4 | READY-FOR-GENERATION |
+| DOC-EX-041 | Memory write and output pairing | R4 | READY-FOR-GENERATION |
+| DOC-EX-042 | Cross-execution memory retrieval | R4 | READY-FOR-GENERATION |
+| DOC-EX-043 | Missing-value handling (negative) | R4 | READY-FOR-GENERATION |
+| DOC-EX-044 | `default` fallback on missing value | R4 | READY-FOR-GENERATION |
+| DOC-EX-045 | `exists` check | R4 | READY-FOR-GENERATION |
+| DOC-EX-046 | Declared composition output (literal, multiple, structured) | R4 | READY-FOR-GENERATION |
+| DOC-EX-047 | Transformed and join-selected output | R4 | READY-FOR-GENERATION |
+| DOC-EX-048 | CLI OUTPUTS block | R4 | READY-FOR-GENERATION |
+| DOC-EX-049 | Governance refusal at output (negative) | R4 | READY-FOR-GENERATION |
 
 ---
 
@@ -895,6 +904,190 @@
 
 ---
 
+## WS3-D memory, persistence and composition-output examples (R4)
+
+### DOC-EX-041 — Memory write and output pairing
+- **ID:** DOC-EX-041
+- **Title:** Memory write and output pairing
+- **Type:** Example
+- **Scenario:** Author a staged-scena composition with an authored `memory` block and a declared output; observe the declared output value persisted into the authored memory slot (slot-pairing).
+- **Audience:** Developers introducing stateful compositions.
+- **Learning objective:** Understand how an authored slot-keyed `memory{}` block normalises into the canonical scope-keyed `memory_scopes` governance shape, how the declared output becomes a `memory_write` binding, and that memory write and output publication remain separate concerns (D-2: memory is not output; D-3: output is not persistence).
+- **Capabilities:** Authored `memory{}` block (staged-scena); EBC-1A scope-keyed normalisation; scoped memory governance; memory_write output binding; declared composition outputs (WS3-D D5).
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D (D1/D5).
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-EX-046 (output declarations); DOC-WT-005 (walkthrough).
+- **Fixture references:** `tests/fixtures/runtime/ws3d/fd06_memory_write_output_pairing.chord`.
+- **Runtime evidence:** `test_ws3d_fixture_corpus_fd.py` FD-AC-01..03 (parse, lowering, `memory_writes` evidence, authored-order names); `test_ws3d_memory_absence_realisation.py` MEM-01/MEM-02 (authorised write persists; same-execution retrieval); `chord-sanity-all`.
+- **Expected outcome:** The declared output value is persisted into the authored scope/slot; governance scope allowlist contains scope names (not slot names); provenance records the write.
+- **Negative cases:** Unscoped/slot-named governance refusal (`runtime.policy.memory_scope_disallowed`) — the pre-D5 defect is fixed; authored memory block without matching output slot does not publish.
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/chord-example-memory-write-output-pairing.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01 (§5 D-2/D-3, §6 WS3-D1).
+
+### DOC-EX-042 — Cross-execution memory retrieval
+- **ID:** DOC-EX-042
+- **Title:** Cross-execution memory retrieval
+- **Type:** Example
+- **Scenario:** Persist a value in one execution (opt-in SQLite backend), terminate, start a separate execution, retrieve the value via a `memory.<scope>.<key>` reference with an `| upper` transformation, and pass it to a consuming tool.
+- **Audience:** Developers needing durable state across runs.
+- **Learning objective:** Understand the `memory.` reference form (`memory.<scope>.<key>[.<field>...]`), the opt-in SQLite persistence backend (default remains InMemory), and what constitutes genuine persistence evidence (a second stage within one execution is insufficient).
+- **Capabilities:** `memory.` root resolution through the WS3-A resolver (WS3-D D2); opt-in SQLite persistence (WS3-D D3, fail-closed backend selection); WS3-C transformation chains on retrieved values; governance before consumption (D-4).
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D (D2/D3).
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-EX-041; DOC-EX-035 (transformation).
+- **Fixture references:** `tests/fixtures/runtime/ws3d/fd07_memory_read_transformed.chord`.
+- **Runtime evidence:** `test_sqlite_scope_backend_d3.py` (23 passed: MEM-03/MEM-12 reopen + cross-execution run-level retrieval via the existing System Probe wheel, governance `allowed`, resolved metadata `root="memory"`); `test_ws3d_memory_absence_realisation.py` MEM-03/MEM-05/MEM-11/MEM-12; `test_ws3d_fixture_corpus_fd.py` FD-AC-01/02 (fd07 FileIR memory-reference verification `('memory','session','note')` with `upper` filter); `chord-sanity-all`.
+- **Expected outcome:** The value produced in execution one is retrieved in an independent execution two with preserved type and provenance, transformed, and actually consumed by the tool subprocess.
+- **Negative cases:** `memory.session.absent_key` fails explicitly (`binding.interpolation.absent_value`, no synthetic success); `sqlite` backend without db path fails loud; db path without sqlite backend fails loud; retrieval performs no unintended writes (MEM-13).
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/chord-example-cross-execution-memory-retrieval.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01 (§7 WS3-D3, §11 MEM matrix).
+
+### DOC-EX-043 — Missing-value handling (negative)
+- **ID:** DOC-EX-043
+- **Title:** Missing-value handling (negative)
+- **Type:** Example (negative-path)
+- **Scenario:** Declare a composition output (or tool argument) referencing a nonexistent memory key and observe explicit failure — never an empty string or silent success.
+- **Audience:** Developers learning absence semantics.
+- **Learning objective:** Understand the six-value distinction (present / missing / null / empty / refused / failed — D-6: no silent absence) and that a missing reference fails loud before dependent execution or output publication.
+- **Capabilities:** `memory.` root; typed-absence sentinels (`runtime.memory.not_found` → Missing); absence-chain interception (WS3-D D4); missing-output-reference failure (OUT-08).
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D (D4/D5).
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-EX-042; contrasts DOC-EX-044 (default fallback) and DOC-EX-016 (missing non-memory reference).
+- **Fixture references:** `tests/fixtures/runtime/ws3d/fd10_missing_output_reference.chord` (runtime negative — parses and lowers; NOT a parser negative); `tests/fixtures/runtime/ws3d/fd08_memory_default_missing.chord` (absent-key reference under `default`).
+- **Runtime evidence:** `test_ws3d_scena_output_realisation.py` `test_out_b10_missing_reference_fails_loud_no_output_stage`; `test_ws3d_memory_absence_realisation.py` MEM-07/ABS-09; `test_ws3d_fixture_corpus_fd.py` FD-AC-01/02 (fd08 `('memory','session','absent_key')` reference); `chord-sanity-all`.
+- **Expected outcome:** Explicit failure (`binding.interpolation.absent_value` or canonical equivalent) before the dependent stage executes; no output stage is published on failure; CLI shows a failure indication, not a successful empty output (OB-05/OUT-BLOCK-5).
+- **Negative cases:** Entire designator is negative-path content; missing must remain distinguishable from refused and failed (ABS-09 — an operational retrieval failure is not absence).
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/chord-example-missing-value-handling.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01 (§8.1 value distinctions, §12 ABS matrix).
+
+### DOC-EX-044 — `default` fallback on missing value
+- **ID:** DOC-EX-044
+- **Title:** `default` fallback on missing value
+- **Type:** Example
+- **Scenario:** Author `memory.session.absent_key | default('fallback-text')` and observe the fallback value reach the consuming stage and/or declared output.
+- **Audience:** Developers writing resilient compositions.
+- **Learning objective:** Understand the accepted `default` contract: it applies to an eligible MISSING value; a governance refusal never becomes a successful default; null/empty treatment follows the accepted absence semantics; the fallback participates in typed filter chains in authored order.
+- **Capabilities:** `default` runtime filter (WS3-D D4, FilterRegistry consumption via the WS3-C chain); absence semantics; binding-safety rule (RC-WS3C-1 closure behaviour).
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D (D4).
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-EX-042, DOC-EX-043, DOC-EX-035.
+- **Fixture references:** `tests/fixtures/runtime/ws3d/fd08_memory_default_missing.chord`.
+- **Runtime evidence:** `test_ws3d_memory_absence_realisation.py` ABS-01..ABS-05, ABS-10, ABS-11; `test_ws3d_fixture_corpus_fd.py` FD-AC-01/02 (fd08 FileIR `default` filter verification); `chord-sanity-all`.
+- **Expected outcome:** Missing key yields the declared fallback; present key retains its original value (ABS-02); refused value preserves the refusal (ABS-05 — fallback NEVER substitutes for refusal).
+- **Negative cases:** Governance refusal must not be converted into a fallback value (RC-WS3C-1 binding-safety rule; commission §8.4).
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/chord-example-default-fallback.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01 (§8.2, §12 ABS matrix); WS3-C ACCEPTANCE AND RESIDUAL DISPOSITION-01 §3 (RC-WS3C-1).
+
+### DOC-EX-045 — `exists` check
+- **ID:** DOC-EX-045
+- **Title:** `exists` check
+- **Type:** Example
+- **Scenario:** Author `memory.session.<key> | exists` and observe the boolean result consumed downstream.
+- **Audience:** Developers writing conditional-style compositions.
+- **Learning objective:** Understand the accepted `exists` contract: present and authorised → true; missing → false; refused → explicit refusal; operational failure → explicit failure. The filter must not reveal prohibited information merely by indicating existence.
+- **Capabilities:** `exists` runtime filter (WS3-D D4); absence semantics; governance refusal distinction (RC-WS3C-1).
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D (D4).
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-EX-042, DOC-EX-044, DOC-EX-035.
+- **Fixture references:** `tests/fixtures/runtime/ws3d/fd09_memory_exists_check.chord`.
+- **Runtime evidence:** `test_ws3d_memory_absence_realisation.py` ABS-06..ABS-08; `test_ws3d_fixture_corpus_fd.py` FD-AC-01/02 (fd09 FileIR `exists` filter verification); `chord-sanity-all`.
+- **Expected outcome:** Boolean true/false per the accepted contract; refusal surfaces as refusal, never as `false`.
+- **Negative cases:** Refused value must not be disclosed through an existence indication (commission §8.3).
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/chord-example-exists-check.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01 (§8.3, §12 ABS matrix).
+
+### DOC-EX-046 — Declared composition output (literal, multiple, structured)
+- **ID:** DOC-EX-046
+- **Title:** Declared composition output (literal, multiple, structured)
+- **Type:** Example
+- **Scenario:** Declare Scena-level `output`/`outputs` values — a literal, multiple named outputs in authored order, and a structured collection — and observe each returned through the canonical runtime.
+- **Audience:** Developers publishing composition results.
+- **Learning objective:** Understand declarative composition-level output (ratified Option B): output bindings ride the existing terminal-stage `output_bindings` contract (no second resolver); declared order is preserved; structured types are preserved (OUT-B12); output does not imply persistence and persistence does not imply publication (D-2/D-3).
+- **Capabilities:** Scena-level `output`/`outputs` declarations (Option B grammar production); terminal-stage `output_bindings` consumption; canonical composition output; type preservation.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D (D5; WS3-D-OUTPUT-ARCHITECTURE-DETERMINATION-01 §2).
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-EX-001 (basic execution).
+- **Fixture references:** `tests/fixtures/runtime/ws3d/fd01_scena_output_literal.chord`, `tests/fixtures/runtime/ws3d/fd02_scena_output_multiple.chord`, `tests/fixtures/runtime/ws3d/fd03_scena_output_structured.chord`.
+- **Runtime evidence:** `test_ws3d_scena_output_realisation.py` OUT-B01..B12 gates; `test_ws3d_fixture_corpus_fd.py` FD-AC-01..03 (parse, `scena_outputs` metadata schema `ws3-d/d5/scena-outputs`, terminal-stage `stage_ScenaOutputs`, names tuple in authored order); `chord-sanity-all`.
+- **Expected outcome:** Each declared output resolves to its exact authored/resolved value; structured values keep type and structure; no memory write occurs as a side effect (OUT-14/OUT-B15).
+- **Negative cases:** Missing output reference fails loud (DOC-EX-043); no-declared-outputs executions are byte-identical to pre-D5 behaviour (OUT-B03, `test_ob_15_no_declared_outputs_byte_identical`).
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/chord-example-declared-composition-output.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01 (§9, §13 OUT matrix); AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-OUTPUT-ARCHITECTURE-DETERMINATION-01 (§2–§3).
+
+### DOC-EX-047 — Transformed and join-selected output
+- **ID:** DOC-EX-047
+- **Title:** Transformed and join-selected output
+- **Type:** Example
+- **Scenario:** Publish a WS3-C-transformed value as a declared output, and publish QUORUM-selected delayed_echo join results as a declared output.
+- **Audience:** Developers composing advanced data flow into results.
+- **Learning objective:** Understand that declared outputs consume the full WS3-A/B/C binding stack: WS3-A resolution, WS3-B eligible join results (eligibility derives from join evidence — transformation never rescues an ineligible participant), WS3-C transformation chains in authored order.
+- **Capabilities:** Declared outputs; WS3-C transformation chains; `joins.` root with `quorum_2`; join-result eligibility.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D (D5).
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-EX-046, DOC-EX-039, DOC-EX-028.
+- **Fixture references:** `tests/fixtures/runtime/ws3d/fd04_scena_output_join_selected.chord`, `tests/fixtures/runtime/ws3d/fd05_scena_output_transformed.chord`.
+- **Runtime evidence:** `test_ws3d_scena_output_realisation.py` OUT-B07 (eligible join results only), OUT-B09 (transformation chain honoured); `test_ws3d_fixture_corpus_fd.py` FD-AC-01..02; `chord-sanity-all`.
+- **Expected outcome:** The transformed value and the eligible selected participant population appear as declared outputs; only eligible results are exposed; failed/late participants are not reintroduced (OUT-10).
+- **Negative cases:** Ineligible participants not exposed; unknown transformation in an output chain fails loud before publication.
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/chord-example-transformed-and-join-selected-output.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01 (§9.1, §13 OUT matrix).
+
+### DOC-EX-048 — CLI OUTPUTS block
+- **ID:** DOC-EX-048
+- **Title:** CLI OUTPUTS block
+- **Type:** Example
+- **Scenario:** Execute a composition with declared outputs via `chord run` and `chorais run` and observe the dedicated always-visible expanded OUTPUTS block, independent of trace/verbosity/debug settings.
+- **Audience:** All Chorais developers (CLI users).
+- **Learning objective:** Understand that declared outputs are part of the composition result (not diagnostics): displayed automatically, expanded by default, names and declared order preserved, structured values preserved in `--output json`/`chorais run` JSON modes, refusal-safe presentation, no additional flag required.
+- **Capabilities:** CLI presentation boundary (`chord run --output` text/json/yaml; `chorais run` JSON); canonical output consumption (no re-resolution); output-block visibility rules (OUT-BLOCK-1..6).
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D (D5; ADDENDUM WS3-D-OUTPUT-01).
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-EX-046.
+- **Fixture references:** `tests/fixtures/runtime/ws3d/fd01..fd03` (presentation inputs); fd10 (failure indication).
+- **Runtime evidence:** `test_ws3d_scena_output_realisation.py` OB-01..OB-20 gate family (incl. `test_ob_15_no_declared_outputs_byte_identical`); probe scripts `.fugue/work/...WS3-D.../probes/ws3d_ob_cli_probe.py`; `chord-sanity-all`.
+- **Expected outcome:** OUTPUTS block visible through both CLI commands regardless of trace settings; structured modes carry typed `outputs` data; failure shown as explicit failure indication; refused values never displayed.
+- **Negative cases:** Failed output reported as failure, never as a successful empty value (OUT-BLOCK-5); governance-refused output shows attributable refusal status without disclosing the value (OUT-BLOCK-6).
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/chord-example-cli-outputs-block.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01 (§10, §13 OUT matrix); ADDENDUM WS3-D-OUTPUT-01 (§2–§8).
+
+### DOC-EX-049 — Governance refusal at output (negative)
+- **ID:** DOC-EX-049
+- **Title:** Governance refusal at output (negative)
+- **Type:** Example (negative-path)
+- **Scenario:** Attempt to publish a governance-restricted value as a composition output; observe the refusal preserved end-to-end — no restricted value reaches the tool, the output, or the CLI.
+- **Audience:** Developers learning governance-at-output semantics.
+- **Learning objective:** Understand that a value refused at retrieval remains refused at transformation and output (commission §18): no output formatter restores or reveals a prohibited value; refusal is displayed as an attributable status without disclosure. NOTE: governance refusal today is exercised at executor level — there is no authored governance-refusal syntax yet (RC-WS3A-2 binding-root permission authoring remains open).
+- **Capabilities:** Binding-root governance (MVP-GOV1-01); refusal-before-consumption (D-4); refusal-safe CLI presentation; reserved-key protection.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D (D4/D5 governance evidence).
+- **Realisation:** R4 RUNTIME-REALISED at executor level (labelled content); authored-permission authoring is NOT realised (RC-WS3A-2, owner MVP-GOV1-01).
+- **Dependencies:** DOC-EX-014, DOC-EX-043, DOC-EX-048.
+- **Fixture references:** `tests/fixtures/runtime/ws3d/fd10_missing_output_reference.chord` (companion loud-failure behaviour). UNRECORDED: no dedicated refusal fixture exists in the fd corpus — the executor-level evidence is test-based; flag for fixture addition at generation time if required by the future skill.
+- **Runtime evidence:** `test_ws3d_scena_output_realisation.py` `test_governance_refusal_never_becomes_output`; `test_ws3d_memory_absence_realisation.py` MEM-06/MEM-09/ABS-05/ABS-08; `chord-sanity-all`.
+- **Expected outcome:** Refusal preserved at transformation and publication; restricted value never disclosed; refusal status safely visible (OB-14).
+- **Negative cases:** Entire designator is negative-path content; a refusal must never become a default value (RC-WS3C-1 binding-safety rule).
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/chord-example-governance-refusal-at-output.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01 (§18 Governance and Security); WS3-C ACCEPTANCE AND RESIDUAL DISPOSITION-01 §6 (RC-WS3A-2 routing).
+
+---
+
 ## Cross-references (addendum §11, DM-AC-10)
 
 | Example | Depends on / relates to |
@@ -906,8 +1099,9 @@
 | DOC-EX-017–DOC-EX-026 | WS-4 family; 018–026 build on 017; 031 is the WS3-B negative of 018/024 |
 | DOC-EX-027–DOC-EX-033 | WS3-B family; 027 depends on DOC-EX-020; 028 on 021 + 027; 029 on 026 + 027; 030 on 027 + DOC-EX-002; 033 contrasts DOC-EX-014 |
 | DOC-EX-035–DOC-EX-040 | WS3-C family; 035 builds on 008 + 009; 036 on 035; 037 on 035 + 012; 038 on 010 + 032 + 035; 039 on 027 + 029 + 035; 040 contrasts 035 and pairs with 016 |
-| Walkthroughs consuming examples | WT-001 (001–007), WT-002 (002, 021), WT-003 (010, 011), WT-004 (020, 021, 027–029) — see `docs/walkthrough-matrix.md` |
-| Tutorials consuming examples | TUT-001 (002, 018, 021, WT-001, WT-002), TUT-002 (002–004), TUT-003 (018, 021, 027, 028), TUT-004 (008, 010, 023, 027–030), TUT-007 (006, 014, 030), TUT-008 (001, 003) — see `docs/tutorials-matrix.md` |
+| DOC-EX-041–DOC-EX-049 | WS3-D family; 041 pairs with 046; 042 on 041 + 035; 043 contrasts 044 and pairs with 016; 044 on 042 + 035; 045 on 042 + 044; 046 on 001; 047 on 046 + 028 + 039; 048 on 046; 049 contrasts 014 and pairs with 043 + 048 |
+| Walkthroughs consuming examples | WT-001 (001–007), WT-002 (002, 021), WT-003 (010, 011), WT-004 (020, 021, 027–029), WT-008 (041, 042, 044, 046), WT-009 (041–043, 046–048) — see `docs/walkthrough-matrix.md` |
+| Tutorials consuming examples | TUT-001 (002, 018, 021, WT-001, WT-002), TUT-002 (002–004), TUT-003 (018, 021, 027, 028), TUT-004 (008, 010, 023, 027–030), TUT-007 (006, 014, 030), TUT-008 (001, 003), TUT-011 (041–049, WT-008, WT-009) — see `docs/tutorials-matrix.md` |
 
 ---
 
@@ -915,14 +1109,14 @@
 
 | Generation status | Count |
 |---|---|
-| READY-FOR-GENERATION | 39 |
+| READY-FOR-GENERATION | 48 |
 | EVIDENCE-PENDING | 1 |
 | DESIGNATED | 0 |
 | GENERATED | 0 |
 | VALIDATED | 0 |
 | PUBLISHED | 0 |
-| **Total designators** | **40** |
+| **Total designators** | **49** |
 
-Corpus status at record date: `chord-sanity-all` 124/124 (2026-12-14, WS3-C gate); full unit suite 10,398 passed / 12 skipped / 0 failed (WS3-C gate).
+Corpus status at record date: `chord-sanity-all` 138/138 (2026-12-15, WS3-D gate; 124 + 14 WS3-D fd fixtures); full unit suite 10,499 passed / 12 skipped / 0 failed (WS3-D gate).
 
 End of examples-matrix.

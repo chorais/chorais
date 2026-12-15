@@ -441,6 +441,14 @@ class CompatibilityBlockNode(ASTNode):
 
 
 @dataclass(slots=True)
+class OutputsBlockNode(ASTNode):
+    values: Dict[str, Any]
+
+    def to_dict(self) -> Dict[str, Any]:
+        return _ast_to_data(self.values)
+
+
+@dataclass(slots=True)
 class ProfileDeclNode(ASTNode):
     name: str
     version: str
@@ -841,6 +849,7 @@ class ScenaDecl(ASTNode):
     metadata: Optional[MetadataAST] = None
     governance: Optional[GovernanceBlockNode] = None
     compatibility: Optional[CompatibilityBlockNode] = None
+    outputs: Optional[OutputsBlockNode] = None
 
     def to_dict(self) -> Dict[str, Any]:
         body: List[Dict[str, Any]] = []
@@ -872,6 +881,8 @@ class ScenaDecl(ASTNode):
             body.append({'governance': self.governance.to_dict()})
         if self.compatibility is not None:
             body.append({'compatibility': self.compatibility.to_dict()})
+        if self.outputs is not None:
+            body.append({'outputs': self.outputs.to_dict()})
         result = {
             'type': 'scena',
             'name': {'name': self.name, 'version': self.version},
@@ -1089,6 +1100,7 @@ class ASTBuilder(ChordVisitor):
             metadata=scena_body.get('metadata'),
             governance=scena_body.get('governance'),
             compatibility=scena_body.get('compatibility'),
+            outputs=scena_body.get('outputs'),
         )
         return scena_decl.to_dict()
 
@@ -1423,6 +1435,9 @@ class ASTBuilder(ChordVisitor):
 
     def visitScenaCompatibilityBlock(self, ctx: ChordParser.ScenaCompatibilityBlockContext):
         return ('compatibility', CompatibilityBlockNode(self.visit(ctx.mapValue())))
+
+    def visitScenaOutputsField(self, ctx: ChordParser.ScenaOutputsFieldContext):
+        return ('outputs', OutputsBlockNode(self.visit(ctx.mapValue())))
 
     def visitScenaStageDecl(self, ctx: ChordParser.ScenaStageDeclContext):
         stage_name = ctx.IDENTIFIER().getText()

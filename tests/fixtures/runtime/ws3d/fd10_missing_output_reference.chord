@@ -1,0 +1,28 @@
+// FD-10 (WS3-D commission §16 / addendum WS3-D-OUTPUT-01 §11): missing
+// output reference — RUNTIME-NEGATIVE. The declared output references a
+// stage that does not exist; parsing and lowering succeed (no IR-error
+// marker), and execution fails explicitly with
+// binding.reference.unresolved_path. A failed output must never appear as a
+// successful value (OUT-08, OUT-18, OB-G5).
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FD10Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FD10MissingOutputReference@1.0 {
+  stage End {}
+  outputs {
+    broken: "${stages.stage_Absent.echo.output_text}"
+  }
+  run {
+    chorus: FD10Suite@1.0
+  }
+}

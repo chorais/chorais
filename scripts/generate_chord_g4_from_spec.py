@@ -473,6 +473,7 @@ scenaSection
     | scenaMetadataBlock
     | scenaGovernanceBlock
     | scenaCompatibilityBlock
+    | scenaOutputsField
     ;
 
 scenaStageDecl
@@ -685,6 +686,10 @@ scenaGovernanceBlock
 
 scenaCompatibilityBlock
     : COMPATIBILITY (COLON)? mapValue
+    ;
+
+scenaOutputsField
+    : (OUTPUT | OUTPUTS) (COLON)? mapValue
     ;
 
 // ---------- Expansions ----------

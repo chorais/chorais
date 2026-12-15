@@ -26,7 +26,7 @@
 
 **Tutorial structure requirements (addendum §8.3).** Acceptance: a generated tutorial must demonstrate a coherent learning progression rather than merely concatenate examples.
 
-**Future placeholders (DM-D6).** WS3-D memory, WS-5 persona execution, WS-6 cluster cognition, and Lattice knowledge and understanding (plus MCP integration, held as DOC-EX-034 in `docs/examples-matrix.md`) appear here as clearly marked EVIDENCE-PENDING designators. The former WS3-C placeholder (DOC-TUT-005) was updated additively at WS3-C acceptance — the placeholder identifier was preserved, not renumbered.
+**Future placeholders (DM-D6).** WS3-D memory, WS-5 persona execution, WS-6 cluster cognition, and Lattice knowledge and understanding (plus MCP integration, held as DOC-EX-034 in `docs/examples-matrix.md`) appear here as clearly marked EVIDENCE-PENDING designators. The former WS3-C placeholder (DOC-TUT-005) was updated additively at WS3-C acceptance, and the former WS3-D placeholder (DOC-TUT-006, with DOC-WT-005) was updated additively at the WS3-D gate — placeholder identifiers were preserved, not renumbered. Remaining EVIDENCE-PENDING placeholders: WS-5 (DOC-WT-006, DOC-TUT-009), WS-6/Lattice (DOC-TUT-010), MCP (DOC-EX-034).
 
 ---
 
@@ -39,11 +39,12 @@
 | DOC-TUT-003 | Parallel engineering checks | R4 (WS-4 UNRECORDED ≤R4) | READY-FOR-GENERATION |
 | DOC-TUT-004 | Release-readiness assessment | R4 (WS-4 UNRECORDED ≤R4) | READY-FOR-GENERATION |
 | DOC-TUT-005 | Data transformation | R4 | READY-FOR-GENERATION |
-| DOC-TUT-006 | Memory-backed workflow (FUTURE PLACEHOLDER — WS3-D) | NOT REALISED | EVIDENCE-PENDING |
+| DOC-TUT-006 | Memory-backed workflow | R4 | READY-FOR-GENERATION |
 | DOC-TUT-007 | Governed tool execution | R5 core (WS3-A/B R4) | READY-FOR-GENERATION |
 | DOC-TUT-008 | Custom plugin development | R5 | READY-FOR-GENERATION |
 | DOC-TUT-009 | Multi-persona analysis (FUTURE PLACEHOLDER — WS-5) | NOT REALISED | EVIDENCE-PENDING |
 | DOC-TUT-010 | Knowledge-enriched orchestration (FUTURE PLACEHOLDER — WS-6/Lattice) | NOT REALISED | EVIDENCE-PENDING |
+| DOC-TUT-011 | Memory, persistence and composition output developer journey | R4 | READY-FOR-GENERATION |
 
 ---
 
@@ -188,33 +189,33 @@
 - **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
 - **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-INTERPOLATOR-REALISATION-01 (identifier DOC-TUT-005 originally assigned by AUTHORITY-CHORAIS-MVP-ER-01-ECOS-J-DOCUMENTATION-FUTURE-CONCERN-01 — ADDENDUM DOC-MATRIX-01 §9; additive update, not renumbered).
 
-### DOC-TUT-006 — Memory-backed workflow (FUTURE PLACEHOLDER — WS3-D)
+### DOC-TUT-006 — Memory-backed workflow
 - **ID:** DOC-TUT-006
-- **Title:** Memory-backed workflow (placeholder)
+- **Title:** Memory-backed workflow
 - **Type:** Tutorial
-- **Scenario:** UNRECORDED — WS3-D memory (execution memory, durable persistence) is NOT OPENED; no capability has been designed or realised.
-- **Audience:** UNRECORDED.
-- **Learning objective:** UNRECORDED.
-- **Capabilities:** WS3-D memory (execution memory, durable persistence) — NOT OPENED. Note: `memory.` root vocabulary established in WS3-A; consumption deferred to WS3-D. Related walkthrough placeholder: DOC-WT-005.
-- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D (not opened).
-- **Realisation:** NOT REALISED (deferred). May not be presented as a complete tutorial until R5.
-- **Prior knowledge:** UNRECORDED.
-- **Learning objectives:** UNRECORDED.
-- **Concept progression:** UNRECORDED.
-- **Required examples:** UNRECORDED.
-- **Fixture references:** NONE (unrealised). (`tests/fixtures/scena/memory.chord` exists in the fixture corpus but predates WS3-D realisation and must not be cited as capability evidence.)
-- **Runtime evidence:** NONE (unrealised).
+- **Scenario:** Learn durable state in Chorais: author an `memory{}` block, persist a value, retrieve it in an independent execution, transform it, and handle missing and refused values with `default`/`exists`.
+- **Audience:** Developers building stateful compositions.
+- **Learning objective:** Understand WS3-D memory and persistence end-to-end, including governance, absence semantics and cross-execution evidence.
+- **Capabilities:** WS3-D memory (D1 governance; D2 `memory.` resolution; D3 SQLite persistence; D4 `default`/`exists`); WS3-C transformation chains; governance before consumption.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D.
+- **Realisation:** R4 RUNTIME-REALISED (labelled content; not end-user R5 — must be labelled runtime-realised, not end-user operational).
+- **Prior knowledge:** DOC-TUT-002 or DOC-WT-001 or equivalent.
+- **Learning objectives:** Author memory declarations; explain scope-keyed governance; demonstrate cross-execution persistence; apply absence semantics correctly; distinguish missing/null/empty/refused/failed.
+- **Concept progression:** memory authoring → write and slot-pairing → cross-execution retrieval → transformation → absence handling (`default`, `exists`) → refusal boundaries.
+- **Required examples:** DOC-EX-041, DOC-EX-042, DOC-EX-043, DOC-EX-044, DOC-EX-045. Required walkthroughs: DOC-WT-005, DOC-WT-009.
+- **Fixture references:** `tests/fixtures/runtime/ws3d/fd06_memory_write_output_pairing.chord`, `fd07_memory_read_transformed.chord`, `fd08_memory_default_missing.chord`, `fd09_memory_exists_check.chord`. (`tests/fixtures/scena/memory.chord` still predates WS3-D realisation and must not be cited as capability evidence.)
+- **Runtime evidence:** `tests/unit/test_ws3d_memory_absence_realisation.py` (ABS-01..12, MEM subset); `tests/unit/test_sqlite_scope_backend_d3.py` (cross-execution MEM-03/MEM-12); `tests/unit/test_ws3d_fixture_corpus_fd.py` FD-AC-01..09; `chord-sanity-all` 138/138.
 - **Exercises:** UNRECORDED.
 - **Verification questions:** UNRECORDED.
-- **Common mistakes:** UNRECORDED.
-- **Completion criteria:** UNRECORDED.
-- **Suggested next tutorial:** UNRECORDED.
-- **Expected outcome:** UNRECORDED.
-- **Negative cases:** UNRECORDED.
-- **Generation status:** EVIDENCE-PENDING.
+- **Common mistakes:** UNRECORDED (expected: confusing memory write with output publication (D-2/D-3); treating a governance refusal as a missing value; expecting a same-runtime second stage to prove persistence).
+- **Completion criteria:** Reader demonstrates a durable value round-trip across independent executions with correct absence and refusal behaviour.
+- **Suggested next tutorial:** DOC-TUT-011 (memory, persistence and composition output journey).
+- **Expected outcome:** Reader can build governed, persistent, absence-aware compositions.
+- **Negative cases:** MEM-06/07/09/13; ABS-05/08/09; RC-WS3C-1 binding-safety rule (refusal never becomes a default).
+- **Generation status:** READY-FOR-GENERATION.
 - **Destination:** `docs/examples/tutorials/chord-tutorial-memory-backed-workflow.md`
 - **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
-- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-ECOS-J-DOCUMENTATION-FUTURE-CONCERN-01 — ADDENDUM DOC-MATRIX-01 §9.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01 (§6–§8, §11–§12).
 
 ### DOC-TUT-007 — Governed tool execution
 - **ID:** DOC-TUT-007
@@ -328,6 +329,34 @@
 - **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
 - **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-ECOS-J-DOCUMENTATION-FUTURE-CONCERN-01 — ADDENDUM DOC-MATRIX-01 §9.
 
+### DOC-TUT-011 — Memory, persistence and composition output developer journey
+- **ID:** DOC-TUT-011
+- **Title:** Memory, persistence and composition output developer journey
+- **Type:** Tutorial
+- **Scenario:** A complete learning journey: design, build, execute, test and extend a stateful Chorais application that persists values across executions, handles absence deliberately, and returns explicit, scriptable composition outputs.
+- **Audience:** Developers who have completed an introductory tutorial and want the full WS3-D capability set.
+- **Learning objective:** Master the WS3-D developer journey from problem to verified extension: memory authoring and governance, cross-execution persistence, `default`/`exists` absence semantics, declarative composition output, CLI observation, and repeatable verification.
+- **Capabilities:** All WS3-D capabilities (D1 memory governance, D2 `memory.` resolution, D3 persistence, D4 absence semantics, D5 composition output); CLI OUTPUTS block; WS3-C transformation chains; MVP-GOV1-01 governance.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D.
+- **Realisation:** R4 RUNTIME-REALISED (labelled content; sections must be labelled runtime-realised, not end-user operational — no R5 claims).
+- **Prior knowledge:** DOC-TUT-006 (memory-backed workflow) or DOC-WT-005/009 or equivalent; DOC-TUT-002 for basics.
+- **Learning objectives:** Design a stateful composition; persist and retrieve across executions; apply absence semantics with the refusal-safety rule; publish declared outputs; observe results through human and structured CLI modes; verify with repeatable tests.
+- **Concept progression:** stateful design → memory authoring → persistence → retrieval and transformation → absence handling → output publication → CLI observation → negative paths → extension and verification.
+- **Required examples:** DOC-EX-041–049. Required walkthroughs: DOC-WT-005, DOC-WT-008, DOC-WT-009.
+- **Fixture references:** `tests/fixtures/runtime/ws3d/fd01..fd10` (positives and the fd10 runtime negative); `tests/fixtures/runtime/ws3d/fd11..fd14` (lowering negatives, for the design-level discussion of what is rejected before runtime).
+- **Runtime evidence:** `tests/unit/test_ws3d_memory_absence_realisation.py`; `tests/unit/test_sqlite_scope_backend_d3.py`; `tests/unit/test_ws3d_scena_output_realisation.py` (OUT-B + OB gates); `tests/unit/test_ws3d_fixture_corpus_fd.py` FD-AC-01..09; `chord-sanity-all` 138/138.
+- **Exercises:** UNRECORDED.
+- **Verification questions:** UNRECORDED.
+- **Common mistakes:** UNRECORDED (expected: conflating output with persistence (D-2/D-3); expecting transformation to rescue ineligible join participants; treating refusal as absence).
+- **Completion criteria:** Reader builds and verifies a complete stateful composition with declared outputs, absence handling and governance boundaries, extending the fd fixture family with their own validated example.
+- **Suggested next tutorial:** UNRECORDED (governance authoring awaits RC-WS3A-2; plugin formalisation awaits ECOS-J).
+- **Expected outcome:** Reader can independently design, implement, test and extend WS3-D-class Chorais applications.
+- **Negative cases:** fd10 + fd11–fd14 (lowering negatives); MEM-06/07/09/13; ABS-05/08/09; OUT-08/09/10; OB-13/14.
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/tutorials/chord-tutorial-memory-persistence-output-journey.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01; AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-OUTPUT-ARCHITECTURE-DETERMINATION-01 + ADDENDUM WS3-D-OUTPUT-01.
+
 ---
 
 ## Cross-references (addendum §11, DM-AC-10)
@@ -342,7 +371,9 @@
 | DOC-TUT-008 | requires DOC-TUT-002 (or equivalent), DOC-WT-001, DOC-EX-001–004 |
 | DOC-TUT-006, DOC-TUT-009, DOC-TUT-010 | EVIDENCE-PENDING placeholders; no realised prerequisites yet; DOC-TUT-006 pairs with DOC-WT-005, DOC-TUT-009 pairs with DOC-WT-006 |
 | DOC-TUT-005 | requires DOC-TUT-002/003 (or equivalent), DOC-WT-007, DOC-EX-035–040; next: DOC-TUT-007 |
-| Placeholder coverage (DM-D6) | WS3-C → DOC-TUT-005 · WS3-D → DOC-WT-005 + DOC-TUT-006 · WS-5 → DOC-WT-006 + DOC-TUT-009 · WS-6/Lattice → DOC-TUT-010 · MCP → DOC-EX-034 (`docs/examples-matrix.md`) |
+| DOC-TUT-006 | requires DOC-TUT-002 (or equivalent), DOC-WT-005, DOC-WT-009, DOC-EX-041–045; next: DOC-TUT-011 |
+| DOC-TUT-011 | requires DOC-TUT-006 (or equivalent), DOC-WT-008, DOC-WT-009, DOC-EX-041–049 |
+| Placeholder coverage (DM-D6) | WS3-C → DOC-TUT-005 · WS3-D → DOC-WT-005 + DOC-WT-008 + DOC-WT-009 + DOC-TUT-006 + DOC-TUT-011 (realised R4 at WS3-D; placeholders promoted additively) · WS-5 → DOC-WT-006 + DOC-TUT-009 · WS-6/Lattice → DOC-TUT-010 · MCP → DOC-EX-034 (`docs/examples-matrix.md`) |
 
 ---
 
@@ -350,14 +381,14 @@
 
 | Generation status | Count |
 |---|---|
-| READY-FOR-GENERATION | 7 |
-| EVIDENCE-PENDING | 3 |
+| READY-FOR-GENERATION | 9 |
+| EVIDENCE-PENDING | 2 |
 | DESIGNATED | 0 |
 | GENERATED | 0 |
 | VALIDATED | 0 |
 | PUBLISHED | 0 |
-| **Total designators** | **10** |
+| **Total designators** | **11** |
 
-Corpus status at record date: `chord-sanity-all` 124/124 (2026-12-14, WS3-C gate); full unit suite 10,398 passed / 12 skipped / 0 failed (WS3-C gate).
+Corpus status at record date: `chord-sanity-all` 138/138 (2026-12-15, WS3-D gate; 124 + 14 WS3-D fd fixtures); full unit suite 10,499 passed / 12 skipped / 0 failed (WS3-D gate).
 
 End of tutorials-matrix.

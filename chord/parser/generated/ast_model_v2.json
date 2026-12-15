@@ -3766,6 +3766,10 @@
           {
             "kind": "ref",
             "name": "ScenaCompatibilityBlock"
+          },
+          {
+            "kind": "ref",
+            "name": "ScenaOutputsField"
           }
         ]
       },
@@ -3859,10 +3863,16 @@
           "repeated": false,
           "required": false,
           "source": "ScenaCompatibilityBlock"
+        },
+        {
+          "name": "scena_outputs_field",
+          "repeated": false,
+          "required": false,
+          "source": "ScenaOutputsField"
         }
       ],
       "name": "ScenaSection",
-      "rhs": "ScenaResourcesBlock | ScenaProvidersBlock | ScenaMemoryBlock | ScenaSafetyBlock | ScenaIngressBlock | ScenaAllowBlock | ScenaDenyBlock | ScenaRegistryBlock | ScenaRunBlock | ScenaEntryStageField | ScenaStageDecl | ScenaUsesField | ScenaMetadataBlock | ScenaGovernanceBlock | ScenaCompatibilityBlock"
+      "rhs": "ScenaResourcesBlock | ScenaProvidersBlock | ScenaMemoryBlock | ScenaSafetyBlock | ScenaIngressBlock | ScenaAllowBlock | ScenaDenyBlock | ScenaRegistryBlock | ScenaRunBlock | ScenaEntryStageField | ScenaStageDecl | ScenaUsesField | ScenaMetadataBlock | ScenaGovernanceBlock | ScenaCompatibilityBlock | ScenaOutputsField"
     },
     {
       "ast_node": "ScenaStageDeclAstNode",
@@ -6996,5 +7006,5 @@
   ],
   "schema_version": "ast-model-v2/1.0",
   "source": "spec/chord.ebnf",
-  "spec_sha256": "fd30150ab5439374516c724cd5764e80ee6ca96b6c4274e8ada20b1ca00c5147"
+  "spec_sha256": "dfbcfd7358b8f08cb6a79ff49e27e6bca380dde3893c458e9706bfa833bd006f"
 }

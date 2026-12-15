@@ -1,0 +1,32 @@
+// FD-13 (WS3-D commission §16 / addendum WS3-D-OUTPUT-01 §11): IR-NEGATIVE —
+// scena metadata block already carries the scena_outputs key, so
+// output lowering refuses to clobber authored metadata (enforced by the
+// fixture corpus unit test at the chord_to_scena layer). A single metadata
+// block is present; two blocks would replace rather than merge and the
+// guard would not fire.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FD13Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FD13NegativeMetadataClobber@1.0 {
+  metadata {
+    scena_outputs: "authored-value"
+    example: "fd13-guard"
+  }
+  stage End {}
+  outputs {
+    x: "v"
+  }
+  run {
+    chorus: FD13Suite@1.0
+  }
+}

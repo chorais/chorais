@@ -375,15 +375,19 @@ class WS3AFixtureCorpusFATest(unittest.TestCase):
     def test_fa_ac_08_no_grammar_or_parser_change(self) -> None:
         # The generated parser is an XM8-pinned surface whose current digest is
         # recorded in the interim ledger (Row 4). Equality here asserts no NEW
-        # parser change since the WS3-A implementation baseline.
+        # parser change since the last authorised baseline. Baseline moved
+        # 2026-12-15 under AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-OUTPUT-
+        # ARCHITECTURE-DETERMINATION-01 §5 (authorised Option B Scena-level
+        # outputs grammar production + canonical rebuild sequence; AST
+        # behaviour preserved). Prior WS3-A baseline was 9d5ba6c2….
         import hashlib
 
         parser_path = _PROJECT_ROOT / "chord" / "parser" / "generated" / "ChordParser.py"
         digest = hashlib.sha256(parser_path.read_bytes()).hexdigest()
         self.assertEqual(
             digest,
-            "9d5ba6c27bd777b5cd37cfdfe6f242fe4ec99a980692b831952bdc77d35a2c29",
-            "the pinned generated parser must remain unchanged since the WS3-A baseline",
+            "dbaaa60f3ec61bcce4f8f73f903dd7206a78b15d084cbf8300e8adfb82513419",
+            "the pinned generated parser must remain unchanged since the WS3-D Option B baseline",
         )
 
 

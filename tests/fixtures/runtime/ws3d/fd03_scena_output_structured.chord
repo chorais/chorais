@@ -1,0 +1,26 @@
+// FD-03 (WS3-D commission §16 / addendum WS3-D-OUTPUT-01 §11): structured
+// composition output — a declared output publishes a collection value whose
+// type and structure are preserved through the canonical runtime and CLI
+// presentation (OUT-07, OB-10, OB-G3).
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FD03Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FD03ScenaOutputStructured@1.0 {
+  stage End {}
+  outputs {
+    items: ["alpha", "beta"]
+  }
+  run {
+    chorus: FD03Suite@1.0
+  }
+}

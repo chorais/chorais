@@ -443,7 +443,8 @@ ScenaSection     ::= ScenaResourcesBlock
                    | ScenaUsesField
                    | ScenaMetadataBlock
                    | ScenaGovernanceBlock
-                   | ScenaCompatibilityBlock ;
+                   | ScenaCompatibilityBlock
+                   | ScenaOutputsField ;
 
 ScenaStageDecl   ::= "stage" _ Identifier _ [ ":" _ ScenaTypeAnchor _ ] [ ScenaStageGovernance _ ] [ ScenaStageQualifier _ ] ScenaStageBody ;
 
@@ -586,6 +587,9 @@ ScenaGovernanceBlock
 
 ScenaCompatibilityBlock
                  ::= "compatibility" _ [ ":" _ ] Map ;
+
+ScenaOutputsField
+                 ::= ("output" | "outputs") _ [ ":" _ ] Map ;
 
 /* ---------- Expansions ---------- */
 

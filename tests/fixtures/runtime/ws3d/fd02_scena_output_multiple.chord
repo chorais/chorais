@@ -1,0 +1,32 @@
+// FD-02 (WS3-D commission §16 / addendum WS3-D-OUTPUT-01 §11): multiple
+// composition outputs in authored declaration order — the scena_outputs
+// metadata preserves the authored order (echoed, source_note, query_echo)
+// so CLI presentation can honour it (OB-06).
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FD02Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FD02ScenaOutputMultiple@1.0 {
+  stage Echo : tool {
+    tool greet(value: "${inputs.query | upper}", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage End {}
+  outputs {
+    echoed: "${stages.stage_Echo.greet.output_text}"
+    source_note: "fd02-multiple-outputs"
+    query_echo: "${inputs.query}"
+  }
+  run {
+    chorus: FD02Suite@1.0
+  }
+}
