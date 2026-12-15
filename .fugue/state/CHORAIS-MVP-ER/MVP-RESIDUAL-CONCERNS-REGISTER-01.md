@@ -675,3 +675,36 @@ End of addendum.
 **Unchanged by this addendum:** all other register rows keep their recorded statuses. No implementation authorisation is granted by this addendum; no Fugue future-concern identifier, owner or destination is superseded; no manifest modification.
 
 End of addendum.
+
+---
+
+## Register addendum — WS-3 FCQR currency reconciliation (additive, 2026-12-15)
+
+**Recording instrument:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-FCQR-CURRENCY-AND-PRESERVATION-01 (recorded verbatim at `.fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-FCQR-CURRENCY-AND-PRESERVATION-01.md`). This addendum is **additive Executor recording only** under the act's FCQR recording authority (§2, §4): seven dedicated FCQR Stream G rows (rows 9–15) were added to `.fugue/future/fcqr/INDEX.md`, **by reference to the existing register rows**. No register row above is rewritten; all prior addenda are preserved unchanged; **no concern is closed, reopened, merged or reassigned** (act §1; FCQR-AC-03/09/12); **no implementation authority is conferred** (Stream G rows are catalogue positions only).
+
+### FCQR currency mapping (by reference)
+
+| Register row | FCQR Stream G row | Recording note |
+|---|---|---|
+| R-24 · RC-WS3D-1 | Row 9 | ADR-0162 linkage preserved in the row; destination = adopted Runtime Resilience successor tranche, NOT opened (ratification D-7) |
+| R-22 · RC-WS3C-2 | Row 10 | Quoted-filter authoring limitation preserved verbatim in substance; destination family by-reference to RC-WS4-1 |
+| R-23 · RC-WS3C-3 | Row 11 | Itemised test-estate triage obligation preserved, including the ledgered RC-WS3C-3 golden-fingerprint/registry population |
+| R-25 · RC-SUTARTI-1 | Row 12 | Five-point deferred scope preserved |
+| R-26 · RC-CLI-A16-1 | Row 13 | Exact CLI-A16 residual R1–R4, effect assessment and final-resolution tests preserved; NOT promoted to PASS |
+| R-01 · RC-I11-1 | Row 14 | Plugin identity-collision concern preserved; ECOS-J destination |
+| R-02 · RC-P4-1 | Row 15 | Refusal-attribution concern preserved; ECOS-J / bridge diagnostics destination |
+
+(The mapping is recorded by reference only; the `INDEX.md` Stream G rows are the authoritative FCQR surface.)
+
+### Additional currency notes recorded by this addendum (no row rewritten)
+
+- **R-12 · RC-WS3A-1:** destination currency — the WS-3 closure disposition §7 concern table records its destination as the **declared-binding authoring language phase**. Recorded by reference; the R-12 row above is preserved unchanged.
+- **R-13 · RC-WS3A-2 / MVP-GOV1-01:** unchanged, OPEN under MVP-GOV1-01.
+- **R-08 · RC-FCP-1B and R-09 · C-7b:** FCQR Stream G routing preserved; C-7b retains its existing row (untouched); RC-FCP-1B rides the RC-FCP-1 parent row by-reference — no duplicate created (act §3).
+- **R-03..R-06 · RC-WS4-1/4/5/6:** existing FCQR rows untouched.
+- **ECOS-J developer-documentation concern:** preserved as additive to the RC-I11-1/RC-P4-1 ECOS-J routing (per `FUTURE-DOC-ECOS-J-DEVELOPER-DOCUMENTATION-01.md`) — not merged, not superseded.
+- **Historical GOV, DX and RC lineages:** inspected; no conflicts; no unauthorised status changes (act §4).
+
+**Unchanged by this addendum:** all register rows R-01..R-26 and all prior addenda keep their recorded statuses. This addendum records FCQR currency alignment, not an implementation authorisation; no Fugue future-concern identifier, owner or destination is superseded; no manifest or runtime change.
+
+End of addendum.

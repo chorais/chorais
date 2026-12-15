@@ -437,3 +437,46 @@ Register items: 38 numbered + §B family (34 OPEN · 4 CLOSED · Stream G 6 OPEN
 actual Stream G row population after the 2026-12-14 corrections: 8 rows, all OPEN).
 
 END OF BRIEFING
+
+---
+
+## Addendum — WS-3 FCQR currency reconciliation (2026-12-15)
+
+**Recording instrument:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-FCQR-CURRENCY-AND-PRESERVATION-01
+(recorded verbatim at
+`../../history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-FCQR-CURRENCY-AND-PRESERVATION-01.md`).
+This addendum is additive recording only under the act's FCQR recording authority (§2/§4);
+**no concern closure implied, no successor programme opened, no implementation authority conferred**.
+
+- **Seven dedicated Stream G rows added** (rows 9–15): RC-WS3D-1, RC-WS3C-2, RC-WS3C-3,
+  RC-SUTARTI-1, RC-CLI-A16-1, RC-I11-1, RC-P4-1 — each by-reference to its authoritative
+  register row and originating instrument. **Stream G rows now number fifteen**
+  (RC-WS4-1, RC-WS4-4, RC-WS4-5, RC-WS4-6, RC-FCP-1, C-8a, C-8b, C-7b, RC-WS3D-1, RC-WS3C-2,
+  RC-WS3C-3, RC-SUTARTI-1, RC-CLI-A16-1, RC-I11-1, RC-P4-1 — all OPEN as catalogue positions).
+  The earlier "Stream G 6 OPEN" count line and the "8 rows" currency line above are superseded
+  by the actual row population, per this file's established supersession convention. The
+  Initial Priority Queue is untouched (its authoritative update path remains a separate AD-FCQR act).
+- **C-8b currency note:** the participant-result accessibility obligation that C-8b carried
+  was implemented within the accepted WS3-B scope (WS3-B acceptance: C8B-01..12 12/12, recorded
+  in the MVP residual register's WS3-B addendum). The C-8b row is **retained as a catalogue
+  position** per the C-8a precedent (closed obligation, row preserved for traceability); the
+  underlying records govern the concern's status. The row itself is unchanged.
+- **RC-WS3A-1 destination currency note (by-reference):** the WS-3 closure disposition §7
+  concern table records RC-WS3A-1's destination as the **declared-binding authoring language
+  phase** (authoring ergonomics deferred from WS3-A, routed through WS3-C and the WS-3 closure
+  assessment). No dedicated Stream G row exists for RC-WS3A-1 and none is required — register
+  R-12 remains its authoritative record; no duplicate created; no row modified.
+- **RC-WS3A-2 / MVP-GOV1-01, RC-FCP-1B, C-7b, RC-WS4-1/4/5/6, the ECOS-J developer-documentation
+  concern and all historical GOV, DX and RC lineages:** inspected and preserved unchanged
+  (act §3). RC-FCP-1B rides the RC-FCP-1 parent row by-reference. Closed concerns (C-7a, C-8a,
+  RC-WS3A-5, RC-WS3C-1) remain closed.
+
+**Untouched:** all other Stream G rows, Streams A–F, the priority queue, successor initiatives
+and all other registers.
+
+**MVP register items:** register alignment recorded by-reference in the MVP residual-concerns
+register (dated additive addendum, 2026-12-15). Register count unchanged — no new register row
+was created; the seven FCQR rows map to existing register rows R-01, R-02, R-22, R-23, R-24,
+R-25, R-26.
+
+END OF ADDENDUM

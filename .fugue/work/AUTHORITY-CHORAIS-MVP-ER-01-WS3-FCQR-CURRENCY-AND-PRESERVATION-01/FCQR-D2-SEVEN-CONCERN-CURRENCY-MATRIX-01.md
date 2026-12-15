@@ -1,0 +1,17 @@
+# FCQR-D2 — Seven-Concern Currency Matrix
+
+**Authority act:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-FCQR-CURRENCY-AND-PRESERVATION-01 · 2026-12-15
+
+Verification of each concern's authoritative identifier, destination and status against the register and originating instruments before recording (act §2: "Their exact authoritative identifiers, destinations and statuses SHALL be verified before recording").
+
+| # | Concern (register row) | Verified identifier & origin | Verified status | Verified destination | Recording treatment |
+|---|---|---|---|---|---|
+| 1 | RC-WS3D-1 (R-24) | Register R-24, first recorded under WS3-D hardening ADDENDUM WS3-D-H1 (2026-12-15); updated by the CAND-0162 ratification register addendum | OPEN, DEFERRED TO RUNTIME RESILIENCE COMMISSIONING | **ADOPTED (ratification D-7): Chorais Runtime Resilience successor tranche** — NOT opened; identifier/scope/schedule require separate Authority commissioning. Architectural basis: **ADR-0162** (`docs/adr/ADR-0162-execution-suspension-checkpointing-rehydration-recovery.md`), RATIFIED WITH CONDITIONS, implementation pending | Dedicated row confirmed (act §5); ADR-0162 linkage preserved in row |
+| 2 | RC-WS3C-2 (R-22) | WS3-C acceptance disposition §4 (`WS3-C-ACCEPTANCE-AND-RESIDUAL-DISPOSITION-01`) | OPEN, DEFERRED TO CHORD LANGUAGE EVOLUTION | Chord language evolution — same destination family as RC-WS4-1 (by-reference, no duplication) | Dedicated row |
+| 3 | RC-WS3C-3 (R-23) | WS3-C acceptance disposition §5; Executor drift decision 2026-12-14 (39 failures + 1 error accepted as drift) | OPEN, SEPARATE TRIAGE REQUIRED | Post-WS-3 maintenance triage — itemised test-estate obligation with the disposition's triage-matrix routing; NOT automatically an ECOS-J implementation concern | Dedicated row |
+| 4 | RC-SUTARTI-1 (R-25) | WS3-D hardening acceptance and CLI ratification Document 1 §3 Q6; originated H3-D7 | OPEN, DEFERRED WITH EXPLICIT OWNERSHIP — no Sutarti modification authorised | Sutarti transport/CLI successor commission or CLI-alignment successor addendum (to be reconciled by the destination-establishing act) | Dedicated row; five-point scope preserved |
+| 5 | RC-CLI-A16-1 (R-26) | H4-D12 completion report CLI-A matrix; accepted WITH RESIDUAL CONCERNS by the H4 acceptance disposition §2/§6 | OPEN/QUALIFIED — CLI-A16 = PASS WITH RESIDUALS, NOT promoted to PASS (H4 disposition §6 acceptance boundary) | CLI maintenance successor: R1/R2 separate narrow help-text correction approval or accepted-stale disposition; R3 future formatter-classification commission; R4 snapshot Row 2 ratification | Dedicated row; exact residual R1–R4 and final-resolution tests preserved |
+| 6 | RC-I11-1 (R-01) | WS-1 I-11 loader acceptance §4 (2026-12-12), finding DG-I11-1; reaffirmed by WORKSTREAM-SEQUENCING-REALIGNMENT-01 (2026-12-14) | OPEN, deferred (awaiting ECOS-J scheduling) | ECOS-J Plugin Formalisation, or a separately authorised corrective commission | Dedicated row |
+| 7 | RC-P4-1 (R-02) | WS-1 Phase 4 acceptance §5.5/§7 (2026-12-12); reaffirmed 2026-12-14 | OPEN, deferred (awaiting ECOS-J scheduling or a narrowly commissioned bridge-diagnostic correction) | ECOS-J Plugin Formalisation or a separately authorised bridge-diagnostic activity | Dedicated row |
+
+All seven verified. No identifier, status or destination required correction; the recorded rows mirror the register and originating instruments exactly.
