@@ -280,4 +280,157 @@ Awaiting Authority adjudication of: PA-16/T1 promotion; adjudication item (a) (m
 - Ledger and P4 package updated in place with attributable addenda; P5 evidence untouched.
 - No new `.fugue/work/` population. No remote push. All thirteen standing pauses remain in force with the one narrow certified-surface exception.
 
+---
+
+## 15. Addendum — Authority review received, verification duties executed and successor instrument prepared (2026-12-15)
+
+### 15.1 Authority review
+
+The Authority review (figurativelycthulhu) directs:
+
+- **Corrective acceptance**: COR-01..COR-18 18/18 ACCEPT; SF4-T1..T8 8/8 ACCEPT; **PA-16 PROMOTE TO PASS**; **T1 PROMOTE TO PASS**; T10 REMAIN PARTIAL until re-freeze; WS5-A11 ACCEPT COMPLETE; PA-04 RETAIN QUALIFICATION; WS5-A realisation R4 RUNTIME-REALISED; R5 NOT CLAIMED.
+- **Adjudication item (a)**: the persona-argument marker-resolution extension is ACCEPTED AS WITHIN THE EXISTING CERTIFIED-SURFACE EXCEPTION (reuses `_ws3a_resolve_authored_container`; loud missing-reference failures; no second resolver; parallel interception unchanged); attribution accepted under the existing persona-dispatch and WS-3 binding provisions; no additional certified-surface expansion required.
+- **Adjudication item (b)**: future-concern registration AUTHORISED — proposed **RC-WS5A-TOOL-BINDING-01**, "Persona and Tool Co-execution Through Canonical Chord Provider Binding", OPEN/DEFERRED, owner = existing provider-binding and frozen-contract governance owner (to be verified through Fugue), reconsideration trigger = commissioning of a multi-capability Chord execution pathway requiring both persona and tool stages, closure requirement = demonstrate a canonical Chord composition executing both a governed persona stage and a successful tool stage without weakening EBC-1B or changing frozen contracts without authority. Zed directed to check for an equivalent existing concern before allocating the final identifier.
+- **Residual concerns** RC-WS5A-P-1..4 remain unchanged; the new tool-layer concern SHALL NOT be absorbed into one of them without an equivalence determination.
+- **XM8 re-freeze**: final proposed population = exactly three digest re-pins (§8 table of this package); manifest `0cb17142…`, 398 members; `persona_executor.py` unchanged at its accepted pin; the prepared consolidated re-freeze act is recommended for issue; before applying it Zed must independently reverify the digests and confirm no intervening implementation change.
+- **Sequencing**: record determinations → register the tool-layer concern through Fugue → issue and execute the three-entry re-freeze → verify fully green lockdown/sanity/regression → accept T10 once preservation is complete → issue WS5-A final closure with carried concerns → prepare WS5-B separately (R-17, C-7b). **WS5-A SHALL NOT be closed before the re-freeze is verified.**
+- **Successor instrument**: AUTHORITY-CHORAIS-MVP-ER-01-WS5A-CORRECTIVE-ACCEPTANCE-AND-XM8-ISSUE-01, combining the corrective adjudications, future-concern registration direction and bounded re-freeze authority without reopening implementation.
+
+### 15.2 Zed verification duties — EXECUTED (read-only; 2026-12-15)
+
+**Equivalent-concern check (item (b) precondition) — NO EQUIVALENT CONCERN EXISTS.** Search of `.fugue/state/CHORAIS-MVP-ER/MVP-RESIDUAL-CONCERNS-REGISTER-01.md` (25 titled concerns) plus targeted searches for provider-binding, persona/tool co-execution and co-execution terms found no concern covering the frozen provider-binding registry limitation. Closest neighbours, both DISTINCT in scope: (1) the aggregate-body concern (R-16 family, register ~L289) — tool invocation rows inside `> aggregate` bodies; (2) the Level-S parallel tool-work concern (register ~L307) — tool rows inside `> parallel` bodies. Neither addresses persona+tool co-execution via the frozen provider-binding layer. The C-8b WS3-B closure qualification (register L399) preserves "persona-specific result bindings" as a WS3-B boundary note, not an open co-execution concern. **The identifier RC-WS5A-TOOL-BINDING-01 is unallocated and recommended for use; no absorption into RC-WS5A-P-1..4, R-16 or the Level-S concern applies.**
+
+**Digest reverification (§5 precondition) — ALL MATCH, NO INTERVENING CHANGE.** Independently recomputed via `shasum -a 256` and cross-checked against the proposed re-pin table:
+
+- `chord/ir/effective_builder.py` → `81ea7c10a27daf804c620b8eeec12969c263c861c2ed979d1c823286fd8c1700` — MATCH
+- `chorais/runtime/stage_executor.py` → `d9390b09b800cff43a8c59a77a20edeb47659011e10eba454cc7228417da73eb` — MATCH
+- `chord/bootstrap/run_chord.py` → `1280925bce7d5a9b1a60fb3b716cd5d67474cf239f3cdf638f74b404a7446555` — MATCH
+- `chorais/runtime/persona_executor.py` → `f0588c9193326b9155fc6c532bd86e4524574c215e3109fc61609bb666562b66` — accepted pin UNCHANGED
+- `tests/fixtures/mvp/lockdown_manifest.json` → `0cb171421964b80d88c3ca043218858f27bbf5d412144cebe098bb8b1c5c9a3c` — baseline byte-identical; membership recounted **398**
+- `git status --porcelain` on all five paths: CLEAN — no intervening implementation change (HEAD `dea7795f`, corrective commit)
+- Full battery spot-verification: `chord-sanity tests` **149/149**; XM8 lockdown `tests/mvp/test_xm8_lockdown.py` **3 failed (exactly rows 1+2+3: stage_executor.py, run_chord.py, effective_builder.py) / 3 passed / 401 subtests** — the authorised posture, zero unexplained drift
+
+### 15.3 Successor instrument — DRAFT FOR AUTHORITY ISSUE (the Executor issues nothing)
+
+```
+AUTHORITY-CHORAIS-MVP-ER-01-WS5A-CORRECTIVE-ACCEPTANCE-AND-XM8-ISSUE-01
+Authority Disposition: WS5-A Corrective Acceptance, Tool-Binding Concern Registration and Consolidated XM8 Re-Freeze Issue
+
+Authority: figurativelycthulhu
+Executor: Zed
+Programme: Chorais MVP Execution Realisation
+Tranche: CHORAIS-MVP-ER-01
+Workstream: CHORAIS-MVP-ER-01-WS-5
+Phase: WS5-A, Canonical Single-Persona Execution
+Classification: Corrective acceptance adjudication, future-concern registration direction and bounded XM8 re-freeze authority
+Status: DRAFT FOR AUTHORITY ISSUE
+
+Governing instruments:
+- AUTHORITY-CHORAIS-MVP-ER-01-WS5A-P5-STRUCTURAL-FINDINGS-AND-CORRECTIVE-DIRECTION-01
+- AUTHORITY-CHORAIS-MVP-ER-01-WS5A-PROVIDER-RESOLUTION-AND-MATERIALISATION-IMPLEMENTATION-01
+- AUTHORITY-CHORAIS-MVP-ER-01-WS5A-CERTIFIED-SURFACE-AND-DREQ1-DISPOSITION-01
+- AUTHORITY-CHORAIS-MVP-ER-01-WS5-A-PERSONA-EXECUTION-REALISATION-01
+- WS5-A2-P-PROVIDER-AND-MATERIALISATION-01
+
+Evidence: WS5A-SF3B-CORRECTIVE-COMPLETION-COR01-COR18-01.md (§§1–14), P4 preservation package (§10 addendum, three-re-pin diff), interim XM8 drift ledger (rows 1–3).
+
+1. Purpose
+
+The Authority determines:
+- Acceptance of the WS5-A corrective implementation (SF-3(b) bootstrap correction and SF-4 literal-CLI revalidation).
+- Promotion of PA-16 and T1 to PASS.
+- Acceptance of the marker-resolution extension within the existing certified-surface exception.
+- Registration of the tool-binding limitation as a separate future concern.
+- Issue of the consolidated WS5-A XM8 re-freeze act with its complete authorised population.
+- The sequencing of re-freeze verification, T10 acceptance and WS5-A closure.
+
+No implementation work is reopened or authorised by this instrument.
+
+2. Corrective acceptance
+
+Determination table:
+
+| Population | Determination |
+|---|---|
+| COR-01..COR-18 | 18/18 ACCEPT |
+| SF4-T1..T8 | 8/8 ACCEPT |
+| PA-16 | PROMOTE TO PASS |
+| T1 | PROMOTE TO PASS |
+| T10 | REMAIN PARTIAL until the re-freeze is verified |
+| WS5-A11 | ACCEPT COMPLETE |
+| PA-04 | RETAIN QUALIFICATION (authorability limitation, RC-WS5A-P-1) |
+| WS5-A realisation | R4 RUNTIME-REALISED |
+| R5 | NOT CLAIMED |
+
+The corrected literal CLI pathway demonstrates actual persona execution, downstream field-keyed binding consumption and declared composition output.
+
+3. Marker-resolution adjudication (P5-disposition item (a))
+
+ACCEPTED AS WITHIN THE EXISTING CERTIFIED-SURFACE EXCEPTION. The `chorais/runtime/stage_executor.py` persona-argument marker resolution reuses the existing `_ws3a_resolve_authored_container` resolver, resolves authored persona arguments before execution, preserves loud missing-reference failures, introduces no second resolver and leaves parallel-persona interception unchanged. Attribution is accepted under the existing persona-dispatch (certified-surface §3.3 "Persona stage-kind dispatch") and WS-3 binding provisions (disposition §8 "Return persona results through the WS-3 binding model"). No additional certified-surface expansion is required for this change. Ledger row 2's SF-4 revalidation addendum stands as the authoritative attribution record.
+
+4. Tool-layer future concern (P5-disposition item (b))
+
+The Authority AUTHORISES REGISTRATION of:
+
+- Identifier: RC-WS5A-TOOL-BINDING-01 (verified unallocated; no equivalent existing concern — the R-16 aggregate-body and Level-S parallel tool-work concerns are distinct in scope; no absorption into RC-WS5A-P-1..4 without an equivalence determination, and none applies).
+- Title: Persona and Tool Co-execution Through Canonical Chord Provider Binding.
+- Status: OPEN, DEFERRED.
+- Owner: the existing provider-binding and frozen-contract governance owner, to be verified through Fugue.
+- Reconsideration trigger: commissioning of a multi-capability Chord execution pathway requiring both persona and tool stages.
+- Closure requirement: demonstrate a canonical Chord composition executing both a governed persona stage and a successful tool stage, without weakening EBC-1B or changing frozen contracts without authority.
+- Basis: verified source evidence recorded at the corrective completion package §9 (fixed three-id provider registry `provider_backed_tools.py` L681–703; `mapKey : IDENTIFIER | PERSONA | CLUSTER` grammar `Chord.g4` L956–961; fifteen `_TOOL_CAPABILITY_IDS` `provider_binding_v1.py` L9–25 with KeyError on unknown ids; `_unbound_target` fallback → `runtime.tool.provider_not_found`; unwired `IntrinsicToolExecutor`; EBC-1B registry-gated validation).
+- Effect on WS5-A: none — the finding affects no COR gate, no SF4 result and PA-16; the accepted WS-3 downstream consumer is a persona stage.
+
+Zed SHALL register the concern through the established Fugue process with its authoritative description preserved verbatim.
+
+5. Residual concerns — unchanged
+
+RC-WS5A-P-1 OPEN (provider/model authorability); RC-WS5A-P-2 OPEN (narrowed authorability limitation); RC-WS5A-P-3 OPEN (CIET-owned IOValidator integration); RC-WS5A-P-4 WS5-A aspect satisfied, underlying governanceMetadata/InitVar characteristic preserved. R-17 remains OPEN, phased. C-7b remains OPEN under FCQR Stream G. D-REQ-1 remains administratively CLOSED. C-8a/C-8b qualifications remain binding.
+
+6. XM8 re-freeze issue and execution
+
+The Authority ISSUES the prepared consolidated re-freeze act AUTHORITY-CHORAIS-MVP-ER-01-WS5A-XM8-CONSOLIDATED-REFREEZE-01 (draft at the P4 package §7, updated §10.3) for execution by Zed, with the complete authorised population of exactly THREE digest re-pins and NO membership change:
+
+| # | Path | Pre (manifest pin) | Authorised post |
+|---|---|---|---|
+| 1 | chord/ir/effective_builder.py | 54cf3c69… | 81ea7c10a27daf804c620b8eeec12969c263c861c2ed979d1c823286fd8c1700 |
+| 2 | chorais/runtime/stage_executor.py | 86f6dd2a61ad63df51146f7fad37031fb2a157798ea3a3e062a62f979e025594 | d9390b09b800cff43a8c59a77a20edeb47659011e10eba454cc7228417da73eb |
+| 3 | chord/bootstrap/run_chord.py | 6ebbb09f… | 1280925bce7d5a9b1a60fb3b716cd5d67474cf239f3cdf638f74b404a7446555 |
+
+Conditions precedent (verified by Zed at the corrective completion package §15.2, 2026-12-15): all three current digests recomputed and MATCH; manifest byte-identical `0cb17142…`, 398 members; `persona_executor.py` UNCHANGED at `f0588c91…` (no re-pin); no intervening implementation change; lockdown at the authorised three-row posture. Zed SHALL reconfirm these facts immediately before applying the manifest change and SHALL re-run lockdown afterwards, expecting 0 failed / 404 subtests. Any discrepancy between recomputation and this population stops execution. Zed SHALL preserve D-REQ-1 closure and SHALL NOT add, remove or alter any other manifest entry.
+
+7. Sequencing
+
+1. Record the corrective acceptance and PA-16/T1 determinations.
+2. Register RC-WS5A-TOOL-BINDING-01 through Fugue.
+3. Execute the three-entry XM8 re-freeze.
+4. Verify fully green lockdown, sanity and regression.
+5. Accept T10 once preservation is complete.
+6. Issue WS5-A final closure with carried concerns.
+7. Prepare WS5-B separately, including R-17 and C-7b reconsideration.
+
+WS5-A SHALL NOT be closed before the re-freeze is verified. Steps 5–7 require separate Authority acts at their applicable points.
+
+8. Continuing restrictions
+
+No implementation reopening. All thirteen standing pauses remain in force with the one narrow certified-surface exception. No grammar/parser change. No new provider transport. No cluster cognition or consensus. WS5-B remains UNOPENED. WS-6 remains UNOPENED. No remote Git push.
+
+Sign-off
+
+Authority: figurativelycthulhu
+Disposition: CORRECTIVE ACCEPTANCE AND XM8 RE-FREEZE ISSUE
+PA-16/T1: PROMOTED TO PASS
+RC-WS5A-TOOL-BINDING-01: REGISTRATION AUTHORISED
+XM8: THREE-ENTRY RE-FREEZE AUTHORISED AND ISSUED FOR EXECUTION
+WS5-A closure: RESERVED pending verified preservation
+WS5-B: NOT OPENED
+Remote push: NOT AUTHORISED
+
+End of Authority Disposition.
+```
+
+### 15.4 Executor posture
+
+The draft instrument is prepared for Authority issue. Upon formal issue Zed SHALL execute sequencing steps 1–4 (determinations already recorded additively in the session log and active-tranche; concern registration; re-freeze execution; green verification) and return the T10 acceptance input for steps 5–7. WS5-A closure remains RESERVED.
+
 **End of WS5A-SF3B-CORRECTIVE-COMPLETION-COR01-COR18-01.md**
