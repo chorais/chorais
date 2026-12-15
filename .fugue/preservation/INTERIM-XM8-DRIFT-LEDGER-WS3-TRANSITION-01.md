@@ -705,3 +705,89 @@ FD conformance suite, parser-pin baseline move). All digests recomputed live via
 8. Unexplained drift: **NONE**. Consolidated post-WS-3 re-freeze remains deferred.
    Current drift population: **18 authorised pinned surfaces** (Rows 1–14 + the 4
    D5-attributed members) + unpinned WS3-A/B/C/D surfaces recorded above.
+
+## WS3-D-H4 authorisation rows (recorded BEFORE modification, 2026-12-15)
+
+Per the ratified disposition AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-HARDENING-ACCEPTANCE-AND-CLI-RATIFICATION-01
+(§4 bounded CLI implementation authority, Q1–Q7) and ADDENDUM WS3-D-H4 (gates H4-0..H4-10,
+permitted-surface schedule fixed in `WS3-D-H4-OPENING-SCOPE-RECORD-01.md` §6/§8), ledger rows are
+recorded before any modification. All pre-edit digests below were re-verified live via
+`shasum -a 256` immediately before this section was written; zero drift against the accepted
+WS3-D output-realisation end-state at record time.
+
+### Surfaces (WS3-D-H4, CLI alignment Q1–Q7)
+
+| File | Status | Pre-edit digest (verified 2026-12-15) | Planned change |
+|---|---|---|---|
+| `chord/cli.py` | XM8-POPPED (extends Row 13/Group D5 attribution) | `7398fc7c5ca461732a8d2042a1d1460c4469e6bd18cc258913867c9e6cb03e62` | Q5 help-text corrections only (H3-D6 rows 1, 2, 3, 5): CHORAIS_OUTPUT_FORMAT epilog claim scoped to truth; explain/inspect `--output` help claims corrected; `test --output` help gains ratified-canonical pointer. No behaviour change |
+| `chorais/cli/main.py` | Unpinned, ledger-tracked | `d85f8f43f28cef67e4e7687ca75c4716d861a4dc9153c561acdbe1d5937fc434` | Q1/Q2: per-command `--output text|json|yaml` on the `run` subcommand (dest `run_output`, argparse choices); Q1 precedence helper applied to BOTH replay and new-run paths; Q3 T2 text presentation (OUTPUTS block + concise envelope summary) mirroring `chord/test_runner/reporter.py` style; Q4 new-run yaml fail-explicit (no silent JSON substitution); run subparser + global `--output-format` help updated for documented precedence. No frozen RuntimeResult change, no second resolver |
+| `chorais/cli/runtime_cli.py` | Unpinned, ledger-tracked | `c5bc075d98db8c1551d60e7a4b62ff685332c404eb69e97257f273ef96c8f71e` | Q4 (H3-D5): `format_output` fail-explicit — yaml `ImportError` raises explicit error (no silent JSON); unknown format raises `ValueError` (no silent fallthrough). TEXT mode unchanged (documented envelope-command contract for debug/trace/governance) |
+| `chorais/observability/_core.py` | Unpinned, ledger-tracked | `c7fc524419f3e247c3fadcd80f970e559ad1faefb1c37749b6b84152447d345e` | Q4 (H3-D5): `render_result` unknown format raises `ValueError` instead of silent json substitution. Argparse-restricted callers unaffected in valid paths |
+| `chord/test_runner/reporter.py` | Unpinned, ledger-tracked | `71f7ca9a03ec0dd6276c1b4f1d70e9dfe5cbaf6e49da02185b6ff756383b95ec` | Q4 (H3-D5): `report_run_result` yaml `ImportError` raises explicit error instead of `pass`-to-JSON fallthrough (dead-code hardening; `pyyaml>=6.0` declared dep) |
+
+Excluded at this stage (explicitly out of the H4 permitted-surface schedule, §6/§8 of the
+opening record): sutarti `_format_output` (Q6 deferral with explicit ownership),
+`chorais/cli/text_formatters.py`, `chorais/cli/cli_output_wrapper.py`,
+`chord/cli_helpers/output_system.py`, `chorais/cli/argparse_utils.py` global help
+(observed residual OUT-OF-CATALOGUE claim — recorded in H4-D6, not edited without Authority
+return). Additive test/fixture/docs surfaces (`tests/unit/*`, `.chord` fixtures,
+`docs/*-matrix.md`, `.fugue/work/...` deliverables) are unpinned and ledger-tracked on
+completion.
+
+Pre-modification gate posture: Gate H4-0 PASS recorded; XM8 lockdown 18 failed / 3 passed /
+385 subtests with zero unexplained drift (consistent with the accepted 18-surface population);
+interim ledger open.
+
+## WS3-D-H4 close-out gate record — CLI alignment implementation (2026-12-15)
+
+Executed after the complete H4 behavioural phase (gates H4-1..H4-9). All digests
+recomputed live via `shasum -a 256` at close-out, after the final test-suite
+corrections (CP parity fixture map syntax, `memory_kv` table name, CP-09 argv
+construction) — no code file was modified after these digests were taken.
+
+1. Resulting digests of the five ledger-authorised surfaces (pre-edit values in
+   the H4 authorisation rows above):
+
+   | File | Pre-edit digest | Resulting digest | Status |
+   |---|---|---|---|
+   | `chord/cli.py` | `7398fc7c5ca461732a8d2042a1d1460c4469e6bd18cc258913867c9e6cb03e62` | `383526505816a49b9761782763117faf7f8432a0da95c9e8148dd3ecec63af39` | Q5 help-text corrections only; no behaviour change |
+   | `chorais/cli/main.py` | `d85f8f43f28cef67e4e7687ca75c4716d861a4dc9153c561acdbe1d5937fc434` | `ff8b16859e7214586d399442b9bf7e6c6a29f5b93275c5e6e537e92d7927a8ff` | Q1/Q2/Q3/Q4 implemented as scheduled |
+   | `chorais/cli/runtime_cli.py` | `c5bc075d98db8c1551d60e7a4b62ff685332c404eb69e97257f273ef96c8f71e` | `55d79fe0fa3d2c9632135307abbdd143cd97f2c386cc93c6e8f706f0225dc0c6` | Q4 fail-explicit (text mode unchanged) |
+   | `chorais/observability/_core.py` | `c7fc524419f3e247c3fadcd80f970e559ad1faefb1c37749b6b84152447d345e` | `7a293a86622b5383ad61b475fac0e45f38c82ad1b0a65aaf55a3af34c9ee424e` | Q4 fail-explicit |
+   | `chord/test_runner/reporter.py` | `71f7ca9a03ec0dd6276c1b4f1d70e9dfe5cbaf6e49da02185b6ff756383b95ec` | `f09d722c27fb8e7cd5339fce3c932887dc64bf04f061207c32bb7d9d9ff56f50` | Q4 fail-explicit dead-code hardening |
+
+2. Additional ledger-tracked unpinned surface (attributed under Q2):
+
+   | File | Pre-edit digest | Resulting digest | Change |
+   |---|---|---|---|
+   | `chorais/runtime/cli_lsp_schema_snapshot.json` | `308ce428842babc7308896584eb10cd8ebd1125fd2c158db54931fc2b0031480` | `adcfb8dc78e59c433a1b05ed6fda85587099111d7ff1019d2dd61ae80e4dcc03` | `run` options list gains the Q2-authorised per-command `--output` flag. NOT XM8-pinned; not in `api_freeze_manifest.json` frozen scope; additive CLI-contract test fixture consistent with prior authorised CLI additions (`--envelope-in`, `--replay-golden-validate`, `--trace-output`) |
+
+3. Additive unpinned test surfaces (new modules, recorded for traceability):
+   - `tests/unit/test_cli_output_parity_h3.py` — rewritten per ratified contract;
+     CP-01..CP-12 families plus retained CLI-PARITY families. Digest:
+     `c26f0ad6aee72a62562cdfc16e299ca4ec0bce8718ae515f8dbab9a08c7a3cb8`.
+   - `tests/unit/test_ws3d_h4_probe_output_evidence.py` — NEW; SP-H4-01..05 plus
+     supplementary memory-output/no-extra-write evidence through the real System
+     Probe wheel. Digest:
+     `13e7ad65289d1a497eda996ed1e49d30d4fa61f10a8b9fa78dc0020c24049cf8`.
+
+4. XM8 lockdown at gate (`pytest tests/mvp/test_xm8_lockdown.py -q`): **18 failed /
+   3 passed / 385 subtests passed**. Exact path-and-digest reconciliation: the 18
+   unique failing paths reconcile one-to-one to the accepted WS3-C 14-path set plus
+   the 4 D5-attributed members (`chord/ir/types.py`,
+   `chord/parser/generated/ChordVisitor.py`, `chord/bootstrap/chord_to_scena.py`,
+   `chord/cli.py`). **Zero unexplained drift.** Manifest digest verified unchanged;
+   no manifest modification performed.
+
+5. Regression/sanity posture at gate: full unit regression `pytest tests/unit -q` →
+   **10,541 passed, 12 skipped, 0 failed** (baseline at WS3-D hardening acceptance:
+   10,525 passed / 12 skipped / 0 failed at record date; delta = rewritten CP parity
+   families + new SP-H4 evidence module); `scripts/chord-sanity-all` → **141/141**.
+   One transient regression failure (`test_runtime_api_freeze_x141 ::
+   test_cli_schema_snapshot_frozen`) was the unpinned CLI-schema test fixture
+   observing the Q2-authorised `--output` flag; resolved by the Row 2 snapshot
+   update above, then re-verified in the full clean run.
+
+6. Unexplained drift: **NONE**. Consolidated post-WS-3 re-freeze remains deferred.
+   Current drift population: **18 authorised pinned surfaces** (Rows 1–14 + the 4
+   D5-attributed members) + unpinned WS3-A/B/C/D/H4 surfaces recorded above.

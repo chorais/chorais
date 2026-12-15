@@ -150,6 +150,7 @@
           "--envelope-in",
           "--envelope-out",
           "--mode",
+          "--output",
           "--replay-golden-validate",
           "--trace-output"
         ],

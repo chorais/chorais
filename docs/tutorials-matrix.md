@@ -28,6 +28,8 @@
 
 **Future placeholders (DM-D6).** WS3-D memory, WS-5 persona execution, WS-6 cluster cognition, and Lattice knowledge and understanding (plus MCP integration, held as DOC-EX-034 in `docs/examples-matrix.md`) appear here as clearly marked EVIDENCE-PENDING designators. The former WS3-C placeholder (DOC-TUT-005) was updated additively at WS3-C acceptance, and the former WS3-D placeholder (DOC-TUT-006, with DOC-WT-005) was updated additively at the WS3-D gate — placeholder identifiers were preserved, not renumbered. Remaining EVIDENCE-PENDING placeholders: WS-5 (DOC-WT-006, DOC-TUT-009), WS-6/Lattice (DOC-TUT-010), MCP (DOC-EX-034).
 
+**H4 CLI-alignment update (2026-12-15).** DOC-TUT-011 was updated additively at the WS3-D-H4 CLI-alignment gate (ADDENDUM WS3-D-H4 under AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-HARDENING-ACCEPTANCE-AND-CLI-RATIFICATION-01): the ratified `--output text|json|yaml` vocabulary on both canonical run commands (Q1/Q2), per-command/global precedence, fail-explicit format handling (Q4), the T2 text presentation (Q3), the Q7 exit-code qualification (exit 0 does not prove every declared output resolved) and the Q5 env-var correction (no `CHORAIS_OUTPUT_FORMAT` precedence exists) are now represented. No designator identifier was renumbered; no tutorial generation is authorised.
+
 ---
 
 ## Designator index
@@ -336,7 +338,7 @@
 - **Scenario:** A complete learning journey: design, build, execute, test and extend a stateful Chorais application that persists values across executions, handles absence deliberately, and returns explicit, scriptable composition outputs.
 - **Audience:** Developers who have completed an introductory tutorial and want the full WS3-D capability set.
 - **Learning objective:** Master the WS3-D developer journey from problem to verified extension: memory authoring and governance, cross-execution persistence, `default`/`exists` absence semantics, declarative composition output, CLI observation, and repeatable verification.
-- **Capabilities:** All WS3-D capabilities (D1 memory governance, D2 `memory.` resolution, D3 persistence, D4 absence semantics, D5 composition output); CLI OUTPUTS block; WS3-C transformation chains; MVP-GOV1-01 governance.
+- **Capabilities:** All WS3-D capabilities (D1 memory governance, D2 `memory.` resolution, D3 persistence, D4 absence semantics, D5 composition output); CLI OUTPUTS block; CLI output-option vocabulary `--output text|json|yaml` on both `chord run` and `chorais run` (ratified Q1/Q2: per-command `--output` precedes global `--output-format`; T2 text mode = OUTPUTS block + envelope summary; Q4 unsupported formats fail explicitly); WS3-C transformation chains; MVP-GOV1-01 governance.
 - **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D.
 - **Realisation:** R4 RUNTIME-REALISED (labelled content; sections must be labelled runtime-realised, not end-user operational — no R5 claims).
 - **Prior knowledge:** DOC-TUT-006 (memory-backed workflow) or DOC-WT-005/009 or equivalent; DOC-TUT-002 for basics.
@@ -344,10 +346,10 @@
 - **Concept progression:** stateful design → memory authoring → persistence → retrieval and transformation → absence handling → output publication → CLI observation → negative paths → extension and verification.
 - **Required examples:** DOC-EX-041–050. Required walkthroughs: DOC-WT-005, DOC-WT-008, DOC-WT-009, DOC-WT-010.
 - **Fixture references:** `tests/fixtures/runtime/ws3d/fd01..fd10` (positives and the fd10 runtime negative); `tests/fixtures/runtime/ws3d/fd11..fd14` (lowering negatives, for the design-level discussion of what is rejected before runtime); `tests/fixtures/runtime/ws3d/fd15..fd17` (integrated journey — added at the WS3-D Completion Hardening gate; see DOC-WT-010 / DOC-EX-050).
-- **Runtime evidence:** `tests/unit/test_ws3d_memory_absence_realisation.py`; `tests/unit/test_sqlite_scope_backend_d3.py`; `tests/unit/test_ws3d_scena_output_realisation.py` (OUT-B + OB gates); `tests/unit/test_ws3d_fixture_corpus_fd.py` FD-AC-01..09; `tests/unit/test_ws3d_integrated_journey_h2.py` IE-01..16 (added at the hardening gate); `chord-sanity-all` 138/138 at the WS3-D gate, 141/141 at the hardening gate.
+- **Runtime evidence:** `tests/unit/test_ws3d_memory_absence_realisation.py`; `tests/unit/test_sqlite_scope_backend_d3.py`; `tests/unit/test_ws3d_scena_output_realisation.py` (OUT-B + OB gates); `tests/unit/test_ws3d_fixture_corpus_fd.py` FD-AC-01..09; `tests/unit/test_ws3d_integrated_journey_h2.py` IE-01..16 (added at the hardening gate); H4 CLI alignment: `tests/unit/test_cli_output_parity_h3.py` CP-01..CP-12, `tests/unit/test_ws3d_h4_probe_output_evidence.py` SP-H4-01..05 (added at the H4 CLI-alignment gate); `chord-sanity-all` 138/138 at the WS3-D gate, 141/141 at the hardening gate, 141/141 at the H4 CLI-alignment gate.
 - **Exercises:** UNRECORDED.
 - **Verification questions:** UNRECORDED.
-- **Common mistakes:** UNRECORDED (expected: conflating output with persistence (D-2/D-3); expecting transformation to rescue ineligible join participants; treating refusal as absence).
+- **Common mistakes:** UNRECORDED (expected: conflating output with persistence (D-2/D-3); expecting transformation to rescue ineligible join participants; treating refusal as absence; treating a zero exit code as proof that every declared output resolved — Q7 qualification: output-resolution failures remain attributable in the result payload even when the process exits 0; assuming environment variables such as `CHORAIS_OUTPUT_FORMAT` carry precedence that the implementation does not provide (Q5: no env-var behaviour is authorised)).
 - **Completion criteria:** Reader builds and verifies a complete stateful composition with declared outputs, absence handling and governance boundaries, extending the fd fixture family with their own validated example.
 - **Suggested next tutorial:** UNRECORDED (governance authoring awaits RC-WS3A-2; plugin formalisation awaits ECOS-J).
 - **Expected outcome:** Reader can independently design, implement, test and extend WS3-D-class Chorais applications.

@@ -307,11 +307,19 @@ class ObservabilityToolV1Base:
 
 
 def render_result(result: Mapping[str, Any], fmt: str = "json") -> str:
+    """Render an analysis result; fail-explicit for unsupported formats.
+
+    WS3-D-H4 gate H4-5 (H3-D5): an unsupported format raises ``ValueError``
+    instead of silently substituting JSON. Callers are argparse-restricted to
+    json/table/ndjson, so the raise only fires on programmatic misuse.
+    """
     if fmt == "table":
         return render_table(result.get("columns", ("message",)), coerce_sequence(result.get("rows", [])))
     if fmt == "ndjson":
         return canonical_json(dict(result), pretty=False)
-    return canonical_json(dict(result), pretty=True)
+    if fmt == "json":
+        return canonical_json(dict(result), pretty=True)
+    raise ValueError(f"unsupported output format: {fmt!r}")
 
 
 def error_result(tool_name: str, message: str, details: Mapping[str, Any] | None = None) -> dict[str, Any]:

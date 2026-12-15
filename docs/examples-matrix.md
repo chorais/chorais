@@ -907,6 +907,8 @@
 
 ## WS3-D memory, persistence and composition-output examples (R4)
 
+**H4 CLI-alignment update (2026-12-15).** DOC-EX-048 was updated additively at the WS3-D-H4 CLI-alignment gate (ADDENDUM WS3-D-H4 under AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-HARDENING-ACCEPTANCE-AND-CLI-RATIFICATION-01): `chorais run` gained the ratified per-command `--output text|json|yaml` option (Q2), T2 text presentation (OUTPUTS block + envelope summary, Q3), fail-explicit unsupported-format handling (Q4), and per-command-over-global precedence documentation. No designator identifier was renumbered; historical figures are preserved with "at record date" attribution.
+
 ### DOC-EX-041 — Memory write and output pairing
 - **ID:** DOC-EX-041
 - **Title:** Memory write and output pairing
@@ -1054,18 +1056,18 @@
 - **Scenario:** Execute a composition with declared outputs via `chord run` and `chorais run` and observe the dedicated always-visible expanded OUTPUTS block, independent of trace/verbosity/debug settings.
 - **Audience:** All Chorais developers (CLI users).
 - **Learning objective:** Understand that declared outputs are part of the composition result (not diagnostics): displayed automatically, expanded by default, names and declared order preserved, structured values preserved in `--output json`/`chorais run` JSON modes, refusal-safe presentation, no additional flag required.
-- **Capabilities:** CLI presentation boundary (`chord run --output` text/json/yaml; `chorais run` JSON); canonical output consumption (no re-resolution); output-block visibility rules (OUT-BLOCK-1..6).
+- **Capabilities:** CLI presentation boundary (`chord run --output` text/json/yaml; `chorais run --output` text/json/yaml — ratified T2 text presentation: expanded OUTPUTS block plus concise execution-envelope summary); per-command `--output` precedence over global `--output-format` (Q2); fail-explicit unsupported-format handling (Q4); canonical output consumption (no re-resolution); output-block visibility rules (OUT-BLOCK-1..6).
 - **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D (D5; ADDENDUM WS3-D-OUTPUT-01).
 - **Realisation:** R4 RUNTIME-REALISED (labelled content).
 - **Dependencies:** DOC-EX-046.
 - **Fixture references:** `tests/fixtures/runtime/ws3d/fd01..fd03` (presentation inputs); fd10 (failure indication).
-- **Runtime evidence:** `test_ws3d_scena_output_realisation.py` OB-01..OB-20 gate family (incl. `test_ob_15_no_declared_outputs_byte_identical`); probe scripts `.fugue/work/...WS3-D.../probes/ws3d_ob_cli_probe.py`; `chord-sanity-all`.
+- **Runtime evidence:** `test_ws3d_scena_output_realisation.py` OB-01..OB-20 gate family (incl. `test_ob_15_no_declared_outputs_byte_identical`); probe scripts `.fugue/work/...WS3-D.../probes/ws3d_ob_cli_probe.py`; `chord-sanity-all`; H4 CLI alignment: `tests/unit/test_cli_output_parity_h3.py` CP-01..CP-12 families (cross-command parity, precedence, fail-explicit) and `tests/unit/test_ws3d_h4_probe_output_evidence.py` SP-H4-01..05 (probe end-to-end through both CLI commands).
 - **Expected outcome:** OUTPUTS block visible through both CLI commands regardless of trace settings; structured modes carry typed `outputs` data; failure shown as explicit failure indication; refused values never displayed.
 - **Negative cases:** Failed output reported as failure, never as a successful empty value (OUT-BLOCK-5); governance-refused output shows attributable refusal status without disclosing the value (OUT-BLOCK-6).
 - **Generation status:** READY-FOR-GENERATION.
 - **Destination:** `docs/examples/chord-example-cli-outputs-block.md`
 - **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
-- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01 (§10, §13 OUT matrix); ADDENDUM WS3-D-OUTPUT-01 (§2–§8).
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01 (§10, §13 OUT matrix); ADDENDUM WS3-D-OUTPUT-01 (§2–§8); AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-HARDENING-ACCEPTANCE-AND-CLI-RATIFICATION-01 (§3 Q1–Q7, §5 CLI-A01..A18) + ADDENDUM WS3-D-H4 (§5–§9). Capabilities line updated additively at the H4 CLI-alignment gate (2026-12-15): `chorais run` gained the ratified per-command `--output text|json|yaml` option (Q2/Q3); previously only `chorais run` JSON was realised.
 
 ### DOC-EX-049 — Governance refusal at output (negative)
 - **ID:** DOC-EX-049

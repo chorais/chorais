@@ -880,20 +880,25 @@ def replay_golden_validate(
 def format_output(data: Any, fmt: str = "json") -> str:
     """Format data deterministically as JSON, YAML, or text.
 
-    JSON uses sorted keys and ``,``/``:`` separators. YAML falls back to JSON if
-    PyYAML is unavailable. Text renders a compact canonical JSON representation.
+    JSON uses sorted keys and ``,``/``:`` separators. Text renders a compact
+    canonical JSON representation (the documented envelope-command contract).
+    Fail-explicit (WS3-D-H4 gate H4-5 / H3-D5): YAML raises ``RuntimeError``
+    when PyYAML is unavailable and unsupported formats raise ``ValueError`` —
+    no silent JSON substitution or fallthrough.
     """
     fmt = (fmt or "json").lower()
     if fmt == "yaml":
         try:
             import yaml
-
-            return yaml.dump(data, default_flow_style=False, sort_keys=True)
-        except ImportError:
-            return json.dumps(data, sort_keys=True, separators=(",", ":"))
-    if fmt == "text":
+        except ImportError as exc:
+            raise RuntimeError(
+                "YAML output requested but PyYAML is not installed; "
+                "install pyyaml or select a supported output format"
+            ) from exc
+        return yaml.dump(data, default_flow_style=False, sort_keys=True)
+    if fmt == "text" or fmt == "json":
         return json.dumps(data, sort_keys=True, separators=(",", ":"))
-    return json.dumps(data, sort_keys=True, separators=(",", ":"))
+    raise ValueError(f"unsupported output format: {fmt!r}")
 
 
 def canonical_sha256(payload: Any) -> str:

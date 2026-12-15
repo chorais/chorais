@@ -252,13 +252,13 @@
 - **Scenario:** Build a composition that publishes a deliberately selected result set — starting from a literal, then an `inputs.` value, a `stages.` result, a QUORUM-selected `joins.` population, and a transformed value — and observe each through the canonical runtime and the CLI OUTPUTS block.
 - **Audience:** Developers who want compositions to return explicit, scriptable results.
 - **Learning objective:** Understand declarative composition-level output (Option B) incrementally: output bindings ride the existing terminal-stage contract (no second resolver); resolution, transformation, publication and presentation stay separate; output does not persist and persistence does not publish (D-2/D-3); the CLI OUTPUTS block is always visible and refusal-safe.
-- **Capabilities:** Scena-level `output`/`outputs` declarations; WS3-A/B/C binding stack in outputs; canonical composition output; CLI presentation (`chord run --output`, `chorais run` JSON); OUT-BLOCK visibility rules.
+- **Capabilities:** Scena-level `output`/`outputs` declarations; WS3-A/B/C binding stack in outputs; canonical composition output; CLI presentation (`chord run --output` text/json/yaml; `chorais run --output` text/json/yaml — ratified T2 text mode; per-command `--output` precedes global `--output-format` (Q2); unsupported formats fail explicitly (Q4)); OUT-BLOCK visibility rules.
 - **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-D (D5).
 - **Realisation:** R4 RUNTIME-REALISED (labelled content).
 - **Dependencies:** DOC-WT-003, DOC-EX-041, DOC-EX-046–048.
 - **Required examples:** DOC-EX-046 (literal/multiple/structured), DOC-EX-047 (transformed/join-selected), DOC-EX-048 (CLI OUTPUTS block).
 - **Fixture references:** `tests/fixtures/runtime/ws3d/fd01_scena_output_literal.chord` through `fd05_scena_output_transformed.chord` (fd04/fd05 for join-selected and transformed outputs).
-- **Runtime evidence:** `tests/unit/test_ws3d_scena_output_realisation.py` OUT-B01..B18 + OB-01..OB-20 gates; `tests/unit/test_ws3d_fixture_corpus_fd.py` FD-AC-01..09; `chord-sanity-all` 138/138.
+- **Runtime evidence:** `tests/unit/test_ws3d_scena_output_realisation.py` OUT-B01..B18 + OB-01..OB-20 gates; `tests/unit/test_ws3d_fixture_corpus_fd.py` FD-AC-01..09; `chord-sanity-all` 138/138 (at the WS3-D gate; 141/141 at the hardening and H4 CLI-alignment gates); H4: `tests/unit/test_cli_output_parity_h3.py` CP-01..CP-12; `tests/unit/test_ws3d_h4_probe_output_evidence.py` SP-H4-01..05.
 - **Ordered implementation stages:** 1) declare a literal output and execute; 2) publish an `inputs.*` value; 3) publish a `stages.*` result; 4) publish QUORUM-selected `joins.*` results; 5) publish a transformed value; 6) observe the OUTPUTS block in text and JSON modes; 7) break a reference and observe the explicit failure presentation.
 - **Intermediate verification points:** names preserve authored order; structured values keep type/structure; no memory write side effect (OUT-14); no-declared-outputs execution is byte-identical to pre-D5 behaviour (OUT-B03).
 - **Initial state:** a working composition with stages and a parallel join (per DOC-WT-003/004).
@@ -271,7 +271,7 @@
 - **Generation status:** READY-FOR-GENERATION.
 - **Destination:** `docs/examples/walkthroughs/chord-walkthrough-publishing-declared-outputs.md`
 - **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
-- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-OUTPUT-ARCHITECTURE-DETERMINATION-01 (§2–§7); ADDENDUM WS3-D-OUTPUT-01; AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01 (§9–§10, §13).
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-OUTPUT-ARCHITECTURE-DETERMINATION-01 (§2–§7); ADDENDUM WS3-D-OUTPUT-01; AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-PERSISTENCE-AND-OUTPUT-REALISATION-01 (§9–§10, §13); AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-HARDENING-ACCEPTANCE-AND-CLI-RATIFICATION-01 (Q1–Q7) + ADDENDUM WS3-D-H4. Capabilities line updated additively at the H4 CLI-alignment gate (2026-12-15).
 
 ### DOC-WT-009 — Building a memory persistence workflow
 - **ID:** DOC-WT-009

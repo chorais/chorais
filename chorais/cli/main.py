@@ -91,6 +91,7 @@ def _envelope_declared_outputs(
     behaviour, exit status or the frozen ``runtime_result`` shape.
     """
     declared: list[str] | None = None
+    declared_is_authored = False
     accumulated = result_dict.get("accumulated_outputs")
     stage_outputs = (
         accumulated.get("stage_ScenaOutputs")
@@ -109,6 +110,7 @@ def _envelope_declared_outputs(
             outputs = getattr(scena, "outputs", None)
             if outputs:
                 declared = [str(name) for name in outputs.keys()]
+                declared_is_authored = True
                 break
     except Exception:
         declared = None
@@ -138,7 +140,141 @@ def _envelope_declared_outputs(
                     else "output not resolved by the terminal output stage"
                 )
                 failures[name] = {"reason": reason, "last_error_code": last_error_code}
-    return {"resolved": resolved, "failures": failures}
+    return {
+        "names": declared,
+        "authored": declared_is_authored,
+        "resolved": resolved,
+        "failures": failures,
+    }
+
+
+def _render_text_value(value: Any, indent: int = 2) -> list[str]:
+    """Render one resolved output value for the text block.
+
+    Mirrors the accepted ``chord run`` reporter style (WS3-D-H4 gate H4-3,
+    ratification Q3): strings render as-is; null/booleans render literally
+    (explicit absence stays distinguishable from a missing output); lists
+    render as ``-`` items; mappings render as canonical JSON (type- and
+    structure-preserving — structured values are never lossily stringified).
+    """
+    pad = " " * indent
+    if isinstance(value, str):
+        return [f"{pad}{value}"]
+    if value is None:
+        return [f"{pad}null"]
+    if isinstance(value, bool):
+        return [f"{pad}{'true' if value else 'false'}"]
+    if isinstance(value, list):
+        if not value:
+            return [f"{pad}[]"]
+        lines = []
+        for item in value:
+            if isinstance(item, str):
+                lines.append(f"{pad}- {item}")
+            elif isinstance(item, (list, dict)):
+                nested = _render_text_value(item, indent + 2)
+                lines.append(f"{pad}-")
+                lines.extend(nested)
+            else:
+                lines.append(f"{pad}- {json.dumps(item)}")
+        return lines
+    if isinstance(value, dict):
+        return [f"{pad}{json.dumps(value, sort_keys=True)}"]
+    return [f"{pad}{json.dumps(value)}"]
+
+
+def _print_run_text(
+    envelope_output: Mapping[str, Any],
+    presentation: Mapping[str, Any],
+    runtime_status: str,
+) -> None:
+    """T2 human-readable presentation for ``chorais run`` (ratification Q3).
+
+    Consumes the canonical resolved composition output carried on the run
+    envelope — the CLI never independently resolves references. Renders the
+    expanded OUTPUTS block (declared names, authored order; failures marked
+    explicitly; refused values never disclosed — OUT-BLOCK-5/6) followed by a
+    concise envelope summary retaining execution status, execution identity
+    and attributable failure information. Where the composition declares no
+    outputs, the OUTPUTS block is omitted (OUT-BLOCK-4). Independent of trace,
+    debug and verbosity settings; the full structured envelope remains
+    available through json/yaml.
+    """
+    names = [str(name) for name in (presentation.get("names") or [])]
+    resolved = presentation.get("resolved") or {}
+    failures = presentation.get("failures") or {}
+    if names:
+        lines = ["OUTPUTS", "======="]
+        for name in names:
+            lines.append("")
+            lines.append(f"{name}:")
+            if name in resolved:
+                lines.extend(_render_text_value(resolved[name]))
+            else:
+                failure = failures.get(name) or {}
+                detail = str(failure.get("reason") or "not resolved")
+                code = failure.get("last_error_code")
+                if code:
+                    detail = f"{detail} (last_error: {code})"
+                lines.append(f"  [not resolved] {detail}")
+        print("\n".join(lines))
+
+    lines = ["EXECUTION", "========="]
+    lines.append(f"  status:      {envelope_output.get('envelope_type')}")
+    lines.append(f"  execution:   {envelope_output.get('execution_id')}")
+    lines.append(f"  trace_id:    {envelope_output.get('trace_id')}")
+    lines.append(f"  source:      {envelope_output.get('source_file')}")
+    if runtime_status == "error":
+        last_error = envelope_output.get("runtime_result", {}).get("last_error")
+        if isinstance(last_error, Mapping):
+            code = last_error.get("code")
+            message = last_error.get("message")
+            detail = str(code or "runtime error")
+            if message:
+                detail = f"{detail}: {message}"
+            lines.append(f"  failure:     {detail}")
+        else:
+            lines.append("  failure:     runtime error (see canonical result for detail)")
+    print("\n".join(lines))
+
+
+def _render_runtime_pipeline_text(output: Mapping[str, Any]) -> str:
+    """Concise text summary for the runtime pipeline (replay/golden) path.
+
+    Text mode on this pathway presents a genuine human-readable envelope
+    summary (CLI-A02). No declared-output carriage exists on this hydration/
+    validation pathway; the full structured envelope remains available
+    through json/yaml (assessed in H4-D7).
+    """
+    envelope = output.get("envelope") or {}
+    validation = output.get("validation") or {}
+    drift = output.get("drift") or {}
+    lines = [
+        "EXECUTION",
+        "=========",
+        f"  mode:        {envelope.get('execution_mode', 'new')}",
+        f"  envelope_id: {envelope.get('envelope_id')}",
+        f"  scena:       {envelope.get('scena_name')}@{envelope.get('scena_version')}",
+        f"  run_id:      {envelope.get('run_id')}",
+        f"  lineage_id:  {envelope.get('lineage_id')}",
+        f"  validation:  {validation.get('status')} "
+        f"(errors: {validation.get('error_count')}, warnings: {validation.get('warning_count')})",
+    ]
+    if drift:
+        lines.append(
+            f"  drift:       detected={bool(drift.get('drift_detected'))} "
+            f"(total: {drift.get('total_drifts')})"
+        )
+    return "\n".join(lines)
+
+
+def _resolve_run_output_format(args: object) -> str:
+    """Ratified precedence (CLI option C): per-command --output, then the
+    global --output-format, then the json default."""
+    run_output = getattr(args, "run_output", None)
+    if run_output:
+        return str(run_output)
+    return str(getattr(args, "output_format", "json") or "json")
 
 
 def _ensure_stdlib_registry_available() -> None:
@@ -231,18 +367,33 @@ def _build_parser() -> argparse.ArgumentParser:
         choices=["text", "json", "yaml"],
         default="json",
         metavar="<str>",
-        help="Output format for structured commands: text, json, or yaml (default: json)",
+        help="Output format for structured commands: text, json, or yaml "
+        "(default: json). For the run command, a per-command --output flag "
+        "takes precedence over this global option (ratified CLI option C).",
     )
     
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     run_parser = subparsers.add_parser(
         "run",
-        help="Run a Chord source file and print canonical JSON output.",
-        description="Run a Chord source file and print the canonical runtime result as JSON. "
+        help="Run a Chord source file and present the canonical result.",
+        description="Run a Chord source file and present the canonical runtime "
+                    "result. Default presentation is structured JSON. When the "
+                    "composition declares outputs, an expanded OUTPUTS block is "
+                    "always presented in text mode and included in json/yaml, "
+                    "independent of trace, debug and verbosity settings. "
                     "Optionally save execution envelope to disk for debugging and replay.",
     )
     run_parser.add_argument("path", help="Path to the .chord source file")
+    run_parser.add_argument(
+        "--output",
+        dest="run_output",
+        choices=["text", "json", "yaml"],
+        default=None,
+        help="Presentation format for this run: text (human-readable OUTPUTS "
+        "block plus envelope summary), json, or yaml (default: json). Takes "
+        "precedence over the global --output-format.",
+    )
     run_parser.add_argument(
         "--encoding",
         default="utf-8",
@@ -1130,7 +1281,21 @@ def main(argv: Sequence[str] | None = None) -> int:
                 except (RuntimeCliError, ReplayEligibilityError) as exc:
                     print(json.dumps({"error": str(exc)}, indent=2), file=sys.stderr)
                     return 1
-                print(format_output(output, getattr(args, "output_format", "json")))
+                # Ratified precedence (CLI option C): per-command --output,
+                # then the global --output-format, then the json default.
+                output_format = _resolve_run_output_format(args)
+                if output_format == "text":
+                    # Concise genuine-text envelope summary; no declared-output
+                    # carriage exists on this hydration/validation pathway (H4-D7).
+                    print(_render_runtime_pipeline_text(output))
+                else:
+                    try:
+                        print(format_output(output, output_format))
+                    except (RuntimeError, ValueError) as exc:
+                        # Fail-explicit (WS3-D-H4 gate H4-5): no silent format
+                        # substitution on the replay pathway either.
+                        print(json.dumps({"error": str(exc)}, indent=2), file=sys.stderr)
+                        return 1
                 if args.envelope_out:
                     EnvelopeIO.save_envelope(output["envelope"], args.envelope_out)
                 return 0
@@ -1163,6 +1328,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             # carriage on the ENVELOPE — never inside the frozen
             # ``runtime_result``. Structured values preserve their types;
             # refused values are never disclosed (they cannot resolve).
+            declared_presentation: dict[str, Any] | None = None
             envelope_outputs = _envelope_declared_outputs(
                 str(args.path), args.encoding, result_dict
             )
@@ -1170,17 +1336,41 @@ def main(argv: Sequence[str] | None = None) -> int:
                 envelope_output["outputs"] = envelope_outputs["resolved"]
                 if envelope_outputs["failures"]:
                     envelope_output["outputs_failures"] = envelope_outputs["failures"]
-            
-            # Print result
-            output_format = getattr(args, 'output_format', 'json')
-            if output_format == 'json':
-                print(json.dumps(envelope_output, sort_keys=True, indent=2))
+                declared_presentation = envelope_outputs
+
+            # Print result — ratified precedence (CLI option C): per-command
+            # --output, then the global --output-format, then the json default.
+            output_format = _resolve_run_output_format(args)
+            if output_format == 'text':
+                # T2 (ratification Q3): expanded OUTPUTS block plus concise
+                # envelope summary; summary-only when no outputs are declared
+                # (OUT-BLOCK-4). Consumes the canonical resolved output — no
+                # independent re-resolution.
+                _print_run_text(
+                    envelope_output,
+                    declared_presentation or {"names": [], "resolved": {}, "failures": {}},
+                    runtime_status,
+                )
             elif output_format == 'yaml':
                 try:
                     import yaml
                     print(yaml.dump(envelope_output, default_flow_style=False, sort_keys=True))
-                except ImportError:
-                    print(json.dumps(envelope_output, sort_keys=True, indent=2))
+                except ImportError as exc:
+                    # Fail-explicit (WS3-D-H4 gate H4-4 / CLI-A09): an
+                    # explicitly requested format that cannot be produced must
+                    # never silently substitute JSON.
+                    print(
+                        json.dumps(
+                            {
+                                "error": "YAML output requested but PyYAML is "
+                                "not installed; install pyyaml or select a "
+                                "supported output format"
+                            },
+                            indent=2,
+                        ),
+                        file=sys.stderr,
+                    )
+                    return 1
             else:
                 print(json.dumps(envelope_output, sort_keys=True, indent=2))
             

@@ -82,8 +82,9 @@ def _build_parser() -> argparse.ArgumentParser:
             "  chord run program.chord --encoding utf-8\n"
             "\n"
             "Environment Variables:\n"
-            "  CHORAIS_OUTPUT_FORMAT  Set default output format (text, json, yaml).\n"
-            "                         A command's --output flag takes precedence.\n"
+            "  CHORAIS_OUTPUT_FORMAT  Not consumed by chord commands. Output\n"
+            "                         presentation is selected per command with\n"
+            "                         --output.\n"
             "                         Note: chord run consumes --output only for the\n"
             "                         presentation of declared scena outputs (text\n"
             "                         renders the OUTPUTS block; json/yaml render it\n"
@@ -183,7 +184,8 @@ def _build_parser() -> argparse.ArgumentParser:
         choices=["text", "json", "yaml"],
         help=(
             "Reserved. Not consumed by chord test — the test-runner report "
-            "format is fixed."
+            "format is fixed. The ratified canonical presentation option "
+            "--output text|json|yaml applies to chord run and chorais run."
         ),
     )
 
@@ -285,7 +287,8 @@ def _build_parser() -> argparse.ArgumentParser:
     explain_parser.add_argument(
         "--output",
         choices=["text", "json", "yaml"],
-        help="Output format (text, json, yaml). Overrides CHORAIS_OUTPUT_FORMAT.",
+        help="Reserved. Not consumed by this command; explain presentation "
+        "is fixed.",
     )
 
     # Inspect command
@@ -311,7 +314,8 @@ def _build_parser() -> argparse.ArgumentParser:
         target_parser.add_argument(
             "--output",
             choices=["text", "json", "yaml"],
-            help="Output format (text, json, yaml). Overrides CHORAIS_OUTPUT_FORMAT.",
+            help="Output format (text, json, yaml); consumed by scena/assembly "
+            "inspection with inheritance flags, ignored otherwise.",
         )
         
         # H.3.4 Inheritance inspection flags (only for scena/assembly)

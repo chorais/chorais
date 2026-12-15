@@ -545,3 +545,38 @@ End of addendum.
 **Unchanged by this addendum:** R-01..R-23 keep their recorded statuses. This addendum records an investigation-only future concern, **not an implementation authorisation**; no existing Fugue future-concern identifier, owner or destination is superseded; ED-15 (federation proof boundaries) is cited as related, not merged.
 
 End of addendum.
+
+---
+
+## Register addendum — WS3-D CLI ratification, Q6 Sutarti CLI future concern (additive, 2026-12-15)
+
+**Recording instrument:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-HARDENING-ACCEPTANCE-AND-CLI-RATIFICATION-01 (Document 1, §3 Q6: "Sutarti CLI — DEFER WITH EXPLICIT OWNERSHIP"). This addendum is **additive Executor recording only**: no Sutarti surface was modified, no subcommand or flag was added to `sutarti exec`, and no existing Fugue future-concern identifier, owner or destination is superseded. The Q6 determination preserves `sutarti exec` outside the present CLI-alignment implementation and directs preservation of a future concern. A duplicate check was performed: `.fugue/future/future-concern-register.md` contains no existing Sutarti CLI output-option concern (only transport/federation entries ED-09 Potential Tests and a federation-evaluator runtime reference); RC-WS3D-1 (R-24) is unrelated.
+
+### New entry R-25 (Q6 deferred Sutarti CLI alignment, first recorded here)
+
+## R-25 · RC-SUTARTI-1
+
+| Field | Record |
+|---|---|
+| Identifier | RC-SUTARTI-1 |
+| Title | Sutarti CLI output-option alignment — remote composition-status propagation, genuine YAML, explicit format failures, output-option consistency and exit-code correctness deferred from the WS3-D CLI ratification |
+| Origin | WS3-D hardening acceptance and CLI ratification (Document 1 §3 Q6, 2026-12-15); originated in H3-D7 CLI alignment assessment |
+| Current status | OPEN, DEFERRED WITH EXPLICIT OWNERSHIP — NO SUTARTI MODIFICATION AUTHORISED |
+| Realisation level | Not applicable (deferred CLI-contract alignment; `sutarti exec` remains outside the ratified Q1/Q2 canonical surfaces) |
+| Owner | Sutarti transport/CLI successor commission (to be established by Authority) |
+| Destination | Sutarti transport successor commission or a CLI-alignment successor addendum (to be reconciled with the authoritative Fugue future-concern register by the destination-establishing authority act) |
+| Priority | MEDIUM (deferred, not blocking WS3-D or WS-3 closure) |
+| Dependency | Q1/Q2 canonical `--output text|json|yaml` contract (ratified); Q4 fail-explicit formatter precedent; `chorais/cli/text_formatters.py`, `chorais/cli/cli_output_wrapper.py` and the sutarti transport remain outside all H4 permitted schedules |
+| Required scope when opened | (1) Remote composition-status propagation to the CLI presentation boundary; (2) genuine YAML output support or explicit unsupported-format refusal; (3) explicit format-failure behaviour (no silent substitution); (4) output-option consistency with the ratified canonical vocabulary where the command produces composition results; (5) exit-code correctness for error, refusal and output-failure statuses |
+| Acceptance criteria | CLI-PARITY-01..08 families applied to `sutarti exec` where it is execution-equivalent; CP-06/CP-07/CP-10 negative-path equivalents; existing sutarti communication goldens remain green |
+| Closure authority | Authority commission establishing the destination and ratifying the Sutarti output contract |
+| Fugue reference | H4-D6 §5 (Q6 pointer); this register entry (R-25); promotion path to `.fugue/future/` or FCQR via the destination-establishing authority act |
+| Last determination | Document 1 §3 Q6 (2026-12-15) |
+
+### Acceptance determinations recorded by this addendum
+
+| Entry | Change | Determination |
+|---|---|---|
+| R-25 · RC-SUTARTI-1 / Q6 recording | DEFERRED, NO MODIFICATION | **RC-SUTARTI-1 recorded as an OPEN deferred future concern** (Q6): `sutarti exec` remains outside the present CLI alignment; the five-point required scope above is preserved for the destination commission; **no Sutarti surface was modified** and none is authorised by the ratification disposition; the wider formatter population classification (H4-D5) retains Sutarti-adjacent formatters in the excluded/uncatalogued population |
+
+**Unchanged by this addendum:** R-01..R-24 keep their recorded statuses. This addendum records a deferral with ownership, **not an implementation authorisation**; no existing Fugue future-concern identifier, owner or destination is superseded.

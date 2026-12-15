@@ -73,14 +73,19 @@ class Reporter:
         if str(output_format or "") == "yaml":
             try:
                 import yaml
-
-                print(
-                    yaml.dump(printed, default_flow_style=False, sort_keys=True),
-                    file=self._formatter.stream,
-                )
-                return
-            except ImportError:
-                pass
+            except ImportError as exc:
+                # Fail-explicit (WS3-D-H4 gate H4-5 / H3-D5): no silent JSON
+                # substitution. Dead-code hardening — pyyaml>=6.0 is a
+                # declared dependency.
+                raise RuntimeError(
+                    "YAML output requested but PyYAML is not installed; "
+                    "install pyyaml or select a supported output format"
+                ) from exc
+            print(
+                yaml.dump(printed, default_flow_style=False, sort_keys=True),
+                file=self._formatter.stream,
+            )
+            return
         self._formatter.json(printed)
 
     def _print_outputs_text_block(self, presentation: Mapping[str, Any]) -> None:
