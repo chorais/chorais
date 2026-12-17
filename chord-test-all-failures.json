@@ -1,0 +1,336 @@
+{
+  "summary": {
+    "total_tests": 1275,
+    "total_executed": 18523,
+    "passed": 18483,
+    "failed": 39,
+    "timeout": 0,
+    "skipped": 17,
+    "errors": 1,
+    "pass_rate_percent": 99.8,
+    "total_duration_sec": 292.29
+  },
+  "results": [
+    {
+      "test_file": "tests/admission/suite/test_x9_loader_admission_enforcement.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 0.39,
+      "error_message": "1 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/admission/test_admission_diagnostics.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 0.4,
+      "error_message": "1 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/admission/test_admission_pipeline.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 0.39,
+      "error_message": "2 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/admission/test_x9_enforcement_stability_sweep.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 0.44,
+      "error_message": "1 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/fastlane/cli_diagnostics/test_cli_diagnostics_fastlane.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 3.76,
+      "error_message": "1 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/integration/test_cli_persona_resolution.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 1.79,
+      "error_message": "1 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/integration/test_hitl_3_batch_m_s7_cli_mode_b_integration.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 2.39,
+      "error_message": "1 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/integration/test_registry_resolution.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 0.92,
+      "error_message": "1 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/mvp/test_xm8_lockdown.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 4.63,
+      "error_message": "14 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_b_registry_inspect.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 2.4,
+      "error_message": "10 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_i_execution_envelope.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 0.61,
+      "error_message": "18 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_i_runtime_hydration.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 0.51,
+      "error_message": "9 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_i_runtime_validation.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 0.63,
+      "error_message": "20 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_k_runtime_hydration.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 0.52,
+      "error_message": "4 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_m_m5s1_materialisation.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 0.98,
+      "error_message": "1 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_m_m5s3_provider_execution.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 5.82,
+      "error_message": "3 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_m_m5s2_request_assembly.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 6.43,
+      "error_message": "16 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_m_m5s4a2_materialisation_maturation.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 6.58,
+      "error_message": "19 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_m_m5s4d2_dynamic_rules.py",
+      "test_name": "<multiple>",
+      "status": "error",
+      "duration_sec": 0.95,
+      "error_message": "28 test(s) had errors",
+      "suggestion": "Check for import errors or test setup issues"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_m_m5s4d4_context_derivation.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 1.05,
+      "error_message": "1 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_m_m5s4d6_trigger_activation.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 1.44,
+      "error_message": "1 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_m_provider_contract.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 0.51,
+      "error_message": "2 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_n_n6_handoff_contract.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 1.44,
+      "error_message": "4 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_m_m5s4a_prompt_materialisation.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 28.14,
+      "error_message": "87 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_o_o1_cluster_executor.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 4.65,
+      "error_message": "12 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_o_o2_cluster_identity_determinism.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 2.46,
+      "error_message": "6 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_o_o4_cluster_entry_wiring.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 2.38,
+      "error_message": "4 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_o_o3_cluster_consensus_surface.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 3.54,
+      "error_message": "10 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_m_m5s4a_q6_q10_materialisation.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 28.79,
+      "error_message": "87 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_m_m5s4d1_single_source_io.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 28.82,
+      "error_message": "87 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_o_o6_coverage_corpus.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 0.95,
+      "error_message": "1 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_o_o7_validation_practices.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 1.47,
+      "error_message": "3 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_p_p1_unfencing_act.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 1.54,
+      "error_message": "3 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_o_o5_governance_carriage.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 5.07,
+      "error_message": "15 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_p_p2_provider_cluster_path.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 3.62,
+      "error_message": "7 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_roundtrip_validation_g26.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 0.89,
+      "error_message": "1 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_safety_pipeline_runtime_x442.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 0.55,
+      "error_message": "24 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_safety_runtime_x445.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 0.42,
+      "error_message": "9 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_p_p3_cli_trace_persistence.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 5.05,
+      "error_message": "13 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/verification/test_registry_golden.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 1.12,
+      "error_message": "1 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    }
+  ],
+  "status": "fail"
+}

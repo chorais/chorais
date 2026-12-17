@@ -1,0 +1,86 @@
+// WS6-B fixture — typed collective-result preservation in an authored
+// cluster (B-G01/B-G04/B-G10; COL-B01 typed variant).
+// Commission AUTHORITY-CHORAIS-MVP-ER-01-WS6B-COLLECTIVE-RESULTS-AND-DECISION-
+// SEMANTICS-01 (§3, §5, §7) and certified-surface disposition §5-§6.
+//
+// Two authored members: AlphaTyped declares an authored io_schema covering
+// every supported type token (string/float/int/boolean/list/object) and is
+// selected by deterministic first_non_empty arbitration (its participant key
+// sorts first); ZetaEcho carries no io_schema and keeps the accepted WS6-A
+// opaque-text shape. The canonical mock route (sole permitted injection) feeds
+// one JSON document: the structured member's CIET-validated content becomes
+// the selected typed value (value_type "object", typed true); the plain
+// member's raw string output is preserved as a non-selected contribution.
+//
+// Canonical conformance execution:
+// tests/unit/test_ws6b_collective_results.py (typed selected-value tests).
+persona > cognition AlphaTyped@1.0.0 {
+  description: "Structured typed-output member persona."
+  reasoning_modality: "analytical"
+}
+
+persona > config AlphaTyped@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        summary: "string"
+        confidence: "float"
+        retries: "int"
+        ok: "boolean"
+        tags: "list"
+        meta: "object"
+      }
+    }
+  }
+}
+
+persona > cognition ZetaEcho@1.0.0 {
+  description: "Opaque-text member persona."
+  reasoning_modality: "evaluative"
+}
+
+cluster > cognition TypedCluster@1.0.0 {
+  description: "Two-member typed collective-result cluster."
+  reasoning_modality: "adjudicative"
+}
+
+cluster > config TypedCluster@1.0.0 {
+}
+
+scena > WS6BClusterTyped@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Deliberate : cluster {
+    cluster TypedCluster
+    persona AlphaTyped(question: "Produce the typed document.")
+    persona ZetaEcho(question: "Echo the raw text.")
+    goto End
+  }
+  stage End {
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}

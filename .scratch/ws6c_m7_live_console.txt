@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/WS6C-M7-LIVE-RUNNER-01.py", line 2151, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/WS6C-M7-LIVE-RUNNER-01.py", line 2011, in main
+    live_evidence = scenario_live_main()
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/WS6C-M7-LIVE-RUNNER-01.py", line 1582, in scenario_live_main
+    c["verdict"] == "PASS" for c in negative_evidence["checks"]
+                                    ^^^^^^^^^^^^^^^^^
+NameError: name 'negative_evidence' is not defined

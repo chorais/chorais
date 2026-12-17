@@ -5,9 +5,12 @@ from __future__ import annotations
 import ast
 import copy
 from dataclasses import dataclass
+import hashlib
+import json
 import re
 from typing import Any, Protocol
 
+from chorais.core_identity import canonical_entry_identity
 from chorais.governance_metadata_family import find_legacy_governance_fields
 from chord.ir.filter_registry import FilterRegistry
 from chorais.runtime.deterministic_merge import DeterministicProfileMerge
@@ -123,6 +126,20 @@ class EffectiveIRBuilderError(EffectiveIRError):
     pass
 
 
+class MemberRegistryError(EffectiveIRBuilderError):
+    """WS6-C (PPRST, WS6C-DES-D02): member resolution-symbol construction failed.
+
+    Raised fail-closed when the per-stage Persistent, Predicate-Ready
+    Resolution Symbol Table cannot be constructed: a duplicate stage-scoped
+    reference key, a logical member-ID collision across distinct symbols, or
+    a non-empty (unsupported) predicate specification. The registry is
+    immutable for the duration of an execution; any ambiguity must fail at
+    Effective-IR construction rather than resolve silently at runtime.
+    """
+
+    pass
+
+
 class PersonaCarriageError(EffectiveIRBuilderError):
     """WS5-A: authored persona carriage could not be resolved during lowering.
 
@@ -139,7 +156,69 @@ class PersonaCarriageError(EffectiveIRBuilderError):
 # WS5-A reserved argument key carrying authored persona identity through
 # lowering to the runtime dispatch boundary. Cannot collide with a resolvable
 # authored reference namespace; collisions raise PersonaCarriageError.
-WS5A_AUTHORED_PERSONA_ARGUMENT_KEY = "__ws5a_authored_persona__"
+#
+# Naming (Authority direction, WS6-B session 2026-12-16): the constant is
+# phase-neutral (no tranche/workstream prefix), mirroring
+# AUTHORED_CLUSTER_ARGUMENT_KEY. By subsequent direct Authority direction the
+# carriage marker VALUE is also phase-neutral: "__authored_persona__",
+# mirroring the ratified "__authored_cluster__" runtime marker. The value is
+# defined in this single place; no other code site carries the literal.
+AUTHORED_PERSONA_ARGUMENT_KEY = "__authored_persona__"
+
+
+# WS6-A (certified-surface commission §5.1, cluster lowering integration):
+# reserved argument key carrying authored cluster identity through lowering
+# to the runtime dispatch boundary, mirroring the WS5-A persona carriage
+# contract. Cannot collide with a resolvable authored reference namespace;
+# collisions raise ClusterCarriageError.
+AUTHORED_CLUSTER_ARGUMENT_KEY = "__authored_cluster__"
+
+
+# WS6-C (certified implementation commission §4.1, milestone M2): the
+# Persistent, Predicate-Ready Resolution Symbol Table (PPRST) contract
+# constants (WS6C-DES-D02/D17/D19/D20, ratified by the final design-acceptance
+# instrument §5). The table is an immutable Effective IR resolution contract:
+# resolver identity/version, exact authored-reference query, reserved
+# predicate fields, single-candidate cardinality, dormant selection policy,
+# and reserved recovery fields. WS6-C implements only the exact-reference
+# subset; multi-candidate discovery, predicate evaluation, dynamic selection
+# execution, rediscovery and rebinding remain dormant (no general CSP
+# execution; no Registry modification).
+MEMBER_RESOLUTION_TABLE_SCHEMA_VERSION = "ws6c-member-registry:1.0"
+MEMBER_RESOLUTION_RESOLVER = {"name": "persona_registry", "version": 1}
+MEMBER_RESOLUTION_TARGET = {"object_types": ["persona"]}
+MEMBER_RESOLUTION_RESERVED_PREDICATES = {
+    "schema_version": 1,
+    "expression": None,
+    "status": "reserved",
+}
+MEMBER_RESOLUTION_CARDINALITY = {"candidates": "one", "selected": "exactly_one"}
+MEMBER_RESOLUTION_SELECTION = {"policy": "authored_exact_ref", "policy_version": 1}
+MEMBER_RESOLUTION_RECOVERY = {"rediscovery_permitted": False, "recovery_policy": None}
+# D05 step 3: the authored member alias rides the existing reserved
+# ``__authored_persona__`` carriage map under this additive key. Zero new
+# carriage structure; the runtime consumes it additively for attribution.
+AUTHORED_PERSONA_ALIAS_CARRIAGE_KEY = "authored_alias"
+# D05 step 4 (M3): aliased stage-member rows additionally carry their stable
+# logical member ID (WS6C-DES-D03 Strategy A derivation, identical to the
+# PPRST ``binding.logical_member_id``) under this additive carriage key so the
+# runtime can attribute outputs and provenance to the same identity the
+# Effective IR table established. Parallel-action rows carry NO member ID:
+# they are not collective PPRST members (M2 Authority determination).
+AUTHORED_PERSONA_MEMBER_ID_CARRIAGE_KEY = "logical_member_id"
+
+
+class ClusterCarriageError(EffectiveIRBuilderError):
+    """WS6-A: authored cluster carriage could not be resolved during lowering.
+
+    Raised when a cluster-kind stage invocation row cannot be bound to exactly
+    one authored cluster declaration, or when the reserved carriage argument
+    key collides with an authored argument. Failure is loud by design,
+    mirroring the WS5-A persona carriage family: carriage absence must never
+    fall through to a synthetic default cluster.
+    """
+
+    pass
 
 
 class ReferenceResolutionError(EffectiveIRBuilderError):
@@ -3247,7 +3326,10 @@ class EffectiveIRBuilder:
                 layer="scena_overlay",
                 governance_envelope=governance_envelope,
             )
-        stages = self._copy_scena_stages(scena_ir.stages)
+        stages = self._copy_scena_stages(
+            scena_ir.stages,
+            programme_scope=f"{scena_ir.name}@{scena_ir.version}",
+        )
 
         return ScenaEffectiveIR(
             name=scena_ir.name,
@@ -3280,7 +3362,180 @@ class EffectiveIRBuilder:
             replay_metadata=copy.deepcopy(getattr(scena_ir, "replay_metadata", {})),
         )
 
-    def _copy_scena_stages(self, stages: dict[str, StageIR]) -> dict[str, StageIR]:
+    @staticmethod
+    def _member_resolution_logical_id(
+        programme_scope: str,
+        stage_identity: str,
+        authored_symbol: str,
+    ) -> str:
+        """WS6-C (Strategy A, WS6C-DES-D03): deterministic logical member ID.
+
+        ``member:`` + SHA-256 over the canonical-JSON (sorted keys, compact
+        separators, non-ASCII preserved — the ``accepted_output_journal``
+        digest convention) of exactly three derivation inputs: programme
+        scope, stage identity and authored symbol. The derivation deliberately
+        excludes member ordering, the selected registry object, persona
+        version, provider identity, physical executor and network location.
+        An alias rename, stage rename or programme-scope change establishes a
+        NEW logical member identity by design; replay uses recorded identity,
+        never recomputation as a correctness gate.
+        """
+        payload = {
+            "authored_symbol": authored_symbol,
+            "programme_scope": programme_scope,
+            "stage_identity": stage_identity,
+        }
+        canonical = json.dumps(
+            payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+        )
+        return "member:" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+    def _member_resolution_canonical_persona(self, inv: InvocationIR) -> dict[str, str]:
+        """WS6-C: canonical persona identity for a carriage-attached persona row.
+
+        Reads the validated ``__authored_persona__`` carriage map (name +
+        version, verbatim from the unique matching authored ``PersonaIR``)
+        rather than re-running the match, so the PPRST and the runtime
+        dispatch share one resolution and zero/multiple-match loudness is
+        already enforced by the carriage contract.
+        """
+        carriage = inv.arguments.get(AUTHORED_PERSONA_ARGUMENT_KEY)
+        if not isinstance(carriage, MapIR):
+            raise MemberRegistryError(
+                f"Persona member row '{inv.target}' lacks validated persona "
+                "carriage; the PPRST cannot establish canonical identity "
+                "(fail-closed; no silent canonical fallback)"
+            )
+        name_entry = carriage.entries.get("name")
+        version_entry = carriage.entries.get("version")
+        if not isinstance(name_entry, StringIR) or not isinstance(version_entry, StringIR):
+            raise MemberRegistryError(
+                f"Persona member row '{inv.target}' has malformed persona "
+                "carriage identity fields"
+            )
+        return {"name": name_entry.value, "version": version_entry.value}
+
+    def _build_member_resolution_table(
+        self,
+        invocations: list[InvocationIR],
+        stage_identity: str,
+        programme_scope: str,
+    ) -> dict[str, Any]:
+        """WS6-C (PPRST, WS6C-DES-D02/D17): build the per-stage symbol table.
+
+        The immutable Effective IR resolution contract. Symbols are keyed by
+        the authoritative WS-3 member reference key: the authored alias for
+        aliased rows (``identity_origin: 'authored_alias'``) or the existing
+        runtime member key (``target`` when unique within the stage,
+        ``target#index`` when the target repeats — the stage_executor
+        participant-key rule, behaviour untouched) for legacy unaliased rows
+        (``identity_origin: 'positional_legacy'``). Exactly one candidate
+        (the authored exact reference) per symbol; no general CSP execution;
+        no Registry modification; no silent canonical fallback. Fail-closed
+        on duplicate stage-scoped reference keys, logical-ID collisions and
+        unsupported non-empty predicates.
+        """
+        persona_rows = [inv for inv in invocations if inv.kind == "persona"]
+        target_counts: dict[str, int] = {}
+        for inv in persona_rows:
+            target_counts[inv.target] = target_counts.get(inv.target, 0) + 1
+
+        symbols: dict[str, dict[str, Any]] = {}
+        logical_id_by_key: dict[str, str] = {}
+        for index, inv in enumerate(persona_rows):
+            canonical_persona = self._member_resolution_canonical_persona(inv)
+            if inv.alias:
+                reference_key = inv.alias
+                identity_origin = "authored_alias"
+            else:
+                reference_key = (
+                    inv.target
+                    if target_counts[inv.target] == 1
+                    else f"{inv.target}#{index}"
+                )
+                identity_origin = "positional_legacy"
+            authored_symbol = reference_key
+            canonical_ref = (
+                f"{canonical_persona['name']}@{canonical_persona['version']}"
+            )
+            selected_registry_object_id = canonical_entry_identity(
+                category="persona",
+                name=canonical_persona["name"],
+                version=canonical_persona["version"],
+            )
+            logical_member_id = self._member_resolution_logical_id(
+                programme_scope, stage_identity, authored_symbol
+            )
+            predicates = copy.deepcopy(MEMBER_RESOLUTION_RESERVED_PREDICATES)
+            if (
+                predicates.get("expression") is not None
+                or predicates.get("status") != "reserved"
+            ):
+                raise MemberRegistryError(
+                    f"Unsupported member-resolution predicate specification "
+                    f"on symbol '{reference_key}' in stage '{stage_identity}'; "
+                    "predicate evaluation is out of WS6-C scope and a "
+                    "non-empty predicate must fail explicitly, never be "
+                    "silently ignored"
+                )
+            if reference_key in symbols:
+                raise MemberRegistryError(
+                    f"Duplicate member reference key '{reference_key}' in "
+                    f"stage '{stage_identity}'; one stage-scoped reference "
+                    "must resolve to exactly one member instance"
+                )
+            prior_key = logical_id_by_key.get(logical_member_id)
+            if prior_key is not None and prior_key != reference_key:
+                raise MemberRegistryError(
+                    f"Logical member-ID collision in stage '{stage_identity}': "
+                    f"symbols '{prior_key}' and '{reference_key}' derive the "
+                    "same logical identity; distinct member instances must "
+                    "not collapse into one identity"
+                )
+            logical_id_by_key[logical_member_id] = reference_key
+            symbols[reference_key] = {
+                "symbol": {
+                    "name": authored_symbol,
+                    "scope": stage_identity,
+                    "kind": "member",
+                },
+                "resolution_contract": {
+                    "resolver": copy.deepcopy(MEMBER_RESOLUTION_RESOLVER),
+                    "target": copy.deepcopy(MEMBER_RESOLUTION_TARGET),
+                    "query": {"canonical_ref": canonical_ref},
+                    "predicates": predicates,
+                    "cardinality": copy.deepcopy(MEMBER_RESOLUTION_CARDINALITY),
+                    "selection": copy.deepcopy(MEMBER_RESOLUTION_SELECTION),
+                },
+                "candidates": [
+                    {"registry_object_id": selected_registry_object_id}
+                ],
+                "binding": {
+                    "logical_member_id": logical_member_id,
+                    "selected_registry_object_id": selected_registry_object_id,
+                    "execution_binding_id": None,
+                },
+                "identity_origin": identity_origin,
+                "reference_key": reference_key,
+                "source_order": inv.source_order,
+                "canonical_persona": {
+                    "name": canonical_persona["name"],
+                    "version": canonical_persona["version"],
+                },
+                "stage_identity": stage_identity,
+                "recovery": copy.deepcopy(MEMBER_RESOLUTION_RECOVERY),
+            }
+
+        return {
+            "schema_version": MEMBER_RESOLUTION_TABLE_SCHEMA_VERSION,
+            "symbols": symbols,
+        }
+
+    def _copy_scena_stages(
+        self,
+        stages: dict[str, StageIR],
+        programme_scope: str = "",
+    ) -> dict[str, StageIR]:
         ordered_stage_items = sorted(
             stages.items(),
             key=lambda item: (item[1].source_order, item[1].name),
@@ -3288,13 +3543,37 @@ class EffectiveIRBuilder:
 
         copied: dict[str, StageIR] = {}
         for stage_id, stage in ordered_stage_items:
+            # WS6-C (M3, alias carriage): aliased persona member rows carry
+            # their deterministic logical member ID into runtime via the
+            # authored-persona carriage. Parallel-action rows never carry a
+            # member ID — they are not PPRST members (M2 Authority
+            # determination) — so their call site passes no member ID.
+            logical_member_ids = {
+                inv.alias: self._member_resolution_logical_id(
+                    programme_scope, stage.name, inv.alias
+                )
+                for inv in stage.invocations
+                if inv.kind == "persona" and inv.alias
+            }
             invocations = sorted(
                 [
                     InvocationIR(
                         kind=inv.kind,
                         target=inv.target,
                         dsl_name=inv.dsl_name,
-                        arguments=self._ws5a_persona_carriage_arguments(inv),
+                        alias=inv.alias,
+                        arguments=(
+                            self._ws5a_persona_carriage_arguments(
+                                inv, logical_member_ids.get(inv.alias)
+                            )
+                            if inv.kind == "persona"
+                            else self._ws6a_cluster_carriage_arguments(inv)
+                            if inv.kind == "cluster"
+                            else {
+                                key: copy.deepcopy(inv.arguments[key])
+                                for key in sorted(inv.arguments)
+                            }
+                        ),
                         source_order=inv.source_order,
                     )
                     for inv in stage.invocations
@@ -3342,6 +3621,7 @@ class EffectiveIRBuilder:
                         kind=inv.kind,
                         target=inv.target,
                         dsl_name=inv.dsl_name,
+                        alias=inv.alias,
                         arguments=(
                             self._ws5a_persona_carriage_arguments(inv)
                             if inv.kind == "persona"
@@ -3358,6 +3638,55 @@ class EffectiveIRBuilder:
                 ],
                 key=lambda item: (item.source_order, item.kind, item.target),
             )
+
+            # WS6-C (PPRST, WS6C-DES-D02/D17): the per-stage member resolution
+            # symbol table is constructed from the carriage-attached persona
+            # member rows and attached to the copied stage. Immutable for the
+            # execution duration; deep-copied defensively so the table can
+            # never alias the construction-time structures.
+            member_resolution_table = self._build_member_resolution_table(
+                invocations,
+                stage_identity=stage.name,
+                programme_scope=programme_scope,
+            )
+
+            # WS6-C (M3 cross-check, fail-closed): every aliased persona
+            # member row's carriage logical member ID must match the PPRST
+            # binding exactly. The carriage is the runtime's only identity
+            # channel (the ExecutablePlan carries no StageIR), so a mismatch
+            # here would silently decouple runtime attribution from the
+            # resolution contract — never resolve, fail loudly instead.
+            for inv in invocations:
+                if inv.kind != "persona" or not inv.alias:
+                    continue
+                symbol = member_resolution_table["symbols"].get(inv.alias)
+                if symbol is None:
+                    raise MemberRegistryError(
+                        f"Aliased persona member row '{inv.alias}' in stage "
+                        f"'{stage.name}' has no PPRST symbol; the resolution "
+                        "table must cover every aliased executable member "
+                        "(fail-closed)"
+                    )
+                carriage = inv.arguments.get(AUTHORED_PERSONA_ARGUMENT_KEY)
+                if not isinstance(carriage, MapIR):
+                    raise MemberRegistryError(
+                        f"Aliased persona member row '{inv.alias}' in stage "
+                        f"'{stage.name}' lacks validated persona carriage; "
+                        "logical member identity cannot be carried to "
+                        "runtime (fail-closed)"
+                    )
+                member_id_entry = carriage.entries.get(
+                    AUTHORED_PERSONA_MEMBER_ID_CARRIAGE_KEY
+                )
+                if not isinstance(member_id_entry, StringIR) or (
+                    member_id_entry.value != symbol["binding"]["logical_member_id"]
+                ):
+                    raise MemberRegistryError(
+                        f"Aliased persona member row '{inv.alias}' in stage "
+                        f"'{stage.name}' carries a logical member ID that "
+                        "does not match its PPRST binding; runtime identity "
+                        "and resolution identity must agree (fail-closed)"
+                    )
 
             copied[stage_id] = StageIR(
                 id=stage.id,
@@ -3388,18 +3717,23 @@ class EffectiveIRBuilder:
                 dependency_edges=copy.deepcopy(stage.dependency_edges),
                 replay_metadata=copy.deepcopy(stage.replay_metadata),
                 stage_type=stage.stage_type,
+                member_resolution_table=copy.deepcopy(member_resolution_table),
             )
 
         return copied
 
-    def _ws5a_persona_carriage_arguments(self, inv: InvocationIR) -> dict[str, ValueIR]:
+    def _ws5a_persona_carriage_arguments(
+        self,
+        inv: InvocationIR,
+        logical_member_id: str | None = None,
+    ) -> dict[str, ValueIR]:
         """WS5-A: copy invocation arguments, attaching authored persona carriage.
 
         Certified-surface provision (disposition §3.3, ``effective_builder.py``
         authored persona carriage): persona-kind stage invocation rows carry
         their authored persona identity (name + version, verbatim from the
         unique matching authored ``PersonaIR``) into the effective IR as a
-        reserved ``__ws5a_authored_persona__`` map entry. Stage invocation rows
+        reserved ``__authored_persona__`` map entry. Stage invocation rows
         are name-only; exactly one authored persona must match. Zero or
         multiple matches, and reserved-key collisions, fail loudly at lowering.
 
@@ -3427,9 +3761,9 @@ class EffectiveIRBuilder:
         if inv.kind != "persona":
             return arguments
 
-        if WS5A_AUTHORED_PERSONA_ARGUMENT_KEY in arguments:
+        if AUTHORED_PERSONA_ARGUMENT_KEY in arguments:
             raise PersonaCarriageError(
-                f"Reserved persona carriage key '{WS5A_AUTHORED_PERSONA_ARGUMENT_KEY}' "
+                f"Reserved persona carriage key '{AUTHORED_PERSONA_ARGUMENT_KEY}' "
                 f"collides with an authored argument on persona invocation "
                 f"target '{inv.target}'"
             )
@@ -3455,16 +3789,110 @@ class EffectiveIRBuilder:
             )
 
         persona = matches[0]
-        arguments[WS5A_AUTHORED_PERSONA_ARGUMENT_KEY] = MapIR(
+        carriage_entries = {
+            "name": StringIR(value=persona.name),
+            "version": StringIR(value=persona.version),
+            "cognition": MapIR(
+                entries=copy.deepcopy(persona.cognition),
+                provenance="derived",
+            ),
+            "config": MapIR(
+                entries=copy.deepcopy(persona.config),
+                provenance="derived",
+            ),
+        }
+        # WS6-C (D05 step 3): an authored stage-member alias rides the
+        # existing reserved carriage map under ``authored_alias`` — additive
+        # attribution carriage, zero new carriage structure. Parallel-action
+        # persona rows (WS5-B) receive the same attribution when aliased;
+        # they are not collective members and carry no PPRST symbol.
+        if inv.alias:
+            carriage_entries[AUTHORED_PERSONA_ALIAS_CARRIAGE_KEY] = StringIR(
+                value=inv.alias
+            )
+            # WS6-C (D05 step 4, M3): aliased stage-member rows additionally
+            # carry their stable logical member ID under the additive carriage
+            # key, so the runtime attributes outputs/provenance to exactly the
+            # identity the PPRST binding established. The ID is injected only
+            # when the caller supplies one: stage invocation rows do (derived
+            # from the same programme scope / stage identity the PPRST uses);
+            # parallel-action rows never do — they are not collective PPRST
+            # members and carry no member ID (M2 Authority determination).
+            if logical_member_id is not None:
+                carriage_entries[AUTHORED_PERSONA_MEMBER_ID_CARRIAGE_KEY] = StringIR(
+                    value=logical_member_id
+                )
+        arguments[AUTHORED_PERSONA_ARGUMENT_KEY] = MapIR(
+            entries=carriage_entries,
+            provenance="derived",
+        )
+        return {key: arguments[key] for key in sorted(arguments)}
+
+    def _ws6a_cluster_carriage_arguments(self, inv: InvocationIR) -> dict[str, ValueIR]:
+        """WS6-A: copy invocation arguments, attaching authored cluster carriage.
+
+        Certified-surface provision (WS6-A commission §5.1, cluster lowering
+        integration; Option B): cluster-kind stage invocation rows carry their
+        authored cluster identity (name + version, verbatim from the unique
+        matching authored ``ClusterIR``) into the effective IR as the reserved
+        ``__authored_cluster__`` map entry. Stage invocation rows are
+        name-only; exactly one authored cluster must match. Zero or multiple
+        matches, and reserved-key collisions, fail loudly at lowering
+        (``ClusterCarriageError``), mirroring the accepted WS5-A persona
+        carriage contract.
+
+        The carriage map additionally carries the authored ``ClusterIR
+        ``ClusterIR.cognition`` and ``ClusterIR.config`` maps verbatim (deep-copied
+        ``ValueIR`` trees), so authored cluster configuration reaches the
+        runtime dispatch boundary. The runtime bridge consumes only accepted
+        top-level keys, so carriage is behaviour-neutral for non-cluster
+        rows, which retain the prior plain-deepcopy handling unchanged.
+        """
+        arguments: dict[str, ValueIR] = {
+            key: copy.deepcopy(inv.arguments[key])
+            for key in sorted(inv.arguments)
+        }
+        if inv.kind != "cluster":
+            return arguments
+
+        if AUTHORED_CLUSTER_ARGUMENT_KEY in arguments:
+            raise ClusterCarriageError(
+                f"Reserved cluster carriage key '{AUTHORED_CLUSTER_ARGUMENT_KEY}' "
+                f"collides with an authored argument on cluster invocation "
+                f"target '{inv.target}'"
+            )
+
+        matches = [
+            cluster
+            for cluster in self.file_ir.clusters.values()
+            if cluster.name == inv.target
+        ]
+        if not matches:
+            raise ClusterCarriageError(
+                f"Cluster invocation target '{inv.target}' does not match any "
+                f"authored cluster declaration"
+            )
+        if len(matches) > 1:
+            versions = ", ".join(
+                sorted(f"{cluster.name}@{cluster.version}" for cluster in matches)
+            )
+            raise ClusterCarriageError(
+                f"Cluster invocation target '{inv.target}' matches multiple "
+                f"authored cluster declarations ({versions}); stage invocation "
+                f"rows are name-only and must resolve to exactly one cluster"
+            )
+
+        cluster = matches[0]
+        arguments[AUTHORED_CLUSTER_ARGUMENT_KEY] = MapIR(
             entries={
-                "name": StringIR(value=persona.name),
-                "version": StringIR(value=persona.version),
+                "name": StringIR(value=cluster.name),
+                "version": StringIR(value=cluster.version),
                 "cognition": MapIR(
-                    entries=copy.deepcopy(persona.cognition),
+                    entries=copy.deepcopy(cluster.cognition),
                     provenance="derived",
                 ),
                 "config": MapIR(
-                    entries=copy.deepcopy(persona.config),
+                    entries=copy.deepcopy(cluster.config),
                     provenance="derived",
                 ),
             },
@@ -3477,6 +3905,7 @@ __all__ = [
     "AmbiguousOverrideTargetError",
     "AliasResolutionError",
     "ChorusEffectiveIR",
+    "ClusterCarriageError",
     "EffectiveIRBuilder",
     "EffectiveIRBuilderError",
     "EffectiveIRError",
@@ -3497,4 +3926,5 @@ __all__ = [
     "UnknownReferenceResolutionError",
     "UnknownNameVersionRefError",
     "UnknownOverrideTargetError",
+    "AUTHORED_CLUSTER_ARGUMENT_KEY",
 ]

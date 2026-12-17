@@ -323,14 +323,18 @@ class WS3DFixtureCorpusFDTest(unittest.TestCase):
         # authorised WS3-D Option B baseline (WS3-D-OUTPUT-ARCHITECTURE-
         # DETERMINATION-01 §5, canonical rebuild 2026-12-15; prior WS3-A
         # baseline 9d5ba6c2…).
+        # Baseline moved 2026-12-17 under AUTHORITY-CHORAIS-MVP-ER-01-WS6C-
+        # CERTIFIED-IMPLEMENTATION-AND-MILESTONE-EXECUTION-COMMISSION-01 §4.1
+        # (M1 authorised stage-member alias suffix; parser regenerated via
+        # scripts/rebuild_chord_parser.sh). Prior WS3-D baseline was dbaaa60f….
         import hashlib
 
         parser_path = _PROJECT_ROOT / "chord" / "parser" / "generated" / "ChordParser.py"
         digest = hashlib.sha256(parser_path.read_bytes()).hexdigest()
         self.assertEqual(
             digest,
-            "dbaaa60f3ec61bcce4f8f73f903dd7206a78b15d084cbf8300e8adfb82513419",
-            "the pinned generated parser must remain unchanged since the WS3-D Option B baseline",
+            "720f11771d061b3709317ccd43bcc3e00ab9fb8a6eb1c1f04beb5a1e1bbaae21",
+            "the pinned generated parser must remain unchanged since the WS6-C M1 alias baseline",
         )
 
 

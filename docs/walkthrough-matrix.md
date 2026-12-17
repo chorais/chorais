@@ -26,6 +26,8 @@
 
 **Walkthrough structure requirements (addendum §8.2).** Every walkthrough designator specifies problem scenario, initial state, desired final state, required examples, ordered implementation stages, intermediate verification points, final execution evidence, troubleshooting scenarios and suggested extensions. Acceptance: a generated walkthrough must be reproducible from its stated prerequisites.
 
+**WS5-B parallel-persona update (2026-12-16).** The WS5-B parallel-persona phase (AUTHORITY-CHORAIS-MVP-ER-01-WS5B-OPENING-AND-IMPLEMENTATION-COMMISSION-01 and successors, through the P4 authored end-to-end commission) realised Chord-authored parallel persona participation — Level-I persona-row carriage, Level-S deferred persona-participant execution through the existing WS-4 coordinator and WS5-A persona pathway, flush-locus join-result recording through the existing WS3-B contract, and field-level participant-result references of the form `${joins.J.participants.<Name>.output}`. Runtime evidence: the `tests/fixtures/persona/ws5b_parallel_*.chord` fixture family and the WS5-B acceptance modules (`tests/unit/test_ws4_runtime_loop_parallel.py` WS5-B classes; `tests/unit/test_ws5b_p4_e2e.py`). WS5-B closure remains AUTHORITY-RESERVED. The "Level-S parallel persona execution is NOT authorised (WS5-B unopened)" learning-objective statement in DOC-WT-011 is superseded upon WS5-B acceptance and is to be updated additively at that acceptance. **DOC-WT-006 remains the EVIDENCE-PENDING multi-persona placeholder, unchanged by this note, with additive realisation at WS-5 acceptance only.** No new walkthrough designator is created by this note; no walkthrough generation is authorised.
+
 ---
 
 ## Designator index

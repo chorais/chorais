@@ -569,7 +569,7 @@ scenaWithBody
     ;
 
 scenaInvocationStmt
-    : (scenaTypeAnchor)? IDENTIFIER scenaInvocationArgs?
+    : (scenaTypeAnchor)? IDENTIFIER scenaInvocationArgs? (AS IDENTIFIER)?
     ;
 
 scenaInvocationArgs

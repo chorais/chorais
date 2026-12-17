@@ -1,0 +1,56 @@
+// WS5-C PMR fixture — Researcher UNSUPPORTED field reference (E2E-M1
+// negative arm). The standard-library Researcher declares NO risk_scores
+// field (its outputs are argument, confidence, dissent, evidence_used);
+// a composition output referencing
+// ${stages.Research.structured.content.risk_scores} must fail loudly with
+// binding.reference.unresolved_path — never as an absent-but-tolerated
+// value. This fixture exists to classify researcher risk_scores as M6
+// UNSUPPORTED at the reference boundary. Canonical conformance execution:
+// tests/unit/test_ws5c_pmr_persona_materialisation.py (PmrUnsupported).
+persona > cognition Researcher@1.0.0 {
+  description: "Researcher schema-equivalent conformance persona."
+  reasoning_modality: "empirical"
+}
+
+persona > config Researcher@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        argument: "string"
+        confidence: "float"
+        dissent: "list"
+        evidence_used: "list"
+      }
+
+      metadata {
+        include_risk_score: false
+      }
+    }
+  }
+}
+
+scena > PmrResearcherUnsupported@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Research : persona {
+    Researcher(topic: "source reliability")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    risk_scores: "${stages.Research.structured.content.risk_scores}"
+  }
+  run {
+    chorus: PatternChorus@1.0.0
+  }
+}
+
+chorus > PatternChorus@1.0.0 {}

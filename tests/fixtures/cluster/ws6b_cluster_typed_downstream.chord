@@ -1,0 +1,102 @@
+// WS6-B fixture — typed selected-value survival through generic WS-3
+// downstream consumption (B-CS03; B-G11; COL-B07 typed variant).
+// Commission AUTHORITY-CHORAIS-MVP-ER-01-WS6B-COLLECTIVE-RESULTS-AND-DECISION-
+// SEMANTICS-01 (§5.2, §8) and certified-surface disposition §5.2 ("A downstream
+// stage must receive the actual selected typed value, not a stringified
+// approximation").
+//
+// The structured member (AlphaTyped, authored io_schema) is selected by
+// deterministic first_non_empty arbitration; its CIET-validated content object
+// becomes selected.value (typed=true, value_type "object"). A downstream
+// persona stage consumes a typed FIELD of that object
+// (${stages.Deliberate.selected.value.summary}) through the accepted WS-3
+// reference contract, and the declared composition outputs carry further
+// envelope paths: selected.value.confidence (float, typed carriage),
+// selected.typed (boolean) and members.AlphaTyped.participant_key (member
+// traversal through the accepted five-root vocabulary — no cluster-specific
+// namespace, no second resolver).
+//
+// Canonical conformance execution:
+// tests/unit/test_ws6b_collective_results.py (typed downstream consumption).
+persona > cognition AlphaTyped@1.0.0 {
+  description: "Structured typed-output member persona."
+  reasoning_modality: "analytical"
+}
+
+persona > config AlphaTyped@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        summary: "string"
+        confidence: "float"
+      }
+    }
+  }
+}
+
+persona > cognition ZetaEcho@1.0.0 {
+  description: "Opaque-text member persona."
+  reasoning_modality: "evaluative"
+}
+
+persona > cognition Echo@1.0.0 {
+  description: "Downstream consumption persona."
+  reasoning_modality: "synthesising"
+}
+
+cluster > cognition TypedDownCluster@1.0.0 {
+  description: "Typed collective result with downstream consumption."
+  reasoning_modality: "adjudicative"
+}
+
+cluster > config TypedDownCluster@1.0.0 {
+}
+
+scena > WS6BClusterTypedDownstream@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Deliberate : cluster {
+    cluster TypedDownCluster
+    persona AlphaTyped(question: "Produce the typed document.")
+    persona ZetaEcho(question: "Echo the raw text.")
+    goto Consume
+  }
+  stage Consume : persona {
+    Echo(question: "${stages.Deliberate.selected.value.summary}")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    selected_summary: "${stages.Deliberate.selected.value.summary}"
+    selected_confidence: "${stages.Deliberate.selected.value.confidence}"
+    selected_typed: "${stages.Deliberate.selected.typed}"
+    member_participant_key: "${stages.Deliberate.members.AlphaTyped.participant_key}"
+    downstream_output: "${stages.Consume.output}"
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}

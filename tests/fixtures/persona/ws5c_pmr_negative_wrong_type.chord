@@ -1,0 +1,47 @@
+// WS5-C PMR fixture — incorrect field type (E2E-M5b). The persona declares
+// risk_score:float but the provider response supplies a string. Materialisation
+// must fail loudly through the existing CIET IOValidator as
+// runtime.stage.persona_output_schema_failed with reason schema_violation.
+// Canonical conformance execution:
+// tests/unit/test_ws5c_pmr_persona_materialisation.py (PmrNegativePaths).
+persona > cognition Assessor@1.0.0 {
+  description: "Wrong-type negative conformance persona."
+  reasoning_modality: "evaluative"
+}
+
+persona > config Assessor@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        risk_score: "float"
+        argument: "string"
+      }
+    }
+  }
+}
+
+scena > PmrWrongType@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Assess : persona {
+    Assessor(case: "vendor risk")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    risk_score: "${stages.Assess.structured.content.risk_score}"
+  }
+  run {
+    chorus: PatternChorus@1.0.0
+  }
+}
+
+chorus > PatternChorus@1.0.0 {}

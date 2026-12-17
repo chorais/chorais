@@ -1,0 +1,75 @@
+// WS6-B fixture — R-28 authored multiple-output declaration (COL-B09;
+// B-G13). Commission AUTHORITY-CHORAIS-MVP-ER-01-WS6B-COLLECTIVE-RESULTS-AND-
+// DECISION-SEMANTICS-01 (§6) and certified-surface disposition §7; updated by
+// WS6-C M4 (AUTHORITY-CHORAIS-MVP-ER-01-WS6C-CERTIFIED-IMPLEMENTATION-AND-
+// MILESTONE-EXECUTION-COMMISSION-01 §11, per the M3 disposition §5).
+//
+// The member persona declares io_schema.outputs.multiplicity: "multiple".
+// Under WS6-C M4 (R-28 Option R) this declaration is ADMITTED through
+// cardinality-validated materialisation: without authored io_multiplicity
+// constraints the default bounds are min_outputs = 1 with no maximum, so the
+// mock provider's single valid document materialises as a one-document set.
+// The former fail-closed pre-dispatch rejection
+// (``runtime.stage.authored_cluster_output_multiplicity_unsupported``) is
+// superseded; canonical conformance execution:
+// tests/unit/test_ws6b_collective_results.py (R-28 multiplicity tests) and
+// tests/unit/test_ws6c_r28_multiple_outputs.py (full M4 conformance).
+persona > cognition ManyOut@1.0.0 {
+  description: "Member declaring unsupported multiple-output materialisation."
+  reasoning_modality: "analytical"
+}
+
+persona > config ManyOut@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "multiple"
+
+      fields {
+        finding: "string"
+      }
+    }
+  }
+}
+
+cluster > cognition MultiplicityCluster@1.0.0 {
+  description: "Cluster carrying an unsupported multiplicity declaration."
+  reasoning_modality: "adjudicative"
+}
+
+cluster > config MultiplicityCluster@1.0.0 {
+}
+
+scena > WS6BClusterMultiplicityUnsupported@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Deliberate : cluster {
+    cluster MultiplicityCluster
+    persona ManyOut(question: "Produce multiple documents.")
+    goto End
+  }
+  stage End {
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}

@@ -1,0 +1,87 @@
+// WS6-B fixture — generic WS-3 downstream consumption of the collective
+// result (COL-B07/B08; B-G11; B-CS03). Commission AUTHORITY-CHORAIS-MVP-ER-01-
+// WS6B-COLLECTIVE-RESULTS-AND-DECISION-SEMANTICS-01 (§8) and certified-surface
+// disposition §5.1 ("generic downstream binding") — canonical CLI route
+// (literal bootstrap mock; plain-string selected value).
+//
+// A downstream persona stage consumes ${stages.Deliberate.selected.value}
+// through the accepted WS-3 reference contract, and the declared composition
+// outputs reference additional envelope paths whole-marker (typed carriage):
+// selected.value_type (string), dissent.available (boolean),
+// arbitration.strategy (string) and selected.non_selected (array). No
+// cluster-specific namespace and no second resolver — the same five-root
+// binding vocabulary.
+//
+// NOTE: ${stages.Deliberate.output.<field>} is NOT authorable (the raw stage
+// output is the selected member's provider text string; the dotted walk
+// refuses non-mapping intermediates). Canonical conformance execution:
+// tests/unit/test_ws6b_collective_results.py.
+persona > cognition Analyst@1.0.0 {
+  description: "Deliberation member persona."
+  reasoning_modality: "analytical"
+}
+
+persona > cognition Skeptic@1.0.0 {
+  description: "Deliberation member persona."
+  reasoning_modality: "evaluative"
+}
+
+persona > cognition Echo@1.0.0 {
+  description: "Downstream consumption persona."
+  reasoning_modality: "synthesising"
+}
+
+cluster > cognition DownstreamCluster@1.0.0 {
+  description: "Two-member cluster with downstream consumption."
+  reasoning_modality: "adjudicative"
+}
+
+cluster > config DownstreamCluster@1.0.0 {
+}
+
+scena > WS6BClusterDownstream@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Deliberate : cluster {
+    cluster DownstreamCluster
+    persona Analyst(question: "hi")
+    persona Skeptic(question: "hi")
+    goto Consume
+  }
+  stage Consume : persona {
+    Echo(question: "${stages.Deliberate.selected.value}")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    selected_value: "${stages.Deliberate.selected.value}"
+    selected_value_type: "${stages.Deliberate.selected.value_type}"
+    dissent_available: "${stages.Deliberate.dissent.available}"
+    arbitration_strategy: "${stages.Deliberate.arbitration.strategy}"
+    non_selected: "${stages.Deliberate.selected.non_selected}"
+    downstream_output: "${stages.Consume.output}"
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}

@@ -1,0 +1,65 @@
+// WS6-A fixture — governance refusal inside an authored cluster (CLU-A04).
+// Commission AUTHORITY-CHORAIS-MVP-ER-01-WS6A-CLUSTER-EXECUTION-AND-PAUSE-
+// ADJUDICATION-01 (§14). There is NO authored refusal vocabulary: the refusal
+// is a runtime governance outcome produced by the accepted WS5-A admission
+// gate inside the existing PersonaExecutor. In the canonical mirror route the
+// persona runtime context's provider allowlist is narrowed (accepted WS5-A
+// E2E-P7 / WS5-B E2E-B4 pattern) so both members are refused before provider
+// execution (X9.E002, refused_before_provider_execution=True). Refused
+// members land in the cluster arbitration ``refused_members`` population and
+// never become the selected member; no successful output is published for
+// them and first_non_empty arbitration over the empty succeeded population
+// fails loudly as ``runtime.stage.cluster_arbitration_empty``. Canonical
+// conformance execution: tests/unit/test_ws6a_cluster_dispatch.py.
+persona > cognition Analyst@1.0.0 {
+  description: "Refused deliberation member persona."
+  reasoning_modality: "analytical"
+}
+
+persona > cognition Skeptic@1.0.0 {
+  description: "Refused deliberation member persona."
+  reasoning_modality: "evaluative"
+}
+
+cluster > cognition DebateCluster@1.0.0 {
+  description: "Two-member deliberation cluster."
+  reasoning_modality: "adjudicative"
+}
+
+cluster > config DebateCluster@1.0.0 {
+}
+
+scena > WS6AClusterRefusal@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Deliberate : cluster {
+    cluster DebateCluster
+    persona Analyst(question: "Refuse me politely.")
+    persona Skeptic(question: "Refuse me too.")
+    goto End
+  }
+  stage End {
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}

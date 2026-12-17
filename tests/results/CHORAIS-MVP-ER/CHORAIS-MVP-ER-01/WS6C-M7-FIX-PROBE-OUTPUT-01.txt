@@ -1,0 +1,81 @@
+
+==============================================================================
+WS6-C M7-FIX PROVIDER-COMPATIBILITY PROBE (corrective disposition §3/§4)
+==============================================================================
+Repo: /Users/calum.shaw-mackay/dev/chorais
+UTC: 2026-12-17T17:08:25.268641+00:00
+Instrument: AUTHORITY-CHORAIS-MVP-ER-01-WS6C-M7-CORRECTIVE-DISPOSITION-01 (Option A; persona_executor.py narrow certified-surface exception)
+Model: gemma4:12b (mandatory baseline; no substitution)
+Planned invocations: exactly 2 (1 array-format probe + 1 no-format control)
+Endpoint values are REDACTED in all output and in the evidence log.
+
+==============================================================================
+SECTION 1 — LIVE-G0 PROBE GATE
+==============================================================================
+  [PASS] G0-P01 — governing instruments present in programme history (corrective disposition + certified implementation commission)
+  [PASS] G0-P02 — endpoint configured via CHORAIS_OLLAMA_ENDPOINT (canonical, §3.1) with OLLAMA_ENDPOINT explicitly mapped to the SAME value and verified equal after normalisation (no silent endpoint substitution)
+  [PASS] G0-P03 — endpoint reachable via non-model /api/tags probe (timeout 5s)
+  [PASS] G0-P04 — mandatory baseline model gemma4:12b present in the endpoint model set
+  [PASS] G0-P05 — redaction filter active and demonstrated: endpoint tokens replaced with <REDACTED-ENDPOINT> in printed lines and the evidence log
+  [PASS] G0-P06 — bounded request population: exactly 2 invocations; no retry; no unbounded call
+  [PASS] G0-P07 — synthetic, non-sensitive prompt only (fixed deterministic branching-assessment task; §3.3)
+  [PASS] G0-P08 — explicit transport timeout 120.0s; no automatic retry
+  [PASS] G0-P09 — strict post-hoc verification, no response repair, no silent fallback, no model substitution; any deviation is recorded and blocks the affected gate
+
+LIVE-G0 probe gate: ALL CHECKS PASS. Proceeding to the bounded probe batch (2 invocations).
+
+==============================================================================
+SECTION 2 — INVOCATION A: array-format probe (certified representation)
+==============================================================================
+wire payload keys: ["format", "model", "options", "prompt", "stream"]
+format schema type: array (items.type=object)
+prompt carries certified array instruction: True
+prompt does NOT carry the single-object instruction: True
+HTTP status: 200
+model echo: gemma4:12b
+response bytes: 459
+strict verification: PASS — array of 2 conforming documents
+raw response (verbatim, no repair):
+[
+  {
+    "verdict": "approve",
+    "argument": "Deterministic ordering ensures consistent state across all nodes, which is essential for reliable and reproducible testing of distributed systems.",
+    "branch_id": "b-0"
+  },
+  {
+    "verdict": "reject",
+    "argument": "Implementing strict deterministic ordering may introduce significant latency and performance bottlenecks that do not accurately reflect production behavior.",
+    "branch_id": "b-1"
+  }
+]
+
+==============================================================================
+SECTION 3 — INVOCATION B: no-format control (informational)
+==============================================================================
+wire payload keys: ["model", "options", "prompt", "stream"] (no 'format' key)
+HTTP status: 200
+model echo: gemma4:12b
+response bytes: 407
+strict verification of the control response: array-conforming — array of 2 conforming documents
+raw control response (verbatim, no repair):
+[
+  {
+    "argument": "Deterministic ordering ensures consistent state across all nodes, which is crucial for reliable testing of distributed transactions.",
+    "branch_id": "b-0",
+    "verdict": "approve"
+  },
+  {
+    "argument": "Enforcing strict determinism in the test cluster may mask concurrency issues that occur in the production environment.",
+    "branch_id": "b-1",
+    "verdict": "reject"
+  }
+]
+
+==============================================================================
+SECTION 4 — PROBE VERDICT
+==============================================================================
+G0-P01..P09: ALL PASS
+Invocation A (array format): PASS — array of 2 conforming documents
+Invocation B (no-format control): array-conforming — array of 2 conforming documents
+
+PROBE VERDICT: PROVIDER-COMPATIBLE — gemma4:12b honoured the certified array-representation format and returned a conforming multi-document set under strict verification. The certified array-representation approach stands; no prompt-only fallback is required.

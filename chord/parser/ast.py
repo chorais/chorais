@@ -677,6 +677,8 @@ class InvocationAST(ASTNode):
     kind: str | None = None  # Explicit invocation-level type prefix, or None (implicit CapitalCase)
     arguments: Dict[str, Any] = field(default_factory=dict)
     source_order: int = 0
+    # WS6-C: authored stage-member alias (persona X@v as alias). None for unaliased rows.
+    alias: str | None = None
 
     def to_dict(self) -> Dict[str, Any]:
         result: Dict[str, Any] = {
@@ -686,6 +688,8 @@ class InvocationAST(ASTNode):
         }
         if self.kind is not None:
             result['kind'] = self.kind
+        if self.alias is not None:
+            result['alias'] = self.alias
         return result
 
 
@@ -1598,7 +1602,10 @@ class ASTBuilder(ChordVisitor):
 
     def visitScenaInvocationStmt(self, ctx: ChordParser.ScenaInvocationStmtContext):
         kind = self.visit(ctx.scenaTypeAnchor()) if ctx.scenaTypeAnchor() is not None else None
-        target = ctx.IDENTIFIER().getText()
+        # WS6-C: the rule carries up to two IDENTIFIER tokens (target, optional alias suffix);
+        # ANTLR returns a list when a token repeats, so use indexed access.
+        target = ctx.IDENTIFIER(0).getText()
+        alias = ctx.IDENTIFIER(1).getText() if ctx.IDENTIFIER(1) is not None else None
         raw_args = self.visit(ctx.scenaInvocationArgs()) if ctx.scenaInvocationArgs() is not None else []
 
         arguments: Dict[str, Any] = {}
@@ -1615,6 +1622,7 @@ class ASTBuilder(ChordVisitor):
             kind=kind,
             target=target,
             arguments=arguments,
+            alias=alias,
         )
 
     def visitScenaInvocationArgs(self, ctx: ChordParser.ScenaInvocationArgsContext):

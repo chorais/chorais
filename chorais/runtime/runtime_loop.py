@@ -17,6 +17,15 @@ X.8.18 non-goals in this file:
 - no persona/cluster transition execution changes
 - no replay/audit semantics changes
 - no async semantics
+
+WS6-A note (AUTHORITY-CHORAIS-MVP-ER-01-WS6A-CLUSTER-EXECUTION-AND-PAUSE-
+ADJUDICATION-01 §5.2, bounded descriptive correction): authored Chord cluster
+STAGES now dispatch through the canonical stage executor (DefaultStageExecutor.
+_execute_cluster_stage) under the narrow pause #1/#2 exceptions — persona
+member execution, deterministic first_non_empty arbitration and WS-3 result
+publication only. This module's loop-level contract is unchanged: persona/
+cluster TRANSITION routing remains declarative here and no loop sequencing,
+governance or replay semantics changed for WS6-A.
 """
 
 from dataclasses import dataclass, field
@@ -55,7 +64,10 @@ from .runtime_loop_observability import (
     RuntimeObservabilityReport,
 )
 from .runtime_loop_debug import RuntimeLoopDebugCollector, RuntimeLoopDebugSnapshot
-from .stage_executor import StageExecutor
+from .stage_executor import (
+    WS3B_PLAN_STAGE_PREFIX,
+    StageExecutor,
+)
 from .state_transition import StateTransitionEngine, StateTransitionSnapshot
 from .transition_router import TransitionRouter
 
@@ -183,6 +195,9 @@ class DefaultRuntimeLoop:
     - deterministic stage progression via explicit transition routing
     - metadata propagation is explicit through context/plan/state/trace payloads
     - persona/cluster references in canonical runtime steps are declarative only
+        (WS6-A bounded exception: authored cluster STAGE dispatch is executed
+            by the stage executor under narrow pause #1/#2 exceptions;
+            loop-level transition routing stays declarative)
     - provider/pipe refs are treated as opaque execution edges here
         - G-C1 runtime_steps contract remediation: runtime_steps is the canonical
             trace of the plan; sequencing source-of-truth remains plan+router in X.8
@@ -211,6 +226,8 @@ class DefaultRuntimeLoop:
         - plan entrypoint + router decisions are sequencing source-of-truth
         - no implicit reordering/parallelism/substitution of runtime steps
         - no implicit persona or cluster transition execution semantics
+              (WS6-A: cluster stage execution is explicit in the stage
+                  executor; no implicit transition semantics are added here)
         - no provider/pipe governance decisions at this layer
         - errors propagate deterministically from loop outcomes
         - G-C1 runtime_steps contract remediation: canonical runtime steps are
@@ -1059,6 +1076,15 @@ class DefaultRuntimeLoop:
                     participant_status = STATUS_SUCCEEDED
                 elif any(
                     str(error.get("code", "")).startswith("runtime.policy.")
+                    # WS5-B P3 (disposition §4.2/§4.3): a persona admission
+                    # refusal surfaces as ``runtime.stage.persona_execution_failed``
+                    # carrying ``metadata.admission_code`` (X9.E002); the
+                    # coordinator's FAILURE_STATUSES already excludes ``refused``
+                    # participants from every strategy's selected population.
+                    or (
+                        isinstance(error.get("metadata"), Mapping)
+                        and bool(error["metadata"].get("admission_code"))
+                    )
                     for error in result.errors
                 ):
                     participant_status = STATUS_REFUSED
@@ -1123,6 +1149,65 @@ class DefaultRuntimeLoop:
         merged_outputs = dict(join_result.merged_outputs)
         for key, payload in merged_outputs.items():
             state.accumulated_outputs[key] = payload
+
+        # WS5-B (certified-surface disposition §3.2, surface 3): record the
+        # eligible join-result population at the Level-S flush locus through
+        # the SAME existing WS3-B recording contract used by the Level-B
+        # parallel-block path — no second join-result store, resolver or
+        # eligibility algorithm. Eligibility derives exclusively from the
+        # coordinator's join evidence (``merge_order`` / ``decision.winner``),
+        # so failed, refused, abandoned, cancelled and late participants stay
+        # evidence-only and never become successful result values. Recording
+        # is unconditional after the join (Level-B parity): a failed join
+        # yields an empty eligible population, never a synthetic one. The
+        # record is written to the PARENT state (the participant forks are
+        # per-participant copies that are discarded here).
+        #
+        # Participant keys at this locus are ``stage:<deferred sid>`` (the
+        # flush work callables emit their outputs under that key); the
+        # author-facing participant ids follow the RC-WS3A-1 plan-prefix
+        # convention used by the WS3-B recorder itself: a canonical plan sid
+        # ``stage_<AuthoredName>`` maps to its authored stage name, while
+        # non-plan sids pass through unchanged.
+        pid_by_participant_key = {
+            f"stage:{sid}": (
+                sid[len(WS3B_PLAN_STAGE_PREFIX):]
+                if sid.startswith(WS3B_PLAN_STAGE_PREFIX)
+                else sid
+            )
+            for sid in deferred_stage_ids
+        }
+        if join_stage is not None:
+            # The execution seam does NOT guarantee a concrete
+            # DefaultStageExecutor: the canonical bootstrap wires a governed
+            # wrapper (run_chord.py, protected) and accepted WS-4 test
+            # harnesses use minimal execution doubles at this seam. Evidence
+            # falsified the earlier cast-to-concrete design (15 accepted WS-4
+            # tests failed with AttributeError on the wrapper/stubs), so the
+            # recorder is resolved delegation-aware, mirroring the accepted
+            # Level-B semantics where only DefaultStageExecutor-backed seams
+            # record: follow ONLY the documented ``stage_executor``
+            # delegation attribute (used by the governed bootstrap wrapper);
+            # no arbitrary attribute walk and no second resolver or store.
+            # Absence of a reachable recorder is NOT a silent governance
+            # no-op: a downstream ``joins.`` reference against a missing
+            # record fails loudly (binding.reference.unknown_join, existing
+            # C-8a loudness posture), and canonical WS5-B execution evidence
+            # (PP-16, E2E-B1..B6) demonstrates that recording actually occurs
+            # (SF-2 consumer-level-evidence doctrine).
+            recorder = getattr(self.stage_executor, "_ws3b_record_join_results", None)
+            if recorder is None:
+                delegate = getattr(self.stage_executor, "stage_executor", None)
+                if delegate is not None:
+                    recorder = getattr(delegate, "_ws3b_record_join_results", None)
+            if recorder is not None:
+                recorder(
+                    context,
+                    state,
+                    stage=join_stage,
+                    result=join_result,
+                    pid_by_participant_key=pid_by_participant_key,
+                )
         return (
             merged_outputs,
             [dict(error) for error in join_result.errors],

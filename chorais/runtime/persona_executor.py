@@ -1024,6 +1024,67 @@ class PersonaExecutor:
             "input": request_payload.get("input"),
         }
 
+        # WS5-C schema carriage (certified-surface commission §2): for an
+        # authored io_schema, a prompt-side output-format instruction reaches
+        # the provider and the schema is preserved in metadata provenance.
+        # Schema-less personas produce neither (PM-18 opaque_text parity):
+        # the prompt and metadata key sets stay byte-identical to the accepted
+        # WS5-A contract. The wire payload shape (``{model, prompt, stream,
+        # options}``) is unchanged; ``ProviderRequest.parameters`` are
+        # unchanged; validation remains CIET-owned at the WS5-A materialisation
+        # bridge — a non-conforming or fenced response still fails there.
+        io_schema = request_payload.get("io_schema")
+        provider_parameters = {
+            "temperature": temperature_float,
+            "max_tokens": max_tokens_int,
+        }
+        if isinstance(io_schema, Mapping):
+            # WS6-C M7-FIX (corrective disposition §3, narrow certified-surface
+            # exception): the prompt-side output-format instruction honours
+            # authored multiple-output semantics — an explicitly authored
+            # ``io_schema.outputs.multiplicity: "multiple"`` declaration
+            # requires a JSON array of output documents, not a single JSON
+            # object (the single-object instruction was the structural blocker
+            # for live R-28 multiple-output materialisation). The single-output
+            # instruction text is byte-identical to the accepted WS5-C contract
+            # (FIX-C02); this is the minimum directly associated prompt-format
+            # construction required — no general prompt rewriting occurs.
+            _outputs_cfg = io_schema.get("outputs")
+            _multiple_mode = (
+                isinstance(_outputs_cfg, Mapping)
+                and _outputs_cfg.get("multiplicity") == "multiple"
+            )
+            if _multiple_mode:
+                prompt_with_memory = (
+                    prompt_with_memory
+                    + "\n\nYou must respond with a JSON array of output documents and no other text."
+                    + " Each document must be a JSON object conforming exactly to this authored output schema"
+                    + " (fields marked required must be present in every document): "
+                    + json.dumps(io_schema, sort_keys=True, separators=(",", ":"))
+                )
+            else:
+                prompt_with_memory = (
+                    prompt_with_memory
+                    + "\n\nYou must respond with a single JSON object and no other text."
+                    + " The response must conform exactly to this authored output schema"
+                    + " (fields marked required must be present): "
+                    + json.dumps(io_schema, sort_keys=True, separators=(",", ":"))
+                )
+            metadata["io_schema"] = io_schema
+            # WS5-C native structured output (NSO commission §4/§5): the
+            # accepted authored io_schema is translated into the
+            # provider-native JSON-Schema representation and carried through
+            # the open ``parameters`` mapping; the Ollama adapter maps it to
+            # the native wire ``format`` field. CIET remains the authoritative
+            # validator (a provider returning JSON never establishes schema
+            # compliance); the original authored schema is preserved above for
+            # post-hoc validation and provenance.
+            native_format, native_notes = self._io_schema_to_native_format(io_schema)
+            metadata["io_schema_native_format"] = True
+            if native_notes:
+                metadata["io_schema_native_notes"] = native_notes
+            provider_parameters["format"] = native_format
+
         signal = ProviderSignal(
             text=prompt_with_memory,
             metadata=metadata,
@@ -1035,10 +1096,7 @@ class PersonaExecutor:
             provider_name=provider_name,
             model_name=model_name,
             signal=signal,
-            parameters={
-                "temperature": temperature_float,
-                "max_tokens": max_tokens_int,
-            },
+            parameters=provider_parameters,
             metadata=metadata,
         )
 
@@ -1177,6 +1235,12 @@ class PersonaExecutor:
                 "execution_id": getattr(context, "execution_id", None),
                 "trace_id": getattr(context, "trace_id", None),
             },
+            # WS5-C schema carriage (certified-surface commission §2): the
+            # authored io_schema rides the internal request payload as a plain
+            # mapping (``None`` when schema-less). The provider-facing
+            # instruction and provenance key are applied in
+            # ``_to_provider_request``; payload shape stays constant.
+            "io_schema": self._extract_io_schema(persona_ir),
         }
 
     def _normalize_response(self, response: Any) -> str:
@@ -1352,6 +1416,238 @@ class PersonaExecutor:
         combined.update(persona_ir.cognition)
         combined.update(persona_ir.config)
         return combined
+
+    def _extract_io_schema(self, persona_ir: PersonaIR | PersonaEffectiveIR) -> Any:
+        """WS5-C schema carriage (certified-surface commission §2): return the
+        authored ``io_schema`` as a plain mapping, or ``None`` for a schema-less
+        persona (PM-18 opaque_text parity — no default structured projection).
+
+        The canonical dispatch path delivers the authored config already reduced
+        to plain primitives (the lowering carriage is evaluated before stage
+        rows are built), so the passthrough branch is the hot path; ValueIR
+        trees are converted with the accepted ``value_ir_to_python`` codec
+        (WS5-A normalisation semantics; no second conversion mechanism).
+        """
+        raw = self._persona_fields(persona_ir).get("io_schema")
+        if raw is None:
+            return None
+        io_schema = self._io_schema_to_plain(raw)
+        if not isinstance(io_schema, Mapping):
+            # Fail-closed parity with the accepted WS5-A declared-schema guard:
+            # a malformed declared schema never reaches provider dispatch.
+            raise PersonaExecutionError(
+                "Authored persona io_schema must be a mapping after "
+                f"normalisation; got {type(io_schema).__name__}"
+            )
+        return io_schema
+
+    @staticmethod
+    def _io_schema_to_plain(value: Any) -> Any:
+        """Reduce an io_schema value to plain primitives, preserving structure."""
+        if isinstance(value, ValueIR):
+            return value_ir_to_python(value)
+        if isinstance(value, Mapping):
+            return {key: PersonaExecutor._io_schema_to_plain(item) for key, item in value.items()}
+        if isinstance(value, (list, tuple)):
+            return [PersonaExecutor._io_schema_to_plain(item) for item in value]
+        return value
+
+    @staticmethod
+    def _io_schema_to_native_format(
+        io_schema: Mapping[str, Any],
+    ) -> tuple[dict[str, Any], list[str]]:
+        """WS5-C native structured output (NSO commission §5): translate the
+        accepted authored ``io_schema`` into the provider-native JSON-Schema
+        representation carried on ``ProviderRequest.parameters["format"]``.
+
+        Enforced-parity contract: the native format expresses EXACTLY the
+        semantics the existing CIET ``IOValidator`` enforces post-hoc — field
+        type (when the field is present) and required-ness (when the field is
+        absent). It is deliberately neither stronger nor weaker: no
+        ``additionalProperties`` constraint and no ``items`` element constraint
+        are emitted, because CIET does not enforce either (the accepted WS5-A
+        declared-schema preparation records list element constraints as
+        declarative-only). Unknown authored rule keys are never forwarded.
+
+        Unrepresentable type tokens (NSO commission §5): a token outside the
+        accepted WS5-A token map — including the empty token — CANNOT be
+        expressed in the provider-native format and is explicitly EXCLUDED
+        from it (never forwarded, never guessed). The exclusion is recorded as
+        a note; the field remains governed by the accepted WS5-A verbatim
+        token semantics — CIET validation stays the sole enforcement post-hoc
+        (SchemaViolation when the field is present), and the prompt-side
+        instruction still carries the full authored schema. This preserves the
+        accepted WS5-A conformance population (NSO-22) exactly: no silent
+        weakening of enforced semantics, no invented authoring semantics.
+
+        Fail-closed behaviour (NSO commission §5; defence-in-depth): a
+        malformed ``outputs``/``fields`` shape raises
+        ``PersonaExecutionError`` before dispatch. The canonical in-process
+        route never reaches this (the accepted WS5-A declared-schema
+        preparation rejects those shapes fail-closed before any execution
+        side effect); the guard covers direct-dispatch paths.
+
+        WS6-C M7-FIX (corrective disposition §3, narrow certified-surface
+        exception for ``_io_schema_to_native_format``): an explicitly authored
+        ``io_schema.outputs.multiplicity: "multiple"`` declaration selects the
+        array-compatible native representation (document array whose element
+        schema is the per-document object constraint). Authored cardinality is
+        deliberately NOT expressed provider-side (no ``minItems``/
+        ``maxItems``): it remains enforced post-hoc by the accepted M4 runtime
+        materialisation, so the native format still expresses exactly the
+        downstream-enforced semantics and the accepted M4 failure taxonomy is
+        unmasked. Schemas without exactly that declaration take the unchanged
+        single-object path byte-identically (FIX-C02).
+
+        The accepted WS5-A type-token map is reused via import (never
+        redefined): the token semantics are byte-identical to the accepted
+        normalisation consumed by CIET at the materialisation bridge.
+        """
+        from .stage_executor import WS5A_IO_SCHEMA_TYPE_TOKENS
+
+        outputs = io_schema.get("outputs")
+        if outputs is None:
+            outputs = {}
+        if not isinstance(outputs, Mapping):
+            raise PersonaExecutionError(
+                "Authored persona io_schema.outputs must be a mapping; got "
+                f"{type(outputs).__name__}"
+            )
+        fields = outputs.get("fields")
+        if fields is None:
+            fields = {}
+        if not isinstance(fields, Mapping):
+            raise PersonaExecutionError(
+                "Authored persona io_schema.outputs.fields must be a mapping; got "
+                f"{type(fields).__name__}"
+            )
+
+        # WS6-C M7-FIX (corrective disposition §3): an explicitly authored
+        # multiple-output declaration (``io_schema.outputs.multiplicity ==
+        # "multiple"``) selects the array-compatible native representation —
+        # the per-document object schema becomes the array element schema, so
+        # the provider is constrained to a document ARRAY (permitting ≥2
+        # documents) instead of the single object that previously blocked live
+        # R-28 materialisation. The selection is deterministic: every schema
+        # without exactly that authored declaration takes the unchanged legacy
+        # single-object path byte-identically (FIX-C02), and a non-string
+        # declaration fails closed (defence-in-depth mirroring the canonical
+        # pre-dispatch ``authored_io_schema_invalid`` gate — the canonical route
+        # never reaches this with such a value).
+        outputs_multiplicity = outputs.get("multiplicity")
+        if outputs_multiplicity is not None and not isinstance(
+            outputs_multiplicity, str
+        ):
+            raise PersonaExecutionError(
+                "Authored persona io_schema.outputs.multiplicity must be a "
+                f"string; got {type(outputs_multiplicity).__name__}"
+            )
+        multiple_mode = outputs_multiplicity == "multiple"
+
+        properties: dict[str, Any] = {}
+        required: list[str] = []
+        notes: list[str] = []
+        for field_name in sorted(fields):
+            declaration = fields[field_name]
+            required_flag = True
+            preserved: list[str] = []
+            if isinstance(declaration, str):
+                token = declaration
+            elif isinstance(declaration, Mapping):
+                raw_type = declaration.get("type")
+                if raw_type is not None and not isinstance(raw_type, str):
+                    raise PersonaExecutionError(
+                        f"Authored persona io_schema field '{field_name}'.type "
+                        "must be a string"
+                    )
+                token = str(raw_type) if raw_type is not None else ""
+                raw_required = declaration.get("required")
+                if raw_required is not None:
+                    if not isinstance(raw_required, bool):
+                        raise PersonaExecutionError(
+                            f"Authored persona io_schema field '{field_name}'"
+                            ".required must be a boolean"
+                        )
+                    required_flag = raw_required
+                # Authored rule keys beyond type/required are recorded as
+                # declarative-only notes; they are never forwarded into the
+                # native format (CIET does not enforce them, so forwarding
+                # would risk provider-side rejection of CIET-valid output).
+                preserved = sorted(
+                    str(key) for key in declaration if key not in ("type", "required")
+                )
+            else:
+                raise PersonaExecutionError(
+                    f"Authored persona io_schema field '{field_name}' must be a "
+                    "string type token or a mapping rule; got "
+                    f"{type(declaration).__name__}"
+                )
+            if token.startswith("list<") and token.endswith(">"):
+                mapped_type = "array"
+                notes.append(
+                    f"field '{field_name}': element constraint '{token}' is "
+                    "declarative-only and is not expressed in the native format"
+                )
+            else:
+                mapped_type = WS5A_IO_SCHEMA_TYPE_TOKENS.get(token)
+                if mapped_type is None:
+                    # Unrepresentable token: excluded from the native format
+                    # (never forwarded), recorded; CIET remains the sole
+                    # enforcement post-hoc under the accepted WS5-A verbatim
+                    # token semantics.
+                    notes.append(
+                        f"field '{field_name}': type token '{token}' is not "
+                        "representable in the provider-native format and is "
+                        "excluded from it; CIET validation remains the sole "
+                        "enforcement"
+                    )
+                    if preserved:
+                        notes.append(
+                            f"field '{field_name}': authored keys {preserved} are "
+                            "declarative-only and are not expressed in the native "
+                            "format"
+                        )
+                    continue
+            properties[str(field_name)] = {"type": mapped_type}
+            if required_flag:
+                required.append(str(field_name))
+            if preserved:
+                notes.append(
+                    f"field '{field_name}': authored keys {preserved} are "
+                    "declarative-only and are not expressed in the native format"
+                )
+
+        if multiple_mode:
+            # Array representation: the element schema is exactly the
+            # per-document object constraint the accepted single-path would
+            # have produced — no ``minItems``/``maxItems`` bound is emitted,
+            # because authored cardinality remains enforced post-hoc by the
+            # accepted M4 runtime materialisation
+            # (``runtime.stage.persona_output_cardinality_failed``), which
+            # this representation must not mask. No silent fallback between
+            # representations occurs: multiple mode is always the array
+            # schema, single-output schemas are always the object schema.
+            native_format = {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": properties,
+                    "required": sorted(required),
+                },
+            }
+            notes.append(
+                "multiple-output mode: the native format is a document array "
+                "whose element schema is the per-document object constraint; "
+                "authored cardinality remains runtime-enforced at the "
+                "accepted M4 materialisation boundary"
+            )
+            return native_format, notes
+        native_format = {
+            "type": "object",
+            "properties": properties,
+            "required": sorted(required),
+        }
+        return native_format, notes
 
     def _extract_named_string(self, fields: dict[str, ValueIR], name: str) -> str | None:
         direct = fields.get(name)

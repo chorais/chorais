@@ -1,0 +1,75 @@
+// WS5-C PMR fixture — Ethicist structured materialisation and downstream
+// consumption (E2E-M2). Schema mirrors the standard-library Ethicist
+// io_schema.outputs.fields exactly: argument:string, ethical_score:float,
+// ethical_notes:string. There is NO fairness field in the declared contract;
+// ethical_score is the declared numeric assessment. Demonstrates typed float
+// carriage through a composition whole-marker and string-field consumption
+// into a downstream persona argument. Canonical conformance execution:
+// tests/unit/test_ws5c_pmr_persona_materialisation.py (TestPmrD7Ethicist).
+persona > cognition Ethicist@1.0.0 {
+  description: "Ethicist schema-equivalent conformance persona."
+  reasoning_modality: "evaluative"
+}
+
+persona > config Ethicist@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        argument: "string"
+        ethical_score: "float"
+        ethical_notes: "string"
+      }
+    }
+  }
+}
+
+persona > cognition Governor@1.0.0 {
+  description: "Downstream consumption persona."
+  reasoning_modality: "evaluative"
+}
+
+persona > config Governor@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        ruling: "string"
+      }
+    }
+  }
+}
+
+scena > PmrEthicist@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Assess : persona {
+    Ethicist(proposal: "data retention policy")
+    goto Decide
+  }
+  stage Decide : persona {
+    Governor(notes: "${stages.Assess.structured.content.ethical_notes}")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    argument: "${stages.Assess.structured.content.argument}"
+    ethical_score: "${stages.Assess.structured.content.ethical_score}"
+    ethical_notes: "${stages.Assess.structured.content.ethical_notes}"
+    downstream_ruling: "${stages.Decide.structured.content.ruling}"
+  }
+  run {
+    chorus: PatternChorus@1.0.0
+  }
+}
+
+chorus > PatternChorus@1.0.0 {}

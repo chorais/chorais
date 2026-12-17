@@ -23,6 +23,18 @@ from chord.ir.filter_registry import (
 # chord bootstrap chain imports chord.ir before chorais.runtime has loaded.
 from chord.ir.types import PersonaIR
 
+# EMR-I (AUTHORITY-CHORAIS-MVP-ER-01-EMR-I-CERTIFIED-SURFACE-AND-STORAGE-
+# DETERMINATION-01 §5.2): the execution-scoped accepted-output journal is a
+# permitted EMR-I implementation surface. It imports stdlib plus the existing
+# chorais.natos.execution_identity identity machinery only — no initialisation
+# cycle. Read-side replay consumption (EMR-II) is deliberately NOT wired
+# anywhere here; replay surfaces remain unchanged.
+from .accepted_output_journal import (
+    CollectiveResultRecord,
+    build_accepted_output_record,
+    journal_for_execution,
+    output_digest,
+)
 from .error_registry import classify_recoverability
 from .errors import PersonaExecutionError, PersonaProviderError, PersonaSafetyError
 from .executable_plan import ExecutableTransition, PredicateIR, StagePolicy, ToolPolicy
@@ -72,6 +84,19 @@ WS4_JOIN_EVIDENCE_KEY = "__ws4_join_evidence__"
 # frozen trace-event vocabulary is unchanged (no new event kind).
 WS5A_PERSONA_PROVENANCE_KEY = "__ws5a_persona_provenance__"
 
+# WS6-A: a cluster stage stashes its authored-cluster execution provenance
+# under this stage_locals key; ``execute`` pops it into the ``stage_end``
+# event metadata. Same precedent as the WS-4/WS5-A keys above — the frozen
+# trace-event vocabulary is unchanged (no new event kind).
+WS6A_CLUSTER_PROVENANCE_KEY = "__ws6a_cluster_provenance__"
+
+# WS6-C M3 (D-8): strict zero-based sequence-index segment for alias-indexed
+# member-output references (``…outputs.0.statement``). Only canonical decimal
+# forms index — leading zeros, signs and decimal points never do; strings,
+# bytes and bytearrays are never indexable. Out-of-range indexes resolve to
+# None and fail loudly at the existing WS-3 unresolved-path boundary.
+WS6C_SEQUENCE_INDEX_RE = re.compile(r"^(0|[1-9][0-9]*)$")
+
 # WS5-A Phase P2: authored IO-schema type tokens accepted by the
 # materialisation bridge, mapped onto the IOValidator's accepted type
 # vocabulary (cognition/prompt_builder/persona.py ``_TYPE_INTERPRETATIONS``
@@ -91,6 +116,106 @@ WS5A_IO_SCHEMA_TYPE_TOKENS: dict[str, str] = {
     "null": "null",
     "list": "array",
 }
+
+
+# WS6-C M6 governed collective agreement (commission §3.3; M5 disposition
+# §5): runtime-local deterministic agreement over validated structured
+# member contributions. The procedure vocabulary is CLOSED; unsupported
+# procedures fail explicitly. No consensus-engine wiring, weighted voting,
+# blocking veto or privileged Arbiter/Chairman authority is authorised
+# (O-R10; pause #5 remains binding).
+WS6C_AGREEMENT_PROCEDURES: frozenset[str] = frozenset(
+    {"first_non_empty", "unanimous_agreement", "majority_agreement"}
+)
+WS6C_AGREEMENT_KEYS: frozenset[str] = frozenset(
+    {"procedure", "decision_field", "abstain_value", "dissent_field"}
+)
+
+# WS6-D D1 (commission AUTHORITY-CHORAIS-MVP-ER-01-WS6D-CERTIFIED-
+# IMPLEMENTATION-AND-MILESTONE-EXECUTION-COMMISSION-01 §5; D0 design package
+# D02/D03): authored institutional-identity configuration vocabularies. The
+# mode, strategy and projection vocabularies are CLOSED; unsupported values
+# fail closed before any member dispatch. D1 validates and records the
+# authored contract only — three-mode behavioural execution, CCE wiring,
+# conflict-resolution adjudication and multi-round deliberation remain
+# unauthorised until their milestones (D4b/D5); a validated contract fails
+# the stage closed at the interim gate (``collective_decision_not_active``).
+WS6D_DECISION_MODES: frozenset[str] = frozenset(
+    {"cce_only", "equal_voice", "both"}
+)
+WS6D_COLLECTIVE_DECISION_KEYS: frozenset[str] = frozenset(
+    {
+        "mode",
+        "chairman",
+        "equal_voice",
+        "cce",
+        "decision_projection",
+        "conflict_resolution",
+    }
+)
+WS6D_CONFLICT_RESOLUTION_KEYS: frozenset[str] = frozenset(
+    {"strategy", "arbiter", "max_rounds"}
+)
+WS6D_CONFLICT_STRATEGIES: frozenset[str] = frozenset(
+    {"fail_explicit", "bounded_deliberation", "appointed_arbiter", "escalation"}
+)
+WS6D_CCE_KEYS: frozenset[str] = frozenset({"ranking_policy"})
+WS6D_DECISION_PROJECTION_KEYS: frozenset[str] = frozenset({"field", "comparison"})
+WS6D_DECISION_PROJECTION_COMPARISONS: frozenset[str] = frozenset({"typed_exact"})
+# D0 D04 (Equal-Voice compatibility contract): the WS6-D Equal-Voice
+# procedure vocabulary is closed to the two agreement procedures; the M6
+# ``first_non_empty`` default is NOT accepted inside a WS6-D
+# equal_voice sub-block (it would silently preserve non-deliberative
+# semantics under an authored deliberative mode).
+WS6D_EQUAL_VOICE_PROCEDURES: frozenset[str] = frozenset(
+    {"unanimous_agreement", "majority_agreement"}
+)
+
+
+def _ws6c_decision_value_type(value: Any) -> str:
+    """Classify an authored decision value's type.
+
+    Mirrors the WS6-B selected-value classification (boolean is classified
+    before integer because ``bool`` is an ``int`` subclass); the two paths
+    stay textually independent so the accepted default path is never
+    refactored under this milestone.
+    """
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "boolean"
+    if isinstance(value, int):
+        return "integer"
+    if isinstance(value, float):
+        return "number"
+    if isinstance(value, str):
+        return "string"
+    if isinstance(value, Mapping):
+        return "object"
+    if isinstance(value, list):
+        return "array"
+    return type(value).__name__
+
+
+def _ws6c_truthy(value: Any) -> bool:
+    """Deterministic dissent truthiness.
+
+    Only ``None``, ``False``, the empty string and empty containers are
+    falsy. ``0`` and ``0.0`` are authored non-null values, not absences, and
+    are therefore truthy; a non-empty string such as ``"false"`` is likewise
+    truthy (no string-coercion semantic is authorised).
+    """
+    if value is None:
+        return False
+    if value is False:
+        return False
+    if isinstance(value, str) and value == "":
+        return False
+    if isinstance(value, list) and not value:
+        return False
+    if isinstance(value, Mapping) and not value:
+        return False
+    return True
 
 
 class _WS5APersonaDispatchContext:
@@ -394,6 +519,14 @@ class DefaultStageExecutor:
     # ProviderRegistry is constructed lazily; adapter lookup then fails loudly
     # rather than silently substituting a provider.
     persona_executor: Any | None = None
+    # WS6-A: optional RuntimeGovernanceEnvelope injection for cluster-stage
+    # ceiling evaluation (test seam for tighter ceilings, e.g. CLU-A05).
+    # When unset, a defaults-based envelope (RUNTIME_GOVERNANCE_SCHEMA_VERSION
+    # runtime_version, RuntimeCeilings defaults) is constructed lazily at the
+    # cluster dispatch boundary — the canonical run_chord construction site
+    # takes this lazy-defaults path. No new governance engine is introduced;
+    # the accepted CeilingEvaluationEngine is reused unchanged.
+    runtime_governance_envelope: Any | None = None
 
     def execute(
         self,
@@ -492,6 +625,9 @@ class DefaultStageExecutor:
         persona_provenance = state.stage_locals.pop(WS5A_PERSONA_PROVENANCE_KEY, None)
         if persona_provenance is not None:
             stage_end_metadata["persona_provenance"] = persona_provenance
+        cluster_provenance = state.stage_locals.pop(WS6A_CLUSTER_PROVENANCE_KEY, None)
+        if cluster_provenance is not None:
+            stage_end_metadata["cluster_provenance"] = cluster_provenance
         self._emit_event(
             state,
             events,
@@ -542,6 +678,8 @@ class DefaultStageExecutor:
             return self._execute_custom_stage(stage)
         if stage_type == "persona":
             return self._execute_persona_stage(context, plan, state, stage)
+        if stage_type == "cluster":
+            return self._execute_cluster_stage(context, plan, state, stage)
 
         error = canonical_error(
             code="runtime.stage.unsupported_stage_type",
@@ -597,7 +735,7 @@ class DefaultStageExecutor:
 
         Option A bounded delegation (scoping determination §2): the canonical
         runtime carries the authored persona — attached at lowering as the
-        reserved ``__ws5a_authored_persona__`` carriage argument — to the
+        reserved ``__authored_persona__`` carriage argument — to the
         existing persona execution machinery. No second persona engine,
         binding resolver or governance mechanism is introduced. WS5-B
         (certified-surface disposition §3.2, surface 2): Level-I parallel
@@ -608,8 +746,12 @@ class DefaultStageExecutor:
         # First-use import: see the module-head note — a module-level import
         # of the carriage key would close the effective_builder initialisation
         # cycle (effective_builder -> chorais.runtime -> stage_executor).
+        # WS6-C M3 (D-3/D-4): the alias and logical member-ID carriage keys
+        # join the same lazy-import boundary.
         from chord.ir.effective_builder import (
-            WS5A_AUTHORED_PERSONA_ARGUMENT_KEY,
+            AUTHORED_PERSONA_ALIAS_CARRIAGE_KEY,
+            AUTHORED_PERSONA_ARGUMENT_KEY,
+            AUTHORED_PERSONA_MEMBER_ID_CARRIAGE_KEY,
         )
 
         config = stage.config if isinstance(stage.config, Mapping) else {}
@@ -672,7 +814,7 @@ class DefaultStageExecutor:
             )
         row = persona_rows[0]
         arguments = dict(row.get("arguments") or {})
-        carriage = arguments.pop(WS5A_AUTHORED_PERSONA_ARGUMENT_KEY, None)
+        carriage = arguments.pop(AUTHORED_PERSONA_ARGUMENT_KEY, None)
         if carriage is None:
             return StageResult(
                 status="error",
@@ -682,14 +824,14 @@ class DefaultStageExecutor:
                         message=(
                             f"Persona stage {stage.stage_id!r} carries no "
                             f"authored persona carriage argument "
-                            f"({WS5A_AUTHORED_PERSONA_ARGUMENT_KEY!r}); "
+                            f"({AUTHORED_PERSONA_ARGUMENT_KEY!r}); "
                             "authored identity is not silently replaced by a "
                             "synthetic default persona"
                         ),
                         origin="stage_executor",
                         metadata={
                             "stage_id": stage.stage_id,
-                            "carriage_key": WS5A_AUTHORED_PERSONA_ARGUMENT_KEY,
+                            "carriage_key": AUTHORED_PERSONA_ARGUMENT_KEY,
                         },
                     )
                 ],
@@ -713,12 +855,49 @@ class DefaultStageExecutor:
                         origin="stage_executor",
                         metadata={
                             "stage_id": stage.stage_id,
-                            "carriage_key": WS5A_AUTHORED_PERSONA_ARGUMENT_KEY,
+                            "carriage_key": AUTHORED_PERSONA_ARGUMENT_KEY,
                             "carriage_type": carriage_type,
                         },
                     )
                 ],
             )
+
+        # WS6-C M3 (D-3/D-4): authored member aliases and their stable
+        # logical member IDs ride the SAME carriage contract. Absent keys
+        # preserve byte-identical unaliased behaviour; present-but-non-string
+        # values are an internal carriage inconsistency and fail loudly
+        # rather than being silently reclassified as unaliased. The aliased
+        # identity never replaces the canonical persona identity (P5).
+        authored_alias = carriage.get(AUTHORED_PERSONA_ALIAS_CARRIAGE_KEY)
+        member_id = carriage.get(AUTHORED_PERSONA_MEMBER_ID_CARRIAGE_KEY)
+        for _carriage_field, _carriage_value in (
+            ("authored_alias", authored_alias),
+            ("logical_member_id", member_id),
+        ):
+            if _carriage_value is not None and (
+                not isinstance(_carriage_value, str) or not _carriage_value
+            ):
+                return StageResult(
+                    status="error",
+                    errors=[
+                        canonical_error(
+                            code="runtime.stage.authored_member_alias_invalid",
+                            message=(
+                                f"Persona stage {stage.stage_id!r} carries an "
+                                "authored member carriage field "
+                                f"{_carriage_field!r} that is not a non-empty "
+                                "string"
+                            ),
+                            origin="stage_executor",
+                            metadata={
+                                "stage_id": stage.stage_id,
+                                "carriage_key": AUTHORED_PERSONA_ARGUMENT_KEY,
+                                "field": _carriage_field,
+                                "value_type": type(_carriage_value).__name__,
+                            },
+                        )
+                    ],
+                )
 
         # P2 carriage fidelity (PA-03): the lowering carriage carries the
         # authored cognition/config maps. Absent entries mean an empty
@@ -742,7 +921,7 @@ class DefaultStageExecutor:
                         origin="stage_executor",
                         metadata={
                             "stage_id": stage.stage_id,
-                            "carriage_key": WS5A_AUTHORED_PERSONA_ARGUMENT_KEY,
+                            "carriage_key": AUTHORED_PERSONA_ARGUMENT_KEY,
                             "cognition_type": type(carriage_cognition).__name__,
                             "config_type": type(carriage_config).__name__,
                         },
@@ -836,6 +1015,15 @@ class DefaultStageExecutor:
         }
         if governance_envelope is not None:
             provenance["governance_schema_version"] = governance_envelope["governance_schema_version"]
+        # WS6-C M3 (D-3/D-4): authored alias and logical member ID ride the
+        # persona provenance additively — refused and failed dispatches keep
+        # their authored identity attributable (the provenance dict is
+        # attached on every exit path). The journal contract is unchanged;
+        # extra provenance keys are inert for it (M5 extends identity).
+        if authored_alias is not None:
+            provenance["authored_alias"] = authored_alias
+        if member_id is not None:
+            provenance["member_id"] = member_id
         persona_context = _WS5APersonaDispatchContext(context, dispatch_metadata)
 
         diagnostics_before = len(getattr(executor, "compatibility_diagnostics", []) or [])
@@ -877,6 +1065,40 @@ class DefaultStageExecutor:
                 "persona": {"name": name, "version": version},
                 "provider_metadata": canonical_payload(dict(result.provider_metadata)),
             }
+            # WS6-C M3 (D-3/D-4/D-8): aliased opaque outputs expose their
+            # authored identity additively; unaliased shapes stay
+            # byte-identical. Single-output members carry output index 0.
+            if authored_alias is not None:
+                outputs["authored_alias"] = authored_alias
+                outputs["identity_origin"] = "authored_alias"
+                if member_id is not None:
+                    outputs["member_id"] = member_id
+                    outputs["output_identity"] = {
+                        "member_id": member_id,
+                        "output_index": 0,
+                    }
+            # EMR-I write point 1 (determination §8.1): the accepted
+            # opaque-text output is journalled AFTER the successful
+            # materialisation classification is established. Failed, refused,
+            # parse-failed and schema-invalid executions exit above this line
+            # and structurally never reach it (EMJ-W10/W11). The cited WS5-A
+            # materialisation locators (:1112/:1260–1266) converge here: this
+            # is the single point where a non-error materialisation result is
+            # in scope together with every required identity field, so one
+            # additive write site covers the instrument's acceptance regions
+            # without a second helper.
+            self._emr_journal_accepted_output(
+                context=context,
+                stage=stage,
+                invocation_index=invocation_index,
+                name=name,
+                version=version,
+                arguments=arguments,
+                io_schema_plan=None,
+                value=result.output,
+                materialisation="opaque_text",
+                provenance=provenance,
+            )
             return StageResult(status="success", outputs=outputs)
 
         materialised = self._ws5a_materialise_persona_result(
@@ -907,7 +1129,292 @@ class DefaultStageExecutor:
             "provider_metadata": canonical_payload(dict(result.provider_metadata)),
             "structured": materialised,
         }
+        # WS6-C M3 (D-3/D-4/D-8): same additive aliased-identity exposure as
+        # the opaque branch above — unaliased shapes stay byte-identical.
+        if authored_alias is not None:
+            outputs["authored_alias"] = authored_alias
+            outputs["identity_origin"] = "authored_alias"
+            if member_id is not None:
+                outputs["member_id"] = member_id
+                outputs["output_identity"] = {
+                    "member_id": member_id,
+                    "output_index": 0,
+                }
+        # EMR-I write point 2 (determination §8.1): the accepted structured
+        # output is journalled downstream of the WS5-A materialisation
+        # envelope (validated at :1260–1266 of _ws5a_materialise_persona_result)
+        # with its parsed typed document (``materialised["content"]``)
+        # preserved value-for-value. No replay behaviour is introduced.
+        self._emr_journal_accepted_output(
+            context=context,
+            stage=stage,
+            invocation_index=invocation_index,
+            name=name,
+            version=version,
+            arguments=arguments,
+            io_schema_plan=io_schema_plan,
+            value=materialised["content"],
+            materialisation="structured",
+            provenance=provenance,
+            # WS6-C M5: single-mode materialisation envelopes carry NO
+            # "multiplicity" key; multiple-mode envelopes declare
+            # multiplicity {mode: "multiple", ...}. Per-document records
+            # are established at the journal boundary (M4 determination G).
+            multiplicity_mode=(materialised.get("multiplicity") or {}).get(
+                "mode"
+            ),
+        )
         return StageResult(status="success", outputs=outputs)
+
+    def _emr_journal_accepted_output(
+        self,
+        context: PersonaRuntimeContext,
+        stage: ExecutableStage,
+        invocation_index: int,
+        name: str,
+        version: str,
+        arguments: Mapping[str, Any],
+        io_schema_plan: dict[str, Any] | None,
+        value: Any,
+        materialisation: str,
+        provenance: Mapping[str, Any],
+        multiplicity_mode: str | None = None,
+    ) -> None:
+        """EMR-I: record an accepted persona output in the S-1 journal.
+
+        Called only from the two accepted-result write points in
+        ``_execute_persona_stage`` — governance refusals, provider failures,
+        parse failures and schema-validation failures return earlier and
+        never reach this boundary (EMJ-W10/W11). Identity consumes existing
+        machinery: the canonical execution identity is ``trace_id`` (the
+        accepted P-D7 derivation used by the WS5-A materialisation context)
+        and ``compute_input_hash`` digests the RESOLVED invocation arguments.
+
+        A conflicting journal record raises ``JournalConflictError``, which
+        propagates to ``execute``'s existing ``except Exception`` boundary
+        and fails the stage loudly as ``runtime.stage.unexpected_exception``
+        — the mandated fail-explicit contract (determination §3.2). On the
+        canonical path this is unreachable: retries never reach the write
+        points, parallel participants carry distinct invocation indices, and
+        identical re-recording is an idempotent no-op.
+
+        Scope anchor (determination §3.1/§9, recorded deviation for the
+        EMR-I return): the journal scope is ``(execution_id, self)`` — the
+        executing stage executor disambiguates execution instances because
+        the canonical ``trace_id`` is deterministically derived from the
+        scena identity and legitimately repeats across executions of the
+        same authored scena within one process. See the journal module
+        docstring for the full anchor rationale.
+
+        WS6-C M5 (M4 determination G): the interim one-record-per-invocation
+        list representation is superseded at the journal boundary. In
+        ``"multiple"`` mode the accepted output set is materialised as ONE
+        record PER DOCUMENT with ``output_index=i`` and the member identity
+        carried from provenance (``record_version`` 2). In single mode an
+        aliased member records ``output_index=0`` (matching the runtime
+        ``output_identity {member_id, output_index: 0}`` contract, version
+        2); an unaliased member records the legacy shape (all identity
+        dimensions ``None``, version 1 — byte-identical to the entire
+        pre-M5 population). Alias-only carriage (parallel actions):
+        ``authored_alias`` provenance with ``None`` identity dimensions and
+        version 1 — provenance never becomes identity.
+        """
+        execution_id = str(getattr(context, "trace_id", "") or "")
+        model = provenance.get("model")
+        governance_schema_version = provenance.get("governance_schema_version")
+        authored_alias = provenance.get("authored_alias")
+        member_id = provenance.get("member_id")
+        journal = journal_for_execution(execution_id, self)
+        if multiplicity_mode == "multiple":
+            if not isinstance(value, list):
+                # Defensive: the R-28 materialisation envelope guarantees a
+                # list of documents at this boundary; a violation means the
+                # upstream contract changed and must fail loudly.
+                raise ValueError(
+                    "multiple-mode accepted output must be a list of "
+                    f"documents; got {type(value).__name__}"
+                )
+            for output_index, document in enumerate(value):
+                record = build_accepted_output_record(
+                    execution_id=execution_id,
+                    stage_id=stage.stage_id,
+                    invocation_index=invocation_index,
+                    persona_name=name,
+                    persona_version=version,
+                    arguments=arguments,
+                    schema_plan=io_schema_plan,
+                    value=document,
+                    materialisation=materialisation,
+                    provider=str(provenance.get("provider") or ""),
+                    model=str(model) if model else None,
+                    governance=str(provenance.get("governance") or ""),
+                    governance_schema_version=(
+                        str(governance_schema_version)
+                        if governance_schema_version is not None
+                        else None
+                    ),
+                    member_id=str(member_id) if member_id is not None else None,
+                    output_index=output_index,
+                    authored_alias=(
+                        str(authored_alias) if authored_alias is not None else None
+                    ),
+                )
+                journal.record(record)
+            return
+        record = build_accepted_output_record(
+            execution_id=execution_id,
+            stage_id=stage.stage_id,
+            invocation_index=invocation_index,
+            persona_name=name,
+            persona_version=version,
+            arguments=arguments,
+            schema_plan=io_schema_plan,
+            value=value,
+            materialisation=materialisation,
+            provider=str(provenance.get("provider") or ""),
+            model=str(model) if model else None,
+            governance=str(provenance.get("governance") or ""),
+            governance_schema_version=(
+                str(governance_schema_version)
+                if governance_schema_version is not None
+                else None
+            ),
+            member_id=str(member_id) if member_id is not None else None,
+            output_index=0 if member_id is not None else None,
+            authored_alias=(
+                str(authored_alias) if authored_alias is not None else None
+            ),
+        )
+        journal.record(record)
+
+    def _emr_journal_collective_result(
+        self,
+        context: PersonaRuntimeContext,
+        stage: ExecutableStage,
+        *,
+        arbitration: Mapping[str, Any],
+        selected_participant: str,
+        selected_output_key: str,
+        selected_persona: Mapping[str, Any],
+        selected_value: Any,
+        selected_value_type: str,
+        selected_typed: bool,
+        succeeded: list[tuple[str, str, Mapping[str, Any]]],
+        member_statuses: Mapping[str, str],
+        alias_info: Mapping[str, Any],
+        dissent_evidence: Mapping[str, Any],
+        non_selected_keys: list[str],
+        multiplicity_evidence: Mapping[str, Any],
+        cluster_name: str,
+        cluster_version: str,
+    ) -> None:
+        """WS6-C M5: journal one accepted collective decision.
+
+        Called only from the accepted cluster pathway AFTER arbitration has
+        selected a non-empty outcome (the arbitration-empty path returns
+        earlier and never reaches this boundary — no collective result is
+        journalled for a failed collective decision).
+
+        Identity: ``(execution_id, stage_id, decision_procedure)`` — one
+        journalled collective result per authored decision procedure per
+        stage per execution. Integrity and duplicate/conflict contract
+        mirror the accepted-output journal exactly (write-time digest
+        verification, idempotent duplicates, loud ``JournalConflictError``
+        on conflict — propagating to ``execute``'s except boundary).
+
+        Per-member accepted-output references carry per-document digests
+        computed with the journal's own digest convention over the SAME
+        accepted values the persona write points journalled during member
+        dispatch, so collective references match member journal records for
+        the same execution.
+        """
+        execution_id = str(getattr(context, "trace_id", "") or "")
+        decision_procedure = str(arbitration.get("strategy") or "")
+        member_references: list[dict[str, Any]] = []
+        for participant_key, output_key, payload in sorted(
+            succeeded, key=lambda item: item[0]
+        ):
+            structured = payload.get("structured")
+            structured = structured if isinstance(structured, Mapping) else None
+            mode: str | None = None
+            if structured is not None and "content" in structured:
+                content = structured.get("content")
+                multiplicity = structured.get("multiplicity")
+                if isinstance(multiplicity, Mapping):
+                    mode = multiplicity.get("mode")
+            else:
+                content = payload.get("output")
+            if mode == "multiple":
+                # Defensive: the R-28 materialisation envelope guarantees a
+                # list of documents in multiple mode; a violation means the
+                # upstream contract changed and must fail loudly.
+                if not isinstance(content, list):
+                    raise ValueError(
+                        "multiple-mode collective member reference requires a "
+                        f"list of documents; got {type(content).__name__} "
+                        f"for output key {output_key!r}"
+                    )
+                digests = [output_digest(document) for document in content]
+                output_count = len(content)
+                materialisation = "structured"
+            else:
+                digests = [output_digest(content)]
+                output_count = 1
+                materialisation = (
+                    "structured" if structured is not None else "opaque_text"
+                )
+            info = alias_info.get(output_key) or {}
+            reference: dict[str, Any] = {
+                "output_key": output_key,
+                "participant_key": participant_key,
+                "materialisation": materialisation,
+                "multiplicity_mode": mode,
+                "output_count": output_count,
+                "output_digests": digests,
+            }
+            if info.get("member_id"):
+                reference["member_id"] = str(info["member_id"])
+            if info.get("authored_alias"):
+                reference["authored_alias"] = str(info["authored_alias"])
+            if info.get("canonical_persona"):
+                reference["canonical_persona"] = dict(info["canonical_persona"])
+            member_references.append(reference)
+        result: dict[str, Any] = {
+            "cluster": {"name": cluster_name, "version": cluster_version},
+            "decision_procedure": decision_procedure,
+            "selected": {
+                "participant_key": selected_participant,
+                "output_key": selected_output_key,
+                "persona": dict(selected_persona),
+                "value": selected_value,
+                "value_type": selected_value_type,
+                "typed": selected_typed,
+            },
+            "member_references": member_references,
+            "governance_eligibility": {
+                "members_considered": list(
+                    arbitration.get("members_considered") or []
+                ),
+                "failed_members": list(arbitration.get("failed_members") or []),
+                "refused_members": list(arbitration.get("refused_members") or []),
+                "non_selected_members": list(non_selected_keys),
+            },
+            "collective_provenance": {
+                "arbitration": dict(arbitration),
+                "member_statuses": dict(member_statuses),
+                "multiplicity": dict(multiplicity_evidence),
+                "dissent": dict(dissent_evidence),
+            },
+        }
+        record = CollectiveResultRecord(
+            execution_id=execution_id,
+            stage_id=stage.stage_id,
+            decision_procedure=decision_procedure,
+            result_digest=output_digest(result),
+            result=result,
+        )
+        journal = journal_for_execution(execution_id, self)
+        journal.record_collective_result(record)
 
     def _ws5a_persona_admission_refusal_code(self, executor: Any, before: int) -> str | None:
         """Return X9.E002 when the diagnostics delta records a persona-site
@@ -1021,9 +1528,22 @@ class DefaultStageExecutor:
         (``field: "string"``) implies ``required: true`` — the declared
         expectation is part of the authored output contract; a map-rule field
         declaration carries its authored ``required`` flag, defaulting to
-        true when absent. Authored ``io_multiplicity`` is NOT mapped here: it
-        is CIET IO-contract vocabulary about persona invocation cardinality,
-        not payload multiplicity enforcement, and stays inventory-only.
+        true when absent.
+
+        WS6-C M4 (R-28 Option R): the materialisation mode is authored by
+        ``io_schema.outputs.multiplicity`` (absent → ``"single"``). When the
+        CIET vocabulary ``io_multiplicity`` ALSO declares an outputs mode it
+        must agree with the schema-level declaration (disagreement fails
+        loud, pre-dispatch); when it is the sole declaration it remains
+        inventory-only (existing authoring keeps its accepted single-output
+        behaviour). In ``"multiple"`` mode the ``io_multiplicity.constraints``
+        bounds are consumed: ``min_outputs``/``max_outputs`` must be positive
+        integers with ``min <= max``; absent constraints default to
+        ``min_outputs = 1`` with no maximum. The mode and bounds are returned
+        additively as ``cardinality`` (single-mode plans carry only the mode,
+        and the journal ``schema_identity`` digest still covers only
+        ``rules`` + ``type_tokens``, so existing record identity is
+        unchanged).
         """
         io_schema = authored_config.get("io_schema")
         if io_schema is None:
@@ -1101,12 +1621,119 @@ class DefaultStageExecutor:
             rule.update(preserved)
             rules[str(field_name)] = rule
 
+        # WS6-C M4 (R-28 Option R): map authored output cardinality into the
+        # plan (see docstring). Mode is declared by io_schema.outputs.
+        # multiplicity; io_multiplicity must agree when it also declares one;
+        # its constraints bound multiple mode only. Single-mode plans are
+        # unchanged apart from the additive mode key.
+        mode = outputs.get("multiplicity")
+        if mode is None:
+            mode = "single"
+        if not isinstance(mode, str) or mode not in ("single", "multiple"):
+            return self._ws5a_declared_schema_error(
+                stage_id,
+                (
+                    "io_schema.outputs.multiplicity must be 'single' or "
+                    f"'multiple', got {mode!r}"
+                ),
+            )
+        io_multiplicity = authored_config.get("io_multiplicity")
+        declared_outputs_mode: str | None = None
+        if io_multiplicity is not None:
+            if not isinstance(io_multiplicity, Mapping):
+                return self._ws5a_declared_schema_error(
+                    stage_id, "io_multiplicity must be a mapping"
+                )
+            raw_declared = io_multiplicity.get("outputs")
+            if raw_declared is not None:
+                if (
+                    not isinstance(raw_declared, str)
+                    or raw_declared not in ("single", "multiple")
+                ):
+                    return self._ws5a_declared_schema_error(
+                        stage_id,
+                        (
+                            "io_multiplicity.outputs must be 'single' or "
+                            f"'multiple', got {raw_declared!r}"
+                        ),
+                    )
+                declared_outputs_mode = raw_declared
+        if (
+            declared_outputs_mode is not None
+            and declared_outputs_mode != mode
+        ):
+            return self._ws5a_declared_schema_error(
+                stage_id,
+                (
+                    "authored output multiplicity disagreement: "
+                    f"io_schema.outputs.multiplicity declares {mode!r} but "
+                    f"io_multiplicity.outputs declares "
+                    f"{declared_outputs_mode!r}"
+                ),
+            )
+        cardinality: dict[str, Any] = {"mode": mode}
+        if mode == "multiple":
+            min_outputs = 1
+            max_outputs: int | None = None
+            constraints = (
+                io_multiplicity.get("constraints")
+                if io_multiplicity is not None
+                else None
+            )
+            if constraints is not None:
+                if not isinstance(constraints, Mapping):
+                    return self._ws5a_declared_schema_error(
+                        stage_id, "io_multiplicity.constraints must be a mapping"
+                    )
+                raw_min = constraints.get("min_outputs")
+                if raw_min is not None:
+                    if (
+                        isinstance(raw_min, bool)
+                        or not isinstance(raw_min, int)
+                        or raw_min < 1
+                    ):
+                        return self._ws5a_declared_schema_error(
+                            stage_id,
+                            (
+                                "io_multiplicity.constraints.min_outputs must "
+                                f"be a positive integer, got {raw_min!r}"
+                            ),
+                        )
+                    min_outputs = raw_min
+                raw_max = constraints.get("max_outputs")
+                if raw_max is not None:
+                    if (
+                        isinstance(raw_max, bool)
+                        or not isinstance(raw_max, int)
+                        or raw_max < 1
+                    ):
+                        return self._ws5a_declared_schema_error(
+                            stage_id,
+                            (
+                                "io_multiplicity.constraints.max_outputs must "
+                                f"be a positive integer, got {raw_max!r}"
+                            ),
+                        )
+                    max_outputs = raw_max
+                if max_outputs is not None and min_outputs > max_outputs:
+                    return self._ws5a_declared_schema_error(
+                        stage_id,
+                        (
+                            "io_multiplicity.constraints.min_outputs "
+                            f"({min_outputs}) exceeds max_outputs "
+                            f"({max_outputs})"
+                        ),
+                    )
+            cardinality["min_outputs"] = min_outputs
+            cardinality["max_outputs"] = max_outputs
+
         return {
             "rules": rules,
             "type_tokens": type_tokens,
             "payload_kind": outputs.get("type"),
             "outputs_metadata": outputs.get("metadata"),
             "notes": notes,
+            "cardinality": cardinality,
         }
 
     def _ws5a_materialise_persona_result(
@@ -1155,6 +1782,32 @@ class DefaultStageExecutor:
             SchemaViolation,
         )
         from cognition.io.validator import IOValidator
+
+        # WS6-C M4 (R-28 Option R): authored multiple-output mode routes to
+        # the runtime-local document-set materialisation; the single-output
+        # path below remains byte-identical to the accepted WS5-A/WS6-B
+        # behaviour.
+        _plan_cardinality = (
+            plan.get("cardinality") if isinstance(plan, Mapping) else None
+        )
+        _mode = (
+            str(_plan_cardinality.get("mode") or "single")
+            if isinstance(_plan_cardinality, Mapping)
+            else "single"
+        )
+        if _mode == "multiple":
+            return self._ws5a_materialise_multiple_documents(
+                context=context,
+                plan=plan,
+                result=result,
+                provenance=provenance,
+                name=name,
+                version=version,
+                provider_name=provider_name,
+                model_name=model_name,
+                stage_id=stage_id,
+                governance_schema_version=governance_schema_version,
+            )
 
         ok, doc, trailing = parse_leading_json(result.output)
         if not ok:
@@ -1263,6 +1916,297 @@ class DefaultStageExecutor:
             "content": doc,
             "schema": schema_section,
             "trailing_prose": bool(trailing),
+        }
+
+    def _ws5a_materialise_multiple_documents(
+        self,
+        context: PersonaRuntimeContext,
+        plan: Mapping[str, Any],
+        result: Any,
+        provenance: dict[str, Any],
+        name: str,
+        version: str,
+        provider_name: str,
+        model_name: str,
+        stage_id: str,
+        governance_schema_version: str,
+    ) -> StageResult | dict[str, Any]:
+        """WS6-C M4 (R-28 Option R): runtime-local multiple-output
+        materialisation for members whose authored
+        ``io_schema.outputs.multiplicity`` is ``"multiple"``.
+
+        Document-set parse contract (deterministic; parse order defines
+        document order; documents are never re-ordered, repaired,
+        deduplicated or fabricated):
+
+        * the provider output must begin with parseable JSON (the same
+          first-parse gate as the single path);
+        * if the first document is a JSON array, its elements ARE the
+          document set and any trailing content after the array fails
+          closed;
+        * if the first document is a JSON object, the remainder must parse
+          as zero or more further concatenated JSON objects; any non-JSON
+          trailing content fails closed (strictly stronger than the single
+          path, which tolerates trailing prose);
+        * a first document that is neither an array nor an object fails
+          closed, as does any non-object element.
+
+        Authored cardinality (``io_multiplicity.constraints``, mapped in
+        ``_ws5a_prepare_io_schema``) is enforced over the materialised
+        document count. Every document is strictly CIET-validated through
+        the existing ``IOValidator`` (never a second validator); a failure
+        on ANY document fails the whole materialisation — no partial silent
+        acceptance. The single-output pathway is never reached for multiple
+        mode and vice versa.
+        """
+        from cognition.engine.contracts import (
+            ExecutionContext,
+            GovernanceContext,
+            PersonaExecutionResult,
+            PersonaModel,
+        )
+        from cognition.engine.exceptions import (
+            IOConstraintViolation,
+            MultiplicityViolation,
+            SchemaViolation,
+        )
+        from cognition.io.validator import IOValidator
+
+        def _parse_failure(
+            reason: str, message: str, extra_metadata: dict[str, Any]
+        ) -> StageResult:
+            provenance["status"] = "materialisation_failed"
+            provenance["materialisation"] = "parse_failed"
+            metadata: dict[str, Any] = {
+                "stage_id": stage_id,
+                "persona": f"{name}@{version}",
+                "provider": provider_name,
+                "model": model_name or None,
+                "reason": reason,
+                "output_length": len(result.output),
+            }
+            metadata.update(extra_metadata)
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.persona_output_parse_failed",
+                        message=message,
+                        origin="stage_executor",
+                        metadata=metadata,
+                    )
+                ],
+            )
+
+        ok, first_doc, trailing = parse_leading_json(result.output)
+        if not ok:
+            return _parse_failure(
+                "invalid_json",
+                (
+                    f"Persona stage {stage_id!r} produced output that does "
+                    "not begin with parseable JSON; no structured persona "
+                    "result is materialised and no successful output is "
+                    "published"
+                ),
+                {},
+            )
+
+        docs: list[Any]
+        if isinstance(first_doc, list):
+            # Array form: the elements ARE the document set.
+            if trailing:
+                return _parse_failure(
+                    "trailing_content_after_document_array",
+                    (
+                        f"Persona stage {stage_id!r} produced an output "
+                        "document array followed by non-whitespace content; "
+                        "multiple-output materialisation accepts no trailing "
+                        "content after the document array"
+                    ),
+                    {},
+                )
+            docs = list(first_doc)
+            for index, element in enumerate(docs):
+                if not isinstance(element, Mapping):
+                    return _parse_failure(
+                        "document_not_object",
+                        (
+                            f"Persona stage {stage_id!r} produced an output "
+                            f"document array whose element at index {index} "
+                            "is not a JSON object; every output document must "
+                            "be an object"
+                        ),
+                        {"output_index": index},
+                    )
+        elif isinstance(first_doc, Mapping):
+            # Concatenated form: zero or more further JSON objects follow.
+            docs = [first_doc]
+            body = trailing or ""
+            while body:
+                next_ok, next_doc, next_trailing = parse_leading_json(body)
+                if not next_ok:
+                    return _parse_failure(
+                        "invalid_document_json",
+                        (
+                            f"Persona stage {stage_id!r} produced multiple "
+                            "output documents but the content following "
+                            f"document index {len(docs) - 1} is not parseable "
+                            "JSON; concatenated multiple-output documents "
+                            "accept no trailing prose"
+                        ),
+                        {"output_index": len(docs)},
+                    )
+                if not isinstance(next_doc, Mapping):
+                    return _parse_failure(
+                        "document_not_object",
+                        (
+                            f"Persona stage {stage_id!r} produced an output "
+                            f"document at index {len(docs)} that is not a "
+                            "JSON object; every output document must be an "
+                            "object"
+                        ),
+                        {"output_index": len(docs)},
+                    )
+                docs.append(next_doc)
+                body = next_trailing or ""
+        else:
+            return _parse_failure(
+                "document_not_object",
+                (
+                    f"Persona stage {stage_id!r} produced an output document "
+                    "that is not a JSON object or object array; multiple-"
+                    "output materialisation requires an ordered object "
+                    "document set"
+                ),
+                {"output_index": 0},
+            )
+
+        cardinality = plan.get("cardinality") or {}
+        min_outputs = cardinality.get("min_outputs")
+        max_outputs = cardinality.get("max_outputs")
+        count = len(docs)
+        if (min_outputs is not None and count < min_outputs) or (
+            max_outputs is not None and count > max_outputs
+        ):
+            provenance["status"] = "materialisation_failed"
+            provenance["materialisation"] = "cardinality_violation"
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.persona_output_cardinality_failed",
+                        message=(
+                            f"Persona stage {stage_id!r} materialised "
+                            f"{count} output document(s) outside the authored "
+                            f"cardinality window [min_outputs={min_outputs}, "
+                            f"max_outputs={max_outputs}]; the document set is "
+                            "rejected and no successful output is published"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage_id,
+                            "persona": f"{name}@{version}",
+                            "provider": provider_name,
+                            "model": model_name or None,
+                            "reason": "cardinality_violation",
+                            "min_outputs": min_outputs,
+                            "max_outputs": max_outputs,
+                            "actual_count": count,
+                        },
+                    )
+                ],
+            )
+
+        persona_model = PersonaModel(
+            persona_id=name,
+            version=version,
+            cognition={},
+            config={"io_schema": dict(plan["rules"])},
+        )
+        execution_context = ExecutionContext(
+            execution_id=str(getattr(context, "trace_id", "") or ""),
+            request_id=str(getattr(context, "correlation_id", "") or ""),
+            input_payload={},
+            user_intent="",
+            risk_level="",
+            cluster_type=None,
+            governance=GovernanceContext(
+                profile_id=str(getattr(context, "governance_profile_id", "") or ""),
+                policy_version=governance_schema_version,
+                rights={},
+            ),
+            determinism_seed=str(getattr(context, "randomness_seed", "") or ""),
+            routing_metadata={},
+        )
+        validator = IOValidator()
+        for index, doc in enumerate(docs):
+            execution_result = PersonaExecutionResult(
+                persona_id=name,
+                output_payload=doc,
+                metadata={},
+                confidence=None,
+                dissent=None,
+                trace_event_ids=[],
+            )
+            try:
+                validator.validate_persona_output(
+                    persona_model, execution_result, execution_context
+                )
+            except (SchemaViolation, IOConstraintViolation) as exc:
+                if isinstance(exc, MultiplicityViolation):
+                    classification = "multiplicity_violation"
+                elif isinstance(exc, IOConstraintViolation):
+                    classification = "constraint_violation"
+                else:
+                    classification = "schema_violation"
+                provenance["status"] = "materialisation_failed"
+                provenance["materialisation"] = classification
+                provenance["materialisation_output_index"] = index
+                return StageResult(
+                    status="error",
+                    errors=[
+                        canonical_error(
+                            code="runtime.stage.persona_output_schema_failed",
+                            message=str(exc),
+                            origin="stage_executor",
+                            metadata={
+                                "stage_id": stage_id,
+                                "persona": f"{name}@{version}",
+                                "provider": provider_name,
+                                "model": model_name or None,
+                                "reason": classification,
+                                "detail": str(exc),
+                                "output_index": index,
+                                "output_count": count,
+                                "output_length": len(result.output),
+                            },
+                        )
+                    ],
+                )
+
+        schema_section: dict[str, Any] = {
+            "source": "authored_persona_config_io_schema",
+            "declared_fields": sorted(plan["rules"].keys()),
+            "type_tokens": dict(plan["type_tokens"]),
+            "payload_kind": plan.get("payload_kind"),
+            "metadata": plan.get("outputs_metadata"),
+        }
+        notes = plan.get("notes") or []
+        if notes:
+            schema_section["notes"] = list(notes)
+        return {
+            "persona": {"name": name, "version": version},
+            "status": "success",
+            "content": docs,
+            "schema": schema_section,
+            "trailing_prose": False,
+            "output_count": count,
+            "multiplicity": {
+                "mode": "multiple",
+                "min_outputs": min_outputs,
+                "max_outputs": max_outputs,
+                "materialised": count,
+            },
         }
 
     def _execute_prompt_stage(
@@ -2096,7 +3040,7 @@ class DefaultStageExecutor:
         resolver or result store is introduced.
 
         The row must carry its authored persona carriage
-        (``__ws5a_authored_persona__``); rows without it fail loudly through
+        (``__authored_persona__``); rows without it fail loudly through
         the shared dispatch (``runtime.stage.authored_persona_missing``) —
         authored identity is never synthetically replaced.
 
@@ -2155,6 +3099,2028 @@ class DefaultStageExecutor:
             )
 
         return work
+
+    def _ws6a_evaluate_cluster_ceilings(
+        self,
+        member_count: int,
+        stage_id: str,
+    ) -> list[CanonicalError] | None:
+        """WS6-A: evaluate cluster ceilings BEFORE member fan-out (A-G08).
+
+        Reuses the accepted ``CeilingEvaluationEngine`` unchanged — no new
+        governance engine is introduced. The cluster is evaluated as one
+        spawned cluster spawning ``member_count`` personas against the
+        injected or lazy-defaults RuntimeGovernanceEnvelope; any diagnostic
+        (all ``runtime_ceilings.*`` codes are governance-fatal) fails the
+        stage closed before any member dispatch occurs.
+        """
+        from chord.ir.types import GovernanceEnvelopeIR
+        from chorais.runtime.admissibility import (
+            CeilingEvaluationEngine,
+            OperatorRuntimeOverrides,
+            ProviderCapabilityEnvelope,
+            RuntimeAuditMetadata,
+            RuntimeCeilings,
+            RuntimeContext,
+            RuntimeGovernanceEnvelope,
+            ScenaRuntimeOverrides,
+            WorkspaceRuntimeDefaults,
+        )
+        from chorais.runtime.governance_provider_pipe_contract import (
+            RUNTIME_GOVERNANCE_SCHEMA_VERSION,
+        )
+
+        rge = self.runtime_governance_envelope
+        if rge is None:
+            rge = RuntimeGovernanceEnvelope(
+                runtime_version=RUNTIME_GOVERNANCE_SCHEMA_VERSION,
+                ceilings=RuntimeCeilings(),
+                provider_capabilities=ProviderCapabilityEnvelope(),
+                workspace_defaults=WorkspaceRuntimeDefaults(),
+                scena_overrides=ScenaRuntimeOverrides(),
+                operator_overrides=OperatorRuntimeOverrides(),
+                audit=RuntimeAuditMetadata(),
+            )
+        runtime_context = RuntimeContext(
+            cluster_fanout=member_count,
+            spawned_cluster_count=1,
+            spawned_persona_count=member_count,
+            active_task_count=member_count,
+        )
+        diagnostics = CeilingEvaluationEngine().evaluate_ceilings(
+            GovernanceEnvelopeIR(), rge, runtime_context
+        )
+        if not diagnostics:
+            return None
+        return [
+            canonical_error(
+                code=str(diagnostic.code),
+                message=str(diagnostic.message),
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage_id,
+                    "cluster_member_count": member_count,
+                    **dict(diagnostic.details),
+                },
+            )
+            for diagnostic in diagnostics
+        ]
+
+    def _ws6c_authored_agreement_error(
+        self,
+        stage_id: str,
+        reason: str,
+        **metadata: Any,
+    ) -> StageResult:
+        """Build the fail-closed authored-agreement validation error."""
+        return StageResult(
+            status="error",
+            errors=[
+                canonical_error(
+                    code="runtime.stage.authored_agreement_invalid",
+                    message=(
+                        f"Cluster stage {stage_id!r} carries an invalid "
+                        f"authored agreement configuration: {reason}"
+                    ),
+                    origin="stage_executor",
+                    metadata={"stage_id": stage_id, **metadata},
+                )
+            ],
+        )
+
+    def _ws6c_authored_agreement_source(
+        self,
+        carriage_config: Mapping[str, Any] | None,
+        stage_id: str,
+    ) -> None | Mapping[str, Any] | StageResult:
+        """Locate the authored agreement configuration (WS6-C M6).
+
+        Authored Chord reaches this boundary through the CLOSED cluster
+        config vocabulary: ``consensus_behaviour { agreement { ... } }`` —
+        the pre-existing ``consensus_behaviour`` mapValue field carries the
+        authored agreement entry verbatim into the cluster carriage config
+        (the grammar's ``clusterField`` list is closed; no dedicated
+        ``agreement`` field exists or is authorised under this commission).
+        The direct ``config['agreement']`` carriage key remains accepted
+        with precedence for programmatic/reserved carriage plans.
+        """
+        if not isinstance(carriage_config, Mapping):
+            return None
+        if "agreement" in carriage_config:
+            return carriage_config.get("agreement")
+        consensus = carriage_config.get("consensus_behaviour")
+        if consensus is None:
+            return None
+        if not isinstance(consensus, Mapping):
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.authored_cluster_carriage_invalid",
+                        message=(
+                            f"Cluster stage {stage_id!r} carries a "
+                            "'consensus_behaviour' carriage entry that is "
+                            "not a mapping"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage_id,
+                            "consensus_behaviour_type": type(consensus).__name__,
+                        },
+                    )
+                ],
+            )
+        return consensus.get("agreement")
+
+    def _ws6c_validate_authored_agreement(
+        self,
+        authored_agreement: Mapping[str, Any] | None,
+        stage_id: str,
+    ) -> None | dict[str, Any] | StageResult:
+        """Validate the authored agreement configuration (WS6-C M6).
+
+        Returns ``None`` when no authored agreement is present (the WS6-A/B
+        ``first_non_empty`` default remains byte-identical), a validated
+        agreement contract dict on success, or a fail-closed ``StageResult``
+        on any invalid authored configuration. Validation runs BEFORE any
+        member dispatch.
+
+        Accepted keys: ``procedure``, ``decision_field``, ``abstain_value``
+        and ``dissent_field``. An empty mapping is treated as absent.
+        ``abstain_value`` accepts scalar str/int/float/bool only; an explicit
+        null is invalid (absence is distinguished by key presence, never by
+        value). Agreement auxiliaries with ``first_non_empty`` (explicit or
+        defaulted) are rejected; ``decision_field`` is required for the
+        agreement procedures.
+        """
+        if authored_agreement is None:
+            return None
+        if not isinstance(authored_agreement, Mapping):
+            return self._ws6c_authored_agreement_error(
+                stage_id,
+                "the authored agreement entry is not a mapping",
+                agreement_type=type(authored_agreement).__name__,
+            )
+        if not authored_agreement:
+            return None
+        unknown_keys = sorted(
+            str(key)
+            for key in authored_agreement
+            if key not in WS6C_AGREEMENT_KEYS
+        )
+        if unknown_keys:
+            return self._ws6c_authored_agreement_error(
+                stage_id,
+                "unknown agreement keys",
+                unknown_keys=unknown_keys,
+                accepted_keys=sorted(WS6C_AGREEMENT_KEYS),
+            )
+        procedure = authored_agreement.get("procedure")
+        if procedure is None:
+            procedure = "first_non_empty"
+        if not isinstance(procedure, str) or procedure not in WS6C_AGREEMENT_PROCEDURES:
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.agreement_procedure_unsupported",
+                        message=(
+                            f"Cluster stage {stage_id!r} authors an "
+                            "unsupported agreement procedure"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage_id,
+                            "procedure": (
+                                procedure
+                                if isinstance(procedure, str)
+                                else type(procedure).__name__
+                            ),
+                            "accepted_procedures": sorted(WS6C_AGREEMENT_PROCEDURES),
+                        },
+                    )
+                ],
+            )
+        decision_field = authored_agreement.get("decision_field")
+        if decision_field is not None and (
+            not isinstance(decision_field, str) or not decision_field
+        ):
+            return self._ws6c_authored_agreement_error(
+                stage_id,
+                "decision_field must be a non-empty string when present",
+                decision_field_type=type(decision_field).__name__,
+            )
+        dissent_field = authored_agreement.get("dissent_field")
+        if dissent_field is not None and (
+            not isinstance(dissent_field, str) or not dissent_field
+        ):
+            return self._ws6c_authored_agreement_error(
+                stage_id,
+                "dissent_field must be a non-empty string when present",
+                dissent_field_type=type(dissent_field).__name__,
+            )
+        if "abstain_value" in authored_agreement:
+            abstain_value = authored_agreement["abstain_value"]
+            if abstain_value is None:
+                return self._ws6c_authored_agreement_error(
+                    stage_id,
+                    "abstain_value must be a scalar when present; an "
+                    "explicit null is not an abstention value",
+                    abstain_value_type="null",
+                )
+            if not isinstance(abstain_value, (str, int, float, bool)):
+                return self._ws6c_authored_agreement_error(
+                    stage_id,
+                    "abstain_value must be a scalar (str/int/float/bool) "
+                    "when present",
+                    abstain_value_type=type(abstain_value).__name__,
+                )
+        else:
+            abstain_value = None
+        auxiliaries_present = any(
+            key in authored_agreement
+            for key in ("decision_field", "abstain_value", "dissent_field")
+        )
+        if procedure == "first_non_empty" and auxiliaries_present:
+            return self._ws6c_authored_agreement_error(
+                stage_id,
+                "agreement auxiliaries (decision_field, abstain_value, "
+                "dissent_field) are not accepted with the "
+                "first_non_empty procedure",
+                procedure="first_non_empty",
+                auxiliary_keys=sorted(
+                    key
+                    for key in ("decision_field", "abstain_value", "dissent_field")
+                    if key in authored_agreement
+                ),
+            )
+        if procedure != "first_non_empty" and (
+            decision_field is None or not str(decision_field)
+        ):
+            return self._ws6c_authored_agreement_error(
+                stage_id,
+                "decision_field is required for agreement procedures",
+                procedure=procedure,
+            )
+        return {
+            "procedure": procedure,
+            "decision_field": decision_field,
+            "abstain_value": abstain_value,
+            "dissent_field": dissent_field,
+        }
+
+    # ------------------------------------------------------------------
+    # WS6-D D1 (commission §5.1): authored institutional identity. The
+    # four helpers below mirror the WS6-C M6 source/validator contract:
+    # fail-closed validation BEFORE any member dispatch, closed
+    # vocabularies, and no implicit authority. Alias resolution is
+    # fail-closed: an appointed Arbiter or Chairman is identified by an
+    # authored member alias that must resolve to exactly one declared
+    # cluster member alias — never by persona name (D-7).
+    # ------------------------------------------------------------------
+
+    def _ws6d_collective_decision_error(
+        self,
+        stage_id: str,
+        code: str,
+        reason: str,
+        **metadata: Any,
+    ) -> StageResult:
+        """Build a fail-closed WS6-D collective-decision validation error."""
+        return StageResult(
+            status="error",
+            errors=[
+                canonical_error(
+                    code=code,
+                    message=(
+                        f"Cluster stage {stage_id!r} carries an invalid "
+                        f"authored collective-decision configuration: {reason}"
+                    ),
+                    origin="stage_executor",
+                    metadata={"stage_id": stage_id, **metadata},
+                )
+            ],
+        )
+
+    def _ws6d_collective_decision_source(
+        self,
+        carriage_config: Mapping[str, Any] | None,
+        stage_id: str,
+    ) -> None | Mapping[str, Any] | StageResult:
+        """Locate the authored WS6-D collective-decision configuration (D1).
+
+        Mirrors the WS6-C M6 authored-agreement source contract: the direct
+        ``config['collective_decision']`` carriage key wins for
+        programmatic/reserved carriage plans; otherwise the pre-existing
+        generic ``consensus_behaviour`` mapValue field carries
+        ``collective_decision { ... }`` verbatim into the cluster carriage
+        config. The two routes are never merged. No source at all returns
+        ``None`` — the accepted WS6-C pathway remains byte-identical for
+        legacy clusters (commission §2.1 compatibility).
+        """
+        if not isinstance(carriage_config, Mapping):
+            return None
+        if "collective_decision" in carriage_config:
+            return carriage_config.get("collective_decision")
+        consensus = carriage_config.get("consensus_behaviour")
+        if consensus is None:
+            return None
+        if not isinstance(consensus, Mapping):
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.authored_cluster_carriage_invalid",
+                        message=(
+                            f"Cluster stage {stage_id!r} carries a "
+                            "'consensus_behaviour' carriage entry that is "
+                            "not a mapping"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage_id,
+                            "consensus_behaviour_type": type(consensus).__name__,
+                        },
+                    )
+                ],
+            )
+        return consensus.get("collective_decision")
+
+    def _ws6d_validate_collective_decision(
+        self,
+        authored: Mapping[str, Any] | None,
+        stage_id: str,
+        alias_counts: Mapping[str, int],
+    ) -> None | dict[str, Any] | StageResult:
+        """Validate the authored WS6-D collective-decision contract (D1).
+
+        Returns ``None`` when no collective decision is authored (legacy
+        WS6-C behaviour byte-identical), a validated contract dict on
+        success, or a fail-closed ``StageResult`` on any invalid authored
+        configuration or unresolvable authority alias. Validation runs
+        BEFORE any member dispatch (fail-closed, mirroring the ceiling and
+        agreement gates).
+
+        Accepted top-level keys (closed): ``mode`` (mandatory, closed
+        three-mode vocabulary), ``chairman`` (optional authored member
+        alias; explicit null records no appointment), ``equal_voice``
+        (required for equal_voice/both, forbidden as inert under cce_only;
+        validated through the REUSED WS6-C M6 agreement validator with the
+        ``first_non_empty`` procedure then rejected — D0 D04 closes the
+        Equal-Voice procedure vocabulary to unanimity/majority), ``cce``
+        (required for cce_only/both, forbidden under equal_voice;
+        ``ranking_policy`` is a non-empty string policy identity),
+        ``decision_projection`` (required for cce_only/both, forbidden
+        under equal_voice; ``comparison`` must be explicitly
+        ``typed_exact``), and ``conflict_resolution`` (optional; absent,
+        empty or explicit-null falls back to the ``fail_explicit``
+        default). An ``appointed_arbiter`` strategy requires a non-null
+        arbiter alias and vice versa; ``bounded_deliberation`` requires
+        ``max_rounds >= 1``.
+        """
+        if authored is None:
+            return None
+        if not isinstance(authored, Mapping):
+            return self._ws6d_collective_decision_error(
+                stage_id,
+                "runtime.stage.collective_decision_invalid",
+                "the authored collective_decision entry is not a mapping",
+                collective_decision_type=type(authored).__name__,
+            )
+        if not authored:
+            # Empty mapping is treated as absent (M6 precedent): legacy
+            # behaviour is preserved, never a silent WS6-D activation.
+            return None
+        unknown_keys = sorted(
+            str(key)
+            for key in authored
+            if key not in WS6D_COLLECTIVE_DECISION_KEYS
+        )
+        if unknown_keys:
+            return self._ws6d_collective_decision_error(
+                stage_id,
+                "runtime.stage.collective_decision_invalid",
+                "unknown collective_decision keys",
+                unknown_keys=unknown_keys,
+                accepted_keys=sorted(WS6D_COLLECTIVE_DECISION_KEYS),
+            )
+        mode = authored.get("mode")
+        if mode is None:
+            return self._ws6d_collective_decision_error(
+                stage_id,
+                "runtime.stage.collective_decision_invalid",
+                "decision mode is required when collective_decision is authored",
+            )
+        if not isinstance(mode, str) or mode not in WS6D_DECISION_MODES:
+            return self._ws6d_collective_decision_error(
+                stage_id,
+                "runtime.stage.collective_decision_mode_unsupported",
+                (
+                    "decision mode must be one of the closed WS6-D "
+                    "three-mode vocabulary"
+                ),
+                mode=mode if isinstance(mode, str) else type(mode).__name__,
+                accepted_modes=sorted(WS6D_DECISION_MODES),
+            )
+
+        # Chairman: optional procedural role identified by an authored
+        # member alias (D-7: no privilege from persona name). An explicit
+        # null records no appointment.
+        chairman = authored.get("chairman")
+        if chairman is not None and (not isinstance(chairman, str) or not chairman):
+            return self._ws6d_collective_decision_error(
+                stage_id,
+                "runtime.stage.collective_decision_invalid",
+                "chairman must be a non-empty member alias when present "
+                "(an explicit null records no appointment)",
+                chairman_type=type(chairman).__name__,
+            )
+
+        equal_voice: dict[str, Any] | None = None
+        cce: dict[str, Any] | None = None
+        decision_projection: dict[str, Any] | None = None
+
+        if "equal_voice" in authored and mode == "cce_only":
+            return self._ws6d_collective_decision_error(
+                stage_id,
+                "runtime.stage.collective_decision_invalid",
+                "equal_voice is not accepted under the cce_only mode "
+                "(the sub-block would be inert)",
+                mode=mode,
+            )
+        if mode in ("equal_voice", "both"):
+            equal_voice_source = authored.get("equal_voice")
+            if equal_voice_source is None or (
+                isinstance(equal_voice_source, Mapping) and not equal_voice_source
+            ):
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_invalid",
+                    f"equal_voice sub-block is required for the {mode!r} mode",
+                    mode=mode,
+                )
+            if not isinstance(equal_voice_source, Mapping):
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_invalid",
+                    "equal_voice sub-block must be a mapping",
+                    equal_voice_type=type(equal_voice_source).__name__,
+                )
+            validated_equal_voice = self._ws6c_validate_authored_agreement(
+                equal_voice_source, stage_id
+            )
+            if isinstance(validated_equal_voice, StageResult):
+                return validated_equal_voice
+            if validated_equal_voice is None:
+                # Unreachable behind the required/empty gate above; kept
+                # fail-closed rather than assumed.
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_invalid",
+                    "equal_voice sub-block validated to no agreement contract",
+                )
+            if validated_equal_voice["procedure"] == "first_non_empty":
+                # Includes the M6 default: an equal_voice sub-block without
+                # an explicit procedure would silently default to
+                # first_non_empty, which D0 D04 excludes from the WS6-D
+                # Equal-Voice vocabulary.
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_invalid",
+                    "first_non_empty is not an accepted Equal-Voice "
+                    "procedure under WS6-D; author unanimous_agreement or "
+                    "majority_agreement explicitly",
+                    procedure="first_non_empty",
+                    accepted_procedures=sorted(WS6D_EQUAL_VOICE_PROCEDURES),
+                )
+            equal_voice = validated_equal_voice
+
+        if mode in ("cce_only", "both"):
+            cce_source = authored.get("cce")
+            if cce_source is None or (
+                isinstance(cce_source, Mapping) and not cce_source
+            ):
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_invalid",
+                    f"cce sub-block is required for the {mode!r} mode",
+                    mode=mode,
+                )
+            if not isinstance(cce_source, Mapping):
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_invalid",
+                    "cce sub-block must be a mapping",
+                    cce_type=type(cce_source).__name__,
+                )
+            cce_unknown = sorted(
+                str(key) for key in cce_source if key not in WS6D_CCE_KEYS
+            )
+            if cce_unknown:
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_invalid",
+                    "unknown cce keys",
+                    unknown_keys=cce_unknown,
+                    accepted_keys=sorted(WS6D_CCE_KEYS),
+                )
+            ranking_policy = cce_source.get("ranking_policy")
+            if not isinstance(ranking_policy, str) or not ranking_policy:
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_invalid",
+                    "cce.ranking_policy must be a non-empty string "
+                    "referencing an authorised ranking policy identity",
+                    ranking_policy_type=type(ranking_policy).__name__,
+                )
+            cce = {"ranking_policy": ranking_policy}
+
+            projection_source = authored.get("decision_projection")
+            if projection_source is None or (
+                isinstance(projection_source, Mapping) and not projection_source
+            ):
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_invalid",
+                    "decision_projection sub-block is required for the "
+                    f"{mode!r} mode",
+                    mode=mode,
+                )
+            if not isinstance(projection_source, Mapping):
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_invalid",
+                    "decision_projection sub-block must be a mapping",
+                    decision_projection_type=type(projection_source).__name__,
+                )
+            projection_unknown = sorted(
+                str(key)
+                for key in projection_source
+                if key not in WS6D_DECISION_PROJECTION_KEYS
+            )
+            if projection_unknown:
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_invalid",
+                    "unknown decision_projection keys",
+                    unknown_keys=projection_unknown,
+                    accepted_keys=sorted(WS6D_DECISION_PROJECTION_KEYS),
+                )
+            projection_field = projection_source.get("field")
+            if not isinstance(projection_field, str) or not projection_field:
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_invalid",
+                    "decision_projection.field must be a non-empty string",
+                    field_type=type(projection_field).__name__,
+                )
+            projection_comparison = projection_source.get("comparison")
+            if (
+                not isinstance(projection_comparison, str)
+                or projection_comparison not in WS6D_DECISION_PROJECTION_COMPARISONS
+            ):
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_invalid",
+                    "decision_projection.comparison must be explicitly "
+                    "'typed_exact'",
+                    comparison=(
+                        projection_comparison
+                        if isinstance(projection_comparison, str)
+                        else type(projection_comparison).__name__
+                    ),
+                    accepted_comparisons=sorted(WS6D_DECISION_PROJECTION_COMPARISONS),
+                )
+            decision_projection = {
+                "field": projection_field,
+                "comparison": projection_comparison,
+            }
+        elif "cce" in authored or "decision_projection" in authored:
+            forbidden = sorted(
+                key
+                for key in ("cce", "decision_projection")
+                if key in authored
+            )
+            return self._ws6d_collective_decision_error(
+                stage_id,
+                "runtime.stage.collective_decision_invalid",
+                "cce and decision_projection are not accepted under the "
+                "equal_voice mode (the sub-blocks would be inert)",
+                forbidden_keys=forbidden,
+                mode=mode,
+            )
+
+        # Conflict resolution: optional. Absent, empty and explicit-null
+        # entries fall back to the fail_explicit default (D0 D07
+        # recommended default; no implicit Arbiter is ever introduced).
+        strategy = "fail_explicit"
+        arbiter: str | None = None
+        max_rounds: int | None = None
+        resolution_source = authored.get("conflict_resolution")
+        if resolution_source is None:
+            pass
+        elif isinstance(resolution_source, Mapping):
+            if resolution_source:
+                resolution_unknown = sorted(
+                    str(key)
+                    for key in resolution_source
+                    if key not in WS6D_CONFLICT_RESOLUTION_KEYS
+                )
+                if resolution_unknown:
+                    return self._ws6d_collective_decision_error(
+                        stage_id,
+                        "runtime.stage.collective_decision_invalid",
+                        "unknown conflict_resolution keys",
+                        unknown_keys=resolution_unknown,
+                        accepted_keys=sorted(WS6D_CONFLICT_RESOLUTION_KEYS),
+                    )
+                raw_strategy = resolution_source.get("strategy")
+                if raw_strategy is not None:
+                    strategy = raw_strategy
+                if (
+                    not isinstance(strategy, str)
+                    or strategy not in WS6D_CONFLICT_STRATEGIES
+                ):
+                    return self._ws6d_collective_decision_error(
+                        stage_id,
+                        "runtime.stage.collective_decision_strategy_unsupported",
+                        "conflict_resolution.strategy must be one of the "
+                        "closed WS6-D strategy vocabulary",
+                        strategy=(
+                            strategy
+                            if isinstance(strategy, str)
+                            else type(strategy).__name__
+                        ),
+                        accepted_strategies=sorted(WS6D_CONFLICT_STRATEGIES),
+                    )
+                raw_arbiter = resolution_source.get("arbiter")
+                if raw_arbiter is not None and (
+                    not isinstance(raw_arbiter, str) or not raw_arbiter
+                ):
+                    return self._ws6d_collective_decision_error(
+                        stage_id,
+                        "runtime.stage.collective_decision_invalid",
+                        "conflict_resolution.arbiter must be a non-empty "
+                        "member alias when present (an explicit null "
+                        "records no appointment)",
+                        arbiter_type=type(raw_arbiter).__name__,
+                    )
+                arbiter = raw_arbiter
+                raw_max_rounds = resolution_source.get("max_rounds")
+                if raw_max_rounds is not None:
+                    if (
+                        isinstance(raw_max_rounds, bool)
+                        or not isinstance(raw_max_rounds, int)
+                        or raw_max_rounds < 0
+                    ):
+                        return self._ws6d_collective_decision_error(
+                            stage_id,
+                            "runtime.stage.collective_decision_invalid",
+                            "conflict_resolution.max_rounds must be a "
+                            "non-negative integer when present",
+                            max_rounds_type=type(raw_max_rounds).__name__,
+                        )
+                    max_rounds = raw_max_rounds
+                if strategy == "appointed_arbiter" and arbiter is None:
+                    return self._ws6d_collective_decision_error(
+                        stage_id,
+                        "runtime.stage.collective_decision_invalid",
+                        "the appointed_arbiter strategy requires an authored "
+                        "arbiter member alias",
+                        strategy=strategy,
+                    )
+                if arbiter is not None and strategy != "appointed_arbiter":
+                    return self._ws6d_collective_decision_error(
+                        stage_id,
+                        "runtime.stage.collective_decision_invalid",
+                        "an authored arbiter is accepted only with the "
+                        "appointed_arbiter strategy",
+                        strategy=strategy,
+                    )
+                if strategy == "bounded_deliberation" and (
+                    max_rounds is None or max_rounds < 1
+                ):
+                    return self._ws6d_collective_decision_error(
+                        stage_id,
+                        "runtime.stage.collective_decision_invalid",
+                        "the bounded_deliberation strategy requires an "
+                        "authored max_rounds of at least 1",
+                        strategy=strategy,
+                        max_rounds=max_rounds,
+                    )
+        else:
+            return self._ws6d_collective_decision_error(
+                stage_id,
+                "runtime.stage.collective_decision_invalid",
+                "conflict_resolution must be a mapping when present "
+                "(an explicit null records no override)",
+                conflict_resolution_type=type(resolution_source).__name__,
+            )
+
+        # Authority-alias resolution (fail-closed): an appointed Arbiter or
+        # Chairman is identified by an authored member alias that must
+        # resolve to exactly one declared cluster member alias. Zero
+        # resolutions fail as unresolvable; more than one fails as
+        # ambiguous. No persona name, member count or implicit default is
+        # ever substituted (D-7).
+        for role, alias in (("chairman", chairman), ("arbiter", arbiter)):
+            if alias is None:
+                continue
+            count = alias_counts.get(alias, 0)
+            if count == 0:
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_authority_unresolvable",
+                    (
+                        f"the appointed {role} alias does not resolve to any "
+                        "declared cluster member alias"
+                    ),
+                    role=role,
+                    alias=alias,
+                    declared_aliases=sorted(alias_counts),
+                )
+            if count > 1:
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_authority_ambiguous",
+                    (
+                        f"the appointed {role} alias resolves to more than "
+                        "one declared cluster member alias"
+                    ),
+                    role=role,
+                    alias=alias,
+                    alias_count=count,
+                )
+
+        return {
+            "mode": mode,
+            "chairman": chairman,
+            "equal_voice": equal_voice,
+            "cce": cce,
+            "decision_projection": decision_projection,
+            "conflict_resolution": {
+                "strategy": strategy,
+                "arbiter": arbiter,
+                "max_rounds": max_rounds,
+            },
+        }
+
+    def _ws6d_collective_decision_not_active(
+        self,
+        stage_id: str,
+        contract: Mapping[str, Any],
+    ) -> StageResult:
+        """D1 interim gate (recorded determination #1).
+
+        A validated WS6-D collective-decision contract is accepted and its
+        shape is fixed by this validation, but three-mode behavioural
+        execution is authorised only at D4b. Allowing the legacy WS6-C
+        pathway to run under an authored WS6-D mode would misrepresent a
+        legitimate 50/50 deadlock (a valid collective outcome under the
+        D0 binding principle) as a ``first_non_empty`` arbitration
+        success or an ``agreement_not_reached`` failure, so the stage
+        fails closed here with ZERO member dispatches. Replaced by mode
+        dispatch at D4b.
+        """
+        resolution = contract.get("conflict_resolution")
+        resolution = resolution if isinstance(resolution, Mapping) else {}
+        return StageResult(
+            status="error",
+            errors=[
+                canonical_error(
+                    code="runtime.stage.collective_decision_not_active",
+                    message=(
+                        f"Cluster stage {stage_id!r} authors a WS6-D "
+                        "collective-decision contract, but three-mode "
+                        "collective execution is not yet active (WS6-D D4b "
+                        "pending); the stage fails closed before any member "
+                        "dispatch"
+                    ),
+                    origin="stage_executor",
+                    metadata={
+                        "stage_id": stage_id,
+                        "decision_mode": contract.get("mode"),
+                        "chairman": contract.get("chairman"),
+                        "arbiter": resolution.get("arbiter"),
+                    },
+                )
+            ],
+        )
+
+    def _ws6c_evaluate_agreement(
+        self,
+        authored: Mapping[str, Any],
+        succeeded: list[tuple[str, str, Mapping[str, Any]]],
+    ) -> dict[str, Any]:
+        """Evaluate a runtime-local deterministic agreement procedure.
+
+        Consumes the succeeded participant population and produces the
+        agreement evidence, the reached determination and the selected
+        participant tuple. Evaluation is evidence-only: member
+        ineligibility, abstention and dissent are recorded but never fail
+        the stage and never alter the agreement grouping. Grouping is by
+        canonical-JSON digest of the decision value; groups are ordered by
+        digest and a group's value is the first appended (first sorted
+        participant) value.
+        """
+        procedure = str(authored["procedure"])
+        decision_field = str(authored["decision_field"])
+        abstain_value = authored.get("abstain_value")
+        dissent_field = authored.get("dissent_field")
+
+        participant_decisions: dict[str, dict[str, Any]] = {}
+        ineligible: dict[str, str] = {}
+        abstained: list[str] = []
+        eligible: list[str] = []
+        dissent_entries: list[dict[str, Any]] = []
+        groups: dict[str, dict[str, Any]] = {}
+
+        for participant_key, output_key, payload in sorted(
+            succeeded, key=lambda item: item[0]
+        ):
+            structured = payload.get("structured")
+            if not isinstance(structured, Mapping) or "content" not in structured:
+                ineligible[participant_key] = "no_structured_output"
+                participant_decisions[participant_key] = {
+                    "output_key": output_key,
+                    "decision_field": decision_field,
+                    "value": None,
+                    "value_type": None,
+                    "digest": None,
+                    "eligibility": "ineligible",
+                    "reason": "no_structured_output",
+                }
+                continue
+            content = structured.get("content")
+            if isinstance(content, Mapping):
+                documents = [content]
+            elif isinstance(content, list):
+                documents = content
+            else:
+                ineligible[participant_key] = "content_not_object"
+                participant_decisions[participant_key] = {
+                    "output_key": output_key,
+                    "decision_field": decision_field,
+                    "value": None,
+                    "value_type": None,
+                    "digest": None,
+                    "eligibility": "ineligible",
+                    "reason": "content_not_object",
+                }
+                continue
+            # R-28 interplay: the FIRST document (in document order) that is
+            # a mapping containing the decision field supplies the value.
+            decision_doc: Mapping[str, Any] | None = None
+            decision_value: Any = None
+            for document in documents:
+                if isinstance(document, Mapping) and decision_field in document:
+                    decision_doc = document
+                    decision_value = document[decision_field]
+                    break
+            if decision_doc is None:
+                ineligible[participant_key] = "decision_field_absent"
+                participant_decisions[participant_key] = {
+                    "output_key": output_key,
+                    "decision_field": decision_field,
+                    "value": None,
+                    "value_type": None,
+                    "digest": None,
+                    "eligibility": "ineligible",
+                    "reason": "decision_field_absent",
+                }
+                continue
+            # Dissent is read from the SAME decision document, whether or not
+            # the member abstains; dissent is evidence and never alters the
+            # agreement grouping.
+            if dissent_field is not None and dissent_field in decision_doc:
+                dissent_value = decision_doc[dissent_field]
+                if _ws6c_truthy(dissent_value):
+                    dissent_entries.append(
+                        {
+                            "participant_key": participant_key,
+                            "output_key": output_key,
+                            "dissent_field": dissent_field,
+                            "dissent_value": dissent_value,
+                        }
+                    )
+            digest = output_digest(decision_value)
+            entry: dict[str, Any] = {
+                "output_key": output_key,
+                "decision_field": decision_field,
+                "value": decision_value,
+                "value_type": _ws6c_decision_value_type(decision_value),
+                "digest": digest,
+            }
+            if abstain_value is not None and digest == output_digest(abstain_value):
+                abstained.append(participant_key)
+                entry["eligibility"] = "abstained"
+                entry["reason"] = "abstain_value_match"
+            else:
+                eligible.append(participant_key)
+                entry["eligibility"] = "eligible"
+                group = groups.get(digest)
+                if group is None:
+                    groups[digest] = {
+                        "digest": digest,
+                        "value": decision_value,
+                        "value_type": _ws6c_decision_value_type(decision_value),
+                        "participants": [participant_key],
+                    }
+                else:
+                    group["participants"].append(participant_key)
+            participant_decisions[participant_key] = entry
+
+        ordered_groups = [groups[digest] for digest in sorted(groups)]
+        participants = len(eligible)
+        top_size = (
+            max(len(group["participants"]) for group in ordered_groups)
+            if ordered_groups
+            else 0
+        )
+        if procedure == "unanimous_agreement":
+            threshold: dict[str, Any] = {
+                "kind": "unanimity",
+                "participants": participants,
+                "required": participants,
+                "top_group_size": top_size,
+            }
+            reached = participants >= 1 and len(ordered_groups) == 1
+            winning = ordered_groups[0] if reached else None
+        else:
+            required = participants // 2 + 1
+            top_groups = (
+                [
+                    group
+                    for group in ordered_groups
+                    if len(group["participants"]) == top_size
+                ]
+                if ordered_groups
+                else []
+            )
+            threshold = {
+                "kind": "strict_majority",
+                "participants": participants,
+                "required": required,
+                "top_group_size": top_size,
+            }
+            reached = (
+                participants > 0
+                and top_size >= required
+                and len(top_groups) == 1
+            )
+            winning = top_groups[0] if reached else None
+
+        evidence: dict[str, Any] = {
+            "procedure": procedure,
+            "result": "reached" if reached else "not_reached",
+            "decision_field": decision_field,
+            "abstain_value": abstain_value,
+            "dissent_field": dissent_field,
+            "eligible_participants": eligible,
+            "abstained_participants": abstained,
+            "ineligible_participants": ineligible,
+            "dissenting_participants": sorted(
+                entry["participant_key"] for entry in dissent_entries
+            ),
+            "participant_decisions": participant_decisions,
+            "groups": ordered_groups,
+            "threshold": threshold,
+            "dissent_entries": dissent_entries,
+        }
+        selected: tuple[str, str, Mapping[str, Any]] | None = None
+        if reached and winning is not None:
+            selected_key = winning["participants"][0]
+            evidence["agreed_value"] = winning["value"]
+            evidence["agreed_value_type"] = winning["value_type"]
+            evidence["agreed_value_digest"] = winning["digest"]
+            for key, output_key, payload in sorted(
+                succeeded, key=lambda item: item[0]
+            ):
+                if key == selected_key:
+                    selected = (key, output_key, payload)
+                    break
+        return {"reached": reached, "selected": selected, "evidence": evidence}
+
+    def _execute_cluster_stage(
+        self,
+        context: PersonaRuntimeContext,
+        plan: ExecutablePlan,
+        state: RuntimeState,
+        stage: ExecutableStage,
+    ) -> StageResult:
+        """WS6-A: dispatch a Chord-authored cluster stage through the canonical
+        runtime (Option B — composition over existing parallel-persona
+        execution).
+
+        The cluster row carries its authored identity via the reserved
+        ``__authored_cluster__`` carriage argument (attached at lowering);
+        member persona rows dispatch through the SAME accepted WS5-A persona
+        pathway via ``_parallel_persona_work`` (admission, provider
+        resolution, provenance, materialisation reused unchanged), joined by
+        the existing WS-4 ``ParallelCoordinator`` under the ``all`` strategy
+        so every member executes and evidence stays complete.
+
+        Arbitration is the accepted deterministic minimal ``first_non_empty``
+        procedure over succeeded members in sorted participant-key order
+        (semantic anchor: ``cluster_executor._arbitrate``). It is recorded
+        honestly as deterministic arbitration — NOT consensus, voting,
+        evidence synthesis or blocking veto (O-R10; pause #5 remains
+        binding; the consensus engine stays unwired).
+
+        Cluster ceilings are evaluated BEFORE member fan-out (A-G08).
+
+        WS6-B (collective-result enrichment, additive only): the accepted
+        WS6-A result keys and their meanings are preserved verbatim; the
+        envelope additionally carries the selected member's typed structured
+        value, non-selected member attribution, honest dissent-absence
+        evidence (never fabricated) and the R-28 fail-closed multiplicity
+        classification. Arbitration remains ``first_non_empty`` over the
+        raw member ``output`` truthiness — the enrichment never alters the
+        selection input or semantics (B-CS02).
+        """
+        # First-use import: see the module-head note — same initialisation
+        # cycle avoidance as the WS5-A carriage key. WS6-C M3 (D-3/D-4): the
+        # alias and logical member-ID carriage keys join the same boundary.
+        from chord.ir.effective_builder import (
+            AUTHORED_CLUSTER_ARGUMENT_KEY,
+            AUTHORED_PERSONA_ALIAS_CARRIAGE_KEY,
+            AUTHORED_PERSONA_ARGUMENT_KEY,
+            AUTHORED_PERSONA_MEMBER_ID_CARRIAGE_KEY,
+        )
+
+        config = stage.config if isinstance(stage.config, Mapping) else {}
+        invocations = config.get("invocations") or []
+        cluster_rows: list[Mapping[str, Any]] = []
+        persona_rows: list[Mapping[str, Any]] = []
+        unexecuted_kinds: list[str] = []
+        for invocation in invocations:
+            if not isinstance(invocation, Mapping):
+                unexecuted_kinds.append("unstructured")
+                continue
+            kind = str(invocation.get("kind") or "")
+            if kind == "cluster":
+                cluster_rows.append(invocation)
+            elif kind == "persona":
+                persona_rows.append(invocation)
+            else:
+                # EBC-1A posture: rows whose kind the cluster dispatcher does
+                # not execute declare behaviour that would be silently
+                # discarded; loud refusal before any dispatch.
+                unexecuted_kinds.append(kind or "untyped")
+        if unexecuted_kinds:
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.invocations_unexecuted",
+                        message=(
+                            f"Cluster stage {stage.stage_id!r} declares "
+                            f"{len(unexecuted_kinds)} non-cluster/persona "
+                            f"invocation(s) of kind(s) "
+                            f"{sorted(set(unexecuted_kinds))} that the runtime "
+                            "does not execute; authored execution semantics "
+                            "are not silently discarded"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage.stage_id,
+                            "invocation_count": len(unexecuted_kinds),
+                            "invocation_kinds": sorted(set(unexecuted_kinds)),
+                        },
+                    )
+                ],
+            )
+        if len(cluster_rows) != 1:
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.authored_cluster_invocation_ambiguous",
+                        message=(
+                            f"Cluster stage {stage.stage_id!r} must declare "
+                            f"exactly one cluster invocation; found "
+                            f"{len(cluster_rows)}"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage.stage_id,
+                            "cluster_row_count": len(cluster_rows),
+                        },
+                    )
+                ],
+            )
+        if not persona_rows:
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.authored_cluster_membership_missing",
+                        message=(
+                            f"Cluster stage {stage.stage_id!r} declares no "
+                            "persona member invocations; an authored cluster "
+                            "must execute at least one declared persona member"
+                        ),
+                        origin="stage_executor",
+                        metadata={"stage_id": stage.stage_id},
+                    )
+                ],
+            )
+
+        cluster_row = cluster_rows[0]
+        cluster_arguments = dict(cluster_row.get("arguments") or {})
+        carriage = cluster_arguments.pop(AUTHORED_CLUSTER_ARGUMENT_KEY, None)
+        if carriage is None:
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.authored_cluster_missing",
+                        message=(
+                            f"Cluster stage {stage.stage_id!r} carries no "
+                            f"authored cluster carriage argument "
+                            f"({AUTHORED_CLUSTER_ARGUMENT_KEY!r}); "
+                            "authored identity is not silently replaced by a "
+                            "synthetic default cluster"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage.stage_id,
+                            "carriage_key": AUTHORED_CLUSTER_ARGUMENT_KEY,
+                        },
+                    )
+                ],
+            )
+        carriage_type = type(carriage).__name__ if carriage is not None else "None"
+        if not isinstance(carriage, Mapping):
+            carriage = None
+        cluster_name = str(carriage.get("name") or "") if carriage else ""
+        cluster_version = str(carriage.get("version") or "") if carriage else ""
+        if not cluster_name or not cluster_version:
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.authored_cluster_invalid",
+                        message=(
+                            f"Cluster stage {stage.stage_id!r} carries an "
+                            "authored cluster carriage argument without "
+                            "non-empty string name and version"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage.stage_id,
+                            "carriage_key": AUTHORED_CLUSTER_ARGUMENT_KEY,
+                            "carriage_type": carriage_type,
+                        },
+                    )
+                ],
+            )
+
+        # WS6-A carriage fidelity: the lowering carriage carries the authored
+        # cluster cognition/config maps. Present-but-non-mapping entries are
+        # an internal carriage inconsistency and fail loudly (P2 analogue).
+        carriage_cognition = carriage.get("cognition")
+        carriage_config = carriage.get("config")
+        if (carriage_cognition is not None and not isinstance(carriage_cognition, Mapping)) or (
+            carriage_config is not None and not isinstance(carriage_config, Mapping)
+        ):
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.authored_cluster_carriage_invalid",
+                        message=(
+                            f"Cluster stage {stage.stage_id!r} carries an "
+                            "authored cluster carriage argument whose "
+                            "cognition/config entries are not mappings"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage.stage_id,
+                            "carriage_key": AUTHORED_CLUSTER_ARGUMENT_KEY,
+                            "cognition_type": type(carriage_cognition).__name__,
+                            "config_type": type(carriage_config).__name__,
+                        },
+                    )
+                ],
+            )
+
+        # WS6-A ceiling gate: cluster fan-out, spawned-cluster and
+        # spawned-persona ceilings are enforced BEFORE any member dispatch
+        # (A-G08 / commission §8). Any diagnostic fails the stage closed.
+        ceiling_errors = self._ws6a_evaluate_cluster_ceilings(
+            len(persona_rows), stage.stage_id
+        )
+        if ceiling_errors is not None:
+            return StageResult(status="error", errors=ceiling_errors)
+
+        # WS6-C M6 governed collective agreement (commission §3.3; M5
+        # disposition §5): the authored agreement configuration is validated
+        # BEFORE any member dispatch (fail-closed, mirroring the ceiling-gate
+        # posture). Absent or empty authored agreement leaves the WS6-A/B
+        # ``first_non_empty`` default byte-identical; an explicit
+        # ``first_non_empty`` with auxiliaries, an unsupported procedure or an
+        # invalid auxiliary shape fails the stage closed here.
+        agreement_source = self._ws6c_authored_agreement_source(
+            carriage_config, stage.stage_id
+        )
+        if isinstance(agreement_source, StageResult):
+            return agreement_source
+        authored_agreement = self._ws6c_validate_authored_agreement(
+            agreement_source,
+            stage.stage_id,
+        )
+        if isinstance(authored_agreement, StageResult):
+            return authored_agreement
+
+        # WS6-D D1 (commission §5.1; D0 D14 approval record Determination
+        # #1): authored institutional-identity validation. The
+        # collective-decision source is located and validated BEFORE any
+        # member dispatch (fail-closed, mirroring the ceiling and agreement
+        # gates). Alias-count computation is performed only when a
+        # collective-decision source exists — the legacy WS6-C pathway
+        # computes nothing and remains byte-identical. A validated contract
+        # is currently gated by the interim ``
+        # collective_decision_not_active`` fail-closed gate (zero
+        # dispatches); D4b replaces this gate with three-mode dispatch.
+        ws6d_source = self._ws6d_collective_decision_source(
+            carriage_config, stage.stage_id
+        )
+        if isinstance(ws6d_source, StageResult):
+            return ws6d_source
+        if ws6d_source is not None:
+            ws6d_alias_counts: dict[str, int] = {}
+            for row in persona_rows:
+                row_arguments = row.get("arguments")
+                row_carriage = (
+                    row_arguments.get(AUTHORED_PERSONA_ARGUMENT_KEY)
+                    if isinstance(row_arguments, Mapping)
+                    else None
+                )
+                if not isinstance(row_carriage, Mapping):
+                    continue
+                row_alias = row_carriage.get(AUTHORED_PERSONA_ALIAS_CARRIAGE_KEY)
+                if isinstance(row_alias, str) and row_alias:
+                    ws6d_alias_counts[row_alias] = (
+                        ws6d_alias_counts.get(row_alias, 0) + 1
+                    )
+            ws6d_contract = self._ws6d_validate_collective_decision(
+                ws6d_source, stage.stage_id, ws6d_alias_counts
+            )
+            if isinstance(ws6d_contract, StageResult):
+                return ws6d_contract
+            if ws6d_contract is not None:
+                return self._ws6d_collective_decision_not_active(
+                    stage.stage_id, ws6d_contract
+                )
+
+        # WS6-B R-28 fail-closed multiplicity gate (commission §7.2): the
+        # accepted materialisation pathway produces ONE JSON document per
+        # member invocation, so an authored persona declaring an unsupported
+        # output multiplicity would otherwise be silently treated as a
+        # successful single-output materialisation. Members whose authored
+        # carriage declares ``io_schema.outputs.multiplicity`` other than
+        # absent or "single" fail the stage loudly BEFORE any member dispatch
+        # (no synthetic output population). Rows without an authored carriage
+        # are not classified here — they fail loudly at member dispatch
+        # (``runtime.stage.authored_persona_missing``). Authored
+        # WS6-C M4 (R-28 Option R, M3 disposition §5): the former pre-dispatch
+        # rejection of authored multiple-output declarations is replaced by
+        # cardinality-validated admission. Multiple-output members are now
+        # materialised through the runtime-local document-set contract in
+        # ``_ws5a_materialise_multiple_documents``; malformed multiplicity
+        # declarations fail loud at per-member plan preparation
+        # (``_ws5a_prepare_io_schema``) before any execution side effect.
+        # Single-output members retain the accepted byte-identical pathway.
+
+        # Member fan-out reuses the accepted WS5-B parallel-persona machinery
+        # unchanged: deadline resolution, forked per-participant state, the
+        # ``persona:<target>#<index>`` participant-key convention and the
+        # WS-4 coordinator join. Rows arrive in the canonical
+        # (source_order, kind, target) sort, preserving authored member
+        # order; the cluster row sorts first by kind and is excluded from
+        # member indexing. Output keys collapse to the bare target when it
+        # is unique across the member population.
+        member_targets = [str(row.get("target") or "") for row in persona_rows]
+        target_counts: dict[str, int] = {}
+        for target in member_targets:
+            target_counts[target] = target_counts.get(target, 0) + 1
+        base_counter = int(state.tool_invocation_counter)
+        deterministic = bool(config.get("deterministic"))
+
+        stage_policy = plan.stage_policies.get(stage.stage_id)
+        host_ms = (
+            int(stage_policy.timeout_ms)
+            if isinstance(stage_policy, StagePolicy) and stage_policy.timeout_ms is not None
+            else None
+        )
+        try:
+            timeout_mode, participant_deadline_s, scope_deadline_s = resolve_join_deadlines(
+                config,
+                stage_id=stage.stage_id,
+                host_timeout_ms=host_ms,
+            )
+        except StrategyError as exc:
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code=exc.code,
+                        message=str(exc),
+                        origin="stage_executor",
+                        metadata={"stage_id": stage.stage_id, **dict(exc.metadata)},
+                    )
+                ],
+            )
+
+        # WS6-C M3 (D-3/D-4): aliased member rows are identified from their
+        # authored carriage BEFORE fan-out, in authored member order. Alias
+        # information never alters dispatch, arbitration input or the
+        # accepted unaliased key rule; it only seeds the additive
+        # alias-keyed view built below. Malformed alias carriage fails
+        # loudly at member dispatch (``runtime.stage.authored_member_alias_invalid``)
+        # — the row is never silently reclassified as unaliased here.
+        alias_info: dict[str, dict[str, Any]] = {}
+        for index, row in enumerate(persona_rows):
+            target = str(row.get("target") or "")
+            output_key = target if target_counts[target] == 1 else f"{target}#{index}"
+            row_arguments = row.get("arguments")
+            row_carriage = (
+                row_arguments.get(AUTHORED_PERSONA_ARGUMENT_KEY)
+                if isinstance(row_arguments, Mapping)
+                else None
+            )
+            if not isinstance(row_carriage, Mapping):
+                continue
+            row_alias = row_carriage.get(AUTHORED_PERSONA_ALIAS_CARRIAGE_KEY)
+            row_member_id = row_carriage.get(AUTHORED_PERSONA_MEMBER_ID_CARRIAGE_KEY)
+            if not isinstance(row_alias, str) or not row_alias:
+                continue
+            alias_info[output_key] = {
+                "authored_alias": row_alias,
+                "member_id": (
+                    row_member_id
+                    if isinstance(row_member_id, str) and row_member_id
+                    else None
+                ),
+                "participant_key": f"persona:{target}#{index}",
+                "canonical_persona": {
+                    "name": str(row_carriage.get("name") or ""),
+                    "version": str(row_carriage.get("version") or ""),
+                },
+            }
+
+        participants: list[Participant] = []
+        pid_by_participant_key: dict[str, str] = {}
+        for index, row in enumerate(persona_rows):
+            target = str(row.get("target") or "")
+            output_key = target if target_counts[target] == 1 else f"{target}#{index}"
+            # Per-participant state isolation (D2 §6 precedent): each member
+            # works on a forked RuntimeState; counter allocation happens on
+            # the dispatching thread; pool threads mutate only their fork.
+            fork = RuntimeState(
+                current_stage_id=stage.stage_id,
+                logical_time=state.logical_time,
+                stage_counter=state.stage_counter,
+                tool_invocation_counter=base_counter + index,
+                recursion_depth=state.recursion_depth,
+                accumulated_outputs=dict(state.accumulated_outputs),
+                memory_deltas={key: list(value) for key, value in state.memory_deltas.items()},
+                stage_locals={"__tool_call_count__": index + 1},
+            )
+            work = self._parallel_persona_work(
+                context=context,
+                plan=plan,
+                stage=stage,
+                fork=fork,
+                row=row,
+                output_key=output_key,
+                invocation_index=index,
+            )
+            participant_key = f"persona:{target}#{index}"
+            participants.append(
+                Participant(
+                    key=participant_key,
+                    authored_order=index,
+                    work=work,
+                )
+            )
+            pid_by_participant_key[participant_key] = output_key
+
+        # Members fork at the parent's logical time (block-stage precedent).
+        base_logical_time = int(state.logical_time)
+        try:
+            result = ParallelCoordinator().join(
+                participants,
+                strategy="all",
+                quorum_n=None,
+                required_set=frozenset(),
+                timeout_mode=timeout_mode,
+                scope_deadline_s=scope_deadline_s,
+                participant_deadline_s=participant_deadline_s,
+                deterministic=deterministic,
+            )
+        except StrategyError as exc:
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code=exc.code,
+                        message=str(exc),
+                        origin="parallel_coordinator",
+                        metadata={"stage_id": stage.stage_id, **dict(exc.metadata)},
+                    )
+                ],
+            )
+        # Counter analogue of the block stage (which adds its tool-row
+        # count): the cluster's executable population is its persona member
+        # rows, so the stage counter advances by the member count.
+        state.tool_invocation_counter = base_counter + len(persona_rows)
+
+        # Evidence completeness (block-stage precedent): member trace events
+        # are merged for every member that produced an outcome — including
+        # refused/failed members and post-join drained stragglers — so
+        # governance refusals remain attributable in the stage event stream.
+        evidence_keys = [record.key for record in result.records if record.outcome is not None]
+        merged_events, next_logical_time = merge_participant_events(
+            result.records,
+            base_logical_time=base_logical_time + 1,
+            aggregated_keys=evidence_keys,
+        )
+        state.logical_time = next_logical_time - 1
+
+        # WS-3-B precedent: record the member population for the ``joins.``
+        # root through the existing recording boundary, so downstream stages
+        # can consume member results through the accepted generic binding
+        # contract without a new cluster-specific namespace.
+        self._ws3b_record_join_results(
+            context,
+            state,
+            stage=stage,
+            result=result,
+            pid_by_participant_key=pid_by_participant_key,
+        )
+        state.stage_locals[WS4_JOIN_EVIDENCE_KEY] = dict(result.join_evidence)
+
+        # Member evidence: every member stays attributable (A-G10/A-G14).
+        # Succeeded members carry their canonical outputs payload; failed and
+        # refused members carry status and error evidence and can never enter
+        # the arbitration population.
+        members: dict[str, Any] = {}
+        member_statuses: dict[str, str] = {}
+        succeeded: list[tuple[str, str, Mapping[str, Any]]] = []
+        for record in result.records:
+            output_key = pid_by_participant_key.get(record.key)
+            if output_key is None:
+                continue
+            member_statuses[output_key] = str(record.status)
+            entry: dict[str, Any] = {"participant_key": record.key, "status": str(record.status)}
+            outcome = record.outcome
+            if outcome is not None:
+                payload = outcome.outputs.get(output_key)
+                if isinstance(payload, Mapping):
+                    entry["outputs"] = canonical_payload(dict(payload))
+                if outcome.errors:
+                    entry["errors"] = [dict(error) for error in outcome.errors]
+                if record.status == "succeeded" and isinstance(payload, Mapping):
+                    succeeded.append((record.key, output_key, payload))
+            members[output_key] = entry
+
+        # WS6-C M3 alias-keyed view (D-3/D-4/D-7): aliased members publish an
+        # additive alias-keyed entry over the SAME accepted members mapping.
+        # Unaliased member keys and entry shapes stay byte-identical; no
+        # canonical-name fallback occurs; collisions fail closed (D-N-A4).
+        members_identity: list[dict[str, Any]] = []
+        if alias_info:
+            # Phase 1 — fail closed BEFORE any insertion: an alias colliding
+            # with a canonical member reference key (or another alias) would
+            # create an ambiguous WS-3 member reference.
+            claimed_aliases: set[str] = set()
+            for _output_key, _info in alias_info.items():
+                _alias = str(_info["authored_alias"])
+                if _alias in members or _alias in claimed_aliases:
+                    return StageResult(
+                        status="error",
+                        errors=[
+                            canonical_error(
+                                code="runtime.stage.member_alias_key_collision",
+                                message=(
+                                    f"Cluster stage {stage.stage_id!r} member "
+                                    f"alias {_alias!r} collides with an "
+                                    "existing member reference key; ambiguous "
+                                    "member references are never silently "
+                                    "shadowed"
+                                ),
+                                origin="stage_executor",
+                                metadata={
+                                    "stage_id": stage.stage_id,
+                                    "alias": _alias,
+                                    "output_key": _output_key,
+                                },
+                            )
+                        ],
+                        events=merged_events,
+                    )
+                claimed_aliases.add(_alias)
+            # Phase 2 — annotate base entries and insert alias-keyed views.
+            # Alias-view docs are materialised output documents carrying
+            # ``output_identity`` (M2 disposition §2 mandatory demo:
+            # ``…members.<alias>.outputs.<index>.<field>``); failed and
+            # refused aliased members publish an empty output sequence and
+            # never fabricate documents.
+            for _output_key, _info in alias_info.items():
+                _alias = str(_info["authored_alias"])
+                _member_id = _info["member_id"]
+                members_identity.append(
+                    {
+                        "output_key": _output_key,
+                        "authored_alias": _alias,
+                        "member_id": _member_id,
+                        "canonical_persona": dict(_info["canonical_persona"]),
+                    }
+                )
+                _base_entry = members.get(_output_key)
+                _payload = (
+                    _base_entry.get("outputs")
+                    if isinstance(_base_entry, Mapping)
+                    else None
+                )
+                _structured = (
+                    _payload.get("structured")
+                    if isinstance(_payload, Mapping)
+                    else None
+                )
+                _structured = _structured if isinstance(_structured, Mapping) else None
+                if _structured is not None and "content" in _structured:
+                    _content = _structured.get("content")
+                else:
+                    _content = _payload.get("output") if isinstance(_payload, Mapping) else None
+                if (
+                    member_statuses.get(_output_key) == "succeeded"
+                    and isinstance(_payload, Mapping)
+                ):
+                    if isinstance(_base_entry, dict):
+                        _base_entry["authored_alias"] = _alias
+                        _base_entry["identity_origin"] = "authored_alias"
+                        if _member_id is not None:
+                            _base_entry["member_id"] = _member_id
+                            _base_entry["output_identity"] = {
+                                "member_id": _member_id,
+                                "output_index": 0,
+                            }
+                            # WS6-C M4 (R-28): multiple-output members expose
+                            # their materialised document count additively on
+                            # the base entry; the primary document remains
+                            # output index 0.
+                            if isinstance(_content, list):
+                                _base_entry["output_count"] = len(_content)
+                _docs: list[dict[str, Any]] = []
+                if (
+                    member_statuses.get(_output_key) == "succeeded"
+                    and isinstance(_payload, Mapping)
+                ):
+                    if isinstance(_content, list):
+                        # WS6-C M4 (R-28): one alias-view document per
+                        # materialised output, preserving the deterministic
+                        # zero-based document order established at
+                        # materialisation; each document carries its own
+                        # ``output_identity``.
+                        for _index, _element in enumerate(_content):
+                            if isinstance(_element, Mapping):
+                                if "output_identity" in _element:
+                                    return StageResult(
+                                        status="error",
+                                        errors=[
+                                            canonical_error(
+                                                code="runtime.stage.member_alias_output_identity_collision",
+                                                message=(
+                                                    f"Cluster stage {stage.stage_id!r} "
+                                                    f"member {_alias!r} produced a "
+                                                    "structured document whose own "
+                                                    "content declares 'output_identity'; "
+                                                    "the reserved output-identity key is "
+                                                    "never overwritten"
+                                                ),
+                                                origin="stage_executor",
+                                                metadata={
+                                                    "stage_id": stage.stage_id,
+                                                    "alias": _alias,
+                                                    "output_key": _output_key,
+                                                    "output_index": _index,
+                                                },
+                                            )
+                                        ],
+                                        events=merged_events,
+                                    )
+                                _doc: dict[str, Any] = dict(_element)
+                            else:
+                                _doc = {"output": _element}
+                            if _member_id is not None:
+                                _doc["output_identity"] = {
+                                    "member_id": _member_id,
+                                    "output_index": _index,
+                                }
+                            _docs.append(_doc)
+                    elif isinstance(_content, Mapping):
+                        if "output_identity" in _content:
+                            return StageResult(
+                                status="error",
+                                errors=[
+                                    canonical_error(
+                                        code="runtime.stage.member_alias_output_identity_collision",
+                                        message=(
+                                            f"Cluster stage {stage.stage_id!r} "
+                                            f"member {_alias!r} produced a "
+                                            "structured document whose own "
+                                            "content declares 'output_identity'; "
+                                            "the reserved output-identity key is "
+                                            "never overwritten"
+                                        ),
+                                        origin="stage_executor",
+                                        metadata={
+                                            "stage_id": stage.stage_id,
+                                            "alias": _alias,
+                                            "output_key": _output_key,
+                                        },
+                                    )
+                                ],
+                                events=merged_events,
+                            )
+                        _doc: dict[str, Any] = dict(_content)
+                        if _member_id is not None:
+                            _doc["output_identity"] = {
+                                "member_id": _member_id,
+                                "output_index": 0,
+                            }
+                        _docs.append(_doc)
+                    else:
+                        _doc = {"output": _content}
+                        if _member_id is not None:
+                            _doc["output_identity"] = {
+                                "member_id": _member_id,
+                                "output_index": 0,
+                            }
+                        _docs.append(_doc)
+                _view_entry: dict[str, Any] = {
+                    "participant_key": _info["participant_key"],
+                    "status": str(member_statuses.get(_output_key, "")),
+                    "authored_alias": _alias,
+                    "identity_origin": "authored_alias",
+                    "canonical_persona": dict(_info["canonical_persona"]),
+                    "outputs": _docs,
+                }
+                if _member_id is not None:
+                    _view_entry["member_id"] = _member_id
+                members[_alias] = _view_entry
+
+        # Accepted deterministic minimal arbitration: first_non_empty over
+        # succeeded members in sorted participant-key order (semantic anchor
+        # cluster_executor._arbitrate). Never consensus/voting/synthesis/veto.
+        arbitration: dict[str, Any] = {
+            "strategy": "first_non_empty",
+            "classification": "deterministic_minimal_arbitration",
+            "members_considered": sorted(key for key, _, _ in succeeded),
+            "failed_members": sorted(
+                key for key, status in member_statuses.items() if status == "failed"
+            ),
+            "refused_members": sorted(
+                key for key, status in member_statuses.items() if status == "refused"
+            ),
+            "selected_participant": None,
+            "selected_output_key": None,
+        }
+        provenance: dict[str, Any] = {
+            "cluster": {"name": cluster_name, "version": cluster_version},
+            "source": "authored_chord_cluster",
+            "arbitration": dict(arbitration),
+            "member_statuses": dict(member_statuses),
+        }
+        # WS6-C M3 (D-3/D-4): ordered aliased-member identity attribution in
+        # authored member order — present on the arbitration-empty path too,
+        # so refused/failed aliased members stay attributable in provenance.
+        if members_identity:
+            provenance["members_identity"] = members_identity
+
+        # WS6-C M6: provenance is constructed BEFORE selection so the
+        # agreement-not-reached fail-closed path can attach the agreement
+        # evidence before its early return.
+        agreement_evidence: dict[str, Any] | None = None
+        selected: tuple[str, str, Mapping[str, Any]] | None = None
+        if (
+            authored_agreement is not None
+            and authored_agreement["procedure"] != "first_non_empty"
+        ):
+            # Runtime-local deterministic agreement (O-R10 activation act,
+            # commission §3.3): the authored procedure is resolved explicitly
+            # and evaluated over validated structured member contributions.
+            # The journal (called later with this arbitration dict) records
+            # the ACTUAL procedure — a reached agreement is never journalled
+            # as a first_non_empty decision (M5 disposition §6).
+            agreement_result = self._ws6c_evaluate_agreement(
+                authored_agreement, succeeded
+            )
+            agreement_evidence = agreement_result["evidence"]
+            arbitration["strategy"] = authored_agreement["procedure"]
+            arbitration["classification"] = "runtime_local_deterministic_agreement"
+            arbitration["agreement"] = agreement_evidence
+            if not agreement_result["reached"]:
+                provenance["arbitration"] = dict(arbitration)
+                provenance["status"] = "agreement_not_reached"
+                provenance["agreement"] = agreement_evidence
+                state.stage_locals[WS6A_CLUSTER_PROVENANCE_KEY] = provenance
+                error = canonical_error(
+                    code="runtime.stage.agreement_not_reached",
+                    message=(
+                        f"Cluster stage {stage.stage_id!r} did not reach "
+                        f"{authored_agreement['procedure']} agreement over "
+                        f"decision field {authored_agreement['decision_field']!r}"
+                    ),
+                    origin="stage_executor",
+                    metadata={
+                        "stage_id": stage.stage_id,
+                        "procedure": authored_agreement["procedure"],
+                        "decision_field": authored_agreement["decision_field"],
+                        "agreement": agreement_evidence,
+                        "member_statuses": dict(member_statuses),
+                    },
+                )
+                return StageResult(
+                    status="error", errors=[error], events=merged_events
+                )
+            selected = agreement_result["selected"]
+        else:
+            # Accepted deterministic minimal arbitration: first_non_empty over
+            # succeeded members in sorted participant-key order (semantic
+            # anchor cluster_executor._arbitrate). Never
+            # consensus/voting/synthesis/veto.
+            for participant_key, output_key, payload in sorted(
+                succeeded, key=lambda item: item[0]
+            ):
+                output_value = payload.get("output")
+                if output_value:
+                    selected = (participant_key, output_key, payload)
+                    break
+        if selected is None:
+            # No succeeded member produced a non-empty output: arbitration is
+            # empty and the stage fails loudly (never silently succeeds with
+            # an empty selected value). Member failure/refusal evidence
+            # remains attributable in provenance and stage outputs.
+            provenance["status"] = "arbitration_empty"
+            state.stage_locals[WS6A_CLUSTER_PROVENANCE_KEY] = provenance
+            error = canonical_error(
+                code="runtime.stage.cluster_arbitration_empty",
+                message=(
+                    f"Cluster stage {stage.stage_id!r} produced no non-empty "
+                    "member output for first_non_empty arbitration; "
+                    f"{len(succeeded)} member(s) succeeded, "
+                    f"{len(arbitration['failed_members'])} failed, "
+                    f"{len(arbitration['refused_members'])} refused"
+                ),
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage.stage_id,
+                    "cluster": f"{cluster_name}@{cluster_version}",
+                    "member_statuses": dict(member_statuses),
+                },
+            )
+            return StageResult(status="error", errors=[error], events=merged_events)
+
+        selected_participant, selected_output_key, selected_payload = selected
+        selected_identity_payload = selected_payload.get("persona")
+        if isinstance(selected_identity_payload, Mapping):
+            selected_persona = {
+                "name": str(selected_identity_payload.get("name") or ""),
+                "version": str(selected_identity_payload.get("version") or ""),
+            }
+        else:
+            # The member's own outputs carry its authored persona identity
+            # (from the WS5-A carriage); absence is an internal inconsistency
+            # and fails loudly rather than substituting the output key.
+            provenance["status"] = "selected_member_identity_missing"
+            state.stage_locals[WS6A_CLUSTER_PROVENANCE_KEY] = provenance
+            error = canonical_error(
+                code="runtime.stage.cluster_selected_member_identity_missing",
+                message=(
+                    f"Cluster stage {stage.stage_id!r} selected member "
+                    f"{selected_participant!r} whose outputs carry no "
+                    "authored persona identity"
+                ),
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage.stage_id,
+                    "selected_participant": selected_participant,
+                },
+            )
+            return StageResult(status="error", errors=[error], events=merged_events)
+
+        arbitration["selected_participant"] = selected_participant
+        arbitration["selected_output_key"] = selected_output_key
+
+        # WS6-B typed selected-value preservation (commission §5.2): the
+        # selected member's CIET-validated structured value is preserved with
+        # its authored type when structured materialisation produced one; the
+        # raw provider string remains the stage ``output`` presentation AND
+        # the arbitration selection input (B-CS02 — first_non_empty semantics
+        # unchanged). Typed null is a valid value, so presence is tested by
+        # key, not truthiness. Boolean is classified before integer (bool is
+        # an int subclass).
+        selected_structured = selected_payload.get("structured")
+        selected_structured = (
+            selected_structured if isinstance(selected_structured, Mapping) else None
+        )
+        if selected_structured is not None and "content" in selected_structured:
+            selected_value = selected_structured.get("content")
+            selected_typed = True
+        else:
+            selected_value = selected_payload.get("output")
+            selected_typed = False
+        if selected_value is None:
+            selected_value_type = "null"
+        elif isinstance(selected_value, bool):
+            selected_value_type = "boolean"
+        elif isinstance(selected_value, int):
+            selected_value_type = "integer"
+        elif isinstance(selected_value, float):
+            selected_value_type = "number"
+        elif isinstance(selected_value, str):
+            selected_value_type = "string"
+        elif isinstance(selected_value, Mapping):
+            selected_value_type = "object"
+        elif isinstance(selected_value, list):
+            selected_value_type = "array"
+        else:
+            selected_value_type = type(selected_value).__name__
+        non_selected_keys = sorted(
+            output_key
+            for participant_key, output_key, _ in succeeded
+            if (participant_key, output_key) != (selected_participant, selected_output_key)
+        )
+
+        # WS6-B honest dissent record (commission §6.2): the canonical cluster
+        # pathway has NO wired dissent-generation mechanism; this is recorded
+        # explicitly. Dissent is never fabricated and never inferred:
+        # non-selection, provider failure and governance refusal are each
+        # classified as NOT dissent (B-CS04).
+        dissent_evidence: dict[str, Any] = {
+            "available": False,
+            "mechanism": None,
+            "note": (
+                "no wired dissent-generation mechanism on the canonical "
+                "cluster pathway (O-R10); the absence of dissent evidence is "
+                "not unanimous agreement"
+            ),
+            "evidence": [],
+            "not_dissent": {
+                "non_selected_members": non_selected_keys,
+                "failed_members": sorted(
+                    key
+                    for key, status in member_statuses.items()
+                    if status == "failed"
+                ),
+                "refused_members": sorted(
+                    key
+                    for key, status in member_statuses.items()
+                    if status == "refused"
+                ),
+            },
+        }
+        if agreement_evidence is not None and agreement_evidence.get(
+            "dissent_entries"
+        ):
+            # WS6-C M6: authored dissent-field evidence (commission §3.3;
+            # M5 disposition §5). Genuine dissent is attributable from the
+            # authored dissent field of each member's decision document.
+            # Dissent never alters the agreement grouping, never infers
+            # dissent from non-selection and never fabricates objections.
+            dissent_evidence["available"] = True
+            dissent_evidence["mechanism"] = "authored_dissent_field"
+            dissent_evidence["evidence"] = list(
+                agreement_evidence["dissent_entries"]
+            )
+
+        # WS6-B R-28 classification (commission §7.2), updated by WS6-C M4
+        # (R-28 Option R): a successful envelope classifies as
+        # ``single_output_materialisation`` when every succeeded member
+        # materialised exactly one document through the single pathway, and
+        # as ``cardinality_validated_materialisation`` when any member
+        # materialised an authored multiple-output document set (each
+        # document validated under its authored cardinality bounds; multiple
+        # mode publishes the document set as a list, so a multiple-mode
+        # member materialising exactly one document still classifies as
+        # cardinality-validated). Malformed multiplicity declarations fail
+        # at per-member plan preparation; there are no unsupported
+        # declarations at this point.
+        multiple_output_members: list[dict[str, Any]] = []
+        for _m_key, _m_entry in members.items():
+            # Alias views carry ``outputs`` as a document list; base entries
+            # carry it as the canonical outputs mapping. Only base entries
+            # are enumerated here (alias views are derivable views).
+            if not isinstance(_m_entry, Mapping):
+                continue
+            _m_outputs = _m_entry.get("outputs")
+            if not isinstance(_m_outputs, Mapping):
+                continue
+            if _m_entry.get("status") != "succeeded":
+                continue
+            _m_structured = _m_outputs.get("structured")
+            _m_content = (
+                _m_structured.get("content")
+                if isinstance(_m_structured, Mapping)
+                else None
+            )
+            if isinstance(_m_content, list):
+                _m_info = alias_info.get(_m_key) or {}
+                _m_item: dict[str, Any] = {
+                    "output_key": _m_key,
+                    "output_count": len(_m_content),
+                }
+                if _m_info.get("authored_alias"):
+                    _m_item["authored_alias"] = _m_info["authored_alias"]
+                if _m_info.get("member_id"):
+                    _m_item["member_id"] = _m_info["member_id"]
+                multiple_output_members.append(_m_item)
+        if multiple_output_members:
+            _classification = "cardinality_validated_materialisation"
+            _note = (
+                "R-28 cardinality-validated materialisation: "
+                f"{len(multiple_output_members)} member(s) materialised "
+                "an authored multiple-output document set under authored "
+                "cardinality bounds; every document was strictly parsed and "
+                "CIET-validated"
+            )
+        else:
+            _classification = "single_output_materialisation"
+            _note = (
+                "single-output materialisation: every succeeded member "
+                "materialised exactly one validated JSON document under "
+                "R-28 cardinality-validated admission"
+            )
+        multiplicity_evidence: dict[str, Any] = {
+            "classification": _classification,
+            "unsupported_member_declarations": [],
+            "multiple_output_members": multiple_output_members,
+            "note": _note,
+        }
+
+        provenance["status"] = "executed"
+        provenance["arbitration"] = dict(arbitration)
+        provenance["selected_persona"] = dict(selected_persona)
+        provenance["multiplicity"] = multiplicity_evidence["classification"]
+        state.stage_locals[WS6A_CLUSTER_PROVENANCE_KEY] = provenance
+
+        # WS6-C M5 collective-result journalling (M4 disposition §5.C): the
+        # accepted collective decision is journalled with member identities,
+        # per-document accepted-output references (digests match the
+        # per-member records written at the persona write points during
+        # member dispatch), governance eligibility evidence and collective
+        # provenance. Journal conflicts propagate to ``execute``'s except
+        # boundary — the mandated fail-explicit contract.
+        self._emr_journal_collective_result(
+            context=context,
+            stage=stage,
+            arbitration=dict(arbitration),
+            selected_participant=selected_participant,
+            selected_output_key=selected_output_key,
+            selected_persona=dict(selected_persona),
+            selected_value=selected_value,
+            selected_value_type=selected_value_type,
+            selected_typed=selected_typed,
+            succeeded=succeeded,
+            member_statuses=dict(member_statuses),
+            alias_info=alias_info,
+            dissent_evidence=dissent_evidence,
+            non_selected_keys=non_selected_keys,
+            multiplicity_evidence=dict(multiplicity_evidence),
+            cluster_name=cluster_name,
+            cluster_version=cluster_version,
+        )
+
+        outputs = {
+            "output": selected_payload.get("output"),
+            "selected_persona": dict(selected_persona),
+            "cluster": {"name": cluster_name, "version": cluster_version},
+            "members": members,
+            "arbitration": dict(arbitration),
+            "selected": {
+                "participant_key": selected_participant,
+                "output_key": selected_output_key,
+                "persona": dict(selected_persona),
+                "value": selected_value,
+                "value_type": selected_value_type,
+                "typed": selected_typed,
+                "non_selected": non_selected_keys,
+            },
+            "dissent": dissent_evidence,
+            "multiplicity": multiplicity_evidence,
+        }
+        # WS6-C M6: additive agreement evidence — only present on the
+        # authored-agreement path; the first_non_empty default never gains
+        # the key (byte-identical compatibility). The agreed value remains
+        # addressable through the existing WS-3 walk, e.g.
+        # ``${stages.<stage>.agreement.agreed_value}``.
+        if agreement_evidence is not None:
+            outputs["agreement"] = agreement_evidence
+        return StageResult(status="success", outputs=outputs, events=merged_events)
 
     def _execute_decision_stage(
         self,
@@ -3852,7 +6818,25 @@ class DefaultStageExecutor:
                     ), category_provenance
                 category_provenance["participant"] = pid
                 category_provenance["selection_status"] = "eligible"
-                value = self._lookup_path(participants[pid], ".".join(segments[4:]))
+                participant_value = participants[pid]
+                participant_path = ".".join(segments[4:])
+                value = self._lookup_path(participant_value, participant_path)
+                if (
+                    value is None
+                    and participant_path
+                    and isinstance(participant_value, Mapping)
+                    and len(participant_value) == 1
+                ):
+                    # WS5-B P3 (disposition §7 Outcome B): a participant's
+                    # recorded result is carried verbatim under its internal
+                    # stage key (e.g. ``stage:<sid>``) at the flush locus, so
+                    # a direct dotted lookup against the wrapper misses.
+                    # Project through a single-entry wrapper's sole payload —
+                    # the SAME existing WS3-B resolver, no second namespace;
+                    # multi-entry wrappers and empty paths stay loud.
+                    sole_value = next(iter(participant_value.values()))
+                    if isinstance(sole_value, Mapping):
+                        value = self._lookup_path(sole_value, participant_path)
                 if value is None:
                     return None, canonical_error(
                         code="binding.reference.unresolved_path",
@@ -4280,6 +7264,17 @@ class DefaultStageExecutor:
         for segment in path.split("."):
             if isinstance(current, Mapping):
                 current = current.get(segment)
+            elif isinstance(current, (list, tuple)) and WS6C_SEQUENCE_INDEX_RE.fullmatch(
+                segment
+            ):
+                # WS6-C M3 (D-8): zero-based sequence indexing for
+                # alias-indexed member-output references. Out-of-range
+                # indexes resolve to None and fail loudly at the existing
+                # WS-3 unresolved-path boundary; strings, bytes and
+                # bytearrays are never indexable; non-numeric segments
+                # against a sequence resolve to None (no silent fallback).
+                _index = int(segment)
+                current = current[_index] if 0 <= _index < len(current) else None
             else:
                 return None
         return current

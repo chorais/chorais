@@ -1,0 +1,74 @@
+// WS5-C PMR fixture — Red-Team Operator structured materialisation and
+// downstream consumption (E2E-M3). Schema mirrors the standard-library
+// red_team_operator io_schema.outputs.fields exactly: argument:string,
+// threat_analysis:string. There are NO structured findings/severity/risk
+// fields in the declared contract; threat_analysis is the declared analysis
+// carrier. Demonstrates string-field downstream consumption through a
+// persona argument marker and typed composition carriage. Canonical
+// conformance execution:
+// tests/unit/test_ws5c_pmr_persona_materialisation.py (TestPmrD8RedTeam).
+persona > cognition RedTeamOperator@1.0.0 {
+  description: "Red-team schema-equivalent conformance persona."
+  reasoning_modality: "adversarial"
+}
+
+persona > config RedTeamOperator@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        argument: "string"
+        threat_analysis: "string"
+      }
+    }
+  }
+}
+
+persona > cognition Defender@1.0.0 {
+  description: "Downstream consumption persona."
+  reasoning_modality: "analytical"
+}
+
+persona > config Defender@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        mitigation: "string"
+      }
+    }
+  }
+}
+
+scena > PmrRedTeam@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Attack : persona {
+    RedTeamOperator(target: "document ingestion")
+    goto Mitigate
+  }
+  stage Mitigate : persona {
+    Defender(analysis: "${stages.Attack.structured.content.threat_analysis}")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    argument: "${stages.Attack.structured.content.argument}"
+    threat_analysis: "${stages.Attack.structured.content.threat_analysis}"
+    downstream_mitigation: "${stages.Mitigate.structured.content.mitigation}"
+  }
+  run {
+    chorus: PatternChorus@1.0.0
+  }
+}
+
+chorus > PatternChorus@1.0.0 {}

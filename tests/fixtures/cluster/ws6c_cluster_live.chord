@@ -1,0 +1,220 @@
+// WS6-C live fixture — M7 governed live conformance (LIVE-C01..C14).
+// Commission AUTHORITY-CHORAIS-MVP-ER-01-WS6C-CERTIFIED-IMPLEMENTATION-AND-
+// MILESTONE-EXECUTION-COMMISSION-01 §14 under the accepted design instruments
+// (final design acceptance AUTHORITY-CHORAIS-MVP-ER-01-WS6C-FINAL-DESIGN-
+// ACCEPTANCE-CANDIDATE-SELECTION-BOUNDARY-AND-IMPLEMENTATION-PROGRESSION-01;
+// M1..M6 Authority checkpoint dispositions). Provider ollama; baseline
+// gemma4:12b; LIVE-G0 safeguards binding.
+//
+// Two governed-agreement cluster stages exercise the full accepted WS6-C
+// surface against an actual authorised model:
+//
+//   stage Deliberate : cluster — unanimous_agreement over three ALIASED
+//     members (Scribe, Assessor, Branches). Branches (Explorer) carries the
+//     R-28 multiple-output contract (io_multiplicity + io_schema
+//     multiplicity "multiple", min 2 max 3); all members are prompted toward
+//     verdict "approve" so unanimity is the expected outcome. M6 contract:
+//     an R-28 member contributes its decision value from its FIRST
+//     materialised document (first-doc-wins).
+//
+//   stage Consume : persona — schema-less Echo consuming the aliased typed
+//     reference ${stages.Deliberate.members.Scribe.outputs.0.statement}
+//     (M3 alias-indexed WS-3 binding) through the accepted downstream
+//     contract.
+//
+//   stage Review : cluster — majority_agreement over three aliased members
+//     (ApproverA, ApproverB, Challenger). Challenger is prompted to dissent
+//     (verdict "reject", dissent true) so the expected outcome is a reached
+//     2-1 strict majority WITH attributable dissent evidence. If the model
+//     does not comply, the runner records the actual outcome honestly: a
+//     tie/insufficient-agreement failure is itself acceptable M7 evidence
+//     for the explicit non-success class, and is never repaired, retried or
+//     fabricated.
+//
+// Governance refusal (LIVE-C11) is evidenced by the runner's SECTION 1
+// all-refused scenario: the narrow-governance persona_context_override
+// refuses every member at the admission gate BEFORE any provider invocation
+// (zero live cost) — the agreement stage must then fail explicitly with
+// runtime.stage.agreement_not_reached, zero eligible participants and ZERO
+// journal writes.
+//
+// Canonical conformance execution:
+// tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/WS6C-M7-LIVE-RUNNER-01.py
+persona > cognition Summariser@1.0.0 {
+  description: "Live structured summarising member."
+  reasoning_modality: "analytical"
+}
+
+persona > config Summariser@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        verdict: "string"
+        statement: "string"
+        confidence: "float"
+      }
+    }
+  }
+}
+
+persona > cognition Critic@1.0.0 {
+  description: "Live structured critiquing member."
+  reasoning_modality: "evaluative"
+}
+
+persona > config Critic@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        verdict: "string"
+        statement: "string"
+        confidence: "float"
+      }
+    }
+  }
+}
+
+persona > cognition Explorer@1.0.0 {
+  description: "Live R-28 multiple-output member (DivergentExplorer contract shape)."
+  reasoning_modality: "analytical"
+}
+
+persona > config Explorer@1.0.0 {
+  io_multiplicity {
+    inputs: "single"
+    outputs: "multiple"
+    constraints {
+      min_outputs: 2
+      max_outputs: 3
+    }
+  }
+
+  io_schema {
+    outputs {
+      type: "persona_output_list"
+      multiplicity: "multiple"
+
+      fields {
+        verdict: "string"
+        argument: "string"
+        branch_id: "string"
+      }
+    }
+  }
+}
+
+persona > cognition Skeptic@1.0.0 {
+  description: "Live dissenting member for majority-agreement evidence."
+  reasoning_modality: "evaluative"
+}
+
+persona > config Skeptic@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        verdict: "string"
+        statement: "string"
+        dissent: "boolean"
+      }
+    }
+  }
+}
+
+persona > cognition Echo@1.0.0 {
+  description: "Downstream consumption persona (schema-less opaque text)."
+  reasoning_modality: "synthesising"
+}
+
+cluster > cognition UnanimousCluster@1.0.0 {
+  description: "Live unanimous-agreement cluster."
+  reasoning_modality: "adjudicative"
+}
+
+cluster > config UnanimousCluster@1.0.0 {
+  consensus_behaviour {
+    agreement {
+      procedure: "unanimous_agreement"
+      decision_field: "verdict"
+      abstain_value: "hold"
+      dissent_field: "dissent"
+    }
+  }
+}
+
+cluster > cognition MajorityCluster@1.0.0 {
+  description: "Live majority-agreement cluster."
+  reasoning_modality: "adjudicative"
+}
+
+cluster > config MajorityCluster@1.0.0 {
+  consensus_behaviour {
+    agreement {
+      procedure: "majority_agreement"
+      decision_field: "verdict"
+      abstain_value: "hold"
+      dissent_field: "dissent"
+    }
+  }
+}
+
+scena > WS6CClusterLive@1.0.0 {
+  providers {
+    ollama: {
+      provider_id: "ollama"
+    }
+  }
+  stage Deliberate : cluster {
+    cluster UnanimousCluster
+    persona Summariser(question: "Assess deterministic live conformance testing for governed collective execution. Give your verdict as exactly \"approve\", a one-sentence statement supporting it, and a confidence number between 0.0 and 1.0.") as Scribe
+    persona Critic(question: "Evaluate deterministic live conformance testing for governed collective execution. Give your verdict as exactly \"approve\", a one-sentence assessment supporting it, and a confidence number between 0.0 and 1.0.") as Assessor
+    persona Explorer(question: "Propose alternative branches for exploring deterministic live conformance testing. Respond with a JSON array of exactly two documents. In each document give verdict exactly \"approve\", a one-sentence argument, and a short branch_id string.") as Branches
+    goto Consume
+  }
+  stage Consume : persona {
+    Echo(question: "${stages.Deliberate.members.Scribe.outputs.0.statement}")
+    goto Review
+  }
+  stage Review : cluster {
+    cluster MajorityCluster
+    persona Summariser(question: "Evaluate whether governed live conformance testing should proceed. Give your verdict as exactly \"approve\", a one-sentence statement, and a confidence number between 0.0 and 1.0.") as ApproverA
+    persona Critic(question: "Assess whether governed live conformance testing should proceed. Give your verdict as exactly \"approve\", a one-sentence assessment, and a confidence number between 0.0 and 1.0.") as ApproverB
+    persona Skeptic(question: "Argue the strongest case against governed live conformance testing. Give your verdict as exactly \"reject\", set dissent to true, and give a one-sentence statement.") as Challenger
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    scribe_statement: "${stages.Deliberate.members.Scribe.outputs.0.statement}"
+    scribe_verdict: "${stages.Deliberate.members.Scribe.outputs.0.verdict}"
+    branches_second_branch_id: "${stages.Deliberate.members.Branches.outputs.1.branch_id}"
+    challenger_statement: "${stages.Review.members.Challenger.outputs.0.statement}"
+    downstream_output: "${stages.Consume.output}"
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}

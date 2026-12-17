@@ -1,0 +1,63 @@
+// WS5-B P4 E2E-B2 (ANY) — authored Level-S parallel persona participants
+// resolved under the ANY coordination strategy. The fixture itself is
+// strategy-authoring evidence; deterministic completion ordering for the
+// winner assertion is produced in the canonical mirror route with an
+// injected deterministic persona executor (stub delays), because the pinned
+// bootstrap mock providers have no delay configuration (P4-D1 route
+// partition). The winner's eligible result is consumable through the
+// accepted WS3-B participant reference form. Commission
+// AUTHORITY-CHORAIS-MVP-ER-01-WS5B-P4-AUTHORED-END-TO-END-CONFORMANCE-01.
+// Canonical conformance execution: tests/unit/test_ws5b_p4_e2e.py.
+persona > cognition Analyst@1.0.0 {
+  description: "Deterministic fast participant persona."
+  reasoning_modality: "analytical"
+}
+
+persona > cognition Reviewer@1.0.0 {
+  description: "Deterministic slow participant persona."
+  reasoning_modality: "evaluative"
+}
+
+scena > WS5BParallelAny@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Ana : persona > parallel {
+    as persona {
+      Analyst(question: "Answer immediately.")
+    }
+    goto Bob
+  }
+  stage Bob : persona > parallel {
+    as persona {
+      Reviewer(question: "Take your time.")
+    }
+    goto J
+  }
+  stage J > aggregate strategy any { goto End }
+  stage End {}
+  outputs {
+    winner_output: "${joins.J.participants.Ana.output}"
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}

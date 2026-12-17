@@ -1,0 +1,66 @@
+// WS5-B P4 E2E-B1 (ALL) — authored Level-S parallel persona participants
+// through the canonical runtime. Two Chord-authored personas (Ana, Bob) are
+// deferred Level-S participants (`> parallel` markers whose persona rows are
+// carried in `as persona { ... }` blocks, so the stage keeps the marker
+// posture instead of lowering to a Level-I block) that flush at the first
+// aggregate locus (J, strategy ALL) through the accepted WS5-A persona
+// dispatch and the existing WS-4 coordinator. Both eligible results are
+// recorded through the existing WS3-B join-result contract and published as
+// declared composition outputs via natural dotted participant references
+// (PP16-F01/F02 authoring form). Commission
+// AUTHORITY-CHORAIS-MVP-ER-01-WS5B-P4-AUTHORED-END-TO-END-CONFORMANCE-01.
+// Canonical conformance execution: tests/unit/test_ws5b_p4_e2e.py.
+persona > cognition Analyst@1.0.0 {
+  description: "Deterministic parallel participant persona."
+  reasoning_modality: "analytical"
+}
+
+persona > cognition Reviewer@1.0.0 {
+  description: "Deterministic parallel reviewer persona."
+  reasoning_modality: "evaluative"
+}
+
+scena > WS5BParallelAll@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Ana : persona > parallel {
+    as persona {
+      Analyst(question: "What is two plus two?")
+    }
+    goto Bob
+  }
+  stage Bob : persona > parallel {
+    as persona {
+      Reviewer(question: "Review the analysis.")
+    }
+    goto J
+  }
+  stage J > aggregate strategy ALL { goto End }
+  stage End {}
+  outputs {
+    ana_output: "${joins.J.participants.Ana.output}"
+    bob_output: "${joins.J.participants.Bob.output}"
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}

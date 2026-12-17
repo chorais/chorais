@@ -42,7 +42,7 @@ from chorais.scena.validation.api import validate_scena
 from chord.ir.builder import IRBuilder
 from chord.ir.effective_builder import EffectiveIRBuilder
 from chord.ir.types import ScalarIR, ScenaIR, RunChorusIR
-from chord.bootstrap.assembly_lowering import lower_assembly_stages
+from chord.bootstrap.assembly_lowering import lower_assembly_stages, lower_cluster_stages
 from chord.bootstrap.scena_output_lowering import lower_scena_outputs
 from chord.lowering.scena_provenance import build_canonical_provenance
 from chord.parser.ast import parse_chord_text
@@ -274,7 +274,15 @@ def canonical_scena_from_file_ir(
     # for anything lowering does not apply to.
     canonical = lower_assembly_stages(canonical, file_ir, scena_ir, filename=filename)
 
-    # ── Scena-level declared-output lowering (WS3-D D5, Option B) ─────────
+    # ── Cluster-stage lowering (WS6-A) ───────────────────────────────────
+    # Conservative trigger: only canonical stages typed ``cluster`` are
+    # attested and annotated; scenas without authored cluster stages are
+    # returned unchanged. Loud at the L1→L2 boundary for malformed cluster
+    # authoring (wrong row count, absent carriage, memberless clusters);
+    # evidence is carried in metadata only (canonical hash preserved).
+    canonical = lower_cluster_stages(canonical, file_ir, scena_ir, filename=filename)
+
+    # ── Scena-level declared-output lowering (WS3-D D5, Option B) ────────
     # Strictly additive: no outputs declared → unchanged (golden byte-identity
     # preserved). Declared outputs lower into a synthesized terminal stage
     # consuming the existing canonical output_bindings pathway.

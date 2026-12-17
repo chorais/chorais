@@ -1,7 +1,7 @@
 /**
  * Chord ANTLR Grammar
  * Generated from spec/chord.ebnf
- * spec_sha256: dfbcfd7358b8f08cb6a79ff49e27e6bca380dde3893c458e9706bfa833bd006f
+ * spec_sha256: 233d42202826f890f1d3cb1c536991bf16728613fc91bc642df202c0d43e42a3
  */
 
 grammar Chord;
@@ -540,7 +540,7 @@ scenaWithBody
     ;
 
 scenaInvocationStmt
-    : (scenaTypeAnchor)? IDENTIFIER scenaInvocationArgs?
+    : (scenaTypeAnchor)? IDENTIFIER scenaInvocationArgs? (AS IDENTIFIER)?
     ;
 
 scenaInvocationArgs

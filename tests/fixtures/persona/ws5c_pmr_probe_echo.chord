@@ -1,0 +1,89 @@
+// WS5-C PMR fixture — System Probe echo of a materialised persona field
+// (E2E-M6, PMR-10). A structured persona stage materialises its typed
+// content; a tool stage passes the string field
+// ${stages.Research.structured.content.argument} into the existing probe
+// delayed_echo operation, which returns the identifier verbatim. The echoed
+// output_text must equal the original materialised field value exactly —
+// typed-value preservation across the downstream probe boundary.
+//
+// Instrument restriction (commission §6): delayed_echo is a verbatim echo
+// for string-typed fields only; non-string persona fields cannot cross the
+// probe argv boundary and fail loudly (recorded limitation, no new probe
+// operation authorised). Executed in an isolated child process with the
+// real chorais-probe wheel: tests/unit/test_ws5c_pmr_persona_materialisation.py
+// (TestPmrD5ProbeEcho).
+//
+// Capability-profile note (PMR-D5 finding): the providers block is required
+// for persona dispatch (without it the stage fails runtime.policy.
+// provider_missing) and for plan validation of the tool's provider_id.
+// Registry KEYS cannot carry '@', so 'probe@0.1.0' cannot be a declared
+// key; the child harness widens the bootstrap capability profile with the
+// plugin identity through the accepted persona_context_override seam,
+// simulating the deployment-form governance-derived profile. No runtime
+// surface is modified.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition Researcher@1.0.0 {
+  profile: "chorais@1.0"
+  description: "Researcher schema-equivalent echo source persona."
+  reasoning_modality: "empirical"
+}
+
+persona > config Researcher@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        argument: "string"
+        confidence: "float"
+        dissent: "list"
+        evidence_used: "list"
+      }
+    }
+  }
+}
+
+assembly Main@1.0 {
+  profile: "chorais@1.0"
+}
+
+chorus > PmrEchoSuite@1.0.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > PmrProbeEcho@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+    probe: {
+      provider_id: "probe@0.1.0"
+      model: "probe"
+    }
+  }
+  stage Research : persona {
+    Researcher(topic: "echo conformance")
+    goto Echo
+  }
+  stage Echo : tool {
+    tool delayed_echo(identifier: "${stages.Research.structured.content.argument}", delay: 0.1, provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage End {}
+  entry_stage: Research
+  outputs {
+    argument: "${stages.Research.structured.content.argument}"
+    echoed: "${stages.Echo.delayed_echo.output_text}"
+  }
+  run {
+    chorus: PmrEchoSuite@1.0.0
+  }
+}

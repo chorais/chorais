@@ -1,0 +1,74 @@
+// WS6-B fixture — honest dissent-absence representation with a dissent-
+// BEARING member contribution (COL-B06; B-G07/B-G08/B-CS04).
+// Commission AUTHORITY-CHORAIS-MVP-ER-01-WS6B-COLLECTIVE-RESULTS-AND-DECISION-
+// SEMANTICS-01 (§5) and certified-surface disposition §6.2.
+//
+// The structured member's authored io_schema declares a ``dissent`` list field
+// and the canonical mock route feeds a contribution CARRYING a dissent list.
+// The member's CIET-validated structured content preserves the authored
+// dissent data (member-level contribution preservation), while the collective
+// envelope records dissent as NOT available (available=false, mechanism=null,
+// evidence=[]): the canonical cluster pathway has NO wired dissent-generation
+// mechanism (O-R10), dissent is never fabricated, and the absence of dissent
+// evidence is never represented as unanimous agreement. Canonical conformance
+// execution: tests/unit/test_ws6b_collective_results.py.
+persona > cognition DissentProbe@1.0.0 {
+  description: "Dissent-bearing structured member persona."
+  reasoning_modality: "evaluative"
+}
+
+persona > config DissentProbe@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        verdict: "string"
+        dissent: "list"
+      }
+    }
+  }
+}
+
+cluster > cognition DissentCluster@1.0.0 {
+  description: "Single-member dissent-field cluster."
+  reasoning_modality: "adjudicative"
+}
+
+cluster > config DissentCluster@1.0.0 {
+}
+
+scena > WS6BClusterDissentField@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Deliberate : cluster {
+    cluster DissentCluster
+    persona DissentProbe(question: "Assess with any objections you hold.")
+    goto End
+  }
+  stage End {
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}

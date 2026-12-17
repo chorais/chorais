@@ -1,0 +1,76 @@
+// WS5-B P4 E2E-B6 / PP16-F09 — end-to-end field-level participant-result
+// consumption through natural dotted join references. The authored persona
+// participant Ana executes under join J (strategy ALL); a downstream
+// authored persona stage consumes the selected participant's output field
+// through the accepted reference form
+// `${joins.J.participants.Ana.output}` inside its persona arguments
+// (resolved through the accepted WS-3 marker contract and the P3
+// participant-category projection of the existing WS3-B resolver — no
+// internal `stage:` identity key, no second resolver, no new namespace).
+// The downstream result and the participant field are published through the
+// canonical declared-outputs contract. Commission
+// AUTHORITY-CHORAIS-MVP-ER-01-WS5B-P4-AUTHORED-END-TO-END-CONFORMANCE-01.
+// Canonical conformance execution: tests/unit/test_ws5b_p4_e2e.py.
+persona > cognition Analyst@1.0.0 {
+  description: "Deterministic selected participant persona."
+  reasoning_modality: "analytical"
+}
+
+persona > cognition Reviewer@1.0.0 {
+  description: "Deterministic second participant persona."
+  reasoning_modality: "evaluative"
+}
+
+persona > cognition Synthesist@1.0.0 {
+  description: "Deterministic downstream consumer persona."
+  reasoning_modality: "synthesising"
+}
+
+scena > WS5BParallelFieldConsumption@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Ana : persona > parallel {
+    as persona {
+      Analyst(question: "Produce the analysis.")
+    }
+    goto Bob
+  }
+  stage Bob : persona > parallel {
+    as persona {
+      Reviewer(question: "Review in parallel.")
+    }
+    goto J
+  }
+  stage J > aggregate strategy ALL { goto Consume }
+  stage Consume : persona {
+    Synthesist(question: "${joins.J.participants.Ana.output}")
+    goto End
+  }
+  stage End {}
+  outputs {
+    downstream: "${stages.Consume.output}"
+    participant_field: "${joins.J.participants.Ana.output}"
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}

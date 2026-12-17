@@ -3037,3 +3037,73 @@ Per the §46(b) precedent ("Record preservation baseline SHAs"), the Chorais pre
 - **Staged:** 116 paths, all attributed to accepted scope (Disposition-01 receipt, Preservation Act execution, §63/§66 aggregates, §67 record). **Excluded and disclosed (none staged):** `.fugue/work/tranche-candidates/**`, `.playwright-mcp/`, `audit/`, root screenshot PNGs, stray `website/.nojekyll`.
 - **WSG-PRES-D1:** completed in this addendum commit with Chorais rows finalised; **PRES-G1..G10 all PASS**; PRES-G10 records **WSG-CLOSE-P1 DISCHARGED**.
 - **Posture:** three-repository preservation **COMPLETE** (Lattice `d50c2f8`, Chorais `48e16ba0`, Website `583d458`; all tagged, pushed, remote-verified; Website publication deployed and live-verified). **WS-G remains OPEN** pending the Authority's separate final closure act; this act does not close WS-G, ECOS-F:17, or commence WS-S or WS-I.
+
+## §68 — Cross-programme instrument receipt: ECOS-F:15-bound WS-D preservation acceptance and WS-E opening commission — STOP AND RETURN
+
+Cross-programme additive entry under the D-ACT precedent. The ECOS Authority (figurativelycthulhu) issued two instruments bound to the **closed** programme ECOS-F:15 Understanding Realisation, received and processed under F:17's active-tranche discipline. No ECOS-F:15 record was reopened, rewritten, or modified; no ECOS-F:17 workstream state changed.
+
+### Instruments received and filed verbatim
+
+1. `AUTHORITY-ECOS-F-15-WS-D-PRESERVATION-ACCEPTANCE-01` — WS-D Preservation Acceptance and Successor Handoff.
+2. `AUTHORITY-ECOS-F-15-WS-E-OPENING-AND-BEHAVIOUR-REALISATION-READINESS-01` — WS-E Historical Scope, Behaviour Architecture, Dependency Reconciliation and Implementation Readiness (read-only opening; deliverables WSE-D1..D14; gates WSE-G01..G18).
+
+Both filed verbatim with additive filing-note footers at:
+
+- `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-WS-D-PRESERVATION-ACCEPTANCE-01.md`
+- `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-WS-E-OPENING-AND-BEHAVIOUR-REALISATION-READINESS-01.md`
+
+### Verified material conflict — §15 stop condition triggered
+
+Pre-execution verification of the WS-E commission against the authoritative record established that the instruments' framing ("Predecessor: WS-D… WS-E next implementation workstream, NOT OPENED BY THIS ACT") contradicts six months of recorded programme history:
+
+- **WS-D preservation was already executed and accepted 2026-12-06**: `tranche-map.md` line 11067 (`:15-ws-d-preservation`; Lattice commit `47facab`, 234 files / 30,210 insertions); commits `47facab` (lattice) and `b0ebbbde` (chorais) exist in both repository histories.
+- **WS-E is already COMPLETE · ACCEPTED · CLOSED · PRESERVED within ECOS-F:15**: `AUTHORITY-ECOS-F-15-WS-E-CLOSURE-AND-PRESERVATION-01.md` (APPROVED) of record at `ECOS-F/`; `tranche-map.md` lines 11333–11340 (§184) record all domains Realised, the eight behavioural workstreams preserved, evolution-layer commits across both repos (lattice `eceb301`, chorais `611318a8`), and adoption of **WS-E-9 NOT JUSTIFIED** ("any future behaviour capability requires new programme-level justification"); WS-E-1..8 commission/review/disposition chain filed of record (§§5–7 adoptions at line 11458).
+- **ECOS-F:15 is CLOSED**: `tranche-map.md` line 11878 (§248 Tranche-15 LRV COMPLETE · ACCEPTED · CLOSED) and line 11880 (§249 reconciliation; chorais closure commit `9ada5629`). F:16 is CLOSED (`prior-tranche.md`). F:17 is the sole OPEN · ACTIVE tranche.
+- **LRV R-6 routing**: "WS-E-* re-execution → WS-S" (`tranche-map.md` line 11686).
+- F:17's A2 opening of record states **WS-S ACTIVE** (not "DEFERRED" as the instrument supposes); WS-S is not yet commenced, but its activation status of record contradicts the instrument's successor framing.
+- Zero hits in both repositories for either new instrument name — no reopening or supersession of the closed WS-E record exists of record.
+
+This triggers the WS-E commission's own **§15 first stop condition: "Historical Authority instruments conflict materially."** Executing §16's directive to "Record WS-E as OPEN FOR ASSESSMENT AND PLANNING ONLY" would constitute retrospective rewriting of an accepted closure, which is prohibited.
+
+### Stop-and-return record
+
+Filed at `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/ECOS-F-15-WS-E-OPENING-EXECUTION-STOP-AND-RETURN-01.md` — full evidence with exact locators, conflict matrix C-1..C-8, and three smallest-corrective options returned to the Authority:
+
+- **Option A — WITHDRAW** both instruments (status quo: WS-E remains CLOSED · PRESERVED).
+- **Option B — REFRAME** as a successor-scoped instrument consistent with WS-E-9 and LRV R-6 (e.g. WS-S-scoped or F:17 programme-level commission for a new behaviour capability).
+- **Option C — REOPEN WITH SUPERSESSION AUTHORITY**: an explicit instrument naming its relationship to the closed WS-E record, owning programme, and the WS-E-9 programme-level justification.
+
+WSE-D1..D14 were **NOT produced**. WS-D acceptance §1–§3 content is consistent with the preserved WS-D record and is acknowledged of record via the stop document; WS-D §4/§5 successor clauses and the WS-E status recording were **not executed**. R-3 `compareValues()` and QF-OB-1 remain **MONITOR** (preserved, not promoted). WS-G remains OPEN pending final closure; WS-S remains uncommenced.
+
+### Posture
+
+**NO ECOS-F:17 STATE CHANGE.** No commits in either repository (chorais HEAD `6217047b…`, lattice HEAD `d50c2f8`); no remote push in either repository; no `.fugue/work/` population; no new record classes; all records additive and attributable. ECOS-F:15 records untouched. **Return to Authority: selection among Options A / B / C.**
+
+## §69 — Authority Option A WITHDRAWAL EXECUTED: conflicting ECOS-F:15 instruments withdrawn; ECOS-F:17 remains OPEN AND ACTIVE; Chorais MVP is the immediate implementation priority
+
+The Authority determined **Option A — WITHDRAW**, with an explicit cross-programme sequencing disposition, and accepted the §68 stop-and-return. Instrument filed VERBATIM at:
+
+- `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-WS-E-WITHDRAWAL-AND-MVP-PRIORITY-DETERMINATION-01.md` (with additive Executor filing note recording §11 execution)
+
+### Determinations of record (disposition §12)
+
+- **D-1** the WS-E stop-and-return (`ECOS-F-15-WS-E-OPENING-EXECUTION-STOP-AND-RETURN-01.md`) is ACCEPTED.
+- **D-2** both conflicting ECOS-F:15 instruments WITHDRAWN AS TO OPERATIVE EFFECT (originals remain in history, text unchanged, additive withdrawal annotations appended to both files).
+- **D-3** historical WS-D and WS-E acceptance remain VALID AND PROTECTED (WS-D commits lattice `47facab` / chorais `b0ebbbde`; WS-E-9 programmatic-justification requirement stands).
+- **D-4** ECOS-F:15 and ECOS-F:16 remain CLOSED; no retrospective amendment authorised.
+- **D-5** ECOS-F:17 remains **OPEN AND ACTIVE — PAUSED, NOT DORMANT**: implicitly paused because it is not the current tranche of activity (MVP is). Sequencing decision, NOT a lifecycle transition (§5). No existing F:17 commission cancelled, discharged or modified.
+- **D-6** WS-S and WS-G retain their existing authoritative states (WS-S ACTIVE, uncommenced; WS-G OPEN pending final closure).
+- **D-7** Chorais MVP Execution Realisation (CHORAIS-MVP-ER-01) is the **IMMEDIATE IMPLEMENTATION PRIORITY** — continue already commissioned MVP work through remaining authorised workstreams and final acceptance.
+- **D-8/D-9** existing MVP commissioning and governance restrictions binding; further ECOS-F implementation decisions DEFERRED until MVP closure without lifecycle change.
+- **D-10** ECOS-G opening AUTHORITY-RESERVED (post-MVP review per §7; no outcome predetermined).
+- **D-11** R-3 `compareValues()` and QF-OB-1 remain MONITOR.
+- **D-12** no programme, tranche or workstream opened, closed, suspended, made dormant or transferred.
+- **D-13** no implementation, publication or remote-push authority granted.
+
+### Recording executed (disposition §11)
+
+Withdrawal annotations appended additively to both withdrawn instrument files; withdrawal status recorded as refresh-457 log entry in `.fugue/programmes/INDEX.md` (no row change — D-12); additive sequencing notes in `.fugue/state/ecos/active-tranche.md` (F:17 working state) and `.fugue/state/CHORAIS-MVP-ER/active-tranche.md` (MVP working state) plus the MVP session log. Stop-and-return preserved unchanged. ECOS-F:15/16 records untouched.
+
+### Posture
+
+**ECOS-F:17: OPEN · ACTIVE-TRANCHE — implicitly paused (MVP is the current tranche of activity); no lifecycle change; no WS-G or WS-S commission change; WS-G closure act and WS-S commencement remain pending with the ECOS Authority post-MVP.** MVP-side continuation of record: CHORAIS-MVP-ER-01 ACTIVE — EMR-II-A implemented and awaiting the Authority's EMR-II acceptance determination and the separately-issued two-entry XM8 re-freeze (`AUTHORITY-CHORAIS-MVP-ER-01-EMR-II-A-XM8-REFREEZE-01`); remaining MVP workstreams under their established R-17-4 serial commissioning. No commits (chorais HEAD `6217047b…`, lattice HEAD `d50c2f8`); NO remote push; no `.fugue/work/` population; all records additive and attributable.

@@ -1,0 +1,460 @@
+
+========================================================================
+WS6B-LIVE-RUNNER-01 — governed live Ollama collective-result conformance execution
+========================================================================
+authority: figurativelycthulhu; executor: Zed; programme: CHORAIS-MVP-ER-01; phase: WS6-B
+governing instruments: AUTHORITY-CHORAIS-MVP-ER-01-WS6B-COLLECTIVE-RESULTS-AND-DECISION-SEMANTICS-01 (§8/§9/§12) and AUTHORITY-CHORAIS-MVP-ER-01-WS6B-CERTIFIED-SURFACE-PAUSE-AND-IMPLEMENTATION-DIRECTION-01 (§4.1/§4.2/§8/§9/§10)
+evidence target: WS6B-IMPLEMENTATION-EVIDENCE-01.md deliverable WS6B-I-D8 (LIVE-B01..B08 execution evidence); all output tee'd to WS6B-LIVE-RUNNER-OUTPUT-01.txt (redacted)
+consensus boundary: first_non_empty remains the accepted deterministic arbitration baseline; NO consensus-engine wiring, no voting, no blocking veto (O-R10 / pause #5 binding)
+
+========================================================================
+SECTION 1 — LIVE-B07 GOVERNANCE REFUSAL (accepted all-refused route; zero live cost)
+========================================================================
+endpoint configuration source: CHORAIS_OLLAMA_ENDPOINT (canonical runtime setting; §8.2 precedence)
+fixture filename: ws6b_cluster_live.chord
+--- fixture ws6b_cluster_live.chord (authored Chord source, verbatim) ---
+// WS6-B live fixture — LIVE-B01..B08 governed live collective execution.
+// Commission AUTHORITY-CHORAIS-MVP-ER-01-WS6B-COLLECTIVE-RESULTS-AND-DECISION-
+// SEMANTICS-01 §9 and certified-surface disposition
+// AUTHORITY-CHORAIS-MVP-ER-01-WS6B-CERTIFIED-SURFACE-PAUSE-AND-IMPLEMENTATION-
+// DIRECTION-01 §8–§9 (LIVE-G0; provider ollama; baseline gemma4:12b).
+//
+// Three authored cluster members share one typed io_schema shape so a single
+// deterministic mock document can pre-validate the full plumbing (arbitration,
+// dissent honesty, downstream consumption, declared outputs) before any live
+// invocation. Governance refusal (LIVE-B07) is evidenced by the runner's
+// SECTION 1 all-refused scenario: the narrow-governance override refuses all
+// three members at the admission gate BEFORE any provider invocation (zero
+// live cost) — per-member targeted refusal is unreachable because the
+// persona_context_override fires once with the scena-root persona_id.
+// Echo is schema-less (opaque text) and consumes the selected member's typed
+// statement through the accepted WS-3 reference contract — LIVE-B06.
+//
+// Canonical conformance execution:
+// tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/WS6B-LIVE-RUNNER-01.py
+persona > cognition Summariser@1.0.0 {
+  description: "Live structured summarising member."
+  reasoning_modality: "analytical"
+}
+
+persona > config Summariser@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        statement: "string"
+        confidence: "float"
+      }
+    }
+  }
+}
+
+persona > cognition Critic@1.0.0 {
+  description: "Live structured critiquing member."
+  reasoning_modality: "evaluative"
+}
+
+persona > config Critic@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        statement: "string"
+        confidence: "float"
+      }
+    }
+  }
+}
+
+persona > cognition RefusedWitness@1.0.0 {
+  description: "Member refused at the admission gate (governance integrity witness)."
+  reasoning_modality: "analytical"
+}
+
+persona > config RefusedWitness@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        statement: "string"
+        confidence: "float"
+      }
+    }
+  }
+}
+
+persona > cognition Echo@1.0.0 {
+  description: "Downstream consumption persona (schema-less opaque text)."
+  reasoning_modality: "synthesising"
+}
+
+cluster > cognition LiveDeliberationCluster@1.0.0 {
+  description: "Live governed collective deliberation cluster."
+  reasoning_modality: "adjudicative"
+}
+
+cluster > config LiveDeliberationCluster@1.0.0 {
+}
+
+scena > WS6BClusterLive@1.0.0 {
+  providers {
+    ollama: {
+      provider_id: "ollama"
+    }
+  }
+  stage Deliberate : cluster {
+    cluster LiveDeliberationCluster
+    persona Summariser(question: "State one benefit of deterministic conformance testing in one short sentence, then give your confidence as a number from 0.0 to 1.0.")
+    persona Critic(question: "Give a one-sentence assessment of deterministic conformance testing, then give your confidence as a number from 0.0 to 1.0.")
+    persona RefusedWitness(question: "Provide a one-sentence note about deterministic conformance testing.")
+    goto Consume
+  }
+  stage Consume : persona {
+    Echo(question: "${stages.Deliberate.selected.value.statement}")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    selected_statement: "${stages.Deliberate.selected.value.statement}"
+    selected_confidence: "${stages.Deliberate.selected.value.confidence}"
+    selected_typed: "${stages.Deliberate.selected.typed}"
+    dissent_available: "${stages.Deliberate.dissent.available}"
+    arbitration_strategy: "${stages.Deliberate.arbitration.strategy}"
+    non_selected: "${stages.Deliberate.selected.non_selected}"
+    critic_participant_key: "${stages.Deliberate.members.Critic.participant_key}"
+    downstream_output: "${stages.Consume.output}"
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}
+--- end fixture ---
+refusal route: governance-narrowing override (tests.unit.test_ws5b_p4_e2e._narrow_allowlist) refuses ALL THREE cluster members at the admission gate — WS5-B E2E-B4 / WS6-A CLU-A04 / WS6-B COL-B04 precedent. Per-member targeted refusal was probed this session and is NOT reachable through the accepted seam (the override fires once with the scena-root persona_id); the all-refused route is the accepted refusal-evidence pathway.
+result.status: error
+result.termination_reason: unhandled_error
+error codes: ["runtime.stage.cluster_arbitration_empty"]
+accumulated output keys: ["__last_error__", "__ws3b_join_results__"]
+collective envelope: {"arbitration": {"classification": "deterministic_minimal_arbitration", "failed_members": [], "members_considered": [], "refused_members": ["Critic", "RefusedWitness", "Summariser"], "selected_output_key": null, "selected_participant": null, "strategy": "first_non_empty"}, "cluster": {"name": "LiveDeliberationCluster", "version": "1.0.0"}, "member_statuses": {"Critic": "refused", "RefusedWitness": "refused", "Summariser": "refused"}, "source": "authored_chord_cluster", "status": "arbitration_empty"}
+member statuses (provenance member_statuses): {"Critic": "refused", "RefusedWitness": "refused", "Summariser": "refused"}
+arbitration.refused_members: ["Critic", "RefusedWitness", "Summariser"]
+arbitration.selected_participant: None
+arbitration.members_considered: []
+per-member refusal attribution events (runtime.stage.persona_execution_failed): ["persona:Critic#1", "persona:RefusedWitness#2", "persona:Summariser#0"]
+dissent record present in failure record: no — nothing fabricated (refusal is NOT dissent)
+checks:
+  [PASS] WS6B-A.status — result.status == error
+  [PASS] WS6B-A.code — canonical error code is runtime.stage.cluster_arbitration_empty (all-empty arbitration over a fully-refused membership)
+  [PASS] WS6B-A.all-refused — all three members classified refused (governance refusal attributable per member; none fabricated)
+  [PASS] WS6B-A.no-selection — no selection: selected_participant is None and members_considered is empty
+  [PASS] WS6B-A.refused-not-selected — refused_members carries exactly the three refused members — refused contributions are never eligible for selection
+  [PASS] WS6B-A.no-downstream — no downstream stage executed and no declared output published (a refused collective never yields a successful result)
+  [PASS] WS6B-A.zero-wire — zero transport invocations (admission precedes provider execution — LIVE-B07 zero-cost evidence)
+  [PASS] WS6B-A.dissent-honest — dissent absence recorded honestly: NO dissent record exists in the failure record (nothing fabricated, no unanimity claim); refusal is attributed per member at the persona admission site and is classified as NOT dissent (B-G07/B-G08/B-CS04; battery COL-B04 precedent)
+  [PASS] WS6B-A.no-mock-fallback — live registry contains exactly the ollama backend
+  [PASS] LIVE-B07 — governance refusal prevents any prohibited provider invocation and any successful collective result; refusal is attributable per member and distinct from dissent and failure
+verdict: PASS
+
+========================================================================
+SECTION 2 — LIVE-G0 MANDATORY PRE-INVOCATION GATE (§8.3)
+========================================================================
+reachable via /api/tags (no-model probe): True
+available models (names only): ["ALIENTELLIGENCE/roleplaymaster:latest", "Llama3.2-vision:latest", "cogito:8b", "devstral:24b", "dolphin-mistral:latest", "gemma3:1b", "gemma3:4b", "gemma4:12b", "gemma4:26b", "gemma4:latest", "gpt-oss:latest", "llama3.1:8b", "llama3.2:latest", "llama3:latest", "magistral:latest", "nchapman/mn-12b-inferor-v0.0:12b", "phi4-reasoning:latest", "qwen2.5-coder:14b", "qwen2.5-coder:32b", "qwen2.5vl:7b", "qwen3-coder:30b", "qwen3:14b", "starcoder2:7b"]
+repository HEAD: 6217047b1753cb224bf1e887cace9e41903f4dbe
+working-tree summary (porcelain status counts): {"??": 136, "D": 13, "M": 26}
+  [OK] chorais/runtime/stage_executor.py: 905321e178ba7891c64b5bf5b7057507df9987f9f6059f0921f2264efea4d844
+  [OK] chorais/runtime/runtime_loop.py: 703f13071175cdfb1918630c37094c1d59a720aaad57200d3f728b08dd03d8ae
+  [OK] chord/ir/effective_builder.py: 30c55efed51c56656092f14058e3c4f7d4e8b316e2eb5fe9334ae535a6f48209
+  [OK] chord/bootstrap/chord_to_scena.py: 76ec5e1bfe3821541b689cab196fba94b1743aa71c2d2014417ecf9ce4373e23
+  [OK] chord/bootstrap/assembly_lowering.py: 26187b5d7e313e80669b9a0f8d6325280a6285915c36da83c27d5594e217169d
+  [OK] chorais/runtime/persona_executor.py: ad752a54302e23c30cfe50288b17a76637cd84051501b6fedffdbf1e0f1b1277
+  [OK] chorais/providers/ollama_llm.py: 2b0b0e3f6ddfeb75de8fc0444dd04aa24e49988f6a61233a987dc1151d8921a5
+  [OK] chorais/providers/ollama_runtime_transport.py: e371319ea9a0327ac374c9060781221d057393120e4db4a859c61e7a67d1ad0f
+  [OK] tests/fixtures/mvp/lockdown_manifest.json: d7cfbe583140752753f630cf557bbf66c3cb32352ce1fefe7533a2fc2ac04c33
+checks:
+  [PASS] G0-01 — governing instruments recorded verbatim in programme history: WS6B-COLLECTIVE-RESULTS-AND-DECISION-SEMANTICS-01.md (§8 LIVE-G0, §9 LIVE-B01..B08) and WS6B-CERTIFIED-SURFACE-PAUSE-AND-IMPLEMENTATION-DIRECTION-01.md (§4 pauses, §8 live environment, §9 LIVE-B01..B08) present under .fugue/history/CHORAIS-MVP-ER/programme-history/; this runner cites both (module docstring)
+  [PASS] G0-02 — endpoint configured via CHORAIS_OLLAMA_ENDPOINT (canonical runtime setting; §8.2 precedence); both variables set and verified equal (§8.2 consistency); base endpoint derived (the production transport appends /api/generate itself); value redacted in all output (§8.2 / D-1 restriction: no endpoint value or credential embedded in evidence)
+  [PASS] G0-03 — endpoint reachable via non-model /api/tags probe (timeout 5s)
+  [PASS] G0-04 — authorised baseline model gemma4:12b present in the endpoint model set
+  [PASS] G0-04b — §8.1 supplementary authorised models present in the endpoint model set: ["qwen2.5-coder:14b", "llama3.1:8b"]; supplementary models are presence-checked ONLY — this runner invokes the mandatory baseline exclusively
+  [PASS] G0-05 — model-fallback guard active: the recording executor substitutes the authorised baseline gemma4:12b only on the canonical literal "default" (§8.1: no new model; §8.2: no silent endpoint substitution); every wire payload model and every Ollama model echo is asserted in SECTION 4
+  [PASS] G0-06 — backend registered via conformance-checked register_backend (identity_version="1.0"); X.9 admission gate evidenced by the SECTION 1 all-refused scenario: all three cluster members refused at admission, zero wire invocations (governance admission before member execution)
+  [PASS] G0-07 — no credential material required or read: the runner reads only CHORAIS_OLLAMA_ENDPOINT / OLLAMA_ENDPOINT / CHORAIS_WS6B_LIVE_TIMEOUT; no token, key or secret is embedded, printed or stored (§8.3)
+  [PASS] G0-08 — test inputs are fixed benign strings (deterministic-testing summary/critique questions over one authored fixture); synthetic, non-sensitive test inputs only (§8.3)
+  [PASS] G0-09 — redaction filter active and demonstrated: endpoint-derived tokens are replaced with <REDACTED-ENDPOINT> in every printed line AND in the tee'd evidence log WS6B-LIVE-RUNNER-OUTPUT-01.txt (§8.3 evidence redaction)
+  [PASS] G0-10 — timeouts defined: live scenarios carry a 600.0s transport budget (CHORAIS_WS6B_LIVE_TIMEOUT, default 600); no unbounded call (§8.3 timeout and resource limits)
+  [PASS] G0-11 — bounded request population recorded: authorised-endpoint live invocations bounded in [3, 4] — exactly 3 member provider calls always (Summariser, Critic, RefusedWitness: one call per dispatched member) + 1 Echo call iff first_non_empty selects a non-empty contribution and the Consume stage runs; minimum 3 covers the all-members-fail / all-empty explicit-failure case; the executed count is re-asserted in SECTION 4 (G0-11.executed-count); SECTION 1 refusal scenario: 0 live calls
+  [PASS] G0-12 — single invocation per scenario; the runner contains no retry loop (AST-verified: no for/while encloses a mirror invocation); no automatic retry, no response repair (§8.3); failure behaviour is explicit (record + re-raise; no fabricated output)
+  [PASS] G0-13 — no silent mock fallback: every live registry contains exactly the ollama backend (SECTION 1 evidenced; SECTION 3 registry constructed identically); strict parsing and CIET validation with no repair (§8.3)
+  [PASS] G0-14 — repository/working-tree baseline attributed: HEAD 6217047b1753… verified; S1 surface chorais/runtime/stage_executor.py digest 905321e178ba… verified (interim drift rows 1/3/5, ledger WS6B-XM8-INTERIM-DRIFT-LEDGER-01.md); S2 surface chorais/runtime/runtime_loop.py verified UNCHANGED (no edit required); rename surfaces chord/ir/effective_builder.py (30c55efed51c…, rows 2/4) and chord/bootstrap/chord_to_scena.py (76ec5e1bfe38…, unchanged) verified; new-pin candidate chord/bootstrap/assembly_lowering.py verified byte-identical (26187b5d7e31…, §12.3); executor/adapter/transport digests verified; XM8 manifest UNTOUCHED (d7cfbe583140…, membership 398)
+  [PASS] G0-15 — no standing pause prohibits: pause #1 carries the narrow WS6-B exception for collective-result enrichment over the accepted WS6-A canonical cluster pathway (disposition §4.1 — typed collective-result construction, member-contribution preservation, deterministic decision attribution, honest dissent-absence representation, explicit multiplicity limitation, generic WS-3 downstream consumption); pause #2 permits continuing use of the accepted WS6-A pathway solely within WS6-B's authorised scope (§4.2); pause #5 and O-R10 remain binding — the consensus engine stays unwired and WS-4 QUORUM remains a join-completion rule; no general cluster unfencing, no new activation mechanism
+gate verdict: PASS
+
+========================================================================
+SECTION 3 — LIVE-B01..B06/B08 CANONICAL CLUSTER EXECUTION (single governed live batch; no retry)
+========================================================================
+endpoint configuration source: CHORAIS_OLLAMA_ENDPOINT (canonical runtime setting; §8.2 precedence)
+fixture filename: ws6b_cluster_live.chord
+--- fixture ws6b_cluster_live.chord (authored Chord source, verbatim) ---
+// WS6-B live fixture — LIVE-B01..B08 governed live collective execution.
+// Commission AUTHORITY-CHORAIS-MVP-ER-01-WS6B-COLLECTIVE-RESULTS-AND-DECISION-
+// SEMANTICS-01 §9 and certified-surface disposition
+// AUTHORITY-CHORAIS-MVP-ER-01-WS6B-CERTIFIED-SURFACE-PAUSE-AND-IMPLEMENTATION-
+// DIRECTION-01 §8–§9 (LIVE-G0; provider ollama; baseline gemma4:12b).
+//
+// Three authored cluster members share one typed io_schema shape so a single
+// deterministic mock document can pre-validate the full plumbing (arbitration,
+// dissent honesty, downstream consumption, declared outputs) before any live
+// invocation. Governance refusal (LIVE-B07) is evidenced by the runner's
+// SECTION 1 all-refused scenario: the narrow-governance override refuses all
+// three members at the admission gate BEFORE any provider invocation (zero
+// live cost) — per-member targeted refusal is unreachable because the
+// persona_context_override fires once with the scena-root persona_id.
+// Echo is schema-less (opaque text) and consumes the selected member's typed
+// statement through the accepted WS-3 reference contract — LIVE-B06.
+//
+// Canonical conformance execution:
+// tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/WS6B-LIVE-RUNNER-01.py
+persona > cognition Summariser@1.0.0 {
+  description: "Live structured summarising member."
+  reasoning_modality: "analytical"
+}
+
+persona > config Summariser@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        statement: "string"
+        confidence: "float"
+      }
+    }
+  }
+}
+
+persona > cognition Critic@1.0.0 {
+  description: "Live structured critiquing member."
+  reasoning_modality: "evaluative"
+}
+
+persona > config Critic@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        statement: "string"
+        confidence: "float"
+      }
+    }
+  }
+}
+
+persona > cognition RefusedWitness@1.0.0 {
+  description: "Member refused at the admission gate (governance integrity witness)."
+  reasoning_modality: "analytical"
+}
+
+persona > config RefusedWitness@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        statement: "string"
+        confidence: "float"
+      }
+    }
+  }
+}
+
+persona > cognition Echo@1.0.0 {
+  description: "Downstream consumption persona (schema-less opaque text)."
+  reasoning_modality: "synthesising"
+}
+
+cluster > cognition LiveDeliberationCluster@1.0.0 {
+  description: "Live governed collective deliberation cluster."
+  reasoning_modality: "adjudicative"
+}
+
+cluster > config LiveDeliberationCluster@1.0.0 {
+}
+
+scena > WS6BClusterLive@1.0.0 {
+  providers {
+    ollama: {
+      provider_id: "ollama"
+    }
+  }
+  stage Deliberate : cluster {
+    cluster LiveDeliberationCluster
+    persona Summariser(question: "State one benefit of deterministic conformance testing in one short sentence, then give your confidence as a number from 0.0 to 1.0.")
+    persona Critic(question: "Give a one-sentence assessment of deterministic conformance testing, then give your confidence as a number from 0.0 to 1.0.")
+    persona RefusedWitness(question: "Provide a one-sentence note about deterministic conformance testing.")
+    goto Consume
+  }
+  stage Consume : persona {
+    Echo(question: "${stages.Deliberate.selected.value.statement}")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    selected_statement: "${stages.Deliberate.selected.value.statement}"
+    selected_confidence: "${stages.Deliberate.selected.value.confidence}"
+    selected_typed: "${stages.Deliberate.selected.typed}"
+    dissent_available: "${stages.Deliberate.dissent.available}"
+    arbitration_strategy: "${stages.Deliberate.arbitration.strategy}"
+    non_selected: "${stages.Deliberate.selected.non_selected}"
+    critic_participant_key: "${stages.Deliberate.members.Critic.participant_key}"
+    downstream_output: "${stages.Consume.output}"
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}
+--- end fixture ---
+authorised baseline model: gemma4:12b
+planned live invocation population: [3, 4] (G0-11)
+result.status: terminated
+result.termination_reason: normal_no_transitions
+error codes: []
+accumulated output keys: ["__ws3b_join_results__", "stage_Consume", "stage_Deliberate", "stage_ScenaOutputs"]
+collective envelope: {"arbitration": {"classification": "deterministic_minimal_arbitration", "failed_members": [], "members_considered": ["persona:Critic#1", "persona:RefusedWitness#2", "persona:Summariser#0"], "refused_members": [], "selected_output_key": "Critic", "selected_participant": "persona:Critic#1", "strategy": "first_non_empty"}, "cluster": {"name": "LiveDeliberationCluster", "version": "1.0.0"}, "dissent": {"available": false, "evidence": [], "mechanism": null, "not_dissent": {"failed_members": [], "non_selected_members": ["RefusedWitness", "Summariser"], "refused_members": []}, "note": "no wired dissent-generation mechanism on the canonical cluster pathway (O-R10); the absence of dissent evidence is not unanimous agreement"}, "members": {"Critic": {"outputs": {"output": "{\"confidence\": 1.0, \"statement\": \"Deterministic conformance testing ensures that a system consistently produces the same output for a given input, verifying that it adheres strictly to predefined specifications without variability.\"}", "persona": {"name": "Critic", "version": "1.0.0"}, "provider_metadata": {"backend_kind": "llm", "completion_budget": 1024, "completion_status": "complete", "completion_tokens": 42, "container_type": "json", "done_reason": "stop", "model": "gemma4:12b", "prompt_eval_count": 104, "provider": "ollama", "structured_output_requested": true, "truncated": false, "vendor": "ollama"}, "structured": {"content": {"confidence": 1.0, "statement": "Deterministic conformance testing ensures that a system consistently produces the same output for a given input, verifying that it adheres strictly to predefined specifications without variability."}, "persona": {"name": "Critic", "version": "1.0.0"}, "schema": {"declared_fields": ["confidence", "statement"], "metadata": null, "payload_kind": "persona_output", "source": "authored_persona_config_io_schema", "type_tokens": {"confidence": "float", "statement": "string"}}, "status": "success", "trailing_prose": false}}, "participant_key": "persona:Critic#1", "status": "succeeded"}, "RefusedWitness": {"outputs": {"output": "{\"confidence\": 1.0, \"statement\": \"Deterministic conformance testing ensures that a system consistently produces the same output for a given set of inputs, verifying that it adheres strictly to predefined specifications without variability.\"}", "persona": {"name": "RefusedWitness", "version": "1.0.0"}, "provider_metadata": {"backend_kind": "llm", "completion_budget": 1024, "completion_status": "complete", "completion_tokens": 44, "container_type": "json", "done_reason": "stop", "model": "gemma4:12b", "prompt_eval_count": 86, "provider": "ollama", "structured_output_requested": true, "truncated": false, "vendor": "ollama"}, "structured": {"content": {"confidence": 1.0, "statement": "Deterministic conformance testing ensures that a system consistently produces the same output for a given set of inputs, verifying that it adheres strictly to predefined specifications without variability."}, "persona": {"name": "RefusedWitness", "version": "1.0.0"}, "schema": {"declared_fields": ["confidence", "statement"], "metadata": null, "payload_kind": "persona_output", "source": "authored_persona_config_io_schema", "type_tokens": {"confidence": "float", "statement": "string"}}, "status": "success", "trailing_prose": false}}, "participant_key": "persona:RefusedWitness#2", "status": "succeeded"}, "Summariser": {"outputs": {"output": "{\"confidence\": 1.0, \"statement\": \"Deterministic conformance testing ensures consistent and reproducible results by eliminating variability in test execution.\"}", "persona": {"name": "Summariser", "version": "1.0.0"}, "provider_metadata": {"backend_kind": "llm", "completion_budget": 1024, "completion_status": "complete", "completion_tokens": 29, "container_type": "json", "done_reason": "stop", "model": "gemma4:12b", "prompt_eval_count": 105, "provider": "ollama", "structured_output_requested": true, "truncated": false, "vendor": "ollama"}, "structured": {"content": {"confidence": 1.0, "statement": "Deterministic conformance testing ensures consistent and reproducible results by eliminating variability in test execution."}, "persona": {"name": "Summariser", "version": "1.0.0"}, "schema": {"declared_fields": ["confidence", "statement"], "metadata": null, "payload_kind": "persona_output", "source": "authored_persona_config_io_schema", "type_tokens": {"confidence": "float", "statement": "string"}}, "status": "success", "trailing_prose": false}}, "participant_key": "persona:Summariser#0", "status": "succeeded"}}, "multiplicity": {"classification": "single_output_materialisation", "note": "R-28 fail-closed limitation: unsupported authored multiple-output declarations fail the stage before member dispatch; successful clusters materialise one document per member", "unsupported_member_declarations": []}, "output": "{\"confidence\": 1.0, \"statement\": \"Deterministic conformance testing ensures that a system consistently produces the same output for a given input, verifying that it adheres strictly to predefined specifications without variability.\"}", "selected": {"non_selected": ["RefusedWitness", "Summariser"], "output_key": "Critic", "participant_key": "persona:Critic#1", "persona": {"name": "Critic", "version": "1.0.0"}, "typed": true, "value": {"confidence": 1.0, "statement": "Deterministic conformance testing ensures that a system consistently produces the same output for a given input, verifying that it adheres strictly to predefined specifications without variability."}, "value_type": "object"}, "selected_persona": {"name": "Critic", "version": "1.0.0"}}
+declared composition outputs (stage_ScenaOutputs): {"arbitration_strategy": "first_non_empty", "critic_participant_key": "persona:Critic#1", "dissent_available": false, "downstream_output": "This statement is **True**.\n\nHere is a breakdown of why this definition is accurate in the context of software engineering and systems testing:\n\n### 1. Determinism\nIn computing, a system is **deterministic** if, given a specific starting state and a specific input, it will always produce the exact same output and result in the same subsequent state. If the system produces different results for the same input (due to race conditions, random number generation, or uninitialized variables), it is considered non-deterministic.\n\n### 2. Conformance Testing\n**Conformance testing** (also known as compliance testing) is a type of black-box testing used to verify that a product meets the requirements, specifications, and standards defined by a client or a regulatory body.\n\n### 3. The Synthesis: Deterministic Conformance Testing\nWhen you combine these two concepts, the goal is to ensure that the system's adherence to specifications is **reliable and repeatable**. \n\n*   **The \"Why\":** If a system passes a conformance test once but fails the next time with the same input, the system is unreliable. Deterministic testing eliminates \"flaky\" tests.\n*   **The \"How\":** It ensures that the logic is stable. For example, if a tax calculation module is required to return exactly $10.00 for a $100.00 input, deterministic conformance testing ensures that it returns $10.00 every single time, without any variance caused by background processes or timing issues.\n\n### Key Characteristics:\n*   **Repeatability:** The test suite can be run 1,000 times and yield 1,000 identical results.\n*   **Predictability:** Developers can trust that the system behaves according to the \"contract\" of the specification.\n*   **Isolation:** It helps identify bugs by ensuring that any change in output is caused by a change in the code or input, not by environmental noise.", "non_selected": ["RefusedWitness", "Summariser"], "selected_confidence": 1.0, "selected_statement": "Deterministic conformance testing ensures that a system consistently produces the same output for a given input, verifying that it adheres strictly to predefined specifications without variability.", "selected_typed": true}
+recorded request[0] io_schema: {"outputs": {"fields": {"confidence": "float", "statement": "string"}, "multiplicity": "single", "type": "persona_output"}}
+recorded request[1] io_schema: {"outputs": {"fields": {"confidence": "float", "statement": "string"}, "multiplicity": "single", "type": "persona_output"}}
+recorded request[2] io_schema: {"outputs": {"fields": {"confidence": "float", "statement": "string"}, "multiplicity": "single", "type": "persona_output"}}
+recorded request[3] io_schema: None (schema-less)
+recorded provider_request[0] parameters keys: ["format", "max_tokens", "temperature"]
+recorded provider_request[0] parameters.format: {"properties": {"confidence": {"type": "number"}, "statement": {"type": "string"}}, "required": ["confidence", "statement"], "type": "object"}
+recorded provider_request[1] parameters keys: ["format", "max_tokens", "temperature"]
+recorded provider_request[1] parameters.format: {"properties": {"confidence": {"type": "number"}, "statement": {"type": "string"}}, "required": ["confidence", "statement"], "type": "object"}
+recorded provider_request[2] parameters keys: ["format", "max_tokens", "temperature"]
+recorded provider_request[2] parameters.format: {"properties": {"confidence": {"type": "number"}, "statement": {"type": "string"}}, "required": ["confidence", "statement"], "type": "object"}
+recorded provider_request[3] parameters keys: ["max_tokens", "temperature"]
+recorded provider_request[3] parameters.format: absent (schema-less)
+live wire[0]:
+  payload.model: gemma4:12b
+  payload.stream: False
+  payload.think: False
+  payload.options: {"num_predict": 1024, "temperature": 0.0}
+  payload.format: {"properties": {"confidence": {"type": "number"}, "statement": {"type": "string"}}, "required": ["confidence", "statement"], "type": "object"}
+  payload.prompt (last 240 chars): and no other text. The response must conform exactly to this authored output schema (fields marked required must be present): {"outputs":{"fields":{"confidence":"float","statement":"string"},"multiplicity":"single","type":"persona_output"}}
+  raw.model (Ollama echo): gemma4:12b
+  raw.response (first 500 chars): {"confidence": 1.0, "statement": "Deterministic conformance testing ensures that a system consistently produces the same output for a given input, verifying that it adheres strictly to predefined specifications without variability."}
+live wire[1]:
+  payload.model: gemma4:12b
+  payload.stream: False
+  payload.think: False
+  payload.options: {"num_predict": 1024, "temperature": 0.0}
+  payload.format: {"properties": {"confidence": {"type": "number"}, "statement": {"type": "string"}}, "required": ["confidence", "statement"], "type": "object"}
+  payload.prompt (last 240 chars): and no other text. The response must conform exactly to this authored output schema (fields marked required must be present): {"outputs":{"fields":{"confidence":"float","statement":"string"},"multiplicity":"single","type":"persona_output"}}
+  raw.model (Ollama echo): gemma4:12b
+  raw.response (first 500 chars): {"confidence": 1.0, "statement": "Deterministic conformance testing ensures consistent and reproducible results by eliminating variability in test execution."}
+live wire[2]:
+  payload.model: gemma4:12b
+  payload.stream: False
+  payload.think: False
+  payload.options: {"num_predict": 1024, "temperature": 0.0}
+  payload.format: {"properties": {"confidence": {"type": "number"}, "statement": {"type": "string"}}, "required": ["confidence", "statement"], "type": "object"}
+  payload.prompt (last 240 chars): and no other text. The response must conform exactly to this authored output schema (fields marked required must be present): {"outputs":{"fields":{"confidence":"float","statement":"string"},"multiplicity":"single","type":"persona_output"}}
+  raw.model (Ollama echo): gemma4:12b
+  raw.response (first 500 chars): {"confidence": 1.0, "statement": "Deterministic conformance testing ensures that a system consistently produces the same output for a given set of inputs, verifying that it adheres strictly to predefined specifications without variability."}
+live wire[3]:
+  payload.model: gemma4:12b
+  payload.stream: False
+  payload.think: False
+  payload.options: {"num_predict": 1024, "temperature": 0.0}
+  payload.format: ABSENT (schema-less wire parity)
+  payload.prompt (last 240 chars): {"question": "Deterministic conformance testing ensures that a system consistently produces the same output for a given input, verifying that it adheres strictly to predefined specifications without variability."}
+  raw.model (Ollama echo): gemma4:12b
+  raw.response (first 500 chars): This statement is **True**.
+
+Here is a breakdown of why this definition is accurate in the context of software engineering and systems testing:
+
+### 1. Determinism
+In computing, a system is **deterministic** if, given a specific starting state and a specific input, it will always produce the exact same output and result in the same subsequent state. If the system produces different results for the same input (due to race conditions, random number generation, or uninitialized variables), it is co
+dispatched personas (spy capture): ["Critic", "Echo", "RefusedWitness", "Summariser"]
+model resolutions: [{"canonical": "default", "substituted": "gemma4:12b"}, {"canonical": "default", "substituted": "gemma4:12b"}, {"canonical": "default", "substituted": "gemma4:12b"}, {"canonical": "default", "substituted": "gemma4:12b"}]
+wire entries: 4 (member-format: 3; schema-less Echo: 1)
+per-member structured validation: ["Summariser:ok", "Critic:ok", "RefusedWitness:ok"]
+member statuses: {"Critic": "succeeded", "RefusedWitness": "succeeded", "Summariser": "succeeded"}
+selected: Critic; non_selected: ["RefusedWitness", "Summariser"]
+selected.value: {"confidence": 1.0, "statement": "Deterministic conformance testing ensures that a system consistently produces the same output for a given input, verifying that it adheres strictly to predefined specifications without variability."}
+consume output (first 240 chars): This statement is **True**.
+
+Here is a breakdown of why this definition is accurate in the context of software engineering and systems testing:
+
+### 1. Determinism
+In computing, a system is **deterministic** if, given a specific starting st
+envelope provider_metadata.model values: ["gemma4:12b"] (pre-substitution identity; actual model attributed via recorded substitution + wire payload/echo — honest qualification)
+checks:
+  [PASS] LIVE-B01 — all three authored cluster members dispatched and executed against the actual authorised live LLM (spy capture + member-format wire payloads recorded)
+  [PASS] LIVE-B02 — each member's live response passed strict parsing and CIET validation: structured.content is an object with statement:string and confidence:number (type mismatch would be recorded honestly as FAIL — no repair, no retry)
+  [PASS] LIVE-B03 — deterministic first_non_empty arbitration operated over eligible live contributions: strategy/classification recorded, the selected participant is among the considered members, and refused/failed members are excluded from selection
+  [PASS] LIVE-B04 — selected and non-selected contributions remain attributable: explicit non_selected list, every member status succeeded, and each non-selected member's structured contribution is preserved (B-G03/B-G06)
+  [PASS] LIVE-B05 — typed collective values survive materialisation: the downstream surface receives the actual selected typed object (value_type object, typed True) — selected_statement equals the selected value's statement and selected_confidence is a number, NOT a stringified approximation (B-G04/B-CS03, §5.2)
+  [PASS] LIVE-B06 — the downstream Consume stage executed through the accepted WS-3 binding: Echo consumed the selected member's typed statement (reference ${stages.Deliberate.selected.value.statement}), its declared downstream_output equals the stage output, and no binding-reference error was raised (B-G11/B-G12)
+  [PASS] LIVE-B08 — actual provider/model attribution evidenced: every wire payload model and every Ollama model echo is gemma4:12b; every canonical resolution was the literal "default" and the substitution to gemma4:12b is recorded; every member's provider_metadata identifies provider "ollama"
+  [PASS] B-NSO-01 — every member wire payload carries format == the certified native JSON-Schema translation of the authored io_schema (WS5-C NSO parity; import-time cross-check against PersonaExecutor._io_schema_to_native_format)
+  [PASS] B-NSO-02 — every member wire payload options are exactly {temperature, num_predict} with num_predict == DEFAULT_COMPLETION_BUDGET (1024)
+  [PASS] B-NSO-03 — the schema-less Echo wire payload carries NO format key (opaque-text fallback preserved)
+  [PASS] B-G07-live — dissent is NOT fabricated under live execution: available=False, mechanism=None, empty evidence, note never claims unanimity, and non-selection is classified as NOT dissent (B-G07/B-G08/B-CS04)
+  [PASS] B-R28-single — R-28 fail-closed classification present on the live envelope (authored multiplicity is single for all members; unsupported multiple-output execution would fail explicitly — limitation recorded, R-28 remains OPEN)
+verdict: PASS
+
+========================================================================
+SECTION 4 — GLOBAL RECONCILIATION
+========================================================================
+executed authorised-endpoint invocations: 4 (planned bounds [3, 4])
+checks:
+  [PASS] G0-11.executed-count — executed invocation count within the recorded bounded population (3 member calls + at most 1 Echo call; refusal scenario 0)
+  [PASS] GLOBAL.model-attribution — every authorised-endpoint wire payload names the mandatory baseline gemma4:12b (no alternative model, no substitution beyond the recorded "default" resolution)
+
+========================================================================
+FINAL VERDICT: PASS
+========================================================================
+scenario verdicts: refusal=PASS live=PASS global=PASS g0=PASS
+evidence: record this log (WS6B-LIVE-RUNNER-OUTPUT-01.txt) as the WS6B-I-D8 execution basis in WS6B-IMPLEMENTATION-EVIDENCE-01.md; weak evidence classes (mock/component/static) never substitute for this live population

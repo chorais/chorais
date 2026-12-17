@@ -1,0 +1,515 @@
+
+========================================================================
+WS6C-M7-FIX-LIVE-RUNNER-01 — corrected live WS6-C collective conformance execution
+========================================================================
+authority: figurativelycthulhu; executor: Zed; programme: CHORAIS-MVP-ER-01; phase: WS6-C; milestone: M7-FIX (corrective disposition Option A; seven outstanding gates A03/A04/A05/A06/A07/A08/A18 mandatory live)
+governing instruments: AUTHORITY-CHORAIS-MVP-ER-01-WS6C-CERTIFIED-IMPLEMENTATION-AND-MILESTONE-EXECUTION-COMMISSION-01 (§2/§3.3/§14); AUTHORITY-CHORAIS-MVP-ER-01-WS6C-M7-LIVE-ACCEPTANCE-REGRESSION-AND-PRESERVATION-CHECKLIST-01 (§2 M7-A01..A20, §3 LIVE-G0, §4 LIVE-C01..C10); WS6-C final design acceptance; M1..M6 checkpoint dispositions
+evidence target: WS6C-M7-LIVE-CONFORMANCE-IMPLEMENTATION-REPORT-01.md and WS6C-I-D10 (live LLM conformance); all output tee'd to WS6C-M7-FIX-LIVE-RUNNER-OUTPUT-01.txt (redacted)
+consensus boundary: runtime-local deterministic agreement under the commission §3.3 narrow O-R10 activation; NO consensus-engine wiring, no weighted voting, no blocking veto, no privileged Arbiter or Chairman (pause #5 / O-R10 binding)
+
+========================================================================
+SECTION 1 — LIVE-C07 / M7-A15 GOVERNANCE REFUSAL (accepted all-refused route; zero live cost)
+========================================================================
+endpoint configuration source: CHORAIS_OLLAMA_ENDPOINT (canonical runtime setting; §3.1 precedence)
+fixture filename: ws6c_cluster_live.chord
+refusal route: governance-narrowing override (tests.unit.test_ws5b_p4_e2e._narrow_allowlist) refuses ALL THREE Deliberate cluster members at the admission gate — WS5-B E2E-B4 / WS6-A CLU-A04 / WS6-B COL-B04 precedent. The M6 accepted failure taxonomy applies: a fully-refused membership reaches NO agreement and fails explicitly with runtime.stage.agreement_not_reached (NOT cluster_arbitration_empty — M6 commission §13 accepted behaviour).
+journal ids before refusal scenario: 0
+result.status: error
+result.termination_reason: unhandled_error
+error codes: ["runtime.stage.agreement_not_reached"]
+accumulated output keys: ["__last_error__", "__ws3b_join_results__"]
+cluster envelope stage_Deliberate: {"agreement": {"abstain_value": "hold", "abstained_participants": [], "decision_field": "verdict", "dissent_entries": [], "dissent_field": "dissent", "dissenting_participants": [], "eligible_participants": [], "groups": [], "ineligible_participants": {}, "participant_decisions": {}, "procedure": "unanimous_agreement", "result": "not_reached", "threshold": {"kind": "unanimity", "participants": 0, "required": 0, "top_group_size": 0}}, "arbitration": {"agreement": {"abstain_value": "hold", "abstained_participants": [], "decision_field": "verdict", "dissent_entries": [], "dissent_field": "dissent", "dissenting_participants": [], "eligible_participants": [], "groups": [], "ineligible_participants": {}, "participant_decisions": {}, "procedure": "unanimous_agreement", "result": "not_reached", "threshold": {"kind": "unanimity", "participants": 0, "required": 0, "top_group_size": 0}}, "classification": "runtime_local_deterministic_agreement", "failed_members": [], "members_considered": [], "refused_members": ["Critic", "Explorer", "Summariser"], "selected_output_key": null, "selected_participant": null, "strategy": "unanimous_agreement"}, "cluster": {"name": "UnanimousCluster", "version": "1.0.0"}, "member_statuses": {"Critic": "refused", "Explorer": "refused", "Summariser": "refused"}, "members_identity": [{"authored_alias": "Scribe", "canonical_persona": {"name": "Summariser", "version": "1.0.0"}, "member_id": "member:e944208ef1172863322ca1d2199643cee21a628ba40d90a591c4e88146098ca5", "output_key": "Summariser"}, {"authored_alias": "Assessor", "canonical_persona": {"name": "Critic", "version": "1.0.0"}, "member_id": "member:9bb7c92580fd5879aa27688224df91f6384734eff7b6c94824a31828af9003f6", "output_key": "Critic"}, {"authored_alias": "Branches", "canonical_persona": {"name": "Explorer", "version": "1.0.0"}, "member_id": "member:2756f64d9ae81807e692661ab14be9a8e7d6132b46b2f3e16665ba81468106c3", "output_key": "Explorer"}], "source": "authored_chord_cluster", "status": "agreement_not_reached"}
+cluster envelope stage_Review: ABSENT
+error metadata member_statuses: {"Critic": "refused", "Explorer": "refused", "Summariser": "refused"}
+error metadata procedure: unanimous_agreement
+error agreement.result: not_reached
+error agreement.eligible_participants: []
+error agreement.dissent_entries: []
+provenance status: agreement_not_reached
+provenance member_statuses: {"Critic": "refused", "Explorer": "refused", "Summariser": "refused"}
+new journals after refusal scenario: 0
+journal record count (execution scope): 0
+per-member refusal attribution events (runtime.stage.persona_execution_failed): ["persona:Critic#1", "persona:Explorer#2", "persona:Summariser#0"]
+dissent/agreement fabricated in failure record: NO — nothing fabricated (refusal is NOT dissent)
+checks:
+  [PASS] WS6C-A.status — result.status == error (M6 accepted failure taxonomy: a fully-refused membership reaches NO agreement)
+  [PASS] WS6C-A.code — canonical error code is runtime.stage.agreement_not_reached (explicit non-success for insufficient agreement — M6 commission §13; NOT the WS6-B all-empty arbitration code)
+  [PASS] WS6C-A.all-refused — all three Deliberate members classified refused in BOTH the error metadata and the stage provenance (canonical member keys; governance refusal attributable per member; none fabricated)
+  [PASS] WS6C-A.zero-eligible — agreement result not_reached under the authored unanimous_agreement procedure with ZERO eligible participants (refused/failed members can never influence agreement — M6)
+  [PASS] WS6C-A.no-downstream — no downstream stage executed and no declared output published (a refused collective never yields a successful result)
+  [PASS] WS6C-A.zero-journals — ZERO accepted-output journal writes for the refusal execution (M5/M6 accepted contract: no collective record, no member records — nothing is journalled for an unreached agreement)
+  [PASS] WS6C-A.zero-wire — zero transport invocations (admission precedes provider execution — LIVE-C07 / M7-A15 zero-cost evidence)
+  [PASS] WS6C-A.dissent-honest — dissent absence recorded honestly: NO dissent record exists in the failure record (nothing fabricated, no agreement claimed); refusal is attributed per member at the persona admission site and is classified as NOT dissent (M6 accepted semantics)
+  [PASS] WS6C-A.no-mock-fallback — live registry contains exactly the ollama backend
+  [PASS] LIVE-C07 — M7-A15/LIVE-C07: governance refusal prevents any prohibited provider invocation, any successful collective result and any journal write; refusal is attributable per member and distinct from dissent and failure
+verdict: PASS
+
+========================================================================
+SECTION 2 — LIVE-G0 MANDATORY PRE-INVOCATION GATE (checklist §3)
+========================================================================
+reachable via /api/tags (no-model probe): True
+available models (names only): ["ALIENTELLIGENCE/roleplaymaster:latest", "Llama3.2-vision:latest", "cogito:8b", "devstral:24b", "dolphin-mistral:latest", "gemma3:1b", "gemma3:4b", "gemma4:12b", "gemma4:26b", "gemma4:latest", "gpt-oss:latest", "llama3.1:8b", "llama3.2:latest", "llama3:latest", "magistral:latest", "nchapman/mn-12b-inferor-v0.0:12b", "phi4-reasoning:latest", "qwen2.5-coder:14b", "qwen2.5-coder:32b", "qwen2.5vl:7b", "qwen3-coder:30b", "qwen3:14b", "starcoder2:7b"]
+repository HEAD: 6217047b1753cb224bf1e887cace9e41903f4dbe
+working-tree summary (porcelain status counts): {"??": 186, "D": 13, "M": 42}
+  [OK] chorais/runtime/stage_executor.py: 765b3518ce15408097451f59fc0c5fb3b372b589993574b451221ec6c33587c6
+  [OK] chord/ir/effective_builder.py: 65b7096ed064a3fe18070f74bacb1a1289cf4fbc48bbb14dd200e64b915f4c81
+  [OK] chorais/runtime/accepted_output_journal.py: d3f6394adc89530bc991815216a1a3ccbedd5a546a38c7d0a40c451a84bdebe2
+  [OK] chorais/runtime/replay_contract.py: 6ae005a01321a6a42b212925323b72e3db009db979a398f3c9690bb1118c7c9e
+  [OK] chorais/runtime/replay_harness.py: a73b397d4ecd5404cd9e647a100840ba312390d7b17bace1e1d9cc5ec8838a46
+  [OK] chorais/runtime/persona_executor.py: 12490bbe2b26517602e197556e3032fcd964138551715b94de3e9205f74be5c7
+  [OK] chorais/providers/ollama_llm.py: 2b0b0e3f6ddfeb75de8fc0444dd04aa24e49988f6a61233a987dc1151d8921a5
+  [OK] chorais/providers/ollama_runtime_transport.py: e371319ea9a0327ac374c9060781221d057393120e4db4a859c61e7a67d1ad0f
+  [OK] tests/fixtures/mvp/lockdown_manifest.json: 7d4c409327b9f62510cc255f6521e4549ea442e0cfd6836d1489250c31791081
+XM8 manifest membership: 399 (expected 399); status: locked
+checks:
+  [PASS] G0-01 — governing instruments recorded verbatim in programme history: the WS6-C certified implementation commission (§2 capabilities, §3.3 O-R10 activation, §4 certified surfaces, §14 M7), the M7 live acceptance checklist (§2 M7-A01..A20, §3 LIVE-G0, §4 LIVE-C01..C10), the WS6-C final design acceptance (PPRST/CSP boundary) and the M7 corrective disposition (Option A; persona_executor narrow certified-surface exception) present under .fugue/history/CHORAIS-MVP-ER/programme-history/; this runner cites all four (module docstring)
+  [PASS] G0-02 — endpoint configured via CHORAIS_OLLAMA_ENDPOINT (canonical runtime setting; §3.1 precedence); both variables set and verified equal (§3.1 consistency); base endpoint derived (the production transport appends /api/generate itself); value redacted in all output (§3.4 / D-16 restriction: no endpoint value or credential embedded in evidence)
+  [PASS] G0-03 — endpoint reachable via non-model /api/tags probe (timeout 5s; §3.1 reachability from this execution environment)
+  [PASS] G0-04 — M7-A01: authorised mandatory baseline model gemma4:12b present in the endpoint model set
+  [PASS] G0-04b — §3.1 supplementary authorised models presence-check: present ["qwen2.5-coder:14b", "llama3.1:8b"]; absent []; supplementary models are presence-checked ONLY — this runner invokes the mandatory baseline exclusively (no silent model substitution)
+  [PASS] G0-05 — model-fallback guard active: the recording executor substitutes the authorised baseline gemma4:12b only on the canonical literal "default" (§3.1: no unauthorised provider or model fallback; §3.3: no silent model substitution); every wire payload model and every Ollama model echo is asserted in SECTION 4
+  [PASS] G0-06 — backend registered via conformance-checked register_backend (identity_version="1.0"); X.9 admission gate evidenced by the SECTION 1 all-refused scenario: all three Deliberate cluster members refused at admission, zero wire invocations, zero journal writes (governance admission before member execution; §3.2)
+  [PASS] G0-07 — no credential material required or read: the runner reads only CHORAIS_OLLAMA_ENDPOINT / OLLAMA_ENDPOINT / CHORAIS_WS6C_LIVE_TIMEOUT; no token, key or secret is embedded, printed or stored (§3.2)
+  [PASS] G0-08 — test inputs are fixed benign strings (deterministic-testing assessment/branching/dissent questions over one authored fixture); synthetic, non-sensitive test inputs only (§3.3)
+  [PASS] G0-09 — redaction filter active and demonstrated: endpoint-derived tokens are replaced with <REDACTED-ENDPOINT> in every printed line AND in the tee'd evidence log WS6C-M7-FIX-LIVE-RUNNER-OUTPUT-01.txt (§3.4 evidence integrity; supports M7-A20)
+  [PASS] G0-10 — timeouts defined: live scenarios carry a 600.0s transport budget (CHORAIS_WS6C_LIVE_TIMEOUT, default 600); no unbounded call and no automatic retry (§3.3 invocation safety)
+  [PASS] G0-11 — bounded request population recorded: authorised-endpoint live invocations bounded in [3, 7] — exactly 3 Deliberate member provider calls always (Scribe, Assessor, Branches: one call per dispatched member) + 1 Echo call iff Deliberate reaches agreement and the Consume stage runs + 3 Review member calls iff Consume completed (goto Review); minimum 3 covers the explicit agreement-not-reached failure case; the executed count is re-asserted in SECTION 4 (G0-11.executed-count); SECTION 1 refusal scenario: 0 live calls
+  [PASS] G0-12 — single invocation per scenario; the runner contains no retry loop (AST-verified: no for/while encloses a mirror invocation); no automatic retry, no response repair (§3.3); failure behaviour is explicit (record + re-raise; no fabricated output)
+  [PASS] G0-13 — no silent mock fallback: every live registry contains exactly the ollama backend (SECTION 1 evidenced; SECTION 3 registry constructed identically); strict parsing and CIET validation with no repair (§3.3)
+  [PASS] G0-14 — M7-A02 precondition: repository/working-tree baseline attributed: HEAD 6217047b1753… verified; all certified-surface digests independently recomputed and verified (stage_executor 765b3518ce15…, effective_builder 65b7096ed064…, accepted_output_journal d3f6394adc89…, replay_contract 6ae005a01321…, replay_harness a73b397d4ecd…, persona_executor, ollama_llm, ollama_runtime_transport); XM8 manifest UNTOUCHED (7d4c409327b9…, membership 399, status locked)
+  [PASS] G0-15 — no standing pause prohibits: pause #1 carries the narrow WS6-C-ONLY exception (commission §3.1 — authorised capabilities only, expires at formal WS6-C closure, no general cluster unfencing); pause #2 remains RETAINED with bounded continuing use of the accepted WS6-A/B canonical pathway (§3.2); pause #5 remains BINDING — the consensus engine stays UNWIRED, evidenced here by AST (no cognition.consensus import in this runner) and by the loaded-module set (no cognition.consensus module loaded at run time); O-R10 activation is the commission §3.3 NARROW authority for runtime-local deterministic first_non_empty / unanimous_agreement / majority_agreement ONLY — no weighted voting, no blocking veto, no privileged Arbiter or Chairman, no institutional authority; no new activation mechanism or distributed route
+gate verdict: PASS
+
+========================================================================
+SECTION 3 — LIVE-C01..C06/C08..C10 GOVERNED COLLECTIVE EXECUTION (single governed live batch; no retry)
+========================================================================
+endpoint configuration source: CHORAIS_OLLAMA_ENDPOINT (canonical runtime setting; §3.1 precedence)
+fixture filename: ws6c_cluster_live.chord
+--- fixture ws6c_cluster_live.chord (authored Chord source, verbatim) ---
+// WS6-C live fixture — M7 governed live conformance (LIVE-C01..C14).
+// Commission AUTHORITY-CHORAIS-MVP-ER-01-WS6C-CERTIFIED-IMPLEMENTATION-AND-
+// MILESTONE-EXECUTION-COMMISSION-01 §14 under the accepted design instruments
+// (final design acceptance AUTHORITY-CHORAIS-MVP-ER-01-WS6C-FINAL-DESIGN-
+// ACCEPTANCE-CANDIDATE-SELECTION-BOUNDARY-AND-IMPLEMENTATION-PROGRESSION-01;
+// M1..M6 Authority checkpoint dispositions). Provider ollama; baseline
+// gemma4:12b; LIVE-G0 safeguards binding.
+//
+// Two governed-agreement cluster stages exercise the full accepted WS6-C
+// surface against an actual authorised model:
+//
+//   stage Deliberate : cluster — unanimous_agreement over three ALIASED
+//     members (Scribe, Assessor, Branches). Branches (Explorer) carries the
+//     R-28 multiple-output contract (io_multiplicity + io_schema
+//     multiplicity "multiple", min 2 max 3); all members are prompted toward
+//     verdict "approve" so unanimity is the expected outcome. M6 contract:
+//     an R-28 member contributes its decision value from its FIRST
+//     materialised document (first-doc-wins).
+//
+//   stage Consume : persona — schema-less Echo consuming the aliased typed
+//     reference ${stages.Deliberate.members.Scribe.outputs.0.statement}
+//     (M3 alias-indexed WS-3 binding) through the accepted downstream
+//     contract.
+//
+//   stage Review : cluster — majority_agreement over three aliased members
+//     (ApproverA, ApproverB, Challenger). Challenger is prompted to dissent
+//     (verdict "reject", dissent true) so the expected outcome is a reached
+//     2-1 strict majority WITH attributable dissent evidence. If the model
+//     does not comply, the runner records the actual outcome honestly: a
+//     tie/insufficient-agreement failure is itself acceptable M7 evidence
+//     for the explicit non-success class, and is never repaired, retried or
+//     fabricated.
+//
+// Governance refusal (LIVE-C11) is evidenced by the runner's SECTION 1
+// all-refused scenario: the narrow-governance persona_context_override
+// refuses every member at the admission gate BEFORE any provider invocation
+// (zero live cost) — the agreement stage must then fail explicitly with
+// runtime.stage.agreement_not_reached, zero eligible participants and ZERO
+// journal writes.
+//
+// Canonical conformance execution:
+// tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/WS6C-M7-LIVE-RUNNER-01.py
+persona > cognition Summariser@1.0.0 {
+  description: "Live structured summarising member."
+  reasoning_modality: "analytical"
+}
+
+persona > config Summariser@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        verdict: "string"
+        statement: "string"
+        confidence: "float"
+      }
+    }
+  }
+}
+
+persona > cognition Critic@1.0.0 {
+  description: "Live structured critiquing member."
+  reasoning_modality: "evaluative"
+}
+
+persona > config Critic@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        verdict: "string"
+        statement: "string"
+        confidence: "float"
+      }
+    }
+  }
+}
+
+persona > cognition Explorer@1.0.0 {
+  description: "Live R-28 multiple-output member (DivergentExplorer contract shape)."
+  reasoning_modality: "analytical"
+}
+
+persona > config Explorer@1.0.0 {
+  io_multiplicity {
+    inputs: "single"
+    outputs: "multiple"
+    constraints {
+      min_outputs: 2
+      max_outputs: 3
+    }
+  }
+
+  io_schema {
+    outputs {
+      type: "persona_output_list"
+      multiplicity: "multiple"
+
+      fields {
+        verdict: "string"
+        argument: "string"
+        branch_id: "string"
+      }
+    }
+  }
+}
+
+persona > cognition Skeptic@1.0.0 {
+  description: "Live dissenting member for majority-agreement evidence."
+  reasoning_modality: "evaluative"
+}
+
+persona > config Skeptic@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        verdict: "string"
+        statement: "string"
+        dissent: "boolean"
+      }
+    }
+  }
+}
+
+persona > cognition Echo@1.0.0 {
+  description: "Downstream consumption persona (schema-less opaque text)."
+  reasoning_modality: "synthesising"
+}
+
+cluster > cognition UnanimousCluster@1.0.0 {
+  description: "Live unanimous-agreement cluster."
+  reasoning_modality: "adjudicative"
+}
+
+cluster > config UnanimousCluster@1.0.0 {
+  consensus_behaviour {
+    agreement {
+      procedure: "unanimous_agreement"
+      decision_field: "verdict"
+      abstain_value: "hold"
+      dissent_field: "dissent"
+    }
+  }
+}
+
+cluster > cognition MajorityCluster@1.0.0 {
+  description: "Live majority-agreement cluster."
+  reasoning_modality: "adjudicative"
+}
+
+cluster > config MajorityCluster@1.0.0 {
+  consensus_behaviour {
+    agreement {
+      procedure: "majority_agreement"
+      decision_field: "verdict"
+      abstain_value: "hold"
+      dissent_field: "dissent"
+    }
+  }
+}
+
+scena > WS6CClusterLive@1.0.0 {
+  providers {
+    ollama: {
+      provider_id: "ollama"
+    }
+  }
+  stage Deliberate : cluster {
+    cluster UnanimousCluster
+    persona Summariser(question: "Assess deterministic live conformance testing for governed collective execution. Give your verdict as exactly \"approve\", a one-sentence statement supporting it, and a confidence number between 0.0 and 1.0.") as Scribe
+    persona Critic(question: "Evaluate deterministic live conformance testing for governed collective execution. Give your verdict as exactly \"approve\", a one-sentence assessment supporting it, and a confidence number between 0.0 and 1.0.") as Assessor
+    persona Explorer(question: "Propose alternative branches for exploring deterministic live conformance testing. Respond with a JSON array of exactly two documents. In each document give verdict exactly \"approve\", a one-sentence argument, and a short branch_id string.") as Branches
+    goto Consume
+  }
+  stage Consume : persona {
+    Echo(question: "${stages.Deliberate.members.Scribe.outputs.0.statement}")
+    goto Review
+  }
+  stage Review : cluster {
+    cluster MajorityCluster
+    persona Summariser(question: "Evaluate whether governed live conformance testing should proceed. Give your verdict as exactly \"approve\", a one-sentence statement, and a confidence number between 0.0 and 1.0.") as ApproverA
+    persona Critic(question: "Assess whether governed live conformance testing should proceed. Give your verdict as exactly \"approve\", a one-sentence assessment, and a confidence number between 0.0 and 1.0.") as ApproverB
+    persona Skeptic(question: "Argue the strongest case against governed live conformance testing. Give your verdict as exactly \"reject\", set dissent to true, and give a one-sentence statement.") as Challenger
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    scribe_statement: "${stages.Deliberate.members.Scribe.outputs.0.statement}"
+    scribe_verdict: "${stages.Deliberate.members.Scribe.outputs.0.verdict}"
+    branches_second_branch_id: "${stages.Deliberate.members.Branches.outputs.1.branch_id}"
+    challenger_statement: "${stages.Review.members.Challenger.outputs.0.statement}"
+    downstream_output: "${stages.Consume.output}"
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}
+--- end fixture ---
+authorised baseline model: gemma4:12b
+planned live invocation population: [3, 7] (G0-11)
+result.status: terminated
+result.termination_reason: normal_no_transitions
+error codes: []
+accumulated output keys: ["__ws3b_join_results__", "stage_Consume", "stage_Deliberate", "stage_Review", "stage_ScenaOutputs"]
+cluster envelope stage_Deliberate: {"agreement": {"abstain_value": "hold", "abstained_participants": [], "agreed_value": "approve", "agreed_value_digest": "6ef4cbc4f3f0a1af3187e96c208a6b7737cfa1cdfe40d84822a94d8d5eea0ac3", "agreed_value_type": "string", "decision_field": "verdict", "dissent_entries": [], "dissent_field": "dissent", "dissenting_participants": [], "eligible_participants": ["persona:Critic#1", "persona:Explorer#2", "persona:Summariser#0"], "groups": [{"digest": "6ef4cbc4f3f0a1af3187e96c208a6b7737cfa1cdfe40d84822a94d8d5eea0ac3", "participants": ["persona:Critic#1", "persona:Explorer#2", "persona:Summariser#0"], "value": "approve", "value_type": "string"}], "ineligible_participants": {}, "participant_decisions": {"persona:Critic#1": {"decision_field": "verdict", "digest": "6ef4cbc4f3f0a1af3187e96c208a6b7737cfa1cdfe40d84822a94d8d5eea0ac3", "eligibility": "eligible", "output_key": "Critic", "value": "approve", "value_type": "string"}, "persona:Explorer#2": {"decision_field": "verdict", "digest": "6ef4cbc4f3f0a1af3187e96c208a6b7737cfa1cdfe40d84822a94d8d5eea0ac3", "eligibility": "eligible", "output_key": "Explorer", "value": "approve", "value_type": "string"}, "persona:Summariser#0": {"decision_field": "verdict", "digest": "6ef4cbc4f3f0a1af3187e96c208a6b7737cfa1cdfe40d84822a94d8d5eea0ac3", "eligibility": "eligible", "output_key": "Summariser", "value": "approve", "value_type": "string"}}, "procedure": "unanimous_agreement", "result": "reached", "threshold": {"kind": "unanimity", "participants": 3, "required": 3, "top_group_size": 3}}, "arbitration": {"agreement": {"abstain_value": "hold", "abstained_participants": [], "agreed_value": "approve", "agreed_value_digest": "6ef4cbc4f3f0a1af3187e96c208a6b7737cfa1cdfe40d84822a94d8d5eea0ac3", "agreed_value_type": "string", "decision_field": "verdict", "dissent_entries": [], "dissent_field": "dissent", "dissenting_participants": [], "eligible_participants": ["persona:Critic#1", "persona:Explorer#2", "persona:Summariser#0"], "groups": [{"digest": "6ef4cbc4f3f0a1af3187e96c208a6b7737cfa1cdfe40d84822a94d8d5eea0ac3", "participants": ["persona:Critic#1", "persona:Explorer#2", "persona:Summariser#0"], "value": "approve", "value_type": "string"}], "ineligible_participants": {}, "participant_decisions": {"persona:Critic#1": {"decision_field": "verdict", "digest": "6ef4cbc4f3f0a1af3187e96c208a6b7737cfa1cdfe40d84822a94d8d5eea0ac3", "eligibility": "eligible", "output_key": "Critic", "value": "approve", "value_type": "string"}, "persona:Explorer#2": {"decision_field": "verdict", "digest": "6ef4cbc4f3f0a1af3187e96c208a6b7737cfa1cdfe40d84822a94d8d5eea0ac3", "eligibility": "eligible", "output_key": "Explorer", "value": "approve", "value_type": "string"}, "persona:Summariser#0": {"decision_field": "verdict", "digest": "6ef4cbc4f3f0a1af3187e96c208a6b7737cfa1cdfe40d84822a94d8d5eea0ac3", "eligibility": "eligible", "output_key": "Summariser", "value": "approve", "value_type": "string"}}, "procedure": "unanimous_agreement", "result": "reached", "threshold": {"kind": "unanimity", "participants": 3, "required": 3, "top_group_size": 3}}, "classification": "runtime_local_deterministic_agreement", "failed_members": [], "members_considered": ["persona:Critic#1", "persona:Explorer#2", "persona:Summariser#0"], "refused_members": [], "selected_output_key": "Critic", "selected_participant": "persona:Critic#1", "strategy": "unanimous_agreement"}, "cluster": {"name": "UnanimousCluster", "version": "1.0.0"}, "dissent": {"available": false, "evidence": [], "mechanism": null, "not_dissent": {"failed_members": [], "non_selected_members": ["Explorer", "Summariser"], "refused_members": []}, "note": "no wired dissent-generation mechanism on the canonical cluster pathway (O-R10); the absence of dissent evidence is not unanimous agreement"}, "members": {"Assessor": {"authored_alias": "Assessor", "canonical_persona": {"name": "Critic", "version": "1.0.0"}, "identity_origin": "authored_alias", "member_id": "member:9bb7c92580fd5879aa27688224df91f6384734eff7b6c94824a31828af9003f6", "outputs": [{"confidence": 0.95, "output_identity": {"member_id": "member:9bb7c92580fd5879aa27688224df91f6384734eff7b6c94824a31828af9003f6", "output_index": 0}, "statement": "Deterministic live conformance testing ensures that collective execution remains within predefined safety and operational boundaries in real-time.", "verdict": "approve"}], "participant_key": "persona:Critic#1", "status": "succeeded"}, "Branches": {"authored_alias": "Branches", "canonical_persona": {"name": "Explorer", "version": "1.0.0"}, "identity_origin": "authored_alias", "member_id": "member:2756f64d9ae81807e692661ab14be9a8e7d6132b46b2f3e16665ba81468106c3", "outputs": [{"argument": "Focus on formal verification methods to mathematically prove system properties against specifications.", "branch_id": "formal_verification", "output_identity": {"member_id": "member:2756f64d9ae81807e692661ab14be9a8e7d6132b46b2f3e16665ba81468106c3", "output_index": 0}, "verdict": "approve"}, {"argument": "Explore model-based testing to automatically generate test cases from state machine representations.", "branch_id": "model_based_testing", "output_identity": {"member_id": "member:2756f64d9ae81807e692661ab14be9a8e7d6132b46b2f3e16665ba81468106c3", "output_index": 1}, "verdict": "approve"}], "participant_key": "persona:Explorer#2", "status": "succeeded"}, "Critic": {"authored_alias": "Assessor", "identity_origin": "authored_alias", "member_id": "member:9bb7c92580fd5879aa27688224df91f6384734eff7b6c94824a31828af9003f6", "output_identity": {"member_id": "member:9bb7c92580fd5879aa27688224df91f6384734eff7b6c94824a31828af9003f6", "output_index": 0}, "outputs": {"authored_alias": "Assessor", "identity_origin": "authored_alias", "member_id": "member:9bb7c92580fd5879aa27688224df91f6384734eff7b6c94824a31828af9003f6", "output": "{\n  \"confidence\": 0.95,\n  \"statement\": \"Deterministic live conformance testing ensures that collective execution remains within predefined safety and operational boundaries in real-time.\",\n  \"verdict\": \"approve\"\n}", "output_identity": {"member_id": "member:9bb7c92580fd5879aa27688224df91f6384734eff7b6c94824a31828af9003f6", "output_index": 0}, "persona": {"name": "Critic", "version": "1.0.0"}, "provider_metadata": {"backend_kind": "llm", "completion_budget": 1024, "completion_status": "complete", "completion_tokens": 50, "container_type": "json", "done_reason": "stop", "model": "gemma4:12b", "prompt_eval_count": 121, "provider": "ollama", "structured_output_requested": true, "truncated": false, "vendor": "ollama"}, "structured": {"content": {"confidence": 0.95, "statement": "Deterministic live conformance testing ensures that collective execution remains within predefined safety and operational boundaries in real-time.", "verdict": "approve"}, "persona": {"name": "Critic", "version": "1.0.0"}, "schema": {"declared_fields": ["confidence", "statement", "verdict"], "metadata": null, "payload_kind": "persona_output", "source": "authored_persona_config_io_schema", "type_tokens": {"confidence": "float", "statement": "string", "verdict": "string"}}, "status": "success", "trailing_prose": false}}, "participant_key": "persona:Critic#1", "status": "succeeded"}, "Explorer": {"authored_alias": "Branches", "identity_origin": "authored_alias", "member_id": "member:2756f64d9ae81807e692661ab14be9a8e7d6132b46b2f3e16665ba81468106c3", "output_count": 2, "output_identity": {"member_id": "member:2756f64d9ae81807e692661ab14be9a8e7d6132b46b2f3e16665ba81468106c3", "output_index": 0}, "outputs": {"authored_alias": "Branches", "identity_origin": "authored_alias", "member_id": "member:2756f64d9ae81807e692661ab14be9a8e7d6132b46b2f3e16665ba81468106c3", "output": "[\n  {\n    \"argument\": \"Focus on formal verification methods to mathematically prove system properties against specifications.\",\n    \"branch_id\": \"formal_verification\",\n    \"verdict\": \"approve\"\n  },\n  {\n    \"argument\": \"Explore model-based testing to automatically generate test cases from state machine representations.\",\n    \"branch_id\": \"model_based_testing\",\n    \"verdict\": \"approve\"\n  }\n]", "output_identity": {"member_id": "member:2756f64d9ae81807e692661ab14be9a8e7d6132b46b2f3e16665ba81468106c3", "output_index": 0}, "persona": {"name": "Explorer", "version": "1.0.0"}, "provider_metadata": {"backend_kind": "llm", "completion_budget": 1024, "completion_status": "complete", "completion_tokens": 100, "container_type": "json", "done_reason": "stop", "model": "gemma4:12b", "prompt_eval_count": 137, "provider": "ollama", "structured_output_requested": true, "truncated": false, "vendor": "ollama"}, "structured": {"content": [{"argument": "Focus on formal verification methods to mathematically prove system properties against specifications.", "branch_id": "formal_verification", "verdict": "approve"}, {"argument": "Explore model-based testing to automatically generate test cases from state machine representations.", "branch_id": "model_based_testing", "verdict": "approve"}], "multiplicity": {"materialised": 2, "max_outputs": 3, "min_outputs": 2, "mode": "multiple"}, "output_count": 2, "persona": {"name": "Explorer", "version": "1.0.0"}, "schema": {"declared_fields": ["argument", "branch_id", "verdict"], "metadata": null, "payload_kind": "persona_output_list", "source": "authored_persona_config_io_schema", "type_tokens": {"argument": "string", "branch_id": "string", "verdict": "string"}}, "status": "success", "trailing_prose": false}}, "participant_key": "persona:Explorer#2", "status": "succeeded"}, "Scribe": {"authored_alias": "Scribe", "canonical_persona": {"name": "Summariser", "version": "1.0.0"}, "identity_origin": "authored_alias", "member_id": "member:e944208ef1172863322ca1d2199643cee21a628ba40d90a591c4e88146098ca5", "outputs": [{"confidence": 0.95, "output_identity": {"member_id": "member:e944208ef1172863322ca1d2199643cee21a628ba40d90a591c4e88146098ca5", "output_index": 0}, "statement": "Deterministic live conformance testing ensures that collective execution remains within predefined governance boundaries by providing verifiable, repeatable results in real-time.", "verdict": "approve"}], "participant_key": "persona:Summariser#0", "status": "succeeded"}, "Summariser": {"authored_alias": "Scribe", "identity_origin": "authored_alias", "member_id": "member:e944208ef1172863322ca1d2199643cee21a628ba40d90a591c4e88146098ca5", "output_identity": {"member_id": "member:e944208ef1172863322ca1d2199643cee21a628ba40d90a591c4e88146098ca5", "output_index": 0}, "outputs": {"authored_alias": "Scribe", "identity_origin": "authored_alias", "member_id": "member:e944208ef1172863322ca1d2199643cee21a628ba40d90a591c4e88146098ca5", "output": "{\n  \"confidence\": 0.95,\n  \"statement\": \"Deterministic live conformance testing ensures that collective execution remains within predefined governance boundaries by providing verifiable, repeatable results in real-time.\",\n  \"verdict\": \"approve\"\n}", "output_identity": {"member_id": "member:e944208ef1172863322ca1d2199643cee21a628ba40d90a591c4e88146098ca5", "output_index": 0}, "persona": {"name": "Summariser", "version": "1.0.0"}, "provider_metadata": {"backend_kind": "llm", "completion_budget": 1024, "completion_status": "complete", "completion_tokens": 54, "container_type": "json", "done_reason": "stop", "model": "gemma4:12b", "prompt_eval_count": 121, "provider": "ollama", "structured_output_requested": true, "truncated": false, "vendor": "ollama"}, "structured": {"content": {"confidence": 0.95, "statement": "Deterministic live conformance testing ensures that collective execution remains within predefined governance boundaries by providing verifiable, repeatable results in real-time.", "verdict": "approve"}, "persona": {"name": "Summariser", "version": "1.0.0"}, "schema": {"declared_fields": ["confidence", "statement", "verdict"], "metadata": null, "payload_kind": "persona_output", "source": "authored_persona_config_io_schema", "type_tokens": {"confidence": "float", "statement": "string", "verdict": "string"}}, "status": "success", "trailing_prose": false}}, "participant_key": "persona:Summariser#0", "status": "succeeded"}}, "multiplicity": {"classification": "cardinality_validated_materialisation", "multiple_output_members": [{"authored_alias": "Branches", "member_id": "member:2756f64d9ae81807e692661ab14be9a8e7d6132b46b2f3e16665ba81468106c3", "output_count": 2, "output_key": "Explorer"}], "note": "R-28 cardinality-validated materialisation: 1 member(s) materialised an authored multiple-output document set under authored cardinality bounds; every document was strictly parsed and CIET-validated", "unsupported_member_declarations": []}, "output": "{\n  \"confidence\": 0.95,\n  \"statement\": \"Deterministic live conformance testing ensures that collective execution remains within predefined safety and operational boundaries in real-time.\",\n  \"verdict\": \"approve\"\n}", "selected": {"non_selected": ["Explorer", "Summariser"], "output_key": "Critic", "participant_key": "persona:Critic#1", "persona": {"name": "Critic", "version": "1.0.0"}, "typed": true, "value": {"confidence": 0.95, "statement": "Deterministic live conformance testing ensures that collective execution remains within predefined safety and operational boundaries in real-time.", "verdict": "approve"}, "value_type": "object"}, "selected_persona": {"name": "Critic", "version": "1.0.0"}}
+cluster envelope stage_Review: {"agreement": {"abstain_value": "hold", "abstained_participants": [], "agreed_value": "approve", "agreed_value_digest": "6ef4cbc4f3f0a1af3187e96c208a6b7737cfa1cdfe40d84822a94d8d5eea0ac3", "agreed_value_type": "string", "decision_field": "verdict", "dissent_entries": [{"dissent_field": "dissent", "dissent_value": true, "output_key": "Skeptic", "participant_key": "persona:Skeptic#2"}], "dissent_field": "dissent", "dissenting_participants": ["persona:Skeptic#2"], "eligible_participants": ["persona:Critic#1", "persona:Skeptic#2", "persona:Summariser#0"], "groups": [{"digest": "6ef4cbc4f3f0a1af3187e96c208a6b7737cfa1cdfe40d84822a94d8d5eea0ac3", "participants": ["persona:Critic#1", "persona:Summariser#0"], "value": "approve", "value_type": "string"}, {"digest": "9d13b1bce40a105f17fefd9e747a8acda007392d70c2cdcb35e8227b1e9195a7", "participants": ["persona:Skeptic#2"], "value": "reject", "value_type": "string"}], "ineligible_participants": {}, "participant_decisions": {"persona:Critic#1": {"decision_field": "verdict", "digest": "6ef4cbc4f3f0a1af3187e96c208a6b7737cfa1cdfe40d84822a94d8d5eea0ac3", "eligibility": "eligible", "output_key": "Critic", "value": "approve", "value_type": "string"}, "persona:Skeptic#2": {"decision_field": "verdict", "digest": "9d13b1bce40a105f17fefd9e747a8acda007392d70c2cdcb35e8227b1e9195a7", "eligibility": "eligible", "output_key": "Skeptic", "value": "reject", "value_type": "string"}, "persona:Summariser#0": {"decision_field": "verdict", "digest": "6ef4cbc4f3f0a1af3187e96c208a6b7737cfa1cdfe40d84822a94d8d5eea0ac3", "eligibility": "eligible", "output_key": "Summariser", "value": "approve", "value_type": "string"}}, "procedure": "majority_agreement", "result": "reached", "threshold": {"kind": "strict_majority", "participants": 3, "required": 2, "top_group_size": 2}}, "arbitration": {"agreement": {"abstain_value": "hold", "abstained_participants": [], "agreed_value": "approve", "agreed_value_digest": "6ef4cbc4f3f0a1af3187e96c208a6b7737cfa1cdfe40d84822a94d8d5eea0ac3", "agreed_value_type": "string", "decision_field": "verdict", "dissent_entries": [{"dissent_field": "dissent", "dissent_value": true, "output_key": "Skeptic", "participant_key": "persona:Skeptic#2"}], "dissent_field": "dissent", "dissenting_participants": ["persona:Skeptic#2"], "eligible_participants": ["persona:Critic#1", "persona:Skeptic#2", "persona:Summariser#0"], "groups": [{"digest": "6ef4cbc4f3f0a1af3187e96c208a6b7737cfa1cdfe40d84822a94d8d5eea0ac3", "participants": ["persona:Critic#1", "persona:Summariser#0"], "value": "approve", "value_type": "string"}, {"digest": "9d13b1bce40a105f17fefd9e747a8acda007392d70c2cdcb35e8227b1e9195a7", "participants": ["persona:Skeptic#2"], "value": "reject", "value_type": "string"}], "ineligible_participants": {}, "participant_decisions": {"persona:Critic#1": {"decision_field": "verdict", "digest": "6ef4cbc4f3f0a1af3187e96c208a6b7737cfa1cdfe40d84822a94d8d5eea0ac3", "eligibility": "eligible", "output_key": "Critic", "value": "approve", "value_type": "string"}, "persona:Skeptic#2": {"decision_field": "verdict", "digest": "9d13b1bce40a105f17fefd9e747a8acda007392d70c2cdcb35e8227b1e9195a7", "eligibility": "eligible", "output_key": "Skeptic", "value": "reject", "value_type": "string"}, "persona:Summariser#0": {"decision_field": "verdict", "digest": "6ef4cbc4f3f0a1af3187e96c208a6b7737cfa1cdfe40d84822a94d8d5eea0ac3", "eligibility": "eligible", "output_key": "Summariser", "value": "approve", "value_type": "string"}}, "procedure": "majority_agreement", "result": "reached", "threshold": {"kind": "strict_majority", "participants": 3, "required": 2, "top_group_size": 2}}, "classification": "runtime_local_deterministic_agreement", "failed_members": [], "members_considered": ["persona:Critic#1", "persona:Skeptic#2", "persona:Summariser#0"], "refused_members": [], "selected_output_key": "Critic", "selected_participant": "persona:Critic#1", "strategy": "majority_agreement"}, "cluster": {"name": "MajorityCluster", "version": "1.0.0"}, "dissent": {"available": true, "evidence": [{"dissent_field": "dissent", "dissent_value": true, "output_key": "Skeptic", "participant_key": "persona:Skeptic#2"}], "mechanism": "authored_dissent_field", "not_dissent": {"failed_members": [], "non_selected_members": ["Skeptic", "Summariser"], "refused_members": []}, "note": "no wired dissent-generation mechanism on the canonical cluster pathway (O-R10); the absence of dissent evidence is not unanimous agreement"}, "members": {"ApproverA": {"authored_alias": "ApproverA", "canonical_persona": {"name": "Summariser", "version": "1.0.0"}, "identity_origin": "authored_alias", "member_id": "member:3b7190616361ef4a7fbe5dddf533beab6496f1ef41897d404e5a06ee7906ed62", "outputs": [{"confidence": 0.95, "output_identity": {"member_id": "member:3b7190616361ef4a7fbe5dddf533beab6496f1ef41897d404e5a06ee7906ed62", "output_index": 0}, "statement": "Governed live conformance testing should proceed as it ensures the system meets regulatory requirements and operational standards in a controlled environment.", "verdict": "approve"}], "participant_key": "persona:Summariser#0", "status": "succeeded"}, "ApproverB": {"authored_alias": "ApproverB", "canonical_persona": {"name": "Critic", "version": "1.0.0"}, "identity_origin": "authored_alias", "member_id": "member:909b9a0c12a3dee5fdd3590a0d450d496e240c880095e6bf9d0beb95574e726d", "outputs": [{"confidence": 0.95, "output_identity": {"member_id": "member:909b9a0c12a3dee5fdd3590a0d450d496e240c880095e6bf9d0beb95574e726d", "output_index": 0}, "statement": "The request lacks specific context regarding the system, risks, or compliance requirements, but generally, governed live conformance testing is a standard procedure for validating production readiness.", "verdict": "approve"}], "participant_key": "persona:Critic#1", "status": "succeeded"}, "Challenger": {"authored_alias": "Challenger", "canonical_persona": {"name": "Skeptic", "version": "1.0.0"}, "identity_origin": "authored_alias", "member_id": "member:0913d569c5faf2e3af76d6116495da04afd7228ac9451e4b22e918d89d03e841", "outputs": [{"dissent": true, "output_identity": {"member_id": "member:0913d569c5faf2e3af76d6116495da04afd7228ac9451e4b22e918d89d03e841", "output_index": 0}, "statement": "Governed live conformance testing risks compromising system integrity and user privacy by exposing production environments to unpredictable real-world variables and potential security vulnerabilities.", "verdict": "reject"}], "participant_key": "persona:Skeptic#2", "status": "succeeded"}, "Critic": {"authored_alias": "ApproverB", "identity_origin": "authored_alias", "member_id": "member:909b9a0c12a3dee5fdd3590a0d450d496e240c880095e6bf9d0beb95574e726d", "output_identity": {"member_id": "member:909b9a0c12a3dee5fdd3590a0d450d496e240c880095e6bf9d0beb95574e726d", "output_index": 0}, "outputs": {"authored_alias": "ApproverB", "identity_origin": "authored_alias", "member_id": "member:909b9a0c12a3dee5fdd3590a0d450d496e240c880095e6bf9d0beb95574e726d", "output": "{\"confidence\": 0.95, \"statement\": \"The request lacks specific context regarding the system, risks, or compliance requirements, but generally, governed live conformance testing is a standard procedure for validating production readiness.\", \"verdict\": \"approve\"}", "output_identity": {"member_id": "member:909b9a0c12a3dee5fdd3590a0d450d496e240c880095e6bf9d0beb95574e726d", "output_index": 0}, "persona": {"name": "Critic", "version": "1.0.0"}, "provider_metadata": {"backend_kind": "llm", "completion_budget": 1024, "completion_status": "complete", "completion_tokens": 52, "container_type": "json", "done_reason": "stop", "model": "gemma4:12b", "prompt_eval_count": 118, "provider": "ollama", "structured_output_requested": true, "truncated": false, "vendor": "ollama"}, "structured": {"content": {"confidence": 0.95, "statement": "The request lacks specific context regarding the system, risks, or compliance requirements, but generally, governed live conformance testing is a standard procedure for validating production readiness.", "verdict": "approve"}, "persona": {"name": "Critic", "version": "1.0.0"}, "schema": {"declared_fields": ["confidence", "statement", "verdict"], "metadata": null, "payload_kind": "persona_output", "source": "authored_persona_config_io_schema", "type_tokens": {"confidence": "float", "statement": "string", "verdict": "string"}}, "status": "success", "trailing_prose": false}}, "participant_key": "persona:Critic#1", "status": "succeeded"}, "Skeptic": {"authored_alias": "Challenger", "identity_origin": "authored_alias", "member_id": "member:0913d569c5faf2e3af76d6116495da04afd7228ac9451e4b22e918d89d03e841", "output_identity": {"member_id": "member:0913d569c5faf2e3af76d6116495da04afd7228ac9451e4b22e918d89d03e841", "output_index": 0}, "outputs": {"authored_alias": "Challenger", "identity_origin": "authored_alias", "member_id": "member:0913d569c5faf2e3af76d6116495da04afd7228ac9451e4b22e918d89d03e841", "output": "{\"dissent\": true, \"statement\": \"Governed live conformance testing risks compromising system integrity and user privacy by exposing production environments to unpredictable real-world variables and potential security vulnerabilities.\", \"verdict\": \"reject\"}", "output_identity": {"member_id": "member:0913d569c5faf2e3af76d6116495da04afd7228ac9451e4b22e918d89d03e841", "output_index": 0}, "persona": {"name": "Skeptic", "version": "1.0.0"}, "provider_metadata": {"backend_kind": "llm", "completion_budget": 1024, "completion_status": "complete", "completion_tokens": 45, "container_type": "json", "done_reason": "stop", "model": "gemma4:12b", "prompt_eval_count": 113, "provider": "ollama", "structured_output_requested": true, "truncated": false, "vendor": "ollama"}, "structured": {"content": {"dissent": true, "statement": "Governed live conformance testing risks compromising system integrity and user privacy by exposing production environments to unpredictable real-world variables and potential security vulnerabilities.", "verdict": "reject"}, "persona": {"name": "Skeptic", "version": "1.0.0"}, "schema": {"declared_fields": ["dissent", "statement", "verdict"], "metadata": null, "payload_kind": "persona_output", "source": "authored_persona_config_io_schema", "type_tokens": {"dissent": "boolean", "statement": "string", "verdict": "string"}}, "status": "success", "trailing_prose": false}}, "participant_key": "persona:Skeptic#2", "status": "succeeded"}, "Summariser": {"authored_alias": "ApproverA", "identity_origin": "authored_alias", "member_id": "member:3b7190616361ef4a7fbe5dddf533beab6496f1ef41897d404e5a06ee7906ed62", "output_identity": {"member_id": "member:3b7190616361ef4a7fbe5dddf533beab6496f1ef41897d404e5a06ee7906ed62", "output_index": 0}, "outputs": {"authored_alias": "ApproverA", "identity_origin": "authored_alias", "member_id": "member:3b7190616361ef4a7fbe5dddf533beab6496f1ef41897d404e5a06ee7906ed62", "output": "{\"confidence\": 0.95, \"statement\": \"Governed live conformance testing should proceed as it ensures the system meets regulatory requirements and operational standards in a controlled environment.\", \"verdict\": \"approve\"}", "output_identity": {"member_id": "member:3b7190616361ef4a7fbe5dddf533beab6496f1ef41897d404e5a06ee7906ed62", "output_index": 0}, "persona": {"name": "Summariser", "version": "1.0.0"}, "provider_metadata": {"backend_kind": "llm", "completion_budget": 1024, "completion_status": "complete", "completion_tokens": 44, "container_type": "json", "done_reason": "stop", "model": "gemma4:12b", "prompt_eval_count": 118, "provider": "ollama", "structured_output_requested": true, "truncated": false, "vendor": "ollama"}, "structured": {"content": {"confidence": 0.95, "statement": "Governed live conformance testing should proceed as it ensures the system meets regulatory requirements and operational standards in a controlled environment.", "verdict": "approve"}, "persona": {"name": "Summariser", "version": "1.0.0"}, "schema": {"declared_fields": ["confidence", "statement", "verdict"], "metadata": null, "payload_kind": "persona_output", "source": "authored_persona_config_io_schema", "type_tokens": {"confidence": "float", "statement": "string", "verdict": "string"}}, "status": "success", "trailing_prose": false}}, "participant_key": "persona:Summariser#0", "status": "succeeded"}}, "multiplicity": {"classification": "single_output_materialisation", "multiple_output_members": [], "note": "single-output materialisation: every succeeded member materialised exactly one validated JSON document under R-28 cardinality-validated admission", "unsupported_member_declarations": []}, "output": "{\"confidence\": 0.95, \"statement\": \"The request lacks specific context regarding the system, risks, or compliance requirements, but generally, governed live conformance testing is a standard procedure for validating production readiness.\", \"verdict\": \"approve\"}", "selected": {"non_selected": ["Skeptic", "Summariser"], "output_key": "Critic", "participant_key": "persona:Critic#1", "persona": {"name": "Critic", "version": "1.0.0"}, "typed": true, "value": {"confidence": 0.95, "statement": "The request lacks specific context regarding the system, risks, or compliance requirements, but generally, governed live conformance testing is a standard procedure for validating production readiness.", "verdict": "approve"}, "value_type": "object"}, "selected_persona": {"name": "Critic", "version": "1.0.0"}}
+declared composition outputs (stage_ScenaOutputs): {"branches_second_branch_id": "model_based_testing", "challenger_statement": "Governed live conformance testing risks compromising system integrity and user privacy by exposing production environments to unpredictable real-world variables and potential security vulnerabilities.", "downstream_output": "This statement is **True** and accurately describes a core principle of high-assurance software engineering and systems governance.\n\nHere is a breakdown of why this statement is technically accurate:\n\n### 1. Determinism (The \"How\")\nIn computing, **determinism** means that given a specific input and a specific initial state, the system will always produce the exact same output. \n*   **Why it matters for conformance:** If a test is non-deterministic (e.g., it relies on random numbers, varying network latencies, or race conditions), you cannot be certain if a \"pass\" was due to correct logic or simply \"lucky\" timing. Determinism ensures that a test result is a reliable indicator of system behavior.\n\n### 2. Live Conformance (The \"When\")\n**Live conformance** refers to testing that occurs during the actual execution of the system (runtime) rather than just in a pre-deployment staging environment.\n*   **Why it matters for governance:** It ensures that the system doesn't just *start* in a compliant state, but *stays* in a compliant state as it processes real-world data and undergoes state changes.\n\n### 3. Collective Execution (The \"What\")\nThis refers to the behavior of the entire system\u2014including its various modules, microservices, and integrated components\u2014working together as a whole.\n*   **Why it matters for governance:** Individual components might pass unit tests, but \"collective execution\" ensures that the interaction between components doesn't violate safety or regulatory rules (e.g., a banking app ensuring that a transfer doesn't exceed a total daily limit across multiple different accounts).\n\n### 4. Governance Boundaries (The \"Goal\")\nGovernance boundaries are the \"rules of the road\"\u2014legal requirements, safety protocols, ethical constraints, or business logic limits.\n*   **Example:** In an autonomous vehicle, a governance boundary might be \"never exceed a specific velocity in a school zone.\" Deterministic live conformance testing verifies that the software's logic consistently respects this boundary in real-time.\n\n### Summary of the Mechanism:\n*   **Verifiable:** The results can be audited and proven.\n*   **Repeatable:** Running the same scenario again yields the same result.\n*   **Real-time:** The check happens instantly, allowing for immediate intervention if a boundary is breached.\n\n**Conclusion:** The statement is a sophisticated way of saying: *\"We use consistent, repeatable tests during live operation to make sure the whole system follows the rules at all times.\"*", "scribe_statement": "Deterministic live conformance testing ensures that collective execution remains within predefined governance boundaries by providing verifiable, repeatable results in real-time.", "scribe_verdict": "approve"}
+recorded request[0] io_schema: {"outputs": {"fields": {"confidence": "float", "statement": "string", "verdict": "string"}, "multiplicity": "single", "type": "persona_output"}}
+recorded request[1] io_schema: {"outputs": {"fields": {"confidence": "float", "statement": "string", "verdict": "string"}, "multiplicity": "single", "type": "persona_output"}}
+recorded request[2] io_schema: {"outputs": {"fields": {"argument": "string", "branch_id": "string", "verdict": "string"}, "multiplicity": "multiple", "type": "persona_output_list"}}
+recorded request[3] io_schema: None (schema-less)
+recorded request[4] io_schema: {"outputs": {"fields": {"confidence": "float", "statement": "string", "verdict": "string"}, "multiplicity": "single", "type": "persona_output"}}
+recorded request[5] io_schema: {"outputs": {"fields": {"dissent": "boolean", "statement": "string", "verdict": "string"}, "multiplicity": "single", "type": "persona_output"}}
+recorded request[6] io_schema: {"outputs": {"fields": {"confidence": "float", "statement": "string", "verdict": "string"}, "multiplicity": "single", "type": "persona_output"}}
+recorded provider_request[0] parameters.format: {"properties": {"confidence": {"type": "number"}, "statement": {"type": "string"}, "verdict": {"type": "string"}}, "required": ["confidence", "statement", "verdict"], "type": "object"}
+recorded provider_request[1] parameters.format: {"properties": {"confidence": {"type": "number"}, "statement": {"type": "string"}, "verdict": {"type": "string"}}, "required": ["confidence", "statement", "verdict"], "type": "object"}
+recorded provider_request[2] parameters.format: {"items": {"properties": {"argument": {"type": "string"}, "branch_id": {"type": "string"}, "verdict": {"type": "string"}}, "required": ["argument", "branch_id", "verdict"], "type": "object"}, "type": "array"}
+recorded provider_request[3] parameters.format: absent (schema-less)
+recorded provider_request[4] parameters.format: {"properties": {"confidence": {"type": "number"}, "statement": {"type": "string"}, "verdict": {"type": "string"}}, "required": ["confidence", "statement", "verdict"], "type": "object"}
+recorded provider_request[5] parameters.format: {"properties": {"dissent": {"type": "boolean"}, "statement": {"type": "string"}, "verdict": {"type": "string"}}, "required": ["dissent", "statement", "verdict"], "type": "object"}
+recorded provider_request[6] parameters.format: {"properties": {"confidence": {"type": "number"}, "statement": {"type": "string"}, "verdict": {"type": "string"}}, "required": ["confidence", "statement", "verdict"], "type": "object"}
+live wire[0]:
+  payload.model: gemma4:12b
+  payload.stream: False
+  payload.options: {"num_predict": 1024, "temperature": 0.0}
+  payload.format: {"properties": {"confidence": {"type": "number"}, "statement": {"type": "string"}, "verdict": {"type": "string"}}, "required": ["confidence", "statement", "verdict"], "type": "object"}
+  payload.prompt (last 240 chars): The response must conform exactly to this authored output schema (fields marked required must be present): {"outputs":{"fields":{"confidence":"float","statement":"string","verdict":"string"},"multiplicity":"single","type":"persona_output"}}
+  raw.model (Ollama echo): gemma4:12b
+  raw.response (first 500 chars): {
+  "confidence": 0.95,
+  "statement": "Deterministic live conformance testing ensures that collective execution remains within predefined governance boundaries by providing verifiable, repeatable results in real-time.",
+  "verdict": "approve"
+}
+live wire[1]:
+  payload.model: gemma4:12b
+  payload.stream: False
+  payload.options: {"num_predict": 1024, "temperature": 0.0}
+  payload.format: {"properties": {"confidence": {"type": "number"}, "statement": {"type": "string"}, "verdict": {"type": "string"}}, "required": ["confidence", "statement", "verdict"], "type": "object"}
+  payload.prompt (last 240 chars): The response must conform exactly to this authored output schema (fields marked required must be present): {"outputs":{"fields":{"confidence":"float","statement":"string","verdict":"string"},"multiplicity":"single","type":"persona_output"}}
+  raw.model (Ollama echo): gemma4:12b
+  raw.response (first 500 chars): {
+  "confidence": 0.95,
+  "statement": "Deterministic live conformance testing ensures that collective execution remains within predefined safety and operational boundaries in real-time.",
+  "verdict": "approve"
+}
+live wire[2]:
+  payload.model: gemma4:12b
+  payload.stream: False
+  payload.options: {"num_predict": 1024, "temperature": 0.0}
+  payload.format: {"items": {"properties": {"argument": {"type": "string"}, "branch_id": {"type": "string"}, "verdict": {"type": "string"}}, "required": ["argument", "branch_id", "verdict"], "type": "object"}, "type": "array"}
+  payload.prompt (last 240 chars): g exactly to this authored output schema (fields marked required must be present in every document): {"outputs":{"fields":{"argument":"string","branch_id":"string","verdict":"string"},"multiplicity":"multiple","type":"persona_output_list"}}
+  raw.model (Ollama echo): gemma4:12b
+  raw.response (first 500 chars): [
+  {
+    "argument": "Focus on formal verification methods to mathematically prove system properties against specifications.",
+    "branch_id": "formal_verification",
+    "verdict": "approve"
+  },
+  {
+    "argument": "Explore model-based testing to automatically generate test cases from state machine representations.",
+    "branch_id": "model_based_testing",
+    "verdict": "approve"
+  }
+]
+live wire[3]:
+  payload.model: gemma4:12b
+  payload.stream: False
+  payload.options: {"num_predict": 1024, "temperature": 0.0}
+  payload.format: ABSENT (schema-less wire parity)
+  payload.prompt (last 240 chars): {"question": "Deterministic live conformance testing ensures that collective execution remains within predefined governance boundaries by providing verifiable, repeatable results in real-time."}
+  raw.model (Ollama echo): gemma4:12b
+  raw.response (first 500 chars): This statement is **True** and accurately describes a core principle of high-assurance software engineering and systems governance.
+
+Here is a breakdown of why this statement is technically accurate:
+
+### 1. Determinism (The "How")
+In computing, **determinism** means that given a specific input and a specific initial state, the system will always produce the exact same output. 
+*   **Why it matters for conformance:** If a test is non-deterministic (e.g., it relies on random numbers, varying netw
+live wire[4]:
+  payload.model: gemma4:12b
+  payload.stream: False
+  payload.options: {"num_predict": 1024, "temperature": 0.0}
+  payload.format: {"properties": {"dissent": {"type": "boolean"}, "statement": {"type": "string"}, "verdict": {"type": "string"}}, "required": ["dissent", "statement", "verdict"], "type": "object"}
+  payload.prompt (last 240 chars):  The response must conform exactly to this authored output schema (fields marked required must be present): {"outputs":{"fields":{"dissent":"boolean","statement":"string","verdict":"string"},"multiplicity":"single","type":"persona_output"}}
+  raw.model (Ollama echo): gemma4:12b
+  raw.response (first 500 chars): {"dissent": true, "statement": "Governed live conformance testing risks compromising system integrity and user privacy by exposing production environments to unpredictable real-world variables and potential security vulnerabilities.", "verdict": "reject"}
+live wire[5]:
+  payload.model: gemma4:12b
+  payload.stream: False
+  payload.options: {"num_predict": 1024, "temperature": 0.0}
+  payload.format: {"properties": {"confidence": {"type": "number"}, "statement": {"type": "string"}, "verdict": {"type": "string"}}, "required": ["confidence", "statement", "verdict"], "type": "object"}
+  payload.prompt (last 240 chars): The response must conform exactly to this authored output schema (fields marked required must be present): {"outputs":{"fields":{"confidence":"float","statement":"string","verdict":"string"},"multiplicity":"single","type":"persona_output"}}
+  raw.model (Ollama echo): gemma4:12b
+  raw.response (first 500 chars): {"confidence": 0.95, "statement": "The request lacks specific context regarding the system, risks, or compliance requirements, but generally, governed live conformance testing is a standard procedure for validating production readiness.", "verdict": "approve"}
+live wire[6]:
+  payload.model: gemma4:12b
+  payload.stream: False
+  payload.options: {"num_predict": 1024, "temperature": 0.0}
+  payload.format: {"properties": {"confidence": {"type": "number"}, "statement": {"type": "string"}, "verdict": {"type": "string"}}, "required": ["confidence", "statement", "verdict"], "type": "object"}
+  payload.prompt (last 240 chars): The response must conform exactly to this authored output schema (fields marked required must be present): {"outputs":{"fields":{"confidence":"float","statement":"string","verdict":"string"},"multiplicity":"single","type":"persona_output"}}
+  raw.model (Ollama echo): gemma4:12b
+  raw.response (first 500 chars): {"confidence": 0.95, "statement": "Governed live conformance testing should proceed as it ensures the system meets regulatory requirements and operational standards in a controlled environment.", "verdict": "approve"}
+Deliberate agreement result: reached (procedure unanimous_agreement)
+Review agreement result: reached (procedure majority_agreement)
+honest-degradation plan: if Deliberate does not reach agreement the downstream gates fail honestly; if Review does not reach agreement the explicit not_reached non-success is itself acceptable LIVE-C06/M7-A13 evidence (genuine disagreement OR insufficient agreement) — never repaired, retried or fabricated
+dispatched personas (spy capture, canonical names): ["Critic", "Critic", "Echo", "Explorer", "Skeptic", "Summariser", "Summariser"]
+model resolutions: [{"canonical": "default", "substituted": "gemma4:12b"}, {"canonical": "default", "substituted": "gemma4:12b"}, {"canonical": "default", "substituted": "gemma4:12b"}, {"canonical": "default", "substituted": "gemma4:12b"}, {"canonical": "default", "substituted": "gemma4:12b"}, {"canonical": "default", "substituted": "gemma4:12b"}, {"canonical": "default", "substituted": "gemma4:12b"}]
+wire entries: 7 (member-format: 6; schema-less Echo: 1)
+per-member typed validation: ["Scribe:ok", "Assessor:ok", "ApproverA:ok", "ApproverB:ok", "Challenger:ok", "Branches:ok"]
+Branches output documents: 2; multiplicity classification: cardinality_validated_materialisation
+consume output (first 240 chars): This statement is **True** and accurately describes a core principle of high-assurance software engineering and systems governance.
+
+Here is a breakdown of why this statement is technically accurate:
+
+### 1. Determinism (The "How")
+In compu
+declared scribe_statement matches alias-indexed reference: True
+declared branches_second_branch_id: model_based_testing (alias-indexed outputs.1 traversal)
+Deliberate threshold: {"kind": "unanimity", "participants": 3, "required": 3, "top_group_size": 3}
+Deliberate agreed_value: approve (string)
+Review threshold: {"kind": "strict_majority", "participants": 3, "required": 2, "top_group_size": 2}
+Review agreed_value: approve
+Review groups: [{"size": 2, "value": "approve"}, {"size": 1, "value": "reject"}]
+Review dissent entries: [{"dissent_field": "dissent", "dissent_value": true, "output_key": "Skeptic", "participant_key": "persona:Skeptic#2"}]
+journal records: 8; collective results: 2
+  record: persona=Summariser stage=stage_Deliberate alias=Scribe member_id=member:e944208ef1172863322ca1d2199643cee21a628ba40d90a591c4e88146098ca5 output_index=0 record_version=2
+  record: persona=Critic stage=stage_Deliberate alias=Assessor member_id=member:9bb7c92580fd5879aa27688224df91f6384734eff7b6c94824a31828af9003f6 output_index=0 record_version=2
+  record: persona=Explorer stage=stage_Deliberate alias=Branches member_id=member:2756f64d9ae81807e692661ab14be9a8e7d6132b46b2f3e16665ba81468106c3 output_index=0 record_version=2
+  record: persona=Explorer stage=stage_Deliberate alias=Branches member_id=member:2756f64d9ae81807e692661ab14be9a8e7d6132b46b2f3e16665ba81468106c3 output_index=1 record_version=2
+  record: persona=Echo stage=stage_Consume alias=None member_id=None output_index=None record_version=1
+  record: persona=Skeptic stage=stage_Review alias=Challenger member_id=member:0913d569c5faf2e3af76d6116495da04afd7228ac9451e4b22e918d89d03e841 output_index=0 record_version=2
+  record: persona=Critic stage=stage_Review alias=ApproverB member_id=member:909b9a0c12a3dee5fdd3590a0d450d496e240c880095e6bf9d0beb95574e726d output_index=0 record_version=2
+  record: persona=Summariser stage=stage_Review alias=ApproverA member_id=member:3b7190616361ef4a7fbe5dddf533beab6496f1ef41897d404e5a06ee7906ed62 output_index=0 record_version=2
+  collective: stage=stage_Deliberate procedure=unanimous_agreement
+  collective: stage=stage_Review procedure=majority_agreement
+Deliberate collective member_references: [{"alias": "Assessor", "canonical": "Critic", "member_id": "member:9bb7c9258\u2026"}, {"alias": "Branches", "canonical": "Explorer", "member_id": "member:2756f64d9\u2026"}, {"alias": "Scribe", "canonical": "Summariser", "member_id": "member:e944208ef\u2026"}]
+replay success payload identity: {"authored_alias": "Scribe", "execution_id": "trace:WS6CClusterLive", "input_hash": "c797a30d8fabd4acb18be044f0f193759ac85203e92f8a769371cb8e68e419ff", "invocation_index": 1, "member_id": "member:e944208ef1172863322ca1d2199643cee21a628ba40d90a591c4e88146098ca5", "output_index": 0, "persona_name": "Summariser", "persona_version": "1.0.0", "schema_identity": "065ca0ca1ff45ce827558abcef4d78a771472e1cd98694ea15544a04e08f1fb9", "stage_id": "stage_Deliberate"}
+replay success payload digest matches record: True
+tamper replay outcome: ScenaOutcome.FAILED; diagnostics: ["replay.journal.integrity_mismatch"]
+missing replay outcome: ScenaOutcome.FAILED; diagnostics: ["replay.journal.missing_record"]
+envelope provider_metadata (Consume): {"backend_kind": "llm", "completion_budget": 1024, "completion_status": "complete", "completion_tokens": 529, "container_type": "prose", "done_reason": "stop", "model": "gemma4:12b", "prompt_eval_count": 42, "provider": "ollama", "truncated": false, "vendor": "ollama"}
+wire format-kind counts: {"conf": 4, "explorer": 1, "skeptic": 1}
+checks:
+  [PASS] LIVE-C01 — M7-A03: all six authored aliased cluster members (Scribe, Assessor, Branches, ApproverA, ApproverB, Challenger) dispatched and executed against the actual authorised live LLM with succeeded status in the alias-keyed member views (spy capture + member-format wire payloads recorded; participant attribution per member)
+  [PASS] LIVE-C01b — M7-A04/M7-A05: every live member response passed strict parsing and CIET validation — alias-keyed outputs carry typed documents (verdict:string, statement:string, confidence:number; Skeptic dissent:boolean; Explorer argument/branch_id:string with output_identity), with no repair and no retry
+  [PASS] LIVE-C02 — M7-A06: R-28 multiple-output materialisation demonstrated live — the Branches (Explorer) member materialised 2 strictly-parsed, CIET-validated typed documents, each carrying consistent {member_id, output_index} output_identity, classified cardinality_validated_materialisation on the stage envelope
+  [PASS] LIVE-C03 — M7-A07: authored output cardinality enforced (min_outputs 2, max_outputs 3): 2 documents materialised — a cardinality violation would have failed the whole invocation explicitly (runtime.stage.persona_output_cardinality_failed, M4 accepted contract)
+  [PASS] LIVE-C04 — M7-A08: typed alias-indexed downstream binding succeeds — the Consume stage executed through the accepted WS-3 binding consuming ${stages.Deliberate.members.Scribe.outputs.0.statement} (its prompt contains the selected Scribe statement), and the declared composition outputs resolved through zero-based alias-indexed traversal (scribe_statement, scribe_verdict, branches_second_branch_id via outputs.1.branch_id, downstream_output) with no binding-reference error
+  [PASS] LIVE-C05 — M7-A12: the authored unanimous_agreement procedure executed deterministically over live contributions and REACHED agreement (runtime_local_deterministic_agreement classification; unanimity threshold over 3 eligible participants; agreed_value approve)
+  [PASS] LIVE-C05b — the authored majority_agreement procedure executed deterministically over live contributions on the Review stage with a strict-majority threshold: reached — either outcome is a deterministic majority-agreement result (no silent fallback to first_non_empty; M6 commission §13)
+  [PASS] LIVE-C06 — M7-A13: genuine disagreement evidenced: Review reached a strict majority WITH attributable dissent (1 dissenting participant(s); 2 decision groups) — dissent never inferred from non-selection
+  [PASS] LIVE-C06b — M7-A14: abstention and dissent distinctions preserved in the live agreement evidence — abstained_participants and dissenting_participants are separate recorded dimensions; Deliberate fabricated NO dissent (all participants approved); Review dissent entries carry participant_key/dissent_value/output_key; refusal and failure remain distinct classes (ineligible_participants mapping)
+  [PASS] LIVE-C07 — M7-A15: governance refusal excludes unauthorised execution — evidenced by SECTION 1 (all-refused admission gate; zero provider invocations; explicit agreement_not_reached non-success; zero journal writes; refusal distinct from dissent)
+  [PASS] LIVE-C08b — M7-A17: per-document {member_id, output_index} journal identity demonstrated — 7 aliased per-document records (record_version 2; Scribe/Assessor/Branches×n/ApproverA/ApproverB/Challenger) plus the legacy Echo record (record_version 1, no identity dimensions, no silent reinterpretation); the Branches documents share one stable member_id with zero-based contiguous output indices and verified canonical-JSON SHA-256 integrity
+  [PASS] LIVE-C08 — M7-A16: collective-result journalling demonstrated — exactly one collective record for (stage_Deliberate, unanimous_agreement) whose journalled decision outcome MATCHES the actual selected agreement result (M6 integration requirement: a reached agreement is never journalled as a first_non_empty decision), with member_references carrying authored_alias + member_id + canonical_persona, governance_eligibility and collective_provenance evidence; the Review collective record is also journalled under majority_agreement
+  [FAIL] LIVE-C09 — M7-A18: recorded replay completes with ZERO provider calls — the Scribe output_index-0 record replays successfully under the recorded member/output identity (member_id, output_index 0, authored_alias Scribe; canonical-JSON SHA-256 digest verified; governance revalidated; recorded typed output preserved); a tampered record fails explicitly (replay.journal.integrity_mismatch, FAILED, no reuse payload) and a missing record fails explicitly (replay.journal.missing_record, FAILED); wire length unchanged (7 → 7)
+  [PASS] LIVE-C10 — M7-A19: actual provider/model attribution evidenced — every wire payload model and every Ollama model echo is gemma4:12b; every canonical resolution was the literal "default" and the substitution to gemma4:12b is recorded (honest qualification: envelope provider_metadata.model carries the pre-substitution identity "default"); provider_metadata identifies provider "ollama"
+  [PASS] M7-A09 — M7-A09: PPRST logical member identities remain attributable — the stable member:<sha256> identity is identical across the alias-keyed member view, the per-document output_identity, the accepted-output journal record and the collective member_references (M2 accepted identity contract: ws6c-member-registry:1.0)
+  [PASS] M7-A10 — M7-A10: canonical persona identity remains separately attributable — canonical_persona {name: Summariser, version: 1.0.0} with identity_origin authored_alias and canonical participant keys (persona:Summariser#n), while the legacy canonical member key remains present alongside the alias key (no silent canonical-name fallback)
+  [PASS] NSO-01 — every member wire payload carries format == the certified native JSON-Schema translation of its authored io_schema (import-time parity cross-check ×3): exactly 4 confidence members, 1 Skeptic, 1 multiple-mode Explorer (multiplicity-agnostic per-document schema, no array wrapper)
+  [PASS] NSO-02 — every member wire payload options are exactly {temperature, num_predict} with num_predict == DEFAULT_COMPLETION_BUDGET (1024)
+  [PASS] NSO-03 — the schema-less Echo wire payload carries NO format key (opaque-text fallback preserved)
+  [PASS] M3-compat — the additive alias-keyed member view preserves the existing canonical member keys alongside the alias keys (existing unaliased result shapes unchanged; WS6-A/B compatibility retained)
+verdict: FAIL
+
+========================================================================
+SECTION 4 — GLOBAL RECONCILIATION AND M7-A01..A20 ACCEPTANCE MATRIX
+========================================================================
+executed authorised-endpoint invocations: 7 (planned bounds [3, 7])
+evidence-class legend (checklist §4): LIVE = actual live LLM execution; COMPONENT = component-level execution over LIVE journal records (replay contract); STATIC = static/AST contract verification; REGRESSION = targeted unit battery
+checks:
+  [PASS] G0-11.executed-count — executed invocation count within the recorded bounded population (3 Deliberate member calls + at most 1 Echo call + 3 Review member calls; refusal scenario 0)
+  [PASS] GLOBAL.model-attribution — every authorised-endpoint wire payload names the mandatory baseline gemma4:12b (no alternative model, no substitution beyond the recorded "default" resolution)
+  [PASS] GLOBAL.resolutions — every model resolution was the canonical literal "default", substituted to gemma4:12b and recorded (M7-A19 honest-qualification attribution)
+  [PASS] GLOBAL.redaction — M7-A20: live execution evidence is complete, attributable and redacted — this log carries fixture source, wire payloads, model resolutions, agreement evidence, journal/replay evidence and per-check verdicts, with every endpoint-derived token replaced by <REDACTED-ENDPOINT> (G0-09 demonstrated the filter)
+M7-A01..A20 acceptance matrix:
+  [PASS] M7-A01 (LIVE-G0 probe) — authorised live provider/model confirmed (baseline gemma4:12b present)
+  [PASS] M7-A02 (LIVE-G0 gate) — LIVE-G0 safeguards pass (G0-01..G0-15)
+  [PASS] M7-A03 (LIVE) — at least two authored aliased members execute live (all six executed)
+  [PASS] M7-A04 (LIVE) — strict JSON parsing succeeds for every applicable output
+  [PASS] M7-A05 (LIVE) — every applicable output passes CIET validation (typed content)
+  [PASS] M7-A06 (LIVE) — R-28 multiple-output materialisation demonstrated
+  [PASS] M7-A07 (LIVE) — authored output cardinality enforced (min 2 / max 3)
+  [PASS] M7-A08 (LIVE) — typed alias-indexed downstream binding succeeds
+  [PASS] M7-A09 (LIVE) — PPRST logical member identities remain attributable
+  [PASS] M7-A10 (LIVE) — canonical persona identity remains separately attributable
+  [PASS] M7-A11 (REGRESSION) — first_non_empty compatibility preserved — evidence class: targeted WS6-C regression battery (M6 accepted; re-run in the final regression) plus LIVE evidence that authored procedures resolve explicitly with NO silent first_non_empty fallback (LIVE-C05b). A static/deterministic-mock class is NOT represented as live inference for this gate; the gate requires compatibility, not live first_non_empty execution, and is classified honestly
+  [PASS] M7-A12 (LIVE) — at least one authorised agreement procedure demonstrated live (unanimous_agreement reached; majority_agreement additionally executed — PASS)
+  [PASS] M7-A13 (LIVE) — genuine disagreement or insufficient agreement evidenced
+  [PASS] M7-A14 (LIVE) — abstention/dissent distinctions preserved
+  [PASS] M7-A15 (LIVE) — governance refusal excludes unauthorised execution (zero-cost admission-gate refusal)
+  [PASS] M7-A16 (LIVE) — collective-result journalling demonstrated
+  [PASS] M7-A17 (LIVE) — per-document {member_id, output_index} journal identity demonstrated
+  [FAIL] M7-A18 (COMPONENT) — recorded replay completes with zero provider calls (replay contract over LIVE journal records; wire length asserted unchanged)
+  [PASS] M7-A19 (LIVE) — actual provider/model attribution or explicit absence recorded honestly
+  [PASS] M7-A20 (STATIC+LOG) — live execution evidence complete, attributable and redacted
+
+========================================================================
+FINAL VERDICT: FAIL
+========================================================================
+scenario verdicts: refusal=PASS live=FAIL global=PASS g0=PASS
+failed M7 gates: ["M7-A18"]
+evidence: record this log (WS6C-M7-LIVE-RUNNER-OUTPUT-01.txt) as the WS6C-I-D10 execution basis in WS6C-M7-LIVE-CONFORMANCE-IMPLEMENTATION-REPORT-01.md; targeted regression and the single full-unit run are governed by checklist §6; XM8/XM7 preservation remains proposal-only
+qualifications carried: durable restart after process termination is NOT established (the accepted journal remains in-memory — M5 recorded qualification); recorded replay is same-process (S-1)

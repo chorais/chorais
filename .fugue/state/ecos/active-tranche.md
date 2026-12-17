@@ -86,3 +86,61 @@ preconditions MET with cited evidence (+15); consistent lineage
 agrees with repository signals (+10); fresh same-day closure chain
 corroborated across state domain, registry and history root. No negative
 signals; no contradiction surfaced.
+
+---
+
+## Additive Record — Cross-programme instrument receipt (D-ACT precedent), 2026-12-16
+
+Two ECOS-F:15-bound instruments (WS-D Preservation Acceptance-01;
+WS-E Opening & Behaviour-Realisation Readiness-01) were received and
+filed verbatim under ECOS-F/ at the history root. Pre-execution
+verification established a material conflict with the closed ECOS-F:15
+record (WS-E already COMPLETE · ACCEPTED · CLOSED · PRESERVED per
+WS-E-CLOSURE-AND-PRESERVATION-01 and tranche-map §184; F:15 CLOSED;
+WS-E-9 NOT JUSTIFIED adopted; LRV R-6 routes WS-E-* re-execution → WS-S),
+triggering the WS-E commission's own §15 stop condition.
+
+Full evidence, conflict matrix C-1..C-8 and corrective Options A/B/C:
+`ECOS-F/ECOS-F-15-WS-E-OPENING-EXECUTION-STOP-AND-RETURN-01.md`;
+session-log §68 (Tranche-17 directory).
+
+**No ECOS-F:17 state change**: WS-G remains OPEN pending final closure;
+WS-S remains uncommenced; no commits, no remote push; all records
+additive and attributable. Awaiting the Authority's Option A/B/C
+determination.
+
+---
+
+## Additive Record — Option A WITHDRAWAL EXECUTED; sequencing determination (D-5/D-7/D-9), 2026-12-16
+
+The Authority's Option A determination was issued and recorded verbatim at
+`ECOS-F/AUTHORITY-ECOS-F-15-WS-E-WITHDRAWAL-AND-MVP-PRIORITY-DETERMINATION-01.md`:
+
+- **D-1** the WS-E stop-and-return is ACCEPTED; **D-2** both conflicting
+  ECOS-F:15 instruments (WS-D-PRESERVATION-ACCEPTANCE-01;
+  WS-E-OPENING-AND-BEHAVIOUR-REALISATION-READINESS-01) are WITHDRAWN as to
+  operative effect (additive annotations filed on both; originals unchanged
+  in history).
+- **D-3/D-4** WS-D and WS-E acceptance remain VALID AND PROTECTED;
+  ECOS-F:15 and ECOS-F:16 remain CLOSED; no retrospective amendment.
+- **D-5 — ECOS-F:17 remains OPEN AND ACTIVE, PAUSED NOT DORMANT** (record
+  here per disposition §11): implicitly paused because it is not the current
+  tranche of activity — Chorais MVP is. This is a sequencing decision, NOT a
+  lifecycle transition (disposition §5). No state field above is altered:
+  Status remains ACTIVE; no suspension, dormancy, reclassification, transfer
+  or reopening. All existing F:17 obligations (WS-G final closure act
+  pending; WS-S commencement pending; CF/DP registers) remain binding and
+  undischarged.
+- **D-7** Chorais MVP Execution Realisation (CHORAIS-MVP-ER-01) is the
+  IMMEDIATE IMPLEMENTATION PRIORITY until its final acceptance.
+- **D-9/D-10** further ECOS-F implementation decisions and any ECOS-G
+  opening are DEFERRED/RESERVED until Chorais MVP closure (post-MVP review
+  per disposition §7; no outcome predetermined).
+- **D-11** R-3 compareValues() and QF-OB-1 remain MONITOR.
+- **D-12** no programme, tranche or workstream opened, closed, suspended or
+  made dormant; **D-13** no implementation, publication or remote-push
+  authority granted.
+
+Session-log record: Tranche-17 session-log §69. Registry record: refresh-457
+log entry, `.fugue/programmes/INDEX.md` (row unchanged). MVP-side receipt:
+`.fugue/state/CHORAIS-MVP-ER/active-tranche.md` (additive) + MVP session log.

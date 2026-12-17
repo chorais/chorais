@@ -1,0 +1,66 @@
+// WS5-B P4 E2E-B4 — governance refusal of Level-S persona participants.
+// There is NO authored refusal vocabulary: the refusal is a runtime
+// governance outcome produced by the accepted WS5-A admission gate inside
+// the existing PersonaExecutor. In the canonical mirror route the persona
+// runtime context's provider allowlist is narrowed (accepted WS5-A E2E-P7
+// pattern) so both participants are refused before provider execution
+// (X9.E002, refused_before_provider_execution=True). Recorded authorability
+// limitation (RC-WS5A-P-1 territory): authored persona stages share the
+// scena default provider binding (per-participant provider authoring does
+// not exist for persona rows), so allowlist narrowing refuses BOTH
+// participants — admission is still evaluated independently per
+// participant. The refused participants are excluded from the selected,
+// eligible and merge_order populations and no successful output is
+// published for them. Commission
+// AUTHORITY-CHORAIS-MVP-ER-01-WS5B-P4-AUTHORED-END-TO-END-CONFORMANCE-01.
+// Canonical conformance execution: tests/unit/test_ws5b_p4_e2e.py.
+persona > cognition Analyst@1.0.0 {
+  description: "Deterministic refused participant persona."
+  reasoning_modality: "analytical"
+}
+
+persona > cognition Reviewer@1.0.0 {
+  description: "Deterministic refused reviewer persona."
+  reasoning_modality: "evaluative"
+}
+
+scena > WS5BParallelGovernanceRefusal@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Ana : persona > parallel {
+    as persona {
+      Analyst(question: "Refuse me politely.")
+    }
+    goto Bob
+  }
+  stage Bob : persona > parallel {
+    as persona {
+      Reviewer(question: "Refuse me too.")
+    }
+    goto J
+  }
+  stage J > aggregate strategy ALL { goto End }
+  stage End {}
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}

@@ -30,6 +30,7 @@ from dataclasses import replace
 from typing import Any, Mapping
 
 from chord.errors import ChordIRError
+from chord.ir.effective_builder import AUTHORED_CLUSTER_ARGUMENT_KEY
 from chord.ir.types import (
     BooleanIR,
     InterpolatedStringIR,
@@ -48,9 +49,11 @@ from chorais.scena.canonical import (
     CanonicalTransition,
 )
 
-__all__ = ["lower_assembly_stages"]
+__all__ = ["lower_assembly_stages", "lower_cluster_stages"]
 
 _LOWERING_SCHEMA = "alpha-demo-4/wp1"
+
+_WS6A_CLUSTER_LOWERING_SCHEMA = "ws6a-cluster-lowering/1"
 
 
 # ── ValueIR → JSON-safe conversion ────────────────────────────────────────────
@@ -511,3 +514,147 @@ def _assembly_by_key(assemblies: list[tuple[str, Any]], assembly_key: str) -> An
         if key == assembly_key:
             return assembly
     raise ChordIRError(f"internal: assembly '{assembly_key}' not found during lowering")
+
+
+# ── WS6-A cluster-stage lowering ─────────────────────────────────────────────
+
+
+def lower_cluster_stages(
+    canonical_scena: CanonicalScena,
+    file_ir: Any,
+    scena_ir: Any,
+    *,
+    filename: str | None = None,
+) -> CanonicalScena:
+    """Attest and carry evidence for Chord-authored cluster stages (WS6-A).
+
+    Conservative trigger: only canonical stages whose type is ``cluster`` are
+    touched; scenas without authored cluster stages are returned unchanged
+    (golden byte-identity preserved). The canonicalisation chain already
+    carries the authored cluster/persona invocation rows and their reserved
+    carriage arguments (``__authored_cluster__`` attached by the
+    effective builder's WS6-A carriage, ``__ws5a_authored_persona__`` by the
+    accepted WS5-A carriage), so this pass is an attestation + evidence pass,
+    not an execution-semantics transformation:
+
+    1. Attestation (loud, fail-closed): a cluster-anchored stage must declare
+       exactly one cluster-kind invocation row carrying the authored cluster
+       carriage, and at least one persona-kind member row. Zero or multiple
+       cluster rows, absent/invalid carriage, or a memberless cluster fail
+       loudly at the L1→L2 boundary (A-G01/A-G02) instead of deferring to
+       runtime dispatch.
+    2. Evidence carriage: the resolved cluster identity and member targets
+       are recorded in stage metadata (``cluster_lowering``) and scena-level
+       metadata, following the ratified synthesis pattern (AC-2/AC-8): the
+       canonical structure hash is preserved; lowering evidence lives in
+       metadata only.
+
+    No grammar or parser change; no new stage kinds; no implicit execution
+    semantics are introduced.
+    """
+    cluster_stages = [stage for stage in canonical_scena.stages if stage.type == "cluster"]
+    if not cluster_stages:
+        return canonical_scena
+
+    lowered_stages: dict[str, CanonicalStage] = {}
+    scena_clusters: list[dict[str, Any]] = []
+    for stage in cluster_stages:
+        config = stage.config if isinstance(stage.config, Mapping) else {}
+        invocations = list(config.get("invocations") or [])
+        cluster_rows = [
+            inv
+            for inv in invocations
+            if isinstance(inv, Mapping) and str(inv.get("kind") or "") == "cluster"
+        ]
+        member_rows = [
+            inv
+            for inv in invocations
+            if isinstance(inv, Mapping) and str(inv.get("kind") or "") == "persona"
+        ]
+        if len(cluster_rows) != 1:
+            raise ChordIRError(
+                f"Cluster stage '{stage.name}' must declare exactly one "
+                f"cluster invocation row; found {len(cluster_rows)}",
+                filename=filename,
+            )
+        if not member_rows:
+            raise ChordIRError(
+                f"Cluster stage '{stage.name}' declares no persona member "
+                "invocation rows; an authored cluster must execute at least "
+                "one declared persona member",
+                filename=filename,
+            )
+        cluster_row = cluster_rows[0]
+        arguments = cluster_row.get("arguments")
+        carriage = (
+            arguments.get(AUTHORED_CLUSTER_ARGUMENT_KEY)
+            if isinstance(arguments, Mapping)
+            else None
+        )
+        if not isinstance(carriage, Mapping):
+            raise ChordIRError(
+                f"Cluster stage '{stage.name}' cluster invocation target "
+                f"'{cluster_row.get('target')}' carries no authored cluster "
+                f"carriage argument ('{AUTHORED_CLUSTER_ARGUMENT_KEY}'); "
+                "authored identity is not silently replaced by a synthetic "
+                "default",
+                filename=filename,
+            )
+        cluster_name = str(carriage.get("name") or "")
+        cluster_version = str(carriage.get("version") or "")
+        if not cluster_name or not cluster_version:
+            raise ChordIRError(
+                f"Cluster stage '{stage.name}' carries an authored cluster "
+                "carriage argument without non-empty string name and version",
+                filename=filename,
+            )
+
+        member_targets = [str(row.get("target") or "") for row in member_rows]
+        stage_evidence = {
+            "lowering_schema": _WS6A_CLUSTER_LOWERING_SCHEMA,
+            "stage_id": stage.id,
+            "cluster": {"name": cluster_name, "version": cluster_version},
+            "members": member_targets,
+            "member_count": len(member_targets),
+        }
+        scena_clusters.append(
+            {
+                "stage": stage.name,
+                "cluster": f"{cluster_name}@{cluster_version}",
+                "member_count": len(member_targets),
+            }
+        )
+
+        existing_metadata = stage.metadata
+        existing_values = dict(existing_metadata.values) if existing_metadata else {}
+        if "cluster_lowering" in existing_values:
+            raise ChordIRError(
+                f"Cluster lowering would overwrite existing stage metadata "
+                f"key 'cluster_lowering' on stage '{stage.name}'; refusing "
+                "to clobber authored metadata",
+                filename=filename,
+            )
+        existing_values["cluster_lowering"] = stage_evidence
+        lowered_stages[stage.id] = replace(
+            stage,
+            metadata=CanonicalMetadata(values=existing_values),
+        )
+
+    metadata_values = dict(canonical_scena.metadata.values) if canonical_scena.metadata else {}
+    if "cluster_lowering" in metadata_values:
+        raise ChordIRError(
+            "Cluster lowering would overwrite existing scena metadata key "
+            "'cluster_lowering'; refusing to clobber authored metadata",
+            filename=filename,
+        )
+    metadata_values["cluster_lowering"] = {
+        "lowering_schema": _WS6A_CLUSTER_LOWERING_SCHEMA,
+        "clusters": scena_clusters,
+    }
+
+    stages = tuple(lowered_stages.get(stage.id, stage) for stage in canonical_scena.stages)
+    return replace(
+        canonical_scena,
+        stages=stages,
+        metadata=CanonicalMetadata(values=metadata_values),
+    )

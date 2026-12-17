@@ -703,6 +703,9 @@ class InvocationIR:
     # ``target`` is the provider canonical ID (e.g. ``file_read``). For legacy
     # snake_case DSL, ``dsl_name`` equals ``target`` (deprecated surface).
     dsl_name: str | None = None
+    # WS6-C: authored stage-member alias (``persona X@v as alias``). None for
+    # unaliased rows; carried unchanged into runtime and provenance.
+    alias: str | None = None
     # J.2/J.3 determinism metadata (IR-internal, not emitted as source syntax):
     seq: int = 0  # Deterministic action sequence number (ORD-3, ORD-4)
     logical_tick: int = 0  # Logical-clock tick at action dispatch (TS-1)
@@ -792,6 +795,18 @@ class StageIR:
     replay_metadata: dict[str, ValueIR] = field(default_factory=dict)  # RPL-1…RPL-8
     # J.3 explicit stage typing (4B.4): populated from explicit anchors, never inferred.
     stage_type: str = "custom"  # persona | cluster | custom | memory | tool
+    # WS6-C (PPRST, WS6C-DES-D02/D17): per-stage Persistent, Predicate-Ready
+    # Resolution Symbol Table — the immutable Effective IR resolution contract
+    # mapping the authoritative WS-3 member reference key to its symbol,
+    # resolution contract (resolver identity, exact-reference query, reserved
+    # predicate fields, dormant selection policy), single candidate, binding
+    # (logical member ID, selected registry object, reserved execution
+    # binding) and recovery fields. Populated at effective-IR construction
+    # from the stage's persona-kind invocation rows; deep-copied with the
+    # stage; additive and behaviour-neutral (empty for stages without
+    # persona members). Execution-specific resolution evidence is recorded
+    # outside this immutable contract (WS6C-DES-D21).
+    member_resolution_table: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass(slots=True, init=False)

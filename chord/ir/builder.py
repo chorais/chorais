@@ -1403,11 +1403,19 @@ class IRBuilder:
             else:
                 arguments = {}
 
+            # WS6-C: authored stage-member alias. Carried verbatim; uniqueness
+            # and alias/canonical collision are validated by IRValidator.
+            alias_raw = raw.get("alias")
+            if alias_raw is not None and (not isinstance(alias_raw, str) or not alias_raw.strip()):
+                raise ValueError(f"Invocation alias must be a non-empty string for stage '{stage_name}'")
+            alias = alias_raw.strip() if isinstance(alias_raw, str) else None
+
             rows.append(
                 InvocationIR(
                     kind=cast(Literal["tool", "persona", "cluster", "memory", "custom"], kind),
                     target=target,
                     dsl_name=dsl_name,
+                    alias=alias,
                     arguments=arguments,
                     source_order=source_order,
                 )

@@ -30,6 +30,8 @@ from chorais.runtime.provider_simulation import (
 )
 from chorais.runtime.provenance_chain import compare_provenance_bundles
 from chorais.runtime.replay_contract import (
+    AcceptedOutputCarriage,
+    AcceptedOutputSelection,
     CanonicalTimestamp,
     ExecutionTraceOverlay,
     GovernanceDecision,
@@ -43,6 +45,7 @@ from chorais.runtime.replay_contract import (
     RestartEventChain,
     LoweringEvent,
     LoweringEventChain,
+    OperationalEvent,
     ProvenanceBundle,
     ReplayContext,
     ReplayEquivalenceReport,
@@ -53,6 +56,7 @@ from chorais.runtime.replay_contract import (
     ReplayResult,
     ScenaOutcome,
     canonical_hash,
+    canonical_json,
     is_replay_schema_compatible,
 )
 
@@ -162,6 +166,12 @@ class ReplayOrchestrator:
     context: ReplayContext
     original_provenance: ProvenanceBundle
     registry: ReplayArtifactRegistry
+    # EMR-II-A: optional explicit journal carriage (R-A). When present, the
+    # orchestrator consumes the carriage's accepted-output journal after
+    # governance revalidation instead of running the provider simulation
+    # loop. The outcome-only simulation path is byte-identical when this is
+    # None.
+    accepted_output_carriage: AcceptedOutputCarriage | None = None
 
     def run(self) -> tuple[ReplayResult, ProvenanceBundle, ReplayEquivalenceReport]:
         effective_ir = self.registry.resolve_effective_ir(self.context.effective_ir_hash)
@@ -325,6 +335,22 @@ class ReplayOrchestrator:
                     to_level="runtime_lowered",
                     reason="scena_lowering_detected",
                 )
+            )
+
+        # EMR-II-A: journal-backed replay. The carriage is consumed only
+        # after governance revalidation (ADR-0113 C-4) — the admissibility
+        # evaluation and restart/lowering phases above have already run. No
+        # provider simulation is executed in this mode; the accepted output
+        # is selected by deterministic identity and reused without provider
+        # reinvocation (ADR-0113 C-1/C-2/C-3).
+        if self.accepted_output_carriage is not None:
+            return self._run_journal_backed_replay(
+                allowed=allowed,
+                diag_accumulator=diag_accumulator,
+                identity_state=identity_state,
+                replay_restart_events=replay_restart_events,
+                replay_lowering_events=replay_lowering_events,
+                governance=governance,
             )
 
         provider_id, model_family, model_name, tools_used, memory_used = _provider_defaults(
@@ -502,15 +528,550 @@ class ReplayOrchestrator:
         )
         return replay_result, replay_provenance, report
 
+    # ------------------------------------------------------------------
+    # EMR-II-A: journal-backed replay (explicit carriage, R-A)
+    # ------------------------------------------------------------------
+
+    def _run_journal_backed_replay(
+        self,
+        *,
+        allowed: bool,
+        diag_accumulator: list[GovernanceDiagnostic],
+        identity_state: IdentityState,
+        replay_restart_events: list[RestartEvent],
+        replay_lowering_events: list[LoweringEvent],
+        governance: GovernanceInvoker,
+    ) -> tuple[ReplayResult, ProvenanceBundle, ReplayEquivalenceReport]:
+        """Reuse an accepted persona output from the carried journal.
+
+        Governance has already been re-evaluated by ``run`` (admissibility,
+        restart and lowering phases). Consumption order (commission §4/§6):
+
+        1. Refusal: current governance did not allow the replay — the
+           accepted output is NOT consumed and NOT published (C-4).
+        2. Selection: deterministic identity lookup in the journal.
+        3. Isolation + integrity verification of the found record.
+        4. Reuse: typed value carried as reuse evidence; the provider is
+           never invoked; a distinct reuse event is recorded.
+
+        Missing, corrupted, incompatible or conflicting records fail
+        EXPLICITLY — there is no silent fallback to outcome simulation or
+        provider regeneration (commission §4 mandatory safeguard).
+        """
+        carriage = self.accepted_output_carriage
+        assert carriage is not None
+        selection = carriage.selection
+
+        if not allowed:
+            refusal = _provider_diagnostic(
+                code="replay.journal.governance_refused",
+                message=(
+                    "Journal-backed replay refused by current governance; "
+                    "accepted output not published"
+                ),
+                details="accepted_output_reuse=false;governance_revalidated=true",
+            )
+            return self._journal_failure_exit(
+                diag_accumulator=diag_accumulator,
+                identity_state=identity_state,
+                replay_restart_events=replay_restart_events,
+                replay_lowering_events=replay_lowering_events,
+                governance=governance,
+                diagnostic=refusal,
+                admissibility_allowed=False,
+                mismatch_description=(
+                    "Journal-backed replay refused by current governance; "
+                    "accepted output not published"
+                ),
+                mismatch_original={"admissibility_decision": True},
+                mismatch_replay={
+                    "admissibility_decision": False,
+                    "failure_type": ReplayFailureType.JOURNAL_REUSE_FAILURE.value,
+                },
+            )
+
+        record = carriage.journal.lookup(
+            selection.stage_id,
+            selection.invocation_index,
+            selection.persona_name,
+            selection.persona_version,
+            selection.input_hash,
+            selection.schema_identity,
+            member_id=selection.member_id,
+            output_index=selection.output_index,
+        )
+        if record is None:
+            code, reason = _classify_journal_absence(carriage.journal, selection)
+            return self._journal_failure_exit(
+                diag_accumulator=diag_accumulator,
+                identity_state=identity_state,
+                replay_restart_events=replay_restart_events,
+                replay_lowering_events=replay_lowering_events,
+                governance=governance,
+                diagnostic=_provider_diagnostic(
+                    code=code,
+                    message=(
+                        "Journal-backed replay could not reuse an accepted "
+                        "output: no record matches the selection identity"
+                    ),
+                    details=reason,
+                ),
+                admissibility_allowed=True,
+                mismatch_description=(
+                    "Journal-backed replay failed to reuse the accepted "
+                    f"output ({code})"
+                ),
+                mismatch_original={
+                    "expected_selection": {
+                        "stage_id": selection.stage_id,
+                        "invocation_index": selection.invocation_index,
+                        "persona_name": selection.persona_name,
+                        "persona_version": selection.persona_version,
+                        "input_hash": selection.input_hash,
+                        "schema_identity": selection.schema_identity,
+                        # WS6-C M5: identity dimensions added ONLY when the
+                        # selection carries them, so legacy mismatch payloads
+                        # stay byte-identical.
+                        **(
+                            {"member_id": selection.member_id}
+                            if selection.member_id is not None
+                            else {}
+                        ),
+                        **(
+                            {"output_index": selection.output_index}
+                            if selection.output_index is not None
+                            else {}
+                        ),
+                    }
+                },
+                mismatch_replay={
+                    "failure_type": ReplayFailureType.JOURNAL_REUSE_FAILURE.value,
+                    "code": code,
+                },
+            )
+
+        # Defence in depth (EMJ-S01): the journal scope guard already pins
+        # records to the journal's execution identity; a mismatch here means
+        # the storage contract was violated upstream and must fail loudly.
+        if record.execution_id != carriage.journal.execution_id:
+            return self._journal_failure_exit(
+                diag_accumulator=diag_accumulator,
+                identity_state=identity_state,
+                replay_restart_events=replay_restart_events,
+                replay_lowering_events=replay_lowering_events,
+                governance=governance,
+                diagnostic=_provider_diagnostic(
+                    code="replay.journal.execution_isolation_mismatch",
+                    message=(
+                        "Journal-backed replay found a record belonging to "
+                        "another execution"
+                    ),
+                    details=(
+                        f"record_execution_id={record.execution_id};"
+                        f"journal_execution_id={carriage.journal.execution_id}"
+                    ),
+                ),
+                admissibility_allowed=True,
+                mismatch_description=(
+                    "Journal-backed replay failed execution isolation "
+                    "verification for the accepted output"
+                ),
+                mismatch_original={
+                    "expected_execution_id": carriage.journal.execution_id
+                },
+                mismatch_replay={
+                    "failure_type": ReplayFailureType.JOURNAL_REUSE_FAILURE.value,
+                    "code": "replay.journal.execution_isolation_mismatch",
+                },
+            )
+
+        if not carriage.journal.verify_integrity(record):
+            return self._journal_failure_exit(
+                diag_accumulator=diag_accumulator,
+                identity_state=identity_state,
+                replay_restart_events=replay_restart_events,
+                replay_lowering_events=replay_lowering_events,
+                governance=governance,
+                diagnostic=_provider_diagnostic(
+                    code="replay.journal.integrity_mismatch",
+                    message=(
+                        "Journal-backed replay found a corrupted accepted "
+                        "output record"
+                    ),
+                    details=(
+                        f"record_output_digest={record.output_digest};"
+                        "integrity=failed"
+                    ),
+                ),
+                admissibility_allowed=True,
+                mismatch_description=(
+                    "Journal-backed replay failed integrity verification "
+                    "for the accepted output"
+                ),
+                mismatch_original={
+                    "expected_output_digest": record.output_digest
+                },
+                mismatch_replay={
+                    "failure_type": ReplayFailureType.JOURNAL_REUSE_FAILURE.value,
+                    "code": "replay.journal.integrity_mismatch",
+                },
+            )
+
+        # Reuse path: distinct, attributable reuse evidence (EMJ-R09/R10).
+        # Type tokens evidence the preserved structure WITHOUT leaking the
+        # payload's values into governance diagnostics surfaces.
+        payload = {
+            "identity": {
+                "execution_id": record.execution_id,
+                "stage_id": record.stage_id,
+                "invocation_index": record.invocation_index,
+                "persona_name": record.persona_name,
+                "persona_version": record.persona_version,
+                "input_hash": record.input_hash,
+                "schema_identity": record.schema_identity,
+                # WS6-C M5: per-document identity and alias provenance added
+                # ONLY when present, so legacy reuse payloads stay
+                # byte-identical.
+                **(
+                    {"member_id": record.member_id}
+                    if record.member_id is not None
+                    else {}
+                ),
+                **(
+                    {"output_index": record.output_index}
+                    if record.output_index is not None
+                    else {}
+                ),
+                **(
+                    {"authored_alias": record.authored_alias}
+                    if record.authored_alias is not None
+                    else {}
+                ),
+            },
+            "integrity": {
+                "output_digest": record.output_digest,
+                "materialisation": record.materialisation,
+                "value_type_tokens": _type_tokens(record.value),
+            },
+            "provenance": {
+                "provider": record.provider,
+                "model": record.model,
+                "governance": record.governance,
+                "governance_schema_version": record.governance_schema_version,
+                "acceptance": record.acceptance,
+            },
+            "flags": {
+                "reuse": True,
+                "governance_revalidated": True,
+                "admissibility_allowed": True,
+                "provider_reinvocation": False,
+            },
+        }
+        payload_json = canonical_json(payload)
+        diag_accumulator.append(
+            _provider_diagnostic(
+                code="replay.journal.accepted_output_reuse",
+                message=(
+                    "Accepted output reused from the execution journal; "
+                    "provider not reinvoked"
+                ),
+                details=payload_json,
+            )
+        )
+        reuse_event = OperationalEvent(
+            at=_ts_with_offset(_base_ts(), 50),
+            kind="accepted_output_reuse",
+            details=payload_json,
+        )
+
+        replay_provenance = replace(
+            self.original_provenance,
+            identity_chain=identity_state.replay_identity_chain,
+            restart_chain=RestartEventChain(events=replay_restart_events),
+            lowering_chain=LoweringEventChain(events=replay_lowering_events),
+            operational_chain=replace(
+                self.original_provenance.operational_chain,
+                events=[
+                    *self.original_provenance.operational_chain.events,
+                    reuse_event,
+                ],
+            ),
+            # Provider chain remains the ORIGINAL events: nothing was
+            # invoked during journal-backed replay.
+            governance_chain=_governance_chain_from_diagnostics(
+                diagnostics=diag_accumulator,
+                permission_drift_detected=self.context.scena_snapshot.permission_drift_detected,
+                lowered=self.context.scena_snapshot.lowered,
+            ),
+            final_outcome=_derive_outcome(
+                allowed=True,
+                context=self.context,
+                diagnostics=diag_accumulator,
+                terminal_failure=False,
+            ),
+        )
+
+        audit_record = governance.engine.last_audit_record
+        if audit_record is None:
+            raise RuntimeError("Replay governance evaluation produced no audit record")
+
+        replay_result = ReplayResult(
+            governance_decisions=replay_provenance.governance_chain,
+            diagnostics=diag_accumulator,
+            audit_record=audit_record,
+            trace_overlay=ExecutionTraceOverlay(
+                admissibility_decision=True,
+                diagnostics=diag_accumulator,
+            ),
+            final_outcome=replay_provenance.final_outcome,
+            schema_version=self.context.schema_version,
+        )
+
+        report = compare_provenance_bundles(self.original_provenance, replay_provenance)
+        report, replay_provenance = attach_canon_confidence(
+            replay_result=replay_result,
+            provenance=replay_provenance,
+            equivalence=report,
+        )
+        return replay_result, replay_provenance, report
+
+    def _journal_failure_exit(
+        self,
+        *,
+        diag_accumulator: list[GovernanceDiagnostic],
+        identity_state: IdentityState,
+        replay_restart_events: list[RestartEvent],
+        replay_lowering_events: list[LoweringEvent],
+        governance: GovernanceInvoker,
+        diagnostic: GovernanceDiagnostic,
+        admissibility_allowed: bool,
+        mismatch_description: str,
+        mismatch_original: object,
+        mismatch_replay: object,
+    ) -> tuple[ReplayResult, ProvenanceBundle, ReplayEquivalenceReport]:
+        """Explicit journal-reuse failure exit (mirrors the schema-
+        incompatibility precedent). Governance PASSED for record-level
+        failures (admissibility_allowed=True — the refusal is journal-level,
+        not governance-level); the governance refusal exit reports the
+        current governance decision instead.
+        """
+        diag_accumulator.append(diagnostic)
+        failure = ReplayFailure(
+            type=ReplayFailureType.JOURNAL_REUSE_FAILURE,
+            diagnostics=[diagnostic],
+        )
+
+        replay_provenance = replace(
+            self.original_provenance,
+            identity_chain=identity_state.replay_identity_chain,
+            restart_chain=RestartEventChain(events=replay_restart_events),
+            lowering_chain=LoweringEventChain(events=replay_lowering_events),
+            governance_chain=_governance_chain_from_diagnostics(
+                diagnostics=diag_accumulator,
+                permission_drift_detected=self.context.scena_snapshot.permission_drift_detected,
+                lowered=self.context.scena_snapshot.lowered,
+            ),
+            final_outcome=ScenaOutcome.FAILED,
+        )
+
+        audit_record = governance.engine.last_audit_record
+        if audit_record is None:
+            raise RuntimeError("Replay governance evaluation produced no audit record")
+
+        replay_result = ReplayResult(
+            governance_decisions=replay_provenance.governance_chain,
+            diagnostics=diag_accumulator,
+            audit_record=audit_record,
+            trace_overlay=ExecutionTraceOverlay(
+                admissibility_decision=admissibility_allowed,
+                diagnostics=diag_accumulator,
+            ),
+            final_outcome=ScenaOutcome.FAILED,
+            schema_version=self.context.schema_version,
+        )
+
+        report = ReplayEquivalenceReport(
+            equivalent=False,
+            mismatches=[
+                ReplayMismatch(
+                    domain=(
+                        ReplayMismatchDomain.GOVERNANCE_DECISION
+                        if not admissibility_allowed
+                        else ReplayMismatchDomain.OUTCOME
+                    ),
+                    description=mismatch_description,
+                    original_value=mismatch_original,
+                    replay_value=mismatch_replay,
+                )
+            ],
+        )
+        report, replay_provenance = attach_canon_confidence(
+            replay_result=replay_result,
+            provenance=replay_provenance,
+            equivalence=report,
+        )
+        return replay_result, replay_provenance, report
+
+
+def _classify_journal_absence(
+    journal: Any,
+    selection: AcceptedOutputSelection,
+) -> tuple[str, str]:
+    """Classify why a selection matched no exact record (EMJ-R04..R07).
+
+    Uses only the journal's public ``records()`` accessor so the replay
+    surface never touches journal internals. Classification order mirrors
+    the identity dimensions: full-partial matches first (stage, invocation,
+    persona, input), then a probe that drops the input identity to detect
+    execution-plan divergence.
+
+    WS6-C M5: the WS6-C per-document identity dimensions
+    ``(member_id, output_index)`` refine the classification additively.
+    Multiple records can share one legacy partial key legitimately (the
+    per-document records of one multiple-output member), so conflict is
+    only reported among records matching the selection's identity
+    dimensions; a differing member identity or output index classifies as
+    an explicit identity mismatch rather than a conflict. Legacy selections
+    (both dimensions ``None``) against legacy records classify exactly as
+    before this extension — no historical reinterpretation.
+    """
+    partial_key = (
+        selection.stage_id,
+        selection.invocation_index,
+        selection.persona_name,
+        selection.input_hash,
+    )
+    candidates = [
+        record
+        for record in journal.records()
+        if (
+            record.stage_id,
+            record.invocation_index,
+            record.persona_name,
+            record.input_hash,
+        )
+        == partial_key
+    ]
+    member_output_candidates = [
+        record
+        for record in candidates
+        if record.member_id == selection.member_id
+        and record.output_index == selection.output_index
+    ]
+    if len(member_output_candidates) > 1:
+        return (
+            "replay.journal.conflicting_records",
+            "multiple conflicting records match the selection identity",
+        )
+    if len(member_output_candidates) == 1:
+        candidate = member_output_candidates[0]
+        if candidate.persona_version != selection.persona_version:
+            return (
+                "replay.journal.persona_version_mismatch",
+                f"recorded persona version {candidate.persona_version!r} does "
+                f"not match selection {selection.persona_version!r}",
+            )
+        return (
+            "replay.journal.schema_mismatch",
+            f"recorded schema identity {candidate.schema_identity!r} does not "
+            f"match selection {selection.schema_identity!r}",
+        )
+    if candidates:
+        # Records exist for the legacy partial key but none carries the
+        # selection's WS6-C identity dimensions — classify WHICH dimension
+        # diverged, explicitly (M5: no silent fallback, no misclassification
+        # of per-document siblings as conflicts).
+        if any(record.member_id != selection.member_id for record in candidates):
+            recorded = sorted(
+                {record.member_id for record in candidates}, key=str
+            )
+            return (
+                "replay.journal.member_identity_mismatch",
+                "recorded member identity does not match the selection: "
+                f"recorded {recorded!r} vs selection member_id "
+                f"{selection.member_id!r}",
+            )
+        recorded_indices = sorted(
+            {record.output_index for record in candidates}, key=str
+        )
+        return (
+            "replay.journal.output_index_mismatch",
+            "recorded output index does not match the selection: recorded "
+            f"{recorded_indices!r} vs selection output_index "
+            f"{selection.output_index!r}",
+        )
+    probe_key = (
+        selection.stage_id,
+        selection.invocation_index,
+        selection.persona_name,
+        selection.persona_version,
+        selection.schema_identity,
+    )
+    probe = [
+        record
+        for record in journal.records()
+        if (
+            record.stage_id,
+            record.invocation_index,
+            record.persona_name,
+            record.persona_version,
+            record.schema_identity,
+        )
+        == probe_key
+    ]
+    if probe:
+        return (
+            "replay.journal.execution_plan_mismatch",
+            "recorded input identity differs from the selection input identity",
+        )
+    return (
+        "replay.journal.missing_record",
+        "no accepted-output record matches the selection identity",
+    )
+
+
+def _type_tokens(value: Any) -> Any:
+    """Structural type evidence for a reused value (EMJ-R02/E2E-J2).
+
+    Returns the type skeleton of a JSON-compatible value — the payload
+    shape is evidenced without carrying the payload's values into the
+    governance diagnostics surface.
+    """
+    if value is None:
+        return None
+    if isinstance(value, bool):
+        return "bool"
+    if isinstance(value, int):
+        return "int"
+    if isinstance(value, float):
+        return "float"
+    if isinstance(value, str):
+        return "string"
+    if isinstance(value, list):
+        return [_type_tokens(item) for item in value]
+    if isinstance(value, dict):
+        return {key: _type_tokens(item) for key, item in value.items()}
+    return type(value).__name__
+
 
 def replay_scena(
     context: ReplayContext,
     original_provenance: ProvenanceBundle,
+    *,
+    accepted_output_carriage: AcceptedOutputCarriage | None = None,
 ) -> tuple[ReplayResult, ProvenanceBundle, ReplayEquivalenceReport]:
+    """Replay a Scena against original provenance.
+
+    Pass ``accepted_output_carriage`` to select journal-backed replay
+    (EMR-II-A): previously accepted persona outputs are reused from the
+    explicitly carried journal instead of being regenerated. Without the
+    carriage the historical outcome-only simulation behaviour is unchanged.
+    """
     orchestrator = ReplayOrchestrator(
         context=context,
         original_provenance=original_provenance,
         registry=DEFAULT_REPLAY_ARTIFACT_REGISTRY,
+        accepted_output_carriage=accepted_output_carriage,
     )
     return orchestrator.run()
 

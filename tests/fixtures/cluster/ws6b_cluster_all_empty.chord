@@ -1,0 +1,63 @@
+// WS6-B fixture — all-empty arbitration fails explicitly (COL-B05; B-G10).
+// Commission AUTHORITY-CHORAIS-MVP-ER-01-WS6B-COLLECTIVE-RESULTS-AND-DECISION-
+// SEMANTICS-01 (§4.1 "explicit all-empty failure").
+//
+// Two authored members, both succeeding with an EMPTY string output (the
+// canonical mock route feeds "" through the sole permitted injection):
+// first_non_empty arbitration over an all-empty succeeded population fails
+// the stage loudly as ``runtime.stage.cluster_arbitration_empty`` — a
+// successful collective result is never published with an empty selected
+// value. Canonical conformance execution:
+// tests/unit/test_ws6b_collective_results.py.
+persona > cognition AlphaEmpty@1.0.0 {
+  description: "Empty-output deliberation member persona."
+  reasoning_modality: "analytical"
+}
+
+persona > cognition BetaEmpty@1.0.0 {
+  description: "Empty-output deliberation member persona."
+  reasoning_modality: "evaluative"
+}
+
+cluster > cognition EmptyCluster@1.0.0 {
+  description: "Two-member all-empty cluster."
+  reasoning_modality: "adjudicative"
+}
+
+cluster > config EmptyCluster@1.0.0 {
+}
+
+scena > WS6BClusterAllEmpty@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Deliberate : cluster {
+    cluster EmptyCluster
+    persona AlphaEmpty(question: "hi")
+    persona BetaEmpty(question: "hi")
+    goto End
+  }
+  stage End {
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}

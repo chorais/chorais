@@ -1,0 +1,137 @@
+// WS6-B live fixture — LIVE-B01..B08 governed live collective execution.
+// Commission AUTHORITY-CHORAIS-MVP-ER-01-WS6B-COLLECTIVE-RESULTS-AND-DECISION-
+// SEMANTICS-01 §9 and certified-surface disposition
+// AUTHORITY-CHORAIS-MVP-ER-01-WS6B-CERTIFIED-SURFACE-PAUSE-AND-IMPLEMENTATION-
+// DIRECTION-01 §8–§9 (LIVE-G0; provider ollama; baseline gemma4:12b).
+//
+// Three authored cluster members share one typed io_schema shape so a single
+// deterministic mock document can pre-validate the full plumbing (arbitration,
+// dissent honesty, downstream consumption, declared outputs) before any live
+// invocation. Governance refusal (LIVE-B07) is evidenced by the runner's
+// SECTION 1 all-refused scenario: the narrow-governance override refuses all
+// three members at the admission gate BEFORE any provider invocation (zero
+// live cost) — per-member targeted refusal is unreachable because the
+// persona_context_override fires once with the scena-root persona_id.
+// Echo is schema-less (opaque text) and consumes the selected member's typed
+// statement through the accepted WS-3 reference contract — LIVE-B06.
+//
+// Canonical conformance execution:
+// tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/WS6B-LIVE-RUNNER-01.py
+persona > cognition Summariser@1.0.0 {
+  description: "Live structured summarising member."
+  reasoning_modality: "analytical"
+}
+
+persona > config Summariser@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        statement: "string"
+        confidence: "float"
+      }
+    }
+  }
+}
+
+persona > cognition Critic@1.0.0 {
+  description: "Live structured critiquing member."
+  reasoning_modality: "evaluative"
+}
+
+persona > config Critic@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        statement: "string"
+        confidence: "float"
+      }
+    }
+  }
+}
+
+persona > cognition RefusedWitness@1.0.0 {
+  description: "Member refused at the admission gate (governance integrity witness)."
+  reasoning_modality: "analytical"
+}
+
+persona > config RefusedWitness@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        statement: "string"
+        confidence: "float"
+      }
+    }
+  }
+}
+
+persona > cognition Echo@1.0.0 {
+  description: "Downstream consumption persona (schema-less opaque text)."
+  reasoning_modality: "synthesising"
+}
+
+cluster > cognition LiveDeliberationCluster@1.0.0 {
+  description: "Live governed collective deliberation cluster."
+  reasoning_modality: "adjudicative"
+}
+
+cluster > config LiveDeliberationCluster@1.0.0 {
+}
+
+scena > WS6BClusterLive@1.0.0 {
+  providers {
+    ollama: {
+      provider_id: "ollama"
+    }
+  }
+  stage Deliberate : cluster {
+    cluster LiveDeliberationCluster
+    persona Summariser(question: "State one benefit of deterministic conformance testing in one short sentence, then give your confidence as a number from 0.0 to 1.0.")
+    persona Critic(question: "Give a one-sentence assessment of deterministic conformance testing, then give your confidence as a number from 0.0 to 1.0.")
+    persona RefusedWitness(question: "Provide a one-sentence note about deterministic conformance testing.")
+    goto Consume
+  }
+  stage Consume : persona {
+    Echo(question: "${stages.Deliberate.selected.value.statement}")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    selected_statement: "${stages.Deliberate.selected.value.statement}"
+    selected_confidence: "${stages.Deliberate.selected.value.confidence}"
+    selected_typed: "${stages.Deliberate.selected.typed}"
+    dissent_available: "${stages.Deliberate.dissent.available}"
+    arbitration_strategy: "${stages.Deliberate.arbitration.strategy}"
+    non_selected: "${stages.Deliberate.selected.non_selected}"
+    critic_participant_key: "${stages.Deliberate.members.Critic.participant_key}"
+    downstream_output: "${stages.Consume.output}"
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}

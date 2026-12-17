@@ -1,0 +1,132 @@
+// WS5-C PMR fixture — representative stdlib-schema persona set (E2E-M4):
+// safety_officer (risk_score:float — the ONLY stdlib persona declaring a
+// risk_score), strategist (scenario_scores:list), critic
+// (contradictions:list) and librarian (metadata:object). Each stage
+// dispatches an independent persona schema; composition outputs carry a
+// typed field from each, demonstrating independent typed content and no
+// leakage between persona configurations. Remaining stdlib personas are
+// statically enumerated in the PMR evidence matrix. Canonical conformance
+// execution: tests/unit/test_ws5c_pmr_persona_materialisation.py
+// (TestPmrD9Representative).
+persona > cognition SafetyOfficer@1.0.0 {
+  description: "Safety officer schema-equivalent conformance persona."
+  reasoning_modality: "evaluative"
+}
+
+persona > config SafetyOfficer@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        argument: "string"
+        confidence: "float"
+        dissent: "list"
+        risk_score: "float"
+      }
+    }
+  }
+}
+
+persona > cognition Strategist@1.0.0 {
+  description: "Strategist schema-equivalent conformance persona."
+  reasoning_modality: "analytical"
+}
+
+persona > config Strategist@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        argument: "string"
+        confidence: "float"
+        dissent: "list"
+        scenario_scores: "list"
+      }
+    }
+  }
+}
+
+persona > cognition Critic@1.0.0 {
+  description: "Critic schema-equivalent conformance persona."
+  reasoning_modality: "adversarial"
+}
+
+persona > config Critic@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        argument: "string"
+        confidence: "float"
+        dissent: "list"
+        contradictions: "list"
+      }
+    }
+  }
+}
+
+persona > cognition Librarian@1.0.0 {
+  description: "Librarian schema-equivalent conformance persona."
+  reasoning_modality: "interpretive"
+}
+
+persona > config Librarian@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        argument: "string"
+        confidence: "float"
+        dissent: "list"
+        metadata: "object"
+      }
+    }
+  }
+}
+
+scena > PmrRepresentative@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Safety : persona {
+    SafetyOfficer(proposal: "audit trail")
+    goto Plan
+  }
+  stage Plan : persona {
+    Strategist(brief: "rollout sequencing")
+    goto Attack
+  }
+  stage Attack : persona {
+    Critic(draft: "rollout plan")
+    goto Catalogue
+  }
+  stage Catalogue : persona {
+    Librarian(query: "prior rollouts")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    risk_score: "${stages.Safety.structured.content.risk_score}"
+    safety_dissent: "${stages.Safety.structured.content.dissent}"
+    scenario_scores: "${stages.Plan.structured.content.scenario_scores}"
+    contradictions: "${stages.Attack.structured.content.contradictions}"
+    catalogue_metadata: "${stages.Catalogue.structured.content.metadata}"
+  }
+  run {
+    chorus: PatternChorus@1.0.0
+  }
+}
+
+chorus > PatternChorus@1.0.0 {}

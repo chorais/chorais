@@ -1,0 +1,87 @@
+{
+  "admission_conformance_report": {
+    "decision_count": null,
+    "fingerprint": "1ae4954005591fa4e259e2b38ae62cec251e60caddbdc346c20522b632d2d201",
+    "schema_version": "x9.enforcement.conformance.1",
+    "status": null
+  },
+  "admission_replay_log": {
+    "decision_codes": [],
+    "decision_count": 0,
+    "diagnostic_count": 0,
+    "fingerprint": "3eae3da676e6107d9650c8c358ab98318f10ee12d30acb840e8c4389052a9787"
+  },
+  "canonical_scena": {
+    "fingerprint": "2120313f47202e336480a434419e82ab2abff37a2d2ca65f9b1ed89bf4334b44",
+    "hash": "e08412731f8c4e68eda82633737b1fbcf7e3e5360d0d208ff7232f81ecfa1dd1",
+    "name": "Simple",
+    "schema_version": "2.0.0",
+    "stage_ids": [
+      "stage_Start"
+    ],
+    "transition_count": 0
+  },
+  "effective_ir": {
+    "entry_stage": "start__0",
+    "fingerprint": "172e202dc751aae42367b3443969375b9d02c55dd71b46042a47f3f7b9aea83b",
+    "name": "Simple",
+    "profiles": [
+      "chorais@1.0"
+    ],
+    "stage_ids": [
+      "start__0"
+    ],
+    "version": "1.0.0"
+  },
+  "executable_plan": {
+    "entry_stage_id": "stage_Start",
+    "fingerprint": "b2e2402b8ddf95ef0867685c53d07bade5cebed039d2f6aadb8ce77623bcd474",
+    "stage_ids": [
+      "stage_Start"
+    ],
+    "tool_policy_keys": [
+      "bootstrap"
+    ],
+    "transition_graph_keys": [
+      "stage_Start"
+    ]
+  },
+  "runtime_context": {
+    "fingerprint": "99541cf364865a33f85664971788faa593cd136a5da330c4138c4dfe2d31e61e",
+    "initial_stage_id": "stage_Start",
+    "scena_id": "Simple",
+    "stage_ids": [
+      "stage_Start"
+    ],
+    "tool_registry_keys": [
+      "bootstrap"
+    ]
+  },
+  "runtime_result": {
+    "final_stage_id": "stage_Start",
+    "fingerprint": "2b27aa1daaef5601451edc6f9569d816534e0894415a7cbeb866b4442de26be4",
+    "status": "terminated",
+    "termination_reason": "normal_no_transitions",
+    "trace_event_count": 11,
+    "trace_event_kinds": [
+      "runtime_loop_start",
+      "runtime_loop_observability_start",
+      "stage_execution_start",
+      "stage_observability_start",
+      "stage_start",
+      "stage_end",
+      "stage_execution_end",
+      "stage_observability_end",
+      "routing_observability",
+      "runtime_loop_observability_end",
+      "runtime_loop_terminated"
+    ]
+  },
+  "x8_conformance_report": {
+    "contract_status": null,
+    "fingerprint": "1184d17512163ea14ee2705e9674a4cb80e6791bdc0960d066ca07f6339a6970",
+    "section": "Canonical Conformance Report",
+    "status": "pass",
+    "summary_hash": null
+  }
+}

@@ -2018,9 +2018,65 @@ class IRValidator:
                 else:
                     seen_use_aliases.add(dep.alias)
 
+        self._validate_stage_member_aliases(issues, scena_ir)
+
         if issues:
             error_cls = self._error_type_for_issues(issues)
             raise error_cls(issues)
+
+    def _validate_stage_member_aliases(
+        self,
+        issues: list[IRValidationIssue],
+        scena_ir: ScenaIR,
+    ):
+        """WS6-C: stage-scoped member alias uniqueness and alias/canonical collision.
+
+        Stage-scoped and case-sensitive. Self-aliasing a member to its own
+        canonical name is permitted; an alias matching a *different* member's
+        canonical name is a fail-closed collision. Scoped to stage member rows
+        only (with-block/parallel-action rows carry inert alias carriage).
+        """
+        if not isinstance(scena_ir.stages, dict):
+            return
+
+        for stage_key, stage in scena_ir.stages.items():
+            member_rows = [
+                (idx, inv)
+                for idx, inv in enumerate(stage.invocations)
+                if inv.kind in {"persona", "cluster"}
+            ]
+            canonical_names = {inv.target for _, inv in member_rows}
+            seen_aliases: dict[str, str] = {}
+
+            for idx, inv in member_rows:
+                if inv.alias is None:
+                    continue
+                path = f"scena.stages[{stage_key}].invocations[{idx}].alias"
+                if inv.alias in seen_aliases:
+                    issues.append(
+                        IRValidationIssue(
+                            code="scena.stage.duplicate_alias",
+                            message=(
+                                f"Duplicate stage member alias in stage '{stage.name}': {inv.alias} "
+                                f"(first member: {seen_aliases[inv.alias]}, duplicate member: {inv.target})"
+                            ),
+                            path=path,
+                        )
+                    )
+                else:
+                    seen_aliases[inv.alias] = inv.target
+
+                if inv.alias != inv.target and inv.alias in canonical_names:
+                    issues.append(
+                        IRValidationIssue(
+                            code="scena.stage.alias_canonical_collision",
+                            message=(
+                                f"Stage member alias '{inv.alias}' in stage '{stage.name}' collides "
+                                "with another member's canonical name"
+                            ),
+                            path=path,
+                        )
+                    )
 
     def _is_valid_identifier(self, value: object) -> bool:
         return isinstance(value, str) and bool(self._IDENTIFIER_RE.match(value))

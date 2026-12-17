@@ -1,0 +1,46 @@
+// WS6-A fixture — negative authoring: unresolved cluster reference (CLU-A07).
+// Commission AUTHORITY-CHORAIS-MVP-ER-01-WS6A-CLUSTER-EXECUTION-AND-PAUSE-
+// ADJUDICATION-01 (§14, §7.2). The stage's cluster row references a cluster
+// name with NO authored cluster declaration; the WS6-A lowering carriage
+// fails LOUDLY at chord_to_scena time with ``ClusterCarriageError`` (zero
+// matches). Authored identity is never silently replaced by a synthetic
+// default cluster. Canonical conformance execution:
+// tests/unit/test_ws6a_cluster_dispatch.py.
+persona > cognition Analyst@1.0.0 {
+  description: "Unattached member persona."
+  reasoning_modality: "analytical"
+}
+
+scena > WS6AClusterUnresolved@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Deliberate : cluster {
+    cluster NoSuchCluster
+    persona Analyst(question: "hi")
+    goto End
+  }
+  stage End {
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}

@@ -506,7 +506,7 @@ ScenaWithBlock   ::= "with" _ (Identifier | "all") _ ScenaWithBody ;
 ScenaWithBody    ::= "{" _ { ScenaInvocationStmt _ } "}" ;
 
 ScenaInvocationStmt
-                 ::= [ ScenaTypeAnchor _ ] Identifier _ [ ScenaInvocationArgs ] ;
+                 ::= [ ScenaTypeAnchor _ ] Identifier _ [ ScenaInvocationArgs ] [ "as" _ Identifier ] ;
 
 ScenaInvocationArgs
                  ::= "(" _ [ ScenaInvocationArg { _ "," _ ScenaInvocationArg } ] _ ")" ;

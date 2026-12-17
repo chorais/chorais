@@ -1,0 +1,89 @@
+// WS5-C PMR fixture — Researcher structured materialisation and downstream
+// field consumption (E2E-M1). Persona schema mirrors the standard-library
+// Researcher io_schema.outputs.fields declaration exactly (argument:string,
+// confidence:float, dissent:list, evidence_used:list; all string-token
+// declarations are implicitly required).
+//
+// Demonstrates the accepted typed reference paths:
+//   ${stages.Research.structured.content.<field>}  (typed whole-marker)
+//   embedded string-field consumption into a downstream persona argument.
+//
+// NOTE: ${stages.Research.output.<field>} is NOT authorable (the raw output
+// is the provider text string; the dotted walk refuses non-mapping
+// intermediates). Canonical conformance execution:
+// tests/unit/test_ws5c_pmr_persona_materialisation.py (TestPmrD6Researcher).
+persona > cognition Researcher@1.0.0 {
+  description: "Researcher schema-equivalent conformance persona."
+  reasoning_modality: "empirical"
+}
+
+persona > config Researcher@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        argument: "string"
+        confidence: "float"
+        dissent: "list"
+        evidence_used: "list"
+      }
+
+      metadata {
+        include_confidence: true
+        include_dissent: true
+        include_risk_score: false
+      }
+    }
+  }
+}
+
+persona > cognition Reviewer@1.0.0 {
+  description: "Downstream consumption persona."
+  reasoning_modality: "evaluative"
+}
+
+persona > config Reviewer@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        verdict: "string"
+      }
+    }
+  }
+}
+
+scena > PmrResearcher@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Research : persona {
+    Researcher(topic: "source reliability")
+    goto Consume
+  }
+  stage Consume : persona {
+    Reviewer(question: "${stages.Research.structured.content.argument}")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    argument: "${stages.Research.structured.content.argument}"
+    confidence: "${stages.Research.structured.content.confidence}"
+    dissent: "${stages.Research.structured.content.dissent}"
+    evidence_used: "${stages.Research.structured.content.evidence_used}"
+    downstream_verdict: "${stages.Consume.structured.content.verdict}"
+  }
+  run {
+    chorus: PatternChorus@1.0.0
+  }
+}
+
+chorus > PatternChorus@1.0.0 {}

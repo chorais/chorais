@@ -502,3 +502,157 @@ no re-pin, no manifest change.
 and all other registers.
 
 END OF ADDENDUM
+
+---
+
+## ADDENDUM — C-7b closed on the accepted participant-scope contract (2026-12-16)
+
+**C-7b** (Stream G — no expected-participant-set contract): **CLOSED** by
+AUTHORITY-CHORAIS-MVP-ER-01-WS5B-CLOSURE-ACCEPTANCE-AND-CONCERN-DISPOSITION-01 §2
+("C-7b: CLOSE, SUBJECT TO FCQR RECORDING"), reconsidered under the WS-5 dependency
+review trigger (WS5-B). Basis: the C7B-01..07 evidence matrix from the WS5-B P3/P4
+populations — expected participants determinable from authored source; unexpected
+participants rejected; missing participants classified; abandoned participants
+distinguished; participant identity attributable; join eligibility preserved;
+selected results restricted to eligible participants. No expected-participant-set
+syntax is required; the accepted authoring form for field-level participant-result
+consumption is `${joins.J.participants.Ana.output}` (PP16-F09 10/10, end-to-end).
+
+**Scope qualification preserved verbatim** (Authority's WS5-B Closure Review): the
+closure "applies to the accepted participant-scope contract, not every conceivable
+future coordination model."
+
+**Untouched:** RC-FCP-1B (named-subset relaxed joins remain a separate OPEN future
+language capability), R-17 (Level-S participant work — OPEN with split obligations),
+C-8a/C-8b qualifications, all other Stream G rows, Streams A–F, the priority queue,
+successor initiatives and all other registers. The Stream G C-7b row (INDEX.md) and
+the MVP register row R-09 carry additive closure annotations; historical text is
+preserved unmodified.
+
+END OF ADDENDUM
+
+---
+
+## ADDENDUM — two WS5-C future-concern registrations (R-28, R-29) and one held candidate (2026-12-16)
+
+Executed under the conditional registration authority of
+**AUTHORITY-CHORAIS-MVP-ER-01-FUTURE-CONCERN-OWNERSHIP-AND-REGISTRATION-01** §5
+(ownership established under ratified FM-M8 O-1; equivalence classes verified;
+all allocation conditions passed; registration ≠ tranche opening per commission §7).
+Evidence: `../../../tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/FC-OWNERSHIP-AND-REGISTRATION-EVIDENCE-01.md`.
+
+- **RC-WS5C-CLUSTER-MULTIPLICITY-01** (register **R-28**; Stream G row 16): five
+  cluster personas' `multiplicity: multiple` object-typed materialisation and
+  downstream consumption unexercised (M4 static, WS5-C PMR). **OPEN, DEFERRED —
+  NO CLUSTER IMPLEMENTATION, ACTIVATION OR UNFENCING AUTHORISED**; destination
+  WS-6 cluster execution and cognition — **prospective, NOT OPENED**; reconsideration
+  trigger: WS-6 commissioning.
+- **RC-WS5C-STAGE-MODEL-PROVENANCE-01** (register **R-29**; Stream G row 17):
+  stage-provenance `model: null` while model identity is wire-attributable (WS5-C
+  Q3 leg). **OPEN, DEFERRED — NO PROVENANCE SCHEMA OR RUNTIME MODIFICATION
+  AUTHORISED**; destination provenance-governance successor (prospective WS-7
+  family, NOT OPENED); reconsideration trigger: WS-7 commissioning or a separate
+  provenance-enhancement assessment.
+- **FC-2 (providers-`@` capability representation): HELD, NOT REGISTERED** — E-2
+  partial overlap with R-27 (same frozen provider-binding surface family; different
+  mechanism and consequence); commission §5 permits registration only for E-3;
+  held without mutation per FM-M8 O-2 and returned for owner determination: the
+  destination-establishing Authority act fixing R-27's provider-binding governance
+  owner should adjudicate FC-2 (link / sibling / split). NOT absorbed into R-27.
+
+**Untouched:** all prior Stream G rows (including R-27/RC-WS5A-TOOL-BINDING-01 —
+not modified, extended or absorbed), Streams A–F, the priority queue, successor
+initiatives, all other registers and all prior addenda. Namespace disambiguation:
+"R-28"/"R-29" strings occur only in the unrelated
+`docs/audit/reference-implementation-readiness-review-2026/` readiness catalogue;
+the MVP residual-concerns register namespace was free at R-28/R-29 (verified before
+allocation). WS-6 NOT OPENED; thirteen standing pauses in force; no implementation
+authority conferred by these catalogue positions.
+
+END OF ADDENDUM
+
+---
+
+## ADDENDUM — FC-2 registered as R-30 (provider-binding owner determination, 2026-12-16)
+
+Recorded under AUTHORITY-CHORAIS-MVP-ER-01-PROVIDER-BINDING-OWNER-DETERMINATION-01
+(recorded verbatim at `.fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-PROVIDER-BINDING-OWNER-DETERMINATION-01.md`),
+executing that instrument's conditional registration authority (§5) after its §2
+ownership determination discharged the previous FC-2 hold.
+
+- **Ownership determination (instrument §2): ONE OWNER, TWO DISTINCT CONCERNS.**
+  CHORAIS-MVP-ER-01 confirmed as CURRENT GOVERNANCE OWNER of both R-27 and FC-2
+  (owning subject: the programme's provider-binding and frozen-contract
+  governance; FM-M8 O-1). Chord language governance recorded as adjacent, not
+  primary owner. No successor programme created; no future tranche opened; any
+  later transfer requires separate Authority.
+- **FC-2 equivalence determination (instrument §4): E-2, PARTIAL OVERLAP with
+  R-27 — NOT AN EXACT EQUIVALENT, NOT MERGED.** R-27 = persona/tool co-execution
+  impossibility through canonical Chord provider binding; FC-2 = representation
+  of `@`-bearing provider identifiers in capability profiles and governance
+  allowlists, independent of whether any composition executes. Overlap is in the
+  provider-binding surface family; mechanisms and consequences differ. The two
+  concerns MAY share a future implementation commission only after separate
+  scope adjudication.
+- **R-27 preservation (instrument §3): R-27 REMAINS OPEN AND UNCHANGED.** No
+  closure, narrowing or implementation authorised; wording, evidence,
+  frozen-contract qualifications, reconsideration trigger, closure requirements
+  and historical ownership record preserved verbatim.
+- **New registration: RC-WS5C-PROVIDER-IDENTITY-REPRESENTATION-01 (register
+  R-30; Stream G row 18)** — provider identity representation in capability
+  profiles and governance allowlists. **OPEN, DEFERRED — NO FROZEN
+  PROVIDER-CONTRACT, CHORD GRAMMAR, PROVIDER-ADAPTER OR TRANSPORT CHANGE
+  AUTHORISED.** Origin: WS5-C PMR finding (`WS5C-PMR-EVIDENCE-01.md` :292-294,
+  PMR-D13 row 6 :502 — providers-block map keys cannot carry `@`; harness-only
+  via the accepted `persona_context_override` seam). Destination:
+  provider-binding/frozen-contract governance successor, **NOT YET
+  COMMISSIONED**; reconsideration trigger: provider-binding or
+  capability-governance commissioning requiring deployment-form provider
+  identities. Registration is catalogue-only — no implementation authority
+  conferred (instrument §10).
+- **Supersedes additively:** the previous "FC-2: HELD, NOT REGISTERED" entry
+  above is preserved as history; the hold is discharged by instrument §2/§5
+  (D-3/D-4) and the concern is now registered as R-30. The prior FC hold row is
+  not deleted or rewritten.
+
+**Untouched:** all prior Stream G rows (R-27 preserved verbatim — not merged,
+narrowed, extended or absorbed), Streams A–F, the priority queue, successor
+initiatives, all other registers and all prior addenda. Identifier allocation
+verified before use: "R-30" did not exist in the MVP residual-concerns register
+namespace before this addendum. Gates FC2-01..FC2-10 individually evidenced in
+`tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/PB-REGISTRATION-EVIDENCE-01.md`
+(PB-D1..D10). WS-5 remains CLOSED; WS-6 and WS-7 NOT OPENED; thirteen standing
+pauses in force; no runtime, XM8 or manifest change; no remote push.
+
+END OF ADDENDUM
+
+## ADDENDUM — R-28 formally closed on WS6-C implementation acceptance (2026-12-17)
+
+- **Recording instrument:** AUTHORITY-CHORAIS-MVP-ER-01-WS6C-IMPLEMENTATION-ACCEPTANCE-AND-R28-CLOSURE-01 (recorded verbatim at
+  `.fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS6C-IMPLEMENTATION-ACCEPTANCE-AND-R28-CLOSURE-01.md`).
+  This is additive Executor recording executing the instrument's §5.2/§9 closure authority — no implementation, no manifest change, no remote push.
+- **Closure: RC-WS5C-CLUSTER-MULTIPLICITY-01 (register R-28; Stream G row 16) — CLOSED.** Instrument §5.2/D-4: "R-28: CLOSED."
+  Basis: the concern-specific reconciliation (`tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/WS6C-R28-CONCERN-RECONCILIATION-EVIDENCE-01.md`)
+  resolved the recommendation's conditional favourably — the original R-28 definition does NOT require provider-side cardinality enforcement
+  (verified against the original register entry, the WS5-C PMR evidence and the FCQR registration record, quoted verbatim in the reconciliation evidence).
+  The accepted contract (authored multiplicity honoured; invalid cardinality fails explicitly via `runtime.stage.persona_output_cardinality_failed`,
+  so invalid cardinality cannot produce a successful accepted result) was demonstrated UNIT (M4) + LIVE (M7-FIX — two strictly parsed CIET-validated
+  documents from actual `gemma4:12b` execution with authored cardinality min 2/max 3 enforced), with indexed downstream binding
+  (`${stages.Deliberate.members.Branches.outputs.1.branch_id}` live, on the Authority-ratified WS6-C alias-indexed contract),
+  per-document `{member_id, output_index}` identity and recorded replay.
+- **Coverage qualification preserved (instrument §5.1):** DivergentExplorer unit+live; OutcomeReviewer unit; Arbiter/Mediator/Synthesiser shared
+  engine coverage — acknowledged and preserved; does not invalidate the demonstrated generic materialisation contract.
+- **Register updated:** `.fugue/state/CHORAIS-MVP-ER/MVP-RESIDUAL-CONCERNS-REGISTER-01.md` — R-28 row Current status → CLOSED (2026-12-17) with
+  Last determination updated (prior determination preserved as a "Prior:" entry), plus "Register addendum — WS6-C implementation acceptance and
+  R-28 formal closure (additive, 2026-12-17)". The original concern definition (observed limitation, closure requirement, origin evidence) and all
+  historical evidence remain preserved. FCQR INDEX.md Stream G row 16 updated additively with the closure annotation.
+- **Concurrent acceptance recorded:** WS6-C implementation ACCEPTED WITH RECORDED QUALIFICATIONS (instrument §2/D-1) — M7 live conformance 20/20
+  (D-2), FIX-C01..C10 10/10, full unit regression 10,946/12/351 ACCEPTED (D-3). WS6-C remains IMPLEMENTATION ACCEPTED, NOT YET CLOSED — formal
+  closure AUTHORITY-RESERVED (D-7). Qualifications Q1–Q5 preserved (durable restart; `gemma4:12b` vs "default" attribution; cardinality
+  post-materialisation; truthiness dissent; preservation pending).
+- **Untouched:** R-17/R-27/R-29/R-30 remain OPEN (D-5); no other Stream G row modified, extended or absorbed; Streams A–F, the priority queue,
+  successor initiatives and all prior addenda preserved verbatim. WS6-D and WS-7 NOT OPENED; pause #1's WS6-C exception remains active until formal
+  closure; pause #5 and O-R10 binding; consensus engine unwired; XM8 locked `7d4c4093…`/399 with XM8/XM7 preservation SEPARATELY AUTHORISED (D-6 —
+  no manifest edit until that act issues); all thirteen standing pauses otherwise in force; no commits (HEAD `6217047b…`); no remote push.
+
+END OF ADDENDUM

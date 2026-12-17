@@ -12,6 +12,11 @@ from chorais.runtime.admissibility import RuntimeAuditRecord
 
 if TYPE_CHECKING:
     from chord.ir.effective_builder import GovernanceDiagnostic
+    # TYPE_CHECKING-only journal reference (EMR-II-A carriage typing). The
+    # journal module is never imported at runtime by this contract surface;
+    # replay consumes journal records exclusively through the explicit
+    # carriage handle carried by the orchestrator.
+    from chorais.runtime.accepted_output_journal import AcceptedOutputJournal
 
 
 REPLAY_SCHEMA_VERSION = "1.0.0"
@@ -199,6 +204,51 @@ class ReplayContext:
     schema_version: str = REPLAY_SCHEMA_VERSION
 
 
+@dataclass(frozen=True, slots=True)
+class AcceptedOutputSelection:
+    """Deterministic replay-selection identity for one accepted output.
+
+    The dimensions mirror the EMR-I accepted-output record identity tuple
+    MINUS ``execution_id``: the journal's execution scope is fixed by the
+    carriage handle, not by the selection. The process-local executor-instance
+    anchor is deliberately excluded (EMR-I qualification Q1: it is an
+    execution-private registry detail, never a replay-selection identity).
+
+    WS6-C M5 additive identity dimensions (defaulted so every existing
+    construction remains valid): ``member_id`` and ``output_index`` select a
+    specific WS6-C per-document accepted output. Both ``None`` selects the
+    legacy (``record_version == 1``) record shape — no reinterpretation of
+    historical selections. ``authored_alias`` is deliberately NOT a selection
+    dimension: it is provenance only and never a binding key (WS6-C M3/M5
+    contracts).
+    """
+
+    stage_id: str
+    invocation_index: int
+    persona_name: str
+    persona_version: str
+    input_hash: str
+    schema_identity: str | None = None
+    member_id: str | None = None
+    output_index: int | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class AcceptedOutputCarriage:
+    """Explicit journal carriage for journal-backed replay (EMR-II-A).
+
+    Carriage-mediated access: the replay surface holds this handle only; it
+    never imports or constructs the journal itself. Deliberately NOT a field
+    on ``ReplayContext`` (journal instances are not canonical-JSON-serialisable
+    and would break ``hash_replay_context`` determinism) and NOT a field on
+    ``ReplayResult`` (replay goldens serialise results; an additive None field
+    would change every golden payload).
+    """
+
+    journal: AcceptedOutputJournal
+    selection: AcceptedOutputSelection
+
+
 class ScenaOutcome(str, Enum):
     SUCCESS = "success"
     FAILED = "failed"
@@ -278,6 +328,11 @@ class ReplayFailureType(Enum):
     DETERMINISM_VIOLATION = "determinism_violation"
     EQUIVALENCE_FAILURE = "equivalence_failure"
     SIMULATION_FAILURE = "simulation_failure"
+    # EMR-II-A: journal-backed replay could not reuse an accepted output
+    # (missing, corrupted, incompatible, conflicting or isolation-mismatched
+    # record, or a governance refusal on the reuse path). Additive; existing
+    # failure classifications unchanged.
+    JOURNAL_REUSE_FAILURE = "journal_reuse_failure"
 
 
 @dataclass(frozen=True, slots=True)

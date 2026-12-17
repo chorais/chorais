@@ -1,0 +1,652 @@
+"""EMR-I accepted-output journal (S-1 execution-scoped in-memory storage).
+
+Commission: AUTHORITY-CHORAIS-MVP-ER-01-EMR-I-CERTIFIED-SURFACE-AND-STORAGE-
+DETERMINATION-01 (§3, §5.2 surface 2, §9, §10). Predecessor assessment:
+AUTHORITY-CHORAIS-MVP-ER-01-EXECUTION-MEMORY-REPLAY-GAP-ASSESSMENT-01.
+
+Scope of this module — and nothing more:
+
+* An execution-scoped, in-memory record of ACCEPTED persona outputs, written
+  additively at the existing accepted-result boundary in
+  ``stage_executor.py`` (S-1 storage determination).
+* Each record preserves the accepted typed value (opaque text or the parsed
+  structured document), the stable identity of the originating execution,
+  stage, invocation, persona, inputs and schema, integrity information
+  (canonical-JSON digest) and governance/provenance attribution.
+* Journal lifetime is the process lifetime until an explicit
+  ``release_execution`` call. No durable side effect is performed: this is
+  not a persistence backend (S-2 durable file-backed storage remains
+  RESERVED, separately commissionable) and not a recovery or checkpoint
+  facility (ADR-0162 recovery remains separately governed).
+
+Explicit exclusions (determination §5.2):
+
+* No second stage executor, no second WS-3 binding resolver, no replay
+  engine, no checkpoint facility, no recovery mechanism.
+
+EMR-II boundary: the ``lookup`` API exists so the write-side acceptance
+tests (EMJ-R01-style retrieval verification and the mutation-isolation
+contract) can be evidenced. It is deliberately NOT wired into
+``replay_harness.py`` or ``replay_contract.py`` — read-side replay
+consumption is EMR-II and is NOT authorised to commence under the EMR-I
+determination. Replay remains unchanged.
+
+Duplicate contract (determination §3.2, explicitly specified):
+
+* An identical record — the same identity tuple AND the same output digest —
+  is an idempotent no-op returning the existing record.
+* A conflicting record — the same identity tuple with a different output
+  digest — raises ``JournalConflictError`` (fail-explicit; no silent
+  overwrite, ever).
+
+Execution isolation (EMJ-S01): journals are held in a module-level registry
+keyed by ``(execution_id, owner_instance)``. The execution_id is the
+canonical ``context.trace_id`` derivation (the accepted P-D7 precedent used
+at ``stage_executor.py`` :1202); the owner instance is the executing
+``DefaultStageExecutor``. This two-part anchor is required because the
+canonical execution identity is DETERMINISTICALLY derived (``trace:{scena_id}``,
+``run_chord.py`` :541) and therefore legitimately repeats when the same
+authored scena is executed more than once within one process — keying the
+facility by ``trace_id`` alone would silently conflate those executions
+(EMR determination §9: cross-execution collision SHALL be prevented). The
+owner instance disambiguates execution instances: the canonical runtime
+constructs exactly one stage executor per execution
+(``run_chord.py`` :833; the test mirrors construct one per run likewise),
+so each execution — and each fork's parallel participants, which share the
+same executor — records into its own journal. The registry holds the owner
+STRONGLY: while a journal is registered its owner cannot be collected, so
+the owner's ``id()`` can never be reused by an unrelated object and no
+scope can alias a different execution. Where a host reuses one executor
+across executions, the duplicate/conflict contract still holds within the
+shared scope and conflicting accepted outputs fail explicitly.
+
+WS6-C extension (Milestone M5, commission AUTHORITY-CHORAIS-MVP-ER-01-WS6C-
+CERTIFIED-IMPLEMENTATION-AND-MILESTONE-EXECUTION-COMMISSION-01, authorised
+surfaces Group C): per-document member identity and collective-result
+journalling are added additively.
+
+* ``AcceptedOutputRecord.record_version`` 1 denotes the legacy EMR-I record
+  shape (no member/output identity dimensions); ``record_version`` 2 denotes
+  the WS6-C per-document shape carrying ``member_id`` and ``output_index``.
+  ``authored_alias`` is PROVENANCE ONLY and never part of identity.
+* The accepted-output journal contract version is
+  ``accepted-output-journal:2`` (legacy shape = ``accepted-output-journal:1``).
+* ``CollectiveResultRecord`` journals one accepted collective decision
+  (selected outcome, member identities, accepted-output references,
+  governance eligibility evidence and collective provenance) keyed by
+  ``(execution_id, stage_id, decision_procedure)`` under the same integrity,
+  idempotency and conflict contract as accepted-output records.
+* ``lookup`` gains keyword-only ``member_id``/``output_index`` identity
+  dimensions; legacy lookups (both ``None``) continue to match legacy
+  records unchanged (no silent reinterpretation of historical shape).
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import threading
+from dataclasses import dataclass, field, replace
+from typing import Any, Mapping
+
+from chorais.natos.execution_identity import compute_input_hash
+
+__all__ = [
+    "ACCEPTED_OUTPUT_JOURNAL_SCHEMA_VERSION",
+    "AcceptedOutputJournal",
+    "AcceptedOutputRecord",
+    "CollectiveResultRecord",
+    "JournalConflictError",
+    "build_accepted_output_record",
+    "journal_for_execution",
+    "journal_record_count",
+    "journals_for_execution_id",
+    "output_digest",
+    "release_execution",
+]
+
+# WS6-C M5: accepted-output journal contract version. Version 1 is the
+# legacy EMR-I record shape (no member/output identity dimensions);
+# version 2 is the WS6-C per-document shape (``record_version`` 2 records
+# carrying ``member_id``/``output_index``).
+ACCEPTED_OUTPUT_JOURNAL_SCHEMA_VERSION = "accepted-output-journal:2"
+
+
+class JournalConflictError(Exception):
+    """A second accepted-output record contradicts an existing record.
+
+    Raised when an accepted output is recorded twice for the same identity
+    tuple with a DIFFERENT output digest. This is never a silent overwrite:
+    the conflicting record is rejected and the caller fails loudly.
+    """
+
+
+def _canonical_json(value: Any) -> str:
+    """Canonical JSON representation used for digests.
+
+    Sort keys, compact separators, non-ASCII preserved. The same convention
+    underlies ``compute_input_hash``; here it is exposed so the digest of the
+    STORED value can be recomputed independently for integrity verification
+    (EMJ-S06).
+    """
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def _digest(value: Any) -> str:
+    import hashlib
+
+    return hashlib.sha256(_canonical_json(value).encode("utf-8")).hexdigest()
+
+
+@dataclass(frozen=True, slots=True)
+class CollectiveResultRecord:
+    """One accepted collective decision, journalled at the collective boundary
+    (WS6-C M5).
+
+    Identity: ``(execution_id, stage_id, decision_procedure)`` — one journalled
+    collective result per authored decision procedure per stage per execution
+    (no invocation index: the collective decision is a stage-level outcome,
+    not a per-member output).
+
+    Integrity: ``result_digest`` — canonical-JSON digest of ``result``
+    (same convention as accepted-output records), verified at write time and
+    recomputable for tamper detection.
+
+    Payload: ``result`` carries the accepted collective decision evidence —
+    selected outcome, member identities, accepted-output references, decision
+    procedure, governance eligibility evidence and collective provenance. It
+    is deep-copied on store and on retrieval (EMJ-S05 isolation contract).
+
+    ``record_version`` is ``1`` for the initial WS6-C collective-record shape.
+    """
+
+    # Identity
+    execution_id: str
+    stage_id: str
+    decision_procedure: str
+    # Integrity
+    result_digest: str
+    # Payload (deep-copied by the journal on store and on retrieval)
+    result: Mapping[str, Any]
+    record_version: int = 1
+
+
+@dataclass(frozen=True, slots=True)
+class AcceptedOutputRecord:
+    """One accepted persona output, recorded at the acceptance boundary.
+
+    Field groups (determination §9):
+
+    * Identity (lookup): ``execution_id``, ``stage_id``, ``invocation_index``,
+      ``persona_name``, ``persona_version``, ``input_hash``,
+      ``schema_identity``.
+    * Integrity: ``output_digest``, ``materialisation``.
+    * Provenance: ``provider``, ``model``, ``governance``,
+      ``governance_schema_version``, ``acceptance``.
+    * Value: ``value`` — the accepted typed value, deep-copied at the
+      boundary. ``materialisation == "opaque_text"`` carries the raw output
+      string; ``materialisation == "structured"`` carries the parsed JSON
+      document (``materialised["content"]``) with its types preserved.
+
+    ``schema_identity`` is ``None`` for opaque-text outputs (no authored
+    io_schema was declared); for structured outputs it is the digest of the
+    normalised schema plan (rules + type tokens) so a future replay consumer
+    can detect schema incompatibility explicitly (EMR-II obligation, not
+    implemented here).
+
+    WS6-C M5 additive fields (defaulted; legacy constructions remain valid):
+
+    * ``member_id`` / ``output_index`` — the WS6-C per-document identity
+      dimensions (``{member_id, output_index}`` output identity). ``None``
+      on legacy (``record_version == 1``) records; an aliased single-mode
+      structured output carries ``output_index == 0``.
+    * ``authored_alias`` — PROVENANCE ONLY (the authored member alias where
+      carried from the runtime); never part of identity, never a binding key.
+    * ``record_version`` — ``1`` for the legacy EMR-I shape, ``2`` when any
+      WS6-C identity dimension is present (see
+      ``build_accepted_output_record``).
+    """
+
+    # Identity
+    execution_id: str
+    stage_id: str
+    invocation_index: int
+    persona_name: str
+    persona_version: str
+    input_hash: str
+    schema_identity: str | None
+    # Integrity
+    output_digest: str
+    materialisation: str
+    # Provenance
+    provider: str
+    model: str | None
+    governance: str
+    governance_schema_version: str | None
+    acceptance: str
+    # Value (deep-copied by the journal on store and on retrieval)
+    value: Any = field(compare=False)
+    # WS6-C M5 additive identity dimensions and provenance (defaulted so
+    # every legacy construction remains valid and byte-identical in shape)
+    member_id: str | None = None
+    output_index: int | None = None
+    authored_alias: str | None = None
+    record_version: int = 1
+
+
+def _identity_tuple(record: AcceptedOutputRecord) -> tuple:
+    """The stable identity tuple used for duplicate/conflict detection.
+
+    Identity is deliberately value-independent: two records with the same
+    identity tuple but different digests CONFLICT (determination §3.2) —
+    they can never silently coexist or overwrite one another.
+
+    WS6-C M5: the WS6-C per-document identity dimensions
+    ``(member_id, output_index)`` extend the tuple. Legacy records carry
+    ``(None, None)`` and therefore remain distinguishable from, and
+    non-colliding with, per-document records of the same legacy partial key.
+    """
+    return (
+        record.execution_id,
+        record.stage_id,
+        record.invocation_index,
+        record.persona_name,
+        record.persona_version,
+        record.input_hash,
+        record.schema_identity,
+        record.member_id,
+        record.output_index,
+    )
+
+
+class AcceptedOutputJournal:
+    """Execution-private, in-memory accepted-output journal (S-1).
+
+    One journal instance belongs to exactly one execution. All mutating and
+    reading operations are guarded by an internal lock because Level-I
+    parallel persona participants record concurrently through the SAME
+    dispatch boundary (WS5-B); identical-duplicate recording from concurrent
+    participants must remain race-free.
+
+    The journal never mutates the value handed to it (deep copy on store)
+    and never hands a caller a reference into its own storage (deep copy on
+    retrieval) — the authoritative recorded value cannot be changed by
+    downstream mutation (EMJ-S05).
+    """
+
+    def __init__(self, execution_id: str) -> None:
+        self._execution_id = execution_id
+        self._lock = threading.Lock()
+        self._records: dict[tuple, AcceptedOutputRecord] = {}
+        # WS6-C M5: collective-result records keyed by
+        # (execution_id, stage_id, decision_procedure), same scope/integrity
+        # contract as accepted-output records.
+        self._collective_results: dict[tuple, CollectiveResultRecord] = {}
+
+    @property
+    def execution_id(self) -> str:
+        return self._execution_id
+
+    def record(self, record: AcceptedOutputRecord) -> AcceptedOutputRecord:
+        """Record an accepted output; enforce the explicit duplicate contract.
+
+        Returns the authoritative stored record. A record carrying a
+        different execution identity than this journal's scope is rejected
+        (``ValueError``; execution-private facility, determination §3.1).
+        An identical duplicate (same identity tuple, same digest) is an
+        idempotent no-op. A conflicting duplicate (same identity tuple,
+        different digest) raises ``JournalConflictError``.
+
+        Write-time integrity verification (EMJ-W09): the recorded digest is
+        checked against the record's value before storage. On the canonical
+        path ``build_accepted_output_record`` derives the digest from the
+        value itself, so a mismatch is defensively unreachable there; a
+        hand-built inconsistent record is rejected loudly rather than stored.
+        """
+        # Deep-copy the accepted value away from the caller's object graph so
+        # the authoritative record cannot be mutated through the caller's
+        # references; ``replace`` rebuilds a frozen instance (no ``__dict__``
+        # exists on this slots dataclass, so reconstruction is the only
+        # mutation-free way to swap the value).
+        frozen = replace(record, value=copy.deepcopy(record.value))
+        if frozen.execution_id != self._execution_id:
+            # Execution-private scope guard (determination §3.1): a journal
+            # belongs to exactly one execution, so a record carrying another
+            # execution identity is never silently admitted under this scope.
+            raise ValueError(
+                "accepted-output record execution identity mismatch: record "
+                f"execution_id {frozen.execution_id!r} does not match this "
+                f"journal's execution scope {self._execution_id!r}"
+            )
+        if _digest(frozen.value) != frozen.output_digest:
+            raise ValueError(
+                "accepted-output record integrity mismatch: recorded "
+                "output_digest does not match the record's value"
+            )
+        key = _identity_tuple(frozen)
+        with self._lock:
+            existing = self._records.get(key)
+            if existing is not None:
+                if existing.output_digest != frozen.output_digest:
+                    raise JournalConflictError(
+                        "conflicting accepted-output record for identity "
+                        f"tuple {key[1:]}: existing digest "
+                        f"{existing.output_digest} != incoming digest "
+                        f"{frozen.output_digest}"
+                    )
+                return existing
+            self._records[key] = frozen
+        return frozen
+
+    def lookup(
+        self,
+        stage_id: str,
+        invocation_index: int,
+        persona_name: str,
+        persona_version: str,
+        input_hash: str,
+        schema_identity: str | None,
+        *,
+        member_id: str | None = None,
+        output_index: int | None = None,
+    ) -> AcceptedOutputRecord | None:
+        """Retrieve an accepted-output record by its identity tuple.
+
+        TEST- AND EVIDENCE-ONLY under EMR-I: read-side replay consumption is
+        EMR-II and is NOT wired into any replay surface. Returns None when no
+        record exists for the identity (explicit-absence semantics; the
+        EMR-II fail-explicit contract is implemented downstream, not here).
+
+        WS6-C M5: ``member_id``/``output_index`` are keyword-only identity
+        dimensions appended to the lookup key. Legacy lookups (both omitted,
+        i.e. ``None``) continue to match legacy records exactly — no silent
+        reinterpretation of historical shape.
+        """
+        key = (
+            self._execution_id,
+            stage_id,
+            int(invocation_index),
+            persona_name,
+            persona_version,
+            input_hash,
+            schema_identity,
+            member_id,
+            output_index,
+        )
+        with self._lock:
+            found = self._records.get(key)
+        if found is None:
+            return None
+        return self._isolated(found)
+
+    def records(self) -> list[AcceptedOutputRecord]:
+        """All stored records (evidence helper; isolated copies)."""
+        with self._lock:
+            found = list(self._records.values())
+        return [self._isolated(record) for record in found]
+
+    def verify_integrity(self, record: AcceptedOutputRecord) -> bool:
+        """Recompute the digest of the stored value and compare (EMJ-S06)."""
+        with self._lock:
+            found = self._records.get(_identity_tuple(record))
+        if found is None:
+            return False
+        return _digest(found.value) == found.output_digest
+
+    def _isolated(self, record: AcceptedOutputRecord) -> AcceptedOutputRecord:
+        """Hand out a mutation-isolated copy of a stored record (EMJ-S05)."""
+        value = copy.deepcopy(record.value)
+        return AcceptedOutputRecord(
+            execution_id=record.execution_id,
+            stage_id=record.stage_id,
+            invocation_index=record.invocation_index,
+            persona_name=record.persona_name,
+            persona_version=record.persona_version,
+            input_hash=record.input_hash,
+            schema_identity=record.schema_identity,
+            output_digest=record.output_digest,
+            materialisation=record.materialisation,
+            provider=record.provider,
+            model=record.model,
+            governance=record.governance,
+            governance_schema_version=record.governance_schema_version,
+            acceptance=record.acceptance,
+            value=value,
+            member_id=record.member_id,
+            output_index=record.output_index,
+            authored_alias=record.authored_alias,
+            record_version=record.record_version,
+        )
+
+    # ------------------------------------------------------------------
+    # WS6-C M5: collective-result journalling (additive).
+
+    def record_collective_result(
+        self, record: CollectiveResultRecord
+    ) -> CollectiveResultRecord:
+        """Record one accepted collective decision; explicit duplicate contract.
+
+        Mirrors the accepted-output ``record`` contract exactly: execution
+        scope guard, write-time digest verification, idempotent identical
+        duplicates and loud ``JournalConflictError`` on digest conflict (no
+        silent overwrite, ever).
+        """
+        frozen = self._frozen_collective(record)
+        if frozen.execution_id != self._execution_id:
+            raise ValueError(
+                "collective-result record execution identity mismatch: record "
+                f"execution_id {frozen.execution_id!r} does not match this "
+                f"journal's execution scope {self._execution_id!r}"
+            )
+        if _digest(frozen.result) != frozen.result_digest:
+            raise ValueError(
+                "collective-result record integrity mismatch: recorded "
+                "result_digest does not match the record's result"
+            )
+        key = (frozen.execution_id, frozen.stage_id, frozen.decision_procedure)
+        with self._lock:
+            existing = self._collective_results.get(key)
+            if existing is not None:
+                if existing.result_digest != frozen.result_digest:
+                    raise JournalConflictError(
+                        "conflicting collective-result record for identity "
+                        f"tuple {key[1:]}: existing digest "
+                        f"{existing.result_digest} != incoming digest "
+                        f"{frozen.result_digest}"
+                    )
+                return existing
+            self._collective_results[key] = frozen
+        return frozen
+
+    def lookup_collective_result(
+        self, stage_id: str, decision_procedure: str
+    ) -> CollectiveResultRecord | None:
+        """Retrieve a collective-result record by stage and decision procedure.
+
+        Write-side evidence API (mirrors the EMR-I/EMR-II boundary): read-side
+        REPLAY consumption of collective results is not wired into the replay
+        harness under this commission. Returns None on explicit absence.
+        """
+        key = (self._execution_id, stage_id, decision_procedure)
+        with self._lock:
+            found = self._collective_results.get(key)
+        if found is None:
+            return None
+        return self._isolated_collective(found)
+
+    def collective_results(self) -> list[CollectiveResultRecord]:
+        """All stored collective-result records (evidence helper; isolated)."""
+        with self._lock:
+            found = list(self._collective_results.values())
+        return [self._isolated_collective(record) for record in found]
+
+    def _frozen_collective(self, record: CollectiveResultRecord) -> CollectiveResultRecord:
+        """Deep-copy the collective result away from the caller's graph."""
+        return CollectiveResultRecord(
+            execution_id=record.execution_id,
+            stage_id=record.stage_id,
+            decision_procedure=record.decision_procedure,
+            result_digest=record.result_digest,
+            result=copy.deepcopy(dict(record.result)),
+            record_version=record.record_version,
+        )
+
+    def _isolated_collective(
+        self, record: CollectiveResultRecord
+    ) -> CollectiveResultRecord:
+        """Hand out a mutation-isolated copy of a stored collective record."""
+        return CollectiveResultRecord(
+            execution_id=record.execution_id,
+            stage_id=record.stage_id,
+            decision_procedure=record.decision_procedure,
+            result_digest=record.result_digest,
+            result=copy.deepcopy(record.result),
+            record_version=record.record_version,
+        )
+
+
+# Module-level execution-scoped registry, keyed by ``(execution_id,
+# id(owner_instance))``. See the module docstring for the two-part anchor
+# rationale. Journals are created on first record for an execution and
+# released explicitly via ``release_execution`` (determination §3.1
+# lifetime policy: process-lifetime in-memory storage until explicit
+# release; never silently shared between unrelated executions). The owner
+# instance is held strongly so its id() cannot be reused while registered.
+_journals: dict[tuple[str, int], tuple[Any, AcceptedOutputJournal]] = {}
+_registry_lock = threading.Lock()
+
+
+def journal_for_execution(execution_id: str, owner: Any) -> AcceptedOutputJournal:
+    """Return (creating on first use) the journal for one execution.
+
+    ``owner`` is the execution-instance anchor (the executing
+    ``DefaultStageExecutor`` on the canonical path).
+    """
+    key = (execution_id, id(owner))
+    with _registry_lock:
+        entry = _journals.get(key)
+        if entry is not None:
+            return entry[1]
+        journal = AcceptedOutputJournal(execution_id)
+        _journals[key] = (owner, journal)
+    return journal
+
+
+def release_execution(execution_id: str) -> None:
+    """Explicitly release every journal for one execution identity.
+
+    Lifetime/cleanup: drops the journal entries (and the strong owner
+    references) for all owner instances registered under ``execution_id``.
+    """
+    with _registry_lock:
+        for key in [key for key in _journals if key[0] == execution_id]:
+            del _journals[key]
+
+
+def journals_for_execution_id(execution_id: str) -> list[AcceptedOutputJournal]:
+    """Read-only evidence accessor: every journal registered under one
+    execution identity (all owner instances). EMR-I acceptance evidence
+    uses this to reach the journal written by a completed canonical
+    execution; it performs no lookup contract itself (EMR-II boundary)."""
+    with _registry_lock:
+        return [
+            entry[1] for key, entry in _journals.items() if key[0] == execution_id
+        ]
+
+
+def journal_record_count(execution_id: str, owner: Any) -> int:
+    """Records currently held for one execution scope (evidence helper)."""
+    with _registry_lock:
+        entry = _journals.get((execution_id, id(owner)))
+    if entry is None:
+        return 0
+    journal = entry[1]
+    with journal._lock:
+        return len(journal._records)
+
+
+def build_accepted_output_record(
+    *,
+    execution_id: str,
+    stage_id: str,
+    invocation_index: int,
+    persona_name: str,
+    persona_version: str,
+    arguments: Mapping[str, Any],
+    schema_plan: Mapping[str, Any] | None,
+    value: Any,
+    materialisation: str,
+    provider: str,
+    model: str | None,
+    governance: str,
+    governance_schema_version: str | None,
+    member_id: str | None = None,
+    output_index: int | None = None,
+    authored_alias: str | None = None,
+) -> AcceptedOutputRecord:
+    """Compose an accepted-output record at the acceptance boundary.
+
+    Identity and integrity fields are derived here so the write-site in
+    ``stage_executor.py`` stays a single additive call:
+
+    * ``input_hash`` — the existing canonical ``compute_input_hash`` over the
+      RESOLVED invocation arguments (existing identity machinery; no new
+      digest algorithm).
+    * ``schema_identity`` — digest of the normalised schema plan
+      (``rules`` + ``type_tokens``) for structured outputs; ``None`` for
+      opaque-text outputs (no authored schema declared, PM-18).
+    * ``output_digest`` — canonical-JSON digest of the accepted typed value.
+    * ``acceptance`` is fixed at ``"accepted"``: this factory is only ever
+      invoked AFTER the acceptance boundary has established a successful
+      result; failed, refused, parse-failed and schema-invalid executions
+      structurally never reach the write site (EMJ-W10/W11).
+    * WS6-C M5: ``member_id``/``output_index`` are the per-document identity
+      dimensions; ``authored_alias`` is provenance only.
+      ``record_version`` is derived: ``2`` when any identity dimension is
+      present, ``1`` for the legacy shape (all identity dimensions ``None``
+      — including the alias-only carriage case, where ``authored_alias`` is
+      provenance and identity stays legacy).
+    """
+    if materialisation == "structured":
+        schema_identity: str | None = compute_input_hash(
+            {
+                "rules": dict(schema_plan.get("rules") or {}),
+                "type_tokens": dict(schema_plan.get("type_tokens") or {}),
+            }
+        )
+    elif materialisation == "opaque_text":
+        schema_identity = None
+    else:
+        raise ValueError(f"unsupported materialisation {materialisation!r}")
+    return AcceptedOutputRecord(
+        execution_id=execution_id,
+        stage_id=stage_id,
+        invocation_index=int(invocation_index),
+        persona_name=persona_name,
+        persona_version=persona_version,
+        input_hash=compute_input_hash(dict(arguments)),
+        schema_identity=schema_identity,
+        output_digest=_digest(value),
+        materialisation=materialisation,
+        provider=provider,
+        model=model,
+        governance=governance,
+        governance_schema_version=governance_schema_version,
+        acceptance="accepted",
+        value=value,
+        member_id=member_id,
+        output_index=output_index,
+        authored_alias=authored_alias,
+        record_version=2 if (member_id is not None or output_index is not None) else 1,
+    )
+
+
+def output_digest(value: Any) -> str:
+    """Public canonical-JSON SHA-256 digest of an accepted output value.
+
+    WS6-C M5: the same digest convention as the journal's internal
+    ``_digest`` (sort keys, compact separators, non-ASCII preserved), exposed
+    so the collective-result write site can record per-document accepted-output
+    reference digests that match the journal's own stored record digests.
+    """
+    return _digest(value)

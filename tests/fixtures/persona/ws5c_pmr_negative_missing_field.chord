@@ -1,0 +1,49 @@
+// WS5-C PMR fixture — missing required structured field (E2E-M5a). The
+// persona declares verdict:string (implicitly required under the string-token
+// requiredness contract) and argument:string; the provider response omits
+// verdict entirely. Materialisation must fail loudly through the existing
+// CIET IOValidator as runtime.stage.persona_output_schema_failed with reason
+// constraint_violation — never as a tolerated absent value. Canonical
+// conformance execution:
+// tests/unit/test_ws5c_pmr_persona_materialisation.py (PmrNegativePaths).
+persona > cognition Auditor@1.0.0 {
+  description: "Missing-field negative conformance persona."
+  reasoning_modality: "analytical"
+}
+
+persona > config Auditor@1.0.0 {
+  io_schema {
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        verdict: "string"
+        argument: "string"
+      }
+    }
+  }
+}
+
+scena > PmrMissingField@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Audit : persona {
+    Auditor(case: "ledger review")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    verdict: "${stages.Audit.structured.content.verdict}"
+  }
+  run {
+    chorus: PatternChorus@1.0.0
+  }
+}
+
+chorus > PatternChorus@1.0.0 {}

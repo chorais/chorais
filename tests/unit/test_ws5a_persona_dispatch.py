@@ -22,7 +22,7 @@ import unittest
 from collections.abc import Mapping
 
 from chord.bootstrap.chord_to_scena import chord_to_scena
-from chord.ir.effective_builder import WS5A_AUTHORED_PERSONA_ARGUMENT_KEY
+from chord.ir.effective_builder import AUTHORED_PERSONA_ARGUMENT_KEY
 from chord.ir.types import PersonaIR
 from chorais.providers.mock_provider import MockProviderAdapter
 from chorais.providers.registry import ProviderRegistry
@@ -137,7 +137,7 @@ def _carriage_arguments(
     name: str = "Analyst", version: str = "1.0.0", **extra: object
 ) -> dict[str, object]:
     arguments: dict[str, object] = {
-        WS5A_AUTHORED_PERSONA_ARGUMENT_KEY: {"name": name, "version": version}
+        AUTHORED_PERSONA_ARGUMENT_KEY: {"name": name, "version": version}
     }
     arguments.update(extra)
     return arguments
@@ -329,7 +329,7 @@ class TestWS5APersonaDispatchLoudFailures(unittest.TestCase):
                         {
                             "kind": "persona",
                             "arguments": {
-                                WS5A_AUTHORED_PERSONA_ARGUMENT_KEY: carriage,
+                                AUTHORED_PERSONA_ARGUMENT_KEY: carriage,
                                 "question": "hi",
                             },
                         }
@@ -704,7 +704,7 @@ class TestWS5APersonaCarriageFidelity(unittest.TestCase):
             for invocation in stage.config["invocations"]
             if invocation["kind"] == "persona"
         )
-        carriage = row["arguments"][WS5A_AUTHORED_PERSONA_ARGUMENT_KEY]
+        carriage = row["arguments"][AUTHORED_PERSONA_ARGUMENT_KEY]
         self.assertEqual(
             set(carriage), {"name", "version", "cognition", "config"}
         )

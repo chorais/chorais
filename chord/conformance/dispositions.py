@@ -444,6 +444,29 @@ _add(
     destination="replay workstream (post WS-1)",
 )
 _add(_ST + "stage_type", "Explicit stage type (from the typed anchor) consumed by executor dispatch.", "CONSUMED", "CONSUMED", evidence=(_E_AUDIT, "ast.py J.3 stage-kind note"))
+_add(
+    _ST + "member_resolution_table",
+    "WS6-C PPRST (persistent predicate-ready resolution symbol table): per-stage "
+    "immutable resolution contract keyed by the authoritative WS-3 member "
+    "reference (authored alias or legacy positional key); exactly one "
+    "authored-exact-reference candidate per symbol (authored_exact_ref@1, "
+    "dormant selection policy); no general CSP execution, no predicate "
+    "evaluation, no Registry modification, no silent canonical fallback. The "
+    "runtime consumes the derived per-row logical-member-ID carriage "
+    "(AUTHORED_PERSONA_MEMBER_ID_CARRIAGE_KEY) for stable identity, alias "
+    "binding, output attribution and EMR/replay identity.",
+    "CONSUMED",
+    "SILENTLY-DISCARDED (field introduced post WS-1 by WS6-C)",
+    evidence=(
+        _E_AUDIT,
+        "chord/ir/effective_builder.py:3418–3440 (_build_member_resolution_table)",
+        "chord/ir/effective_builder.py:3647–3662 (table build + symbol resolution)",
+        "chord/ir/effective_builder.py:208 (AUTHORED_PERSONA_MEMBER_ID_CARRIAGE_KEY)",
+        "chorais/runtime/stage_executor.py:832 (member-ID carriage consumption)",
+    ),
+    ws1_change=_ST_WS1 + " → WS6-C PPRST identity carriage (WS6C certified "
+    "implementation commission §4.1/§9; M2 accepted design, ws6c-member-registry:1.0)",
+)
 
 # ---------------------------------------------------------------------------
 # stage_anchor.* — chord/grammar/Chord.g4 scenaTypeAnchor alternatives

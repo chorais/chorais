@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any, Callable
+from typing import Any, Callable, Mapping
 
 from chorais.provider.backend.interface import ProviderBackend
 from chorais.providers.completion_handoff import derive_completion_metadata
@@ -51,6 +51,22 @@ class OllamaLLMProviderBackend(ProviderBackend):
                 "num_predict": budget_sent,
             },
         }
+        # WS5-C native structured output (NSO commission §4): the PersonaExecutor
+        # carries the translated provider-native JSON-Schema representation on
+        # the open ``parameters`` mapping; the adapter maps it to the native
+        # wire ``format`` field. Additive only: absent ``format`` leaves the
+        # wire payload byte-identical to the accepted contract (schema-less
+        # opaque_text parity). A non-mapping format fails closed BEFORE any
+        # transport call. The runtime transport forwards the key verbatim
+        # (``_prepare_payload`` copies the payload without key validation).
+        native_format = request.parameters.get("format")
+        if native_format is not None:
+            if not isinstance(native_format, Mapping):
+                raise TypedProviderError(
+                    "Ollama LLM native structured-output format must be a mapping",
+                    details={"provider_backend": "ollama_llm", "reason": "invalid_format"},
+                )
+            payload["format"] = dict(native_format)
         try:
             raw = self._transport(payload)
         except TypedProviderError:
@@ -87,6 +103,11 @@ class OllamaLLMProviderBackend(ProviderBackend):
         # never fabricated). Observational carriage only: no field feeds
         # behaviour; raw_output carriage remains deferred (D-M5.3-4).
         metadata = {"vendor": "ollama", "backend_kind": "llm"}
+        if native_format is not None:
+            # Observational carriage only (absence semantics): records that the
+            # request carried a native structured-output format. Never feeds
+            # behaviour; validation remains CIET-owned.
+            metadata["structured_output_requested"] = True
         metadata.update(
             derive_completion_metadata(
                 raw_output=raw,
