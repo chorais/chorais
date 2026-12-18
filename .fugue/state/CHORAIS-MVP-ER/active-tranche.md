@@ -1398,3 +1398,6 @@ WS-1..WS-11 per the accepted tranche proposal (`CHORAIS-MVP-EXECUTION-REALISATIO
 - Final D2 disposition recorded verbatim: D2 ACCEPTED WITH RECORDED XM8 QUALIFICATION; COMM02 ACCEPTED (AC21 under the recorded 13-member XM8 exception); D2 FORMALLY CLOSED WITH QUALIFICATIONS; six language qualifications Q-D2-01..Q-D2-06 recorded; one local D2-L5 completion commit authorised; D3 Candidate Selection Process AUTHORISED.
 - XM8: `88747390…922` / 399 / LOCKED / UNTOUCHED; 13 attributed discrepancies carried into the D7 re-freeze assessment; `expression_evaluator.py` + `uses_resolution.py` recorded as D7 candidate members.
 - Posture: D1 COMPLETE; D2 CLOSED WITH QUALIFICATIONS; D3 IN PROGRESS (commission recorded, IMP01..16 and CSP implementation underway); D4a..D7 NOT STARTED; WS-7 UNOPENED; WS-LE UNOPENED; consensus UNWIRED; Registry untouched; NO remote push; records additive.
+
+- **ADDENDUM — D2-L5 completion commit hash**: `53984efd585247099929cf6403f0e2769237ee14` (parent `cecf2896…`, zero XM8-manifest delta, LOCAL ONLY, NO PUSH). SIX local commits on the accepted lineage; pre-D2 rollback anchor `1919440b` preserved.
+- D3 commission recorded verbatim under `tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/`.
