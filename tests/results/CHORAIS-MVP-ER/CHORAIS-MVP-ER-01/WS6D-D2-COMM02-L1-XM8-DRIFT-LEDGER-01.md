@@ -188,3 +188,36 @@ Intermediate remediation (failure-corpus approach, targeted re-runs only): the f
 - All 13 lockdown subfailures are accounted for: 5 unchanged carried-forward entries + 7 superseded D2-L3/D2-L2 digests (D2L4-2..D2L4-8) + 1 new member (D2L4-1). **Zero unexplained drift.**
 - No failure has been relabelled PASS; the 13 subfailures remain visible in all subsequent regression reporting until an authorised re-freeze.
 - Collection-surface verification: `pytest tests/ --co -q` collects 20,477 tests at the D2-L4 working tree vs 20,439 at the L3 checkpoint commit (`820f2b5f`, verified in a temporary worktree) — +38 additive (37 new D2-L4 fixture tests + 1); zero tests removed.
+
+## D2-L5 addendum (literal ordinal indexing and D2 integration)
+
+**Zero new drift entries.** D2-L5 made no product-source modification: the
+milestone's literal bracket-indexing contract was verified as delivered by
+construction across the D2-L1 grammar regeneration, the D2-L3 typed-expression
+evaluator, the D2-L4 conditional executor and the standing WS6-C
+`_lookup_path` sequence indexing (`WS6C_SEQUENCE_INDEX_RE`).
+
+Verification performed at D2-L5:
+
+- XM8 manifest recomputed: SHA-256 `88747390c108686517767b9acb4dd7ebb275208d5199b2fd05ed7e522e83d922` (exact), membership 399, status locked, file untouched.
+- Working tree contains zero modifications to tracked files (`git status`); the only change is the new untracked fixture file `tests/unit/test_ws6d_d2l5_indexing.py` (non-member). All 13 drifted member digests are therefore byte-identical to the D2-L4 ledger values; spot-checked `D2L4-1` (`a18713de…`) and `D2L4-2` (`2d4385db…`) full digests — exact matches.
+- Final D2 full unit regression (`D2L5-full-run-final.txt`): 13 failed, 20,469 passed, 37 skipped, 1,630 subtests passed. The 13 failures are exactly the 13 previously attributed XM8 lockdown subfailures (1 × D2L4-1, 7 × superseded D2-L3/L2 digests, 5 × unchanged carried-forward). **Zero unexplained drift; zero new failures.**
+
+Non-member changes at D2-L5 (no ledger entry required):
+
+- `tests/unit/test_ws6d_d2l5_indexing.py` (new, 28 tests + 6 subtests) — additive F-L5-01..F-L5-28 fixture suite evidencing L5-AC01..AC10; not a manifest member.
+- Evidence artifacts under `tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/` — additive.
+
+## Integrity statement (D2-L5, final D2)
+
+- The XM8 manifest file has NOT been edited at any point during COMMISSION-02: SHA-256 and membership verified exact at Stage 0, D2-L1, D2-L2, D2-L3, D2-L4 and D2-L5.
+- All 13 lockdown subfailures remain accounted for by the ledger entries above. **Zero unexplained drift across the whole commission.**
+- No failure has been relabelled PASS; the 13 subfailures remain recorded failures pending the Authority-reserved (D7) re-freeze disposition.
+
+## L5 ALIGNMENT ADDENDUM — CHECKLIST-01 (2026-12-18)
+
+- CHECKLIST-01 (AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-L5-ORDINAL-INDEXING-IMPLEMENTATION-AND-ACCEPTANCE-CHECKLIST-01) recorded verbatim; fixture suite realigned to its F-L5-01..F-L5-32 numbering.
+- **Zero new drift entries.** The alignment made ZERO product-source changes (test file + additive records only). XM8 manifest recomputed post-alignment: SHA-256 `88747390c108686517767b9acb4dd7ebb275208d5199b2fd05ed7e522e83d922`, membership 399, LOCKED, unchanged.
+- Targeted regression only (Authority override for this commission): 458 passed, 0 failed across D2-L1..L5, WS6D-D1, WS6C (alias, R28, EMR replay, governed agreement, member-resolution, M7 native-format) and chord-sanity suites.
+- New-file inventory recommendation recorded (addendum §8): `chorais/runtime/expression_evaluator.py` and `chorais/runtime/uses_resolution.py` PROPOSED for XM8 membership at the D7 re-freeze assessment. No membership actioned.
+- The 13 attributed subfailures remain recorded failures; zero unexplained drift stands.

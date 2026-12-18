@@ -1375,3 +1375,26 @@ WS-1..WS-11 per the accepted tranche proposal (`CHORAIS-MVP-EXECUTION-REALISATIO
 - **ADDENDUM — L4 checkpoint commit hash**: recorded in the session log after commit execution.
 
 - **ADDENDUM — L4 checkpoint commit hash**: `81793d6192a999d73227284eae8b115a65820517` (parent `820f2b5f…`, zero XM8-manifest delta, 22 files +5297/−65, LOCAL ONLY, NO PUSH). FIVE local commits: preservation `1919440b`, L1 `6489fb99`, L2 `d584428c`, L3 `820f2b5f`, L4 `81793d61`.
+
+## WS6-D D2-L5 COMPLETE — COMMISSION-02 FINAL CHECKPOINT RETURNED (2026-12-18)
+
+- **D2-L5 executed with ZERO product-source changes**: literal bracket indexing verified delivered by construction (L1 grammar + L3 evaluator + L4 executor + WS6-C `_lookup_path`). New fixture suite `tests/unit/test_ws6d_d2l5_indexing.py` — F-L5-01..28, 28+6 PASS; L5-AC01..AC10 10/10 PASS.
+- **Final D2 full regression**: 13 failed / 20,469 passed / 37 skipped / 1,630 subtests — the 13 are the previously attributed XM8 lockdown subfailures; zero new drift (ledger L5 addendum appended); XM8 `88747390…`/399/LOCKED/UNTOUCHED verified exact.
+- **Completion package**: L5 report + COMM02 completion return (D01..D18 register, milestone register, COMM02-AC01..AC24 24/24 PASS with recorded XM8 exception) submitted under `tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/`.
+- **Posture**: WS6-D OPEN — D1 COMPLETE, D2-L1..L5 COMPLETE (L5 awaiting final Authority acceptance); D3..D7 NOT STARTED (D3 not authorised); WS-7 UNOPENED; WS-LE designated post-WS-7, UNOPENED; consensus UNWIRED; Registry untouched; XM8 locked (13 attributed members); NO remote push; L5 evidence untracked/additive (final local commit recommended for Authority authorisation); records additive.
+- **STOPPED at the final D2 / Authority return boundary.** Decisions awaited: D2-L5/final-D2 acceptance; final L5 checkpoint commit; XM8 re-freeze timing (now vs D7); D2 closure; D3 commencement.
+
+## WS6-D D2-L5 ALIGNED TO CHECKLIST-01 (2026-12-18)
+
+- CHECKLIST-01 (WS6-D D2-L5 ordinal-indexing implementation and acceptance checklist) recorded verbatim and executed: fixture suite realigned to F-L5-01..F-L5-32 (32/32 PASS + 12 support tests), L5-AC01..AC10 10/10 PASS, L5-IMP01..IMP20 20/20 evidenced.
+- Authority override honoured: targeted testing only (458 passed, 0 failed) — no full-suite re-run; override stands for this commission ONLY, residual findings reserved for the L6 sweep.
+- `${...}` condition position: assessment complete — requires broader grammar extension; NOT recommended; bare-reference conditions remain the accepted contract.
+- New-file inventory: `expression_evaluator.py` + `uses_resolution.py` PROPOSED for D7 re-freeze assessment; no XM8 membership actioned; manifest `88747390…`/399/LOCKED/UNTOUCHED; zero new drift.
+- Alignment addendum: `WS6D-D2-COMM02-L5-CHECKLIST-ALIGNMENT-ADDENDUM-01.md` (supersedes the L4-era fixture numbering for audit purposes).
+- Posture: D2-L1..L5 COMPLETE AND ALIGNED; D3 NOT commenced; NO push; NO commit (evidence additive/untracked); STOPPED before D3 awaiting final D2 Authority disposition.
+
+## WS6-D D2 FORMALLY CLOSED WITH QUALIFICATIONS; D3 COMMENCED (2026-12-18)
+
+- Final D2 disposition recorded verbatim: D2 ACCEPTED WITH RECORDED XM8 QUALIFICATION; COMM02 ACCEPTED (AC21 under the recorded 13-member XM8 exception); D2 FORMALLY CLOSED WITH QUALIFICATIONS; six language qualifications Q-D2-01..Q-D2-06 recorded; one local D2-L5 completion commit authorised; D3 Candidate Selection Process AUTHORISED.
+- XM8: `88747390…922` / 399 / LOCKED / UNTOUCHED; 13 attributed discrepancies carried into the D7 re-freeze assessment; `expression_evaluator.py` + `uses_resolution.py` recorded as D7 candidate members.
+- Posture: D1 COMPLETE; D2 CLOSED WITH QUALIFICATIONS; D3 IN PROGRESS (commission recorded, IMP01..16 and CSP implementation underway); D4a..D7 NOT STARTED; WS-7 UNOPENED; WS-LE UNOPENED; consensus UNWIRED; Registry untouched; NO remote push; records additive.
