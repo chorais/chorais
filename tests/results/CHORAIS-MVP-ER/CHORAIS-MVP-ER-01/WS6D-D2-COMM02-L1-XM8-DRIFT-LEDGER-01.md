@@ -221,3 +221,23 @@ Non-member changes at D2-L5 (no ledger entry required):
 - Targeted regression only (Authority override for this commission): 458 passed, 0 failed across D2-L1..L5, WS6D-D1, WS6C (alias, R28, EMR replay, governed agreement, member-resolution, M7 native-format) and chord-sanity suites.
 - New-file inventory recommendation recorded (addendum §8): `chorais/runtime/expression_evaluator.py` and `chorais/runtime/uses_resolution.py` PROPOSED for XM8 membership at the D7 re-freeze assessment. No membership actioned.
 - The 13 attributed subfailures remain recorded failures; zero unexplained drift stands.
+
+## D3 ADDENDUM — WS6-D D3 CANDIDATE SELECTION PROCESS (2026-12-18)
+
+**Zero new drift entries.** D3 modified two non-member product surfaces
+(`chorais/runtime/uses_resolution.py` — D3 CSP wiring in the existing single
+WS-3 resolver; NEW `chorais/runtime/candidate_selection.py` — the pure CSP
+core) and two non-member test suites. Both product surfaces were already
+recorded as D7 certified-surface candidates (`uses_resolution.py` at final
+D2; `candidate_selection.py` hereby added). No XM8 member was touched.
+
+Verification performed at D3 close:
+
+- XM8 manifest recomputed: SHA-256 `88747390c108686517767b9acb4dd7ebb275208d5199b2fd05ed7e522e83d922` (exact), membership 399, status locked, file untouched — verified at BOTH D3 open (IMP04) and D3 close.
+- Targeted regression (commission §14 population): 887 passed / 13 failed / 446 subtests. The 13 failures re-verified 1:1 against the drifted members recorded above (`D2L4-1` `runtime_classes.py` `a18713de…`; `stage_executor.py` `2d4385db…`; `scena/ast.py`; `emitter/common.py`; `ir/builder.py`; `ir/effective_builder.py` `6caa0aec…`; `ir/types.py`; `ir/validator.py`; `parser/ast.py`; generated Lexer/Parser/Visitor; `golden_artifact_fingerprints.json`) — no new member drifted, no attributed member reconciled. **Zero unexplained drift.**
+- Protected-surface digest verification: `cognition/consensus/engine.py` `e0ce4ec9…` equals the ledger pre-D1 starting value (CCE engine UNTOUCHED by D3); no stop-condition surface modified.
+- The 13 attributed lockdown subfailures remain recorded FAILURES pending the Authority-reserved (D7) re-freeze disposition; no failure relabelled PASS; no manifest modification performed.
+
+D7 certified-surface candidates after D3 (no membership actioned):
+`chorais/runtime/expression_evaluator.py`, `chorais/runtime/uses_resolution.py`,
+`chorais/runtime/candidate_selection.py`.

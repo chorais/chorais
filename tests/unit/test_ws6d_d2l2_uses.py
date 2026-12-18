@@ -47,7 +47,10 @@ from chorais.runtime.hydration import RuntimeHydrationLayer
 from chorais.runtime.uses_resolution import (
     UsesAmbiguousCandidateError,
     UsesCandidateNotFoundError,
+    UsesGovernanceRefusalError,
     UsesMissingAttributeError,
+    UsesPolicyInvalidError,
+    UsesPolicyUnavailableError,
     UsesPredicateTypeError,
     UsesResolutionError,
     UsesResolutionInputError,
@@ -66,6 +69,7 @@ CLASSIC_FIXTURE = REPO_ROOT / "tests/fixtures/ws6d/d2l2_classic_uses_scena.chord
 def _hub(
     personas: dict[str, dict] | None = None,
     clusters: dict[str, dict] | None = None,
+    policies: dict[str, dict] | None = None,
 ) -> RuntimeRegistryHub:
     persona_registry = PersonaRegistry()
     for key, payload in (personas or {}).items():
@@ -79,7 +83,45 @@ def _hub(
         safety=SafetyRegistry(),
         personas=persona_registry,
         clusters=cluster_registry,
+        extra_registries={"selection_policies": _PolicyRegistry(policies)},
     )
+
+
+class _PolicyRegistry:
+    """Minimal Registry-stewarded selection-policy registry (test-only).
+
+    Consumed through the same generic ``hub.get_registry`` interface as any
+    other category (supplied via the hub's existing ``extra_registries``
+    parameter); no Registry implementation or API is modified.
+    """
+
+    def __init__(self, definitions: dict[str, dict] | None = None) -> None:
+        self._definitions: dict[str, dict] = dict(definitions or {})
+
+    def register(self, key: str, definition: dict) -> None:
+        self._definitions[key] = definition
+
+    def get(self, key: str):
+        return self._definitions.get(key)
+
+    def list(self):
+        return sorted(self._definitions)
+
+    def capabilities(self, key: str) -> dict:
+        return {}
+
+
+def _policy_def(ordering: str = "canonical_identity", tie_rule: str = "ambiguous", **overrides) -> dict:
+    """A valid Registry-stewarded selection-policy definition."""
+    definition = {
+        "object_types": ["persona", "cluster"],
+        "ordering": ordering,
+        "tie_rule": tie_rule,
+        "deterministic": True,
+        "provenance": "WS6-D D3 acceptance fixture policy",
+    }
+    definition.update(overrides)
+    return definition
 
 
 def _dep(
@@ -298,7 +340,12 @@ class TestL2AC03CandidateIdentity(unittest.TestCase):
         self.assertEqual(payload_dict, {"capability": "review", "nested": {"a": 1}})
 
     def test_identity_never_rewritten_by_predicate_or_policy(self):
-        hub = _hub(personas={"Reviewer@1.0.0": {"capability": "review"}})
+        # D3: with a resolvable policy the authored identity is still the
+        # only eligible candidate and the CSP cannot rewrite it.
+        hub = _hub(
+            personas={"Reviewer@1.0.0": {"capability": "review"}},
+            policies={"highest_compatible@1.0": _policy_def()},
+        )
         record = resolve_uses_dependency(
             hub,
             _dep(
@@ -309,6 +356,10 @@ class TestL2AC03CandidateIdentity(unittest.TestCase):
         self.assertEqual(record.resolved_key, "Reviewer@1.0.0")
         self.assertEqual(record.name, "Reviewer")
         self.assertEqual(record.version, "1.0")
+        self.assertEqual(record.resolution_basis, "policy_selected")
+        self.assertEqual(record.ordered_candidates, ("Reviewer@1.0.0",))
+        self.assertIsNotNone(record.candidate_set_digest)
+        self.assertIsNotNone(record.selection_digest)
 
 
 # ---------------------------------------------------------------------------
@@ -316,7 +367,12 @@ class TestL2AC03CandidateIdentity(unittest.TestCase):
 # ---------------------------------------------------------------------------
 class TestL2AC04PolicyCarriage(unittest.TestCase):
     def test_policy_carried_into_resolution_record(self):
-        hub = _hub(personas={"Reviewer@1.0.0": {"capability": "review"}})
+        # D3: a resolvable referenced policy executes through the CSP and the
+        # record carries the policy evidence and policy_selected basis.
+        hub = _hub(
+            personas={"Reviewer@1.0.0": {"capability": "review"}},
+            policies={"highest_compatible@1.0": _policy_def()},
+        )
         payload, record = resolve_uses_dependency(
             hub,
             _dep(
@@ -325,26 +381,67 @@ class TestL2AC04PolicyCarriage(unittest.TestCase):
             ),
         )
         self.assertEqual(record.select_policy, "highest_compatible@1.0")
-        self.assertEqual(record.resolution_basis, "unique_predicate_match")
+        self.assertEqual(record.resolution_basis, "policy_selected")
+        self.assertIsNotNone(record.policy_definition)
+        self.assertEqual(record.selection_basis, "policy_ordering")
 
-    def test_policy_only_entry_carries_basis_unique_version_match(self):
-        hub = _hub(personas={"Reviewer@1.0.0": {"capability": "review"}})
+    def test_policy_only_entry_selects_via_csp(self):
+        # D3: a policy-only entry's eligible set is the version-match set and
+        # the CSP applies the referenced policy deterministically.
+        hub = _hub(
+            personas={"Reviewer@1.0.0": {"capability": "review"}},
+            policies={"highest_compatible@1.0": _policy_def()},
+        )
         payload, record = resolve_uses_dependency(
             hub, _dep(select_policy="highest_compatible@1.0")
         )
         self.assertEqual(record.resolved_key, "Reviewer@1.0.0")
-        self.assertEqual(record.resolution_basis, "unique_version_match")
+        self.assertEqual(record.resolution_basis, "policy_selected")
         self.assertIsNone(record.predicate)
+        self.assertEqual(record.ordered_candidates, ("Reviewer@1.0.0",))
 
-    def test_policy_is_carriage_not_execution(self):
-        # A carried policy never narrows the candidate set and never executes:
-        # with two version matches the outcome is ambiguity, not selection.
+    def test_policy_without_registry_is_unavailable_not_executed(self):
+        # D3 supersedes carriage-only: a carried policy must now resolve to a
+        # Registry-stewarded definition. Without the policy registry the
+        # resolution fails closed as POLICY_UNAVAILABLE — carriage alone
+        # never selects, and no policy is invented.
         hub = _hub(personas={
             "Reviewer@1.0.0": {"capability": "review"},
             "Reviewer@1.0": {"capability": "review"},
         })
-        with self.assertRaises(UsesAmbiguousCandidateError):
+        with self.assertRaises(UsesPolicyUnavailableError) as ctx:
             resolve_uses_dependency(hub, _dep(select_policy="highest_compatible@1.0"))
+        self.assertEqual(ctx.exception.details["csp_outcome"], "policy_unavailable")
+        self.assertEqual(
+            ctx.exception.details["csp_evidence"]["policy_failure_reason"],
+            "policy_reference_unresolved",
+        )
+
+    def test_policy_with_ambiguous_tie_rule_never_picks_first(self):
+        # Even with a resolvable policy, an ordering that cannot distinguish
+        # equally-ranked candidates under the declared ambiguous tie rule is
+        # an explicit non-success — never a silent first-match.
+        hub = _hub(
+            personas={
+                "Reviewer@1.0.0": {"capability": "review", "tier": 1},
+                "Reviewer@1.0": {"capability": "review", "tier": 1},
+            },
+            policies={
+                "highest_compatible@1.0": _policy_def(
+                    ordering="payload_attribute",
+                    ordering_attribute="tier",
+                    ordering_direction="descending",
+                    tie_rule="ambiguous",
+                )
+            },
+        )
+        with self.assertRaises(UsesAmbiguousCandidateError) as ctx:
+            resolve_uses_dependency(hub, _dep(select_policy="highest_compatible@1.0"))
+        self.assertEqual(ctx.exception.details["csp_outcome"], "ambiguous")
+        self.assertEqual(
+            ctx.exception.details["csp_evidence"]["tied_candidates"],
+            ["Reviewer@1.0", "Reviewer@1.0.0"],
+        )
 
     def test_unversioned_policy_reference_fails_at_resolution(self):
         hub = _hub(personas={"Reviewer@1.0.0": {"capability": "review"}})
@@ -484,11 +581,14 @@ class TestL2AC06Ambiguity(unittest.TestCase):
         )
 
     def test_carried_policy_does_not_break_ambiguity(self):
+        # D3: predicate-filtered survivors with a carried policy route through
+        # the CSP. With no policy registry the resolution fails closed as
+        # POLICY_UNAVAILABLE — the carried reference never silently selects.
         hub = _hub(personas={
             "Reviewer@1.0.0": {"capability": "review"},
             "Reviewer@1.0": {"capability": "review"},
         })
-        with self.assertRaises(UsesAmbiguousCandidateError) as ctx:
+        with self.assertRaises(UsesPolicyUnavailableError) as ctx:
             resolve_uses_dependency(
                 hub,
                 _dep(
@@ -497,6 +597,11 @@ class TestL2AC06Ambiguity(unittest.TestCase):
                 ),
             )
         self.assertEqual(ctx.exception.details["select_policy"], "highest_compatible@1.0")
+        self.assertEqual(ctx.exception.details["csp_outcome"], "policy_unavailable")
+        self.assertEqual(
+            ctx.exception.details["csp_evidence"]["candidate_set"],
+            ["Reviewer@1.0", "Reviewer@1.0.0"],
+        )
 
     def test_no_silent_first_match_even_when_sorted_first_matches(self):
         # The alphabetically-first registry key satisfies the predicate but a
@@ -653,7 +758,10 @@ class TestL2AC08ReplayEvidence(unittest.TestCase):
     }
 
     def test_record_canonical_json_is_deterministic(self):
-        hub = _hub(personas=self.REGISTRY)
+        hub = _hub(
+            personas=self.REGISTRY,
+            policies={"highest_compatible@1.0": _policy_def()},
+        )
         dep = _dep(
             predicate=_expr("==", _ref("capability"), _lit("string", "review")),
             select_policy="highest_compatible@1.0",

@@ -1401,3 +1401,13 @@ WS-1..WS-11 per the accepted tranche proposal (`CHORAIS-MVP-EXECUTION-REALISATIO
 
 - **ADDENDUM — D2-L5 completion commit hash**: `53984efd585247099929cf6403f0e2769237ee14` (parent `cecf2896…`, zero XM8-manifest delta, LOCAL ONLY, NO PUSH). SIX local commits on the accepted lineage; pre-D2 rollback anchor `1919440b` preserved.
 - D3 commission recorded verbatim under `tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/`.
+
+## WS6-D D3 CSP COMPLETE — CHECKPOINT RETURNED, STOPPED BEFORE D4a (2026-12-18)
+
+- **D3 executed** under the D3 CSP commission (recorded verbatim at `141f60b3`): consumer-side deterministic Candidate Selection Process; NEW `chorais/runtime/candidate_selection.py` (closed policy vocabulary, fail-closed validation, governance exclusions before ranking, canonical digests); `chorais/runtime/uses_resolution.py` D3 wiring (three new typed errors, CSP routing, exact `name@version` policy lookup via existing generic Registry interface, admission-gate refusal mapping, optional-defaulted record fields incl. `selection_evidence`).
+- **Implementation decisions recorded**: `selection_evidence` added for replay digest input carriage; real `canonical_identity` ordering-direction defect found via TDD and fixed pre-acceptance (F17 proves direction semantics). D2 records byte-identical (D2-L2 49/49).
+- **Acceptance**: IMP01..16 16/16; AC01..20 20/20; F01..F24 24/24 (+4 support = 28 tests). Report `WS6D-D3-CANDIDATE-SELECTION-PROCESS-IMPLEMENTATION-REPORT-01.md` (D01..D12): GREEN / CONTINUE / STOP before D4a.
+- **Targeted regression**: 887 passed / 13 failed / 446 subtests — the 13 are the attributed XM8 lockdown subfailures 1:1; zero new non-lockdown failures; zero new drift (ledger D3 addendum appended).
+- **XM8**: `88747390…922` / 399 / LOCKED / UNTOUCHED (verified at D3 open and close); CCE engine `e0ce4ec9…` = pre-D1 ledger value; D7 candidate list now three surfaces (expression_evaluator, uses_resolution, candidate_selection).
+- **Posture**: WS6-D OPEN — D1 COMPLETE; D2 CLOSED WITH QUALIFICATIONS; D3 COMPLETE (checkpoint awaiting Authority); D4a..D7 NOT STARTED; WS-7 UNOPENED; WS-LE UNOPENED; Registry/CCE untouched; NO remote push; records additive.
+- **STOPPED at the D3/D4a boundary** — D4a commencement requires separate Authority approval.

@@ -20,10 +20,15 @@ Mandatory design requirements honoured here (COMMISSION-02 §7.2):
 - Deterministic candidate sets: registry keys are discovered via the
   registry's own ``list()`` and processed in sorted order. The same registry
   state always yields the same resolution and the same evidence record.
-- Versioned selection-policy references: ``select_policy`` is carriage only.
-  No policy registry and no policy execution exists at L2 — a carried policy
-  never selects a candidate, and ambiguity is never silently resolved
-  (L2-AC06). Policy execution remains D3-deferred.
+- Versioned selection-policy references: ``select_policy`` names a
+  Registry-stewarded, versioned policy definition. From D3 onward a carried
+  policy EXECUTES through the consumer-side Candidate Selection Process
+  (``chorais/runtime/candidate_selection.py``) after predicate filtering;
+  filtering and ranking remain distinct. Selection is deterministic and
+  policy-referenced only: no invented ranking algorithm, no silent
+  first-match, no random selection, and ambiguity is never silently resolved.
+  When no policy is carried the D2-L2 contract is unchanged: exactly one
+  predicate survivor must remain.
 - No silent first-match, no random selection: a resolution succeeds only when
   exactly one candidate survives; zero or multiple survivors are explicit
   typed failures.
@@ -45,6 +50,10 @@ import math
 from dataclasses import dataclass
 from typing import Any, Callable, Mapping
 
+from chorais.runtime.candidate_selection import (
+    POLICY_REGISTRY_CATEGORY,
+    apply_candidate_selection,
+)
 from chorais.runtime.errors import TypedRuntimeError
 
 __all__ = [
@@ -54,6 +63,9 @@ __all__ = [
     "UsesPredicateTypeError",
     "UsesMissingAttributeError",
     "UsesResolutionInputError",
+    "UsesPolicyUnavailableError",
+    "UsesPolicyInvalidError",
+    "UsesGovernanceRefusalError",
     "UsesResolutionRecord",
     "resolve_uses_dependency",
     "evaluate_uses_predicate",
@@ -113,11 +125,13 @@ class UsesCandidateNotFoundError(UsesResolutionError):
 
 
 class UsesAmbiguousCandidateError(UsesResolutionError):
-    """More than one candidate survived; selection is never silent.
+    """More than one candidate survived and selection is never silent.
 
-    Raised even when a selection policy is carried: policy carriage (L2) is
-    distinct from policy execution (D3-deferred), so a carried policy cannot
-    pick a winner. Deterministic remediation is an Authority-side concern.
+    Two reachable forms: predicate-only resolution with multiple survivors
+    (no carried policy, so no ranking is authorised), and a carried policy
+    whose declared ordering could not distinguish the top rank group under
+    its ``ambiguous`` tie rule (CSP outcome ``ambiguous`` — an explicit,
+    recorded non-success, never a quiet winner).
     """
 
     def __init__(
@@ -210,6 +224,84 @@ class UsesResolutionInputError(UsesResolutionError):
         )
 
 
+class UsesPolicyUnavailableError(UsesResolutionError):
+    """The referenced selection policy could not be resolved.
+
+    D3 CSP outcome ``policy_unavailable``: the policy registry category is
+    absent from the hub, or the exact ``name@version`` reference has no
+    Registry-stewarded definition. Fail-closed — no policy is invented and
+    no ad-hoc ranking substitutes for the referenced one.
+    """
+
+    def __init__(
+        self,
+        *,
+        message: str,
+        details: dict[str, Any] | None = None,
+        context_snapshot: dict[str, Any] | None = None,
+        underlying: Exception | None = None,
+    ) -> None:
+        super().__init__(
+            error_code="uses_policy_unavailable",
+            message=message,
+            details=details,
+            context_snapshot=context_snapshot,
+            underlying=underlying,
+        )
+
+
+class UsesPolicyInvalidError(UsesResolutionError):
+    """The referenced selection policy is incompatible with the request.
+
+    D3 CSP outcome ``policy_invalid``: the Registry-stewarded definition
+    failed fail-closed validation — unsupported ordering/tie semantics,
+    object-type mismatch, non-deterministic declaration, missing provenance,
+    or an ordering attribute the eligible candidates cannot supply.
+    """
+
+    def __init__(
+        self,
+        *,
+        message: str,
+        details: dict[str, Any] | None = None,
+        context_snapshot: dict[str, Any] | None = None,
+        underlying: Exception | None = None,
+    ) -> None:
+        super().__init__(
+            error_code="uses_policy_invalid",
+            message=message,
+            details=details,
+            context_snapshot=context_snapshot,
+            underlying=underlying,
+        )
+
+
+class UsesGovernanceRefusalError(UsesResolutionError):
+    """Governance refused the resolution; selection is prohibited.
+
+    Raised when the hub admission gate (``PermissionError`` from the typed
+    accessor enforcement hooks) refuses a candidate payload fetch. A refused
+    candidate is never eligible and never selected; the refusal is typed and
+    recorded, not folded into filtering or ranking (D3 commission §6).
+    """
+
+    def __init__(
+        self,
+        *,
+        message: str,
+        details: dict[str, Any] | None = None,
+        context_snapshot: dict[str, Any] | None = None,
+        underlying: Exception | None = None,
+    ) -> None:
+        super().__init__(
+            error_code="uses_governance_refused",
+            message=message,
+            details=details,
+            context_snapshot=context_snapshot,
+            underlying=underlying,
+        )
+
+
 # ---------------------------------------------------------------------------
 # Resolution evidence record
 # ---------------------------------------------------------------------------
@@ -232,12 +324,25 @@ class UsesResolutionRecord:
     version_matches: tuple[str, ...]
     matching_candidates: tuple[str, ...]
     resolved_key: str
-    resolution_basis: str  # "unique_predicate_match" | "unique_version_match"
+    resolution_basis: str  # "unique_predicate_match" | "unique_version_match" | "policy_selected"
     select_policy: str | None
     predicate: dict[str, Any] | None
+    # D3 CSP evidence (optional): serialized only when present so predicate/
+    # carriage-era records keep their exact D2 canonical shape.
+    policy_definition: dict[str, Any] | None = None
+    ordered_candidates: tuple[str, ...] = ()
+    candidate_set_digest: str | None = None
+    selection_digest: str | None = None
+    selection_basis: str | None = None
+    governance_exclusions: tuple[str, ...] = ()
+    # Full canonical CSP evidence block: makes the journalled record
+    # self-sufficient for historical replay integrity verification (the
+    # selection digest inputs are carried verbatim, so tampering with any
+    # evidence field is detectable without Registry rediscovery).
+    selection_evidence: dict[str, Any] | None = None
 
     def to_canonical_dict(self) -> dict[str, Any]:
-        return {
+        payload = {
             "dependency_type": self.dependency_type,
             "name": self.name,
             "version": self.version,
@@ -252,6 +357,21 @@ class UsesResolutionRecord:
             "select_policy": self.select_policy,
             "predicate": self.predicate,
         }
+        if self.policy_definition is not None:
+            payload["policy_definition"] = self.policy_definition
+        if self.ordered_candidates:
+            payload["ordered_candidates"] = list(self.ordered_candidates)
+        if self.candidate_set_digest is not None:
+            payload["candidate_set_digest"] = self.candidate_set_digest
+        if self.selection_digest is not None:
+            payload["selection_digest"] = self.selection_digest
+        if self.selection_basis is not None:
+            payload["selection_basis"] = self.selection_basis
+        if self.governance_exclusions:
+            payload["governance_exclusions"] = list(self.governance_exclusions)
+        if self.selection_evidence is not None:
+            payload["selection_evidence"] = self.selection_evidence
+        return payload
 
     def to_canonical_json(self) -> str:
         import json
@@ -612,18 +732,33 @@ def evaluate_uses_predicate(
 # ---------------------------------------------------------------------------
 # Resolution
 # ---------------------------------------------------------------------------
-def resolve_uses_dependency(hub: Any, dep: Any) -> tuple[dict[str, Any], UsesResolutionRecord]:
-    """Resolve one predicate-filtered/policy-carried uses dependency.
+def resolve_uses_dependency(
+    hub: Any, dep: Any
+) -> tuple[dict[str, Any], UsesResolutionRecord]:  # noqa: C901
+    """Resolve one predicate-filtered/policy-carrying uses dependency.
 
-    Returns ``(payload, record)`` for the single surviving candidate. Raises
+    Returns ``(payload, record)`` for the single resolved candidate. Raises
     a typed :class:`UsesResolutionError` subclass otherwise:
 
-    - zero candidates at any stage → :class:`UsesCandidateNotFoundError`
-    - multiple survivors → :class:`UsesAmbiguousCandidateError` (even with a
-      carried policy — carriage is not execution)
+    - zero candidates at discovery/name/version/predicate stages →
+      :class:`UsesCandidateNotFoundError`
+    - multiple survivors with no carried policy, or a referenced policy
+      whose declared tie rule cannot distinguish the top rank group →
+      :class:`UsesAmbiguousCandidateError`
     - predicate type violations → :class:`UsesPredicateTypeError`
     - missing candidate attributes → :class:`UsesMissingAttributeError`
     - malformed inputs → :class:`UsesResolutionInputError`
+    - unresolvable referenced policy → :class:`UsesPolicyUnavailableError`
+      (D3)
+    - policy definition incompatible with the request →
+      :class:`UsesPolicyInvalidError` (D3)
+    - governance refusal at the hub admission gate →
+      :class:`UsesGovernanceRefusalError` (D3)
+
+    With a carried policy, the predicate-filtered survivor set becomes the
+    eligible Candidate Set consumed by the D3 Candidate Selection Process
+    (``chorais.runtime.candidate_selection``); the resolved record carries
+    the CSP evidence and ``resolution_basis="policy_selected"``.
     """
     dep_type = getattr(dep, "dependency_type", None) or getattr(dep, "kind", None)
     name = getattr(dep, "name", "")
@@ -687,6 +822,28 @@ def resolve_uses_dependency(hub: Any, dep: Any) -> tuple[dict[str, Any], UsesRes
     for key in version_matches:
         try:
             payloads[key] = accessor(key)
+        except PermissionError as exc:
+            # Governance admission gate refused the candidate payload fetch
+            # (hub entry-enforcement hooks). A refused candidate is never
+            # eligible: fail closed with the typed refusal, before any CSP
+            # execution, so governance cannot be bypassed by ranking.
+            raise UsesGovernanceRefusalError(
+                message=(
+                    f"admission gate refused candidate '{key}' for uses entry "
+                    f"'{alias}'; governance-refused candidates are not eligible"
+                ),
+                details={
+                    "stage": "governance",
+                    "category": category,
+                    "candidate": key,
+                    "dependency_type": dep_type,
+                    "name": name,
+                    "version": version,
+                    "alias": alias,
+                    "select_policy": select_policy,
+                },
+                underlying=exc,
+            ) from exc
         except Exception as exc:
             raise UsesResolutionInputError(
                 message=(
@@ -696,6 +853,24 @@ def resolve_uses_dependency(hub: Any, dep: Any) -> tuple[dict[str, Any], UsesRes
                 details={"category": category, "candidate": key},
                 underlying=exc,
             ) from exc
+
+    # ------------------------------------------------------------------
+    # D3: selection-policy resolution (Registry stewardship via the
+    # existing generic interface; exact name@version reference match).
+    # ------------------------------------------------------------------
+    policy_definition: Mapping[str, Any] | None = None
+    policy_lookup_error: str | None = None
+    if select_policy is not None:
+        try:
+            policy_registry = hub.get_registry(POLICY_REGISTRY_CATEGORY)
+            definition = policy_registry.get(select_policy)
+        except Exception:
+            policy_lookup_error = "policy_registry_unavailable"
+        else:
+            if definition is None:
+                policy_lookup_error = "policy_reference_unresolved"
+            else:
+                policy_definition = definition
 
     if predicate is not None:
         # Single deterministic verdict pass: a predicate whose value is not
@@ -725,25 +900,11 @@ def resolve_uses_dependency(hub: Any, dep: Any) -> tuple[dict[str, Any], UsesRes
         matching = list(version_matches)
         basis = "unique_version_match"
 
-    if len(matching) > 1:
-        raise UsesAmbiguousCandidateError(
-            message=(
-                f"uses entry '{alias}' ({name}@{version}) matched "
-                f"{len(matching)} candidates {matching}; ambiguous selection "
-                "is never silently resolved and carried selection policies do "
-                "not execute at D2-L2"
-            ),
-            details={
-                "dependency_type": dep_type,
-                "name": name,
-                "version": version,
-                "alias": alias,
-                "matching_candidates": matching,
-                "select_policy": select_policy,
-                "resolution_basis": basis,
-            },
-        )
     if not matching:
+        # Predicate-only or predicate+policy: the eligible set emptied during
+        # D2 filtering, before any CSP execution. This stays the D2 stage-
+        # "predicate" typed failure; the CSP ``no_candidate`` classification
+        # applies when an eligible Candidate Set itself is empty.
         raise UsesCandidateNotFoundError(
             message=(
                 f"uses entry '{alias}' ({name}@{version}) matched "
@@ -761,20 +922,151 @@ def resolve_uses_dependency(hub: Any, dep: Any) -> tuple[dict[str, Any], UsesRes
             },
         )
 
-    resolved_key = matching[0]
-    record = UsesResolutionRecord(
-        dependency_type=str(dep_type),
-        name=str(name),
-        version=str(version),
-        alias=str(alias),
-        category=category,
-        candidates_considered=tuple(listed),
-        name_matches=tuple(name_matches),
-        version_matches=tuple(version_matches),
-        matching_candidates=tuple(matching),
-        resolved_key=resolved_key,
-        resolution_basis=basis,
-        select_policy=select_policy,
-        predicate=dict(predicate) if isinstance(predicate, Mapping) else None,
+    if select_policy is None:
+        # D2-L2 contract, unchanged: predicate filtering alone must leave
+        # exactly one survivor. No policy means no ranking is authorised,
+        # so multiple survivors are an explicit ambiguity, never first-match.
+        if len(matching) > 1:
+            raise UsesAmbiguousCandidateError(
+                message=(
+                    f"uses entry '{alias}' ({name}@{version}) matched "
+                    f"{len(matching)} candidates {matching}; ambiguous "
+                    "selection is never silently resolved and no selection "
+                    "policy is referenced"
+                ),
+                details={
+                    "dependency_type": dep_type,
+                    "name": name,
+                    "version": version,
+                    "alias": alias,
+                    "matching_candidates": matching,
+                    "select_policy": None,
+                    "resolution_basis": basis,
+                },
+            )
+        resolved_key = matching[0]
+        record = UsesResolutionRecord(
+            dependency_type=str(dep_type),
+            name=str(name),
+            version=str(version),
+            alias=str(alias),
+            category=category,
+            candidates_considered=tuple(listed),
+            name_matches=tuple(name_matches),
+            version_matches=tuple(version_matches),
+            matching_candidates=tuple(matching),
+            resolved_key=resolved_key,
+            resolution_basis=basis,
+            select_policy=None,
+            predicate=dict(predicate) if isinstance(predicate, Mapping) else None,
+        )
+        return payloads[resolved_key], record
+
+    # ------------------------------------------------------------------
+    # D3 Candidate Selection Process: the eligible Candidate Set is the
+    # predicate-filtered survivor set (non-empty). Filtering and ranking
+    # remain distinct — ranking orders, it never re-filters. The CSP is
+    # pure; every non-success is a typed failure carrying full evidence.
+    # ------------------------------------------------------------------
+    outcome = apply_candidate_selection(
+        resolution_symbol=str(alias) or str(name),
+        object_type=str(dep_type),
+        eligible_candidates={key: payloads[key] for key in matching},
+        selection_policy=select_policy,
+        policy_definition=policy_definition,
+        predicates=dict(predicate) if isinstance(predicate, Mapping) else None,
+        query={"name": str(name), "version": str(version)},
+        execution_scope={"category": category},
+        policy_lookup_error=policy_lookup_error,
     )
-    return payloads[resolved_key], record
+    evidence = outcome.evidence
+    csp_details: dict[str, Any] = {
+        "dependency_type": dep_type,
+        "name": name,
+        "version": version,
+        "alias": alias,
+        "matching_candidates": matching,
+        "select_policy": select_policy,
+        "resolution_basis": basis,
+        "csp_outcome": outcome.outcome,
+        "csp_evidence": evidence,
+    }
+
+    if outcome.outcome == "selected":
+        resolved_key = outcome.selected_key
+        record = UsesResolutionRecord(
+            dependency_type=str(dep_type),
+            name=str(name),
+            version=str(version),
+            alias=str(alias),
+            category=category,
+            candidates_considered=tuple(listed),
+            name_matches=tuple(name_matches),
+            version_matches=tuple(version_matches),
+            matching_candidates=tuple(matching),
+            resolved_key=str(resolved_key),
+            resolution_basis="policy_selected",
+            select_policy=select_policy,
+            predicate=dict(predicate) if isinstance(predicate, Mapping) else None,
+            policy_definition=evidence.get("policy_definition"),
+            ordered_candidates=tuple(evidence.get("ordered_candidates") or ()),
+            candidate_set_digest=evidence.get("candidate_set_digest"),
+            selection_digest=evidence.get("selection_result_digest"),
+            selection_basis=evidence.get("selection_basis"),
+            governance_exclusions=tuple(evidence.get("governance_exclusions") or ()),
+            selection_evidence=evidence,
+        )
+        return payloads[resolved_key], record
+
+    if outcome.outcome == "no_candidate":
+        # Unreachable through this wiring (the eligible set is non-empty and
+        # governance exclusions surface earlier at the admission gate), kept
+        # so the CSP outcome vocabulary maps exhaustively to typed errors.
+        raise UsesCandidateNotFoundError(
+            message=(
+                f"uses entry '{alias}' ({name}@{version}) has no eligible "
+                "candidate for selection"
+            ),
+            details={"stage": "selection", **csp_details},
+        )
+    if outcome.outcome == "ambiguous":
+        tied = evidence.get("tied_candidates") or matching
+        raise UsesAmbiguousCandidateError(
+            message=(
+                f"uses entry '{alias}' ({name}@{version}) matched "
+                f"{len(matching)} candidates; the referenced selection policy "
+                f"could not distinguish {sorted(tied)} under its declared "
+                "ambiguous tie rule"
+            ),
+            details=csp_details,
+        )
+    if outcome.outcome == "policy_unavailable":
+        raise UsesPolicyUnavailableError(
+            message=(
+                f"selection policy '{select_policy}' for uses entry '{alias}' "
+                f"could not be resolved ({evidence.get('policy_failure_reason')})"
+            ),
+            details=csp_details,
+        )
+    if outcome.outcome == "policy_invalid":
+        raise UsesPolicyInvalidError(
+            message=(
+                f"selection policy '{select_policy}' for uses entry '{alias}' "
+                f"is invalid ({evidence.get('policy_failure_reason')})"
+            ),
+            details=csp_details,
+        )
+    if outcome.outcome == "refused":
+        raise UsesGovernanceRefusalError(
+            message=(
+                f"selection for uses entry '{alias}' was refused by governance"
+            ),
+            details=csp_details,
+        )
+    raise UsesPolicyInvalidError(  # defensive: unknown CSP outcome fails closed
+        message=(
+            f"selection for uses entry '{alias}' returned an unclassified CSP "
+            f"outcome {outcome.outcome!r}"
+        ),
+        details=csp_details,
+    )
