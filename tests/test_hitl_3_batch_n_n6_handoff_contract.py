@@ -203,7 +203,7 @@ def _wired_hub_with_production_backend(
 
     inner = build_ollama_provider_backend(endpoint, poster=poster_callable)
     wrapper = _RecordingProductionBackend(inner)
-    registry.register_backend(PROVIDER, wrapper)
+    registry.register_backend(PROVIDER, wrapper, identity_version="1.0")
     return _DelegationHub(registry), wrapper, calls
 
 
@@ -751,7 +751,7 @@ class TestDarkHandoff:
 
         registry = ProviderRegistry()
         inner = build_ollama_provider_backend(INERT_ENDPOINT, poster=_boom)
-        registry.register_backend(PROVIDER, inner)
+        registry.register_backend(PROVIDER, inner, identity_version="1.0")
         hub = _DelegationHub(registry)
         hub.personas.register(ACTOR, _engine_persona_model())
         executor = _executor(hub)
@@ -790,7 +790,7 @@ class TestLiveProviderValidation:
         transport = _RecordingNetworkTransport(LIVE_ENDPOINT, timeout_seconds=600.0)
         inner = OllamaLLMProviderBackend(transport=transport)
         wrapper = _RecordingProductionBackend(inner)
-        registry.register_backend(PROVIDER, wrapper)
+        registry.register_backend(PROVIDER, wrapper, identity_version="1.0")
 
         hub = _DelegationHub(registry)
         hub.personas.register(ACTOR, _engine_persona_model())

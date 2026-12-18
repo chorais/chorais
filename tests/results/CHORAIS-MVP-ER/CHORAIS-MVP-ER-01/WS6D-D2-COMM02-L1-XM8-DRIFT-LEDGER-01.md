@@ -1,0 +1,55 @@
+# WS6-D D2-L1 — XM8 Interim Drift Ledger (D2-L1 Entry Batch)
+
+- **Ledger ID**: WS6D-D2-COMM02-L1-XM8-DRIFT-LEDGER-01
+- **Phase/Milestone**: WS6-D / D2-L1 (Consolidated Grammar and Parser Regeneration)
+- **Instrument**: AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-LANGUAGE-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02 §6, §14, §15
+- **Prior ledger state**: D1-1 (`chorais/runtime/stage_executor.py`, authorised D1 post-digest `7567ff5b96b091c685095d5c24d08c786eaad7f1c159b3e1be7c028390c62d0a`) and D1-2. **D1-1 remains the operative entry for `stage_executor.py`**: verified `git diff HEAD` shows ZERO delta for that member vs preservation commit `1919440` — the lockdown subfailure for it is the standing D1-1 drift (current digest exactly matches the recorded D1 post-digest), not a D2-L1 change.
+- **Classification**: XM8 LOCKED — manifest UNTOUCHED. All drift entries are authorised D2-L1 modifications recorded interim here; manifest re-freeze remains a separate Authority act (COMMISSION-02 D-17: XM8 remains locked at 399 members).
+
+## Baseline verification (at ledger recording)
+
+| Anchor | Value | Status |
+|---|---|---|
+| XM8 manifest SHA-256 | `88747390c108686517767b9acb4dd7ebb275208d5199b2fd05ed7e522e83d922` | UNCHANGED (pre-authorisation value exact) |
+| XM8 membership | 399 (verified via `files` dict) | UNCHANGED |
+| XM8 status | locked / X.M.8 | UNCHANGED |
+| Working-tree manifest modification | none (`git status` clean for `tests/fixtures/mvp/lockdown_manifest.json`) | CONFIRMED |
+| Rollback anchor | `1919440bd33e12280c941a03fe2dde5c38e994ea` (preservation commit, parent `6217047b1753cb224bf1e887cace9e41903f4dbe`) | LOCAL ONLY, NO PUSH |
+
+## Drift entries — D2-L1 (7 members, all authorised by COMMISSION-02 §6)
+
+Evidence: `tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions` reports exactly 8 member subfailures (final full run `D2L1-full-run-final.txt`: 8 failed / 20,281 passed — every failure is one of these subfailures). Seven are D2-L1 drift; one (`chorais/runtime/stage_executor.py`) is the standing D1-1 entry (zero D2-L1 delta, verified by `git diff HEAD -- chorais/runtime/stage_executor.py` = empty).
+
+### New D2-L1 entries
+
+| # | Member | Frozen digest (pre-D2) | Current digest (post-D2-L1) | Authority basis |
+|---|---|---|---|---|
+| D2L1-1 | `chord/ir/builder.py` | `d24664f5260527adbebae7ed5c818f4eb194f40e7c898cfcc5caad8a1c901e09` | `6501f46f46a4b7525283f70ec5e196a076599dd8b71e6a332743ec8b8fb63d74` | COMMISSION-02 §6.1 (IR builder carriage for bindings, expressions, conditions, uses predicates/policies; fail-closed staged lowering) |
+| D2L1-2 | `chord/ir/types.py` | `435d1825792e56b8f5b25ac45df921cc9c9b59fb4d0e016fd02709bb8fbb6d74` | `f0646c870d2fcc30eeda63d54f5991a2c34f39c3b5216c920f16215eb44081a0` | COMMISSION-02 §6.1 (typed AST/IR node types) |
+| D2L1-3 | `chord/ir/validator.py` | `d5e538889707479ebd88fb713ff0e72142e729352df1b409f34dd7154ba37506` | `4b15bf125fbc34e62b3397b376771905d256ce537edb253bb8c09dd64bc6fa26` | COMMISSION-02 §6.1, §6.3 (fail-closed validation; `reference.index_leading_zero` and related negative-path codes) |
+| D2L1-4 | `chord/parser/ast.py` | `408d6a907b1b0a393eb934371cc4608a872c2516a83c78d2818604480efc60f5` | `8c32aa37e02f2c16c4cc5f66084b1dd80f4032d02d890f81d58db43672848d03` | COMMISSION-02 §6.1 (AST representation for authorised constructs) |
+| D2L1-5 | `chord/parser/generated/ChordLexer.py` | `cfc9c0c6e87ccb0bd0c96796bea383549a78135e886da808b16346e1a600eb25` | `0d43493ad26f2b099fb6c53e4c8b8b78293fd204b1e8ec9fc9cd3758f9c62ded` | COMMISSION-02 §6.1, D-4 (authorised consolidated parser regeneration via `scripts/rebuild_chord_parser.sh`) |
+| D2L1-6 | `chord/parser/generated/ChordParser.py` | `720f11771d061b3709317ccd43bcc3e00ab9fb8a6eb1c1f04beb5a1e1bbaae21` | `e6add18766ff5594db5a1aad47f4d72a25fec5505fb8676539c9a93c966cc2bf` | COMMISSION-02 §6.1, D-4 (as above) |
+| D2L1-7 | `chord/parser/generated/ChordVisitor.py` | `d75fff33c7a6294f0f9a8e63da1e38f3fcbe63bcf3da5f3e127d721d9174d7dc` | `63e0300392c4863e1723848e921f549b9e3acabff1932a886246ae7891d06002` | COMMISSION-02 §6.1, D-4 (as above) |
+
+### Standing entry (unchanged by D2-L1, restated for completeness)
+
+| # | Member | Frozen digest (pre-D1) | Current digest (= authorised D1 post-digest) | Authority basis |
+|---|---|---|---|---|
+| D1-1 (operative) | `chorais/runtime/stage_executor.py` | `765b3518ce15408097451f59fc0c5fb3b372b589993574b451221ec6c33587c6` | `7567ff5b96b091c685095d5c24d08c786eaad7f1c159b3e1be7c028390c62d0a` | D1 implementation commission (WS6D-D1). Zero D2-L1 delta vs preservation commit `1919440`. |
+
+## Non-member changes (no ledger entry required)
+
+The following D2-L1-adjacent files are **not** XM8 manifest members and therefore require no drift entry:
+
+- `chord/ir/raising.py` — roundtrip G-B group fix (outputs-block raising, parallel as-block carriage, invocation alias carriage). Pre-existing raising gaps verified present at clean preservation commit `1919440` (editable-finder override against `/tmp/chorais-baseline-1919440`); **not D2-L1-caused**.
+- `chord/grammar/Chord.g4`, `spec/chord.ebnf`, `scripts/generate_chord_g4_from_spec.py`, `spec/grammar-guards-reserved-words.pin` — authoritative grammar surfaces (not manifest members); regeneration performed per the standing grammar-regeneration guidelines.
+- `chorais/cli/main.py` (httpx import fix), `cognition/registry/resolve.py` (version equivalence `1.0 ≡ 1.0.0`), `chord/conformance/dispositions.py` (additive ExpressionIR disposition) — pre-D2 authorisation edits carried in the working tree, none of which affects cli_diagnostics dumps (verified via mirror revert).
+- Documentation matrices (`docs/examples-matrix.md`, `docs/tutorials-matrix.md`, `docs/walkthrough-matrix.md`) — additive designator updates.
+- Test/fixture changes and evidence artifacts — additive.
+
+## Integrity statement
+
+- The XM8 manifest file itself has NOT been edited: pre-authorisation SHA-256 `88747390c108686517767b9acb4dd7ebb275208d5199b2fd05ed7e522e83d922` recomputed and exact at ledger recording; membership 399; status locked.
+- All 8 lockdown subfailures are accounted for: 7 new D2-L1 entries (above) + 1 standing D1-1 entry. Every drifted member is an exact match to surfaces authorised by COMMISSION-02 §6 / D1, or already ledgered. **Zero unexplained drift.**
+- Manifest re-freeze (updating frozen digests) is NOT performed and remains Authority-reserved.

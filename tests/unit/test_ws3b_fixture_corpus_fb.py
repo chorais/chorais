@@ -472,14 +472,20 @@ class WS3BFixtureCorpusFBTest(unittest.TestCase):
         # CERTIFIED-IMPLEMENTATION-AND-MILESTONE-EXECUTION-COMMISSION-01 §4.1
         # (M1 authorised stage-member alias suffix; parser regenerated via
         # scripts/rebuild_chord_parser.sh). Prior WS3-D baseline was dbaaa60f….
+        # Baseline moved under AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-
+        # LANGUAGE-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02 §6
+        # (D2-L1 authorised consolidated grammar regeneration: strategy map key,
+        # predicate-filtered uses, let, typed expressions, if/else, literal
+        # bracket indexing; regenerated via scripts/rebuild_chord_parser.sh).
+        # Prior WS6-C baseline was 720f1177….
         import hashlib
 
         parser_path = _PROJECT_ROOT / "chord" / "parser" / "generated" / "ChordParser.py"
         digest = hashlib.sha256(parser_path.read_bytes()).hexdigest()
         self.assertEqual(
             digest,
-            "720f11771d061b3709317ccd43bcc3e00ab9fb8a6eb1c1f04beb5a1e1bbaae21",
-            "the pinned generated parser must remain unchanged since the WS6-C M1 alias baseline",
+            "e6add18766ff5594db5a1aad47f4d72a25fec5505fb8676539c9a93c966cc2bf",
+            "the pinned generated parser must remain unchanged since the WS6-D D2-L1 consolidated regeneration",
         )
 
 

@@ -1,0 +1,6 @@
+FAILED tests/test_roundtrip_validation_g26.py::test_roundtrip[tests/fixtures/ws6d/d2l1_smoke.chord]
+FAILED tests/unit/test_conformance_dispositions_ws1.py::test_every_value_ir_type_has_disposition
+FAILED tests/unit/test_ws3a_fixture_corpus_fa.py::WS3AFixtureCorpusFATest::test_fa_ac_08_no_grammar_or_parser_change
+FAILED tests/unit/test_ws3b_fixture_corpus_fb.py::WS3BFixtureCorpusFBTest::test_fb_ac_08_no_grammar_or_parser_change
+FAILED tests/unit/test_ws3c_fixture_corpus_fc.py::WS3CFixtureCorpusFCTest::test_fc_ac_08_no_grammar_or_parser_change
+FAILED tests/unit/test_ws3d_fixture_corpus_fd.py::WS3DFixtureCorpusFDTest::test_fd_ac_09_no_unauthorised_parser_change

@@ -1060,6 +1060,31 @@ class IRBuilder:
             data = row["data"]
             source_order = self._coerce_non_negative_int(data.get("source_order"), default=ordered_index)
 
+            # WS6-D D2-L1 fail-closed boundary (COMMISSION-02 §6.3): the
+            # consolidated grammar recognises let bindings and if/else
+            # conditionals, but their runtime contracts are accepted only at
+            # D2-L3 (lexical bindings) and D2-L4 (conditional execution). A
+            # successful parse is never execution authorisation.
+            stage_name_for_gate = str(data.get("name") or "").strip()
+            binding_decls = data.get("binding_decls")
+            if isinstance(binding_decls, list) and binding_decls:
+                names = ", ".join(
+                    str(b.get("name")) for b in binding_decls if isinstance(b, dict)
+                )
+                raise ValueError(
+                    f"Lexical binding(s) [{names}] in stage "
+                    f"'{stage_name_for_gate}' are not executable in D2-L1 "
+                    "(fail-closed): the let runtime contract is accepted at "
+                    "D2-L3 (COMMISSION-02 §6.3/§8)"
+                )
+            if_statements = data.get("if_statements")
+            if isinstance(if_statements, list) and if_statements:
+                raise ValueError(
+                    f"Conditional execution in stage '{stage_name_for_gate}' is "
+                    "not executable in D2-L1 (fail-closed): the if/else runtime "
+                    "contract is accepted at D2-L4 (COMMISSION-02 §6.3/§9)"
+                )
+
             name = str(data.get("name") or "").strip()
             if not name:
                 raise ValueError("Scena stage requires non-empty name")
@@ -1782,6 +1807,23 @@ class IRBuilder:
                 continue
             if not isinstance(name_info, dict):
                 continue
+            # WS6-D D2-L1 fail-closed boundary (COMMISSION-02 §6.3): predicate
+            # filtering and versioned selection-policy carriage parse, but
+            # their runtime contract is accepted only at D2-L2. Silent
+            # first-match / unfiltered discovery is never implied by a
+            # successful parse.
+            if entry.get("predicate") is not None:
+                raise ValueError(
+                    f"Predicate-filtered uses entry '{alias}' is not executable "
+                    "in D2-L1 (fail-closed): the predicate-filter runtime "
+                    "contract is accepted at D2-L2 (COMMISSION-02 §6.3/§7)"
+                )
+            if entry.get("select_policy") is not None:
+                raise ValueError(
+                    f"Selection-policy uses entry '{alias}' is not executable "
+                    "in D2-L1 (fail-closed): the selection-policy carriage "
+                    "contract is accepted at D2-L2 (COMMISSION-02 §6.3/§7)"
+                )
             name = name_info.get("name")
             version = name_info.get("version")
             if not name or not version or not alias:

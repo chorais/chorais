@@ -41,6 +41,15 @@ class ArtifactNotFoundError(RegistryResolutionError):
     """Raised when a valid reference cannot be resolved in the requested scope."""
 
 
+class AmbiguousReferenceError(RegistryResolutionError):
+    """Raised when version-equivalent spellings match more than one entry.
+
+    ADR-0153 D-4 (Ambiguity): if the resolution rule leaves more than one
+    candidate, resolution fails typed and fail-closed — an implicit pick is
+    unrecorded selection freedom.
+    """
+
+
 def parse_reference(raw: str) -> ParsedReference:
     text = str(raw or "").strip()
     if not text:
@@ -64,7 +73,10 @@ def parse_reference(raw: str) -> ParsedReference:
 
     if "@" not in target:
         # Fail-closed identity versioning (ADR-0151): actor references must
-        # declare their version exactly; no version-candidate aliasing.
+        # declare their version. Resolution may apply deterministic
+        # trailing-zero spelling equivalence (ADR-0152 D-E routes version
+        # variant matching to resolution scope; ADR-0153 D-4), but an
+        # undeclared version never resolves.
         raise InvalidReferenceError(f"Invalid reference '{raw}': missing version")
     name, version = split_name_and_version(target)
     if not name:
@@ -75,33 +87,87 @@ def parse_reference(raw: str) -> ParsedReference:
     return ParsedReference(scheme=scheme, target=target, name=name, version=version)
 
 
-def _persona_key_candidates(name: str, version: str) -> list[str]:
+def _version_equivalents(version: str) -> list[str]:
+    """Equivalent dotted-version spellings for resolution matching.
+
+    ``1.0`` and ``1.0.0`` denote the same version (ADR-0152 D-E places
+    version variant matching in resolution scope; the stdlib loader already
+    canonicalises ``1.0.0`` directories to ``@1.0`` declarations). Equivalence
+    covers trailing zero-padding only — ``1.2.3`` is never equivalent to
+    ``1.2`` — and is a pure function of the spelling, so it is deterministic
+    (ADR-0153 D-4 DD-1) and never selects a different identity. Non-numeric
+    versions pass through unchanged.
+    """
+    parts = version.split(".")
+    try:
+        nums = [int(part) for part in parts]
+    except ValueError:
+        return [version]
+    forms = [version]
+    trimmed = list(nums)
+    while len(trimmed) > 2 and trimmed[-1] == 0:
+        trimmed.pop()
+        forms.append(".".join(str(n) for n in trimmed))
+    if len(nums) < 3:
+        padded = nums + [0] * (3 - len(nums))
+        forms.append(".".join(str(n) for n in padded))
+    return list(dict.fromkeys(forms))
+
+
+def _persona_name_forms(name: str) -> list[str]:
     namespace = ""
     local_name = name
     if "/" in name:
         namespace, local_name = name.rsplit("/", 1)
 
     local_pascal = StandardLibrary._snake_to_pascal(local_name)
-    candidates: list[str] = []
+    forms: list[str] = []
     if namespace:
-        candidates.append(f"{namespace}.{local_pascal}@{version}")
-        candidates.append(f"{namespace}.{local_name}@{version}")
-    candidates.append(f"{local_pascal}@{version}")
-    candidates.append(f"{local_name}@{version}")
+        forms.append(f"{namespace}.{local_pascal}")
+        forms.append(f"{namespace}.{local_name}")
+    forms.append(local_pascal)
+    forms.append(local_name)
+    return list(dict.fromkeys(forms))
+
+
+def _cluster_name_forms(name: str) -> list[str]:
+    local_name = name.rsplit("/", 1)[-1]
+    local_pascal = StandardLibrary._snake_to_pascal(local_name)
+    return list(dict.fromkeys([local_pascal, local_name]))
+
+
+def _persona_key_candidates(name: str, version: str) -> list[str]:
+    candidates: list[str] = []
+    for equivalent in _version_equivalents(version):
+        for form in _persona_name_forms(name):
+            candidates.append(f"{form}@{equivalent}")
     return list(dict.fromkeys(candidates))
 
 
 def _cluster_key_candidates(name: str, version: str) -> list[str]:
-    local_name = name.rsplit("/", 1)[-1]
-    local_pascal = StandardLibrary._snake_to_pascal(local_name)
-    return list(
-        dict.fromkeys(
-            [
-                f"{local_pascal}@{version}",
-                f"{local_name}@{version}",
-            ]
-        )
-    )
+    candidates: list[str] = []
+    for equivalent in _version_equivalents(version):
+        for form in _cluster_name_forms(name):
+            candidates.append(f"{form}@{equivalent}")
+    return list(dict.fromkeys(candidates))
+
+
+def _assert_no_version_ambiguity(matched_keys: list[str]) -> None:
+    """Fail typed when one name form matches multiple version spellings.
+
+    Registry keys carrying the same name and equivalent versions (e.g. both
+    ``Foo@1.0`` and ``Foo@1.0.0``) constitute resolution ambiguity under
+    ADR-0153 D-4: fail closed, never silently pick a spelling.
+    """
+    groups: dict[str, list[str]] = {}
+    for key in matched_keys:
+        groups.setdefault(key.rpartition("@")[0], []).append(key)
+    for _name, keys in sorted(groups.items()):
+        if len(keys) > 1:
+            raise AmbiguousReferenceError(
+                "version-equivalent spellings match multiple registry entries: "
+                + ", ".join(sorted(keys))
+            )
 
 
 def _resolve_from_stdlib(
@@ -110,37 +176,38 @@ def _resolve_from_stdlib(
     kind: str,
     parsed: ParsedReference,
 ) -> Any:
-    key_candidates = (
-        _persona_key_candidates(parsed.name, parsed.version)
-        if kind == "persona"
-        else _cluster_key_candidates(parsed.name, parsed.version)
-    )
+    equivalent_versions = set(_version_equivalents(parsed.version))
+    name_forms = _persona_name_forms(parsed.name) if kind == "persona" else _cluster_name_forms(parsed.name)
+    keys = sorted(registry.personas if kind == "persona" else registry.clusters)
     getter = registry.get_persona if kind == "persona" else registry.get_cluster
-    for key in key_candidates:
-        resolved = getter(key)
-        if resolved is not None:
-            return _coerce_runtime_model(kind=kind, artifact=resolved)
 
-    if kind == "persona" and "/" not in parsed.name:
-        local_name = parsed.name
-        local_pascal = StandardLibrary._snake_to_pascal(local_name)
-        candidate_version = parsed.version
-        suffixes = (f".{local_pascal}@{candidate_version}", f".{local_name}@{candidate_version}")
-        direct = (f"{local_pascal}@{candidate_version}", f"{local_name}@{candidate_version}")
-        for key in sorted(registry.personas):
-            if key.endswith(suffixes) or key in direct:
-                resolved = registry.get_persona(key)
-                if resolved is not None:
-                    return _coerce_runtime_model(kind=kind, artifact=resolved)
+    def _matches(key: str, *, exact: bool) -> bool:
+        key_name, _, key_version = key.rpartition("@")
+        if key_version not in equivalent_versions:
+            return False
+        if exact:
+            return key_name in name_forms
+        # Namespaced-suffix form: stdlib keys qualify artifacts with a family
+        # namespace (e.g. ``adversarial.AdversarialCritic@1.0``); unqualified
+        # references may address them by local name.
+        return any(key_name.endswith(f".{form}") for form in suffix_forms)
 
-    if kind == "cluster" and "/" not in parsed.name:
-        local_name = parsed.name
-        local_pascal = StandardLibrary._snake_to_pascal(local_name)
-        candidate_version = parsed.version
-        direct = (f"{local_pascal}@{candidate_version}", f"{local_name}@{candidate_version}")
-        for key in sorted(registry.clusters):
-            if key in direct or key.endswith(f".{local_pascal}@{candidate_version}"):
-                resolved = registry.get_cluster(key)
+    # Exact name forms first (namespaced forms before bare forms), then the
+    # namespaced-suffix form — the pre-existing candidate precedence. The
+    # suffix scan matches the Pascal form for clusters and all forms for
+    # personas, preserving the original per-kind scan widths.
+    suffix_forms = name_forms if kind == "persona" else name_forms[:1]
+    for exact in (True, False):
+        if not exact and "/" in parsed.name:
+            # A namespaced reference addresses its namespace exactly; the
+            # suffix scan stays an unqualified-reference fallback.
+            continue
+        for form in name_forms if exact else suffix_forms:
+            matched = [key for key in keys if _matches(key, exact=exact) and (not exact or key.rpartition("@")[0] == form)]
+            if len(matched) > 1:
+                _assert_no_version_ambiguity(matched)
+            for key in matched:
+                resolved = getter(key)
                 if resolved is not None:
                     return _coerce_runtime_model(kind=kind, artifact=resolved)
 
@@ -166,6 +233,7 @@ def _resolve_from_runtime_hub(
     registry_name = "personas" if kind == "persona" else "clusters"
     registry = runtime_hub.get_registry(registry_name)
 
+    hits: list[tuple[str, Any]] = []
     for key in key_candidates:
         try:
             entry = registry.get(key)
@@ -177,7 +245,13 @@ def _resolve_from_runtime_hub(
             # documents the hub-miss → stdlib-scope fallback contract).
             entry = None
         if entry is not None:
-            return _coerce_runtime_model(kind=kind, artifact=entry.adapter)
+            hits.append((key, entry))
+
+    if hits:
+        # Ambiguity guard: equivalent version spellings matching multiple
+        # entries fail typed (ADR-0153 D-4), never silently pick.
+        _assert_no_version_ambiguity([key for key, _ in hits])
+        return _coerce_runtime_model(kind=kind, artifact=hits[0][1].adapter)
 
     return None
 

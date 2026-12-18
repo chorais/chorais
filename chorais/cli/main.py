@@ -1606,8 +1606,6 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         if args.command == "registry":
             from chorais.cli.registry_loader import load_registry
-            import requests
-            from urllib.parse import urljoin
             
             if args.registry_command == "inspect":
                 try:
@@ -1640,15 +1638,21 @@ def main(argv: Sequence[str] | None = None) -> int:
                     return 1
             
             if args.registry_command == "distributed-inspect":
+                # HTTP client is scoped to the distributed command; httpx is a
+                # declared dependency (requests was undeclared and broke local
+                # registry subcommands at import time).
+                import httpx
+                from urllib.parse import urljoin
+
                 # Connect to remote endpoint and inspect distributed registry
                 endpoint = args.endpoint or "http://localhost:8080"
                 node_id = getattr(args, "node", None)
                 mesh_name = getattr(args, "mesh", None)
-                
+
                 try:
                     # Try to get distributed registry info from endpoint
                     url = urljoin(endpoint, "/api/registry/distributed")
-                    response = requests.get(url, timeout=5)
+                    response = httpx.get(url, timeout=5)
                     response.raise_for_status()
                     result = response.json()
                     

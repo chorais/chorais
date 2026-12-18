@@ -287,6 +287,16 @@ def raise_scena_to_chord(scena_ir: ScenaIR) -> str:
     for stage_ir in own_stages:
         lines.extend(_raise_stage_to_chord(stage_ir))
     
+    # Outputs block (WS3-D D5 declared composition outputs). Emitted after
+    # stages, matching the authoring convention. Only presence + content matter
+    # for IR equality: block_presence marks "outputs" explicit iff non-empty,
+    # so raising a non-empty outputs map restores the explicit presence marker
+    # on re-parse (omitting it demoted explicit -> implicit and failed the
+    # G.2.6 round-trip). An explicit-but-empty `outputs {}` block maps to the
+    # same "implicit" presence in both parse directions, so nothing is lost.
+    if scena_ir.outputs:
+        lines.extend(_raise_outputs_block(scena_ir.outputs))
+    
     # Uses block
     if scena_ir.uses:
         lines.extend(_raise_uses_block(scena_ir.uses))
@@ -327,6 +337,48 @@ def _format_duration_ms(timeout_ms: int) -> str:
         if timeout_ms % unit_ms == 0:
             return f"{timeout_ms // unit_ms}{suffix}"
     raise AssertionError("unreachable: ms unit always divides")
+
+
+def _raise_outputs_block(outputs: dict[str, ValueIR]) -> list[str]:
+    """Reconstruct scena declared-outputs block (deterministic sorted keys)."""
+    lines = ["  outputs {"]
+    for key in sorted(outputs):
+        val_str = _raise_value_to_chord(outputs[key])
+        lines.append(f"    {key}: {val_str}")
+    lines.append("  }")
+    return lines
+
+
+def _raise_deferred_as_blocks(invocations: list[InvocationIR]) -> list[str]:
+    """Re-emit deferred ``as <kind> { ... }`` wrapper blocks (WS5-B Level-S).
+
+    Block-level typing anchors (``as persona { ... }``) flatten into
+    ``stage_ir.invocations`` at build time, so the block boundary provenance is
+    not carried on the IR. The AST visitor assigns each as-block row a
+    per-block 0-based ``source_order`` (visitScenaAsBlock), so a reset to 0
+    marks the start of a new authored block and wrappers can be reconstructed
+    deterministically.
+
+    Re-emitting wrappers (rather than bare rows) is required for parallel
+    stages: bare body rows re-parse through the ``> parallel`` fallback into
+    ``parallel_actions``, while as-block rows must route back through
+    ``as_blocks`` into ``invocations``. Row content is emitted with explicit
+    kind prefixes, so the reconstructed wrapper kind never affects row kind
+    resolution.
+    """
+    lines: list[str] = []
+    open_kind: str | None = None
+    for invocation in invocations:
+        if open_kind is None or invocation.source_order == 0:
+            if open_kind is not None:
+                lines.append("    }")
+            lines.append(f"    as {invocation.kind} {{")
+            open_kind = invocation.kind
+        inv_line = _raise_invocation_to_chord(invocation)
+        lines.append(f"      {inv_line}")
+    if open_kind is not None:
+        lines.append("    }")
+    return lines
 
 
 def _raise_stage_to_chord(stage_ir: StageIR) -> list[str]:
@@ -411,6 +463,13 @@ def _raise_stage_to_chord(stage_ir: StageIR) -> list[str]:
         for invocation in stage_ir.invocations:
             inv_line = _raise_invocation_to_chord(invocation)
             lines.append(f"    {inv_line}")
+    elif stage_ir.invocations:
+        # WS5-B Level-S: deferred `as <kind> { ... }` participant rows flatten
+        # into stage_ir.invocations (not parallel_actions). Re-emit them as
+        # wrappers so re-parse routes them back through as_blocks into
+        # invocations; bare rows would be re-routed into parallel_actions by
+        # the `> parallel` body-invocation fallback.
+        lines.extend(_raise_deferred_as_blocks(stage_ir.invocations))
     
     # Transitions (omit if implicit flags are set)
     if not stage_ir.implicit_next:
@@ -474,7 +533,12 @@ def _raise_invocation_to_chord(invocation: InvocationIR) -> str:
     # J.3 (4A.4): emit the DSL surface name (CapitalCase) when present, never
     # reconstruct it from the provider canonical target.
     name = invocation.dsl_name or invocation.target
-    return f"{invocation.kind} {name}{args_str}"
+    line = f"{invocation.kind} {name}{args_str}"
+    # WS6-C: preserve authored stage-member aliases on round-trip; dropping
+    # the alias demoted it to None on re-parse and failed IR equivalence.
+    if invocation.alias:
+        line += f" as {invocation.alias}"
+    return line
 
 
 def _raise_transition_to_chord(transition: TransitionIR) -> str:

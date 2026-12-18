@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from types import SimpleNamespace
 from typing import Any
@@ -27,6 +27,9 @@ class _FakeEntryPoint:
     name: str
     value: str
     version: str = "1.0.0"
+    # A-1 three-source version carrier (ADR-0151): the loader cross-validates
+    # the name-encoded version against the supplying distribution metadata.
+    dist: Any = field(default_factory=lambda: SimpleNamespace(version="1.0.0"))
     signature_status: str = "verified"
     signature_authority: str = "chorus-runtime"
     signature_revoked: bool = False
@@ -251,7 +254,7 @@ def test_x93_sink_routing_admission_loader_envelope(
 
     loader = RegistryExtensionLoader(group_prefix="chorus")
     ep = _FakeEntryPoint(
-        name="dark_provider",
+        name="dark_provider@1.0.0",
         value="pkg.providers:Adapter",
         provenance_chain=["root"],
         governanceId="gov-dark",

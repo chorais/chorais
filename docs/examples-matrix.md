@@ -26,6 +26,8 @@
 
 **WS5-B parallel-persona update (2026-12-16).** The WS5-B parallel-persona phase (AUTHORITY-CHORAIS-MVP-ER-01-WS5B-OPENING-AND-IMPLEMENTATION-COMMISSION-01 and successors, through the P4 authored end-to-end commission) realised Chord-authored parallel persona participation — Level-I persona-row carriage, Level-S deferred persona-participant execution through the existing WS-4 coordinator and WS5-A persona pathway, flush-locus join-result recording through the existing WS3-B contract, and field-level participant-result references of the form `${joins.J.participants.<Name>.output}`. Runtime evidence: the `tests/fixtures/persona/ws5b_parallel_*.chord` fixture family and the WS5-B acceptance modules (`tests/unit/test_ws4_runtime_loop_parallel.py` WS5-B classes; `tests/unit/test_ws5b_p4_e2e.py`). WS5-B closure remains AUTHORITY-RESERVED. The "Level-S parallel persona execution is NOT authorised (WS5-B remains unopened)" learning-objective statement in DOC-EX-051 (and the equivalent statements in DOC-EX-052–055 and DOC-WT-011) is superseded upon WS5-B acceptance and is to be updated additively at that acceptance. No new example designator is created by this note; no example generation is authorised.
 
+**WS6-D language-evolution and collective-decision update (2026-12-18).** The WS6-D phase (AUTHORITY-CHORAIS-MVP-ER-01-WS6D-CERTIFIED-IMPLEMENTATION-AND-MILESTONE-EXECUTION-COMMISSION-01 through the expanded language-scope design commission and its ordinal-index and numeric-literals addenda, with implementation authorised by AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-LANGUAGE-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02) added the DOC-EX-056–062 family: the D2-L1 consolidated grammar (strategy map key, predicate-filtered uses, selection-policy references, `let`, typed expressions, `if`/`else`, literal bracket indexing) and the D1 authored collective-decision configuration. Realisation status is **parse-level only**: the D2-L1 milestone has NOT yet passed its Authority checkpoint, and the runtime contracts for the new constructs are delivered by later D2 milestones (L2 predicate filtering, L3 expressions/`let`, L4 conditionals, L5 indexing) under COMMISSION-02 §6.3 fail-closed staged implementation — a successful parse does NOT imply execution authorisation. D1 collective-decision validation is checkpoint-accepted but behavioural dispatch is deferred to D4b behind the `runtime.stage.collective_decision_not_active` interim gate. All seven designators are therefore EVIDENCE-PENDING with additive realisation at their respective D2/D4b milestone acceptances. Deferred language constructs (`define`, `for each`, `on error`, computed indexing, general arithmetic) are scheduled to WS-LE (WS6D-WSLE-SCHEDULING-NOTE-01) and must not be presented as authorable. No example generation is authorised.
+
 ---
 
 ## Designator index
@@ -87,6 +89,13 @@
 | DOC-EX-053 | Persona provider selection and attribution (mock-first) | R4 | READY-FOR-GENERATION |
 | DOC-EX-054 | Persona governance refusal (negative) | R4 | READY-FOR-GENERATION |
 | DOC-EX-055 | Persona result binding and downstream consumption | R4 | READY-FOR-GENERATION |
+| DOC-EX-056 | Authored `strategy` conflict-resolution map key | Grammar-realised (D2-L1); runtime D4b pending | EVIDENCE-PENDING |
+| DOC-EX-057 | Predicate-filtered uses with selection-policy reference | Grammar-realised (D2-L1); runtime D2-L2 pending | EVIDENCE-PENDING |
+| DOC-EX-058 | Immutable `let` lexical binding | Grammar-realised (D2-L1); runtime D2-L3 pending | EVIDENCE-PENDING |
+| DOC-EX-059 | Typed scalar expressions and numeric comparisons | Grammar-realised (D2-L1); runtime D2-L3 pending | EVIDENCE-PENDING |
+| DOC-EX-060 | `if` / `else` conditional execution | Grammar-realised (D2-L1); runtime D2-L4 pending | EVIDENCE-PENDING |
+| DOC-EX-061 | Literal bracket ordinal indexing | Grammar-realised (D2-L1); runtime D2-L5 pending | EVIDENCE-PENDING |
+| DOC-EX-062 | Authored collective-decision configuration (three-mode) | Validated (D1); dispatch D4b pending | EVIDENCE-PENDING |
 
 ---
 
@@ -1218,6 +1227,146 @@
 
 Attributable correction (2026-12-15, WS5-A SF-3(b) corrective documentation gate): the DOC-EX-050 entry had been truncated after its Dependencies field by the DOC-EX-051..055 additive edit, with its remaining fields duplicated onto the DOC-EX-055 tail; DOC-EX-050's fields are restored above and the duplicated block removed. No designator identifier changed; DOC-EX-050 content is otherwise unchanged from its WS3-D-hardening record.
 
+### DOC-EX-056 — Authored `strategy` conflict-resolution map key
+- **ID:** DOC-EX-056
+- **Title:** Authored `strategy` conflict-resolution map key
+- **Type:** Example
+- **Scenario:** Author `conflict_resolution { strategy: fail_explicit }` inside a cluster stage and observe it parse into the accepted AST/IR — the formerly reserved-but-unauthorable `STRATEGY` lexer token is now an accepted map-key alternative.
+- **Audience:** Developers authoring cluster-stage conflict resolution.
+- **Learning objective:** Understand that the `strategy` keyword was always reserved in the lexer but previously rejected by the `mapKey` production (D1 finding #2), and that the D2-L1 consolidated grammar correction makes it authorable without any unrelated keyword relaxation.
+- **Capabilities:** Reserved-token map-key authoring; `conflict_resolution` block carriage (fail_explicit default, arbiter/strategy and max_rounds mutual constraints, D1 validation); no silent keyword relaxation.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS6-D (D1 finding; D2-L1 correction).
+- **Realisation:** Grammar-realised (D2-L1, pending Authority checkpoint acceptance). Runtime strategy dispatch remains D4b; until then the D1 validated contract fails closed behind `runtime.stage.collective_decision_not_active`.
+- **Dependencies:** DOC-EX-062 (the `conflict_resolution` carrier). Required walkthrough: DOC-WT-013.
+- **Fixture references:** `tests/fixtures/ws6d/d2l1_smoke.chord`; inline authored sources in the D2-L1 grammar suite.
+- **Runtime evidence:** `tests/unit/test_ws6d_d2l1_grammar.py` L1-AC01 (strategy parses correctly); `tests/unit/test_ws6d_d1_institutional_identity.py` (validated conflict-resolution contract over the programmatic route).
+- **Expected outcome:** The authored block parses and validates; no parse error near `strategy`.
+- **Negative cases:** Unsupported strategy vocabulary fails loud (`…_strategy_unsupported` with accepted_strategies); arbiter-without-appointment fails loud.
+- **Generation status:** EVIDENCE-PENDING (additive realisation at D2-L1 checkpoint acceptance and D4b dispatch).
+- **Destination:** `docs/examples/chord-example-strategy-conflict-resolution-map-key.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-LANGUAGE-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02 (§6, L1-AC01); AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D1 checkpoint (concern #2).
+
+### DOC-EX-057 — Predicate-filtered uses with selection-policy reference
+- **ID:** DOC-EX-057
+- **Title:** Predicate-filtered uses with selection-policy reference
+- **Type:** Example
+- **Scenario:** Author a `uses` declaration filtering Registry candidates with a typed predicate (`where capability == "review"`) and a versioned selection-policy reference (`select policy "highest_compatible"`), and observe it parse into the accepted AST/IR representation.
+- **Audience:** Developers authoring Registry-candidate discovery.
+- **Learning objective:** Understand the mandated separation of Registry stewardship, candidate discovery, predicate filtering and Candidate Selection Process; deterministic candidate sets; no silent first-match, no random selection, no Registry mutation.
+- **Capabilities:** Predicate-filtered uses grammar; versioned selection-policy carriage; typed predicates; PPRST identity compatibility.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS6-D D2 (LANG-02/LANG-03).
+- **Realisation:** Grammar-realised (D2-L1, pending Authority checkpoint acceptance). Predicate filtering and policy execution are D2-L2 — NOT YET IMPLEMENTED.
+- **Dependencies:** DOC-EX-001 (basic composition). Required walkthrough: DOC-WT-013.
+- **Fixture references:** `tests/fixtures/ws6d/d2l1_smoke.chord`; inline authored sources in the D2-L1 grammar suite.
+- **Runtime evidence:** `tests/unit/test_ws6d_d2l1_grammar.py` L1-AC02/L1-AC03 (predicate uses and selection-policy references parse).
+- **Expected outcome:** The authored block parses; unsupported execution remains fail-closed (L1-AC10).
+- **Negative cases:** Missing or invalid policy reference fails explicitly (D2-L2 contract, pending); ambiguity never silently resolved.
+- **Generation status:** EVIDENCE-PENDING (additive realisation at D2-L2 acceptance).
+- **Destination:** `docs/examples/chord-example-predicate-filtered-uses.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-LANGUAGE-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02 (§7, L2-AC01..08).
+
+### DOC-EX-058 — Immutable `let` lexical binding
+- **ID:** DOC-EX-058
+- **Title:** Immutable `let` lexical binding
+- **Type:** Example
+- **Scenario:** Author `let decision = stages.Deliberate.collective_outcome.decision` in a stage and observe it parse into the accepted AST/IR lexical-binding representation.
+- **Audience:** Developers authoring named local values.
+- **Learning objective:** Understand immutable lexical bindings: created once per lexical scope, never reassigned, visible to nested scopes, no forward references, no implicit global publication, controlled shadowing only.
+- **Capabilities:** `let` grammar; lexical scope carriage; PPRST/lexical namespace separation (a local binding never alters Registry-object identity resolution).
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS6-D D2 (LANG-04).
+- **Realisation:** Grammar-realised (D2-L1, pending Authority checkpoint acceptance). Binding evaluation is D2-L3 — NOT YET IMPLEMENTED.
+- **Dependencies:** DOC-EX-010 (stage-output references). Required walkthrough: DOC-WT-012.
+- **Fixture references:** `tests/fixtures/ws6d/d2l1_smoke.chord`; inline authored sources in the D2-L1 grammar suite.
+- **Runtime evidence:** `tests/unit/test_ws6d_d2l1_grammar.py` L1-AC04 (let parses); L1-AC10 (fail-closed execution).
+- **Expected outcome:** The authored binding parses; executable validation rejects evaluation until D2-L3.
+- **Negative cases:** Duplicate definition in one scope fails loud; invalid forward reference fails loud; mutable use is excluded from the language programme.
+- **Generation status:** EVIDENCE-PENDING (additive realisation at D2-L3 acceptance).
+- **Destination:** `docs/examples/chord-example-let-immutable-binding.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-LANGUAGE-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02 (§8.4, L3-AC08..10).
+
+### DOC-EX-059 — Typed scalar expressions and numeric comparisons
+- **ID:** DOC-EX-059
+- **Title:** Typed scalar expressions and numeric comparisons
+- **Type:** Example
+- **Scenario:** Author typed comparison expressions over integer, floating-point, string, Boolean and nil scalars (e.g. `${temperature} >= 0.75`, `3 == 3.0`) and observe them parse into the accepted AST/IR expression representation.
+- **Audience:** Developers authoring conditional comparisons.
+- **Learning objective:** Understand the bounded typed expression contract: comparison operators (`==`, `!=`, `<`, `<=`, `>`, `>=`) and Boolean operators (`and`, `or`, `not`) only; no implicit coercion of any kind; non-finite numeric values rejected; deterministic evaluation through the single WS-3 resolver.
+- **Capabilities:** Typed expression grammar; numeric integer/float comparison semantics (3 == 3.0 true; -0.0 == 0.0 true); finite-number validation; `WIDE_NUMBER` literal carriage.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS6-D D2 (LANG-06; NUMERIC-LITERALS-AND-TYPED-COMPARISON-ADDENDUM-02).
+- **Realisation:** Grammar-realised (D2-L1, pending Authority checkpoint acceptance). Expression evaluation is D2-L3 — NOT YET IMPLEMENTED.
+- **Dependencies:** DOC-EX-058. Required walkthrough: DOC-WT-012.
+- **Fixture references:** `tests/fixtures/ws6d/d2l1_smoke.chord`; inline authored sources in the D2-L1 grammar suite.
+- **Runtime evidence:** `tests/unit/test_ws6d_d2l1_grammar.py` L1-AC05 (typed expressions parse); L1-AC10 (fail-closed execution).
+- **Expected outcome:** The authored expressions parse; evaluation is fail-closed until D2-L3.
+- **Negative cases:** String/number comparison fails with an explicit type error; Boolean/numeric equality never coerces (the Python `True == 1` hazard is a mandatory negative fixture); non-finite literals (`1e400`) rejected explicitly.
+- **Generation status:** EVIDENCE-PENDING (additive realisation at D2-L3 acceptance).
+- **Destination:** `docs/examples/chord-example-typed-expressions.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-LANGUAGE-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02 (§8.2–8.3, L3-AC01..07).
+
+### DOC-EX-060 — `if` / `else` conditional execution
+- **ID:** DOC-EX-060
+- **Title:** `if` / `else` conditional execution
+- **Type:** Example
+- **Scenario:** Author an `if ${decision.reached} { … } else { … }` stage block and observe it parse into the accepted AST/IR branch representation.
+- **Audience:** Developers authoring conditional execution.
+- **Learning objective:** Understand deterministic conditional execution: exactly one branch executes; unselected branches make zero provider calls; Boolean-only condition admissibility with typed errors for every other scalar; branch-local bindings do not leak; governance applies to the selected branch.
+- **Capabilities:** `if`/`else` grammar; Boolean-only condition admissibility; branch identity carriage; existing sequential scheduler reuse (no second scheduler).
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS6-D D2 (LANG-07).
+- **Realisation:** Grammar-realised (D2-L1, pending Authority checkpoint acceptance). Conditional execution is D2-L4 — NOT YET IMPLEMENTED.
+- **Dependencies:** DOC-EX-058, DOC-EX-059. Required walkthrough: DOC-WT-012.
+- **Fixture references:** `tests/fixtures/ws6d/d2l1_smoke.chord`; inline authored sources in the D2-L1 grammar suite.
+- **Runtime evidence:** `tests/unit/test_ws6d_d2l1_grammar.py` L1-AC06 (if/else parses); L1-AC10 (fail-closed execution).
+- **Expected outcome:** The authored branch parses; executable validation rejects execution until D2-L4.
+- **Negative cases:** Non-Boolean condition (`1`, `0.8`, `"true"`, nil) fails with a typed condition error — no implicit truthiness; invalid condition prevents both branches executing.
+- **Generation status:** EVIDENCE-PENDING (additive realisation at D2-L4 acceptance; the mandatory F-C01..F-C32 fixture package will supply the runtime evidence).
+- **Destination:** `docs/examples/chord-example-if-else-conditional.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-LANGUAGE-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02 (§9–11, L4-AC01..14).
+
+### DOC-EX-061 — Literal bracket ordinal indexing
+- **ID:** DOC-EX-061
+- **Title:** Literal bracket ordinal indexing
+- **Type:** Example
+- **Scenario:** Author zero-based bracket indexing (`${stages.Deliberate.members.Rev.outputs[0].statement}`, nested `a.b[0].items[2].value`) and observe it parse into the typed field/index reference-path representation.
+- **Audience:** Developers addressing sequence elements in reference paths.
+- **Learning objective:** Understand literal bracket indexing: zero-based, non-negative integer literals only; bracket and existing numeric-segment forms resolve to the same typed value; numeric mapping keys are never silently reinterpreted as sequence indices; explicit out-of-range and wrong-container failures.
+- **Capabilities:** Bracket-index grammar; typed field/index path segments; existing WS-3 numeric-segment compatibility (no second resolver).
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS6-D D2 (ORDINAL-INDEX-PARSING-AND-EVALUATION-ADDENDUM-01).
+- **Realisation:** Grammar-realised (D2-L1, pending Authority checkpoint acceptance). Index evaluation is D2-L5 — NOT YET IMPLEMENTED.
+- **Dependencies:** DOC-EX-010. Required walkthrough: DOC-WT-012.
+- **Fixture references:** `tests/fixtures/ws6d/d2l1_smoke.chord`; inline authored sources in the D2-L1 grammar suite.
+- **Runtime evidence:** `tests/unit/test_ws6d_d2l1_grammar.py` L1-AC07 (literal bracket indexing parses).
+- **Expected outcome:** The authored paths parse; evaluation is fail-closed until D2-L5.
+- **Negative cases:** Negative and fractional indices fail at parse; out-of-range access fails explicitly at evaluation; computed `[i]` indexing is excluded from D2 (scheduled WS-LE).
+- **Generation status:** EVIDENCE-PENDING (additive realisation at D2-L5 acceptance).
+- **Destination:** `docs/examples/chord-example-bracket-indexing.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-ORDINAL-INDEX-PARSING-AND-EVALUATION-ADDENDUM-01 (LANG-AP25..32); AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-LANGUAGE-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02 (§12, L5-AC01..10).
+
+### DOC-EX-062 — Authored collective-decision configuration (three-mode)
+- **ID:** DOC-EX-062
+- **Title:** Authored collective-decision configuration (three-mode)
+- **Type:** Example
+- **Scenario:** Author a cluster stage carrying a `collective_decision` configuration (closed three-mode vocabulary `equal_voice` / `cce_only` / `both`; chairman; `cce`; `decision_projection` with `typed_exact`; `conflict_resolution` with `strategy`, arbiter appointment and bounded `max_rounds`) and observe the D1 contract validate it fail-closed before member dispatch.
+- **Audience:** Developers authoring institutional collective decisions.
+- **Learning objective:** Understand the authored institutional-identity contract: mode-required/forbidden sub-blocks; the Arbiter identified by exactly one declared member alias (never a persona name); no implicit authority; missing/refused authority failing explicitly before any dispatch; valid collective non-convergence treated as an ordinary value, not an exception.
+- **Capabilities:** `collective_decision` configuration carriage (programmatic and authored routes, never merged); closed strategy and Equal-Voice procedure vocabularies; authority-alias resolution; legacy-path byte-identity when the block is absent.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS6-D D0/D1 (three-mode collective decision and institutional contract).
+- **Realisation:** Validation-realised (D1 Authority checkpoint accepted). Behavioural mode dispatch is D4b — validated contracts currently fail closed behind `runtime.stage.collective_decision_not_active` with zero member dispatches; the authored `strategy` key is authorable only from D2-L1 (DOC-EX-056).
+- **Dependencies:** DOC-EX-001. Required walkthrough: DOC-WT-013.
+- **Fixture references:** `tests/fixtures/ws6d/d2l1_smoke.chord`; inline authored sources in the D1 and D2-L1 suites.
+- **Runtime evidence:** `tests/unit/test_ws6d_d1_institutional_identity.py` (41 conformance tests, D1 checkpoint); `tests/unit/test_ws6d_d2l1_grammar.py` (authored-route parse evidence).
+- **Expected outcome:** Validated contract gates pre-dispatch with correct metadata (`stage_id`, `decision_mode`, `chairman`, `arbiter`); zero member dispatches.
+- **Negative cases:** Missing/unsupported mode; required sub-block missing or forbidden sub-block present; `first_non_empty` excluded from Equal-Voice; zero/ambiguous authority aliases; canonical persona name never substitutes for an authored alias.
+- **Generation status:** EVIDENCE-PENDING (additive realisation at D4b dispatch acceptance).
+- **Destination:** `docs/examples/chord-example-collective-decision-configuration.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS6D-CERTIFIED-IMPLEMENTATION-AND-MILESTONE-EXECUTION-COMMISSION-01 (Milestone D1); WS6-D D0 decision-outcome schema binding and acceptance addendum; WS6-D D1 Authority checkpoint disposition.
+
 ---
 
 ## Cross-references (addendum §11, DM-AC-10)
@@ -1233,6 +1382,7 @@ Attributable correction (2026-12-15, WS5-A SF-3(b) corrective documentation gate
 | DOC-EX-035–DOC-EX-040 | WS3-C family; 035 builds on 008 + 009; 036 on 035; 037 on 035 + 012; 038 on 010 + 032 + 035; 039 on 027 + 029 + 035; 040 contrasts 035 and pairs with 016 |
 | DOC-EX-041–DOC-EX-050 | WS3-D family; 041 pairs with 046; 042 on 041 + 035; 043 contrasts 044 and pairs with 016; 044 on 042 + 035; 045 on 042 + 044; 046 on 001; 047 on 046 + 028 + 039; 048 on 046; 049 contrasts 014 and pairs with 043 + 048; 050 integrates 041–049 |
 | DOC-EX-051–DOC-EX-055 | WS5-A single-persona family (SF-3(b) corrective gate): 052–055 build on 051; 053 and 054 build on 051's provider/governance surfaces; 054 contrasts DOC-EX-014 (tool-stage refusal); 055 builds on 051 + 010; the legacy persona-compatibility example is NOT WS5-A evidence and is consumed by none of these designators |
+| DOC-EX-056–DOC-EX-062 | WS6-D language-evolution and collective-decision family (all EVIDENCE-PENDING): 056 is the authored key of the D1 `conflict_resolution` contract carried by 062; 057 is the D2-L2 discovery surface; 058–061 form the D2 language chain (059 on 058; 060 on 058 + 059; 061 on 010); 062 requires 001; walkthrough consumers DOC-WT-012 (058–061) and DOC-WT-013 (056, 057, 062) — see `docs/walkthrough-matrix.md` |
 | Walkthroughs consuming examples | WT-001 (001–007), WT-002 (002, 021), WT-003 (010, 011), WT-004 (020, 021, 027–029), WT-008 (041, 042, 044, 046), WT-009 (041–043, 046–048), WT-010 (041–049), WT-011 (051–055) — see `docs/walkthrough-matrix.md` |
 | Tutorials consuming examples | TUT-001 (002, 018, 021, WT-001, WT-002), TUT-002 (002–004), TUT-003 (018, 021, 027, 028), TUT-004 (008, 010, 023, 027–030), TUT-007 (006, 014, 030), TUT-008 (001, 003), TUT-011 (041–049, WT-008, WT-009) — see `docs/tutorials-matrix.md` |
 
@@ -1243,12 +1393,14 @@ Attributable correction (2026-12-15, WS5-A SF-3(b) corrective documentation gate
 | Generation status | Count |
 |---|---|
 | READY-FOR-GENERATION | 54 |
-| EVIDENCE-PENDING | 1 |
+| EVIDENCE-PENDING | 8 |
 | DESIGNATED | 0 |
 | GENERATED | 0 |
 | VALIDATED | 0 |
 | PUBLISHED | 0 |
-| **Total designators** | **55** |
+| **Total designators** | **62** |
+
+Attributable count reconciliation (2026-12-18, WS6-D language-evolution directive gate): the previous summary (54 READY-FOR-GENERATION / 1 EVIDENCE-PENDING) had no total row and did not reflect the DOC-EX-051–055 WS5-A additions in its header-era totals. With DOC-EX-056–062 added the reconciled counts are 54 READY-FOR-GENERATION / 8 EVIDENCE-PENDING (DOC-EX-034 MCP placeholder and the seven WS6-D designators) / 62 total. No designator identifier changed; no example generation is authorised.
 
 Corpus status at record date: `chord-sanity-all` 138/138 (2026-12-15, WS3-D gate; 124 + 14 WS3-D fd fixtures); full unit suite 10,499 passed / 12 skipped / 0 failed (WS3-D gate).
 

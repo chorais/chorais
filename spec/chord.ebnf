@@ -23,12 +23,21 @@ Version          ::= Digit { Digit | "." Digit } | "latest" ;
 NameWithVersion  ::= Name "@" Version ;
 
 /* Reservation convention (F-1, Runtime Wins). The language reserves 104
-   words. KeyWord below lists the 92 key/reference-capable words: valid in
-   ReferencePart and as MapEntry keys. Seven words — extends, entry_stage,
-   custom, strategy, barrier, deterministic, all — are reserved in field
+   words. KeyWord below lists the 99 key/reference-capable words: valid in
+   ReferencePart and as MapEntry keys. Six words — extends, entry_stage,
+   custom, barrier, deterministic, all — are reserved in field
    positions only and are quoted at their field productions. true/false/null
    are literal tokens (BooleanLiteral / NullLiteral), never reference
-   segments or map keys (C-5). "latest" is a Version literal (row 2/U1). */
+   segments or map keys (C-5). "latest" is a Version literal (row 2/U1).
+
+   WS6-D D2 (LANG-D02/D14): strategy was promoted from the field-only set to
+   KeyWord (map-key authoring fix, D1 finding) and where, select, policy,
+   let, if, else were added as new key/reference-capable keywords. The
+   Boolean operator words and/or/not are deliberately NOT KeyWord members
+   (documented exclusion): they are expression operators, never
+   reference-capable words, and are quoted only at the expression
+   productions. define/for each/on-error statement forms remain outside the
+   grammar (fail-closed posture, COMMISSION-02 6.2). */
 KeyWord          ::= "persona" | "cluster" | "assembly" | "chorus"
                    | "scena" | "expansion" | "cognition" | "config"
                    | "safety" | "composition" | "general" | "node"
@@ -56,10 +65,49 @@ KeyWord          ::= "persona" | "cluster" | "assembly" | "chorus"
                    | "io_multiplicity" | "timeout" | "with"
                    | "parallel" | "wait" | "aggregate" | "continue"
                    | "partial" | "freeze" | "inheritance" | "visibility"
-                   | "imports" | "capabilities" | "override" ;
+                   | "imports" | "capabilities" | "override"
+                   | "strategy" | "where" | "select" | "policy"
+                   | "let" | "if" | "else" ;
 ReferencePart    ::= Identifier
                    | KeyWord ;
-Reference        ::= ReferencePart { "." ReferencePart } ;
+/* WS6-D D2 addendum-01 (LANG-D18): bracket suffixes normalise to dotted
+   integer segments at AST construction (a.b[0].result -> a.b.0.result), so
+   bracket indexing rides the single existing WS-3 resolver unchanged. Only
+   unsigned index literals are admitted; negative and computed indices are
+   grammatically impossible. Leading-zero and fractional literals ([01],
+   [1.0]) parse but fail at AST/IR validation. */
+Reference        ::= ReferencePart { ReferenceSuffix } ;
+
+ReferenceSuffix  ::= "." ReferencePart
+                   | "[" _ IndexLiteral _ "]" ;
+
+IndexLiteral     ::= Digit { Digit } [ "." Digit { Digit } ] ;
+
+/* WS6-D D2 (LANG-D06): bounded scalar expression grammar. Precedence
+   or > and > not > comparison > primary. No arithmetic operators (the
+   additive level is structural); no assignment; no function calls. The EBNF
+   NumberLiteral (unified signed/exponent form) corresponds to the G4
+   NUMBER_LITERAL and WIDE_NUMBER token pair. */
+
+Expression       ::= OrExpr ;
+
+OrExpr           ::= AndExpr { _ "or" _ AndExpr } ;
+
+AndExpr          ::= NotExpr { _ "and" _ NotExpr } ;
+
+NotExpr          ::= "not" _ NotExpr
+                   | ComparisonExpr ;
+
+ComparisonExpr   ::= ExpressionPrimary
+                     [ _ ( "==" | "!=" | "<" | "<=" | ">" | ">=" ) _ ExpressionPrimary ] ;
+
+ExpressionPrimary
+                 ::= BooleanLiteral
+                   | NumberLiteral
+                   | StringLiteral
+                   | NullLiteral
+                   | Reference
+                   | "(" _ Expression _ ")" ;
 
 StringLiteral    ::= '"' StringChar* '"' ;
 StringChar       ::= /* any char except " or newline, with escapes */ ;
@@ -450,8 +498,15 @@ ScenaStageDecl   ::= "stage" _ Identifier _ [ ":" _ ScenaTypeAnchor _ ] [ ScenaS
 
 ScenaTypeAnchor  ::= "tool" | "persona" | "cluster" | "memory" | "custom" ;
 
+/* WS6-D D2 keyword-compatibility note: `policy` is a pre-existing stage
+   governance vocabulary word (e.g. `stage S @policy(strict)`), so the POLICY
+   token must remain acceptable in governance-name/value positions now that
+   it is a reserved keyword (same lesson class as the D1 strategy map-key
+   finding). */
 ScenaStageGovernance
-                 ::= "@" Identifier "(" Identifier ")" ;
+                 ::= "@" GovernanceName "(" GovernanceName ")" ;
+
+GovernanceName   ::= Identifier | "policy" ;
 
 ScenaStageQualifier
                  ::= ScenaParallelQualifier
@@ -492,10 +547,30 @@ ScenaAggregateQualifier
 
 ScenaStageBody   ::= "{" _ { ScenaStageItem _ } "}" ;
 
+/* WS6-D D2 (LANG-D04/D07): statement-level binding and conditional rows.
+   Admitted only at stage level and inside branch bodies — never inside
+   with/as (parallel fork) bodies — so parallel-block conditionals are
+   grammatically impossible (determinism, LANG-D07). Branch bodies admit
+   invocations, bindings and nested conditionals; goto/when/on_error
+   transitions are not branch-admissible (fail-closed posture). */
 ScenaStageItem   ::= ScenaInvocationStmt
                    | ScenaTransitionStmt
                    | ScenaWithBlock
-                   | ScenaAsBlock ;
+                   | ScenaAsBlock
+                   | ScenaBindingStmt
+                   | ScenaConditionalStmt ;
+
+ScenaBindingStmt ::= "let" _ Identifier _ "=" _ Expression ;
+
+ScenaConditionalStmt
+                 ::= "if" _ Expression _ ScenaBranchBlock
+                     [ _ "else" _ ScenaBranchBlock ] ;
+
+ScenaBranchBlock ::= "{" _ { ScenaBranchStmt _ } "}" ;
+
+ScenaBranchStmt  ::= ScenaInvocationStmt
+                   | ScenaBindingStmt
+                   | ScenaConditionalStmt ;
 
 ScenaAsBlock     ::= "as" _ ScenaTypeAnchor _ ScenaAsBody ;
 
@@ -709,7 +784,19 @@ AssemblyUsesField
 
 UsesBlock        ::= "{" _ { UsesEntry _ } "}" ;
 
-UsesEntry        ::= ("persona" | "cluster") _ NameWithVersion _ "as" _ Identifier ;
+/* WS6-D D2 (LANG-D03): predicate-filtered uses and versioned selection-policy
+   references. The alias remains mandatory (existing accepted authoring
+   compatibility preserved); predicate and policy clauses are additive and
+   optional. select policy admits only a versioned string literal policy
+   reference; inline ranking is grammatically impossible by construction. */
+UsesEntry        ::= ("persona" | "cluster") _ NameWithVersion
+                     [ _ UsesPredicateClause ] [ _ UsesPolicyClause ]
+                     _ "as" _ Identifier ;
+
+UsesPredicateClause
+                 ::= "where" _ Expression ;
+
+UsesPolicyClause ::= "select" _ "policy" _ StringLiteral ;
 
 AssemblyGraphField
                  ::= "graph" _ [ ":" _ ] GraphBlock ;

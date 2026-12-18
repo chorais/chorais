@@ -170,8 +170,10 @@ REACHABLE_INSTANCES = {
     "strategist/high_risk_mode/high_risk",
 }
 
-# M.5.4.C review ruling G-sequencing: Chord.g4 is untouched by D-tranche work.
-GRAMMAR_SHA256 = "e61c737d7d55882744f7b1b2064dd75d5c6560c989527666a3b938be3d7cf260"
+# Digest pin: any grammar drift fails loudly. Updated for the authorised
+# WS6-D D2-L1 consolidated grammar regeneration (COMMISSION-02 §6; D-4-time
+# digest was e61c737d7d55882744f7b1b2064dd75d5c6560c989527666a3b938be3d7cf260).
+GRAMMAR_SHA256 = "f18faff6c299141e92369c2ee22757a6faa955aa7db04434155790a294542e39"
 
 D4_MATERIALISATIONS = REPO_ROOT / "tests" / "results" / "HITL-3" / "Batch-M" / "materialisations-d4"
 

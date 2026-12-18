@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-SPEC_SHA256 = "233d42202826f890f1d3cb1c536991bf16728613fc91bc642df202c0d43e42a3"
+SPEC_SHA256 = "1e1e3e3e50b302b3445697f3f3a52abdcc5e6eb8ebe60ca63d6e398921f635aa"
 
 @dataclass(frozen=True, slots=True)
 class ProductionNode:
@@ -65,6 +65,41 @@ class ReferencePartAstNode(ProductionNode):
 @dataclass(frozen=True, slots=True)
 class ReferenceAstNode(ProductionNode):
     production: str = "Reference"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class ReferenceSuffixAstNode(ProductionNode):
+    production: str = "ReferenceSuffix"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class IndexLiteralAstNode(ProductionNode):
+    production: str = "IndexLiteral"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class ExpressionAstNode(ProductionNode):
+    production: str = "Expression"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class OrExprAstNode(ProductionNode):
+    production: str = "OrExpr"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class AndExprAstNode(ProductionNode):
+    production: str = "AndExpr"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class NotExprAstNode(ProductionNode):
+    production: str = "NotExpr"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class ComparisonExprAstNode(ProductionNode):
+    production: str = "ComparisonExpr"
     value: Any = None
 
 @dataclass(frozen=True, slots=True)
@@ -333,6 +368,11 @@ class ScenaTypeAnchorAstNode(ProductionNode):
     value: Any = None
 
 @dataclass(frozen=True, slots=True)
+class GovernanceNameAstNode(ProductionNode):
+    production: str = "GovernanceName"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
 class TimeoutClauseAstNode(ProductionNode):
     production: str = "TimeoutClause"
     value: Any = None
@@ -360,6 +400,21 @@ class ScenaStageBodyAstNode(ProductionNode):
 @dataclass(frozen=True, slots=True)
 class ScenaStageItemAstNode(ProductionNode):
     production: str = "ScenaStageItem"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class ScenaBindingStmtAstNode(ProductionNode):
+    production: str = "ScenaBindingStmt"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class ScenaBranchBlockAstNode(ProductionNode):
+    production: str = "ScenaBranchBlock"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class ScenaBranchStmtAstNode(ProductionNode):
+    production: str = "ScenaBranchStmt"
     value: Any = None
 
 @dataclass(frozen=True, slots=True)
@@ -508,6 +563,11 @@ class UsesEntryAstNode(ProductionNode):
     value: Any = None
 
 @dataclass(frozen=True, slots=True)
+class UsesPolicyClauseAstNode(ProductionNode):
+    production: str = "UsesPolicyClause"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
 class GraphBlockAstNode(ProductionNode):
     production: str = "GraphBlock"
     value: Any = None
@@ -594,6 +654,13 @@ PRODUCTION_INDEX = {
     "KeyWord": KeyWordAstNode,
     "ReferencePart": ReferencePartAstNode,
     "Reference": ReferenceAstNode,
+    "ReferenceSuffix": ReferenceSuffixAstNode,
+    "IndexLiteral": IndexLiteralAstNode,
+    "Expression": ExpressionAstNode,
+    "OrExpr": OrExprAstNode,
+    "AndExpr": AndExprAstNode,
+    "NotExpr": NotExprAstNode,
+    "ComparisonExpr": ComparisonExprAstNode,
     "StringLiteral": StringLiteralAstNode,
     "StringChar": StringCharAstNode,
     "NumberLiteral": NumberLiteralAstNode,
@@ -647,12 +714,16 @@ PRODUCTION_INDEX = {
     "ScenaSection": ScenaSectionAstNode,
     "ScenaStageDecl": ScenaStageDeclAstNode,
     "ScenaTypeAnchor": ScenaTypeAnchorAstNode,
+    "GovernanceName": GovernanceNameAstNode,
     "TimeoutClause": TimeoutClauseAstNode,
     "Duration": DurationAstNode,
     "TimeUnit": TimeUnitAstNode,
     "TimeoutMode": TimeoutModeAstNode,
     "ScenaStageBody": ScenaStageBodyAstNode,
     "ScenaStageItem": ScenaStageItemAstNode,
+    "ScenaBindingStmt": ScenaBindingStmtAstNode,
+    "ScenaBranchBlock": ScenaBranchBlockAstNode,
+    "ScenaBranchStmt": ScenaBranchStmtAstNode,
     "ScenaAsBlock": ScenaAsBlockAstNode,
     "ScenaAsBody": ScenaAsBodyAstNode,
     "ScenaWithBlock": ScenaWithBlockAstNode,
@@ -682,6 +753,7 @@ PRODUCTION_INDEX = {
     "PostureFieldDecl": PostureFieldDeclAstNode,
     "UsesBlock": UsesBlockAstNode,
     "UsesEntry": UsesEntryAstNode,
+    "UsesPolicyClause": UsesPolicyClauseAstNode,
     "GraphBlock": GraphBlockAstNode,
     "EdgeEndpoint": EdgeEndpointAstNode,
     "GraphEdge": GraphEdgeAstNode,

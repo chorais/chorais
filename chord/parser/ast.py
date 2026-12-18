@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 import ast as _pyast
+import math
 import re
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 from antlr4 import CommonTokenStream, InputStream, TerminalNode
 from antlr4.Token import Token
@@ -247,15 +248,152 @@ def _unquote_string(text: str) -> str:
 def _parse_number(text: str) -> Union[int, float]:
     try:
         if '.' in text or 'e' in text.lower():
-            return float(text)
-        return int(text)
+            value = float(text)
+        else:
+            return int(text)
     except Exception:
         return text
+    # WS6-D D2 (IMP-09 / LANG-AP40): numeric literals must be finite. This closes
+    # the "1e400" hazard where float() returned inf and silently leaked a
+    # non-finite value into the AST, IR and replay chain.
+    if not math.isfinite(value):
+        raise ChordParseError(
+            f"numeric literal {text!r} is not a finite number: "
+            "Chord rejects NaN, infinity and out-of-range numeric literals"
+        )
+    return value
 
 
 def _reference_node_from_string(ref: str) -> Dict[str, Any]:
     parts = [p.strip() for p in ref.split('.') if p.strip()]
     return {'type': 'reference', 'path': parts}
+
+
+def _scalar_value_type(value: Any) -> str:
+    """Classify a Python value into one of the five Chord scalar categories.
+
+    WS6-D D2 (LANG-AP33..AP36): bool must be tested before int because Python
+    treats True/False as 1/0; Chord's typed-value model does not.
+    """
+    if isinstance(value, bool):
+        return 'boolean'
+    if isinstance(value, int):
+        return 'integer'
+    if isinstance(value, float):
+        return 'number'
+    if value is None:
+        return 'null'
+    return 'string'
+
+
+def _reference_segments(ctx: 'ChordParser.ReferenceContext') -> List[Dict[str, str]]:
+    """Extract typed path segments from the regenerated reference rule.
+
+    Grammar shape: ``reference : mapKey referenceSuffix*`` where each suffix is
+    either ``DOT mapKey`` (field) or ``LBRACKET NUMBER_LITERAL RBRACKET``
+    (literal ordinal index, LANG-AP25..AP30). Index segments keep their raw
+    token text so downstream validation can reject leading-zero / fractional
+    indices fail-closed (WS6C_SEQUENCE_INDEX_RE).
+    """
+    root = ctx.mapKey()
+    if root is None:
+        # Defensive: legacy shape where reference was IDENTIFIER-based.
+        return [{'kind': 'field', 'text': t.getText()} for t in ctx.IDENTIFIER()]
+    segments: List[Dict[str, str]] = [{'kind': 'field', 'text': root.getText()}]
+    for suffix in (ctx.referenceSuffix() or []):
+        if suffix.mapKey() is not None:
+            segments.append({'kind': 'field', 'text': suffix.mapKey().getText()})
+        else:
+            index_text = suffix.NUMBER_LITERAL().getText()
+            # Parse-time malformed-index gate (LANG-AP32, L5-AC05): fractional,
+            # signed or empty index text fails here, before any AST/IR exists.
+            _validate_literal_index_text(index_text)
+            segments.append({'kind': 'index', 'text': index_text})
+    return segments
+
+
+def _flatten_expression(op: str, operands: List[Any]) -> Any:
+    """Flatten a left-assoc chain of the same operator into one expression node.
+
+    ``a or b or c`` parses as ``or(or(a, b), c)``; flattening the chain into a
+    single multi-operand node keeps evaluation order deterministic (left to
+    right) without losing associativity semantics.
+    """
+    if len(operands) == 1:
+        return operands[0]
+    flat: List[Any] = []
+    for operand in operands:
+        if isinstance(operand, dict) and operand.get('type') == 'expression' and operand.get('op') == op:
+            flat.extend(operand['operands'])
+        else:
+            flat.append(operand)
+    return {'type': 'expression', 'op': op, 'operands': flat}
+
+
+# WS6-D D2-L1 bounded-expression constants (COMMISSION-02 §9 "Bounded
+# evaluation complexity"; LANG-D06). Recorded per the design package's
+# "proposed constants recorded at implementation" note. Depth counts nested
+# expression nodes; operand count is total operand occurrences.
+MAX_EXPRESSION_DEPTH = 8
+MAX_EXPRESSION_OPERANDS = 32
+
+
+def _check_expression_complexity(node: Any) -> None:
+    """Fail-closed bound on authored expression complexity.
+
+    Deterministic pre-evaluation guard: exceeding either ceiling is an explicit
+    parse-time failure (``expression.complexity_exceeded`` class), never a
+    silent acceptance or a runtime abort.
+    """
+    if not isinstance(node, dict):
+        return
+    max_depth = 0
+    operand_count = 0
+    stack: List[Tuple[Any, int]] = [(node, 0)]
+    while stack:
+        current, depth = stack.pop()
+        if not isinstance(current, dict):
+            continue
+        if current.get('type') == 'expression':
+            depth += 1
+            max_depth = max(max_depth, depth)
+            operands = current.get('operands')
+            if isinstance(operands, list):
+                operand_count += len(operands)
+                for operand in operands:
+                    stack.append((operand, depth))
+        elif current.get('type') == 'reference':
+            pass
+    if max_depth > MAX_EXPRESSION_DEPTH:
+        raise ChordParseError(
+            f"expression complexity exceeded: nesting depth {max_depth} "
+            f"exceeds the maximum {MAX_EXPRESSION_DEPTH} "
+            "(expression.complexity_exceeded)"
+        )
+    if operand_count > MAX_EXPRESSION_OPERANDS:
+        raise ChordParseError(
+            f"expression complexity exceeded: operand count {operand_count} "
+            f"exceeds the maximum {MAX_EXPRESSION_OPERANDS} "
+            "(expression.complexity_exceeded)"
+        )
+
+
+def _validate_literal_index_text(text: str) -> None:
+    """Validate a literal bracket-index token (LANG-AP27/AP32, L5-AC05).
+
+    A literal ordinal index must be a non-negative integer literal. Fractional
+    (``[0.5]``), signed and empty forms are malformed and fail at parse time;
+    canonical-zero check (leading zeros, ``[01]``) remains a validator-level
+    code (``reference.index_leading_zero``) so the parse/validate split stays
+    aligned with the accepted D2 design (parse accepts NUMBER_LITERAL text;
+    validation rejects non-canonical integers).
+    """
+    if not re.fullmatch(r"[0-9]+", text or ""):
+        raise ChordParseError(
+            f"malformed literal index {text!r}: a bracket ordinal index must be "
+            "a non-negative integer (zero-based); fractional, signed and "
+            "non-integer indices are rejected explicitly"
+        )
 
 
 def _extract_interpolation_reference_nodes(content: str) -> List[Dict[str, Any]]:
@@ -391,13 +529,24 @@ class DependencyAST(ASTNode):
     name: str
     version: str
     alias: str
+    # WS6-D D2 (IMP-02/IMP-03): predicate-filtered uses and versioned
+    # selection-policy carriage. None for classic (unfiltered) entries so the
+    # to_dict shape of pre-existing fixtures is unchanged; when present the IR
+    # builder fail-closes until the D2-L2 runtime contract is accepted.
+    predicate: Any | None = None
+    select_policy: str | None = None
 
     def to_dict(self) -> Dict[str, Any]:
-        return {
+        result: Dict[str, Any] = {
             'type': self.dependency_type,
             'name': {'name': self.name, 'version': self.version},
             'as': self.alias,
         }
+        if self.predicate is not None:
+            result['predicate'] = _ast_to_data(self.predicate)
+        if self.select_policy is not None:
+            result['select_policy'] = self.select_policy
+        return result
 
 
 @dataclass(slots=True)
@@ -746,11 +895,69 @@ class AsBlockAST(ASTNode):
 
 
 @dataclass(slots=True)
+class BindingDeclAST(ASTNode):
+    """WS6-D D2 (IMP-04): immutable lexical binding ``let name = expression``.
+
+    The binding value is carried as a typed expression operand dict (literal /
+    reference / expression) so the IR builder can detect and fail-close on
+    bindings until the D2-L3 runtime contract is accepted.
+    """
+
+    name: str
+    value: Any
+    source_order: int = 0
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            'type': 'binding_decl',
+            'name': self.name,
+            'value': _ast_to_data(self.value),
+            'source_order': self.source_order,
+        }
+
+
+@dataclass(slots=True)
+class BranchBlockAST(ASTNode):
+    """WS6-D D2 (IMP-07): one branch body of an if/else conditional."""
+
+    statements: List[Union[InvocationAST, BindingDeclAST, 'ConditionalAST']] = field(default_factory=list)
+
+    def to_dict(self) -> List[Dict[str, Any]]:
+        return [_ast_to_data(statement) for statement in self.statements]
+
+
+@dataclass(slots=True)
+class ConditionalAST(ASTNode):
+    """WS6-D D2 (IMP-07): stage-level ``if expression { ... } else { ... }``.
+
+    Branch bodies admit only invocations, bindings and nested conditionals —
+    goto/when/on_error/with/as are excluded at grammar level (LANG-D07).
+    Carried fail-closed until the D2-L4 runtime contract is accepted.
+    """
+
+    condition: Any
+    then_branch: BranchBlockAST
+    else_branch: BranchBlockAST | None = None
+    source_order: int = 0
+
+    def to_dict(self) -> Dict[str, Any]:
+        result: Dict[str, Any] = {
+            'type': 'if_statement',
+            'condition': _ast_to_data(self.condition),
+            'then_branch': self.then_branch.to_dict(),
+            'source_order': self.source_order,
+        }
+        if self.else_branch is not None:
+            result['else_branch'] = self.else_branch.to_dict()
+        return result
+
+
+@dataclass(slots=True)
 class StageAST(ASTNode):
     name: str
     governance: StageGovernanceAST | None = None
     qualifier: Union[ParallelQualifierAST, WaitQualifierAST, AggregateQualifierAST, BarrierQualifierAST, DeterministicQualifierAST, None] = None
-    body: List[Union[InvocationAST, TransitionAST, WithBlockAST, AsBlockAST]] = field(default_factory=list)
+    body: List[Union[InvocationAST, TransitionAST, WithBlockAST, AsBlockAST, BindingDeclAST, ConditionalAST]] = field(default_factory=list)
     source_order: int = 0
     stage_type: str | None = None  # J.3 (4A/4B): explicit stage-level typing anchor `stage Name : tool`
 
@@ -759,6 +966,8 @@ class StageAST(ASTNode):
         transitions: List[Dict[str, Any]] = []
         with_blocks: List[Dict[str, Any]] = []
         as_blocks: List[Dict[str, Any]] = []
+        binding_decls: List[Dict[str, Any]] = []
+        if_statements: List[Dict[str, Any]] = []
         for item in self.body:
             if isinstance(item, InvocationAST):
                 invocations.append(item.to_dict())
@@ -768,6 +977,10 @@ class StageAST(ASTNode):
                 with_blocks.append(item.to_dict())
             elif isinstance(item, AsBlockAST):
                 as_blocks.append(item.to_dict())
+            elif isinstance(item, BindingDeclAST):
+                binding_decls.append(item.to_dict())
+            elif isinstance(item, ConditionalAST):
+                if_statements.append(item.to_dict())
 
         result = {
             'name': self.name,
@@ -776,6 +989,8 @@ class StageAST(ASTNode):
             'transitions': transitions,
             'with_blocks': with_blocks,
             'as_blocks': as_blocks,
+            'binding_decls': binding_decls,
+            'if_statements': if_statements,
             'governance': self.governance.to_dict() if self.governance is not None else None,
         }
         if self.stage_type is not None:
@@ -1267,6 +1482,8 @@ class ASTBuilder(ChordVisitor):
             name=name_ref['name'],
             version=name_ref['version'],
             alias=ctx.IDENTIFIER().getText(),
+            predicate=self.visitPredicateClause(ctx.predicateClause()) if ctx.predicateClause() is not None else None,
+            select_policy=self.visitPolicyClause(ctx.policyClause()) if ctx.policyClause() is not None else None,
         )
 
     def visitChorusSection(self, ctx: ChordParser.ChorusSectionContext):
@@ -1474,10 +1691,20 @@ class ASTBuilder(ChordVisitor):
         return None
 
     def visitScenaStageGovernance(self, ctx: ChordParser.ScenaStageGovernanceContext):
+        # WS6-D D2: the rule now reads `AT governanceName LPAREN governanceName
+        # RPAREN` so that the reserved POLICY token remains authorable in the
+        # pre-existing `@policy(strict)` form (strategy-keyword reconciliation,
+        # governingName lesson from the D1 map-key finding).
+        names = [self.visit(name_ctx) for name_ctx in ctx.governanceName()]
         return StageGovernanceAST(
-            policy=ctx.IDENTIFIER(0).getText(),
-            profile=ctx.IDENTIFIER(1).getText(),
+            policy=names[0],
+            profile=names[1],
         )
+
+    def visitGovernanceName(self, ctx: ChordParser.GovernanceNameContext):
+        if ctx.POLICY() is not None:
+            return 'policy'
+        return ctx.IDENTIFIER().getText()
 
     def visitScenaStageQualifier(self, ctx: ChordParser.ScenaStageQualifierContext):
         if ctx.scenaParallelQualifier() is not None:
@@ -1561,7 +1788,7 @@ class ASTBuilder(ChordVisitor):
         )
 
     def visitScenaStageBody(self, ctx: ChordParser.ScenaStageBodyContext):
-        items: List[Union[InvocationAST, TransitionAST]] = []
+        items: List[Union[InvocationAST, TransitionAST, WithBlockAST, AsBlockAST, BindingDeclAST, ConditionalAST]] = []
         for item_ctx in ctx.scenaStageItem():
             item = self.visit(item_ctx)
             if item is not None:
@@ -1569,6 +1796,8 @@ class ASTBuilder(ChordVisitor):
 
         invocation_order = 0
         transition_order = 0
+        binding_order = 0
+        conditional_order = 0
         for item in items:
             if isinstance(item, InvocationAST):
                 item.source_order = invocation_order
@@ -1576,6 +1805,12 @@ class ASTBuilder(ChordVisitor):
             elif isinstance(item, TransitionAST):
                 item.source_order = transition_order
                 transition_order += 1
+            elif isinstance(item, BindingDeclAST):
+                item.source_order = binding_order
+                binding_order += 1
+            elif isinstance(item, ConditionalAST):
+                item.source_order = conditional_order
+                conditional_order += 1
         return items
 
     def visitScenaStageItem(self, ctx: ChordParser.ScenaStageItemContext):
@@ -1587,6 +1822,46 @@ class ASTBuilder(ChordVisitor):
             return self.visit(ctx.scenaWithBlock())
         if ctx.scenaAsBlock() is not None:
             return self.visit(ctx.scenaAsBlock())
+        if ctx.scenaBindingStmt() is not None:
+            return self.visit(ctx.scenaBindingStmt())
+        if ctx.scenaConditionalStmt() is not None:
+            return self.visit(ctx.scenaConditionalStmt())
+        return None
+
+    def visitScenaBindingStmt(self, ctx: ChordParser.ScenaBindingStmtContext):
+        return BindingDeclAST(
+            name=ctx.IDENTIFIER().getText(),
+            value=self.visit(ctx.expression()),
+        )
+
+    def visitScenaConditionalStmt(self, ctx: ChordParser.ScenaConditionalStmtContext):
+        # IF expression scenaBranchBlock (ELSE scenaBranchBlock)? — the branch
+        # list carries exactly one or two blocks; presence of a second block is
+        # the else branch (no truthiness involved, pure structural count).
+        branches = ctx.scenaBranchBlock()
+        then_branch = self.visit(branches[0])
+        else_branch = self.visit(branches[1]) if len(branches) > 1 else None
+        return ConditionalAST(
+            condition=self.visit(ctx.expression()),
+            then_branch=then_branch,
+            else_branch=else_branch,
+        )
+
+    def visitScenaBranchBlock(self, ctx: ChordParser.ScenaBranchBlockContext):
+        statements: List[Union[InvocationAST, BindingDeclAST, ConditionalAST]] = []
+        for stmt_ctx in ctx.scenaBranchStmt():
+            statement = self.visit(stmt_ctx)
+            if statement is not None:
+                statements.append(statement)
+        return BranchBlockAST(statements=statements)
+
+    def visitScenaBranchStmt(self, ctx: ChordParser.ScenaBranchStmtContext):
+        if ctx.scenaInvocationStmt() is not None:
+            return self.visit(ctx.scenaInvocationStmt())
+        if ctx.scenaBindingStmt() is not None:
+            return self.visit(ctx.scenaBindingStmt())
+        if ctx.scenaConditionalStmt() is not None:
+            return self.visit(ctx.scenaConditionalStmt())
         return None
 
     def visitScenaAsBlock(self, ctx: ChordParser.ScenaAsBlockContext):
@@ -1777,11 +2052,29 @@ class ASTBuilder(ChordVisitor):
         return [self.visit(x) for x in ctx.usesEntry()]
 
     def visitUsesEntry(self, ctx: ChordParser.UsesEntryContext):
-        return {
+        entry: Dict[str, Any] = {
             'type': ctx.getChild(0).getText(),  # persona or cluster
             'name': self.visit(ctx.nameWithVersion()),
             'as': ctx.IDENTIFIER().getText()
         }
+        # WS6-D D2 (IMP-02/IMP-03): predicate-filtered uses and versioned
+        # selection-policy carriage. Surfaced additively so the IR builder can
+        # fail-close until the D2-L2 runtime contract is accepted.
+        if ctx.predicateClause() is not None:
+            entry['predicate'] = self.visit(ctx.predicateClause())
+        if ctx.policyClause() is not None:
+            entry['select_policy'] = self.visit(ctx.policyClause())
+        return entry
+
+    def visitPredicateClause(self, ctx: ChordParser.PredicateClauseContext):
+        # WHERE expression — carried as a typed expression operand dict; the
+        # actual filtering semantics belong to the D2-L2 milestone.
+        return self.visit(ctx.expression())
+
+    def visitPolicyClause(self, ctx: ChordParser.PolicyClauseContext):
+        # SELECT POLICY STRING_LITERAL — versioned policy reference, carried
+        # canonically unquoted; no inline ranking is authorised (LANG-AP03).
+        return _unquote_string(ctx.STRING_LITERAL().getText())
 
     def visitGraphBlock(self, ctx: ChordParser.GraphBlockContext):
         return [self.visit(x) for x in ctx.graphEdge()]
@@ -1997,9 +2290,92 @@ class ASTBuilder(ChordVisitor):
         return ctx.IDENTIFIER().getText()
 
     def visitReference(self, ctx: ChordParser.ReferenceContext) -> str:
-        if hasattr(ctx, 'mapKey') and ctx.mapKey():
-            return '.'.join(self.visit(x) for x in ctx.mapKey())
-        return '.'.join(x.getText() for x in ctx.IDENTIFIER())
+        # WS6-D D2 (LANG-AP25..AP31): the reference rule now admits literal
+        # bracket-index suffixes. Every consumer of visitReference expects a
+        # plain dotted string, so index segments normalise into the existing
+        # numeric-segment form (`a.b[0].result` -> `a.b.0.result`); bracket and
+        # numeric-segment authoring therefore resolve through the SAME existing
+        # WS-3 resolver — no second resolver, no new runtime semantics.
+        return '.'.join(segment['text'] for segment in _reference_segments(ctx))
+
+    # ---------- WS6-D D2 bounded scalar expression family ----------
+    # Operand contract (LANG-AP14/LANG-AP15, LANG-D06):
+    #   literal    -> {'type': 'literal', 'value_type': ..., 'value': ...}
+    #   reference  -> {'type': 'reference', 'path': [...], 'segment_kinds': [...]}
+    #   expression -> {'type': 'expression', 'op': ..., 'operands': [...]}
+    # No arithmetic operators, no assignment, no side effects, deterministic
+    # left-assoc flattening of same-operator chains.
+
+    def visitExpression(self, ctx: ChordParser.ExpressionContext):
+        result = self.visit(ctx.orExpr())
+        # Parse-time complexity bound (LANG-AP14, L1 fail-closed posture):
+        # depth/operand ceilings are enforced before any AST node becomes an
+        # IR carrier; exceeding them is an explicit ChordParseError, never
+        # silent acceptance.
+        _check_expression_complexity(result)
+        return result
+
+    def visitOrExpr(self, ctx: ChordParser.OrExprContext):
+        return _flatten_expression('or', [self.visit(x) for x in ctx.andExpr()])
+
+    def visitAndExpr(self, ctx: ChordParser.AndExprContext):
+        return _flatten_expression('and', [self.visit(x) for x in ctx.notExpr()])
+
+    def visitNotExpr(self, ctx: ChordParser.NotExprContext):
+        if ctx.NOT() is not None:
+            return {'type': 'expression', 'op': 'not', 'operands': [self.visit(ctx.notExpr())]}
+        return self.visit(ctx.comparison())
+
+    def visitComparison(self, ctx: ChordParser.ComparisonContext):
+        operands = [self.visit(x) for x in ctx.additive()]
+        if len(operands) == 1:
+            return operands[0]
+        op_token = (
+            ctx.EQ()
+            or ctx.NEQ()
+            or ctx.LT()
+            or ctx.LTE()
+            or ctx.GT()
+            or ctx.GTE()
+        )
+        return {'type': 'expression', 'op': op_token.getText(), 'operands': operands}
+
+    def visitAdditive(self, ctx: ChordParser.AdditiveContext):
+        # Structural pass-through rule; no arithmetic operators are authorised
+        # in the D2 bounded expression language (LANG-AP06, COMMISSION-02 §8.2).
+        return self.visit(ctx.primary())
+
+    def visitPrimary(self, ctx: ChordParser.PrimaryContext):
+        if ctx.BOOLEAN_LITERAL() is not None:
+            return {
+                'type': 'literal',
+                'value_type': 'boolean',
+                'value': ctx.BOOLEAN_LITERAL().getText() == 'true',
+            }
+        if ctx.NUMBER_LITERAL() is not None:
+            value = _parse_number(ctx.NUMBER_LITERAL().getText())
+            return {'type': 'literal', 'value_type': _scalar_value_type(value), 'value': value}
+        if ctx.WIDE_NUMBER() is not None:
+            value = _parse_number(ctx.WIDE_NUMBER().getText())
+            return {'type': 'literal', 'value_type': _scalar_value_type(value), 'value': value}
+        if ctx.STRING_LITERAL() is not None:
+            return {
+                'type': 'literal',
+                'value_type': 'string',
+                'value': _unquote_string(ctx.STRING_LITERAL().getText()),
+            }
+        if ctx.NULL_LITERAL() is not None:
+            return {'type': 'literal', 'value_type': 'null', 'value': None}
+        if ctx.reference() is not None:
+            segments = _reference_segments(ctx.reference())
+            return {
+                'type': 'reference',
+                'path': [segment['text'] for segment in segments],
+                'segment_kinds': [segment['kind'] for segment in segments],
+            }
+        if ctx.LPAREN() is not None:
+            return self.visit(ctx.expression())
+        return None
 
     def visitVersion(self, ctx: ChordParser.VersionContext) -> str:
         return ctx.getText()

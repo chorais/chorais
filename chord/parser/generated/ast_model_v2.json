@@ -1,5 +1,5 @@
 {
-  "production_count": 114,
+  "production_count": 126,
   "productions": [
     {
       "ast_node": "ChordFileAstNode",
@@ -798,12 +798,40 @@
           {
             "kind": "literal",
             "value": "\"override\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"strategy\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"where\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"select\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"policy\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"let\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"if\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"else\""
           }
         ]
       },
       "fields": [],
       "name": "KeyWord",
-      "rhs": "\"persona\" | \"cluster\" | \"assembly\" | \"chorus\" | \"scena\" | \"expansion\" | \"cognition\" | \"config\" | \"safety\" | \"composition\" | \"general\" | \"node\" | \"using\" | \"args\" | \"assemblies\" | \"routing\" | \"providers\" | \"models\" | \"execution\" | \"memory\" | \"phases\" | \"resources\" | \"ingress\" | \"allow\" | \"deny\" | \"registry\" | \"run\" | \"stage\" | \"tool\" | \"goto\" | \"when\" | \"on_error\" | \"output\" | \"outputs\" | \"return\" | \"inputs\" | \"uses\" | \"graph\" | \"nodes\" | \"overrides\" | \"as\" | \"description\" | \"profile\" | \"posture\" | \"use\" | \"identity\" | \"governance\" | \"behavioral\" | \"lifecycle\" | \"forensics\" | \"ethics\" | \"compatibility\" | \"requires\" | \"forbids\" | \"defaults\" | \"reasoning_modality\" | \"cognitive_priorities\" | \"weighting_preferences\" | \"temperament\" | \"signature_hierarchy\" | \"composability\" | \"weights\" | \"inheritance_rules\" | \"governance_boundaries\" | \"interaction_rights\" | \"epistemic_operations\" | \"consensus_behaviour\" | \"aggregation_modes\" | \"quantitative_capabilities\" | \"transformation_rules\" | \"authority_model\" | \"behaviour_modes\" | \"signals\" | \"hooks\" | \"metadata_requirements\" | \"metadata_propagation\" | \"metadata\" | \"io_schema\" | \"io_multiplicity\" | \"timeout\" | \"with\" | \"parallel\" | \"wait\" | \"aggregate\" | \"continue\" | \"partial\" | \"freeze\" | \"inheritance\" | \"visibility\" | \"imports\" | \"capabilities\" | \"override\""
+      "rhs": "\"persona\" | \"cluster\" | \"assembly\" | \"chorus\" | \"scena\" | \"expansion\" | \"cognition\" | \"config\" | \"safety\" | \"composition\" | \"general\" | \"node\" | \"using\" | \"args\" | \"assemblies\" | \"routing\" | \"providers\" | \"models\" | \"execution\" | \"memory\" | \"phases\" | \"resources\" | \"ingress\" | \"allow\" | \"deny\" | \"registry\" | \"run\" | \"stage\" | \"tool\" | \"goto\" | \"when\" | \"on_error\" | \"output\" | \"outputs\" | \"return\" | \"inputs\" | \"uses\" | \"graph\" | \"nodes\" | \"overrides\" | \"as\" | \"description\" | \"profile\" | \"posture\" | \"use\" | \"identity\" | \"governance\" | \"behavioral\" | \"lifecycle\" | \"forensics\" | \"ethics\" | \"compatibility\" | \"requires\" | \"forbids\" | \"defaults\" | \"reasoning_modality\" | \"cognitive_priorities\" | \"weighting_preferences\" | \"temperament\" | \"signature_hierarchy\" | \"composability\" | \"weights\" | \"inheritance_rules\" | \"governance_boundaries\" | \"interaction_rights\" | \"epistemic_operations\" | \"consensus_behaviour\" | \"aggregation_modes\" | \"quantitative_capabilities\" | \"transformation_rules\" | \"authority_model\" | \"behaviour_modes\" | \"signals\" | \"hooks\" | \"metadata_requirements\" | \"metadata_propagation\" | \"metadata\" | \"io_schema\" | \"io_multiplicity\" | \"timeout\" | \"with\" | \"parallel\" | \"wait\" | \"aggregate\" | \"continue\" | \"partial\" | \"freeze\" | \"inheritance\" | \"visibility\" | \"imports\" | \"capabilities\" | \"override\" | \"strategy\" | \"where\" | \"select\" | \"policy\" | \"let\" | \"if\" | \"else\""
     },
     {
       "ast_node": "ReferencePartAstNode",
@@ -848,17 +876,8 @@
           {
             "kind": "repeat",
             "value": {
-              "items": [
-                {
-                  "kind": "literal",
-                  "value": "\".\""
-                },
-                {
-                  "kind": "ref",
-                  "name": "ReferencePart"
-                }
-              ],
-              "kind": "sequence"
+              "kind": "ref",
+              "name": "ReferenceSuffix"
             }
           }
         ],
@@ -872,14 +891,416 @@
           "source": "ReferencePart"
         },
         {
-          "name": "reference_part",
+          "name": "reference_suffix",
           "repeated": true,
           "required": false,
-          "source": "ReferencePart"
+          "source": "ReferenceSuffix"
         }
       ],
       "name": "Reference",
-      "rhs": "ReferencePart { \".\" ReferencePart }"
+      "rhs": "ReferencePart { ReferenceSuffix }"
+    },
+    {
+      "ast_node": "ReferenceSuffixAstNode",
+      "expression": {
+        "kind": "choice",
+        "options": [
+          {
+            "items": [
+              {
+                "kind": "literal",
+                "value": "\".\""
+              },
+              {
+                "kind": "ref",
+                "name": "ReferencePart"
+              }
+            ],
+            "kind": "sequence"
+          },
+          {
+            "items": [
+              {
+                "kind": "literal",
+                "value": "\"[\""
+              },
+              {
+                "kind": "ref",
+                "name": "_"
+              },
+              {
+                "kind": "ref",
+                "name": "IndexLiteral"
+              },
+              {
+                "kind": "ref",
+                "name": "_"
+              },
+              {
+                "kind": "literal",
+                "value": "\"]\""
+              }
+            ],
+            "kind": "sequence"
+          }
+        ]
+      },
+      "fields": [
+        {
+          "name": "reference_part",
+          "repeated": false,
+          "required": false,
+          "source": "ReferencePart"
+        },
+        {
+          "name": "_",
+          "repeated": false,
+          "required": false,
+          "source": "_"
+        },
+        {
+          "name": "index_literal",
+          "repeated": false,
+          "required": false,
+          "source": "IndexLiteral"
+        }
+      ],
+      "name": "ReferenceSuffix",
+      "rhs": "\".\" ReferencePart | \"[\" _ IndexLiteral _ \"]\""
+    },
+    {
+      "ast_node": "IndexLiteralAstNode",
+      "expression": {
+        "items": [
+          {
+            "kind": "ref",
+            "name": "Digit"
+          },
+          {
+            "kind": "repeat",
+            "value": {
+              "kind": "ref",
+              "name": "Digit"
+            }
+          },
+          {
+            "kind": "optional",
+            "value": {
+              "items": [
+                {
+                  "kind": "literal",
+                  "value": "\".\""
+                },
+                {
+                  "kind": "ref",
+                  "name": "Digit"
+                },
+                {
+                  "kind": "repeat",
+                  "value": {
+                    "kind": "ref",
+                    "name": "Digit"
+                  }
+                }
+              ],
+              "kind": "sequence"
+            }
+          }
+        ],
+        "kind": "sequence"
+      },
+      "fields": [
+        {
+          "name": "digit",
+          "repeated": false,
+          "required": true,
+          "source": "Digit"
+        },
+        {
+          "name": "digit",
+          "repeated": true,
+          "required": false,
+          "source": "Digit"
+        },
+        {
+          "name": "digit",
+          "repeated": false,
+          "required": false,
+          "source": "Digit"
+        }
+      ],
+      "name": "IndexLiteral",
+      "rhs": "Digit { Digit } [ \".\" Digit { Digit } ]"
+    },
+    {
+      "ast_node": "ExpressionAstNode",
+      "expression": {
+        "kind": "ref",
+        "name": "OrExpr"
+      },
+      "fields": [
+        {
+          "name": "or_expr",
+          "repeated": false,
+          "required": true,
+          "source": "OrExpr"
+        }
+      ],
+      "name": "Expression",
+      "rhs": "OrExpr"
+    },
+    {
+      "ast_node": "OrExprAstNode",
+      "expression": {
+        "items": [
+          {
+            "kind": "ref",
+            "name": "AndExpr"
+          },
+          {
+            "kind": "repeat",
+            "value": {
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "_"
+                },
+                {
+                  "kind": "literal",
+                  "value": "\"or\""
+                },
+                {
+                  "kind": "ref",
+                  "name": "_"
+                },
+                {
+                  "kind": "ref",
+                  "name": "AndExpr"
+                }
+              ],
+              "kind": "sequence"
+            }
+          }
+        ],
+        "kind": "sequence"
+      },
+      "fields": [
+        {
+          "name": "and_expr",
+          "repeated": false,
+          "required": true,
+          "source": "AndExpr"
+        },
+        {
+          "name": "_",
+          "repeated": true,
+          "required": false,
+          "source": "_"
+        },
+        {
+          "name": "and_expr",
+          "repeated": true,
+          "required": false,
+          "source": "AndExpr"
+        }
+      ],
+      "name": "OrExpr",
+      "rhs": "AndExpr { _ \"or\" _ AndExpr }"
+    },
+    {
+      "ast_node": "AndExprAstNode",
+      "expression": {
+        "items": [
+          {
+            "kind": "ref",
+            "name": "NotExpr"
+          },
+          {
+            "kind": "repeat",
+            "value": {
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "_"
+                },
+                {
+                  "kind": "literal",
+                  "value": "\"and\""
+                },
+                {
+                  "kind": "ref",
+                  "name": "_"
+                },
+                {
+                  "kind": "ref",
+                  "name": "NotExpr"
+                }
+              ],
+              "kind": "sequence"
+            }
+          }
+        ],
+        "kind": "sequence"
+      },
+      "fields": [
+        {
+          "name": "not_expr",
+          "repeated": false,
+          "required": true,
+          "source": "NotExpr"
+        },
+        {
+          "name": "_",
+          "repeated": true,
+          "required": false,
+          "source": "_"
+        },
+        {
+          "name": "not_expr",
+          "repeated": true,
+          "required": false,
+          "source": "NotExpr"
+        }
+      ],
+      "name": "AndExpr",
+      "rhs": "NotExpr { _ \"and\" _ NotExpr }"
+    },
+    {
+      "ast_node": "NotExprAstNode",
+      "expression": {
+        "kind": "choice",
+        "options": [
+          {
+            "items": [
+              {
+                "kind": "literal",
+                "value": "\"not\""
+              },
+              {
+                "kind": "ref",
+                "name": "_"
+              },
+              {
+                "kind": "ref",
+                "name": "NotExpr"
+              }
+            ],
+            "kind": "sequence"
+          },
+          {
+            "kind": "ref",
+            "name": "ComparisonExpr"
+          }
+        ]
+      },
+      "fields": [
+        {
+          "name": "_",
+          "repeated": false,
+          "required": false,
+          "source": "_"
+        },
+        {
+          "name": "not_expr",
+          "repeated": false,
+          "required": false,
+          "source": "NotExpr"
+        },
+        {
+          "name": "comparison_expr",
+          "repeated": false,
+          "required": false,
+          "source": "ComparisonExpr"
+        }
+      ],
+      "name": "NotExpr",
+      "rhs": "\"not\" _ NotExpr | ComparisonExpr"
+    },
+    {
+      "ast_node": "ComparisonExprAstNode",
+      "expression": {
+        "items": [
+          {
+            "kind": "ref",
+            "name": "ExpressionPrimary"
+          },
+          {
+            "kind": "optional",
+            "value": {
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "_"
+                },
+                {
+                  "kind": "group",
+                  "value": {
+                    "kind": "choice",
+                    "options": [
+                      {
+                        "kind": "literal",
+                        "value": "\"==\""
+                      },
+                      {
+                        "kind": "literal",
+                        "value": "\"!=\""
+                      },
+                      {
+                        "kind": "literal",
+                        "value": "\"<\""
+                      },
+                      {
+                        "kind": "literal",
+                        "value": "\"<=\""
+                      },
+                      {
+                        "kind": "literal",
+                        "value": "\">\""
+                      },
+                      {
+                        "kind": "literal",
+                        "value": "\">=\""
+                      }
+                    ]
+                  }
+                },
+                {
+                  "kind": "ref",
+                  "name": "_"
+                },
+                {
+                  "kind": "ref",
+                  "name": "ExpressionPrimary"
+                }
+              ],
+              "kind": "sequence"
+            }
+          }
+        ],
+        "kind": "sequence"
+      },
+      "fields": [
+        {
+          "name": "expression_primary",
+          "repeated": false,
+          "required": true,
+          "source": "ExpressionPrimary"
+        },
+        {
+          "name": "_",
+          "repeated": false,
+          "required": false,
+          "source": "_"
+        },
+        {
+          "name": "expression_primary",
+          "repeated": false,
+          "required": false,
+          "source": "ExpressionPrimary"
+        }
+      ],
+      "name": "ComparisonExpr",
+      "rhs": "ExpressionPrimary [ _ ( \"==\" | \"!=\" | \"<\" | \"<=\" | \">\" | \">=\" ) _ ExpressionPrimary ]"
     },
     {
       "ast_node": "StringLiteralAstNode",
@@ -4036,6 +4457,32 @@
       "rhs": "\"tool\" | \"persona\" | \"cluster\" | \"memory\" | \"custom\""
     },
     {
+      "ast_node": "GovernanceNameAstNode",
+      "expression": {
+        "kind": "choice",
+        "options": [
+          {
+            "kind": "ref",
+            "name": "Identifier"
+          },
+          {
+            "kind": "literal",
+            "value": "\"policy\""
+          }
+        ]
+      },
+      "fields": [
+        {
+          "name": "identifier",
+          "repeated": false,
+          "required": false,
+          "source": "Identifier"
+        }
+      ],
+      "name": "GovernanceName",
+      "rhs": "Identifier | \"policy\""
+    },
+    {
       "ast_node": "TimeoutClauseAstNode",
       "expression": {
         "items": [
@@ -4249,6 +4696,14 @@
           {
             "kind": "ref",
             "name": "ScenaAsBlock"
+          },
+          {
+            "kind": "ref",
+            "name": "ScenaBindingStmt"
+          },
+          {
+            "kind": "ref",
+            "name": "ScenaConditionalStmt"
           }
         ]
       },
@@ -4276,10 +4731,180 @@
           "repeated": false,
           "required": false,
           "source": "ScenaAsBlock"
+        },
+        {
+          "name": "scena_binding_stmt",
+          "repeated": false,
+          "required": false,
+          "source": "ScenaBindingStmt"
+        },
+        {
+          "name": "scena_conditional_stmt",
+          "repeated": false,
+          "required": false,
+          "source": "ScenaConditionalStmt"
         }
       ],
       "name": "ScenaStageItem",
-      "rhs": "ScenaInvocationStmt | ScenaTransitionStmt | ScenaWithBlock | ScenaAsBlock"
+      "rhs": "ScenaInvocationStmt | ScenaTransitionStmt | ScenaWithBlock | ScenaAsBlock | ScenaBindingStmt | ScenaConditionalStmt"
+    },
+    {
+      "ast_node": "ScenaBindingStmtAstNode",
+      "expression": {
+        "items": [
+          {
+            "kind": "literal",
+            "value": "\"let\""
+          },
+          {
+            "kind": "ref",
+            "name": "_"
+          },
+          {
+            "kind": "ref",
+            "name": "Identifier"
+          },
+          {
+            "kind": "ref",
+            "name": "_"
+          },
+          {
+            "kind": "literal",
+            "value": "\"=\""
+          },
+          {
+            "kind": "ref",
+            "name": "_"
+          },
+          {
+            "kind": "ref",
+            "name": "Expression"
+          }
+        ],
+        "kind": "sequence"
+      },
+      "fields": [
+        {
+          "name": "_",
+          "repeated": false,
+          "required": true,
+          "source": "_"
+        },
+        {
+          "name": "identifier",
+          "repeated": false,
+          "required": true,
+          "source": "Identifier"
+        },
+        {
+          "name": "expression",
+          "repeated": false,
+          "required": true,
+          "source": "Expression"
+        }
+      ],
+      "name": "ScenaBindingStmt",
+      "rhs": "\"let\" _ Identifier _ \"=\" _ Expression"
+    },
+    {
+      "ast_node": "ScenaBranchBlockAstNode",
+      "expression": {
+        "items": [
+          {
+            "kind": "literal",
+            "value": "\"{\""
+          },
+          {
+            "kind": "ref",
+            "name": "_"
+          },
+          {
+            "kind": "repeat",
+            "value": {
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "ScenaBranchStmt"
+                },
+                {
+                  "kind": "ref",
+                  "name": "_"
+                }
+              ],
+              "kind": "sequence"
+            }
+          },
+          {
+            "kind": "literal",
+            "value": "\"}\""
+          }
+        ],
+        "kind": "sequence"
+      },
+      "fields": [
+        {
+          "name": "_",
+          "repeated": false,
+          "required": true,
+          "source": "_"
+        },
+        {
+          "name": "scena_branch_stmt",
+          "repeated": true,
+          "required": false,
+          "source": "ScenaBranchStmt"
+        },
+        {
+          "name": "_",
+          "repeated": true,
+          "required": false,
+          "source": "_"
+        }
+      ],
+      "name": "ScenaBranchBlock",
+      "rhs": "\"{\" _ { ScenaBranchStmt _ } \"}\""
+    },
+    {
+      "ast_node": "ScenaBranchStmtAstNode",
+      "expression": {
+        "kind": "choice",
+        "options": [
+          {
+            "kind": "ref",
+            "name": "ScenaInvocationStmt"
+          },
+          {
+            "kind": "ref",
+            "name": "ScenaBindingStmt"
+          },
+          {
+            "kind": "ref",
+            "name": "ScenaConditionalStmt"
+          }
+        ]
+      },
+      "fields": [
+        {
+          "name": "scena_invocation_stmt",
+          "repeated": false,
+          "required": false,
+          "source": "ScenaInvocationStmt"
+        },
+        {
+          "name": "scena_binding_stmt",
+          "repeated": false,
+          "required": false,
+          "source": "ScenaBindingStmt"
+        },
+        {
+          "name": "scena_conditional_stmt",
+          "repeated": false,
+          "required": false,
+          "source": "ScenaConditionalStmt"
+        }
+      ],
+      "name": "ScenaBranchStmt",
+      "rhs": "ScenaInvocationStmt | ScenaBindingStmt | ScenaConditionalStmt"
     },
     {
       "ast_node": "ScenaAsBlockAstNode",
@@ -6005,6 +6630,38 @@
             "name": "NameWithVersion"
           },
           {
+            "kind": "optional",
+            "value": {
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "_"
+                },
+                {
+                  "kind": "ref",
+                  "name": "UsesPredicateClause"
+                }
+              ],
+              "kind": "sequence"
+            }
+          },
+          {
+            "kind": "optional",
+            "value": {
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "_"
+                },
+                {
+                  "kind": "ref",
+                  "name": "UsesPolicyClause"
+                }
+              ],
+              "kind": "sequence"
+            }
+          },
+          {
             "kind": "ref",
             "name": "_"
           },
@@ -6037,6 +6694,24 @@
           "source": "NameWithVersion"
         },
         {
+          "name": "_",
+          "repeated": false,
+          "required": false,
+          "source": "_"
+        },
+        {
+          "name": "uses_predicate_clause",
+          "repeated": false,
+          "required": false,
+          "source": "UsesPredicateClause"
+        },
+        {
+          "name": "uses_policy_clause",
+          "repeated": false,
+          "required": false,
+          "source": "UsesPolicyClause"
+        },
+        {
           "name": "identifier",
           "repeated": false,
           "required": true,
@@ -6044,7 +6719,51 @@
         }
       ],
       "name": "UsesEntry",
-      "rhs": "(\"persona\" | \"cluster\") _ NameWithVersion _ \"as\" _ Identifier"
+      "rhs": "(\"persona\" | \"cluster\") _ NameWithVersion [ _ UsesPredicateClause ] [ _ UsesPolicyClause ] _ \"as\" _ Identifier"
+    },
+    {
+      "ast_node": "UsesPolicyClauseAstNode",
+      "expression": {
+        "items": [
+          {
+            "kind": "literal",
+            "value": "\"select\""
+          },
+          {
+            "kind": "ref",
+            "name": "_"
+          },
+          {
+            "kind": "literal",
+            "value": "\"policy\""
+          },
+          {
+            "kind": "ref",
+            "name": "_"
+          },
+          {
+            "kind": "ref",
+            "name": "StringLiteral"
+          }
+        ],
+        "kind": "sequence"
+      },
+      "fields": [
+        {
+          "name": "_",
+          "repeated": false,
+          "required": true,
+          "source": "_"
+        },
+        {
+          "name": "string_literal",
+          "repeated": false,
+          "required": true,
+          "source": "StringLiteral"
+        }
+      ],
+      "name": "UsesPolicyClause",
+      "rhs": "\"select\" _ \"policy\" _ StringLiteral"
     },
     {
       "ast_node": "GraphBlockAstNode",
@@ -7006,5 +7725,5 @@
   ],
   "schema_version": "ast-model-v2/1.0",
   "source": "spec/chord.ebnf",
-  "spec_sha256": "233d42202826f890f1d3cb1c536991bf16728613fc91bc642df202c0d43e42a3"
+  "spec_sha256": "1e1e3e3e50b302b3445697f3f3a52abdcc5e6eb8ebe60ca63d6e398921f635aa"
 }

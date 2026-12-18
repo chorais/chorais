@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from types import SimpleNamespace
 
 from chorais.admission_security_gate import run_loader_admission_security_gate_authoritative
 from chorais.execution.admission import RegistryExtensionLoader
@@ -14,6 +15,9 @@ class _FakeEntryPoint:
     name: str
     value: str
     version: str = "1.0.0"
+    # A-1 three-source version carrier (ADR-0151): the loader cross-validates
+    # the name-encoded version against the supplying distribution metadata.
+    dist: SimpleNamespace = field(default_factory=lambda: SimpleNamespace(version="1.0.0"))
     governanceId: str | None = None
     signature_status: str = "verified"
     signature_authority: str = "chorus-runtime"
@@ -48,7 +52,7 @@ def test_x96_loader_enforcement_emits_x9e004() -> None:
 def test_x96_discovery_enforcement_emits_x9e003() -> None:
     loader = RegistryExtensionLoader(group_prefix="chorus")
     ep = _FakeEntryPoint(
-        name="dark_provider",
+        name="dark_provider@1.0.0",
         value="pkg.providers:Adapter",
         governanceId="gov-dark",
         provenance_chain=["plugin"],

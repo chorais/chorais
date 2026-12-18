@@ -598,6 +598,20 @@ _add(
     diagnostic_token=_TOKEN_HEREDOC,
     ws1_change="2a (heredoc-with-interpolations remains loud)",
 )
+_add(
+    _VL + "ExpressionIR",
+    "Typed expression carrier (WS6-D D2-L1 grammar): carried through AST/IR "
+    "but never constructed on the executable path in D2-L1 — no builder "
+    "construction site exists and executable validation fails closed before "
+    "expression evaluation (D2-L3 delivers the evaluator).",
+    "DEFERRED-AUTHORISED",
+    "NOT-CLASSIFIED (structural finding; introduced post WS-1 by WS6-D D2-L1)",
+    evidence=(
+        "AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-LANGUAGE-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02 §6.3 (fail-closed staged implementation)",
+        "chord/ir/types.py:137 (ExpressionIR definition; no chord/ir/builder.py construction site)",
+    ),
+    destination="WS6-D D2-L3 (typed expressions and immutable let)",
+)
 
 # ---------------------------------------------------------------------------
 # invocation.kind.* — InvocationIR.kind vocabulary (chord/ir/types.py)

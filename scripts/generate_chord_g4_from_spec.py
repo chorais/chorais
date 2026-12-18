@@ -488,8 +488,17 @@ scenaTypeAnchor
     | CUSTOM
     ;
 
+// WS6-D D2 keyword-compatibility note: `policy` is a pre-existing stage
+// governance vocabulary word (e.g. `stage S @policy(strict)`), so the POLICY
+// token must remain acceptable in governance-name/value positions now that it
+// is a reserved keyword (same lesson class as the D1 strategy map-key finding).
 scenaStageGovernance
-    : AT IDENTIFIER LPAREN IDENTIFIER RPAREN
+    : AT governanceName LPAREN governanceName RPAREN
+    ;
+
+governanceName
+    : IDENTIFIER
+    | POLICY
     ;
 
 scenaStageQualifier
@@ -550,6 +559,32 @@ scenaStageItem
     | scenaTransitionStmt
     | scenaWithBlock
     | scenaAsBlock
+    | scenaBindingStmt
+    | scenaConditionalStmt
+    ;
+
+// ---------- WS6-D D2: statement-level constructs ----------
+// scenaBindingStmt (let) and scenaConditionalStmt (if/else) are stage-level
+// statement rows. They are admitted only at stage level and inside branch
+// bodies — never inside with/as (parallel fork) bodies — so parallel-block
+// conditionals are grammatically impossible (determinism, LANG-D07).
+
+scenaBindingStmt
+    : LET IDENTIFIER ASSIGN expression
+    ;
+
+scenaConditionalStmt
+    : IF expression scenaBranchBlock (ELSE scenaBranchBlock)?
+    ;
+
+scenaBranchBlock
+    : LBRACE (scenaBranchStmt)* RBRACE
+    ;
+
+scenaBranchStmt
+    : scenaInvocationStmt
+    | scenaBindingStmt
+    | scenaConditionalStmt
     ;
 
 scenaAsBlock
@@ -856,8 +891,22 @@ usesBlock
     : LBRACE (usesEntry)* RBRACE
     ;
 
+// WS6-D D2 (LANG-D03): predicate-filtered uses and versioned selection-policy
+// references. The alias (AS IDENTIFIER) remains mandatory — existing accepted
+// authoring compatibility is preserved; predicate and policy clauses are
+// additive and optional. select policy admits only a versioned string literal;
+// inline ranking is grammatically impossible by construction.
+
 usesEntry
-    : (PERSONA | CLUSTER) nameWithVersion AS IDENTIFIER
+    : (PERSONA | CLUSTER) nameWithVersion predicateClause? policyClause? AS IDENTIFIER
+    ;
+
+predicateClause
+    : WHERE expression
+    ;
+
+policyClause
+    : SELECT POLICY STRING_LITERAL
     ;
 
 assemblyGraphField
@@ -984,6 +1033,46 @@ mapValue
     : LBRACE (mapEntry (COMMA? mapEntry)*)? RBRACE
     ;
 
+// ---------- WS6-D D2: typed expressions (LANG-D06) ----------
+// Bounded scalar expression grammar. Precedence or > and > not > comparison
+// > primary. No arithmetic operators (additive is structural); no assignment;
+// no function calls. GT is reused for '>' (existing header token).
+
+expression
+    : orExpr
+    ;
+
+orExpr
+    : andExpr (OR andExpr)*
+    ;
+
+andExpr
+    : notExpr (AND notExpr)*
+    ;
+
+notExpr
+    : NOT notExpr
+    | comparison
+    ;
+
+comparison
+    : additive ((EQ | NEQ | LT | LTE | GT | GTE) additive)?
+    ;
+
+additive
+    : primary
+    ;
+
+primary
+    : BOOLEAN_LITERAL
+    | NUMBER_LITERAL
+    | WIDE_NUMBER
+    | STRING_LITERAL
+    | NULL_LITERAL
+    | reference
+    | LPAREN expression RPAREN
+    ;
+
 mapKey
     : IDENTIFIER
     | PERSONA
@@ -1078,6 +1167,18 @@ mapKey
     | IMPORTS
     | CAPABILITIES
     | OVERRIDE
+    // WS6-D D2 keyword parity step (LANG-D14 item 4, D1 lesson): every new
+    // keyword token also joins mapKey so keyword-surface authoring does not
+    // regress (the D1 strategy failure). Documented exclusion: AND/OR/NOT are
+    // expression operators, not reference-capable words — they deliberately do
+    // NOT join mapKey (and correspondingly stay out of the EBNF KeyWord list).
+    | STRATEGY
+    | WHERE
+    | SELECT
+    | POLICY
+    | LET
+    | IF
+    | ELSE
     ;
 
 mapEntry
@@ -1104,8 +1205,20 @@ name
     : IDENTIFIER
     ;
 
+// WS6-D D2 addendum-01 (LANG-D18): bracket suffixes normalise to dotted
+// integer segments (a.b[0].result -> a.b.0.result) at AST construction, so
+// bracket indexing rides the single existing WS-3 resolver unchanged.
+// Only unsigned NUMBER_LITERAL is admitted inside brackets; negative and
+// computed indices are grammatically impossible. Leading-zero and fractional
+// literals ([01], [1.0]) parse but fail at AST/IR validation.
+
 reference
-    : mapKey (DOT mapKey)*
+    : mapKey referenceSuffix*
+    ;
+
+referenceSuffix
+    : DOT mapKey
+    | LBRACKET NUMBER_LITERAL RBRACKET
     ;
 
 version
@@ -1218,6 +1331,22 @@ METADATA                : 'metadata' ;
 IO_SCHEMA               : 'io_schema' ;
 IO_MULTIPLICITY         : 'io_multiplicity' ;
 
+// WS6-D D2 new keyword tokens (LANG-D02 token-delta table). Placed before
+// IDENTIFIER so keywords win longest-match/priority. FOR/DEFINE/EACH/ON/ERROR
+// are deliberately absent (fail-closed posture, COMMISSION-02 6.2).
+WHERE               : 'where' ;
+SELECT              : 'select' ;
+POLICY              : 'policy' ;
+LET                 : 'let' ;
+IF                  : 'if' ;
+ELSE                : 'else' ;
+// Boolean operator word-tokens must precede IDENTIFIER (equal-length lexing
+// resolves by rule order); they deliberately do not join mapKey (LANG-D02
+// documented exclusion).
+AND                 : 'and' ;
+OR                  : 'or' ;
+NOT                 : 'not' ;
+
 BOOLEAN_LITERAL     : 'true' | 'false' ;
 NULL_LITERAL        : 'null' ;
 // Row 1 (Spec Wins): identifiers cannot lead with '_' (M.0: no fixture relies
@@ -1226,6 +1355,18 @@ NULL_LITERAL        : 'null' ;
 IDENTIFIER          : [a-zA-Z] [a-zA-Z0-9_-]* ;
 
 GT                  : '>' ;
+// WS6-D D2 typed-expression operator tokens (LANG-D06). GTE/LTE precede
+// GT/LT-style single-char matches; ANTLR longest-match resolves '>=' '>='
+// correctly in any order, but explicit ordering documents intent.
+// ASSIGN ('=') is the let-binding separator (spec/chord.ebnf ScenaBindingStmt
+// already authored "="); ANTLR longest-match keeps '==' on EQ regardless of
+// declaration order, but ASSIGN precedes EQ to document the intent.
+ASSIGN              : '=' ;
+EQ                  : '==' ;
+NEQ                 : '!=' ;
+LTE                 : '<=' ;
+GTE                 : '>=' ;
+LT                  : '<' ;
 COLON               : ':' ;
 COMMA               : ',' ;
 DOT                 : '.' ;

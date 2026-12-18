@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 import json
 import re
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -68,6 +69,9 @@ class _FakeEntryPoint:
     name: str
     value: str
     version: str = "1.0.0"
+    # A-1 three-source version carrier (ADR-0151): the loader cross-validates
+    # the name-encoded version against the supplying distribution metadata.
+    dist: Any = field(default_factory=lambda: SimpleNamespace(version="1.0.0"))
     governanceId: str | None = None
     signature_status: str = "verified"
     signature_authority: str = "chorus-runtime"
@@ -409,7 +413,7 @@ def test_x97_loader_admission_envelope_stability() -> None:
 
         admission_loader = RegistryExtensionLoader(group_prefix="chorus")
         entry_point = _FakeEntryPoint(
-            name="x97-dark-provider",
+            name="x97-dark-provider@1.0.0",
             value="pkg.providers:Adapter",
             governanceId="gov-dark",
             provenance_chain=["plugin"],

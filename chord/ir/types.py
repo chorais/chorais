@@ -120,6 +120,54 @@ class ReferenceIR(ValueIR):
     path: list[str]
 
 
+# WS6-D D2-L1 (COMMISSION-02 §5, LANG-D06/LANG-D11): additive expression and
+# lexical-scope IR foundations. Both are DECLARATIVE ONLY at this milestone —
+# the IR builder fail-closes on every construct that would construct them
+# (binding_decls / if_statements / uses predicate / uses select_policy) until
+# the corresponding runtime milestones (D2-L2..L4) are accepted. No runtime
+# semantics exist for these types in D2-L1.
+
+# Closed operator vocabulary (LANG-D06): comparison + Boolean operators only.
+# General arithmetic is excluded from the authorised D2 subset (COMMISSION-02
+# §6.2); no operator outside this set may appear in an ExpressionIR.
+EXPRESSION_OPS = frozenset({"and", "or", "not", "==", "!=", "<", "<=", ">", ">="})
+
+
+@dataclass(slots=True)
+class ExpressionIR(ValueIR):
+    """Typed bounded expression (LANG-D06). Operands are ValueIR instances;
+    evaluation reuses the single WS-3 resolver (no second resolver).
+    """
+
+    op: str
+    operands: list[ValueIR]
+
+
+# Closed lexical-scope kinds (LANG-D04/LANG-D11 scope model). Handler and
+# iteration scopes are reserved names: their constructs (`on error`,
+# `for each`) remain outside D2 implementation authority.
+LEXICAL_SCOPE_KINDS = frozenset(
+    {"programme", "scena", "stage", "branch", "iteration", "handler"}
+)
+
+
+@dataclass(slots=True)
+class LexicalScopeIR:
+    """One lexical scope in the immutable binding chain (LANG-D11).
+
+    ``bindings`` is immutable-once-constructed: nested scopes shadow by
+    chaining ``parent_scope_id`` (read-only shadowing), never by mutating a
+    parent entry. Lexical variables remain strictly disjoint from PPRST
+    Registry symbols; resolution flows through the single WS-3 resolver
+    (``stage_locals`` channel) — no second binding resolver.
+    """
+
+    scope_id: str
+    scope_kind: str  # one of LEXICAL_SCOPE_KINDS
+    parent_scope_id: str | None
+    bindings: dict[str, ValueIR]
+
+
 def value_ir_to_primitive(value: ValueIR) -> object:
     """Reduce a ``ValueIR`` tree to plain Python primitives.
 

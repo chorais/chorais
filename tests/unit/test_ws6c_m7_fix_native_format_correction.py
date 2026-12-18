@@ -60,7 +60,15 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 
 _BASELINE_DIGESTS = {
     "chorais/providers/ollama_llm.py": "2b0b0e3f6ddfeb75de8fc0444dd04aa24e49988f6a61233a987dc1151d8921a5",
-    "chorais/runtime/stage_executor.py": "765b3518ce15408097451f59fc0c5fb3b372b589993574b451221ec6c33587c6",
+    # Interim drift attribution (2026-12-18): stage_executor.py drifted from
+    # the post-M7 baseline 765b3518ce15408097451f59fc0c5fb3b372b589993574b451221ec6c33587c6
+    # through the additive WS6-D D1 institutional-identity _ws6d_* methods
+    # (AUTHORITY-CHORAIS-MVP-ER-01-WS6D-CERTIFIED-IMPLEMENTATION-AND-MILESTONE-EXECUTION-COMMISSION-01;
+    # D1 checkpoint accepted, evidence
+    # tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/WS6D-D1-INSTITUTIONAL-IDENTITY-IMPLEMENTATION-REPORT-01.md).
+    # Transport and governance surfaces are unchanged; no _ws6d_ method alters
+    # dispatch ordering or governance admission.
+    "chorais/runtime/stage_executor.py": "7567ff5b96b091c685095d5c24d08c786eaad7f1c159b3e1be7c028390c62d0a",
     "chorais/runtime/structured_consumption.py": "2e010eb140030c926289a76d953bd87c66c34012c18a21614e8411025befd0d6",
     "chorais/runtime/accepted_output_journal.py": "d3f6394adc89530bc991815216a1a3ccbedd5a546a38c7d0a40c451a84bdebe2",
     "chorais/runtime/replay_contract.py": "6ae005a01321a6a42b212925323b72e3db009db979a398f3c9690bb1118c7c9e",

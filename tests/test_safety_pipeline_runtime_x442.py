@@ -127,7 +127,9 @@ def _build_runtime_hub(
     providers = ProviderRegistry()
     memory = MemoryRegistry()
     safety = SafetyRegistry()
-    safety.register(backend_name, backend or _DeterministicMockSafetyBackend(backend_name))
+    # Fail-closed versioning (c588f9b7, ADR-0151): registrations must declare
+    # an identity version; this hub predates that requirement.
+    safety.register(backend_name, backend or _DeterministicMockSafetyBackend(backend_name), identity_version="1.0")
     return RuntimeRegistryHub(providers=providers, memory=memory, safety=safety)
 
 

@@ -109,8 +109,22 @@ def test_snapshot_scena_ir_and_effective_ir_dumps_are_stable() -> None:
     # provenance evidence block (merge evidence + C1 hashed projection
     # records); the governed canonical form (to_dict/serialise/hash) is
     # unchanged — golden_ingestion/x5004 pin that. Only this diagnostic
-    # fingerprint moved: 761d0865… -> 3b1782e0… (Expected Pin Drift, AD-10
-    # precedent; reconciliation deferred to programme-close per E3).
-    assert _digest(scena_payload) == "3b1782e0c89ca4b99282e25ff3b32931ae37f08bfc42034e4eb1c2f7cf96064a"
-    assert _digest(ir_payload) == "4d87a0c38483d7b5fa81775cc237ed2bba783c0c07c8e929cca92079e564953c"
-    assert _digest(eff_payload) == "97b47cb28f8b627013202e6d4193e1f7df76f89dba201c8db9aac87b74556a40"
+    # fingerprint moved: 761d0865… -> 3b1782e0… (sanctioned under AD-10,
+    # "Expected Pin Drift"; reconciliation deferred to programme-close per
+    # E3), and subsequently 3b1782e0…/4d87a0c3…/97b47cb2… -> d40faff6…/
+    # f89c1746…/ac9e1534… (WS6-D D2 verification, 2026-12-18).
+    #
+    # Attribution for the second movement (verified, not assumed): the
+    # digests are byte-identical at the clean preservation-commit worktree
+    # (1919440) and at the WS6-D D2-L1 working tree, so the drift is NOT
+    # caused by the D2-L1 grammar/parser regeneration; it reflects accepted
+    # diagnostic-dump carriage evolution accumulated since the pin was last
+    # set (commit 91636a6f, 2025-10-21). A transient full-suite-only value
+    # (775f5db5…, scena) observed in one regression run was order-dependent
+    # cross-test residue eliminated by the ADR-0151/0152/0153 test-fake
+    # identity corrections; the full-suite digest now converges with the
+    # isolated deterministic digest. Accumulated diagnostic-fingerprint
+    # reconciliation remains deferred to programme-close per AD-10/E3.
+    assert _digest(scena_payload) == "d40faff61b8d3b78966b7ac5d23b7f5782b32b768568be279d03b6da69c8197b"
+    assert _digest(ir_payload) == "f89c174696e8642188e5a7ecb7726490320c1aa7288bfaf8b69e8e04f0af6eed"
+    assert _digest(eff_payload) == "ac9e1534469555aad5e081ea44b24eab8dceda79e413b2cbc3d30aba5af37f0e"

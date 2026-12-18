@@ -419,6 +419,11 @@ class ChordVisitor(ParseTreeVisitor):
         return self.visitChildren(ctx)
 
 
+    # Visit a parse tree produced by ChordParser#governanceName.
+    def visitGovernanceName(self, ctx:ChordParser.GovernanceNameContext):
+        return self.visitChildren(ctx)
+
+
     # Visit a parse tree produced by ChordParser#scenaStageQualifier.
     def visitScenaStageQualifier(self, ctx:ChordParser.ScenaStageQualifierContext):
         return self.visitChildren(ctx)
@@ -471,6 +476,26 @@ class ChordVisitor(ParseTreeVisitor):
 
     # Visit a parse tree produced by ChordParser#scenaStageItem.
     def visitScenaStageItem(self, ctx:ChordParser.ScenaStageItemContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#scenaBindingStmt.
+    def visitScenaBindingStmt(self, ctx:ChordParser.ScenaBindingStmtContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#scenaConditionalStmt.
+    def visitScenaConditionalStmt(self, ctx:ChordParser.ScenaConditionalStmtContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#scenaBranchBlock.
+    def visitScenaBranchBlock(self, ctx:ChordParser.ScenaBranchBlockContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#scenaBranchStmt.
+    def visitScenaBranchStmt(self, ctx:ChordParser.ScenaBranchStmtContext):
         return self.visitChildren(ctx)
 
 
@@ -799,6 +824,16 @@ class ChordVisitor(ParseTreeVisitor):
         return self.visitChildren(ctx)
 
 
+    # Visit a parse tree produced by ChordParser#predicateClause.
+    def visitPredicateClause(self, ctx:ChordParser.PredicateClauseContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#policyClause.
+    def visitPolicyClause(self, ctx:ChordParser.PolicyClauseContext):
+        return self.visitChildren(ctx)
+
+
     # Visit a parse tree produced by ChordParser#assemblyGraphField.
     def visitAssemblyGraphField(self, ctx:ChordParser.AssemblyGraphFieldContext):
         return self.visitChildren(ctx)
@@ -929,6 +964,41 @@ class ChordVisitor(ParseTreeVisitor):
         return self.visitChildren(ctx)
 
 
+    # Visit a parse tree produced by ChordParser#expression.
+    def visitExpression(self, ctx:ChordParser.ExpressionContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#orExpr.
+    def visitOrExpr(self, ctx:ChordParser.OrExprContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#andExpr.
+    def visitAndExpr(self, ctx:ChordParser.AndExprContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#notExpr.
+    def visitNotExpr(self, ctx:ChordParser.NotExprContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#comparison.
+    def visitComparison(self, ctx:ChordParser.ComparisonContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#additive.
+    def visitAdditive(self, ctx:ChordParser.AdditiveContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#primary.
+    def visitPrimary(self, ctx:ChordParser.PrimaryContext):
+        return self.visitChildren(ctx)
+
+
     # Visit a parse tree produced by ChordParser#mapKey.
     def visitMapKey(self, ctx:ChordParser.MapKeyContext):
         return self.visitChildren(ctx)
@@ -956,6 +1026,11 @@ class ChordVisitor(ParseTreeVisitor):
 
     # Visit a parse tree produced by ChordParser#reference.
     def visitReference(self, ctx:ChordParser.ReferenceContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#referenceSuffix.
+    def visitReferenceSuffix(self, ctx:ChordParser.ReferenceSuffixContext):
         return self.visitChildren(ctx)
 
 

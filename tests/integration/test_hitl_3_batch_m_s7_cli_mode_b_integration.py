@@ -120,9 +120,12 @@ class TestStandardCliWiring:
         assert payload["replay_metadata"]["delegation_counter"] == 1
 
     def test_default_persona_resolves_via_stdlib_fallback(self, capsys: Any) -> None:
-        # No --persona: the default reference (analyst@1.0.0) is not on the
+        # No --persona: the default reference (Analyst@1.0) is not on the
         # duck hub, so the single resolver path falls back to the stdlib
         # scope — the hub-first/stdlib-fallback chain proven through the CLI.
+        # (PC-2, ADR-0151: DEFAULT_PERSONA_REFERENCE carries the exact declared
+        # stdlib persona identity Analyst@1.0; the pre-ADR-0151 default
+        # analyst@1.0.0 no longer applies.)
         with patch(
             "chorais.cli.cognition_integration.build_runtime_hub",
             lambda: _DelegationHub(),
@@ -132,7 +135,7 @@ class TestStandardCliWiring:
         assert exit_code == 0
         envelope = json.loads(capsys.readouterr().out)
         assert envelope["envelope_type"] == "delegation.response"
-        assert envelope["payload"]["actor_reference"] == "analyst@1.0.0"
+        assert envelope["payload"]["actor_reference"] == "Analyst@1.0"
         assert envelope["payload"]["replay_metadata"]["delegation_counter"] == 1
 
     def test_cognition_is_registered_in_the_main_parser(self) -> None:

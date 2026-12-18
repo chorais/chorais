@@ -34,6 +34,8 @@
 
 **WS5-B parallel-persona update (2026-12-16).** The WS5-B parallel-persona phase (AUTHORITY-CHORAIS-MVP-ER-01-WS5B-OPENING-AND-IMPLEMENTATION-COMMISSION-01 and successors, through the P4 authored end-to-end commission) realised Chord-authored parallel persona participation: Level-I persona-row carriage, Level-S deferred persona-participant execution through the existing WS-4 coordinator and WS5-A persona pathway, flush-locus join-result recording through the existing WS3-B contract, and field-level participant-result references of the form `${joins.J.participants.<Name>.output}`. Runtime evidence: the `tests/fixtures/persona/ws5b_parallel_*.chord` fixture family and the WS5-B acceptance modules (`tests/unit/test_ws4_runtime_loop_parallel.py` WS5-B classes; `tests/unit/test_ws5b_p4_e2e.py`). WS5-B closure remains AUTHORITY-RESERVED (closure readiness assessment returned, not self-certified); cluster cognition and consensus remain EXCLUDED (WS-6 UNOPENED). The "Level-S parallel persona execution is NOT authorised (WS5-B remains unopened)" statements in the sibling WS5-A designators (DOC-EX-051–055, DOC-WT-011) are superseded upon WS5-B acceptance and are to be updated additively at that acceptance; **DOC-TUT-009 and DOC-WT-006 remain EVIDENCE-PENDING with additive realisation at WS-5 acceptance only**. No tutorial generation is authorised.
 
+**WS6-D D2 language-evolution update (2026-12-18).** The WS6-D D2 consolidated language-design package (AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-EXPANDED-LANGUAGE-SCOPE-AND-ARCHITECTURAL-DESIGN-COMMISSION-01 + Addenda 01/02; LANG-AP01..AP44 PASS) and COMMISSION-02 (AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-LANGUAGE-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02) added DOC-TUT-012 as an EVIDENCE-PENDING designator covering the ratified D2 language subset: `strategy` map-key correction, predicate-filtered `uses`, versioned selection-policy references, immutable `let` lexical bindings, typed scalar expressions and comparisons, `if` / `else` conditional execution and literal bracket ordinal indexing. The D2-L1 checkpoint has NOT been accepted; runtime contracts for L2–L5 remain pending and the D2-L4 F-C01..F-C32 fixture package is not yet executed. Sibling designators: DOC-EX-056–062 (`docs/examples-matrix.md`), DOC-WT-012/013 (`docs/walkthrough-matrix.md`). WS-LE deferred constructs (`define`, `for each`, `on error`, computed indexing, general arithmetic) are scheduled post-WS-7 and must not be presented as authorable. No tutorial generation is authorised.
+
 ---
 
 ## Designator index
@@ -51,6 +53,7 @@
 | DOC-TUT-009 | Multi-persona analysis (FUTURE PLACEHOLDER — WS-5) | NOT REALISED | EVIDENCE-PENDING |
 | DOC-TUT-010 | Knowledge-enriched orchestration (FUTURE PLACEHOLDER — WS-6/Lattice) | NOT REALISED | EVIDENCE-PENDING |
 | DOC-TUT-011 | Memory, persistence and composition output developer journey | R4 | READY-FOR-GENERATION |
+| DOC-TUT-012 | Chord language evolution journey (FUTURE PLACEHOLDER — WS6-D D2 language subset) | NOT REALISED (parse-level partial) | EVIDENCE-PENDING |
 
 ---
 
@@ -365,6 +368,36 @@
 
 ---
 
+### DOC-TUT-012 — Chord language evolution journey (FUTURE PLACEHOLDER — WS6-D D2 language subset)
+- **ID:** DOC-TUT-012
+- **Title:** Chord language evolution journey (FUTURE PLACEHOLDER — WS6-D D2 language subset)
+- **Type:** Tutorial
+- **Scenario:** A progressive learning journey through the ratified WS6-D D2 Chord language subset: authoring explicit `strategy` map keys, declaring personas with predicate-filtered `uses` and versioned selection policies, binding immutable `let` values, writing typed scalar comparisons, branching with `if` / `else` on collective outcomes, and addressing sequences with literal bracket indexing — all acting on collective decision outcomes rather than merely exposing them.
+- **Audience:** Developers who have completed the memory/persistence journey and want to author expressive control flow over cluster and collective-cognition results.
+- **Learning objective:** Master the ratified D2 language constructs end to end: reserved map-key correction, predicate-filtered Registry candidate selection, immutable lexical scoping, typed scalar evaluation (Integer / Number / String / Boolean / nil) with Boolean-only conditional admissibility, deterministic `if` / `else` branch execution with branch isolation, and zero-based literal bracket indexing compatible with existing WS-3 numeric-segment references.
+- **Capabilities:** D2 ratified subset per COMMISSION-02 §4 (IMP-01 `strategy` map-key parsing; IMP-02 predicate-filtered `uses`; IMP-03 versioned selection-policy carriage; IMP-04 immutable `let`; IMP-05 typed scalar expressions; IMP-06 integer/float numeric comparison semantics with finite-number validation; IMP-07 `if` / `else`; IMP-08 literal bracket indexing; IMP-10 replay evidence). Explicitly excluded from D2 and not authorable in any tutorial content: `define`, `for each`, `on error`, computed indexing, general arithmetic, mutable variables, unbounded loops (WS-LE scheduled; permanent exclusions per COMMISSION-02 §13.4).
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS-6 / WS6-D D2.
+- **Realisation:** UNRECORDED (D2-L1 grammar/parser regeneration implemented but checkpoint NOT accepted; L2–L5 runtime contracts pending; F-C01..F-C32 fixture package not executed).
+- **Prior knowledge:** UNRECORDED (expected: DOC-TUT-006/011 or equivalent; WS6-D D1 collective-decision authoring via DOC-WT-013).
+- **Learning objectives:** UNRECORDED.
+- **Concept progression:** UNRECORDED (expected: strategy keys → predicate-filtered uses → let bindings → typed expressions → conditionals → ordinal indexing → branch isolation and replay).
+- **Required examples:** DOC-EX-056–062. Required walkthroughs: DOC-WT-012, DOC-WT-013.
+- **Fixture references:** UNRECORDED (D2-L4 F-C01..F-C32 fixture package specified at COMMISSION-02 §10 but not yet implemented/executed).
+- **Runtime evidence:** UNRECORDED (D2-L1..L5 acceptance gates L1-AC01..AC10 through L5-AC01..AC10 pending; COMM02-AC01..AC24 pending).
+- **Exercises:** UNRECORDED.
+- **Verification questions:** UNRECORDED.
+- **Common mistakes:** UNRECORDED (expected: assuming `nil`/`0`/`""` acquire implicit false semantics — Boolean-only conditional admissibility is mandatory; treating parser acceptance as executable authorisation before each milestone's fail-closed boundary is lifted; conflating lexical `let` bindings with PPRST Registry symbols; reinterpreting numeric mapping keys as sequence indices).
+- **Completion criteria:** UNRECORDED.
+- **Suggested next tutorial:** UNRECORDED.
+- **Expected outcome:** UNRECORDED (contingent on D2-L2..L5 acceptance and the D2-L4 fixture matrix).
+- **Negative cases:** UNRECORDED (expected: non-Boolean condition scalars produce typed errors (F-C11..F-C18); invalid comparison types; non-finite numeric literals; out-of-range and wrong-container bracket indexing; unselected branches make zero provider calls).
+- **Generation status:** EVIDENCE-PENDING.
+- **Destination:** `docs/examples/tutorials/chord-tutorial-language-evolution-journey.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-EXPANDED-LANGUAGE-SCOPE-AND-ARCHITECTURAL-DESIGN-COMMISSION-01 + ORDINAL-INDEX ADDENDUM-01 + NUMERIC-LITERALS ADDENDUM-02; AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-LANGUAGE-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02; WS6D-WSLE-SCHEDULING-NOTE-01.
+
+---
+
 ## Cross-references (addendum §11, DM-AC-10)
 
 | Tutorial | Depends on / relates to |
@@ -379,7 +412,8 @@
 | DOC-TUT-005 | requires DOC-TUT-002/003 (or equivalent), DOC-WT-007, DOC-EX-035–040; next: DOC-TUT-007 |
 | DOC-TUT-006 | requires DOC-TUT-002 (or equivalent), DOC-WT-005, DOC-WT-009, DOC-EX-041–045; next: DOC-TUT-011 |
 | DOC-TUT-011 | requires DOC-TUT-006 (or equivalent), DOC-WT-008, DOC-WT-009, DOC-WT-010, DOC-EX-041–049 |
-| Placeholder coverage (DM-D6) | WS3-C → DOC-TUT-005 · WS3-D → DOC-WT-005 + DOC-WT-008 + DOC-WT-009 + DOC-WT-010 + DOC-TUT-006 + DOC-TUT-011 (realised R4 at WS3-D; DOC-WT-010 added at the WS3-D Completion Hardening gate; placeholders promoted additively) · WS-5 → DOC-WT-006 + DOC-TUT-009 · WS-6/Lattice → DOC-TUT-010 · MCP → DOC-EX-034 (`docs/examples-matrix.md`) |
+| DOC-TUT-012 | EVIDENCE-PENDING placeholder (WS6-D D2 language subset); requires (once realised) DOC-EX-056–062, DOC-WT-012, DOC-WT-013 and prior completion of DOC-TUT-006/011-class content; blocked on D2-L2..L5 acceptance and F-C01..F-C32 execution |
+| Placeholder coverage (DM-D6) | WS3-C → DOC-TUT-005 · WS3-D → DOC-WT-005 + DOC-WT-008 + DOC-WT-009 + DOC-WT-010 + DOC-TUT-006 + DOC-TUT-011 (realised R4 at WS3-D; DOC-WT-010 added at the WS3-D Completion Hardening gate; placeholders promoted additively) · WS-5 → DOC-WT-006 + DOC-TUT-009 · WS-6/Lattice → DOC-TUT-010 · WS6-D D2 language subset → DOC-EX-056–062 + DOC-WT-012 + DOC-WT-013 + DOC-TUT-012 · MCP → DOC-EX-034 (`docs/examples-matrix.md`) |
 
 ---
 
@@ -388,12 +422,12 @@
 | Generation status | Count |
 |---|---|
 | READY-FOR-GENERATION | 9 |
-| EVIDENCE-PENDING | 2 |
+| EVIDENCE-PENDING | 3 |
 | DESIGNATED | 0 |
 | GENERATED | 0 |
 | VALIDATED | 0 |
 | PUBLISHED | 0 |
-| **Total designators** | **11** |
+| **Total designators** | **12** |
 
 Corpus status at record date: `chord-sanity-all` 138/138 (2026-12-15, WS3-D gate; 124 + 14 WS3-D fd fixtures); full unit suite 10,499 passed / 12 skipped / 0 failed (WS3-D gate).
 

@@ -1,0 +1,85 @@
+// @expect_ir_error
+// Fail-closed by design in D2-L1: let/if/uses-predicate parse but lowering
+// defers their runtime contracts to D2-L2..L4 (COMMISSION-02 §6.3).
+// WS6-D D2-L1 smoke source — exercises every newly authorised grammar
+// construct (COMMISSION-02 §6): strategy map-key, predicate-filtered uses,
+// versioned selection-policy reference, let bindings, typed comparison
+// expressions, if/else and literal bracket indexing.
+// Diagnostic evidence only; not a regression fixture oracle.
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > D2SmokeSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+persona > cognition ReviewerA@1.0.0 {
+  description: "D2-L1 smoke persona A."
+  reasoning_modality: "analytical"
+}
+
+persona > cognition ReviewerB@1.0.0 {
+  description: "D2-L1 smoke persona B."
+  reasoning_modality: "evaluative"
+}
+
+cluster > cognition SmokeCluster@1.0.0 {
+  description: "D2-L1 smoke cluster."
+  reasoning_modality: "adjudicative"
+}
+
+cluster > config SmokeCluster@1.0.0 {
+  consensus_behaviour {
+    collective_decision {
+      mode: "equal_voice"
+      equal_voice {
+        procedure: "majority_agreement"
+        decision_field: "verdict"
+      }
+      conflict_resolution {
+        strategy: "fail_explicit"
+      }
+    }
+  }
+}
+
+scena > D2Smoke@1.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  uses {
+    persona ReviewerA@1.0.0 where verdict == "yes" select policy "highest_compatible" as Alpha
+    persona ReviewerB@1.0.0 as Beta
+  }
+  stage Deliberate : cluster {
+    cluster SmokeCluster
+    persona Alpha(question: "assess") as Chair
+    persona Beta(question: "assess")
+    goto End
+  }
+  stage Gate {
+    let threshold = 0.75
+    let first = stages.Deliberate.results[0]
+    if threshold >= 0.75 {
+      tool greet(value: "high",          provider_id: "probe@0.1.0")
+    } else {
+      tool greet(value: "low", provider_id: "probe@0.1.0")
+    }
+    goto End
+  }
+  stage End {}
+  entry_stage: Deliberate
+  run {
+    chorus: D2SmokeSuite@1.0
+  }
+}

@@ -28,6 +28,8 @@
 
 **WS5-B parallel-persona update (2026-12-16).** The WS5-B parallel-persona phase (AUTHORITY-CHORAIS-MVP-ER-01-WS5B-OPENING-AND-IMPLEMENTATION-COMMISSION-01 and successors, through the P4 authored end-to-end commission) realised Chord-authored parallel persona participation — Level-I persona-row carriage, Level-S deferred persona-participant execution through the existing WS-4 coordinator and WS5-A persona pathway, flush-locus join-result recording through the existing WS3-B contract, and field-level participant-result references of the form `${joins.J.participants.<Name>.output}`. Runtime evidence: the `tests/fixtures/persona/ws5b_parallel_*.chord` fixture family and the WS5-B acceptance modules (`tests/unit/test_ws4_runtime_loop_parallel.py` WS5-B classes; `tests/unit/test_ws5b_p4_e2e.py`). WS5-B closure remains AUTHORITY-RESERVED. The "Level-S parallel persona execution is NOT authorised (WS5-B unopened)" learning-objective statement in DOC-WT-011 is superseded upon WS5-B acceptance and is to be updated additively at that acceptance. **DOC-WT-006 remains the EVIDENCE-PENDING multi-persona placeholder, unchanged by this note, with additive realisation at WS-5 acceptance only.** No new walkthrough designator is created by this note; no walkthrough generation is authorised.
 
+**WS6-D language-evolution and collective-decision update (2026-12-18).** The WS6-D phase (AUTHORITY-CHORAIS-MVP-ER-01-WS6D-CERTIFIED-IMPLEMENTATION-AND-MILESTONE-EXECUTION-COMMISSION-01 through the expanded language-scope design commission and its ordinal-index and numeric-literals addenda, with implementation authorised by AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-LANGUAGE-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02) added DOC-WT-012 (acting on collective outcomes with `let`, typed expressions and `if`/`else`) and DOC-WT-013 (authoring governed collective decisions under the three-mode institutional contract). Realisation status is **parse-level only**: the D2-L1 milestone has NOT yet passed its Authority checkpoint; the runtime contracts for the new constructs are delivered by later D2 milestones (L2 predicate filtering, L3 expressions/`let`, L4 conditionals, L5 indexing) under COMMISSION-02 §6.3 fail-closed staged implementation, and collective-decision behavioural dispatch is deferred to D4b behind the `runtime.stage.collective_decision_not_active` interim gate. Both walkthrough designators are therefore EVIDENCE-PENDING with additive realisation at their respective D2/D4b milestone acceptances; the D2-L4 F-C01..F-C32 fixture package (COMMISSION-02 §10) will supply the runtime evidence for DOC-WT-012. Deferred constructs (`define`, `for each`, `on error`, computed indexing, general arithmetic) are scheduled to WS-LE (WS6D-WSLE-SCHEDULING-NOTE-01) and must not be presented as authorable. No walkthrough generation is authorised.
+
 ---
 
 ## Designator index
@@ -45,6 +47,8 @@
 | DOC-WT-009 | Building a memory persistence workflow | R4 | READY-FOR-GENERATION |
 | DOC-WT-010 | Integrated memory-output journey across executions | R4 | READY-FOR-GENERATION |
 | DOC-WT-011 | Single-persona execution journey | R4 | READY-FOR-GENERATION |
+| DOC-WT-012 | Acting on collective outcomes: `let`, expressions and `if`/`else` | Grammar-realised (D2-L1); runtime D2-L3/L4 pending | EVIDENCE-PENDING |
+| DOC-WT-013 | Authoring governed collective decisions (three-mode institutional contract) | Validated (D1); dispatch D4b pending | EVIDENCE-PENDING |
 
 ---
 
@@ -360,6 +364,62 @@
 - **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
 - **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS5A-P5-STRUCTURAL-FINDINGS-AND-CORRECTIVE-DIRECTION-01 (§5.2 SF-3(b), §6 SF-4, §8 COR-01..COR-18, §10 documentation acceptance); parent instruments AUTHORITY-CHORAIS-MVP-ER-01-WS5-A-PERSONA-EXECUTION-REALISATION-01 and AUTHORITY-CHORAIS-MVP-ER-01-WS5A-CERTIFIED-SURFACE-AND-DREQ1-DISPOSITION-01.
 
+### DOC-WT-012 — Acting on collective outcomes: `let`, expressions and `if`/`else`
+- **ID:** DOC-WT-012
+- **Title:** Acting on collective outcomes: `let`, expressions and `if`/`else`
+- **Type:** Walkthrough
+- **Scenario:** Incrementally build a stage that binds a collective outcome (`let decision = stages.Deliberate.collective_outcome.decision`), compares it with typed expressions and branches on it with `if`/`else` — giving Chord the expressiveness to act on collective outcomes rather than merely expose them.
+- **Audience:** Developers who have completed the WS3-B join-consumption walkthroughs (DOC-WT-002/004) and now need conditional logic over results.
+- **Learning objective:** Compose immutable `let` bindings, typed scalar comparisons and deterministic `if`/`else` branches over WS-3 references; understand Boolean-only condition admissibility, branch isolation and zero-provider-call unselected branches.
+- **Capabilities:** Immutable `let` lexical bindings; typed scalar expression evaluation (integer/float/string/Boolean/nil); comparison and Boolean operators; numeric integer/float comparison semantics; finite-number validation; deterministic conditional execution; branch-local lexical scope.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS6-D D2 (LANG-04/06/07; the accepted D2 design package LANG-D04/D06/D07).
+- **Realisation:** Grammar-realised (D2-L1, pending Authority checkpoint acceptance). Runtime contracts for `let`/expressions are D2-L3 and for conditionals D2-L4 — NOT YET IMPLEMENTED; executable validation currently fails closed.
+- **Dependencies:** DOC-WT-004 (join-result consumption); installed CLI.
+- **Required examples:** DOC-EX-058, DOC-EX-059, DOC-EX-060, DOC-EX-061.
+- **Fixture references:** `tests/fixtures/ws6d/d2l1_smoke.chord`; inline authored sources in the D2-L1 grammar suite. WS6-D runtime fixture derivation required at D2-L4 (dependency identified per addendum §11).
+- **Runtime evidence:** `tests/unit/test_ws6d_d2l1_grammar.py` L1-AC01..AC10 (parse and fail-closed evidence); runtime evidence will be supplied by the mandatory D2-L4 fixture package F-C01..F-C32 (COMMISSION-02 §10) at the D2-L4 checkpoint — UNRECORDED until then.
+- **Ordered implementation stages:** (1) read the collective outcome into a `let` binding; (2) compare it with a typed expression (`${temperature} >= 0.75`); (3) index into a sequence (`outputs[0].statement`); (4) branch with `if`/`else` on a Boolean reference; (5) observe the negative admissibility contract (integer/float/string/nil conditions fail typed); (6) observe branch isolation and replay determinism.
+- **Intermediate verification points:** parse success at each stage; typed error at stage 5; journalled branch selection and zero-provider-call unselected branch at stage 6 (D2-L4).
+- **Initial state:** A composition that already consumes join results (from DOC-WT-004).
+- **Desired final state:** A conditionally executing composition that acts on collective outcomes with attributable branch provenance.
+- **Final execution evidence:** D2-L4/L5 acceptance runs plus final D2 full unit regression — UNRECORDED until the milestones are accepted.
+- **Troubleshooting scenarios:** Non-Boolean condition typed errors; unresolved reference failures; duplicate `let` definitions; out-of-range index access.
+- **Suggested extensions:** Predicate-filtered `uses` discovery (DOC-EX-057, D2-L2); governed collective decisions (DOC-WT-013); WS-LE scheduled constructs (`define`, `for each`, `on error`, computed indexing) remain out of scope until their separate WS-LE authority.
+- **Expected outcome:** Reader builds a conditionally executing composition over collective outcomes and can articulate why parse success does not imply execution authorisation.
+- **Negative cases:** Non-Boolean condition fails typed (no implicit truthiness, including `0`, `0.0`, `""`, nil); invalid comparison types fail with explicit expression-type errors; unselected branches make zero provider calls.
+- **Generation status:** EVIDENCE-PENDING (additive realisation at D2-L3/L4 acceptance).
+- **Destination:** `docs/examples/walkthroughs/chord-walkthrough-collective-outcome-conditionals.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-EXPANDED-LANGUAGE-SCOPE-AND-ARCHITECTURAL-DESIGN-COMMISSION-01 (§§7–10); AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-LANGUAGE-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02 (§§8–11, L3/L4 acceptance).
+
+### DOC-WT-013 — Authoring governed collective decisions (three-mode institutional contract)
+- **ID:** DOC-WT-013
+- **Title:** Authoring governed collective decisions (three-mode institutional contract)
+- **Type:** Walkthrough
+- **Scenario:** Incrementally author a cluster stage institutional contract: a `collective_decision` block with mode selection (`equal_voice` / `cce_only` / `both`), chairman and arbiter member-alias appointments, `decision_projection` (`typed_exact`) and bounded `conflict_resolution` (`strategy`, `max_rounds`); observe validation and the pre-dispatch gate.
+- **Audience:** Developers authoring cluster cognition stages with explicit institutional governance.
+- **Learning objective:** Understand the authored institutional-identity contract: closed vocabularies; mode-required/forbidden sub-blocks; the Arbiter identified by exactly one declared member alias (never a persona name, never implicit); missing/refused authority failing explicitly before any member dispatch; valid collective non-convergence as an ordinary value, not an exception.
+- **Capabilities:** `collective_decision` configuration carriage (programmatic and authored routes, never merged); Equal-Voice procedure vocabulary (no auxiliaries; `first_non_empty` excluded); `cce` and `decision_projection` carriage; `conflict_resolution` strategy/arbiter/max_rounds constraints; authority-alias resolution; legacy-path byte-identity when the block is absent.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS6-D D0/D1 (three-mode collective decision, decision-outcome schema and institutional contract; D1 authored institutional identity implementation).
+- **Realisation:** Validation-realised (D1 Authority checkpoint accepted). Behavioural mode dispatch is D4b — validated contracts currently fail closed behind `runtime.stage.collective_decision_not_active` with zero member dispatches; the authored `strategy` key is authorable only from D2-L1 (DOC-EX-056, itself pending the D2-L1 checkpoint).
+- **Dependencies:** DOC-WT-002 (parallel cluster execution); installed CLI.
+- **Required examples:** DOC-EX-062, DOC-EX-056, DOC-EX-057.
+- **Fixture references:** `tests/fixtures/ws6d/d2l1_smoke.chord`; inline authored sources in the D1 and D2-L1 suites. Runtime fixture derivation required at D4b (dependency identified per addendum §11).
+- **Runtime evidence:** `tests/unit/test_ws6d_d1_institutional_identity.py` (41 conformance tests: validation, alias resolution, zero-dispatch gates, legacy byte-identity); `tests/unit/test_ws6d_d2l1_grammar.py` (authored-route parse evidence). D4b dispatch evidence UNRECORDED.
+- **Ordered implementation stages:** (1) author a plain cluster stage (legacy path); (2) add a minimal `collective_decision` mode; (3) appoint chairman and arbiter by member alias; (4) add `conflict_resolution` with the authored `strategy` key; (5) add bounded `max_rounds`; (6) observe validation failures for each negative form; (7) observe the pre-dispatch gate metadata and zero dispatches (D4b will replace the gate with dispatch).
+- **Intermediate verification points:** parse success at each stage; typed validation failure per negative form at stage 6; gate metadata (`stage_id`, `decision_mode`, `chairman`, `arbiter`) at stage 7.
+- **Initial state:** A working parallel cluster composition (from DOC-WT-002).
+- **Desired final state:** A cluster stage carrying a fully validated three-mode institutional contract.
+- **Final execution evidence:** D1 checkpoint suite green; D4b dispatch acceptance runs — UNRECORDED until D4b.
+- **Troubleshooting scenarios:** Unknown top-level keys; missing/unsupported mode; required sub-block missing or forbidden sub-block present; zero/ambiguous authority aliases; canonical persona name substituted for an authored alias (rejected).
+- **Suggested extensions:** Conditional logic over the collective outcome (DOC-WT-012); predicate-filtered member discovery (DOC-EX-057); multi-round deliberation remains D4b+.
+- **Expected outcome:** Reader authors a governed collective-decision contract that validates fail-closed and can explain every negative form.
+- **Negative cases:** All D1 negative paths (unsupported mode/strategy, Equal-Voice auxiliary exclusion, authority-alias failures); legacy clusters byte-identical when the block is absent.
+- **Generation status:** EVIDENCE-PENDING (additive realisation at D4b dispatch acceptance).
+- **Destination:** `docs/examples/walkthroughs/chord-walkthrough-collective-decision-authoring.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS6D-CERTIFIED-IMPLEMENTATION-AND-MILESTONE-EXECUTION-COMMISSION-01 (Milestone D1); AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D0-THREE-MODE-COLLECTIVE-DECISION-AND-INSTITUTIONAL-CONTRACT-DESIGN-COMMISSION-01 + acceptance addendum; WS6-D D1 Authority checkpoint disposition.
+
 ---
 
 ## Cross-references (addendum §11, DM-AC-10)
@@ -375,6 +435,8 @@
 | DOC-WT-009 | requires DOC-WT-003, DOC-EX-041–049, DOC-WT-008 |
 | DOC-WT-010 | requires DOC-WT-005, DOC-WT-008, DOC-WT-009, DOC-EX-041–049; required by TUT-006 (see `docs/tutorials-matrix.md`)
 | DOC-WT-011 | consumes DOC-EX-051–055 (the WS5-A single-persona family); relates to DOC-WT-003 (stage-output consumption shape) and DOC-WT-006 (the EVIDENCE-PENDING multi-persona placeholder, explicitly unchanged); no tutorial consumes it yet (DOC-TUT-009 remains EVIDENCE-PENDING)
+| DOC-WT-012 | EVIDENCE-PENDING (WS6-D D2-L3/L4): requires DOC-WT-004, consumes DOC-EX-058–061; consumed by DOC-TUT-012 (see `docs/tutorials-matrix.md`); runtime evidence awaits the D2-L4 F-C01..F-C32 fixture package
+| DOC-WT-013 | EVIDENCE-PENDING (WS6-D D1 validation realised / D4b dispatch pending): requires DOC-WT-002, consumes DOC-EX-062, DOC-EX-056, DOC-EX-057; consumed by DOC-TUT-012 (see `docs/tutorials-matrix.md`)
 | DOC-WT-006 | EVIDENCE-PENDING placeholder (WS-5); no realised cross-references yet |
 | Tutorials consuming walkthroughs | TUT-001 (WT-001, WT-002), TUT-002 (WT-001), TUT-003 (WT-002, WT-004), TUT-004 (WT-004), TUT-006 (WT-005, WT-009), TUT-011 (WT-008, WT-009) — see `docs/tutorials-matrix.md` |
 
@@ -385,12 +447,12 @@
 | Generation status | Count |
 |---|---|
 | READY-FOR-GENERATION | 10 |
-| EVIDENCE-PENDING | 1 |
+| EVIDENCE-PENDING | 3 |
 | DESIGNATED | 0 |
 | GENERATED | 0 |
 | VALIDATED | 0 |
 | PUBLISHED | 0 |
-| **Total designators** | **11** |
+| **Total designators** | **13** |
 
 Attributable count reconciliation (2026-12-15, WS5-A SF-3(b) corrective documentation gate): the previous summary (7 READY-FOR-GENERATION / 9 total) was stale against the index — the DOC-WT-009 and DOC-WT-010 additions had not been reflected. With DOC-WT-011 added the reconciled counts are 10 READY-FOR-GENERATION / 1 EVIDENCE-PENDING (DOC-WT-006, unchanged) / 11 total. No designator identifier changed.
 

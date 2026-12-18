@@ -106,6 +106,9 @@ stages:
     implicit_when_true: false
     invocations: []
     logical_tick: 0
+    member_resolution_table:
+      schema_version: ws6c-member-registry:1.0
+      symbols: {}
     name: Done
     origin: fragment:0
     original_transitions_count: 0
@@ -134,7 +137,8 @@ stages:
     implicit_self_loop: false
     implicit_when_true: false
     invocations:
-    - arguments:
+    - alias: null
+      arguments:
         mode:
           provenance: authored
           value: greet
@@ -145,6 +149,9 @@ stages:
       source_order: 0
       target: hello-world
     logical_tick: 0
+    member_resolution_table:
+      schema_version: ws6c-member-registry:1.0
+      symbols: {}
     name: Greet
     origin: fragment:0
     original_transitions_count: 1

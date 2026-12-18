@@ -234,7 +234,9 @@ def test_map_without_provider_key_is_hydration_error():
         RuntimeHydrationLayer(timestamp="t0").hydrate(
             effective_ir, build_contract_hub()
         )
-    assert "requires a 'provider' key" in excinfo.value.message
+    # Row-12 R-C compatibility pathway broadened the message to name the
+    # chord-authored 'backend' key alternative; failure contract unchanged.
+    assert "map form requires a 'provider' (or chord-authored 'backend') key" in excinfo.value.message
 
 
 def test_map_with_empty_provider_name_is_hydration_error():
@@ -245,7 +247,9 @@ def test_map_with_empty_provider_name_is_hydration_error():
         RuntimeHydrationLayer(timestamp="t0").hydrate(
             effective_ir, build_contract_hub()
         )
-    assert "'provider' key must be a non-empty string" in excinfo.value.message
+    # Empty provider name is treated as absent by the Row-12 R-C map-form
+    # contract and fails closed through the same map-form hydration error.
+    assert "map form requires a 'provider' (or chord-authored 'backend') key" in excinfo.value.message
 
 
 def test_non_string_non_map_value_is_hydration_error():

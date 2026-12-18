@@ -109,6 +109,21 @@ def scenas_equal(scena1, scena2) -> tuple[bool, list[str]]:
     return len(issues) == 0, issues
 
 
+def _expect_ir_error_marker(chord_file: Path) -> bool:
+    """Honour the chord-sanity expected-failure marker convention.
+
+    ``// @expect_ir_error`` on the first line declares parse must succeed and
+    lowering must fail (chord/tools/chord_sanity.py convention). Round-trip
+    validation honours the same marker so negative-conformance fixtures are
+    skipped rather than reported as round-trip failures.
+    """
+    try:
+        first_line = chord_file.read_text(encoding="utf-8").splitlines()[0]
+    except (OSError, IndexError):
+        return False
+    return "@expect_ir_error" in first_line
+
+
 def roundtrip_check(chord_file: Path, temp_path: Path = Path("/tmp/roundtrip_test.chord")) -> tuple[bool, str, list[str]]:
     """
     Test one chord file through full round-trip cycle.
@@ -128,11 +143,27 @@ def roundtrip_check(chord_file: Path, temp_path: Path = Path("/tmp/roundtrip_tes
         if not ast1:
             return False, "Parse failed for original", ["AST is None or empty"]
         
+        expect_ir_error = _expect_ir_error_marker(chord_file)
+
         # Phase 2: Build IR from original AST
         builder = IRBuilder()
-        ir1 = builder.build_file_ir(ast1)
+        try:
+            ir1 = builder.build_file_ir(ast1)
+        except Exception as exc:
+            if expect_ir_error:
+                # Fail-closed lowering is the marker-declared behaviour.
+                return True, f"Expected IR failure (skipped): {type(exc).__name__}", []
+            raise
         if not ir1:
+            if expect_ir_error:
+                return True, "Expected IR failure (skipped)", []
             return False, "IR build failed for original", ["ChordFileIR is None"]
+        if expect_ir_error:
+            # Marker present but lowering succeeded — stale marker fails loudly
+            # (mirrors chord-sanity L3-04).
+            return False, "Expected IR failure but lowering succeeded", [
+                "@expect_ir_error marker is stale: IR build succeeded"
+            ]
         
         # Skip files with no scenas (round-trip only tests scenas)
         if not ir1.scenas:

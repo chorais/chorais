@@ -108,7 +108,8 @@ class _FakeSafetyAdapter(SafetyAdapter):
 def build_test_hub() -> RuntimeRegistryHub:
     providers = ProviderRegistry()
     for name in ("openai-gpt4", "google"):
-        providers.register_backend(name, _FakeProviderBackend())
+        # ADR-0151 fail-closed versioning: registrations declare identity_version.
+        providers.register_backend(name, _FakeProviderBackend(), identity_version="1.0")
 
     memory = MemoryRegistry()
     memory.register("default", _FakeMemoryBackend(), identity_version="1.0")

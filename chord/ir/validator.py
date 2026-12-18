@@ -720,6 +720,19 @@ class IRValidator:
                             path=f"{path}.path[{idx}]",
                         )
                     )
+                    continue
+                # WS6-D D2 (LANG-AP27/AP30, L5-AC05): bracket and numeric-segment
+                # indices share one canonical form. A multi-digit ordinal with a
+                # leading zero is non-canonical and fails explicitly at the
+                # validator (parse accepts NUMBER_LITERAL text by design).
+                if re.fullmatch(r"0[0-9]+", part):
+                    issues.append(
+                        IRValidationIssue(
+                            code="reference.index_leading_zero",
+                            message=f"Non-canonical ordinal index '{part}' in reference path",
+                            path=f"{path}.path[{idx}]",
+                        )
+                    )
             return
 
         if isinstance(value, InterpolatedStringIR):

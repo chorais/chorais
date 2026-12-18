@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from types import SimpleNamespace
 from typing import Any
@@ -28,6 +28,9 @@ class _FakeEntryPoint:
     name: str
     value: str
     version: str = "1.0.0"
+    # A-1 three-source version carrier (ADR-0151): the loader cross-validates
+    # the name-encoded version against the supplying distribution metadata.
+    dist: Any = field(default_factory=lambda: SimpleNamespace(version="1.0.0"))
     signature_status: str = "verified"
     signature_authority: str = "chorus-runtime"
     signature_revoked: bool = False
@@ -112,14 +115,14 @@ def test_x92_golden_pipeline_all_hooks(monkeypatch: pytest.MonkeyPatch, tmp_path
 
     loader = RegistryExtensionLoader(group_prefix="chorus")
     ep = _FakeEntryPoint(
-        name="golden_provider",
+        name="golden_provider@1.0.0",
         value="pkg.providers:Adapter",
         provenance_chain=["root"],
         governance_schema_version="chorais-governance:1.0.0",
         governanceId="gov-discovery",
     )
     loader._load_entry_point(ep, "providers", "_providers")
-    assert "golden_provider" in loader.providers
+    assert "golden_provider@1.0.0" in loader.providers
     assert not any(item.get("code", "").startswith("X9") for item in loader.boundary_diagnostics)
 
     loader_result = run_loader_admission_security_gate_authoritative(
@@ -208,7 +211,7 @@ def test_x92_admission_dark_rejects_before_entry_construction(
 
     loader = RegistryExtensionLoader(group_prefix="chorus")
     ep = _FakeEntryPoint(
-        name="dark_provider",
+        name="dark_provider@1.0.0",
         value="pkg.providers:Adapter",
         provenance_chain=["root"],
         governanceId="gov-dark",

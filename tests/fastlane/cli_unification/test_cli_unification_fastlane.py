@@ -97,8 +97,10 @@ def test_cli_smoke_run_and_test_commands_route_to_unified_pipeline(
         update_golden: bool = False,
         generate_golden: bool = False,
         suppress_golden_warning: bool = False,
+        # WS3-D D5 (addendum WS3-D-OUTPUT-01): the run handler forwards --output.
+        output_format: str | None = None,
     ) -> int:
-        _ = (encoding, no_color, update_golden, generate_golden, suppress_golden_warning)
+        _ = (encoding, no_color, update_golden, generate_golden, suppress_golden_warning, output_format)
         recorded.append((mode, path))
         return 0
 
