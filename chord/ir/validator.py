@@ -2,22 +2,27 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import re
+from typing import Any
 
 from chord.ir.builder import (
     WS3_BINDING_ROOT_NAMES,
+    _classify_conditional_references,
     _iter_reference_operands,
     _validate_binding_operand_dict,
+    _validate_condition_operand_dict,
 )
 from chord.ir.types import (
     AllowIR,
     ArtifactPatternIR,
     AssemblyIR,
+    BranchIR,
     AssemblyRefIR,
     BindingDeclIR,
     BooleanIR,
     ChordFileIR,
     ChorusIR,
     ClusterIR,
+    ConditionalIR,
     DependencyIR,
     DenyIR,
     EdgeIR,
@@ -34,6 +39,7 @@ from chord.ir.types import (
     InterpolationIR,
     IngressIR,
     IngressEntryIR,
+    InvocationIR,
     ListIR,
     MapIR,
     MemoryConfigIR,
@@ -2039,6 +2045,7 @@ class IRValidator:
 
         self._validate_stage_member_aliases(issues, scena_ir)
         self._validate_stage_binding_decls(issues, scena_ir)
+        self._validate_stage_if_statements(issues, scena_ir)
 
         if issues:
             error_cls = self._error_type_for_issues(issues)
@@ -2184,6 +2191,308 @@ class IRValidator:
                             )
                         )
                 declared.add(name)
+
+    def _validate_stage_if_statements(
+        self,
+        issues: list[IRValidationIssue],
+        scena_ir: ScenaIR,
+    ):
+        """WS6-D D2-L4 (COMMISSION-02 §§9-11): static conditional validation.
+
+        Validates the constructed StageIR.if_statements carriage with the
+        SAME semantics as the builder's fail-closed static contract — single
+        source of truth via the chord.ir.builder D2-L4 helpers. Re-validates
+        every condition operand dict (closed typed shapes including non-finite
+        numeric rejection, IMP-09), re-classifies condition references against
+        the bindings visible at each conditional's evaluation point, and walks
+        branch statements recursively: binding declarations under branch-scope
+        rules (unique per scope, no WS-3-root or ``__`` collisions, earlier
+        declarations only), invocation rows admitted as-is, nested conditionals
+        validated with branch-declared bindings added to the visible set.
+        The builder is the fail-closed path in the main pipeline; this
+        validator is the chord_sanity / minor-to-major surface.
+        """
+        if not isinstance(scena_ir.stages, dict):
+            return
+        for stage_key, stage in scena_ir.stages.items():
+            conditionals = list(getattr(stage, "if_statements", None) or [])
+            if not conditionals:
+                continue
+            stage_name = str(getattr(stage, "name", "") or stage_key)
+            stage_bindings = frozenset(
+                str(decl.name)
+                for decl in (getattr(stage, "binding_decls", None) or [])
+                if isinstance(decl, BindingDeclIR) and str(decl.name or "").strip()
+            )
+            for idx, conditional in enumerate(conditionals):
+                self._validate_conditional(
+                    issues,
+                    conditional,
+                    stage_name=stage_name,
+                    stage_key=stage_key,
+                    conditional_path=f"if[{idx}]",
+                    visible_bindings=stage_bindings,
+                )
+
+    def _validate_conditional(
+        self,
+        issues: list[IRValidationIssue],
+        conditional: Any,
+        *,
+        stage_name: str,
+        stage_key: Any,
+        conditional_path: str,
+        visible_bindings: frozenset[str],
+    ):
+        """Validate one conditional statement and both branch statement lists."""
+        base = f"scena.stages[{stage_key}].{conditional_path}"
+        if not isinstance(conditional, ConditionalIR):
+            issues.append(
+                IRValidationIssue(
+                    code="conditional.decl_invalid",
+                    message=(
+                        f"Stage '{stage_name}' conditional '{conditional_path}' must "
+                        f"be a ConditionalIR, got {type(conditional).__name__}"
+                    ),
+                    path=base,
+                )
+            )
+            return
+        condition = getattr(conditional, "condition", None)
+        try:
+            _validate_condition_operand_dict(
+                condition,
+                stage_name=stage_name,
+                conditional_path=conditional_path,
+            )
+        except ValueError as exc:
+            issues.append(
+                IRValidationIssue(
+                    code="conditional.condition_invalid",
+                    message=str(exc),
+                    path=f"{base}.condition",
+                )
+            )
+        try:
+            _classify_conditional_references(
+                condition,
+                stage_name=stage_name,
+                conditional_path=conditional_path,
+                what="condition",
+                visible_bindings=visible_bindings,
+            )
+        except ValueError as exc:
+            issues.append(
+                IRValidationIssue(
+                    code="conditional.reference_unresolved",
+                    message=str(exc),
+                    path=f"{base}.condition",
+                )
+            )
+        for branch_attr, branch_label in (("then_branch", "then"), ("else_branch", "else")):
+            branch = getattr(conditional, branch_attr, None)
+            if branch is None:
+                continue
+            if not isinstance(branch, BranchIR):
+                issues.append(
+                    IRValidationIssue(
+                        code="conditional.branch_invalid",
+                        message=(
+                            f"Stage '{stage_name}' conditional '{conditional_path}' "
+                            f"{branch_label} branch must be a BranchIR, got "
+                            f"{type(branch).__name__}"
+                        ),
+                        path=f"{base}.{branch_label}",
+                    )
+                )
+                continue
+            self._validate_branch_statements(
+                issues,
+                list(getattr(branch, "statements", None) or []),
+                stage_name=stage_name,
+                stage_key=stage_key,
+                conditional_path=f"{conditional_path}.{branch_label}",
+                visible_bindings=visible_bindings,
+            )
+
+    def _validate_branch_statements(
+        self,
+        issues: list[IRValidationIssue],
+        statements: list[Any],
+        *,
+        stage_name: str,
+        stage_key: Any,
+        conditional_path: str,
+        visible_bindings: frozenset[str],
+    ):
+        """Walk one branch's statement list under branch lexical-scope rules."""
+        # Branch-scope bindings declared so far (name -> statement index).
+        declared: dict[str, int] = {}
+        for idx, stmt in enumerate(statements):
+            if isinstance(stmt, BindingDeclIR):
+                self._validate_branch_binding_decl(
+                    issues,
+                    stmt,
+                    index=idx,
+                    stage_name=stage_name,
+                    stage_key=stage_key,
+                    conditional_path=conditional_path,
+                    visible_bindings=visible_bindings,
+                    declared=declared,
+                )
+                name = str(getattr(stmt, "name", "") or "").strip()
+                if name:
+                    declared[name] = idx
+            elif isinstance(stmt, ConditionalIR):
+                nested_index = sum(
+                    1 for prior in statements[:idx] if isinstance(prior, ConditionalIR)
+                )
+                self._validate_conditional(
+                    issues,
+                    stmt,
+                    stage_name=stage_name,
+                    stage_key=stage_key,
+                    conditional_path=f"{conditional_path}.if[{nested_index}]",
+                    visible_bindings=frozenset({*visible_bindings, *declared}),
+                )
+            elif isinstance(stmt, InvocationIR):
+                # Invocation rows are validated by the shared invocation
+                # machinery at build time; nothing additional here.
+                continue
+            else:
+                issues.append(
+                    IRValidationIssue(
+                        code="conditional.statement_invalid",
+                        message=(
+                            f"Stage '{stage_name}' conditional '{conditional_path}' "
+                            f"branch carries an unsupported statement of type "
+                            f"{type(stmt).__name__}; branch bodies admit only "
+                            "bindings, invocations and nested conditionals (LANG-D07)"
+                        ),
+                        path=f"scena.stages[{stage_key}].{conditional_path}.statements[{idx}]",
+                    )
+                )
+
+    def _validate_branch_binding_decl(
+        self,
+        issues: list[IRValidationIssue],
+        decl: BindingDeclIR,
+        *,
+        index: int,
+        stage_name: str,
+        stage_key: Any,
+        conditional_path: str,
+        visible_bindings: frozenset[str],
+        declared: dict[str, int],
+    ):
+        """Validate one branch-scope ``let`` binding (branch-scope rules)."""
+        base = f"scena.stages[{stage_key}].{conditional_path}.statements[{index}]"
+        name = str(getattr(decl, "name", "") or "").strip()
+        if not name:
+            issues.append(
+                IRValidationIssue(
+                    code="binding.name_empty",
+                    message=(
+                        f"Stage '{stage_name}' conditional '{conditional_path}' "
+                        "branch carries a lexical binding with an empty name"
+                    ),
+                    path=f"{base}.name",
+                )
+            )
+            return
+        if name.startswith("__"):
+            issues.append(
+                IRValidationIssue(
+                    code="binding.prefix_reserved",
+                    message=(
+                        f"Lexical binding '{name}' in stage '{stage_name}' "
+                        f"conditional '{conditional_path}' branch uses the "
+                        "reserved runtime '__' name prefix"
+                    ),
+                    path=f"{base}.name",
+                )
+            )
+        if name in WS3_BINDING_ROOT_NAMES:
+            issues.append(
+                IRValidationIssue(
+                    code="binding.root_collision",
+                    message=(
+                        f"Lexical binding '{name}' in stage '{stage_name}' "
+                        f"conditional '{conditional_path}' branch collides with "
+                        "a reserved WS-3 reference root (namespace separation, "
+                        "COMMISSION-02 §5.4)"
+                    ),
+                    path=f"{base}.name",
+                )
+            )
+        if name in declared:
+            issues.append(
+                IRValidationIssue(
+                    code="binding.duplicate",
+                    message=(
+                        f"Lexical binding '{name}' is declared more than once in "
+                        f"stage '{stage_name}' conditional '{conditional_path}' "
+                        f"branch (first declaration at statement index "
+                        f"{declared[name]}); bindings are immutable and unique "
+                        "per scope"
+                    ),
+                    path=f"{base}.name",
+                )
+            )
+        value = getattr(decl, "value", None)
+        try:
+            _validate_binding_operand_dict(
+                value,
+                binding_name=name,
+                stage_name=stage_name,
+            )
+        except ValueError as exc:
+            issues.append(
+                IRValidationIssue(
+                    code="binding.operand_invalid",
+                    message=str(exc),
+                    path=f"{base}.value",
+                )
+            )
+        # Reference classification mirrors the builder's branch rules: WS-3
+        # roots pass through; visible enclosing-scope bindings and earlier
+        # branch-scope declarations pass (index segments rejected on lexical
+        # references); everything else is a forward/undeclared reference.
+        for ref_path, ref_kinds in _iter_reference_operands(value):
+            root = str(ref_path[0])
+            if root in WS3_BINDING_ROOT_NAMES:
+                continue
+            if root in visible_bindings or root in declared:
+                if "index" in [str(kind) for kind in ref_kinds]:
+                    issues.append(
+                        IRValidationIssue(
+                            code="binding.lexical_index_segment",
+                            message=(
+                                f"Lexical reference "
+                                f"'{'.'.join(str(s) for s in ref_path)}' on binding "
+                                f"'{name}' in stage '{stage_name}' conditional "
+                                f"'{conditional_path}' branch carries an index "
+                                "segment; lexical values are typed scalars and only "
+                                "WS-3 root paths support index addressing"
+                            ),
+                            path=f"{base}.value",
+                        )
+                    )
+                continue
+            issues.append(
+                IRValidationIssue(
+                    code="binding.forward_reference",
+                    message=(
+                        f"Lexical binding '{name}' in stage '{stage_name}' "
+                        f"conditional '{conditional_path}' branch references "
+                        f"undeclared name '{root}': not a lexical binding visible "
+                        "at this declaration point and not a WS-3 reference root "
+                        "(forward references and cyclic lexical dependencies are "
+                        "rejected explicitly)"
+                    ),
+                    path=f"{base}.value",
+                )
+            )
 
     def _validate_stage_member_aliases(
         self,

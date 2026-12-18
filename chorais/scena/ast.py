@@ -9,9 +9,12 @@ from types import MappingProxyType
 from typing import Any, Mapping
 
 from chord.ir.types import (
+    BindingDeclIR,
     BooleanIR,
+    ConditionalIR,
     HeredocIR,
     InterpolatedStringIR,
+    InvocationIR,
     NullIR,
     NumberIR,
     ScenaEffectiveIR,
@@ -165,6 +168,99 @@ def _to_python_value(value: Any) -> Any:
     if isinstance(value, tuple):
         return tuple(_to_python_value(item) for item in value)
     return value
+
+
+def _branch_invocation_payload(invocation: InvocationIR) -> dict[str, Any]:
+    """WS6-D D2-L4 (COMMISSION-02 §10): materialise one branch invocation row
+    into the same tagged payload shape the direct-row carriage emits, with the
+    EBC-1B authored provider selection popped onto the payload (per-row
+    precedence preserved; the stage-level default binding is unaffected).
+    """
+    arguments_payload = {
+        key: _to_python_value(invocation.arguments[key])
+        for key in sorted(invocation.arguments)
+    }
+    payload: dict[str, Any] = {
+        "type": "invocation",
+        "kind": invocation.kind,
+        "target": invocation.target,
+        "arguments": arguments_payload,
+        "source_order": invocation.source_order,
+    }
+    if invocation.kind == "tool" and "provider_id" in arguments_payload:
+        payload["provider_id"] = arguments_payload.pop("provider_id")
+    return payload
+
+
+def _branch_statement_payload(statement: Any) -> dict[str, Any]:
+    """WS6-D D2-L4 (COMMISSION-02 §10): materialise one branch statement into
+    its tagged runtime-consumable payload (binding_decl / invocation /
+    nested if_statement), preserving in-source-order carriage.
+    """
+    if isinstance(statement, ConditionalIR):
+        return _conditional_statement_payload(statement)
+    if isinstance(statement, BindingDeclIR):
+        return {
+            "type": "binding_decl",
+            "name": statement.name,
+            "value": copy.deepcopy(statement.value),
+            "source_order": statement.source_order,
+        }
+    if isinstance(statement, InvocationIR):
+        return _branch_invocation_payload(statement)
+    raise ValueError(
+        "scena.materialisation.unsupported_branch_statement: branch "
+        f"statement {type(statement).__name__} has no D2-L4 materialisation "
+        "contract (EBC-1: no silent executable-construct disappearance)."
+    )
+
+
+def _conditional_statement_payload(conditional: ConditionalIR) -> dict[str, Any]:
+    """WS6-D D2-L4 (COMMISSION-02 §10): materialise one ConditionalIR into
+    the tagged ``if_statement`` payload the runtime conditional pre-pass
+    consumes. The typed condition operand dict is deep-copied unchanged;
+    ``else_branch`` is emitted only when authored (add-only discipline — an
+    absent else stays absent rather than materialising as an empty branch).
+    """
+    payload: dict[str, Any] = {
+        "type": "if_statement",
+        "condition": copy.deepcopy(conditional.condition),
+        "then_branch": [
+            _branch_statement_payload(statement)
+            for statement in conditional.then_branch.statements
+        ],
+        "source_order": conditional.source_order,
+    }
+    if conditional.else_branch is not None:
+        payload["else_branch"] = [
+            _branch_statement_payload(statement)
+            for statement in conditional.else_branch.statements
+        ]
+    return payload
+
+
+def _walk_conditional_tool_targets(conditional_payloads: list[dict[str, Any]]) -> list[str]:
+    """WS6-D D2-L4: collect branch tool-invocation targets in walk order
+    (then branch before else branch, depth-first through nested conditionals)
+    so the stage-level ``tool_ids`` admission carriage covers branch rows.
+    """
+    targets: list[str] = []
+
+    def _walk_statements(statements: list[dict[str, Any]]) -> None:
+        for statement in statements:
+            if statement.get("type") == "invocation":
+                if statement.get("kind") == "tool":
+                    target = statement.get("target")
+                    if target and target not in targets:
+                        targets.append(target)
+            elif statement.get("type") == "if_statement":
+                _walk_statements(statement.get("then_branch") or [])
+                _walk_statements(statement.get("else_branch") or [])
+
+    for payload in conditional_payloads:
+        _walk_statements(payload.get("then_branch") or [])
+        _walk_statements(payload.get("else_branch") or [])
+    return targets
 
 
 @dataclass(frozen=True)
@@ -628,16 +724,43 @@ class ScenaAST:
                             if extracted_provider is None:
                                 extracted_provider = authored_provider
 
+            # WS6-D D2-L4 (COMMISSION-02 §§9–11, IMP-07): conditional
+            # execution carriage into the runtime-consumed stage config.
+            # Emitted only when authored (add-only discipline): conditional-
+            # free stages keep their exact prior config shape. Branch rows
+            # execute AFTER the direct invocation rows (existing sequential
+            # ordering preserved), so the EBC-1B stage-level provider rule
+            # ("first authored selection in source order wins") keeps direct
+            # rows ahead of branch rows; a branch row contributes its authored
+            # provider selection to the stage-level default only when no
+            # direct or parallel row authored one.
+            conditional_payloads = [
+                _conditional_statement_payload(conditional)
+                for conditional in sorted(
+                    getattr(stage, "if_statements", None) or [],
+                    key=lambda conditional: conditional.source_order,
+                )
+            ]
+            if conditional_payloads:
+                stage_config["if_statements"] = conditional_payloads
+
             # For tool stages, add tool_ids from invocations (and Level-I
             # parallel rows: those rows are the stage's only invocations when
-            # a parallel block is authored)
+            # a parallel block is authored). WS6-D D2-L4: branch tool rows
+            # are appended in walk order so governance admission and the
+            # tool_ids gate cover branch executions too.
             if stage_kind == "tool":
                 parallel_tool_targets = [
                     inv["target"]
                     for inv in (parallel_invocation_payloads or ())
                     if isinstance(inv, dict) and inv.get("kind") == "tool"
                 ]
+                branch_tool_targets = _walk_conditional_tool_targets(conditional_payloads)
                 tool_ids = [inv["target"] for inv in invocations if inv.get("kind") == "tool"] or parallel_tool_targets
+                if tool_ids:
+                    tool_ids = tool_ids + [target for target in branch_tool_targets if target not in tool_ids]
+                elif branch_tool_targets:
+                    tool_ids = branch_tool_targets
                 if tool_ids:
                     stage_config["tool_ids"] = tool_ids
                     # Set defaults for tool stage configuration

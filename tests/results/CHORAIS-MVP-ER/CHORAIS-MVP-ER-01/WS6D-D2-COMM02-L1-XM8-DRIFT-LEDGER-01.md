@@ -135,3 +135,56 @@ Evidence: `tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/D2L3-full-run.txt` —
 - The XM8 manifest file has NOT been edited: pre-authorisation SHA-256 `88747390c108686517767b9acb4dd7ebb275208d5199b2fd05ed7e522e83d922` recomputed exact at ledger recording; membership 399; status locked.
 - All 12 lockdown subfailures are accounted for: 5 unchanged carried-forward entries + 2 updated (D2L3-1, D2L3-2 superseding D2L2 digests; D2L3-3 superseding D2L1-3) + 1 superseded standing entry (D2L3-4 superseding the D1-1 stage_executor digest) + 3 new members (D2L3-5, D2L3-6, D2L3-7). **Zero unexplained drift.**
 - No failure has been relabelled PASS; the 12 subfailures remain visible in all subsequent regression reporting until an authorised re-freeze.
+
+---
+
+# WS6-D D2-L4 Addendum — XM8 Interim Drift Ledger (D2-L4 Entry Batch)
+
+- **Ledger addendum ID**: WS6D-D2-COMM02-L4-XM8-DRIFT-LEDGER-01
+- **Phase/Milestone**: WS6-D / D2-L4 (Deterministic Conditional Execution)
+- **Instrument**: COMMISSION-02 §§9–11, §14, §15
+- **Classification**: XM8 LOCKED — manifest UNTOUCHED. Re-freeze remains Authority-reserved.
+
+## Full-run verification (D2-L4 final)
+
+Evidence: `tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/D2L4-full-run.txt` — **20,441 passed, 37 skipped, 13 failed**, every failure being a member subfailure (`SUBFAILED`) of `tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions`. Zero non-lockdown test failures. All 13 subfailures are attributed below.
+
+Intermediate remediation (failure-corpus approach, targeted re-runs only): the first D2-L4 full run recorded 16 failed (3 real + 13 subfailures). The 3 real failures were the accepted fingerprint-re-anchoring class, each remediated and re-run in isolation:
+
+- `tests/ecos_hello/test_ecos_hello_consumer.py::test_eh06_deterministic_replay` — pinned `tests/ecos_hello/expected/lowered_scena.yaml` regenerated; unified diff against the prior pin verified purely additive (one `if_statements: []` per stage, zero removals/modifications); replay digest unmoved. Test PASS.
+- `tests/fastlane/cli_diagnostics/test_cli_diagnostics_fastlane.py::test_snapshot_scena_ir_and_effective_ir_dumps_are_stable` — ir pin `7e71aea0…183ee` → `946b8a40…e570c`; effective-ir pin `dda8e22a…bd4c5` → `e397671b…6a78b`; scena pin UNCHANGED (`d40faff6…`). Attribution PROVEN by digest inversion: stripping ONLY `if_statements` from the pytest-context payloads reproduces both previous pins exactly. Module 5/5 PASS.
+- `tests/mvp/test_xm7_full_system_validation.py::TestXM7GoldenFixtures::test_mvp_golden_fingerprints_match` — `effective_ir.fingerprint` `3d4c176b…61bdc` → `accc54eb…95c61f`; all other projection fingerprints UNCHANGED. Attribution PROVEN by digest inversion: stripping ONLY `if_statements` from the effective-IR payload reproduces the previous fingerprint exactly. Test PASS.
+
+## New / updated D2-L4 entries (8 members, all authorised by COMMISSION-02 §§9–11)
+
+| # | Member | Digest status pre-D2-L4 | Current digest (post-D2-L4) | Authority basis |
+|---|---|---|---|---|
+| D2L4-1 | `chorais/runtime/runtime_classes.py` | frozen (first drifted at D2-L4) | `a18713dec7e1ed623dabfe6fd31e0b3d8b0e0007dce656d958d2e6f663f2ec63` | COMMISSION-02 §9 (deep-tuple `_freeze_value` for frozen branch payloads; D2-L4 comment) |
+| D2L4-2 | `chorais/runtime/stage_executor.py` | D2L3-4 post-L3 digest `25e475ff…d38de` (superseded) | `2d4385db99c81c095ce2a8668bfa19173f263f399699722317fb6786a8265477` | COMMISSION-02 §9 (tuple-return `_evaluate_stage_bindings`; `_evaluate_stage_conditionals`; `_walk_conditional_statement` with Boolean-only gate and condition evidence events; branch child scopes; strict all-branch EBC-1A scan `_scan_conditional_branch_invocation_kinds`; M7 exempt-surfaces test re-anchored with written D2-L4 attribution) |
+| D2L4-3 | `chorais/scena/ast.py` | D2L3-5 post-L3 digest `457b84f9…c9475` (superseded) | `47fe7b6c3845897ac97ae0012fe07e76b87e8aa6a9bc3f6ab1b9d531dd00cf8c` | COMMISSION-02 §9 (`if_statements` stage-config carriage + `_conditional_statement_payload` materialisation; branch targets added to `tool_ids`) |
+| D2L4-4 | `chord/ir/builder.py` | D2L3-1 post-L3 digest `721850ff…81be56` (superseded) | `64f965e074d4cfacdc4ea3770084b3904da0835a85141bb2abc198939eace7e9` | COMMISSION-02 §9 (ConditionalIR lowering from `if_statements`; fail-closed readiness boundary) |
+| D2L4-5 | `chord/ir/types.py` | D2L3-2 post-L3 digest `005a5dca…b57a7f` (superseded) | `21d153daaf07393eafbbf2750563ce28f9ddc3738a5458e35ba36c31a5a1b887` | COMMISSION-02 §9 (`ConditionalIR` carriage type) |
+| D2L4-6 | `chord/ir/validator.py` | D2L3-3 post-L3 digest `6fa9aa56…6b55fe7` (superseded) | `937e9a69c1eaf4b711bd0da8b02ef3e4d75ea80060281e093778c9edb9589f88` | COMMISSION-02 §9 (conditional validation; branch tool_ids/rows consistency) |
+| D2L4-7 | `chord/ir/effective_builder.py` | D2L3-6 post-L3 digest `c0382c9e…5c147b` (superseded) | `6caa0aebc7e6c5d929f9957027ff89f92880fcedd2c8e80b7729a6552d7d947a` | COMMISSION-02 §9 (effective-stage conditional carriage) |
+| D2L4-8 | `tests/fixtures/mvp/golden_artifact_fingerprints.json` | D2L3-7 post-L3 digest `5601ac4d…a16391` (superseded) | `81af2b5eb30538e620d50523bfa51ca4eb4e5cf27187d2d64e59bacc2998578c` | COMMISSION-02 §9 consequence: additive `if_statements` in the canonical effective-IR dict moves `effective_ir.fingerprint` `3d4c176b…` → `accc54eb…`; attribution PROVEN by digest inversion (stripping ONLY if_statements reproduces the pinned fingerprint exactly); single-line content update, manifest NOT modified |
+
+## Unchanged entries carried forward (5 members)
+
+- **Unchanged D2-L1 entries**: `chord/parser/ast.py` (`8c32aa37…`), `chord/parser/generated/ChordLexer.py` (`0d43493a…`), `chord/parser/generated/ChordParser.py` (`e6add187…`), `chord/parser/generated/ChordVisitor.py` (`63e03003…`) — recomputed at D2-L4, byte-identical to ledger digests.
+- **Unchanged D2-L2 entry**: `chord/emitter/common.py` (`7af9cf0a…`) — recomputed at D2-L4, byte-identical.
+
+## Non-member changes at D2-L4 (no ledger entry required)
+
+- `tests/unit/test_ws6d_d2l4_conditionals.py` (new, 37 tests) — additive F-C01..F-C32 + L4-AC01..AC14 fixture suite; not a manifest member.
+- `tests/unit/test_ws6d_d2l1_grammar.py` — rewritten `test_if_else_carriages_at_l4` (supersession attribution written in-file) and updated `test_successful_parse_is_not_execution_authorisation`; test-only.
+- `tests/unit/test_ws6c_m7_fix_native_format_correction.py` — exempt-surfaces baseline re-anchor: stage_executor digest `25e475ff…` → `2d4385db99c81c095ce2a8668bfa19173f263f399699722317fb6786a8265477` with written D2-L4 attribution; digest-inversion proof available via `git diff 820f2b5f -- chorais/runtime/stage_executor.py` (changes confined to additive conditional pre-pass code).
+- `tests/ecos_hello/expected/lowered_scena.yaml` — regenerated pin; diff purely additive `if_statements: []` per stage.
+- `tests/fastlane/cli_diagnostics/test_cli_diagnostics_fastlane.py` — ir/effective-ir diagnostic pins moved with digest-inversion proof (see remediation record above).
+- Evidence artifacts under `tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/` — additive.
+
+## Integrity statement (D2-L4)
+
+- The XM8 manifest file has NOT been edited: pre-authorisation SHA-256 `88747390c108686517767b9acb4dd7ebb275208d5199b2fd05ed7e522e83d922` recomputed exact at ledger recording; membership 399 (`files` map); status locked.
+- All 13 lockdown subfailures are accounted for: 5 unchanged carried-forward entries + 7 superseded D2-L3/D2-L2 digests (D2L4-2..D2L4-8) + 1 new member (D2L4-1). **Zero unexplained drift.**
+- No failure has been relabelled PASS; the 13 subfailures remain visible in all subsequent regression reporting until an authorised re-freeze.
+- Collection-surface verification: `pytest tests/ --co -q` collects 20,477 tests at the D2-L4 working tree vs 20,439 at the L3 checkpoint commit (`820f2b5f`, verified in a temporary worktree) — +38 additive (37 new D2-L4 fixture tests + 1); zero tests removed.

@@ -496,6 +496,42 @@ _add(
     "(AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-LANGUAGE-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02 "
     "§5.3/§8; L3 acceptance matrix F-L3-01..F-L3-48)",
 )
+_add(
+    _ST + "if_statements",
+    "WS6-D D2-L4 deterministic conditional execution (``if`` / ``else``) "
+    "declared in the stage body, in source order. Lowered additively by the "
+    "IR builder (fail-closed static contract: condition operands must be "
+    "typed scalar literals, resolved references or authorised comparison/" 
+    "Boolean expressions with finite numeric values; branch statements are "
+    "restricted to bindings, invocations and nested conditionals; invalid "
+    "shapes rejected with machine-readable codes), validated by the same "
+    "semantics in the IR validator, deep-copied into the effective stage, "
+    "and evaluated by the typed scalar expression evaluator through the "
+    "single WS-3 resolver chain in a conditional pre-pass immediately after "
+    "stage bindings and BEFORE any invocation row. Only Boolean condition "
+    "values are admissible (no implicit truthiness for 0, 0.0, \"\" or "
+    "null); exactly one branch executes; unselected branches are never "
+    "walked and make zero provider calls; branch-local bindings are "
+    "evaluated in a child branch scope and never leak; branch rows execute "
+    "after direct invocation rows preserving existing sequential ordering; "
+    "non-tool stages fail closed on conditional rows. No arithmetic, no "
+    "mutable assignment, no computed indexing, no second resolver and no "
+    "second scheduler are authorised (COMMISSION-02 §5/§9–§11).",
+    "CONSUMED",
+    "SILENTLY-DISCARDED (field introduced post WS-1 by WS6-D D2-L4)",
+    evidence=(
+        _E_AUDIT,
+        "chord/ir/builder.py (_build_stage_conditionals/_build_conditional lowering)",
+        "chord/ir/builder.py (_validate_condition_operand_dict/_classify_conditional_references fail-closed static contract)",
+        "chord/ir/validator.py (_validate_stage_if_statements mirror semantics)",
+        "chord/ir/effective_builder.py (deep-copy carriage)",
+        "chorais/runtime/expression_evaluator.py (evaluate_expression_operand typed scalar evaluation)",
+        "chorais/runtime/stage_executor.py (conditional pre-pass, Boolean-only gate, branch-row carriage, binding_resolved/binding_refused evidence)",
+    ),
+    ws1_change=_ST_WS1 + " → WS6-D D2-L4 deterministic conditional execution "
+    "carriage (AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-LANGUAGE-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02 "
+    "§5/§9–§11; L4 acceptance fixtures F-C01..F-C32)",
+)
 
 # ---------------------------------------------------------------------------
 # stage_anchor.* — chord/grammar/Chord.g4 scenaTypeAnchor alternatives

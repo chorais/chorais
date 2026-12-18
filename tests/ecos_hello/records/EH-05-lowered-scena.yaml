@@ -101,6 +101,7 @@ stages:
     deterministic: false
     governance: null
     id: done__1
+    if_statements: []
     implicit_error_fallback: true
     implicit_next: false
     implicit_self_loop: false
@@ -134,6 +135,7 @@ stages:
     deterministic: false
     governance: null
     id: greet__0
+    if_statements: []
     implicit_error_fallback: true
     implicit_next: false
     implicit_self_loop: false

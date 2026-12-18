@@ -74,7 +74,18 @@ _BASELINE_DIGESTS = {
     # tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/WS6D-D2-COMM02-L3-TYPED-EXPRESSIONS-AND-IMMUTABLE-BINDINGS-REPORT-01.md).
     # Transport and governance surfaces are unchanged; the splice only
     # prepends already-produced binding evidence events to result.events.
-    "chorais/runtime/stage_executor.py": "25e475ffaea370ae54d6bd60e5d75219089ce5d52a5e0869f3ea73d8618d38de",
+    #
+    # Interim drift attribution (2026-12-18, D2-L4): stage_executor.py
+    # drifted again from the D2-L3 baseline 25e475ff… through the additive
+    # conditional-execution pre-pass (COMMISSION-02 §§9–11: conditional
+    # condition evaluation/typing/journalling before any row executes,
+    # Boolean-only admissibility gate, selected-branch row carriage under
+    # the reserved __conditional_rows__ key, strict all-branch EBC-1A
+    # invocation-kind scan and the synthetic tool_ids fallback skip; same
+    # milestone evidence as the F-C01..F-C32 fixtures). No transport or
+    # governance modification: the pre-pass only stages rows/events before
+    # the existing sequential invocation machinery runs.
+    "chorais/runtime/stage_executor.py": "2d4385db99c81c095ce2a8668bfa19173f263f399699722317fb6786a8265477",
     "chorais/runtime/structured_consumption.py": "2e010eb140030c926289a76d953bd87c66c34012c18a21614e8411025befd0d6",
     "chorais/runtime/accepted_output_journal.py": "d3f6394adc89530bc991815216a1a3ccbedd5a546a38c7d0a40c451a84bdebe2",
     "chorais/runtime/replay_contract.py": "6ae005a01321a6a42b212925323b72e3db009db979a398f3c9690bb1118c7c9e",

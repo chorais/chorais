@@ -43,6 +43,7 @@ from .expression_evaluator import (
     ExpressionEvaluationError,
     LexicalScope,
     evaluate_binding_declaration,
+    evaluate_expression_operand,
 )
 # D2-L3 binding evidence carries the accepted L2 typed-value categories.
 from .uses_resolution import _type_category
@@ -275,6 +276,13 @@ WS3A_VOCABULARY_ONLY_ROOTS = frozenset()
 # typed, source-ordered and provenance-bearing; the key never escapes the
 # stage (``stage_locals`` is cleared at stage end).
 LEXICAL_BINDINGS_KEY = "__lexical_bindings__"
+# WS6-D D2-L4 (COMMISSION-02 §§9–11, IMP-07): invocation rows staged by the
+# conditional pre-pass under this reserved stage-locals key and consumed by
+# the sequential tool-stage executor in the SAME execution attempt. Only the
+# SELECTED branch contributes rows (unselected branches are never walked —
+# zero provider calls, zero side effects, no bindings published); the key
+# never escapes the stage (``stage_locals`` is cleared at stage end).
+CONDITIONAL_ROWS_KEY = "__conditional_rows__"
 
 WS3A_RESERVED_KEYS = frozenset(
     {
@@ -289,6 +297,10 @@ WS3A_RESERVED_KEYS = frozenset(
         # carriage (B-G-1); authors address bound values by name through the
         # expression evaluator, never through stage_locals paths.
         LEXICAL_BINDINGS_KEY,
+        # WS6-D D2-L4: the selected-branch conditional-row channel is equally
+        # reserved author-facing carriage (B-G-1); branch rows reach the tool
+        # executor only through this key, never through author-facing paths.
+        CONDITIONAL_ROWS_KEY,
     }
 )
 
@@ -605,33 +617,60 @@ class DefaultStageExecutor:
             # ``runtime.stage.unexpected_exception``. Bindings re-evaluate on
             # every retry attempt because ``stage_locals`` resets above.
             binding_events: list[RuntimeTraceEvent] = []
-            binding_error = self._evaluate_stage_bindings(
+            # D2-L4 (COMMISSION-02 §9): binding evaluation now returns the
+            # stage lexical scope even when the stage authors no ``let``
+            # declarations, because conditional conditions evaluate against
+            # that scope.
+            binding_error, stage_scope = self._evaluate_stage_bindings(
                 context=context, state=state, stage=stage, events=binding_events
             )
             if binding_error is not None:
                 result = StageResult(status="error", errors=[binding_error], events=binding_events)
             else:
-                try:
-                    result = self._execute_stage(context, plan, state, stage)
-                except Exception as exc:
-                    error = canonical_error(
-                        code="runtime.stage.unexpected_exception",
-                        message=str(exc) or exc.__class__.__name__,
-                        origin="stage_executor",
-                        metadata={
-                            "exception_type": exc.__class__.__name__,
-                            "stage_id": stage_id,
-                            "retry_attempt": retry_attempt,
-                        },
+                # D2-L4 (COMMISSION-02 §§9–11): the conditional pre-pass
+                # evaluates conditions and selected-branch bindings OUTSIDE
+                # the generic exception guard (same rationale as bindings: a
+                # typed conditional failure keeps its machine-readable
+                # classification) and stages the selected branch's invocation
+                # rows BEFORE any row executes. An invalid condition fails
+                # the stage before either branch body runs (F-C27);
+                # unselected branches are never walked. Re-evaluated per
+                # retry attempt because ``stage_locals`` resets above.
+                conditional_error = self._evaluate_stage_conditionals(
+                    context=context,
+                    state=state,
+                    stage=stage,
+                    stage_scope=stage_scope,
+                    events=binding_events,
+                )
+                if conditional_error is not None:
+                    result = StageResult(
+                        status="error", errors=[conditional_error], events=binding_events
                     )
-                    retry_events: list[RuntimeTraceEvent] = []
-                    self._emit_error(retry_events, state, stage_id, error)
-                    result = StageResult(status="error", errors=[error], events=retry_events)
-                # D2-L3 (L3-AC11): successful binding evaluation carries its
-                # ``binding_resolved`` evidence ahead of the body events so
-                # post-stage replay evidence is complete; the retry loop
-                # re-emits per attempt because ``binding_events`` is local.
-                result.events = [*binding_events, *result.events]
+                else:
+                    try:
+                        result = self._execute_stage(context, plan, state, stage)
+                    except Exception as exc:
+                        error = canonical_error(
+                            code="runtime.stage.unexpected_exception",
+                            message=str(exc) or exc.__class__.__name__,
+                            origin="stage_executor",
+                            metadata={
+                                "exception_type": exc.__class__.__name__,
+                                "stage_id": stage_id,
+                                "retry_attempt": retry_attempt,
+                            },
+                        )
+                        retry_events: list[RuntimeTraceEvent] = []
+                        self._emit_error(retry_events, state, stage_id, error)
+                        result = StageResult(status="error", errors=[error], events=retry_events)
+                    # D2-L3 (L3-AC11): successful binding evaluation carries its
+                    # ``binding_resolved`` evidence ahead of the body events so
+                    # post-stage replay evidence is complete; the retry loop
+                    # re-emits per attempt because ``binding_events`` is local.
+                    # D2-L4: conditional-condition and branch-binding evidence
+                    # ride the same prepended event list.
+                    result.events = [*binding_events, *result.events]
 
             body_events.extend(result.events)
             if self._should_retry(result, retry_attempt, max_retries):
@@ -695,6 +734,38 @@ class DefaultStageExecutor:
         # rather than having its authored coordination semantics discarded.
         config_probe = stage.config if isinstance(stage.config, Mapping) else {}
         parallel_invocations = config_probe.get("parallel_invocations")
+        # D2-L4 (COMMISSION-02 §9.3): staged conditional rows execute ONLY on
+        # the sequential tool-stage path. A non-tool stage (or a parallel-
+        # block stage, which dispatches through the existing parallel
+        # coordinator, not the sequential row loop) would silently drop the
+        # staged rows — a silent executable-construct disappearance (EBC-1)
+        # — so conditional carriage fails the stage closed here, before any
+        # dispatch. Sequential conditional execution is the accepted D2-L4
+        # contract; conditional parallel lowering is not authorised.
+        if CONDITIONAL_ROWS_KEY in state.stage_locals and (
+            stage.stage_type != "tool"
+            or (isinstance(parallel_invocations, (list, tuple)) and parallel_invocations)
+        ):
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.conditional_rows_unsupported_stage_type",
+                        message=(
+                            f"Stage {stage.stage_id!r} carries conditional "
+                            "execution rows but its stage type "
+                            f"{stage.stage_type!r} does not execute them "
+                            "sequentially; authored branch rows are not "
+                            "silently discarded"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage.stage_id,
+                            "stage_type": stage.stage_type,
+                        },
+                    )
+                ],
+            )
         # NB: ExecutableStage deep-freezes payload lists into tuples, so the
         # check must accept both list and tuple shapes.
         if isinstance(parallel_invocations, (list, tuple)) and parallel_invocations:
@@ -2359,6 +2430,18 @@ class DefaultStageExecutor:
             if kind != "tool":
                 unexecuted_kinds.append(kind or "untyped")
                 continue
+        # D2-L4 (COMMISSION-02 §9.3): the same EBC-1A refusal covers non-tool
+        # invocation rows authored INSIDE conditional branches. The scan is
+        # strict over ALL branches (selected and unselected): an unselected
+        # branch's rows are never executed, so a selection-dependent scan
+        # would let a non-tool row vanish silently whenever its branch loses
+        # — refusing on carriage, not on selection. Nested conditionals are
+        # recursed; binding declarations are inert carriage.
+        stage_conditionals = config.get("if_statements")
+        if isinstance(stage_conditionals, (list, tuple)):
+            self._scan_conditional_branch_invocation_kinds(
+                stage_conditionals, stage.stage_id, unexecuted_kinds
+            )
         if unexecuted_kinds:
             return StageResult(
                 status="error",
@@ -2431,8 +2514,20 @@ class DefaultStageExecutor:
                     invocation.get("provider_id"),
                 )
             )
-        if not execution_rows:
+        # D2-L4 (COMMISSION-02 §9.3): selected-branch invocation rows staged
+        # by the conditional pre-pass are appended AFTER the direct rows, so
+        # the existing sequential invocation ordering is preserved (F-C32).
+        # The pop-with-marker contract distinguishes "stage carried
+        # conditionals" from "stage carried none": when the stage carries
+        # conditionals, the synthetic tool_ids fallback must NOT fire even
+        # when no branch was selected (conditional_rows empty) — synthesised
+        # unconditional rows would execute unselected-branch tools (F-C02/
+        # F-C23/F-C24 violation).
+        conditional_rows_carried = CONDITIONAL_ROWS_KEY in state.stage_locals
+        conditional_rows = state.stage_locals.pop(CONDITIONAL_ROWS_KEY, [])
+        if not execution_rows and not conditional_rows_carried:
             execution_rows = [(tool_id, {}, None) for tool_id in tool_ids]
+        execution_rows.extend(conditional_rows)
 
         for tool_id, authored_arguments, authored_provider in execution_rows:
             if not tool_id:
@@ -5349,7 +5444,7 @@ class DefaultStageExecutor:
         state: RuntimeState,
         stage: ExecutableStage,
         events: list[RuntimeTraceEvent],
-    ) -> CanonicalError | None:
+    ) -> tuple[CanonicalError | None, LexicalScope]:
         """Evaluate authored ``let`` binding declarations (D2-L3, IMP-04).
 
         Runs before the guarded stage body on every execution attempt so a
@@ -5360,14 +5455,19 @@ class DefaultStageExecutor:
         accepted channel is stored under the reserved
         ``__lexical_bindings__`` stage-locals key for same-stage reference
         operands and the D2-L4 conditional contract.
+
+        D2-L4 (COMMISSION-02 §9): the stage scope is returned even when the
+        stage declares no bindings, because conditional conditions and
+        branch bodies evaluate against that scope (F-C03..F-C06 resolve
+        ``${decision.reached}`` in stages that author no ``let``).
         """
         config = stage.config if isinstance(stage.config, Mapping) else {}
+        stage_id = stage.stage_id
+        scope = LexicalScope(scope_id=f"{stage_id}:stage", scope_kind="stage")
         declarations = config.get("binding_decls")
         if not declarations:
-            return None
-        stage_id = stage.stage_id
+            return None, scope
         lexical_channel: dict[str, Any] = {}
-        scope = LexicalScope(scope_id=f"{stage_id}:stage", scope_kind="stage")
         resolve_reference = self._resolve_binding_reference_operand(
             context=context, state=state, stage_id=stage_id, events=events
         )
@@ -5403,7 +5503,7 @@ class DefaultStageExecutor:
                         "code": error["code"],
                     },
                 )
-                return error
+                return error, scope
             typed_category = _type_category(value)
             lexical_channel[bound_name] = {
                 "value": value,
@@ -5427,7 +5527,349 @@ class DefaultStageExecutor:
                 },
             )
         state.stage_locals[LEXICAL_BINDINGS_KEY] = lexical_channel
+        return None, scope
+
+    def _evaluate_stage_conditionals(
+        self,
+        *,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage: ExecutableStage,
+        stage_scope: LexicalScope,
+        events: list[RuntimeTraceEvent],
+    ) -> CanonicalError | None:
+        """Evaluate stage conditionals and stage selected branch rows (D2-L4).
+
+        Runs after :meth:`_evaluate_stage_bindings` and before any
+        invocation row executes so that a typed condition failure stops the
+        stage before either branch body runs (F-C27) and unselected
+        branches are never walked (F-C23/F-C24). Selected branch
+        invocations are carried as ``(target, arguments, provider_id)``
+        tuples under the reserved ``__conditional_rows__`` stage-locals
+        key, which :meth:`_execute_tool_stage` appends after the stage's
+        direct rows (F-C32 sequential ordering).
+
+        The staged rows list is ALWAYS written when ``if_statements``
+        exists — including the empty-list case — so the carriage marker in
+        :meth:`_execute_tool_stage` can distinguish "stage carries
+        conditionals" from "stage has no conditional carriage" when
+        deciding whether to synthesise fallback rows from ``tool_ids``.
+        """
+        config = stage.config if isinstance(stage.config, Mapping) else {}
+        raw = config.get("if_statements")
+        if raw is None:
+            return None
+        stage_id = stage.stage_id
+        if not isinstance(raw, (list, tuple)):
+            return canonical_error(
+                code="runtime.stage.conditional_malformed",
+                message="Stage conditionals must be a list of if statements",
+                origin="stage_executor",
+                metadata={"stage_id": stage_id},
+            )
+        resolve_reference = self._resolve_binding_reference_operand(
+            context=context, state=state, stage_id=stage_id, events=events
+        )
+        rows: list[tuple[str, dict[str, Any], Any]] = []
+        for index, payload in enumerate(raw):
+            error = self._walk_conditional_statement(
+                payload,
+                conditional_index=index,
+                conditional_path=f"if[{index}]",
+                scope=stage_scope,
+                rows=rows,
+                context=context,
+                state=state,
+                stage_id=stage_id,
+                resolve_reference=resolve_reference,
+                events=events,
+            )
+            if error is not None:
+                return error
+        state.stage_locals[CONDITIONAL_ROWS_KEY] = rows
         return None
+
+    def _walk_conditional_statement(
+        self,
+        payload: Any,
+        *,
+        conditional_index: int,
+        conditional_path: str,
+        scope: LexicalScope,
+        rows: list[tuple[str, dict[str, Any], Any]],
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage_id: str,
+        resolve_reference: Any,
+        events: list[RuntimeTraceEvent],
+    ) -> CanonicalError | None:
+        """Walk one conditional statement, staging selected-branch rows.
+
+        Evaluates the condition against ``scope`` through the frozen L3
+        expression evaluator, enforces the Boolean-only admissibility rule
+        (L4-AC06/L4-AC07: no implicit truthiness — integer, number, string
+        and null conditions are typed errors, F-C11..F-C18), and walks ONLY
+        the selected branch's statements in source order. ``binding_decl``
+        statements bind into a fresh branch-local scope (L4-AC11);
+        ``invocation`` statements with ``kind == "tool"`` append execution
+        rows; non-tool invocation kinds are silently skipped here because
+        the strict all-branch EBC-1A scan in
+        :meth:`_scan_conditional_branch_invocation_kinds` fails loudly for
+        every branch (selected or not) before any row executes — a single
+        diagnostic vocabulary rather than a partial pre-pass.
+        """
+        if not isinstance(payload, Mapping) or payload.get("type") != "if_statement":
+            return canonical_error(
+                code="runtime.stage.conditional_malformed",
+                message="Conditional payload must be an if statement",
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage_id,
+                    "conditional": conditional_index,
+                    "conditional_path": conditional_path,
+                    "payload_type": type(payload).__name__ if not isinstance(payload, Mapping) else str(payload.get("type") or "untyped"),
+                },
+            )
+        condition = payload.get("condition")
+        if condition is None:
+            return canonical_error(
+                code="runtime.stage.conditional_malformed",
+                message="Conditional statement is missing a condition",
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage_id,
+                    "conditional": conditional_index,
+                    "conditional_path": conditional_path,
+                },
+            )
+        try:
+            value = evaluate_expression_operand(
+                condition, scope=scope, resolve_reference=resolve_reference
+            )
+        except ExpressionEvaluationError as exc:
+            error = canonical_error(
+                code=exc.code,
+                message=exc.message,
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage_id,
+                    "conditional": conditional_index,
+                    "conditional_path": conditional_path,
+                    **exc.details,
+                },
+            )
+            self._emit_event(
+                state,
+                events,
+                event_kind="binding_refused",
+                source="stage_executor",
+                stage_id=stage_id,
+                metadata={
+                    "conditional": conditional_index,
+                    "conditional_path": conditional_path,
+                    "provenance": "conditional_condition",
+                    "code": error["code"],
+                },
+            )
+            return error
+        if not isinstance(value, bool):
+            error = canonical_error(
+                code="expression.condition_not_boolean",
+                message="Conditional condition must evaluate to a Boolean",
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage_id,
+                    "conditional": conditional_index,
+                    "conditional_path": conditional_path,
+                    "condition_type": _type_category(value),
+                },
+            )
+            self._emit_event(
+                state,
+                events,
+                event_kind="binding_refused",
+                source="stage_executor",
+                stage_id=stage_id,
+                metadata={
+                    "conditional": conditional_index,
+                    "conditional_path": conditional_path,
+                    "provenance": "conditional_condition",
+                    "code": error["code"],
+                    "condition_type": _type_category(value),
+                },
+            )
+            return error
+        self._emit_event(
+            state,
+            events,
+            event_kind="binding_resolved",
+            source="stage_executor",
+            stage_id=stage_id,
+            metadata={
+                "conditional": conditional_index,
+                "conditional_path": conditional_path,
+                "type": "boolean",
+                "value": value,
+                "provenance": "conditional_condition",
+            },
+        )
+        branch_path = f"{conditional_path}.then" if value else f"{conditional_path}.else"
+        branch_statements = payload.get("then_branch") if value else payload.get("else_branch")
+        if branch_statements is None:
+            branch_statements = ()
+        if not isinstance(branch_statements, (list, tuple)):
+            return canonical_error(
+                code="runtime.stage.conditional_malformed",
+                message="Conditional branch must be a list of statements",
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage_id,
+                    "conditional": conditional_index,
+                    "conditional_path": branch_path,
+                },
+            )
+        branch_scope = scope.child(
+            scope_id=f"{stage_id}:cond:{branch_path}", scope_kind="branch"
+        )
+        for branch_index, statement in enumerate(branch_statements):
+            if not isinstance(statement, Mapping):
+                return canonical_error(
+                    code="runtime.stage.conditional_malformed",
+                    message="Conditional branch statement must be structured",
+                    origin="stage_executor",
+                    metadata={
+                        "stage_id": stage_id,
+                        "conditional": conditional_index,
+                        "conditional_path": branch_path,
+                        "statement_type": type(statement).__name__,
+                    },
+                )
+            stype = str(statement.get("type") or "")
+            if stype == "binding_decl":
+                name = str(statement.get("name") or "")
+                try:
+                    bound_name, value = evaluate_binding_declaration(
+                        statement, scope=branch_scope, resolve_reference=resolve_reference
+                    )
+                except ExpressionEvaluationError as exc:
+                    error = canonical_error(
+                        code=exc.code,
+                        message=exc.message,
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage_id,
+                            "binding": name,
+                            "source_order": branch_index,
+                            "conditional_path": branch_path,
+                            **exc.details,
+                        },
+                    )
+                    self._emit_event(
+                        state,
+                        events,
+                        event_kind="binding_refused",
+                        source="stage_executor",
+                        stage_id=stage_id,
+                        metadata={
+                            "binding": name,
+                            "source_order": branch_index,
+                            "conditional_path": branch_path,
+                            "provenance": "lexical_binding",
+                            "code": error["code"],
+                        },
+                    )
+                    return error
+                typed_category = _type_category(value)
+                self._emit_event(
+                    state,
+                    events,
+                    event_kind="binding_resolved",
+                    source="stage_executor",
+                    stage_id=stage_id,
+                    metadata={
+                        "binding": bound_name,
+                        "type": typed_category,
+                        "source_order": branch_index,
+                        "value": value,
+                        "provenance": "lexical_binding",
+                        "scope": "branch",
+                    },
+                )
+            elif stype == "if_statement":
+                error = self._walk_conditional_statement(
+                    statement,
+                    conditional_index=branch_index,
+                    conditional_path=f"{branch_path}.if[{branch_index}]",
+                    scope=branch_scope,
+                    rows=rows,
+                    context=context,
+                    state=state,
+                    stage_id=stage_id,
+                    resolve_reference=resolve_reference,
+                    events=events,
+                )
+                if error is not None:
+                    return error
+            elif stype == "invocation":
+                kind = str(statement.get("kind") or "")
+                if kind != "tool":
+                    continue
+                target = str(statement.get("target") or "")
+                arguments = statement.get("arguments")
+                arguments = dict(arguments) if isinstance(arguments, Mapping) else {}
+                rows.append((target, arguments, statement.get("provider_id")))
+            else:
+                return canonical_error(
+                    code="runtime.stage.conditional_malformed",
+                    message="Unsupported statement type in conditional branch",
+                    origin="stage_executor",
+                    metadata={
+                        "stage_id": stage_id,
+                        "conditional": conditional_index,
+                        "conditional_path": branch_path,
+                        "statement_type": stype or "untyped",
+                    },
+                )
+        return None
+
+    def _scan_conditional_branch_invocation_kinds(
+        self,
+        statements: Any,
+        stage_id: str,
+        unexecuted_kinds: list[str],
+    ) -> None:
+        """Strict all-branch scan of conditional invocation kinds (EBC-1A).
+
+        The stage-conditionals pre-pass intentionally skips non-tool
+        invocation kinds in the selected branch; this scan guarantees such
+        constructs still fail the stage loudly BEFORE any row executes by
+        rejecting every invocation kind across BOTH branches — selected or
+        not. Unknown statement types are also rejected so an unimplemented
+        executable construct cannot vanish inside a conditional branch
+        (fail-closed, L1-AC10 discipline).
+        """
+        if not isinstance(statements, (list, tuple)):
+            return
+        for statement in statements:
+            if not isinstance(statement, Mapping):
+                unexecuted_kinds.append("unstructured")
+                continue
+            stype = str(statement.get("type") or "")
+            if stype == "if_statement":
+                self._scan_conditional_branch_invocation_kinds(
+                    statement.get("then_branch") or (), stage_id, unexecuted_kinds
+                )
+                self._scan_conditional_branch_invocation_kinds(
+                    statement.get("else_branch") or (), stage_id, unexecuted_kinds
+                )
+            elif stype == "invocation":
+                kind = str(statement.get("kind") or "")
+                if kind != "tool":
+                    unexecuted_kinds.append(kind or "untyped")
+            elif stype == "binding_decl":
+                continue
+            else:
+                unexecuted_kinds.append(stype or "untyped")
 
     def _resolve_binding_reference_operand(
         self,

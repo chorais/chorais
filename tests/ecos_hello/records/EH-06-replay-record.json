@@ -1,8 +1,8 @@
 {
   "expected_replay_digest": "4091787b17ec3de8badcee9cefb1fefd7da3e99ffdc7e5def491fc12cf96b6a3",
   "lowering_digests": [
-    "3f41b6ce17ee7615ce7d2fd543e42804565b44987af64a8c321b80ff408866a5",
-    "3f41b6ce17ee7615ce7d2fd543e42804565b44987af64a8c321b80ff408866a5"
+    "97ef9863ac5a7166c5dd077787e074a3c02682ea5deee965d2a2ebbeceec4ae7",
+    "97ef9863ac5a7166c5dd077787e074a3c02682ea5deee965d2a2ebbeceec4ae7"
   ],
   "lowering_digests_equal": true,
   "pipeline_replay_hashes": [

@@ -1,7 +1,7 @@
 {
   "capability_preserved": "hello-world",
   "identity_preserved": "demo.hello_world@1.0.0",
-  "lowered_digest": "3f41b6ce17ee7615ce7d2fd543e42804565b44987af64a8c321b80ff408866a5",
+  "lowered_digest": "97ef9863ac5a7166c5dd077787e074a3c02682ea5deee965d2a2ebbeceec4ae7",
   "plugin_reference_survives": true,
   "source": "tests/ecos_hello/scena/hello_world.scena",
   "stage": "EH-05"

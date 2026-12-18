@@ -124,15 +124,16 @@ class ReferenceIR(ValueIR):
 # lexical-scope IR foundations. Carriage status by milestone:
 #   D2-L2 — uses predicate and select-policy carriage accepted (dict-shaped
 #           operand payloads on DependencyIR, evaluated by
-#           chorais/runtime/uses_resolution.py); if_statements remain
-#           fail-closed until D2-L4.
+#           chorais/runtime/uses_resolution.py).
 #   D2-L3 — immutable lexical binding carriage accepted (BindingDeclIR on
 #           StageIR, evaluated by chorais/runtime/expression_evaluator.py
-#           through the single WS-3 resolver chain); if_statements remain
-#           fail-closed until D2-L4.
-# Conditional execution (if_statements) has NO runtime semantics before the
-# accepted D2-L4 contract; a successful parse never implies execution
-# authorisation (COMMISSION-02 §6.3).
+#           through the single WS-3 resolver chain).
+#   D2-L4 — conditional execution carriage accepted (ConditionalIR/BranchIR
+#           on StageIR.if_statements, evaluated by the stage-executor
+#           conditional pre-pass through the same single WS-3 resolver chain;
+#           COMMISSION-02 §§9–11). A successful parse still never implies
+#           execution authorisation outside the accepted D2-L4 contract
+#           (COMMISSION-02 §6.3).
 
 # Closed operator vocabulary (LANG-D06): comparison + Boolean operators only.
 # General arithmetic is excluded from the authorised D2 subset (COMMISSION-02
@@ -870,6 +871,52 @@ class StageIR:
     # exact prior shape. Deep-copied with the stage at effective-IR
     # construction; never mutates PPRST Registry identity resolution.
     binding_decls: list[BindingDeclIR] = field(default_factory=list)
+    # WS6-D D2-L4 (COMMISSION-02 §§9–11, IMP-07): conditional execution
+    # statements declared in the stage body, in source order. Each conditional
+    # carries its typed condition operand and its (already validated) then /
+    # else branch statement lists; the runtime pre-pass evaluates the
+    # condition BEFORE any invocation row and executes exactly one branch via
+    # the existing sequential invocation-row loop (no second scheduler).
+    # Carried additively: stages without conditionals keep their exact prior
+    # shape. Deep-copied with the stage at effective-IR construction.
+    if_statements: list[ConditionalIR] = field(default_factory=list)
+
+
+@dataclass(slots=True)
+class BranchIR:
+    """WS6-D D2-L4 (COMMISSION-02 §§9–11, IMP-07): one validated branch of a
+    conditional statement.
+
+    ``statements`` is the branch's in-source-order statement list: immutable
+    ``let`` bindings (BindingDeclIR), invocation rows (InvocationIR) and
+    nested conditionals (ConditionalIR). Branch lexical scope = stage scope ∪
+    enclosing branch scopes; the runtime materialises this as a child
+    LexicalScope of the stage scope.
+    """
+
+    statements: list["BindingDeclIR | InvocationIR | ConditionalIR"] = field(
+        default_factory=list
+    )
+
+
+@dataclass(slots=True)
+class ConditionalIR:
+    """WS6-D D2-L4 (COMMISSION-02 §§9–11, IMP-07): one ``if`` / ``else``
+    statement carried on its stage scope.
+
+    ``condition`` carries the validated typed operand dict
+    (literal/reference/expression) — the same canonical operand
+    representation used by BindingDeclIR.value and DependencyIR.predicate —
+    evaluated at runtime against the stage lexical scope through the single
+    WS-3 resolver chain. Only Boolean conditions are admissible at evaluation
+    (no implicit truthiness). ``else_branch`` is None when no ``else`` block
+    is authored; an unselected absent else branch executes nothing.
+    """
+
+    condition: dict[str, Any]
+    then_branch: BranchIR
+    else_branch: BranchIR | None = None
+    source_order: int = 0
 
 
 @dataclass(slots=True)

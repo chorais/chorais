@@ -3723,6 +3723,12 @@ class EffectiveIRBuilder:
                 # (source_order, name) ordering established at lowering is
                 # preserved so binding evaluation is deterministic.
                 binding_decls=copy.deepcopy(getattr(stage, "binding_decls", None) or []),
+                # WS6-D D2-L4 (COMMISSION-02 §§9-11): conditional execution
+                # carriage. Deep-copied like every other StageIR payload;
+                # statement order (source_order) established at lowering is
+                # preserved so branch evaluation and branch-row emission are
+                # deterministic.
+                if_statements=copy.deepcopy(getattr(stage, "if_statements", None) or []),
             )
 
         return copied

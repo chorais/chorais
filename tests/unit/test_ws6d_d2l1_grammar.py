@@ -477,8 +477,15 @@ class TestAC10FailClosedGates:
     # disposition (COMMISSION-02 §8) accepted the immutable lexical binding
     # and typed-expression runtime contracts, so lowering now constructs
     # BindingDeclIR carriage and the runtime evaluator is exercised in
-    # tests/unit/test_ws6d_d2l3_expressions.py. The if/else gate below is
-    # RETAINED: conditional execution remains fail-closed until D2-L4.
+    # tests/unit/test_ws6d_d2l3_expressions.py.
+    #
+    # WS6-D D2-L4 supersession (written attribution): the if/else
+    # fail-closed gate below originally asserted that conditional execution
+    # remains unimplemented ("not executable in D2-L3"). The D2-L4
+    # commission (COMMISSION-02 §§9–11) authorised deterministic if/else
+    # execution, so lowering now constructs ConditionalIR carriage and the
+    # runtime evaluator is exercised in
+    # tests/unit/test_ws6d_d2l4_conditionals.py.
     def test_let_binding_lowered_at_l3(self):
         # D2-L3: authored let bindings lower into BindingDeclIR carriage
         # (typed value operand, deterministic source order) instead of
@@ -488,10 +495,21 @@ class TestAC10FailClosedGates:
         assert [d.name for d in stage.binding_decls] == ["threshold"]
         assert stage.binding_decls[0].value["type"] == "literal"
 
-    def test_if_else_fails_closed_at_lowering(self):
-        source = _scena('    if true {\n      tool greet(value: "x")\n    }')
-        with pytest.raises(ValueError, match="not executable in D2-L3"):
-            _build(source)
+    def test_if_else_carriages_at_l4(self):
+        # D2-L4: authored if/else lowers into ConditionalIR carriage
+        # (typed condition operand, branch statement lists, source order);
+        # Boolean-only conditional admissibility and branch-isolation
+        # runtime evidence is the L4 suite.
+        file_ir = _build(_scena('    if true {\n      tool greet(value: "x")\n    }'))
+        stage = list(file_ir.scenas.values())[0].stages["t__0"]
+        assert len(stage.if_statements) == 1
+        conditional = stage.if_statements[0]
+        assert conditional.condition["type"] == "literal"
+        assert conditional.condition["value_type"] == "boolean"
+        assert conditional.condition["value"] is True
+        assert conditional.then_branch is not None
+        assert conditional.else_branch is None
+        assert conditional.source_order == 0
 
     # ------------------------------------------------------------------
     # WS6-D D2-L2 supersession (written attribution).
@@ -564,10 +582,18 @@ scena > P@1.0 {
 
     def test_successful_parse_is_not_execution_authorisation(self):
         # Parse succeeds for every authorised D2 syntax shape, but lowering
-        # rejects every construct whose runtime contract is deferred. As of
-        # D2-L3 the smoke fixture's let bindings lower successfully and the
-        # remaining failure is the if/else gate (D2-L4 pending).
+        # rejects every construct whose runtime contract is deferred.
+        #
+        # WS6-D D2-L4 supersession (written attribution): the smoke
+        # fixture's let bindings (D2-L3) and if/else (D2-L4) now lower
+        # successfully, so the fail-closed if/else gate no longer fires.
+        # The remaining lowering failure is the fixture's pre-existing
+        # unversioned selection-policy reference ``highest_compatible``
+        # (L2 gate, masked until now by the if/else gate). Fixture
+        # re-authoring is diagnostic-only and remains Authority-reserved;
+        # the versioned-policy carriage requirement is evidenced in
+        # tests/unit/test_ws6d_d2l2_uses.py.
         parsed = _parse(SMOKE_FIXTURE.read_text())
         assert parsed
-        with pytest.raises(ValueError, match="not executable in D2-L3"):
+        with pytest.raises(ValueError, match="versioned reference"):
             _build(SMOKE_FIXTURE.read_text())

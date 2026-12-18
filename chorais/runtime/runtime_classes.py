@@ -835,9 +835,11 @@ def _freeze_value(value: Any) -> Any:
         return value
     if isinstance(value, Mapping):
         return _freeze_mapping(value)
-    if isinstance(value, list):
-        return tuple(_freeze_value(item) for item in value)
-    if isinstance(value, tuple):
+    if isinstance(value, (list, tuple)):
+        # D2-L4 (COMMISSION-02 §9): conditional payload shapes (if-statement
+        # trees with ``then_branch``/``else_branch`` statement lists) must
+        # survive ExecutableStage deep-freeze, so lists freeze deeply to
+        # tuples exactly as the D2-L3 binding-decl payloads already do.
         return tuple(_freeze_value(item) for item in value)
     return value
 

@@ -24,9 +24,11 @@ from chord.ir.types import (
     AssemblyRefIR,
     BindingDeclIR,
     BooleanIR,
+    BranchIR,
     ChordFileIR,
     ChorusIR,
     ClusterIR,
+    ConditionalIR,
     ConcurrencyDeterminismIR,
     DependencyIR,
     DenyIR,
@@ -1068,21 +1070,21 @@ class IRBuilder:
             # bindings are constructed here, fail-closed (duplicate names,
             # reserved root names, forward/unknown references, index segments
             # on lexical references and non-finite literals all reject
-            # loudly). This supersedes the L1 blanket binding gate; the
-            # if/else gate below is UNCHANGED — conditional execution remains
-            # fail-closed until the accepted D2-L4 runtime contract.
+            # loudly). This supersedes the L1 blanket binding gate.
             stage_name_for_gate = str(data.get("name") or "").strip()
             binding_decls = self._build_stage_bindings(
                 data.get("binding_decls"),
                 stage_name=stage_name_for_gate,
             )
-            if_statements = data.get("if_statements")
-            if isinstance(if_statements, list) and if_statements:
-                raise ValueError(
-                    f"Conditional execution in stage '{stage_name_for_gate}' is "
-                    "not executable in D2-L3 (fail-closed): the if/else runtime "
-                    "contract is accepted at D2-L4 (COMMISSION-02 §6.3/§9)"
-                )
+            # WS6-D D2-L4 (COMMISSION-02 §§9–11, IMP-07): conditionals are
+            # constructed here, fail-closed on their typed condition operand
+            # and branch statement shapes. This supersedes the L1/L2/L3
+            # blanket if/else gate: the D2-L4 runtime contract (Boolean-only
+            # conditions, exactly-one-branch execution, no second scheduler)
+            # is carried in the runtime pre-pass, evidenced in
+            # tests/unit/test_ws6d_d2l4_conditionals.py. A successful parse
+            # and lowering still never imply execution authorisation outside
+            # the accepted D2-L4 contract (COMMISSION-02 §6.3).
 
             name = str(data.get("name") or "").strip()
             if not name:
@@ -1107,6 +1109,20 @@ class IRBuilder:
                 explicit_stage_type.strip()
                 if isinstance(explicit_stage_type, str) and explicit_stage_type.strip()
                 else "custom"
+            )
+
+            # D2-L4: conditionals are constructed after the stage lexical
+            # scope is known — every stage binding is visible to every
+            # conditional (the runtime pre-pass evaluates the full stage
+            # scope before any conditional; binding_decls and if_statements
+            # carry separate source_order counters so in-source interleaving
+            # is not reconstructible — the recorded D2-L4 contract).
+            name_for_conditionals = str(data.get("name") or "").strip()
+            if_statements = self._build_stage_conditionals(
+                data.get("if_statements"),
+                stage_name=name_for_conditionals,
+                visible_bindings=frozenset(binding.name for binding in binding_decls),
+                default_kind=explicit_stage_type,
             )
 
             invocations = self._build_stage_invocations(
@@ -1222,6 +1238,7 @@ class IRBuilder:
                 barrier_stages=barrier_stages,
                 stage_type=stage_type,
                 binding_decls=binding_decls,
+                if_statements=if_statements,
             )
 
         # J.3: Post-process determinism metadata (canonical order + dependency edges)
@@ -1385,6 +1402,197 @@ class IRBuilder:
         immutable lexical binding scope, fail-closed. Delegates to the
         module-level constructor sharing the closed operand-shape contract."""
         return _build_stage_binding_decls(binding_decls, stage_name=stage_name)
+
+    # ------------------------------------------------------------------
+    # WS6-D D2-L4 (COMMISSION-02 §§9–11, IMP-07): conditional execution
+    # construction. Fail-closed on the typed condition operand and branch
+    # statement shapes; the runtime contract (Boolean-only conditions,
+    # exactly-one-branch execution, no second scheduler) is carried by the
+    # stage-executor conditional pre-pass.
+    # ------------------------------------------------------------------
+
+    def _build_stage_conditionals(
+        self,
+        if_statements: Any,
+        *,
+        stage_name: str,
+        visible_bindings: frozenset[str],
+        default_kind: str | None,
+    ) -> list[ConditionalIR]:
+        """Construct a stage's conditional statements, fail-closed.
+
+        ``visible_bindings`` are the stage-scope lexical names visible to
+        every top-level condition (the runtime pre-pass evaluates the full
+        stage scope before any conditional). Empty input yields an empty
+        list so conditional-free stages keep their exact prior shape.
+        """
+        if if_statements is None:
+            return []
+        if not isinstance(if_statements, list):
+            raise ValueError(
+                f"Stage '{stage_name}' if_statements must be a list of "
+                f"conditional statements, got {type(if_statements).__name__}"
+            )
+        return [
+            self._build_conditional(
+                raw,
+                stage_name=stage_name,
+                conditional_path=f"if[{index}]",
+                visible_bindings=visible_bindings,
+                default_kind=default_kind,
+                source_default=index,
+            )
+            for index, raw in enumerate(if_statements)
+        ]
+
+    def _build_conditional(
+        self,
+        raw: Any,
+        *,
+        stage_name: str,
+        conditional_path: str,
+        visible_bindings: frozenset[str],
+        default_kind: str | None,
+        source_default: int,
+    ) -> ConditionalIR:
+        """Construct one conditional statement, recursively validating its
+        typed condition operand and both branch statement lists."""
+        if not isinstance(raw, dict) or raw.get("type") != "if_statement":
+            declared_type = (
+                repr(raw.get("type"))
+                if isinstance(raw, dict)
+                else type(raw).__name__
+            )
+            raise ValueError(
+                f"Stage '{stage_name}' conditional '{conditional_path}' is a "
+                "malformed conditional statement (expected type "
+                f"'if_statement', got {declared_type})"
+            )
+        condition = raw.get("condition")
+        if not isinstance(condition, dict):
+            raise ValueError(
+                f"Stage '{stage_name}' conditional '{conditional_path}' must "
+                f"carry a typed condition operand, got {type(condition).__name__}"
+            )
+        _validate_condition_operand_dict(
+            condition,
+            stage_name=stage_name,
+            conditional_path=conditional_path,
+        )
+        _classify_conditional_references(
+            condition,
+            stage_name=stage_name,
+            conditional_path=conditional_path,
+            what="condition",
+            visible_bindings=visible_bindings,
+        )
+        then_statements = self._build_branch_statements(
+            raw.get("then_branch"),
+            stage_name=stage_name,
+            conditional_path=f"{conditional_path}.then",
+            visible_bindings=visible_bindings,
+            default_kind=default_kind,
+        )
+        else_raw = raw.get("else_branch")
+        else_branch: BranchIR | None = None
+        if else_raw is not None:
+            else_branch = BranchIR(
+                statements=self._build_branch_statements(
+                    else_raw,
+                    stage_name=stage_name,
+                    conditional_path=f"{conditional_path}.else",
+                    visible_bindings=visible_bindings,
+                    default_kind=default_kind,
+                )
+            )
+        source_order = self._coerce_non_negative_int(
+            raw.get("source_order"), default=source_default
+        )
+        return ConditionalIR(
+            condition=copy.deepcopy(condition),
+            then_branch=BranchIR(statements=then_statements),
+            else_branch=else_branch,
+            source_order=source_order,
+        )
+
+    def _build_branch_statements(
+        self,
+        statements: Any,
+        *,
+        stage_name: str,
+        conditional_path: str,
+        visible_bindings: frozenset[str],
+        default_kind: str | None,
+    ) -> list[BindingDeclIR | InvocationIR | ConditionalIR]:
+        """Construct one branch's in-source-order statement list.
+
+        Branch scope = enclosing scope ∪ bindings declared so far in this
+        branch; nested conditionals see the branch bindings declared before
+        their walk point (lazy evaluation mirrors lowering visibility).
+        Admitted statements: binding declarations, invocation rows and nested
+        conditionals. goto/when/on_error/with/as are excluded at grammar
+        level (LANG-D07) and rejected here as malformed branch statements.
+        """
+        if not isinstance(statements, list):
+            raise ValueError(
+                f"Stage '{stage_name}' conditional '{conditional_path}' branch "
+                f"must be a list of statements, got {type(statements).__name__}"
+            )
+        out: list[BindingDeclIR | InvocationIR | ConditionalIR] = []
+        # Branch-scope bindings declared so far (name -> source_order).
+        declared: dict[str, int] = {}
+        for raw in statements:
+            if not isinstance(raw, dict):
+                raise ValueError(
+                    f"Stage '{stage_name}' conditional '{conditional_path}' "
+                    f"branch carries a non-dict statement ({type(raw).__name__})"
+                )
+            stmt_type = raw.get("type")
+            if stmt_type == "binding_decl":
+                decl = _build_branch_binding_decl(
+                    raw,
+                    stage_name=stage_name,
+                    conditional_path=conditional_path,
+                    visible_bindings=visible_bindings,
+                    declared=declared,
+                )
+                out.append(decl)
+                declared[decl.name] = decl.source_order
+            elif stmt_type == "if_statement":
+                nested_index = sum(
+                    1 for stmt in out if isinstance(stmt, ConditionalIR)
+                )
+                out.append(
+                    self._build_conditional(
+                        raw,
+                        stage_name=stage_name,
+                        conditional_path=f"{conditional_path}.if[{nested_index}]",
+                        visible_bindings=frozenset({*visible_bindings, *declared}),
+                        default_kind=default_kind,
+                        source_default=nested_index,
+                    )
+                )
+            elif "target" in raw:
+                # Invocation row (implicit CapitalCase or explicitly prefixed
+                # kind). Built through the shared stage-invocation constructor
+                # so kind anchoring, DSL-name mapping and alias carriage are
+                # byte-identical with stage-level rows.
+                out.extend(
+                    self._build_stage_invocations(
+                        [raw],
+                        stage_name=stage_name,
+                        default_kind=default_kind,
+                    )
+                )
+            else:
+                raise ValueError(
+                    f"Stage '{stage_name}' conditional '{conditional_path}' "
+                    f"branch carries an unsupported statement (type "
+                    f"{stmt_type!r}, keys {sorted(raw)}); branch bodies admit "
+                    "only bindings, invocations and nested conditionals "
+                    "(LANG-D07)"
+                )
+        return out
 
     def _build_stage_invocations(
         self,
@@ -3779,6 +3987,274 @@ def _build_stage_binding_decls(binding_decls: Any, *, stage_name: str) -> list[B
         )
     result.sort(key=lambda decl: (decl.source_order, decl.name))
     return result
+
+
+# ==========================================================================
+# WS6-D D2-L4 (COMMISSION-02 §§9–11, IMP-07): conditional execution
+# construction. Condition-framed siblings of the D2-L3 binding helpers above
+# so the closed operand-shape contract stays in one module. The condition
+# messages are deliberately NOT the binding messages: L3 binding diagnostics
+# are digest-stable and are never reworded here.
+#
+# Visibility contract (recorded D2-L4 design):
+#   - top-level conditionals see the full stage lexical scope (the runtime
+#     pre-pass evaluates every stage binding before any conditional;
+#     binding_decls and if_statements carry separate source_order counters
+#     so in-source interleaving is not reconstructible);
+#   - branch statements see the enclosing scope plus the branch bindings
+#     declared before their walk point; nested conditionals inherit the
+#     branch visibility at their walk point (lazy evaluation);
+#   - forward references within a scope are rejected (same L3 semantics);
+#   - index segments on lexical references are rejected (lexical values are
+#     scalar); WS-3 reference roots accept index segments (existing WS-3
+#     numeric-segment compatibility, COMMISSION-02 §4).
+# ==========================================================================
+
+
+def _validate_condition_operand_dict(
+    operand: Any, *, stage_name: str, conditional_path: str
+) -> None:
+    """Recursively validate a conditional's typed condition operand dict
+    against the closed D2 operand shapes (literal/reference/expression).
+
+    Condition-framed sibling of ``_validate_binding_operand_dict``: identical
+    shape rules (including non-finite numeric rejection, IMP-09), condition-
+    scoped messages. Raises ValueError on any shape violation.
+    """
+    if not isinstance(operand, dict):
+        raise ValueError(
+            f"Conditional '{conditional_path}' in stage '{stage_name}' "
+            f"carries a non-dict condition operand ({type(operand).__name__})"
+        )
+    operand_type = operand.get("type")
+    if operand_type == "literal":
+        value_type = operand.get("value_type")
+        if value_type not in _BINDING_LITERAL_VALUE_TYPES:
+            raise ValueError(
+                f"Conditional '{conditional_path}' in stage '{stage_name}' "
+                f"has an unsupported condition literal value_type: {value_type!r}"
+            )
+        value = operand.get("value")
+        if value_type == "null":
+            if "value" not in operand or value is not None:
+                raise ValueError(
+                    f"Conditional '{conditional_path}' in stage '{stage_name}' "
+                    "has a null condition literal with a non-null value"
+                )
+        elif value_type == "boolean":
+            if not isinstance(value, bool):
+                raise ValueError(
+                    f"Conditional '{conditional_path}' in stage '{stage_name}' "
+                    "has a boolean condition literal whose value is not a bool"
+                )
+        elif value_type == "integer":
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise ValueError(
+                    f"Conditional '{conditional_path}' in stage '{stage_name}' "
+                    "has an integer condition literal whose value is not an integer"
+                )
+        elif value_type == "number":
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise ValueError(
+                    f"Conditional '{conditional_path}' in stage '{stage_name}' "
+                    "has a numeric condition literal whose value is not a number"
+                )
+            if not math.isfinite(float(value)):
+                raise ValueError(
+                    f"Conditional '{conditional_path}' in stage '{stage_name}' "
+                    "carries a non-finite numeric condition literal: Chord "
+                    "rejects NaN, infinity and out-of-range numeric values "
+                    "(IMP-09, F-C21)"
+                )
+        elif value_type == "string":
+            if not isinstance(value, str):
+                raise ValueError(
+                    f"Conditional '{conditional_path}' in stage '{stage_name}' "
+                    "has a string condition literal whose value is not a string"
+                )
+        return
+    if operand_type == "reference":
+        path = operand.get("path")
+        if (
+            not isinstance(path, list)
+            or not path
+            or not all(isinstance(segment, str) and segment.strip() for segment in path)
+        ):
+            raise ValueError(
+                f"Conditional '{conditional_path}' in stage '{stage_name}' "
+                "has a condition reference operand whose path is not a "
+                "non-empty list of non-empty string segments"
+            )
+        kinds = operand.get("segment_kinds")
+        if kinds is not None:
+            if (
+                not isinstance(kinds, list)
+                or len(kinds) != len(path)
+                or not all(kind in _BINDING_REFERENCE_SEGMENT_KINDS for kind in kinds)
+            ):
+                raise ValueError(
+                    f"Conditional '{conditional_path}' in stage '{stage_name}' "
+                    "has a condition reference operand whose segment_kinds do "
+                    "not match its path segments"
+                )
+        return
+    if operand_type == "expression":
+        op = operand.get("op")
+        if op not in EXPRESSION_OPS:
+            raise ValueError(
+                f"Conditional '{conditional_path}' in stage '{stage_name}' "
+                f"uses an unsupported condition expression operator: {op!r}"
+            )
+        operands = operand.get("operands")
+        if not isinstance(operands, list) or not operands:
+            raise ValueError(
+                f"Conditional '{conditional_path}' in stage '{stage_name}' "
+                "has a condition expression operand with an empty operand list"
+            )
+        for child in operands:
+            _validate_condition_operand_dict(
+                child,
+                stage_name=stage_name,
+                conditional_path=conditional_path,
+            )
+        return
+    raise ValueError(
+        f"Conditional '{conditional_path}' in stage '{stage_name}' has an "
+        f"unsupported condition operand type: {operand_type!r}"
+    )
+
+
+def _classify_conditional_references(
+    operand: Any,
+    *,
+    stage_name: str,
+    conditional_path: str,
+    what: str,
+    visible_bindings: frozenset[str],
+) -> None:
+    """Classify every reference operand in a condition operand dict.
+
+    WS-3 roots resolve at runtime through the single resolver chain (index
+    segments included). Lexical roots must be visible in the evaluation
+    scope at the conditional's walk point; forward references within the
+    same scope and unknown names are rejected explicitly.
+    """
+    for path, kinds in _iter_reference_operands(operand):
+        root = str(path[0])
+        if root in WS3_BINDING_ROOT_NAMES:
+            continue
+        if root in visible_bindings:
+            if any(kind == "index" for kind in kinds):
+                raise ValueError(
+                    f"Conditional '{conditional_path}' in stage '{stage_name}' "
+                    f"{what} references lexical binding '{root}' with an index "
+                    "segment; lexical values are scalar and index segments on "
+                    "lexical references are not authorised"
+                )
+            continue
+        raise ValueError(
+            f"Conditional '{conditional_path}' in stage '{stage_name}' {what} "
+            f"references undeclared name '{root}': not a lexical binding "
+            "visible at this conditional's evaluation point and not a WS-3 "
+            "reference root ("
+            + ", ".join(sorted(WS3_BINDING_ROOT_NAMES))
+            + ") (F-C19)"
+        )
+
+
+def _build_branch_binding_decl(
+    raw: Any,
+    *,
+    stage_name: str,
+    conditional_path: str,
+    visible_bindings: frozenset[str],
+    declared: dict[str, int],
+) -> BindingDeclIR:
+    """Construct one branch-scope ``let`` binding, fail-closed.
+
+    Branch scope rules mirror the stage scope (COMMISSION-02 §5.3/§5.4,
+    F-L3-29..F-L3-38): reserved WS-3 roots and the runtime ``__`` prefix are
+    rejected, names are unique within the branch scope, values are closed
+    typed operand dicts, and reference operands must resolve to a WS-3 root,
+    an enclosing-scope binding or an earlier binding in the same branch
+    scope. Shadowing an outer binding is the authorised nested-scope form
+    (F-L3-33/F-C26); duplicating a name within one branch scope is not.
+    """
+    name = raw.get("name")
+    if not isinstance(name, str) or not name.strip():
+        raise ValueError(
+            f"Stage '{stage_name}' conditional '{conditional_path}' branch "
+            "carries a lexical binding with an empty name"
+        )
+    name = name.strip()
+    if name in WS3_BINDING_ROOT_NAMES:
+        raise ValueError(
+            f"Lexical binding '{name}' in stage '{stage_name}' conditional "
+            f"'{conditional_path}' branch collides with a reserved WS-3 "
+            "reference root (namespace separation, COMMISSION-02 §5.4); "
+            "lexical names must not shadow: "
+            + ", ".join(sorted(WS3_BINDING_ROOT_NAMES))
+        )
+    if name.startswith("__"):
+        raise ValueError(
+            f"Lexical binding '{name}' in stage '{stage_name}' conditional "
+            f"'{conditional_path}' branch uses the reserved runtime '__' "
+            "name prefix; reserved runtime channels are not author-addressable"
+        )
+    if name in declared:
+        raise ValueError(
+            f"Lexical binding '{name}' in stage '{stage_name}' conditional "
+            f"'{conditional_path}' branch is declared more than once in the "
+            "same lexical scope; bindings are immutable and unique per scope "
+            "(COMMISSION-02 §5.3, F-L3-30)"
+        )
+    value = raw.get("value")
+    if not isinstance(value, dict):
+        raise ValueError(
+            f"Lexical binding '{name}' in stage '{stage_name}' conditional "
+            f"'{conditional_path}' branch must carry a typed operand value, "
+            f"got {type(value).__name__}"
+        )
+    _validate_binding_operand_dict(value, binding_name=name, stage_name=stage_name)
+    source_order = raw.get("source_order")
+    if isinstance(source_order, bool) or not isinstance(source_order, int) or source_order < 0:
+        source_order = 0
+    # Reference classification: WS-3 roots pass through; lexical roots must
+    # be visible (enclosing scopes or earlier in this branch scope).
+    for path, kinds in _iter_reference_operands(value):
+        root = str(path[0])
+        if root in WS3_BINDING_ROOT_NAMES:
+            continue
+        if root in visible_bindings or root in declared:
+            if any(kind == "index" for kind in kinds):
+                raise ValueError(
+                    f"Lexical binding '{name}' in stage '{stage_name}' "
+                    f"conditional '{conditional_path}' branch references "
+                    f"binding '{root}' with an index segment; lexical values "
+                    "are scalar and index segments on lexical references are "
+                    "not authorised"
+                )
+            continue
+        if root == name:
+            raise ValueError(
+                f"Lexical binding '{name}' in stage '{stage_name}' conditional "
+                f"'{conditional_path}' branch forward-references itself; "
+                "forward references and cyclic lexical dependencies are "
+                "rejected explicitly (F-L3-36/F-L3-38)"
+            )
+        raise ValueError(
+            f"Lexical binding '{name}' in stage '{stage_name}' conditional "
+            f"'{conditional_path}' branch references undeclared name '{root}': "
+            "not a lexical binding visible at this declaration point and not "
+            "a WS-3 reference root ("
+            + ", ".join(sorted(WS3_BINDING_ROOT_NAMES))
+            + ") (F-L3-37)"
+        )
+    return BindingDeclIR(
+        name=name,
+        value=copy.deepcopy(value),
+        source_order=source_order,
+    )
 
 
 # WS6-D D2-L2 (COMMISSION-02 §7, IMP-02/IMP-03): predicate and selection-
