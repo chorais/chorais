@@ -563,9 +563,17 @@ class _Emitter:
     def _emit_chorus_uses_block(self, uses: list[DependencyIR], indent: str) -> list[str]:
         lines = [f"{indent}uses {{"]
         for dep in sorted(uses, key=lambda item: (item.dependency_type, item.alias, item.name, item.version)):
-            lines.append(
-                f"{indent}  {dep.dependency_type} {dep.name}@{dep.version} as {dep.alias}"
-            )
+            # WS6-D D2-L2 (COMMISSION-02 §7, IMP-02/IMP-03): additive emission
+            # of predicate filtering and versioned selection-policy carriage.
+            # Classic entries keep their byte-identical single-line shape.
+            # Grammar order: type name@version [where expr] [select policy "p"] as alias.
+            clauses = f"{dep.dependency_type} {dep.name}@{dep.version}"
+            if dep.predicate is not None:
+                clauses += f" where {_render_predicate_operand(dep.predicate)}"
+            if dep.select_policy is not None:
+                clauses += f" select policy {json.dumps(dep.select_policy)}"
+            clauses += f" as {dep.alias}"
+            lines.append(f"{indent}  {clauses}")
         lines.append(f"{indent}}}")
         return lines
 
@@ -737,3 +745,94 @@ __all__ = [
     "emit_canonical_common",
     "emit_developer_common",
 ]
+
+
+# ==========================================================================
+# WS6-D D2-L2 (COMMISSION-02 §7): additive predicate rendering for uses
+# entries. The renderer is the exact inverse of the AST visitor's typed
+# operand shapes (literal/reference/expression) so that
+# parse(emit(parse(source))) yields an identical predicate dict — the g26
+# roundtrip contract. Rendering is deterministic and side-effect free.
+# ==========================================================================
+
+
+def _render_predicate_operand(operand: dict, _context: str = "or") -> str:
+    """Render a typed predicate operand dict back to Chord expression text.
+
+    ``_context`` records the binding tightness of the enclosing operator so
+    precedence-correct parentheses are emitted: values used are "or",
+    "and", "not" and "comparison-operand".
+    """
+    operand_type = operand.get("type")
+    if operand_type == "literal":
+        value_type = operand["value_type"]
+        value = operand["value"]
+        if value_type == "boolean":
+            return "true" if value else "false"
+        if value_type == "null":
+            return "null"
+        if value_type == "string":
+            return json.dumps(value)
+        # integer/number: repr is deterministic for finite int/float and
+        # re-parses to the same value type (int stays int, float stays float).
+        return repr(value)
+    if operand_type == "reference":
+        path = operand["path"]
+        kinds = operand.get("segment_kinds") or ["field"] * len(path)
+        rendered = str(path[0])
+        for kind, text in zip(kinds[1:], path[1:]):
+            if kind == "index":
+                # Bracket form re-parses with kind 'index' and the identical
+                # raw text (LANG-AP25..AP30); numeric-segment dotted form
+                # would re-parse as field kind and break the roundtrip.
+                rendered += f"[{text}]"
+            else:
+                rendered += f".{text}"
+        return rendered
+    if operand_type == "expression":
+        return _render_predicate_expression(operand, _context)
+    raise EmitterFormattingError(
+        f"Unsupported predicate operand type: {operand_type!r}"
+    )
+
+
+def _render_predicate_expression(operand: dict, context: str) -> str:
+    op = operand["op"]
+    operands = operand["operands"]
+    if op == "not":
+        rendered = f"not {_render_predicate_operand(operands[0], 'not')}"
+    elif op in {"and", "or"}:
+        rendered = f" {op} ".join(
+            _render_predicate_operand(child, op) for child in operands
+        )
+    else:
+        # Comparison operators: operands are always primaries (literals,
+        # references or parenthesised groups) in the D2 bounded grammar.
+        rendered = f" {op} ".join(
+            _render_predicate_operand(child, "comparison-operand")
+            for child in operands
+        )
+    if _needs_parentheses(op, context):
+        return f"({rendered})"
+    return rendered
+
+
+def _needs_parentheses(op: str, context: str) -> bool:
+    """True when an ``op`` expression must be parenthesised in ``context``
+    so re-parsing recovers the original tree shape (and > not > or >
+    comparison precedence, per the regenerated grammar's orExpr/andExpr/
+    notExpr/comparison chain).
+    """
+    if context == "comparison-operand":
+        # Comparison operands are primaries; every expression needs parens.
+        return True
+    if context == "not":
+        # `not` binds tighter than and/or; a nested and/or needs parens.
+        return op in {"and", "or"}
+    if context == "and":
+        # `and` binds tighter than `or`; nested or needs parens. Nested and
+        # is flattened at parse time and cannot occur as a child.
+        return op == "or"
+    # context == "or": children are and/not/comparison — all tighter; and
+    # nested or is flattened into the parent's operand list.
+    return False

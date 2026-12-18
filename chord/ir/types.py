@@ -870,6 +870,17 @@ class DependencyIR:
     name: str
     version: str
     alias: str
+    # WS6-D D2-L2 (COMMISSION-02 §7, IMP-02/IMP-03, LANG-D03): predicate
+    # filtering and versioned selection-policy carriage on uses entries. Both
+    # default to None so classic (unfiltered) entries keep their existing IR
+    # shape byte-for-byte. ``predicate`` carries the typed expression operand
+    # dict produced by the AST visitor (literal/reference/expression); the
+    # evaluation contract lives in chorais/runtime/uses_resolution.py and
+    # never rewrites candidate identity. ``select_policy`` carries the
+    # canonically unquoted versioned policy reference string ("name@version");
+    # carriage is not execution — policy execution remains D3-deferred.
+    predicate: dict[str, Any] | None = None
+    select_policy: str | None = None
 
     def __init__(
         self,
@@ -879,6 +890,8 @@ class DependencyIR:
         alias: str = "",
         *,
         kind: str | None = None,
+        predicate: dict[str, Any] | None = None,
+        select_policy: str | None = None,
     ) -> None:
         resolved_type = dependency_type if dependency_type is not None else kind
         if resolved_type is None:
@@ -887,6 +900,8 @@ class DependencyIR:
         self.name = name
         self.version = version
         self.alias = alias
+        self.predicate = predicate
+        self.select_policy = select_policy
 
     @property
     def kind(self) -> str:

@@ -53,3 +53,40 @@ The following D2-L1-adjacent files are **not** XM8 manifest members and therefor
 - The XM8 manifest file itself has NOT been edited: pre-authorisation SHA-256 `88747390c108686517767b9acb4dd7ebb275208d5199b2fd05ed7e522e83d922` recomputed and exact at ledger recording; membership 399; status locked.
 - All 8 lockdown subfailures are accounted for: 7 new D2-L1 entries (above) + 1 standing D1-1 entry. Every drifted member is an exact match to surfaces authorised by COMMISSION-02 §6 / D1, or already ledgered. **Zero unexplained drift.**
 - Manifest re-freeze (updating frozen digests) is NOT performed and remains Authority-reserved.
+
+---
+
+# WS6-D D2-L2 Addendum — XM8 Interim Drift Ledger (D2-L2 Entry Batch)
+
+- **Ledger addendum ID**: WS6D-D2-COMM02-L2-XM8-DRIFT-LEDGER-01
+- **Phase/Milestone**: WS6-D / D2-L2 (Predicate-Filtered uses and Selection-Policy Carriage)
+- **Instrument**: COMMISSION-02 §7, §14, §15; L1 checkpoint disposition §6 (drift reconciliation requirement)
+- **Classification**: XM8 LOCKED — manifest UNTOUCHED. Re-freeze remains Authority-reserved.
+
+## Full-run verification (D2-L2 final)
+
+Evidence: `tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/D2L2-full-run.txt` — **20,338 passed, 37 skipped, 9 failed**, every failure being one member subfailure (`SUBFAILED`) of `tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions`. Zero non-lockdown test failures. All 9 subfailures are attributed below. An independent full-manifest digest sweep confirmed **zero unexpected drift** among the remaining frozen members (390/390 non-drifted members exact).
+
+## New / updated D2-L2 entries (3 members, all authorised by COMMISSION-02 §7)
+
+| # | Member | Digest status pre-D2-L2 | Current digest (post-D2-L2) | Authority basis |
+|---|---|---|---|---|
+| D2L2-1 | `chord/ir/builder.py` | D2L1-1 post-L1 digest `6501f46f…fb63d74` (superseded) | `01fce7ea3b2000c88da71377a4ff20b8ab1aaf425b349eb086a639e2e7451a83` | COMMISSION-02 §7 (predicate/selection-policy carriage into `DependencyIR`; supersession of the L1 fail-closed lowering boundary for these two constructs only) |
+| D2L2-2 | `chord/ir/types.py` | D2L1-2 post-L1 digest `f0646c87…eb44081a` (superseded) | `b8de1f3ec89c8f437d7981b1e3575415eb84f380ff552e36c6fd7ffba8c1ee42` | COMMISSION-02 §7 (`DependencyIR.predicate` / `DependencyIR.select_policy` carriage fields) |
+| D2L2-3 | `chord/emitter/common.py` | frozen `97e89a4262553e5900e4b136e709815983d62e924884163d967bb6af4b73a374` (first drifted at D2-L2) | `7af9cf0a61316429d36286c1c15d846b3118a53d33f6fbb6050e3867f4f8954b` | COMMISSION-02 §7 / L2-AC01 emitter roundtrip (predicate-clause and selection-policy emission so `emit_scena` roundtrips filtered uses faithfully) |
+
+## Unchanged entries carried forward (6 members)
+
+- **D1-1 (standing, operative)**: `chorais/runtime/stage_executor.py` — current digest still exactly the D1 post-digest `7567ff5b…c62d0a`; zero D2-L2 delta.
+- **Unchanged D2-L1 entries**: `chord/ir/validator.py` (`4b15bf12…`), `chord/parser/ast.py` (`8c32aa37…`), `chord/parser/generated/ChordLexer.py` (`0d43493a…`), `chord/parser/generated/ChordParser.py` (`e6add187…`), `chord/parser/generated/ChordVisitor.py` (`63e03003…`) — each recomputed at D2-L2 and byte-identical to their D2L1 ledger digests.
+
+## Non-member changes at D2-L2 (no ledger entry required)
+
+- `chorais/runtime/hydration.py`, `chorais/runtime/uses_resolution.py` (new) — **not XM8 manifest members** (verified against the 399-member manifest); hydration gains additive `resolution_evidence` carriage and filtered-uses routing.
+- Test/fixture/evidence artifacts — additive.
+
+## Integrity statement (D2-L2)
+
+- The XM8 manifest file has NOT been edited: pre-authorisation SHA-256 `88747390c108686517767b9acb4dd7ebb275208d5199b2fd05ed7e522e83d922` recomputed exact; membership 399; status locked.
+- All 9 lockdown subfailures are accounted for: 1 standing D1-1 entry + 5 unchanged D2-L1 entries + 2 updated D2-L1 entries (D2L2-1, D2L2-2) + 1 new D2-L2 entry (D2L2-3). **Zero unexplained drift.**
+- No failure has been relabelled PASS; the 9 subfailures remain visible in all subsequent regression reporting until an authorised re-freeze.

@@ -1,0 +1,15 @@
+  /Users/calum.shaw-mackay/dev/chorais/chorais/web/security/audit.py:211: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    timestamp=datetime.utcnow().isoformat(),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SUBFAILED(path='chorais/runtime/stage_executor.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chord/emitter/common.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chord/ir/builder.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chord/ir/types.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chord/ir/validator.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chord/parser/ast.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chord/parser/generated/ChordLexer.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chord/parser/generated/ChordParser.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chord/parser/generated/ChordVisitor.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+9 failed, 20338 passed, 37 skipped, 370428 warnings, 1628 subtests passed in 737.32s (0:12:17)

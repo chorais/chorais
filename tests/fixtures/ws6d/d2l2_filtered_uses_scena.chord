@@ -1,0 +1,31 @@
+// WS6-D D2-L2 (COMMISSION-02 §7, IMP-02/IMP-03): predicate-filtered uses
+// fixture. The scena carries one persona uses entry with a typed predicate
+// and a versioned selection-policy reference. Resolution semantics are
+// exercised in tests/unit/test_ws6d_d2l2_uses.py against a real registry
+// hub; this fixture evidences the authored surface and lowering carriage.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > MainSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FilteredUses@1.0 {
+  run {
+    chorus: MainSuite@1.0
+  }
+  uses {
+    persona Reviewer@1.0 where capability == "review" select policy "highest_compatible@1.0" as Rev
+  }
+  stage T : tool {
+    goto End
+  }
+  stage End {}
+  entry_stage: T
+}

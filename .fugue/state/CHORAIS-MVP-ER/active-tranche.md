@@ -1317,3 +1317,24 @@ WS-1..WS-11 per the accepted tranche proposal (`CHORAIS-MVP-EXECUTION-REALISATIO
 - **One local L1 checkpoint commit executed** (D-6): full L1 implementation + group fixes + additive evidence + Authority instruments; XM8 manifest unchanged; hash in the addendum entry below; LOCAL ONLY, NO PUSH.
 - **D2-L2 commenced** (D-7) per COMMISSION-02 §7 — predicate-filtered uses + selection-policy carriage; restrictions and L2-AC01..AC08 binding; STOP at L2/L3.
 - **Posture**: WS6-D OPEN — D1 COMPLETE, D2-L1 COMPLETE (conditionally accepted), D2-L2 IN PROGRESS; XM8 locked `88747390…`/399/UNTOUCHED (D1-1/D1-2 + D2L1-1..7); NO remote push; records additive.
+
+- **ADDENDUM — L1 checkpoint commit hash**: `6489fb99716fefabf9c9aa78ed4dc7814b776678` (parent `1919440b…`, zero XM8-manifest delta, LOCAL ONLY, NO PUSH).
+
+## WS6-D D2-L2 COMPLETE — PREDICATE-FILTERED USES AND SELECTION-POLICY CARRIAGE; 8/8 L2 GATES PASS; STOPPED AT L2/L3 BOUNDARY (2026-12-18)
+
+- **D2-L2 delivered** per COMMISSION-02 §7 on L1 checkpoint `6489fb99…`: typed predicate-filtered uses resolution (`chorais/runtime/uses_resolution.py` — deterministic discovery, shared version-equivalence source, fixed typed-equality oracle, exactly-one-survivor rule, frozen JSON-safe resolution records); predicate/selection-policy carriage into `DependencyIR` (`chord/ir/builder.py`, `chord/ir/types.py` — supersedes the L1 fail-closed boundary for these two constructs only); emitter predicate/policy emission (`chord/emitter/common.py`) for faithful roundtrip; hydration routing + additive `resolution_evidence` (`chorais/runtime/hydration.py`); typed `UsesResolutionError` family.
+- **Carriage ≠ execution**: carried policies never narrow candidates; ambiguity raised even with a policy (D3-deferred execution); no silent first-match; Registry stewardship untouched; PPRST separation preserved; `let`/`if` and other deferred contracts remain fail-closed; scheduler zero delta.
+- **Evidence**: L2 suite `tests/unit/test_ws6d_d2l2_uses.py` 48 passed (L2-AC01..AC08 8/8 PASS); L1 grammar suite 49 passed; targeted WS6/emitter/hydration suites green (129/113/68); **full regression `D2L2-full-run.txt` 20,338 passed / 37 skipped / 9 failed — all XM8 lockdown digest subfailures, 9/9 attributed** (standing D1-1 + 5 unchanged D2L1 + updated D2L1 `builder.py`/`types.py` + NEW D2L2 `emitter/common.py`); manifest `88747390…`/399/locked UNTOUCHED; independent full-manifest sweep zero unexplained drift; re-freeze Authority-reserved.
+- **L2 report**: `tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/WS6D-D2-COMM02-L2-USES-AND-SELECTION-POLICY-IMPLEMENTATION-REPORT-01.md`; drift ledger addendum: `WS6D-D2-COMM02-L1-XM8-DRIFT-LEDGER-01.md` (D2-L2 section).
+- **No commit, NO remote push** — changes uncommitted on the `6489fb99` lineage pending Authority direction.
+- **Posture**: **WS6-A CLOSED; WS6-B CLOSED; WS6-C CLOSED WITH RECORDED QUALIFICATIONS; WS6-D OPEN — D1 COMPLETE (GREEN); D2-L1 COMPLETE (conditionally accepted); D2-L2 COMPLETE (8/8 PASS) — STOPPED AT THE D2-L2/D2-L3 BOUNDARY awaiting Authority checkpoint acceptance; D2-L3..L5 and D3..D7 not started; WS-7 UNOPENED; WS-LE designated, UNOPENED; R-28 CLOSED; R-17/R-27/R-29/R-30 OPEN; consensus UNWIRED; Registry untouched; pause #1 WS6-D + pause #5 CCE exceptions ACTIVE (expire at WS6-D closure); O-R10 GRANTED within adapter boundary; other ten pauses IN FORCE; XM8 locked `88747390…`/399/X.M.8 (manifest UNTOUCHED; interim ledger 11 attributed members); XM7 verified; HEAD `6489fb99…` + uncommitted D2-L2 changes; TWO local commits; NO remote push; records additive.**
+
+## WS6-D D2-L2 CONDITIONALLY ACCEPTED; L2 CHECKPOINT COMMIT AUTHORISED; D2-L3 COMMENCED (2026-12-18)
+
+- **L2 disposition recorded verbatim** (programme history): D2-L2 CONDITIONALLY ACCEPTED; L2-AC01..AC08 accepted PASS; nine XM8 lockdown subfailures remain known, attributed failures; no re-freeze authorised; test-remediation approach accepted with no weakening or suppression.
+- **D2-L3 acceptance matrix recorded verbatim** (programme history): F-L3-01..F-L3-48 individually evidenced; L3-AC01..AC12 gates; typed five-scalar evaluator, immutable `let`, no coercion, non-finite rejection; L4-capability tests run against the L3 evaluator directly.
+- **One local L2 checkpoint commit executed** (D-5): L2 implementation + evidence + the two new Authority instruments; XM8 manifest unchanged; hash in the addendum entry below; LOCAL ONLY, NO PUSH.
+- **D2-L3 commenced** (D-6) per COMMISSION-02 §8 + acceptance matrix; STOP at L3/L4.
+- **Posture**: WS6-D OPEN — D1 COMPLETE, D2-L1 COMPLETE (conditionally accepted), D2-L2 COMPLETE (conditionally accepted), D2-L3 IN PROGRESS; XM8 locked `88747390…`/399/UNTOUCHED (ledger 11 attributed members); NO remote push; records additive.
+
+- **ADDENDUM — L2 checkpoint commit hash**: (recorded after commit; parent `6489fb99…`, zero XM8-manifest delta, LOCAL ONLY, NO PUSH).

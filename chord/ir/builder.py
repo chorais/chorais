@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import re
 import ast
+import copy
 import warnings
 from dataclasses import dataclass, field
 from typing import Any, Literal, cast
@@ -34,6 +35,7 @@ from chord.ir.types import (
     ExpansionIR,
     ErrorRouteIR,
     EventRouteIR,
+    EXPRESSION_OPS,
     GraphDirectiveIR,
     GraphIR,
     HeredocIR,
@@ -1807,23 +1809,31 @@ class IRBuilder:
                 continue
             if not isinstance(name_info, dict):
                 continue
-            # WS6-D D2-L1 fail-closed boundary (COMMISSION-02 §6.3): predicate
-            # filtering and versioned selection-policy carriage parse, but
-            # their runtime contract is accepted only at D2-L2. Silent
-            # first-match / unfiltered discovery is never implied by a
-            # successful parse.
-            if entry.get("predicate") is not None:
-                raise ValueError(
-                    f"Predicate-filtered uses entry '{alias}' is not executable "
-                    "in D2-L1 (fail-closed): the predicate-filter runtime "
-                    "contract is accepted at D2-L2 (COMMISSION-02 §6.3/§7)"
-                )
-            if entry.get("select_policy") is not None:
-                raise ValueError(
-                    f"Selection-policy uses entry '{alias}' is not executable "
-                    "in D2-L1 (fail-closed): the selection-policy carriage "
-                    "contract is accepted at D2-L2 (COMMISSION-02 §6.3/§7)"
-                )
+            # WS6-D D2-L2 (COMMISSION-02 §7, IMP-02/IMP-03): the predicate
+            # filtering and selection-policy carriage runtime contracts are now
+            # accepted. Carriage is validated and typed here; evaluation lives
+            # in chorais/runtime/uses_resolution.py. Carriage is NOT policy
+            # execution — selection-policy execution remains D3-deferred, and
+            # ambiguity is never silently resolved (L2-AC06).
+            predicate_raw = entry.get("predicate")
+            if predicate_raw is not None:
+                if not isinstance(predicate_raw, dict):
+                    raise ValueError(
+                        f"Predicate on uses entry '{alias}' must be a typed "
+                        "expression operand dict (literal/reference/expression), "
+                        f"got {type(predicate_raw).__name__}"
+                    )
+                _validate_predicate_operand_dict(predicate_raw, alias)
+            select_policy_raw = entry.get("select_policy")
+            select_policy: str | None = None
+            if select_policy_raw is not None:
+                if not isinstance(select_policy_raw, str) or not select_policy_raw.strip():
+                    raise ValueError(
+                        f"Selection policy on uses entry '{alias}' must be a "
+                        "non-empty string literal"
+                    )
+                select_policy = select_policy_raw.strip()
+                _validate_versioned_policy_reference(select_policy, alias)
             name = name_info.get("name")
             version = name_info.get("version")
             if not name or not version or not alias:
@@ -1833,6 +1843,8 @@ class IRBuilder:
                 name=name,
                 version=version,
                 alias=alias,
+                predicate=copy.deepcopy(predicate_raw) if predicate_raw is not None else None,
+                select_policy=select_policy,
             ))
         return result
 
@@ -3483,5 +3495,118 @@ class IRBuilder:
                 ref_str = interp_content
             
             interpolations.append(self._parse_reference(ref_str))
-        
+
         return interpolations if interpolations else None
+
+
+# ==========================================================================
+# WS6-D D2-L2 (COMMISSION-02 §7, IMP-02/IMP-03): predicate and selection-
+# policy carriage validation. Module-level helpers so both the IRBuilder and
+# any future lowering surface share one closed operand-shape contract.
+#
+# Carriage is NOT policy execution: these validators prove that the carried
+# payload is well-formed and typed; evaluation lives in
+# chorais/runtime/uses_resolution.py and ambiguity is never silently
+# resolved (L2-AC06). No arithmetic, no assignment, no side effects.
+# ==========================================================================
+
+_PREDICATE_LITERAL_VALUE_TYPES = frozenset({"integer", "number", "string", "boolean", "null"})
+
+
+def _validate_predicate_operand_dict(operand: Any, alias: Any) -> None:
+    """Recursively validate a typed predicate operand dict against the closed
+    D2-L2 operand shapes (literal/reference/expression).
+
+    Raises ValueError with a uses-entry-scoped message on any shape violation.
+    """
+    if not isinstance(operand, dict):
+        raise ValueError(
+            f"Predicate on uses entry '{alias}' contains a non-dict operand "
+            f"({type(operand).__name__})"
+        )
+    operand_type = operand.get("type")
+    if operand_type == "literal":
+        value_type = operand.get("value_type")
+        if value_type not in _PREDICATE_LITERAL_VALUE_TYPES:
+            raise ValueError(
+                f"Predicate on uses entry '{alias}' has unsupported literal "
+                f"value_type: {value_type!r}"
+            )
+        if value_type == "null":
+            if "value" not in operand or operand["value"] is not None:
+                raise ValueError(
+                    f"Predicate on uses entry '{alias}' has a null literal "
+                    "with a non-null value"
+                )
+        elif value_type == "boolean":
+            if not isinstance(operand.get("value"), bool):
+                raise ValueError(
+                    f"Predicate on uses entry '{alias}' has a boolean literal "
+                    "whose value is not a bool"
+                )
+        elif value_type in {"integer", "number"}:
+            value = operand.get("value")
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise ValueError(
+                    f"Predicate on uses entry '{alias}' has a numeric literal "
+                    "whose value is not a number"
+                )
+        elif value_type == "string":
+            if not isinstance(operand.get("value"), str):
+                raise ValueError(
+                    f"Predicate on uses entry '{alias}' has a string literal "
+                    "whose value is not a string"
+                )
+        return
+    if operand_type == "reference":
+        path = operand.get("path")
+        if (
+            not isinstance(path, list)
+            or not path
+            or not all(isinstance(segment, str) and segment.strip() for segment in path)
+        ):
+            raise ValueError(
+                f"Predicate on uses entry '{alias}' has a reference operand "
+                "whose path is not a non-empty list of non-empty string segments"
+            )
+        return
+    if operand_type == "expression":
+        op = operand.get("op")
+        if op not in EXPRESSION_OPS:
+            raise ValueError(
+                f"Predicate on uses entry '{alias}' uses unsupported expression "
+                f"operator: {op!r}"
+            )
+        operands = operand.get("operands")
+        if not isinstance(operands, list) or not operands:
+            raise ValueError(
+                f"Predicate on uses entry '{alias}' has an expression operand "
+                "with an empty operand list"
+            )
+        for child in operands:
+            _validate_predicate_operand_dict(child, alias)
+        return
+    raise ValueError(
+        f"Predicate on uses entry '{alias}' has unsupported operand type: "
+        f"{operand_type!r}"
+    )
+
+
+def _validate_versioned_policy_reference(policy: str, alias: Any) -> None:
+    """Validate a versioned selection-policy reference (LANG-AP03/L2-AC04).
+
+    The reference must be the canonical 'name@version' form with exactly one
+    '@' separator and non-empty name and version components. No inline ranking
+    and no policy execution occur here.
+    """
+    if policy.count("@") != 1:
+        raise ValueError(
+            f"Selection policy on uses entry '{alias}' must be a versioned "
+            f"reference of the form name@version, got: {policy!r}"
+        )
+    name, version = policy.split("@", 1)
+    if not name.strip() or not version.strip():
+        raise ValueError(
+            f"Selection policy on uses entry '{alias}' has an empty name or "
+            f"version component: {policy!r}"
+        )

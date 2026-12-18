@@ -1,0 +1,29 @@
+// WS6-D D2-L2 (COMMISSION-02 §7): classic (unfiltered) uses control fixture.
+// Proves the pre-D2 hydration path is byte-identical: no predicate, no
+// selection policy, no resolution evidence in the hydrated canonical shape.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > MainSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > ClassicUses@1.0 {
+  run {
+    chorus: MainSuite@1.0
+  }
+  uses {
+    persona Analyst@1.0 as analyst
+  }
+  stage T : tool {
+    goto End
+  }
+  stage End {}
+  entry_stage: T
+}

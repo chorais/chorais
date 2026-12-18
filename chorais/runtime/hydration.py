@@ -65,6 +65,10 @@ from chord.ir.types import (
 )
 from chorais.execution.hub import RuntimeRegistryHub
 from chorais.runtime.errors import TypedRuntimeError
+from chorais.runtime.uses_resolution import (
+    UsesResolutionError,
+    resolve_uses_dependency,
+)
 
 __all__ = [
     "HydrationLogEntry",
@@ -389,6 +393,12 @@ class RuntimePersonaContext:
     # payload-only hydration and the original canonical-dict shape exactly
     # (zero envelope-hash churn for legacy flows).
     runtime_persona: RuntimePersona | None = None
+    # WS6-D D2-L2 (COMMISSION-02 §7): resolution evidence for predicate-
+    # filtered/policy-carried uses entries (UsesResolutionRecord). None for
+    # classic entries, keeping the canonical shape byte-identical for every
+    # pre-D2 flow. Serialized only when present so journalled evidence
+    # supports replay without Registry rediscovery (L2-AC08).
+    resolution_evidence: Any = None
 
     def to_canonical_dict(self) -> dict[str, Any]:
         canonical = {
@@ -398,6 +408,13 @@ class RuntimePersonaContext:
         }
         if self.runtime_persona is not None:
             canonical["runtime_persona"] = self.runtime_persona.to_canonical_dict()
+        if self.resolution_evidence is not None:
+            evidence = self.resolution_evidence
+            canonical["resolution_evidence"] = (
+                evidence.to_canonical_dict()
+                if hasattr(evidence, "to_canonical_dict")
+                else evidence
+            )
         return canonical
 
 
@@ -994,17 +1011,42 @@ class RuntimeHydrationLayer:
                 break
         if persona_dep is None:
             return None, ()
-        name = persona_dep.name
-        version = persona_dep.version
-        persona_key = canonical_entity_key(name, version)
-        try:
-            payload = hub.get_persona(persona_key)
-        except Exception as exc:
-            raise PersonaHydrationError(
-                persona=persona_key,
-                message=f"persona '{persona_key}' is not available at runtime",
-                underlying=exc,
-            ) from exc
+        resolution_evidence = None
+        if (
+            getattr(persona_dep, "predicate", None) is not None
+            or getattr(persona_dep, "select_policy", None) is not None
+        ):
+            # WS6-D D2-L2 (COMMISSION-02 §7): predicate-filtered and/or
+            # policy-carried persona deps resolve through the dedicated uses
+            # resolution contract — deterministic discovery, typed predicate
+            # evaluation, fail-closed cardinality, journalled evidence.
+            # Classic deps keep the direct accessor path below, byte-for-byte.
+            try:
+                payload, resolution_evidence = resolve_uses_dependency(hub, persona_dep)
+            except UsesResolutionError as exc:
+                raise PersonaHydrationError(
+                    persona=str(getattr(persona_dep, "alias", "") or getattr(persona_dep, "name", "")),
+                    message=(
+                        f"predicate-filtered persona uses entry "
+                        f"'{getattr(persona_dep, 'name', '')}@{getattr(persona_dep, 'version', '')}' "
+                        f"failed resolution: {exc.message}"
+                    ),
+                    details={"uses_error_code": exc.error_code, "uses_error_details": exc.details},
+                    underlying=exc,
+                ) from exc
+            persona_key = resolution_evidence.resolved_key
+        else:
+            name = persona_dep.name
+            version = persona_dep.version
+            persona_key = canonical_entity_key(name, version)
+            try:
+                payload = hub.get_persona(persona_key)
+            except Exception as exc:
+                raise PersonaHydrationError(
+                    persona=persona_key,
+                    message=f"persona '{persona_key}' is not available at runtime",
+                    underlying=exc,
+                ) from exc
         origin = effective_ir.origins.get(persona_key, "")
         chain = tuple(part.strip() for part in origin.split(">") if part.strip())
         runtime_persona = None
@@ -1027,6 +1069,7 @@ class RuntimeHydrationLayer:
             inheritance_chain=chain,
             ordering_index=0,
             runtime_persona=runtime_persona,
+            resolution_evidence=resolution_evidence,
         )
         logs.append(
             HydrationLogEntry(

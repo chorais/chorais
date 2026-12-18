@@ -479,7 +479,21 @@ class TestAC10FailClosedGates:
         with pytest.raises(ValueError, match="not executable in D2-L1"):
             _build(source)
 
-    def test_predicate_filtered_uses_fails_closed_at_lowering(self):
+    # ------------------------------------------------------------------
+    # WS6-D D2-L2 supersession (written attribution).
+    #
+    # The two gates below originally asserted that predicate-filtered and
+    # selection-policy uses entries fail closed at lowering while their
+    # runtime contracts were deferred (L1-AC10). The D2-L2 checkpoint
+    # disposition (COMMISSION-02 §7) accepted those runtime contracts, so
+    # lowering now carriages the typed predicate and versioned policy
+    # reference instead of rejecting them; resolution semantics are
+    # evidenced in tests/unit/test_ws6d_d2l2_uses.py. The let/if fail-closed
+    # gates further below remain binding and untouched: their runtime
+    # milestones (D2-L3/L4) are still pending.
+    # ------------------------------------------------------------------
+
+    def test_predicate_filtered_uses_carriages_at_l2(self):
         source = """
 scena > P@1.0 {
   uses {
@@ -492,10 +506,33 @@ scena > P@1.0 {
   entry_stage: T
 }
 """
-        with pytest.raises(ValueError, match="Predicate-filtered uses entry"):
-            _build(source)
+        file_ir = _build(source)
+        dep = file_ir.scenas["P@1.0"].uses[0]
+        assert dep.predicate is not None
+        assert dep.predicate["type"] == "expression"
+        assert dep.predicate["op"] == "=="
 
-    def test_selection_policy_uses_fails_closed_at_lowering(self):
+    def test_selection_policy_uses_carriages_at_l2(self):
+        source = """
+scena > P@1.0 {
+  uses {
+    persona ReviewerA@1.0.0 select policy "highest_compatible@1.0" as Alpha
+  }
+  stage T : tool {
+    goto End
+  }
+  stage End {}
+  entry_stage: T
+}
+"""
+        file_ir = _build(source)
+        dep = file_ir.scenas["P@1.0"].uses[0]
+        assert dep.select_policy == "highest_compatible@1.0"
+        assert dep.predicate is None
+
+    def test_unversioned_selection_policy_still_fails_closed(self):
+        # Carriage accepts only versioned policy references; an unversioned
+        # string is rejected explicitly at lowering (L2-AC04/L2-AC05).
         source = """
 scena > P@1.0 {
   uses {
@@ -508,7 +545,7 @@ scena > P@1.0 {
   entry_stage: T
 }
 """
-        with pytest.raises(ValueError, match="Selection-policy uses entry"):
+        with pytest.raises(ValueError, match="versioned"):
             _build(source)
 
     def test_successful_parse_is_not_execution_authorisation(self):
