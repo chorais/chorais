@@ -1373,3 +1373,5 @@ WS-1..WS-11 per the accepted tranche proposal (`CHORAIS-MVP-EXECUTION-REALISATIO
 - **Posture**: WS6-D OPEN — D1..L4 COMPLETE (L1..L4 conditionally accepted), D2-L5 IN PROGRESS; XM8 locked `88747390…`/399/UNTOUCHED (13 attributed members); NO remote push; records additive.
 
 - **ADDENDUM — L4 checkpoint commit hash**: recorded in the session log after commit execution.
+
+- **ADDENDUM — L4 checkpoint commit hash**: `81793d6192a999d73227284eae8b115a65820517` (parent `820f2b5f…`, zero XM8-manifest delta, 22 files +5297/−65, LOCAL ONLY, NO PUSH). FIVE local commits: preservation `1919440b`, L1 `6489fb99`, L2 `d584428c`, L3 `820f2b5f`, L4 `81793d61`.
