@@ -1411,3 +1411,5 @@ WS-1..WS-11 per the accepted tranche proposal (`CHORAIS-MVP-EXECUTION-REALISATIO
 - **XM8**: `88747390…922` / 399 / LOCKED / UNTOUCHED (verified at D3 open and close); CCE engine `e0ce4ec9…` = pre-D1 ledger value; D7 candidate list now three surfaces (expression_evaluator, uses_resolution, candidate_selection).
 - **Posture**: WS6-D OPEN — D1 COMPLETE; D2 CLOSED WITH QUALIFICATIONS; D3 COMPLETE (checkpoint awaiting Authority); D4a..D7 NOT STARTED; WS-7 UNOPENED; WS-LE UNOPENED; Registry/CCE untouched; NO remote push; records additive.
 - **STOPPED at the D3/D4a boundary** — D4a commencement requires separate Authority approval.
+
+- **ADDENDUM — D3 milestone commit hash**: `a709f786` (parent `141f60b3…`, zero XM8-manifest delta, LOCAL ONLY, NO PUSH). NINE local commits on the accepted lineage; pre-D2 rollback anchor `1919440b` preserved.
