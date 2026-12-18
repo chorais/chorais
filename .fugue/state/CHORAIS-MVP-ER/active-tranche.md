@@ -1337,4 +1337,12 @@ WS-1..WS-11 per the accepted tranche proposal (`CHORAIS-MVP-EXECUTION-REALISATIO
 - **D2-L3 commenced** (D-6) per COMMISSION-02 §8 + acceptance matrix; STOP at L3/L4.
 - **Posture**: WS6-D OPEN — D1 COMPLETE, D2-L1 COMPLETE (conditionally accepted), D2-L2 COMPLETE (conditionally accepted), D2-L3 IN PROGRESS; XM8 locked `88747390…`/399/UNTOUCHED (ledger 11 attributed members); NO remote push; records additive.
 
-- **ADDENDUM — L2 checkpoint commit hash**: (recorded after commit; parent `6489fb99…`, zero XM8-manifest delta, LOCAL ONLY, NO PUSH).
+- **ADDENDUM — L2 checkpoint commit hash**: `d584428cb9e6407ecb39b83922718b15ced69f6d` (verified via `git rev-parse HEAD`; parent `6489fb99…`, zero XM8-manifest delta, 16 files +2638/−38, LOCAL ONLY, NO PUSH).
+
+## WS6-D D2-L3 COMPLETE — TYPED EXPRESSIONS AND IMMUTABLE LET (2026-12-18)
+
+- D2-L3 implemented per COMMISSION-02 §8 + Acceptance Matrix 01; F-L3-01..F-L3-48 48/48 PASS; L3-AC01..AC12 12/12 PASS (evidence `WS6D-D2-COMM02-L3-TYPED-EXPRESSIONS-AND-IMMUTABLE-BINDINGS-REPORT-01.md`).
+- Full unit regression 20,409 passed / 37 skipped / 12 failed — all 12 attributed XM8 lockdown subfailures, zero non-lockdown failures (`D2L3-full-run.txt`).
+- Drift ledger addendum WS6D-D2-COMM02-L3-XM8-DRIFT-LEDGER-01: 12/12 attributed (D2L3-1..7; supersessions recorded); XM8 manifest UNTOUCHED, SHA `88747390…` recomputed exact, 399 members, locked.
+- Changed surfaces: expression_evaluator.py (new), stage_executor.py, chord/ir/{builder,types,validator,effective_builder}.py, chorais/scena/ast.py, dispositions.py (additive register entry), test/fixture re-anchors (M7, cli_diagnostics, XM7 golden, ecos_hello EH-06).
+- **STOPPED AT THE L3/L4 BOUNDARY.** No commit, NO remote push; changes uncommitted on the `d584428c` lineage pending Authority L3 checkpoint disposition. D2-L4 not commenced.

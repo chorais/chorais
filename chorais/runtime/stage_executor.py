@@ -35,6 +35,17 @@ from .accepted_output_journal import (
     journal_for_execution,
     output_digest,
 )
+# WS6-D D2-L3 (COMMISSION-02 §8, IMP-04/IMP-05): typed scalar expression
+# evaluation and immutable lexical binding scopes. Module-level import is
+# cycle-safe: expression_evaluator imports only .uses_resolution (which
+# imports stdlib plus .errors).
+from .expression_evaluator import (
+    ExpressionEvaluationError,
+    LexicalScope,
+    evaluate_binding_declaration,
+)
+# D2-L3 binding evidence carries the accepted L2 typed-value categories.
+from .uses_resolution import _type_category
 from .error_registry import classify_recoverability
 from .errors import PersonaExecutionError, PersonaProviderError, PersonaSafetyError
 from .executable_plan import ExecutableTransition, PredicateIR, StagePolicy, ToolPolicy
@@ -259,6 +270,12 @@ WS3A_BINDING_ROOTS = frozenset({"inputs", "stages", "joins", "memory", "error"})
 WS3A_VOCABULARY_ONLY_ROOTS = frozenset()
 # B-G-1: reserved runtime keys are never author-accessible through
 # author-facing bindings, regardless of governance posture.
+# WS6-D D2-L3 (COMMISSION-02 §8.4): per-stage immutable lexical binding
+# channel, stored in ``stage_locals`` under this reserved key. Values are
+# typed, source-ordered and provenance-bearing; the key never escapes the
+# stage (``stage_locals`` is cleared at stage end).
+LEXICAL_BINDINGS_KEY = "__lexical_bindings__"
+
 WS3A_RESERVED_KEYS = frozenset(
     {
         "_policy_state",
@@ -268,6 +285,10 @@ WS3A_RESERVED_KEYS = frozenset(
         "__tool_call_count__",
         "__ws4_join_evidence__",
         "__ws3b_join_results__",
+        # WS6-D D2-L3: the lexical binding channel is reserved author-facing
+        # carriage (B-G-1); authors address bound values by name through the
+        # expression evaluator, never through stage_locals paths.
+        LEXICAL_BINDINGS_KEY,
     }
 )
 
@@ -577,22 +598,40 @@ class DefaultStageExecutor:
         body_events: list[RuntimeTraceEvent] = []
         while True:
             state.stage_locals = {"__tool_call_count__": 0}
-            try:
-                result = self._execute_stage(context, plan, state, stage)
-            except Exception as exc:
-                error = canonical_error(
-                    code="runtime.stage.unexpected_exception",
-                    message=str(exc) or exc.__class__.__name__,
-                    origin="stage_executor",
-                    metadata={
-                        "exception_type": exc.__class__.__name__,
-                        "stage_id": stage_id,
-                        "retry_attempt": retry_attempt,
-                    },
-                )
-                retry_events: list[RuntimeTraceEvent] = []
-                self._emit_error(retry_events, state, stage_id, error)
-                result = StageResult(status="error", errors=[error], events=retry_events)
+            # D2-L3 (COMMISSION-02 §8.4): authored ``let`` bindings evaluate
+            # before the guarded stage body and OUTSIDE the generic exception
+            # guard, so a typed binding failure keeps its machine-readable
+            # classification instead of collapsing into
+            # ``runtime.stage.unexpected_exception``. Bindings re-evaluate on
+            # every retry attempt because ``stage_locals`` resets above.
+            binding_events: list[RuntimeTraceEvent] = []
+            binding_error = self._evaluate_stage_bindings(
+                context=context, state=state, stage=stage, events=binding_events
+            )
+            if binding_error is not None:
+                result = StageResult(status="error", errors=[binding_error], events=binding_events)
+            else:
+                try:
+                    result = self._execute_stage(context, plan, state, stage)
+                except Exception as exc:
+                    error = canonical_error(
+                        code="runtime.stage.unexpected_exception",
+                        message=str(exc) or exc.__class__.__name__,
+                        origin="stage_executor",
+                        metadata={
+                            "exception_type": exc.__class__.__name__,
+                            "stage_id": stage_id,
+                            "retry_attempt": retry_attempt,
+                        },
+                    )
+                    retry_events: list[RuntimeTraceEvent] = []
+                    self._emit_error(retry_events, state, stage_id, error)
+                    result = StageResult(status="error", errors=[error], events=retry_events)
+                # D2-L3 (L3-AC11): successful binding evaluation carries its
+                # ``binding_resolved`` evidence ahead of the body events so
+                # post-stage replay evidence is complete; the retry loop
+                # re-emits per attempt because ``binding_events`` is local.
+                result.events = [*binding_events, *result.events]
 
             body_events.extend(result.events)
             if self._should_retry(result, retry_attempt, max_retries):
@@ -5302,6 +5341,142 @@ class DefaultStageExecutor:
             )
             return StageResult(status="handled_error", outputs=outputs, errors=[incoming_error], events=[*binding_events, *events])
         return StageResult(status="error", outputs=outputs, errors=[incoming_error], events=[*binding_events, *events])
+
+    def _evaluate_stage_bindings(
+        self,
+        *,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage: ExecutableStage,
+        events: list[RuntimeTraceEvent],
+    ) -> CanonicalError | None:
+        """Evaluate authored ``let`` binding declarations (D2-L3, IMP-04).
+
+        Runs before the guarded stage body on every execution attempt so a
+        typed binding failure returns its own machine-readable canonical
+        error rather than collapsing into
+        ``runtime.stage.unexpected_exception``. Declarations evaluate in
+        source order into a fresh immutable :class:`LexicalScope`; the
+        accepted channel is stored under the reserved
+        ``__lexical_bindings__`` stage-locals key for same-stage reference
+        operands and the D2-L4 conditional contract.
+        """
+        config = stage.config if isinstance(stage.config, Mapping) else {}
+        declarations = config.get("binding_decls")
+        if not declarations:
+            return None
+        stage_id = stage.stage_id
+        lexical_channel: dict[str, Any] = {}
+        scope = LexicalScope(scope_id=f"{stage_id}:stage", scope_kind="stage")
+        resolve_reference = self._resolve_binding_reference_operand(
+            context=context, state=state, stage_id=stage_id, events=events
+        )
+        for source_order, declaration in enumerate(declarations):
+            name = ""
+            if isinstance(declaration, Mapping):
+                name = str(declaration.get("name") or "")
+            try:
+                bound_name, value = evaluate_binding_declaration(
+                    declaration, scope=scope, resolve_reference=resolve_reference
+                )
+            except ExpressionEvaluationError as exc:
+                error = canonical_error(
+                    code=exc.code,
+                    message=exc.message,
+                    origin="stage_executor",
+                    metadata={
+                        "stage_id": stage_id,
+                        "binding": name,
+                        "source_order": source_order,
+                        **exc.details,
+                    },
+                )
+                self._emit_event(
+                    state,
+                    events,
+                    event_kind="binding_refused",
+                    source="stage_executor",
+                    stage_id=stage_id,
+                    metadata={
+                        "binding": name,
+                        "source_order": source_order,
+                        "code": error["code"],
+                    },
+                )
+                return error
+            typed_category = _type_category(value)
+            lexical_channel[bound_name] = {
+                "value": value,
+                "type": typed_category,
+                "source_order": source_order,
+            }
+            # Journalled binding evidence (L3-AC11): typed value, declared
+            # order and provenance, replayable without provider rediscovery.
+            self._emit_event(
+                state,
+                events,
+                event_kind="binding_resolved",
+                source="stage_executor",
+                stage_id=stage_id,
+                metadata={
+                    "binding": bound_name,
+                    "type": typed_category,
+                    "source_order": source_order,
+                    "value": value,
+                    "provenance": "lexical_binding",
+                },
+            )
+        state.stage_locals[LEXICAL_BINDINGS_KEY] = lexical_channel
+        return None
+
+    def _resolve_binding_reference_operand(
+        self,
+        *,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage_id: str,
+        events: list[RuntimeTraceEvent],
+    ) -> Callable[[list[str], list[str]], Any]:
+        """Build the WS-3 reference callback for binding value operands.
+
+        D2-L3 single-resolver rule (COMMISSION-02 §5.1): WS-3 root references
+        inside ``let`` values resolve through the existing WS3-A marker
+        contract (``_ws3a_resolve_authored_value``) by reconstructing the
+        canonical dotted marker text. No second reference resolver exists.
+        """
+
+        def resolve(segments: list[str], kinds: list[str]) -> Any:
+            marker = "${" + ".".join(segments) + "}"
+            resolved, error = self._ws3a_resolve_authored_value(
+                marker,
+                context=context,
+                state=state,
+                stage_id=stage_id,
+                invocation_index=0,
+                events=events,
+            )
+            if error is not None:
+                raise ExpressionEvaluationError(
+                    code=str(error.get("code") or "binding.reference_failed"),
+                    message=str(error.get("message") or "reference resolution failed"),
+                    details={"reference": marker, **(error.get("metadata") or {})},
+                )
+            # Whole-marker WS3-A absence resolves to None; inside a binding
+            # VALUE that absence is fail-closed (``binding.reference.absent``)
+            # — no silent nil carriage into an immutable lexical binding.
+            if resolved is None:
+                raise ExpressionEvaluationError(
+                    code="binding.reference.absent",
+                    message=(
+                        f"reference '{marker}' resolved to an absent value; "
+                        "lexical bindings carry typed values only and never "
+                        "silently bind nil from an absent reference"
+                    ),
+                    details={"reference": marker},
+                )
+            return resolved
+
+        return resolve
 
     def _resolve_bindings(
         self,

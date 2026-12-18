@@ -120,12 +120,19 @@ class ReferenceIR(ValueIR):
     path: list[str]
 
 
-# WS6-D D2-L1 (COMMISSION-02 §5, LANG-D06/LANG-D11): additive expression and
-# lexical-scope IR foundations. Both are DECLARATIVE ONLY at this milestone —
-# the IR builder fail-closes on every construct that would construct them
-# (binding_decls / if_statements / uses predicate / uses select_policy) until
-# the corresponding runtime milestones (D2-L2..L4) are accepted. No runtime
-# semantics exist for these types in D2-L1.
+# WS6-D D2 (COMMISSION-02 §5, LANG-D06/LANG-D11): additive expression and
+# lexical-scope IR foundations. Carriage status by milestone:
+#   D2-L2 — uses predicate and select-policy carriage accepted (dict-shaped
+#           operand payloads on DependencyIR, evaluated by
+#           chorais/runtime/uses_resolution.py); if_statements remain
+#           fail-closed until D2-L4.
+#   D2-L3 — immutable lexical binding carriage accepted (BindingDeclIR on
+#           StageIR, evaluated by chorais/runtime/expression_evaluator.py
+#           through the single WS-3 resolver chain); if_statements remain
+#           fail-closed until D2-L4.
+# Conditional execution (if_statements) has NO runtime semantics before the
+# accepted D2-L4 contract; a successful parse never implies execution
+# authorisation (COMMISSION-02 §6.3).
 
 # Closed operator vocabulary (LANG-D06): comparison + Boolean operators only.
 # General arithmetic is excluded from the authorised D2 subset (COMMISSION-02
@@ -855,6 +862,33 @@ class StageIR:
     # persona members). Execution-specific resolution evidence is recorded
     # outside this immutable contract (WS6C-DES-D21).
     member_resolution_table: dict[str, Any] = field(default_factory=dict)
+    # WS6-D D2-L3 (COMMISSION-02 §8, IMP-04): immutable lexical ``let``
+    # bindings declared in the stage body, in source order. The ordered list
+    # is the stage-kind lexical scope (shadowing and branch scopes arrive at
+    # D2-L4); bindings are immutable within the scope and evaluated before any
+    # invocation row. Carried additively: stages without bindings keep their
+    # exact prior shape. Deep-copied with the stage at effective-IR
+    # construction; never mutates PPRST Registry identity resolution.
+    binding_decls: list[BindingDeclIR] = field(default_factory=list)
+
+
+@dataclass(slots=True)
+class BindingDeclIR:
+    """WS6-D D2-L3 (COMMISSION-02 §8, IMP-04/LANG-D11): one immutable lexical
+    ``let`` binding carried on its stage scope.
+
+    ``value`` carries the validated typed operand dict (literal/reference/
+    expression) following the accepted D2-L2 DependencyIR.predicate carriage
+    precedent — one canonical operand representation through IR → ScenaAST
+    materialisation → runtime evaluation, so the typed carriage cannot diverge
+    from the evaluated payload. LexicalScopeIR remains the declared scope model
+    for branch-scope chaining (D2-L4); at D2-L3 the stage's in-source-order
+    declaration list IS the single stage-kind lexical scope.
+    """
+
+    name: str
+    value: dict[str, Any]
+    source_order: int = 0
 
 
 @dataclass(slots=True, init=False)

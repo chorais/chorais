@@ -90,3 +90,48 @@ Evidence: `tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/D2L2-full-run.txt` —
 - The XM8 manifest file has NOT been edited: pre-authorisation SHA-256 `88747390c108686517767b9acb4dd7ebb275208d5199b2fd05ed7e522e83d922` recomputed exact; membership 399; status locked.
 - All 9 lockdown subfailures are accounted for: 1 standing D1-1 entry + 5 unchanged D2-L1 entries + 2 updated D2-L1 entries (D2L2-1, D2L2-2) + 1 new D2-L2 entry (D2L2-3). **Zero unexplained drift.**
 - No failure has been relabelled PASS; the 9 subfailures remain visible in all subsequent regression reporting until an authorised re-freeze.
+
+---
+
+# WS6-D D2-L3 Addendum — XM8 Interim Drift Ledger (D2-L3 Entry Batch)
+
+- **Ledger addendum ID**: WS6D-D2-COMM02-L3-XM8-DRIFT-LEDGER-01
+- **Phase/Milestone**: WS6-D / D2-L3 (Typed Expressions and Immutable Lexical Bindings)
+- **Instrument**: COMMISSION-02 §8, §14, §15; D2-L3 Acceptance Matrix 01 (§11)
+- **Classification**: XM8 LOCKED — manifest UNTOUCHED. Re-freeze remains Authority-reserved.
+
+## Full-run verification (D2-L3 final)
+
+Evidence: `tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/D2L3-full-run.txt` — **20,409 passed, 37 skipped, 12 failed**, every failure being a member subfailure (`SUBFAILED`) of `tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions`. Zero non-lockdown test failures. All 12 subfailures are attributed below.
+
+## New / updated D2-L3 entries (7 members, all authorised by COMMISSION-02 §8)
+
+| # | Member | Digest status pre-D2-L3 | Current digest (post-D2-L3) | Authority basis |
+|---|---|---|---|---|
+| D2L3-1 | `chord/ir/builder.py` | D2L2-1 post-L2 digest `01fce7ea…451a83` (superseded) | `721850ffcc654252680be64578cd567671691313d215bb43af031c7ced81be56` | COMMISSION-02 §8 (let lowering via `_build_stage_binding_decls`; fail-closed static contract) |
+| D2L3-2 | `chord/ir/types.py` | D2L2-2 post-L2 digest `b8de1f3e…1ee42` (superseded) | `005a5dca3ecf005702e778ee6c358a79e024ee64dde992509c4e5147d0b57a7f` | COMMISSION-02 §8 (`StageIR.binding_decls` + `BindingDeclIR` carriage fields) |
+| D2L3-3 | `chord/ir/validator.py` | D2L1-3 post-L1 digest `4b15bf12…6fa26` (superseded) | `6fa9aa56b6fdf968b3d80d9bd574445a7eb3567f46ed9ebcab23e72cb6b55fe7` | COMMISSION-02 §8 (`_validate_stage_binding_decls` mirror semantics) |
+| D2L3-4 | `chorais/runtime/stage_executor.py` | D1-1 post-D1 digest `7567ff5b…c62d0a` (superseded by the D2-L3 binding-events splice) | `25e475ffaea370ae54d6bd60e5d75219089ce5d52a5e0869f3ea73d8618d38de` | COMMISSION-02 §8 (binding_resolved/binding_refused evidence events now propagate on the stage SUCCESS path; required by F-L3-45..47; M7 exempt-surfaces test re-anchored with interim attribution comment) |
+| D2L3-5 | `chorais/scena/ast.py` | frozen (first drifted at D2-L3) | `457b84f9c4a30f4fd92295432c8960fc51ab1f196d8bdd390c602869a89c9475` | COMMISSION-02 §8 (add-only runtime-consumed `binding_decls` stage-config carriage; binding-free stages keep exact prior config shape) |
+| D2L3-6 | `chord/ir/effective_builder.py` | frozen (first drifted at D2-L3) | `c0382c9e0af1b1429aba3436091f8f2cc5fabe270bfda21dc3fbc1c10c5c147b` | COMMISSION-02 §8 (effective-stage deep-copy carriage of `binding_decls` in (source_order, name) order) |
+| D2L3-7 | `tests/fixtures/mvp/golden_artifact_fingerprints.json` | frozen (first drifted at D2-L3) | `5601ac4de81dbbe221bf220c39bff2a8ead77551e3b32c8915e0984a60a16391` | COMMISSION-02 §8 consequence: additive `binding_decls` in the canonical effective-IR dict moves `effective_ir.fingerprint` `bf5ae096…` → `3d4c176b…`; attribution PROVEN by digest inversion (stripping ONLY binding_decls reproduces the pinned fingerprint exactly); single-line content update, manifest NOT modified |
+
+## Unchanged entries carried forward (5 members)
+
+- **Unchanged D2-L1 entries**: `chord/parser/ast.py` (`8c32aa37…`), `chord/parser/generated/ChordLexer.py` (`0d43493a…`), `chord/parser/generated/ChordParser.py` (`e6add187…`), `chord/parser/generated/ChordVisitor.py` (`63e03003…`) — recomputed at D2-L3, byte-identical to ledger digests.
+- **Unchanged D2-L2 entry**: `chord/emitter/common.py` (`7af9cf0a…`) — recomputed at D2-L3, byte-identical.
+
+## Non-member changes at D2-L3 (no ledger entry required)
+
+- `chorais/runtime/expression_evaluator.py` (new file) — **not an XM8 manifest member**; typed scalar expression evaluator + `evaluate_binding_declaration` (single WS-3 resolver chain reuse).
+- `chord/conformance/dispositions.py` — not a manifest member; additive WS-1 register entry `stage_ir.binding_decls` (mirror of the `member_resolution_table` precedent; conformance suite 129 passed).
+- `tests/ecos_hello/expected/lowered_scena.yaml` + EH-05/EH-06 records — additive `binding_decls` serialization; regenerated pinned artifact (EH-06 digest unchanged, suite 7/7 green).
+- `tests/fastlane/cli_diagnostics/test_cli_diagnostics_fastlane.py` — diagnostic fingerprint pins moved `f89c1746…` → `7e71aea0…` (ir) and `ac9e1534…` → `dda8e22a…` (effective-ir); attribution PROVEN by digest inversion (stripping ONLY binding_decls reproduces the previous pins exactly).
+- `tests/unit/test_ws6c_m7_fix_native_format_correction.py` — exempt-surfaces baseline re-anchor with interim drift attribution (stage_executor.py D2-L3 splice).
+- `tests/unit/test_ws6d_d2l1_grammar.py`, `tests/unit/test_ws6d_d2l3_expressions.py` (new), probe scripts (deleted post-evidence), evidence artifacts — additive/test-only.
+
+## Integrity statement (D2-L3)
+
+- The XM8 manifest file has NOT been edited: pre-authorisation SHA-256 `88747390c108686517767b9acb4dd7ebb275208d5199b2fd05ed7e522e83d922` recomputed exact at ledger recording; membership 399; status locked.
+- All 12 lockdown subfailures are accounted for: 5 unchanged carried-forward entries + 2 updated (D2L3-1, D2L3-2 superseding D2L2 digests; D2L3-3 superseding D2L1-3) + 1 superseded standing entry (D2L3-4 superseding the D1-1 stage_executor digest) + 3 new members (D2L3-5, D2L3-6, D2L3-7). **Zero unexplained drift.**
+- No failure has been relabelled PASS; the 12 subfailures remain visible in all subsequent regression reporting until an authorised re-freeze.

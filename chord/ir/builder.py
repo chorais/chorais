@@ -9,6 +9,7 @@ Contract location: .fugue/history/2026-03-27-ir-builder-normalisation-contract.m
 
 from __future__ import annotations
 
+import math
 import re
 import ast
 import copy
@@ -21,6 +22,7 @@ from chord.ir.types import (
     ArtifactPatternIR,
     AssemblyIR,
     AssemblyRefIR,
+    BindingDeclIR,
     BooleanIR,
     ChordFileIR,
     ChorusIR,
@@ -1062,28 +1064,23 @@ class IRBuilder:
             data = row["data"]
             source_order = self._coerce_non_negative_int(data.get("source_order"), default=ordered_index)
 
-            # WS6-D D2-L1 fail-closed boundary (COMMISSION-02 §6.3): the
-            # consolidated grammar recognises let bindings and if/else
-            # conditionals, but their runtime contracts are accepted only at
-            # D2-L3 (lexical bindings) and D2-L4 (conditional execution). A
-            # successful parse is never execution authorisation.
+            # WS6-D D2-L3 (COMMISSION-02 §8, IMP-04): immutable lexical let
+            # bindings are constructed here, fail-closed (duplicate names,
+            # reserved root names, forward/unknown references, index segments
+            # on lexical references and non-finite literals all reject
+            # loudly). This supersedes the L1 blanket binding gate; the
+            # if/else gate below is UNCHANGED — conditional execution remains
+            # fail-closed until the accepted D2-L4 runtime contract.
             stage_name_for_gate = str(data.get("name") or "").strip()
-            binding_decls = data.get("binding_decls")
-            if isinstance(binding_decls, list) and binding_decls:
-                names = ", ".join(
-                    str(b.get("name")) for b in binding_decls if isinstance(b, dict)
-                )
-                raise ValueError(
-                    f"Lexical binding(s) [{names}] in stage "
-                    f"'{stage_name_for_gate}' are not executable in D2-L1 "
-                    "(fail-closed): the let runtime contract is accepted at "
-                    "D2-L3 (COMMISSION-02 §6.3/§8)"
-                )
+            binding_decls = self._build_stage_bindings(
+                data.get("binding_decls"),
+                stage_name=stage_name_for_gate,
+            )
             if_statements = data.get("if_statements")
             if isinstance(if_statements, list) and if_statements:
                 raise ValueError(
                     f"Conditional execution in stage '{stage_name_for_gate}' is "
-                    "not executable in D2-L1 (fail-closed): the if/else runtime "
+                    "not executable in D2-L3 (fail-closed): the if/else runtime "
                     "contract is accepted at D2-L4 (COMMISSION-02 §6.3/§9)"
                 )
 
@@ -1224,6 +1221,7 @@ class IRBuilder:
                 deterministic=deterministic,
                 barrier_stages=barrier_stages,
                 stage_type=stage_type,
+                binding_decls=binding_decls,
             )
 
         # J.3: Post-process determinism metadata (canonical order + dependency edges)
@@ -1376,6 +1374,17 @@ class IRBuilder:
         }
 
         return stage_order, concurrency_determinism, replay_metadata
+
+    def _build_stage_bindings(
+        self,
+        binding_decls: Any,
+        *,
+        stage_name: str,
+    ) -> list[BindingDeclIR]:
+        """WS6-D D2-L3 (COMMISSION-02 §8, IMP-04): construct the stage's
+        immutable lexical binding scope, fail-closed. Delegates to the
+        module-level constructor sharing the closed operand-shape contract."""
+        return _build_stage_binding_decls(binding_decls, stage_name=stage_name)
 
     def _build_stage_invocations(
         self,
@@ -3500,6 +3509,278 @@ class IRBuilder:
 
 
 # ==========================================================================
+# ==========================================================================
+# WS6-D D2-L3 (COMMISSION-02 §8, IMP-04/LANG-D11): immutable lexical binding
+# construction. Module-level helpers so the IRBuilder, the IRValidator and
+# any future lowering surface share one closed operand-shape contract.
+#
+# Static guarantees established at lowering (the main pipeline path):
+#   - every binding value is a closed typed operand dict (literal /
+#     reference / expression) with typed, finite literals;
+#   - binding names are unique within the stage scope, never shadow a WS-3
+#     reference root and never use the reserved runtime ``__`` prefix
+#     (namespace separation, COMMISSION-02 §5.4);
+#   - every reference operand resolves to either an earlier binding in the
+#     same scope or a WS-3 root path. Forward references and unknown
+#     references are rejected explicitly; because evaluation is in source
+#     order, every lexical cycle necessarily contains a forward reference
+#     and is therefore rejected by the same guard (matrix F-L3-38).
+#
+# Evaluation semantics live in chorais/runtime/expression_evaluator.py and
+# reuse the accepted D2-L2 numeric oracle; resolution flows through the
+# single WS-3 resolver chain — no second resolver (COMMISSION-02 §5.1).
+# ==========================================================================
+
+# Mirror of the WS3-A ratified five-root reference vocabulary (AD-1) as
+# declared in chorais/runtime/stage_executor.py::WS3A_BINDING_ROOTS. The
+# runtime constant is authoritative; this mirror exists because chord.ir must
+# not import chorais.runtime (the runtime imports chord IR, and
+# stage_executor imports effective_builder lazily precisely to avoid the
+# import cycle). Divergence is caught by the reconciliation assertion in
+# tests/unit/test_ws6d_d2l3_expressions.py.
+WS3_BINDING_ROOT_NAMES = frozenset({"inputs", "stages", "joins", "memory", "error"})
+
+_BINDING_LITERAL_VALUE_TYPES = frozenset({"integer", "number", "string", "boolean", "null"})
+_BINDING_REFERENCE_SEGMENT_KINDS = frozenset({"field", "index"})
+
+
+def _validate_binding_operand_dict(operand: Any, *, binding_name: str, stage_name: str) -> None:
+    """Recursively validate a typed binding operand dict against the closed
+    D2 operand shapes (literal/reference/expression).
+
+    Raises ValueError with a binding-scoped message on any shape violation,
+    including non-finite numeric literals (IMP-09/LANG-AP40).
+    """
+    if not isinstance(operand, dict):
+        raise ValueError(
+            f"Lexical binding '{binding_name}' in stage '{stage_name}' "
+            f"contains a non-dict operand ({type(operand).__name__})"
+        )
+    operand_type = operand.get("type")
+    if operand_type == "literal":
+        value_type = operand.get("value_type")
+        if value_type not in _BINDING_LITERAL_VALUE_TYPES:
+            raise ValueError(
+                f"Lexical binding '{binding_name}' in stage '{stage_name}' "
+                f"has unsupported literal value_type: {value_type!r}"
+            )
+        value = operand.get("value")
+        if value_type == "null":
+            if "value" not in operand or value is not None:
+                raise ValueError(
+                    f"Lexical binding '{binding_name}' in stage '{stage_name}' "
+                    "has a null literal with a non-null value"
+                )
+        elif value_type == "boolean":
+            if not isinstance(value, bool):
+                raise ValueError(
+                    f"Lexical binding '{binding_name}' in stage '{stage_name}' "
+                    "has a boolean literal whose value is not a bool"
+                )
+        elif value_type == "integer":
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise ValueError(
+                    f"Lexical binding '{binding_name}' in stage '{stage_name}' "
+                    "has an integer literal whose value is not an integer"
+                )
+        elif value_type == "number":
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise ValueError(
+                    f"Lexical binding '{binding_name}' in stage '{stage_name}' "
+                    "has a numeric literal whose value is not a number"
+                )
+            if not math.isfinite(float(value)):
+                raise ValueError(
+                    f"Lexical binding '{binding_name}' in stage '{stage_name}' "
+                    "carries a non-finite numeric literal: Chord rejects NaN, "
+                    "infinity and out-of-range numeric values (IMP-09, F-L3-26/27)"
+                )
+        elif value_type == "string":
+            if not isinstance(value, str):
+                raise ValueError(
+                    f"Lexical binding '{binding_name}' in stage '{stage_name}' "
+                    "has a string literal whose value is not a string"
+                )
+        return
+    if operand_type == "reference":
+        path = operand.get("path")
+        if (
+            not isinstance(path, list)
+            or not path
+            or not all(isinstance(segment, str) and segment.strip() for segment in path)
+        ):
+            raise ValueError(
+                f"Lexical binding '{binding_name}' in stage '{stage_name}' "
+                "has a reference operand whose path is not a non-empty list "
+                "of non-empty string segments"
+            )
+        kinds = operand.get("segment_kinds")
+        if kinds is not None:
+            if (
+                not isinstance(kinds, list)
+                or len(kinds) != len(path)
+                or not all(kind in _BINDING_REFERENCE_SEGMENT_KINDS for kind in kinds)
+            ):
+                raise ValueError(
+                    f"Lexical binding '{binding_name}' in stage '{stage_name}' "
+                    "has a reference operand whose segment_kinds do not match "
+                    "its path segments"
+                )
+        return
+    if operand_type == "expression":
+        op = operand.get("op")
+        if op not in EXPRESSION_OPS:
+            raise ValueError(
+                f"Lexical binding '{binding_name}' in stage '{stage_name}' "
+                f"uses unsupported expression operator: {op!r}"
+            )
+        operands = operand.get("operands")
+        if not isinstance(operands, list) or not operands:
+            raise ValueError(
+                f"Lexical binding '{binding_name}' in stage '{stage_name}' "
+                "has an expression operand with an empty operand list"
+            )
+        for child in operands:
+            _validate_binding_operand_dict(child, binding_name=binding_name, stage_name=stage_name)
+        return
+    raise ValueError(
+        f"Lexical binding '{binding_name}' in stage '{stage_name}' has "
+        f"unsupported operand type: {operand_type!r}"
+    )
+
+
+def _iter_reference_operands(operand: Any) -> Any:
+    """Yield ``(path, segment_kinds)`` for every reference operand in a typed
+    operand dict, in deterministic depth-first order."""
+    if not isinstance(operand, dict):
+        return
+    operand_type = operand.get("type")
+    if operand_type == "reference":
+        path = operand.get("path")
+        if isinstance(path, list) and path:
+            kinds = operand.get("segment_kinds")
+            yield path, list(kinds) if isinstance(kinds, list) else []
+        return
+    if operand_type == "expression":
+        for child in operand.get("operands") or []:
+            yield from _iter_reference_operands(child)
+
+
+def _build_stage_binding_decls(binding_decls: Any, *, stage_name: str) -> list[BindingDeclIR]:
+    """Construct a stage's immutable lexical binding scope, fail-closed.
+
+    See the module-level D2-L3 section for the static contract. Returns the
+    bindings in deterministic ``(source_order, name)`` order; empty input
+    yields an empty list so binding-free stages keep their exact prior shape.
+    """
+    if binding_decls is None:
+        return []
+    if not isinstance(binding_decls, list):
+        raise ValueError(
+            f"Stage '{stage_name}' binding_decls must be a list of binding "
+            f"declarations, got {type(binding_decls).__name__}"
+        )
+
+    # Pass 1: names — reserved-root collision, reserved prefix, duplicates.
+    all_names: dict[str, int] = {}
+    for raw in binding_decls:
+        if not isinstance(raw, dict) or raw.get("type") != "binding_decl":
+            declared_type = (
+                repr(raw.get("type"))
+                if isinstance(raw, dict)
+                else type(raw).__name__
+            )
+            raise ValueError(
+                f"Stage '{stage_name}' carries a malformed binding declaration "
+                f"(expected type 'binding_decl', got {declared_type})"
+            )
+        name = raw.get("name")
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError(
+                f"Stage '{stage_name}' carries a lexical binding with an "
+                "empty name"
+            )
+        name = name.strip()
+        if name in WS3_BINDING_ROOT_NAMES:
+            raise ValueError(
+                f"Lexical binding '{name}' in stage '{stage_name}' collides "
+                "with a reserved WS-3 reference root (namespace separation, "
+                "COMMISSION-02 §5.4); lexical names must not shadow: "
+                + ", ".join(sorted(WS3_BINDING_ROOT_NAMES))
+            )
+        if name.startswith("__"):
+            raise ValueError(
+                f"Lexical binding '{name}' in stage '{stage_name}' uses the "
+                "reserved runtime '__' name prefix; reserved runtime channels "
+                "are not author-addressable"
+            )
+        if name in all_names:
+            raise ValueError(
+                f"Lexical binding '{name}' in stage '{stage_name}' is declared "
+                "more than once in the same lexical scope; bindings are "
+                "immutable and unique per scope (COMMISSION-02 §5.3, F-L3-30)"
+            )
+        raw_order = raw.get("source_order")
+        if isinstance(raw_order, bool) or not isinstance(raw_order, int) or raw_order < 0:
+            raw_order = len(all_names)
+        all_names[name] = raw_order
+
+    # Pass 2: values and reference classification under source-order
+    # evaluation semantics. ``declared`` holds bindings visible to the
+    # current declaration (strictly earlier in the scope).
+    declared: dict[str, int] = {}
+    result: list[BindingDeclIR] = []
+    for raw in binding_decls:
+        name = str(raw["name"]).strip()
+        value = raw.get("value")
+        if not isinstance(value, dict):
+            raise ValueError(
+                f"Lexical binding '{name}' in stage '{stage_name}' must carry "
+                f"a typed operand value, got {type(value).__name__}"
+            )
+        _validate_binding_operand_dict(value, binding_name=name, stage_name=stage_name)
+        source_order = all_names[name]
+        for path, kinds in _iter_reference_operands(value):
+            root = str(path[0])
+            if root in WS3_BINDING_ROOT_NAMES:
+                # WS-3 reference: resolved at runtime through the single
+                # resolver chain via marker reconstruction.
+                continue
+            if root in declared:
+                if any(kind == "index" for kind in kinds):
+                    raise ValueError(
+                        f"Lexical binding '{name}' in stage '{stage_name}' "
+                        f"references binding '{root}' with an index segment; "
+                        "lexical values are scalar at D2-L3 and index segments "
+                        "on lexical references are not authorised"
+                    )
+                continue
+            if root in all_names:
+                raise ValueError(
+                    f"Lexical binding '{name}' in stage '{stage_name}' "
+                    f"forward-references binding '{root}' (declared later in "
+                    "the same scope); forward references and cyclic lexical "
+                    "dependencies are rejected explicitly (F-L3-36/F-L3-38)"
+                )
+            raise ValueError(
+                f"Lexical binding '{name}' in stage '{stage_name}' references "
+                f"undeclared name '{root}': not a lexical binding in this scope "
+                "and not a WS-3 reference root ("
+                + ", ".join(sorted(WS3_BINDING_ROOT_NAMES))
+                + ") (F-L3-37)"
+            )
+        declared[name] = source_order
+        result.append(
+            BindingDeclIR(
+                name=name,
+                value=copy.deepcopy(value),
+                source_order=source_order,
+            )
+        )
+    result.sort(key=lambda decl: (decl.source_order, decl.name))
+    return result
+
+
 # WS6-D D2-L2 (COMMISSION-02 §7, IMP-02/IMP-03): predicate and selection-
 # policy carriage validation. Module-level helpers so both the IRBuilder and
 # any future lowering surface share one closed operand-shape contract.

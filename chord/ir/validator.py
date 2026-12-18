@@ -3,11 +3,17 @@ from __future__ import annotations
 from dataclasses import dataclass
 import re
 
+from chord.ir.builder import (
+    WS3_BINDING_ROOT_NAMES,
+    _iter_reference_operands,
+    _validate_binding_operand_dict,
+)
 from chord.ir.types import (
     AllowIR,
     ArtifactPatternIR,
     AssemblyIR,
     AssemblyRefIR,
+    BindingDeclIR,
     BooleanIR,
     ChordFileIR,
     ChorusIR,
@@ -2032,10 +2038,152 @@ class IRValidator:
                     seen_use_aliases.add(dep.alias)
 
         self._validate_stage_member_aliases(issues, scena_ir)
+        self._validate_stage_binding_decls(issues, scena_ir)
 
         if issues:
             error_cls = self._error_type_for_issues(issues)
             raise error_cls(issues)
+
+    def _validate_stage_binding_decls(
+        self,
+        issues: list[IRValidationIssue],
+        scena_ir: ScenaIR,
+    ):
+        """WS6-D D2-L3 (COMMISSION-02 §8): static binding-decl validation.
+
+        Validates the constructed StageIR.binding_decls carriage with the
+        SAME semantics as the builder's fail-closed static contract — single
+        source of truth via the chord.ir.builder D2-L3 helpers. Checks name
+        emptiness, reserved-root collisions, the reserved ``__`` prefix,
+        duplicate declarations, operand-dict shapes (including non-finite
+        numeric literals) and reference classification in source order (WS-3
+        root references may carry index segments; lexical references reject
+        index segments and forward references — cycles manifest as forward
+        references under source-order evaluation). The builder is the
+        fail-closed path in the main pipeline; this validator is the
+        chord_sanity / minor-to-major surface.
+        """
+        if not isinstance(scena_ir.stages, dict):
+            return
+        for stage_key, stage in scena_ir.stages.items():
+            declarations = list(getattr(stage, "binding_decls", None) or [])
+            if not declarations:
+                continue
+            stage_name = str(getattr(stage, "name", "") or stage_key)
+            declared: set[str] = set()
+            first_seen: dict[str, int] = {}
+            for idx, decl in enumerate(declarations):
+                if not isinstance(decl, BindingDeclIR):
+                    issues.append(
+                        IRValidationIssue(
+                            code="binding.decl_invalid",
+                            message=(
+                                f"Stage '{stage_name}' binding declaration {idx} must "
+                                f"be a BindingDeclIR, got {type(decl).__name__}"
+                            ),
+                            path=f"scena.stages[{stage_key}].binding_decls[{idx}]",
+                        )
+                    )
+                    continue
+                base = f"scena.stages[{stage_key}].binding_decls[{idx}]"
+                name = str(decl.name or "").strip()
+                if not name:
+                    issues.append(
+                        IRValidationIssue(
+                            code="binding.name_empty",
+                            message=(
+                                f"Stage '{stage_name}' carries a lexical binding "
+                                "with an empty name"
+                            ),
+                            path=f"{base}.name",
+                        )
+                    )
+                    continue
+                if name.startswith("__"):
+                    issues.append(
+                        IRValidationIssue(
+                            code="binding.prefix_reserved",
+                            message=(
+                                f"Lexical binding '{name}' in stage '{stage_name}' uses "
+                                "the reserved runtime '__' name prefix"
+                            ),
+                            path=f"{base}.name",
+                        )
+                    )
+                if name in WS3_BINDING_ROOT_NAMES:
+                    issues.append(
+                        IRValidationIssue(
+                            code="binding.root_collision",
+                            message=(
+                                f"Lexical binding '{name}' in stage '{stage_name}' collides "
+                                "with a reserved WS-3 reference root (namespace "
+                                "separation, COMMISSION-02 §5.4)"
+                            ),
+                            path=f"{base}.name",
+                        )
+                    )
+                if name in first_seen:
+                    issues.append(
+                        IRValidationIssue(
+                            code="binding.duplicate",
+                            message=(
+                                f"Lexical binding '{name}' is declared more than once "
+                                f"in stage '{stage_name}' (first declaration at index "
+                                f"{first_seen[name]}); bindings are immutable and "
+                                "unique per scope"
+                            ),
+                            path=f"{base}.name",
+                        )
+                    )
+                else:
+                    first_seen[name] = idx
+                try:
+                    _validate_binding_operand_dict(
+                        decl.value,
+                        binding_name=name,
+                        stage_name=stage_name,
+                    )
+                except ValueError as exc:
+                    issues.append(
+                        IRValidationIssue(
+                            code="binding.operand_invalid",
+                            message=str(exc),
+                            path=f"{base}.value",
+                        )
+                    )
+                for ref_path, ref_kinds in _iter_reference_operands(decl.value):
+                    root = str(ref_path[0])
+                    if root in WS3_BINDING_ROOT_NAMES:
+                        continue
+                    if root not in declared:
+                        issues.append(
+                            IRValidationIssue(
+                                code="binding.forward_reference",
+                                message=(
+                                    f"Lexical binding '{name}' in stage '{stage_name}' "
+                                    f"references '{root}' before its declaration; bindings "
+                                    "may only reference earlier lexical declarations or "
+                                    "WS-3 roots"
+                                ),
+                                path=f"{base}.value",
+                            )
+                        )
+                        continue
+                    if "index" in [str(kind) for kind in ref_kinds]:
+                        issues.append(
+                            IRValidationIssue(
+                                code="binding.lexical_index_segment",
+                                message=(
+                                    f"Lexical reference '{'.'.join(str(s) for s in ref_path)}' "
+                                    f"on binding '{name}' in stage '{stage_name}' carries an "
+                                    "index segment; lexical values are typed scalars at "
+                                    "D2-L3 and only WS-3 root paths support numeric-segment "
+                                    "addressing"
+                                ),
+                                path=f"{base}.value",
+                            )
+                        )
+                declared.add(name)
 
     def _validate_stage_member_aliases(
         self,

@@ -95,6 +95,7 @@ stages:
   done__1:
     aggregate_mode: false
     barrier_stages: []
+    binding_decls: []
     canonical_order: 1
     dependency_edges: []
     deterministic: false
@@ -127,6 +128,7 @@ stages:
   greet__0:
     aggregate_mode: false
     barrier_stages: []
+    binding_decls: []
     canonical_order: 0
     dependency_edges: []
     deterministic: false

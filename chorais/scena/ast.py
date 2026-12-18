@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
+import copy
 import json
 from types import MappingProxyType
 from typing import Any, Mapping
@@ -565,6 +566,27 @@ class ScenaAST:
             # added only when authored, so qualifier-free stages keep their
             # exact prior config shape (existing digests unchanged).
             stage_config.update(stage_scheduling_keys)
+            # WS6-D D2-L3 (COMMISSION-02 §8, IMP-04): immutable lexical
+            # binding carriage into the runtime-consumed stage config.
+            # Emitted only when authored (add-only discipline): binding-free
+            # stages keep their exact prior config shape. The payload is the
+            # validated typed operand dict deep-copied from the StageIR
+            # carriage, already fail-closed at lowering; the runtime evaluates
+            # it in source order before any invocation row.
+            stage_binding_decls = getattr(stage, "binding_decls", None) or []
+            if stage_binding_decls:
+                stage_config["binding_decls"] = [
+                    {
+                        "type": "binding_decl",
+                        "name": decl.name,
+                        "value": copy.deepcopy(decl.value),
+                        "source_order": decl.source_order,
+                    }
+                    for decl in sorted(
+                        stage_binding_decls,
+                        key=lambda decl: (decl.source_order, decl.name),
+                    )
+                ]
             
             # EBC-1B (WS-1, D6 Area 4a): extract authored provider selection
             # from tool-invocation arguments into the invocation payload and

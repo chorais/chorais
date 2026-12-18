@@ -125,6 +125,13 @@ def test_snapshot_scena_ir_and_effective_ir_dumps_are_stable() -> None:
     # identity corrections; the full-suite digest now converges with the
     # isolated deterministic digest. Accumulated diagnostic-fingerprint
     # reconciliation remains deferred to programme-close per AD-10/E3.
+    # WS6-D D2-L3 movement (2026-12-18, verified not assumed): the additive
+    # StageIR.binding_decls carriage (COMMISSION-02 §8) serialises as
+    # "binding_decls: []" on every stage, moving the ir and effective-ir
+    # diagnostic fingerprints. Attribution proven by digest inversion:
+    # stripping ONLY binding_decls from the payloads reproduces the previous
+    # pins exactly (f89c1746… / ac9e1534…). No other payload content moved.
+    # Reconciliation remains deferred to programme-close per AD-10/E3.
     assert _digest(scena_payload) == "d40faff61b8d3b78966b7ac5d23b7f5782b32b768568be279d03b6da69c8197b"
-    assert _digest(ir_payload) == "f89c174696e8642188e5a7ecb7726490320c1aa7288bfaf8b69e8e04f0af6eed"
-    assert _digest(eff_payload) == "ac9e1534469555aad5e081ea44b24eab8dceda79e413b2cbc3d30aba5af37f0e"
+    assert _digest(ir_payload) == "7e71aea0b8fba2e52100b4cba3afece06a34b9a75baf67a4897993c3d6b183ee"
+    assert _digest(eff_payload) == "dda8e22a9c740fa19163721f79e3fc798a1e8edc543f7a71da47000d239bd4c5"

@@ -65,10 +65,16 @@ _BASELINE_DIGESTS = {
     # through the additive WS6-D D1 institutional-identity _ws6d_* methods
     # (AUTHORITY-CHORAIS-MVP-ER-01-WS6D-CERTIFIED-IMPLEMENTATION-AND-MILESTONE-EXECUTION-COMMISSION-01;
     # D1 checkpoint accepted, evidence
-    # tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/WS6D-D1-INSTITUTIONAL-IDENTITY-IMPLEMENTATION-REPORT-01.md).
-    # Transport and governance surfaces are unchanged; no _ws6d_ method alters
-    # dispatch ordering or governance admission.
-    "chorais/runtime/stage_executor.py": "7567ff5b96b091c685095d5c24d08c786eaad7f1c159b3e1be7c028390c62d0a",
+    # tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/WS6D-D1-INSTITUTIONAL-IDENTITY-IMPLEMENTATION-REPORT-01.md),
+    # and further through the WS6-D D2-L3 binding-events splice on stage
+    # success (AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-LANGUAGE-
+    # IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02 §8: binding_resolved
+    # evidence events now propagate on the success path, required by the
+    # F-L3-45..47 provenance fixtures; evidence
+    # tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/WS6D-D2-COMM02-L3-TYPED-EXPRESSIONS-AND-IMMUTABLE-BINDINGS-REPORT-01.md).
+    # Transport and governance surfaces are unchanged; the splice only
+    # prepends already-produced binding evidence events to result.events.
+    "chorais/runtime/stage_executor.py": "25e475ffaea370ae54d6bd60e5d75219089ce5d52a5e0869f3ea73d8618d38de",
     "chorais/runtime/structured_consumption.py": "2e010eb140030c926289a76d953bd87c66c34012c18a21614e8411025befd0d6",
     "chorais/runtime/accepted_output_journal.py": "d3f6394adc89530bc991815216a1a3ccbedd5a546a38c7d0a40c451a84bdebe2",
     "chorais/runtime/replay_contract.py": "6ae005a01321a6a42b212925323b72e3db009db979a398f3c9690bb1118c7c9e",

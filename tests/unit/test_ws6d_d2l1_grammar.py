@@ -470,13 +470,27 @@ class TestAC09ParserRegenerationGuards:
 
 
 class TestAC10FailClosedGates:
-    def test_let_binding_fails_closed_at_lowering(self):
-        with pytest.raises(ValueError, match="not executable in D2-L1"):
-            _build(_scena("    let threshold = 0.75"))
+    # WS6-D D2-L3 supersession (written attribution).
+    #
+    # The gate below originally asserted that ``let`` bindings fail closed
+    # at lowering ("not executable in D2-L1"). The D2-L3 checkpoint
+    # disposition (COMMISSION-02 §8) accepted the immutable lexical binding
+    # and typed-expression runtime contracts, so lowering now constructs
+    # BindingDeclIR carriage and the runtime evaluator is exercised in
+    # tests/unit/test_ws6d_d2l3_expressions.py. The if/else gate below is
+    # RETAINED: conditional execution remains fail-closed until D2-L4.
+    def test_let_binding_lowered_at_l3(self):
+        # D2-L3: authored let bindings lower into BindingDeclIR carriage
+        # (typed value operand, deterministic source order) instead of
+        # failing closed; runtime evaluation evidence is the L3 suite.
+        file_ir = _build(_scena("    let threshold = 0.75\n    goto End"))
+        stage = list(file_ir.scenas.values())[0].stages["t__0"]
+        assert [d.name for d in stage.binding_decls] == ["threshold"]
+        assert stage.binding_decls[0].value["type"] == "literal"
 
     def test_if_else_fails_closed_at_lowering(self):
         source = _scena('    if true {\n      tool greet(value: "x")\n    }')
-        with pytest.raises(ValueError, match="not executable in D2-L1"):
+        with pytest.raises(ValueError, match="not executable in D2-L3"):
             _build(source)
 
     # ------------------------------------------------------------------
@@ -550,8 +564,10 @@ scena > P@1.0 {
 
     def test_successful_parse_is_not_execution_authorisation(self):
         # Parse succeeds for every authorised D2 syntax shape, but lowering
-        # rejects every construct whose runtime contract is deferred.
+        # rejects every construct whose runtime contract is deferred. As of
+        # D2-L3 the smoke fixture's let bindings lower successfully and the
+        # remaining failure is the if/else gate (D2-L4 pending).
         parsed = _parse(SMOKE_FIXTURE.read_text())
         assert parsed
-        with pytest.raises(ValueError, match="not executable in D2-L1"):
+        with pytest.raises(ValueError, match="not executable in D2-L3"):
             _build(SMOKE_FIXTURE.read_text())

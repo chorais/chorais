@@ -467,6 +467,35 @@ _add(
     ws1_change=_ST_WS1 + " → WS6-C PPRST identity carriage (WS6C certified "
     "implementation commission §4.1/§9; M2 accepted design, ws6c-member-registry:1.0)",
 )
+_add(
+    _ST + "binding_decls",
+    "WS6-D D2-L3 immutable lexical ``let`` bindings declared in the stage "
+    "body, in source order (stage-kind lexical scope). Lowered additively by "
+    "the IR builder (fail-closed static contract: duplicate declarations, "
+    "reserved-root collisions, invalid forward references and lexical index "
+    "segments rejected with machine-readable codes), validated by the same "
+    "semantics in the IR validator, deep-copied into the effective stage in "
+    "(source_order, name) order, and evaluated by the typed scalar expression "
+    "evaluator through the single WS-3 resolver chain BEFORE any invocation "
+    "row; binding_resolved/binding_refused evidence events propagate on both "
+    "the success and error stage paths. Bindings are immutable within their "
+    "scope; no arithmetic, no mutation, no second resolver and no second "
+    "scheduler are authorised (COMMISSION-02 §5/§8).",
+    "CONSUMED",
+    "SILENTLY-DISCARDED (field introduced post WS-1 by WS6-D D2-L3)",
+    evidence=(
+        _E_AUDIT,
+        "chord/ir/builder.py:1075–1080, 1224 (_build_stage_bindings lowering)",
+        "chord/ir/builder.py:3669+ (_build_stage_binding_decls fail-closed static contract)",
+        "chord/ir/validator.py:2047+ (_validate_stage_binding_decls mirror semantics)",
+        "chord/ir/effective_builder.py:3719–3726 (deep-copy carriage)",
+        "chorais/runtime/expression_evaluator.py:390+ (evaluate_binding_declaration)",
+        "chorais/runtime/stage_executor.py (binding_resolved/binding_refused evidence on success and error paths)",
+    ),
+    ws1_change=_ST_WS1 + " → WS6-D D2-L3 immutable lexical binding carriage "
+    "(AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-LANGUAGE-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02 "
+    "§5.3/§8; L3 acceptance matrix F-L3-01..F-L3-48)",
+)
 
 # ---------------------------------------------------------------------------
 # stage_anchor.* — chord/grammar/Chord.g4 scenaTypeAnchor alternatives

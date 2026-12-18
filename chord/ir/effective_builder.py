@@ -3718,6 +3718,11 @@ class EffectiveIRBuilder:
                 replay_metadata=copy.deepcopy(stage.replay_metadata),
                 stage_type=stage.stage_type,
                 member_resolution_table=copy.deepcopy(member_resolution_table),
+                # WS6-D D2-L3 (COMMISSION-02 §8): immutable lexical binding
+                # carriage. Deep-copied like every other StageIR payload; the
+                # (source_order, name) ordering established at lowering is
+                # preserved so binding evaluation is deterministic.
+                binding_decls=copy.deepcopy(getattr(stage, "binding_decls", None) or []),
             )
 
         return copied
