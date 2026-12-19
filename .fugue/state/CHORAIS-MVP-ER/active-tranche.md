@@ -1509,3 +1509,15 @@ WS-1..WS-11 per the accepted tranche proposal (`CHORAIS-MVP-EXECUTION-REALISATIO
 - **STOPPED after closure recording** — WS-7 opening, WS-LE opening or any pause disposition requires a separate Authority instrument.
 
 - **ADDENDUM — closure commits**: instruments `d13ec9d6cb05ae1abc0f39478030e61ebd7e7c50` (3 files +876/−0); closure records committed additively (closure report + session-log/active-tranche appends; LOCAL ONLY, NO PUSH).
+
+## WS-7 SCOPE AND IMPLEMENTATION-ENTRY READINESS ASSESSMENT EXECUTED (EVIDENCE-ONLY) — PASS WITH CONDITIONS (2026-12-19)
+
+- **Commission recorded verbatim** at `51adfbe4` (parent `2d243862`): WS-7 scope and implementation-entry readiness assessment, evidence-only — no behavioural implementation, no WS-7 opening, no WS-LE opening, no pause or FCQR change.
+- **Assessment executed**: four parallel read-only investigations (original WS-7 scope reconciliation; error taxonomy + ON_ERROR; recovery/retry/replay/restart; FCQR + thirteen pauses) → report `WS7-SCOPE-AND-IMPLEMENTATION-ENTRY-READINESS-ASSESSMENT-REPORT-01.md` (WS7-AP-D01..D17, WS7-AP01..AP24 **24/24 PASS**, WS7-CAP01..16 classifications) committed at `3440ba9e`.
+- **Verdict: PASS WITH CONDITIONS.** Scoped design: READY upon AD-1. Implementation-commission preparation: READY AFTER AD-1..AD-7. Behavioural implementation: NOT AUTHORISED.
+- **Key findings**: original WS-7 = "Governance, Provenance and Execution Evidence" — SCOPE CONFLICT with the commission's resilience/recovery framing REPORTED (durable restart/checkpointing/recovery owned by Runtime Resilience successor per R-24/ADR-0162 D-7; pause #12 independently prohibits recovery implementation); ≥8 overlapping error taxonomies; ON_ERROR stage-level EXECUTED + graph-level ErrorRouteIR declared-but-unconsumed + dead attribute branch; three existing automatic retry mechanisms with backoff computed-never-slept; S-1 journal only / S-2 reserved, resume absent by contract; FCQR statuses unchanged (R-17/R-27/R-29/R-30 OPEN, R-28 CLOSED; R-29 prospective destination WS-7); all thirteen pauses RETAINED (future exception candidates: #12 + #6 only); XM8 admission candidates inventoried (report §D12) — no manifest change.
+- **Authority Decision Register AD-1..AD-7** returned (scope ratification; recovery/restart ownership; Registry re-resolution ownership; retry-governance reconciliation; certified-surface permissions + XM8 admissions; ON_ERROR gap dispositions; concern-destination acts).
+- **Posture**: WS-6 CLOSED WITH QUALIFICATIONS; WS-7 UNOPENED (readiness assessment complete, scope NOT ratified); WS-LE unified, post-WS-7, UNOPENED; XM8 `43060214…`/405/LOCKED, zero drift; Registry/CCE engine untouched; records additive; LOCAL commits only, NO remote push.
+- **STOPPED before WS-7 scope ratification** — awaiting separate Authority instruments.
+
+- **ADDENDUM — assessment commits**: commission `51adfbe4`; report `3440ba9e`; session-log/active-tranche appends committed additively (LOCAL ONLY, NO PUSH).
