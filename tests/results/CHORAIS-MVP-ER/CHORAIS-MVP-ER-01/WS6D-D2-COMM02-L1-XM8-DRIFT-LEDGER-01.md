@@ -357,3 +357,58 @@ No new XM8 membership is actioned by D6. The D7 candidate list grows to six:
 `chorais/runtime/expression_evaluator.py`, `chorais/runtime/uses_resolution.py`,
 `chorais/runtime/candidate_selection.py`, `chorais/runtime/cce_adapter.py`,
 `chorais/runtime/accepted_output_journal.py`, `chorais/runtime/institutional_provenance.py`.
+
+---
+
+## CLOSING ENTRY — WS6-D Consolidated XM8 Re-freeze (additive, 2026-12-19)
+
+**Authority instrument:** `AUTHORITY-CHORAIS-MVP-ER-01-WS6D-XM8-CONSOLIDATED-REFREEZE-AND-STALE-PIN-PRESERVATION-AUTHORITY-01` (DEC-1..DEC-5; §6 one controlled preservation cycle), executed under the WS6-D D7 Final Authority Checkpoint Disposition (GREEN, accepted with recorded qualifications). Recorded verbatim at `tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/AUTHORITY-CHORAIS-MVP-ER-01-WS6D-XM8-CONSOLIDATED-REFREEZE-AND-STALE-PIN-PRESERVATION-AUTHORITY-01.md`. This entry CLOSES the WS6-D interim drift ledger additively; every prior row (D1-1..D6-5) is preserved unchanged and is superseded by citation, never historical edit.
+
+**Pre-re-freeze manifest SHA-256:** `88747390c108686517767b9acb4dd7ebb275208d5199b2fd05ed7e522e83d922` (399 members, locked, independently verified at preservation open).
+**Final manifest SHA-256:** `43060214c39924d6334d220b506eba4db6db2ffcbcfc95a60b4f770c521daa1b` (405 members, locked, independently recomputed post-freeze; also recorded in the manifest's additive `rebaseline.ws6d_xm8_consolidated_refreeze_01` block).
+
+**Fifteen re-pins (DEC-1, manifest entries only; every target independently recomputed before modification and matched to the accepted proposal §3):**
+
+| # | Surface | From (pinned) | To (re-pinned) | Ledger chain |
+| --- | --- | --- | --- | --- |
+| P-01 | `chorais/runtime/stage_executor.py` | `765b3518ce15408097451f59fc0c5fb3b372b589993574b451221ec6c33587c6` | `a283bce4b10d60fca1bb880bb95942efde4b052b285508e7590b3c674fb57d65` | D1-1 → D2L3-4 → D2L4-2 → D4A-1 → D4B-1 → D5-1 → D6-1 |
+| P-02 | `chorais/runtime/replay_contract.py` | `6ae005a01321a6a42b212925323b72e3db009db979a398f3c9690bb1118c7c9e` | `7dfacc7d9b260a4a15e814542d8b1f9981fbe5bd142e8d49a51f6b45deb5ba17` | D6-2 |
+| P-03 | `chorais/runtime/replay_harness.py` | `a73b397d4ecd5404cd9e647a100840ba312390d7b17bace1e1d9cc5ec8838a46` | `20583ffe61de055196ce760aee4a533dba64632eda82c4b285222799a7896578` | D6-3 |
+| P-04 | `chorais/runtime/runtime_classes.py` | `050f1b1c64d2ca554fff16e9272fa0f45b94a5be18c47e89a6d8398d559042f6` | `a18713dec7e1ed623dabfe6fd31e0b3d8b0e0007dce656d958d2e6f663f2ec63` | D2L4-1 |
+| P-05 | `chorais/scena/ast.py` | `3363393ab7cf421f7e437513acaabb4132d0dfd94bf093348d99b3e4a46f104b` | `47fe7b6c3845897ac97ae0012fe07e76b87e8aa6a9bc3f6ab1b9d531dd00cf8c` | D2L3-5 → D2L4-3 |
+| P-06 | `chord/emitter/common.py` | `97e89a4262553e5900e4b136e709815983d62e924884163d967bb6af4b73a374` | `7af9cf0a61316429d36286c1c15d846b3118a53d33f6fbb6050e3867f4f8954b` | D2L2-3 |
+| P-07 | `chord/ir/builder.py` | `d24664f5260527adbebae7ed5c818f4eb194f40e7c898cfcc5caad8a1c901e09` | `64f965e074d4cfacdc4ea3770084b3904da0835a85141bb2abc198939eace7e9` | D2L1-1 → D2L2-1 → D2L3-1 → D2L4-4 |
+| P-08 | `chord/ir/effective_builder.py` | `65b7096ed064a3fe18070f74bacb1a1289cf4fbc48bbb14dd200e64b915f4c81` | `6caa0aebc7e6c5d929f9957027ff89f92880fcedd2c8e80b7729a6552d7d947a` | D2L3-6 → D2L4-7 |
+| P-09 | `chord/ir/types.py` | `435d1825792e56b8f5b25ac45df921cc9c9b59fb4d0e016fd02709bb8fbb6d74` | `21d153daaf07393eafbbf2750563ce28f9ddc3738a5458e35ba36c31a5a1b887` | D2L1-2 → D2L2-2 → D2L3-2 → D2L4-5 |
+| P-10 | `chord/ir/validator.py` | `d5e538889707479ebd88fb713ff0e72142e729352df1b409f34dd7154ba37506` | `937e9a69c1eaf4b711bd0da8b02ef3e4d75ea80060281e093778c9edb9589f88` | D2L1-3 → D2L3-3 → D2L4-6 |
+| P-11 | `chord/parser/ast.py` | `408d6a907b1b0a393eb934371cc4608a872c2516a83c78d2818604480efc60f5` | `8c32aa37e02f2c16c4cc5f66084b1dd80f4032d02d890f81d58db43672848d03` | D2L1-4 |
+| P-12 | `chord/parser/generated/ChordLexer.py` | `cfc9c0c6e87ccb0bd0c96796bea383549a78135e886da808b16346e1a600eb25` | `0d43493ad26f2b099fb6c53e4c8b8b78293fd204b1e8ec9fc9cd3758f9c62ded` | D2L1-5 (authorised consolidated parser regeneration) |
+| P-13 | `chord/parser/generated/ChordParser.py` | `720f11771d061b3709317ccd43bcc3e00ab9fb8a6eb1c1f04beb5a1e1bbaae21` | `e6add18766ff5594db5a1aad47f4d72a25fec5505fb8676539c9a93c966cc2bf` | D2L1-6 (as above) |
+| P-14 | `chord/parser/generated/ChordVisitor.py` | `d75fff33c7a6294f0f9a8e63da1e38f3fcbe63bcf3da5f3e127d721d9174d7dc` | `63e0300392c4863e1723848e921f549b9e3acabff1932a886246ae7891d06002` | D2L1-7 (as above) |
+| P-15 | `tests/fixtures/mvp/golden_artifact_fingerprints.json` | `77b577ef94c10618543ae875ba038d4854fe2c5e7f13ef626f105d1df483bf7d` | `81af2b5eb30538e620d50523bfa51ca4eb4e5cf27187d2d64e59bacc2998578c` | D2L3-7 → D2L4-8 (golden fixture itself NOT modified) |
+
+**Six additions (DEC-2, individually approved; appended to the manifest's `files` dict matching prior-admission precedent; all digests independently recomputed and matched to the accepted proposal §5):**
+
+| # | Surface | Admitted digest |
+| --- | --- | --- |
+| C-1 | `chorais/runtime/expression_evaluator.py` | `abd9c23cf045fb4c083172de249433e3a8a71926f4cc924f9d9f2e34d00b2f41` |
+| C-2 | `chorais/runtime/uses_resolution.py` | `387b563e89ff533df0f97fadb872593fbe0b9ae3dfddf2cb32e123a68dde7a09` |
+| C-3 | `chorais/runtime/candidate_selection.py` | `28228fcafe2ebb705f28c06f4389bd6831a4bc044269a86dd6606f5104f56d81` |
+| C-4 | `chorais/runtime/cce_adapter.py` | `17bb0f12453bb4f78804ea7c039ab04b479041223bd172f71ea9c3e888dcdae3` (unchanged since D4B-2) |
+| C-5 | `chorais/runtime/accepted_output_journal.py` | `0269b66be35c789a7f2999b40b52cd36845538d306536838b29d538bd2ab532b` (M7 pin layer RETAINED per DEC-5) |
+| C-6 | `chorais/runtime/institutional_provenance.py` | `1a6f7c5412f39073ddd487f12fa9e49b9242ccd8328ec7d5d97dc27a0faac48c` (NEW at D6-4) |
+
+**Four stale M7 test-pin corrections (DEC-3, in `tests/unit/test_ws6c_m7_fix_native_format_correction.py::_BASELINE_DIGESTS`, each with a concise dated attribution comment; no assertion removed, no digest equality weakened, no other test content changed):**
+
+| # | Surface | From (stale pin) | To (corrected) | Ledger chain |
+| --- | --- | --- | --- | --- |
+| S-1 | `chorais/runtime/stage_executor.py` | `2d4385db99c81c095ce2a8668bfa19173f263f399699722317fb6786a8265477` (D2-L4 close) | `a283bce4b10d60fca1bb880bb95942efde4b052b285508e7590b3c674fb57d65` | D4A-1 → D4B-1 → D5-1 → D6-1 |
+| S-2 | `chorais/runtime/accepted_output_journal.py` | `d3f6394adc89530bc991815216a1a3ccbedd5a546a38c7d0a40c451a84bdebe2` (pre-D1 baseline) | `0269b66be35c789a7f2999b40b52cd36845538d306536838b29d538bd2ab532b` | D4B-3 → D6-5 |
+| S-3 | `chorais/runtime/replay_contract.py` | `6ae005a01321a6a42b212925323b72e3db009db979a398f3c9690bb1118c7c9e` (post-M7 baseline) | `7dfacc7d9b260a4a15e814542d8b1f9981fbe5bd142e8d49a51f6b45deb5ba17` | D6-2 |
+| S-4 | `chorais/runtime/replay_harness.py` | `a73b397d4ecd5404cd9e647a100840ba312390d7b17bace1e1d9cc5ec8838a46` (post-M7 baseline) | `20583ffe61de055196ce760aee4a533dba64632eda82c4b285222799a7896578` | D6-3 |
+
+**Final membership:** 399 + 6 = **405**. Manifest schema unchanged (version X.M.8, status locked, locked_surfaces/epochs unchanged; one additive `rebaseline.ws6d_xm8_consolidated_refreeze_01` block recording this freeze, matching the `ws4_xm8_consolidated_refreeze_01`/`consolidated_ws3_refreeze` precedent).
+
+**Validation results (preservation execution, §10 mandatory targeted population):** XM8 lockdown + M7 exempt-surface + XM7 full-system validation + XM7 documentation examples + Chord sanity + EMR accepted-output journal + EMR replay-reuse — **107 passed / 429 subtests passed / 0 failed** (14.95 s). Independent full-membership recompute post-freeze: 405 members, 405 byte-identical, 0 drifted, 0 missing — **zero unexplained drift**. CCE engine `cognition/consensus/engine.py` `e0ce4ec9…` BYTE-IDENTICAL. Full unit suite NOT rerun (preservation-only commission; §10). The previously recorded 15 XM8 lockdown subfailures and the stale M7 pin failure are hereby RESOLVED BY EXECUTION of this freeze — they are closed as recorded-failure dispositions, not relabelled; the historical rows recording them remain unchanged above.
+
+**Remaining qualifications (preservation scope):** RQ-1..RQ-7 of the D7 report remain as recorded; RQ-6 (preservation pending) is discharged by this closing entry subject to final Authority preservation acceptance. No remote push; WS6-D/WS-6 closure remains Authority-reserved.

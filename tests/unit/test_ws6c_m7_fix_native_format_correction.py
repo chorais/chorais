@@ -85,11 +85,26 @@ _BASELINE_DIGESTS = {
     # milestone evidence as the F-C01..F-C32 fixtures). No transport or
     # governance modification: the pre-pass only stages rows/events before
     # the existing sequential invocation machinery runs.
-    "chorais/runtime/stage_executor.py": "2d4385db99c81c095ce2a8668bfa19173f263f399699722317fb6786a8265477",
+    # Consolidated re-pin (2026-12-19, DEC-3 of AUTHORITY-CHORAIS-MVP-ER-01-WS6D-XM8-
+    # CONSOLIDATED-REFREEZE-AND-STALE-PIN-PRESERVATION-AUTHORITY-01): the prior pin
+    # 2d4385db… was the D2-L4 close value; the surface moved through the checkpoint-
+    # accepted WS6-D D4a/D4b/D5/D6 chain (ledger D4A-1 → D4B-1 → D5-1 → D6-1) to the
+    # final D7-close digest below, now also the XM8 manifest pin (405-member freeze).
+    "chorais/runtime/stage_executor.py": "a283bce4b10d60fca1bb880bb95942efde4b052b285508e7590b3c674fb57d65",
     "chorais/runtime/structured_consumption.py": "2e010eb140030c926289a76d953bd87c66c34012c18a21614e8411025befd0d6",
-    "chorais/runtime/accepted_output_journal.py": "d3f6394adc89530bc991815216a1a3ccbedd5a546a38c7d0a40c451a84bdebe2",
-    "chorais/runtime/replay_contract.py": "6ae005a01321a6a42b212925323b72e3db009db979a398f3c9690bb1118c7c9e",
-    "chorais/runtime/replay_harness.py": "a73b397d4ecd5404cd9e647a100840ba312390d7b17bace1e1d9cc5ec8838a46",
+    # Consolidated re-pin (2026-12-19, DEC-3, preservation instrument as above): the
+    # prior pin d3f6394a… was the pre-D1 baseline; the surface moved through the
+    # checkpoint-accepted D4b/D6 chain (ledger D4B-3 → D6-5, including the accepted
+    # D6 write-boundary isolation correction Q-D6-3) to the final D7-close digest.
+    "chorais/runtime/accepted_output_journal.py": "0269b66be35c789a7f2999b40b52cd36845538d306536838b29d538bd2ab532b",
+    # Consolidated re-pin (2026-12-19, DEC-3, preservation instrument as above): the
+    # prior pin 6ae005a0… was the post-M7 baseline; the surface drifted at the D6
+    # institutional-provenance record extension (ledger D6-2, checkpoint-accepted).
+    "chorais/runtime/replay_contract.py": "7dfacc7d9b260a4a15e814542d8b1f9981fbe5bd142e8d49a51f6b45deb5ba17",
+    # Consolidated re-pin (2026-12-19, DEC-3, preservation instrument as above): the
+    # prior pin a73b397d… was the post-M7 baseline; the surface drifted at the D6
+    # replay-harness consumption wiring (ledger D6-3, checkpoint-accepted).
+    "chorais/runtime/replay_harness.py": "20583ffe61de055196ce760aee4a533dba64632eda82c4b285222799a7896578",
     "chorais/runtime/parallel_coordinator.py": "59cb23b7ad3465ef74910b4a477862881f558b5f45355a8667a81991c2ea650f",
     "cognition/consensus/engine.py": "e0ce4ec98128bff9a734b0b7ef1618c6f0823654f2796b39fdc698acdf31738f",
 }
