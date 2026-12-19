@@ -186,6 +186,10 @@ def _equal_voice_block(procedure: str | None = "majority_agreement") -> str:
 
 
 _CCE_BLOCK = "cce {\n  ranking_policy: \"policy.ws6d.rank\"\n}"
+# D4b-authorised ranking policy (WS6D_CCE_RANKING_POLICIES).
+_AUTHORISED_CCE_BLOCK = (
+    "cce {\n  ranking_policy: \"highest_rank_to_typed_decision\"\n}"
+)
 _PROJECTION_BLOCK = (
     "decision_projection {\n  field: \"verdict\"\n  comparison: \"typed_exact\"\n}"
 )
@@ -939,14 +943,24 @@ class TestWs6dAuthorityAliasResolution(unittest.TestCase):
 
 
 class TestWs6dInterimGate(_JournalCleanupMixin, unittest.TestCase):
-    """A validated WS6-D collective-decision contract is fail-closed behind
-    ``collective_decision_not_active`` with ZERO member dispatches for the
-    ``cce_only`` and ``both`` modes (approval-record determination #1, as
-    amended by the D4a commission); D4b replaces that gate. Under D4a the
-    ``equal_voice`` mode is ACTIVATED: runtime-local deterministic
-    agreement evaluates and the D0 ``collective_outcome`` is published —
-    a 2-member majority split is a valid DEADLOCK non-convergence, never
-    a stage failure (Instrument 2 §7)."""
+    """WS6-D D4b supersession evidence for the D1 interim gate.
+
+    D1 (approval-record determination #1, as amended by the D4a commission)
+    fail-closed the validated ``cce_only`` and ``both`` contracts behind
+    ``collective_decision_not_active`` with ZERO member dispatches. The D4b
+    commission (§3.1/§3.3) retired that gate: the validated contract now
+    dispatches members and evaluates CCE-integrated decisions through the
+    bounded adapter over the UNCHANGED consensus engine. These tests record
+    the supersession: the retired gate's guarded contracts now produce real
+    dispatches and D0 collective outcomes, with the fail-closed behaviour
+    preserved at the authorised boundaries (unauthorised ranking policy →
+    ``cce_ranking_policy_unavailable`` before any engine invocation; zero
+    valid candidates → ``cce_insufficient_candidates``). Non-DECIDED
+    outcomes remain valid non-converged results, never stage failures.
+    Under D4a the ``equal_voice`` mode was ACTIVATED: runtime-local
+    deterministic agreement evaluates and the D0 ``collective_outcome`` is
+    published — a 2-member majority split is a valid DEADLOCK
+    non-convergence, never a stage failure (Instrument 2 §7)."""
 
     def test_valid_equal_voice_contract_activates_d4a(self) -> None:
         """A validated equal_voice contract dispatches both members and
@@ -975,7 +989,13 @@ class TestWs6dInterimGate(_JournalCleanupMixin, unittest.TestCase):
         self.assertNotIn("selected", outputs)
         self.assertNotIn("selected_persona", outputs)
 
-    def test_valid_cce_only_contract_interim_gated(self) -> None:
+    def test_cce_only_policy_unavailable_fails_closed_before_engine(self) -> None:
+        """D4b supersession of ``test_valid_cce_only_contract_interim_gated``:
+        the formerly gated ``cce_only`` contract now dispatches members and
+        evaluates. With an unauthorised ranking policy the evaluator
+        fail-closes BEFORE any engine invocation (commission §5.1) as a
+        valid ``cce_ranking_policy_unavailable`` non-convergence — never a
+        stage failure and never an implicit ordering fallback."""
         routed = _RoutedPersonaExecutor({})
         result = self.run_scena(
             "D1GateCceOnly",
@@ -985,15 +1005,31 @@ class TestWs6dInterimGate(_JournalCleanupMixin, unittest.TestCase):
             ),
             {"Analyst": _doc("ship"), "Skeptic": _doc("hold")},
         )
-        self.assertEqual(result.status, "error")
-        error = _first_error(result)
+        self.assertEqual(result.status, "terminated")
+        assert self._last_spy is not None
+        self.assertEqual(len(self._last_spy.captured), 2)
+        outputs = _stage_outputs(result)
+        outcome = outputs["collective_outcome"]
+        self.assertEqual(outcome["decision_mode"], "cce_only")
         self.assertEqual(
-            error["code"], "runtime.stage.collective_decision_not_active"
+            outcome["reason"]["code"], "cce_ranking_policy_unavailable"
         )
-        self.assertEqual(error["metadata"]["decision_mode"], "cce_only")
-        self.assertEqual(routed.captured, [])
+        self.assertFalse(outcome["decision"]["reached"])
+        cce_eval = outcome["evaluations"]["cce"]
+        self.assertFalse(cce_eval["evaluated"])
+        self.assertEqual(cce_eval["policy_status"], "unavailable")
+        self.assertNotIn("output", outputs)
+        self.assertNotIn("selected", outputs)
 
-    def test_valid_both_contract_interim_gated(self) -> None:
+    def test_both_mode_policy_unavailable_preserves_equal_voice_evaluation(
+        self,
+    ) -> None:
+        """D4b supersession of ``test_valid_both_contract_interim_gated``:
+        the formerly gated ``both`` contract now dispatches and evaluates
+        Equal-Voice independently. With an unauthorised ranking policy the
+        CCE evaluation is not performed, and the two-valid-unresolved
+        precedence returns the Equal-Voice outcome verbatim (DEADLOCK for
+        the 2-member split) while keeping both evaluations addressable."""
         routed = _RoutedPersonaExecutor({})
         result = self.run_scena(
             "D1GateBoth",
@@ -1006,13 +1042,23 @@ class TestWs6dInterimGate(_JournalCleanupMixin, unittest.TestCase):
             ),
             {"Analyst": _doc("ship"), "Skeptic": _doc("hold")},
         )
-        self.assertEqual(result.status, "error")
-        error = _first_error(result)
-        self.assertEqual(
-            error["code"], "runtime.stage.collective_decision_not_active"
-        )
-        self.assertEqual(error["metadata"]["decision_mode"], "both")
-        self.assertEqual(routed.captured, [])
+        self.assertEqual(result.status, "terminated")
+        assert self._last_spy is not None
+        self.assertEqual(len(self._last_spy.captured), 2)
+        outputs = _stage_outputs(result)
+        outcome = outputs["collective_outcome"]
+        self.assertEqual(outcome["decision_mode"], "both")
+        self.assertEqual(outcome["decision_status"], "DEADLOCK")
+        self.assertEqual(outcome["reason"]["code"], "equal_voice_tie")
+        ev_eval = outcome["evaluations"]["equal_voice"]
+        self.assertTrue(ev_eval["evaluated"])
+        self.assertEqual(ev_eval["decision_status"], "DEADLOCK")
+        cce_eval = outcome["evaluations"]["cce"]
+        self.assertFalse(cce_eval["evaluated"])
+        self.assertEqual(cce_eval["policy_status"], "unavailable")
+        self.assertFalse(outcome["decision"]["reached"])
+        self.assertNotIn("output", outputs)
+        self.assertNotIn("selected", outputs)
 
     def test_explicit_null_chairman_activated_provenance(self) -> None:
         """An explicit null chairman records no appointment (determination
@@ -1063,22 +1109,42 @@ class TestWs6dInterimGate(_JournalCleanupMixin, unittest.TestCase):
         outputs = _stage_outputs(result)
         self.assertEqual(outputs["collective_outcome"]["decision_status"], "DECIDED")
 
-    def test_cce_only_gated_emits_no_collective_outcome(self) -> None:
-        """The gated ``cce_only`` mode still emits no ``collective_decision``
-        or ``collective_outcome`` key: no CCE invocation, no outcome
-        construction (O-R10/pause #5 reserved for D4b)."""
+    def test_cce_only_zero_candidates_fails_explicitly(self) -> None:
+        """D4b supersession of ``test_cce_only_gated_emits_no_collective_outcome``:
+        the formerly gated ``cce_only`` mode now publishes a D0
+        ``collective_outcome`` on non-convergence. With an authorised policy
+        and NO successful members the evaluator returns an explicit
+        ``cce_insufficient_candidates`` non-convergence with
+        ``candidate_count: 0`` — zero engine invocations, no fabricated
+        selection."""
         routed = _RoutedPersonaExecutor({})
         result = self.run_scena(
             "D1GateNoOutcomeKey",
             _TWO_MEMBER_BODY,
             _collective_decision(
-                'mode: "cce_only"', _CCE_BLOCK, _PROJECTION_BLOCK
+                'mode: "cce_only"',
+                _AUTHORISED_CCE_BLOCK,
+                _PROJECTION_BLOCK,
             ),
             {},
         )
-        self.assertEqual(result.status, "error")
-        self.assertEqual(routed.captured, [])
-        self.assertEqual(result.accumulated_outputs.get("stage_Deliberate"), None)
+        self.assertEqual(result.status, "terminated")
+        assert self._last_spy is not None
+        # Both members were dispatched (and failed, producing no successful
+        # output documents); zero valid ranking candidates remain.
+        self.assertEqual(len(self._last_spy.captured), 2)
+        outputs = _stage_outputs(result)
+        outcome = outputs["collective_outcome"]
+        self.assertEqual(outcome["decision_mode"], "cce_only")
+        self.assertEqual(outcome["decision_status"], "NO_AGREEMENT")
+        self.assertEqual(
+            outcome["reason"]["code"], "cce_insufficient_candidates"
+        )
+        self.assertEqual(outcome["candidate_count"], 0)
+        self.assertFalse(outcome["evaluations"]["cce"]["evaluated"])
+        self.assertFalse(outcome["decision"]["reached"])
+        self.assertNotIn("output", outputs)
+        self.assertNotIn("selected", outputs)
 
 
 if __name__ == "__main__":

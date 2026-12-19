@@ -547,6 +547,12 @@ class EMJWriteSideConformance(_JournalCleanupMixin, unittest.TestCase):
         # journalling extension additively declares
         # ACCEPTED_OUTPUT_JOURNAL_SCHEMA_VERSION, CollectiveResultRecord and
         # output_digest. No resolver, replay engine or checkpoint is added.]
+        # [WS6-D D4b ADDITIVE UPDATE — AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D4B-
+        # CCE-INTEGRATION-AND-THREE-MODE-ACCEPTANCE-COMMISSION-01 (§9, §15
+        # D4B-D11): the typed collective-outcome journalling extension
+        # additively declares CollectiveOutcomeRecord (identity
+        # ``(execution_id, stage_id, decision_mode)``). No resolver, replay
+        # engine or checkpoint is added.]
         public = list(aj.__all__)
         self.assertEqual(
             sorted(public),
@@ -555,6 +561,7 @@ class EMJWriteSideConformance(_JournalCleanupMixin, unittest.TestCase):
                     "ACCEPTED_OUTPUT_JOURNAL_SCHEMA_VERSION",
                     "AcceptedOutputJournal",
                     "AcceptedOutputRecord",
+                    "CollectiveOutcomeRecord",
                     "CollectiveResultRecord",
                     "JournalConflictError",
                     "build_accepted_output_record",

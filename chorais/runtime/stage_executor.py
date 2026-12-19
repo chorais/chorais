@@ -31,10 +31,25 @@ from chord.ir.types import PersonaIR
 # cycle. Read-side replay consumption (EMR-II) is deliberately NOT wired
 # anywhere here; replay surfaces remain unchanged.
 from .accepted_output_journal import (
-    CollectiveResultRecord,
     build_accepted_output_record,
     journal_for_execution,
+    CollectiveOutcomeRecord,
+    CollectiveResultRecord,
     output_digest,
+)
+# WS6-D D4b (commission AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D4B-CCE-
+# INTEGRATION-AND-THREE-MODE-ACCEPTANCE-COMMISSION-01): bounded consumer-side
+# CCE adapter. Module-level import is cycle-safe: ``cce_adapter`` imports only
+# ``.accepted_output_journal`` (plus stdlib) and never this module; the CCE
+# engine itself is imported lazily inside the adapter and remains
+# byte-identical (D4B-AC01). No second consensus engine is introduced.
+from .cce_adapter import (
+    AdapterContractError,
+    build_cce_candidates,
+    detect_top_group,
+    invoke_cce,
+    project_decision,
+    typed_compare,
 )
 # WS6-D D2-L3 (COMMISSION-02 §8, IMP-04/IMP-05): typed scalar expression
 # evaluation and immutable lexical binding scopes. Module-level import is
@@ -201,6 +216,17 @@ WS6D_WEIGHTING_KEYS: frozenset[str] = frozenset({"policy", "members"})
 WS6D_WEIGHTING_POLICIES: frozenset[str] = frozenset({"explicit_member_weights"})
 WS6D_VETO_KEYS: frozenset[str] = frozenset({"enabled", "policy", "threshold"})
 WS6D_VETO_POLICIES: frozenset[str] = frozenset({"member_dissent_threshold"})
+# WS6-D D4b: closed ranking-to-decision policy vocabulary. A referenced
+# ranking policy must be authorised BEFORE any CCE ranking can be translated
+# into a collective decision; an unrecognised policy is an explicit
+# ``NO_AGREEMENT`` / ``cce_ranking_policy_unavailable`` outcome — never an
+# invented policy, never an implicit first-match and never random selection
+# (commission §5.2; D4b binding decision 12). D1 validation still accepts any
+# non-empty string policy identity; authorisation is enforced here at
+# dispatch, before engine invocation.
+WS6D_CCE_RANKING_POLICIES: frozenset[str] = frozenset(
+    {"highest_rank_to_typed_decision"}
+)
 # D0 decision-outcome vocabulary (D0 design package; Addendum §3): the closed
 # eight-status decision vocabulary. D4a exercises the equal_voice subset
 # (DECIDED/NO_AGREEMENT/DEADLOCK/VETOED); the remaining statuses are
@@ -1562,6 +1588,65 @@ class DefaultStageExecutor:
         )
         journal = journal_for_execution(execution_id, self)
         journal.record_collective_result(record)
+
+    @staticmethod
+    def _ws6d_collective_round_provenance(
+        cce_result: Mapping[str, Any],
+    ) -> dict[str, Any]:
+        """WS6-D D4b: round provenance for a collective-outcome journal
+        record written on a ``cce_only``/``both`` decision path.
+
+        ``cce_only`` records the CCE evaluation only; ``both`` records both
+        evaluations. The ``equal_voice`` callers pass their own literal
+        provenance (CCE never evaluated there).
+        """
+        mode = str(cce_result["mode"])
+        cce_evaluated = bool(
+            (cce_result.get("cce_evidence") or {}).get("evaluated", False)
+        )
+        return {
+            "decision_mode": mode,
+            "evaluations": {
+                "cce": {"evaluated": cce_evaluated},
+                "equal_voice": {"evaluated": mode == "both"},
+            },
+        }
+
+    def _emr_journal_collective_outcome(
+        self,
+        context: PersonaRuntimeContext,
+        stage: ExecutableStage,
+        *,
+        decision_mode: str,
+        outcome: Mapping[str, Any],
+        round_provenance: Mapping[str, Any],
+    ) -> None:
+        """WS6-D D4b: journal one typed collective OUTCOME.
+
+        Identity ``(execution_id, stage_id, decision_mode)`` — one journalled
+        collective outcome per authored decision mode per stage per
+        execution. The record carries the complete
+        ``ws6d-collective-outcome`` payload INCLUDING valid non-convergence
+        (NO_AGREEMENT, DEADLOCK, VETOED, MODEL_CONFLICT), so recorded replay
+        reconstructs the outcome with zero provider calls (commission §9).
+
+        Integrity mirrors the collective-result contract exactly: write-time
+        digest verification over the journal's canonical-JSON convention,
+        idempotent identical duplicates and loud ``JournalConflictError`` on
+        conflict — propagating to ``execute``'s except boundary (the
+        mandated fail-explicit contract).
+        """
+        execution_id = str(context.trace_id)
+        record = CollectiveOutcomeRecord(
+            execution_id=execution_id,
+            stage_id=stage.stage_id,
+            decision_mode=decision_mode,
+            outcome_digest=output_digest(dict(outcome)),
+            outcome=dict(outcome),
+            round_provenance=dict(round_provenance),
+        )
+        journal = journal_for_execution(execution_id, self)
+        journal.record_collective_outcome(record)
 
     def _ws5a_persona_admission_refusal_code(self, executor: Any, before: int) -> str | None:
         """Return X9.E002 when the diagnostics delta records a persona-site
@@ -4051,48 +4136,6 @@ class DefaultStageExecutor:
             },
         }
 
-    def _ws6d_collective_decision_not_active(
-        self,
-        stage_id: str,
-        contract: Mapping[str, Any],
-    ) -> StageResult:
-        """D1 interim gate (recorded determination #1).
-
-        A validated WS6-D collective-decision contract is accepted and its
-        shape is fixed by this validation, but three-mode behavioural
-        execution is authorised only at D4b. Allowing the legacy WS6-C
-        pathway to run under an authored WS6-D mode would misrepresent a
-        legitimate 50/50 deadlock (a valid collective outcome under the
-        D0 binding principle) as a ``first_non_empty`` arbitration
-        success or an ``agreement_not_reached`` failure, so the stage
-        fails closed here with ZERO member dispatches. Replaced by mode
-        dispatch at D4b.
-        """
-        resolution = contract.get("conflict_resolution")
-        resolution = resolution if isinstance(resolution, Mapping) else {}
-        return StageResult(
-            status="error",
-            errors=[
-                canonical_error(
-                    code="runtime.stage.collective_decision_not_active",
-                    message=(
-                        f"Cluster stage {stage_id!r} authors a WS6-D "
-                        "collective-decision contract, but three-mode "
-                        "collective execution is not yet active (WS6-D D4b "
-                        "pending); the stage fails closed before any member "
-                        "dispatch"
-                    ),
-                    origin="stage_executor",
-                    metadata={
-                        "stage_id": stage_id,
-                        "decision_mode": contract.get("mode"),
-                        "chairman": contract.get("chairman"),
-                        "arbiter": resolution.get("arbiter"),
-                    },
-                )
-            ],
-        )
-
     def _ws6d_validate_weighted_agreement(
         self,
         authored: Mapping[str, Any],
@@ -5230,6 +5273,592 @@ class DefaultStageExecutor:
         outcome["agreement"] = agreement_summary
         return outcome
 
+    @staticmethod
+    def _ws6d_typed_value_label(value: Any) -> str:
+        """WS6-D D4b: deterministic Chord value-type label for a projected
+        decision value (mirrors the accepted B-CS02 classification; boolean
+        before integer, no cross-type coercion)."""
+        if value is None:
+            return "null"
+        if isinstance(value, bool):
+            return "boolean"
+        if isinstance(value, int):
+            return "integer"
+        if isinstance(value, float):
+            return "number"
+        if isinstance(value, str):
+            return "string"
+        if isinstance(value, Mapping):
+            return "object"
+        if isinstance(value, list):
+            return "array"
+        return type(value).__name__
+
+    @staticmethod
+    def _ws6d_finalise_cce_dispatch(result: dict[str, Any]) -> dict[str, Any]:
+        """Attach the compact arbitration-level CCE summary to a completed
+        ``cce_only``/``both`` dispatch record (non-error exits only)."""
+        cce_evidence = result.get("cce_evidence") or {}
+        tie = cce_evidence.get("tie") or {}
+        result["cce_summary"] = {
+            "evaluated": bool(cce_evidence.get("evaluated", False)),
+            "ranking_policy": str(result.get("ranking_policy") or ""),
+            "policy_status": str(cce_evidence.get("policy_status", "unavailable")),
+            "decision_status": str(result["decision_status"]),
+            "candidate_count": int(cce_evidence.get("candidate_count", 0)),
+            "eligible_member_count": int(
+                cce_evidence.get("eligible_member_count", 0)
+            ),
+            "tie_detected": bool(tie.get("detected", False)),
+            "engine_veto_triggered": bool(
+                cce_evidence.get("engine_veto_triggered", False)
+            ),
+        }
+        return result
+
+    def _ws6d_evaluate_cce_mode(
+        self,
+        *,
+        ws6d_contract: Mapping[str, Any],
+        succeeded: list[tuple[str, str, Mapping[str, Any]]],
+        alias_info: Mapping[str, Mapping[str, Any]],
+        member_id_by_output_key: Mapping[str, str],
+        member_reference_by_index: Mapping[int, str],
+        context: PersonaRuntimeContext,
+        stage_id: str,
+    ) -> dict[str, Any]:
+        """WS6-D D4b (commission §3.1/§3.3): evaluate a ``cce_only`` or
+        ``both`` collective decision over the succeeded member population.
+
+        Binding architecture: the UNCHANGED consensus engine is invoked
+        through the bounded adapter purely as a RANKING operation. Ranking
+        evidence never silently confers decision authority — a DECIDED
+        outcome requires (1) an explicitly authorised ranking policy,
+        (2) an unambiguous top group under the authorised ranking key and
+        (3) a present typed decision projection. Equal-Voice is evaluated
+        independently for both mode; compatible outcomes bind the
+        Equal-Voice agreed value and incompatible outcomes produce
+        MODEL_CONFLICT. Engine dissent and member-level dissent remain
+        separate evidences; the engine veto is consequential at mode level
+        only and never silently substitutes the member-level governed veto.
+
+        ``stage_error`` is set ONLY for fail-explicit adapter/engine
+        contract failures — never converted into a silent non-convergence.
+        """
+        mode = str(ws6d_contract["mode"])
+        cce_cfg = ws6d_contract.get("cce") or {}
+        projection_cfg = ws6d_contract.get("decision_projection") or {}
+        ranking_policy = str(cce_cfg.get("ranking_policy") or "")
+        projection_field = str(projection_cfg.get("field") or "")
+        projection_comparison = str(projection_cfg.get("comparison") or "")
+        result: dict[str, Any] = {
+            "mode": mode,
+            "strategy": ranking_policy,
+            "classification": "cce_integration_ranking_to_typed_decision",
+            "ranking_policy": ranking_policy,
+            "projection_field": projection_field,
+            "decision_status": None,
+            "reason_code": None,
+            "cce_evidence": None,
+            "equal_voice_evidence": None,
+            "equal_voice_procedure": None,
+            "equal_voice_decision_status": None,
+            "equal_voice_reason_code": None,
+            "selected": None,
+            "selected_value": None,
+            "selected_value_type": None,
+            "selected_output_index": None,
+            "selected_member_id": None,
+            "cce_summary": None,
+            "model_conflict": None,
+            "stage_error": None,
+        }
+
+        # (A) Both-mode: Equal-Voice is evaluated independently FIRST
+        # through the SAME accepted D4a/WS6-C evaluators. No existing
+        # Equal-Voice behaviour changes because the CCE adapter exists.
+        ev_selected: tuple[str, str, Mapping[str, Any]] | None = None
+        if mode == "both":
+            ws6d_authored_decision = ws6d_contract["equal_voice"]
+            ws6d_procedure = str(ws6d_authored_decision["procedure"])
+            if ws6d_procedure == "weighted_majority":
+                agreement_result = self._ws6d_evaluate_weighted_agreement(
+                    ws6d_authored_decision,
+                    succeeded,
+                    member_reference_by_index,
+                )
+            else:
+                agreement_result = self._ws6c_evaluate_agreement(
+                    ws6d_authored_decision, succeeded
+                )
+                agreement_result.update(
+                    self._ws6d_unweighted_decision_status(
+                        agreement_result["evidence"]
+                    )
+                )
+            result["equal_voice_procedure"] = ws6d_procedure
+            result["equal_voice_evidence"] = dict(agreement_result["evidence"])
+            result["equal_voice_decision_status"] = str(
+                agreement_result["decision_status"]
+            )
+            result["equal_voice_reason_code"] = agreement_result.get("reason_code")
+            ev_selected = agreement_result.get("selected")
+
+        eligible_member_count = len({str(item[0]) for item in succeeded})
+        eligible_member_output_keys = sorted({str(item[1]) for item in succeeded})
+
+        # (B) Policy authorisation BEFORE any engine invocation (commission
+        # §5.1: no request may embed an arbitrary executable ranking
+        # algorithm; an unrecognised policy identity never reaches the
+        # engine and never falls back to an implicit ordering).
+        if ranking_policy not in WS6D_CCE_RANKING_POLICIES:
+            result["decision_status"] = "NO_AGREEMENT"
+            result["reason_code"] = "cce_ranking_policy_unavailable"
+            result["cce_evidence"] = {
+                "evaluated": False,
+                "ranking_policy": ranking_policy,
+                "policy_status": "unavailable",
+                "eligible_member_count": eligible_member_count,
+            }
+            if mode == "both":
+                # The unauthorised policy leaves the CCE side unresolved;
+                # the same both-mode precedence as (F) applies — never a
+                # silent override of an independently evaluated
+                # Equal-Voice outcome.
+                ev_status = result["equal_voice_decision_status"]
+                ev_reason = result["equal_voice_reason_code"]
+                if ev_status == "VETOED":
+                    result["decision_status"], result["reason_code"] = (
+                        "VETOED",
+                        ev_reason,
+                    )
+                elif ev_status != "DECIDED":
+                    result["decision_status"], result["reason_code"] = (
+                        ev_status,
+                        ev_reason,
+                    )
+                # EV DECIDED keeps NO_AGREEMENT with the CCE reason.
+            return self._ws6d_finalise_cce_dispatch(result)
+
+        # (C) Candidate construction: ONE ranking candidate per materialised
+        # output document (R-28 multiplicity — INV-M4). Zero candidates is an
+        # explicit insufficient-candidates non-convergence — never an engine
+        # invocation and never a silent success. Members that succeeded but
+        # produced no valid candidate document remain attributable.
+        candidates = build_cce_candidates(
+            succeeded, alias_info, member_id_by_output_key
+        )
+        excluded_members: dict[str, str] = {}
+        candidate_participants = {
+            str(item["participant_key"]) for item in candidates
+        }
+        for participant_key, _output_key, _payload in succeeded:
+            if str(participant_key) not in candidate_participants:
+                excluded_members[str(participant_key)] = (
+                    "no_valid_candidate_document"
+                )
+        if not candidates:
+            result["decision_status"] = "NO_AGREEMENT"
+            result["reason_code"] = "cce_insufficient_candidates"
+            result["cce_evidence"] = {
+                "evaluated": False,
+                "ranking_policy": ranking_policy,
+                "policy_status": "valid",
+                "candidate_count": 0,
+                "eligible_member_count": eligible_member_count,
+                "eligible_member_output_keys": eligible_member_output_keys,
+                "excluded_members": excluded_members,
+            }
+            return self._ws6d_finalise_cce_dispatch(result)
+
+        # (D) Engine invocation through the bounded adapter. Engine/adapter
+        # contract failures are FAIL-EXPLICIT stage errors — never silently
+        # converted into a non-converged outcome.
+        from cognition.engine.exceptions import ConsensusComputationError
+
+        try:
+            invoke_result = invoke_cce(
+                candidates,
+                execution_id=str(context.trace_id),
+                request_id=str(getattr(context, "correlation_id", "") or ""),
+                risk_level="",
+                governance_profile_id=str(
+                    getattr(context, "governance_profile_id", "") or ""
+                ),
+                policy_version=str(
+                    getattr(context, "default_governance_schema_version", "") or ""
+                ),
+                determinism_seed=str(getattr(context, "randomness_seed", "") or ""),
+            )
+        except (AdapterContractError, ConsensusComputationError) as exc:
+            result["stage_error"] = canonical_error(
+                code="runtime.stage.cce_integration_failed",
+                message=(
+                    f"Cluster stage {stage_id!r} CCE integration failed "
+                    f"({type(exc).__name__}): {exc}"
+                ),
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage_id,
+                    "phase": (
+                        "adapter_contract"
+                        if isinstance(exc, AdapterContractError)
+                        else "consensus_computation"
+                    ),
+                    "ranking_policy": ranking_policy,
+                    "candidate_count": len(candidates),
+                },
+            )
+            return result
+
+        engine_veto = bool(invoke_result["veto_triggered"])
+        top_group = detect_top_group(invoke_result["ordered_candidates"])
+        tie_detected = len(top_group) > 1
+
+        # Ranking evidence: every candidate stays attributable in ranked
+        # order with its score/dissent/digest evidence. Candidate discovery
+        # order never determines the winner — the adapter's canonical order
+        # plus the reproduced stable ranking key keep this evidence
+        # reproducible under input-order permutation (F24).
+        ranked_evidence: list[dict[str, Any]] = []
+        for entry in invoke_result["ordered_candidates"]:
+            ranked_entry: dict[str, Any] = {
+                "participant_key": str(entry["participant_key"]),
+                "output_key": str(entry["output_key"]),
+                "output_index": int(entry["output_index"]),
+                "persona_id": str(entry["persona_id"]),
+                "member_id": entry["member_id"],
+                "member_reference": str(entry["member_reference"]),
+                "authored_alias": entry["authored_alias"],
+                "score_source": str(entry["score_source"]),
+                "dissent": bool(entry["dissent"]),
+                "document_digest": str(entry["document_digest"]),
+            }
+            if entry["score"] is not None:
+                ranked_entry["score"] = float(entry["score"])
+            if entry["confidence"] is not None:
+                ranked_entry["confidence"] = float(entry["confidence"])
+            ranked_evidence.append(ranked_entry)
+
+        cce_evidence: dict[str, Any] = {
+            "evaluated": True,
+            "ranking_policy": ranking_policy,
+            "policy_status": "authorised",
+            "aggregation_mode": str(invoke_result["aggregation_mode"]),
+            "candidate_count": len(candidates),
+            "eligible_member_count": eligible_member_count,
+            "eligible_member_output_keys": eligible_member_output_keys,
+            "excluded_members": excluded_members,
+            "ranked_candidates": ranked_evidence,
+            "tie": {
+                "detected": tie_detected,
+                "top_group_size": len(top_group),
+                "top_group_participant_keys": sorted(
+                    {str(item["participant_key"]) for item in top_group}
+                ),
+            },
+            "engine_dissent_ratio": float(invoke_result["dissent_ratio"]),
+            "engine_veto_triggered": engine_veto,
+            "engine": {
+                "aggregation_mode": str(invoke_result["aggregation_mode"]),
+                "rationale": dict(invoke_result["rationale"]),
+            },
+        }
+        if engine_veto:
+            cce_evidence["veto_basis"] = "engine_dissent_ratio"
+        result["cce_evidence"] = cce_evidence
+
+        selected_candidate = invoke_result["selected_candidate"]
+
+        # (E) Ranking-to-decision determination. Order: engine veto, ranking
+        # tie, projection presence. The engine's incidental persona_id
+        # string ordering is NEVER a tie-break (detect_top_group uses the
+        # full authorised ranking key).
+        cce_status: str
+        cce_reason: str | None
+        projected_value: Any = None
+        projected_type_label = "null"
+        if engine_veto:
+            cce_status, cce_reason = "VETOED", "cce_dissent_veto"
+        elif tie_detected:
+            cce_status, cce_reason = "NO_AGREEMENT", "cce_ranking_tie"
+        else:
+            projected_value, projected_present = project_decision(
+                selected_candidate["document"], projection_field
+            )
+            if not projected_present:
+                cce_status, cce_reason = (
+                    "NO_AGREEMENT",
+                    "decision_projection_missing",
+                )
+            else:
+                cce_status, cce_reason = "DECIDED", None
+                projected_type_label = self._ws6d_typed_value_label(projected_value)
+                cce_evidence["projection"] = {
+                    "field": projection_field,
+                    "comparison": projection_comparison,
+                    "value_present": True,
+                    "value_type": projected_type_label,
+                    "value": projected_value,
+                    "document_participant_key": str(
+                        selected_candidate["participant_key"]
+                    ),
+                    "document_output_index": int(
+                        selected_candidate["output_index"]
+                    ),
+                }
+
+        cce_binding: dict[str, Any] | None = None
+        if cce_status == "DECIDED":
+            # The selected member identity is resolved by EXACT
+            # (participant_key, output_key) match into the succeeded
+            # population — the engine's persona_id string is ranking
+            # evidence only, never the binding key.
+            cce_selected: tuple[str, str, Mapping[str, Any]] | None = None
+            for participant_key, output_key, payload in succeeded:
+                if (str(participant_key), str(output_key)) == (
+                    str(selected_candidate["participant_key"]),
+                    str(selected_candidate["output_key"]),
+                ):
+                    cce_selected = (participant_key, output_key, payload)
+                    break
+            if cce_selected is None:
+                result["stage_error"] = canonical_error(
+                    code="runtime.stage.cce_integration_failed",
+                    message=(
+                        f"Cluster stage {stage_id!r} CCE adapter selected a "
+                        "candidate that cannot be mapped onto the succeeded "
+                        "member population (adapter contract violation)"
+                    ),
+                    origin="stage_executor",
+                    metadata={
+                        "stage_id": stage_id,
+                        "phase": "adapter_contract",
+                        "selected_participant_key": str(
+                            selected_candidate["participant_key"]
+                        ),
+                        "selected_output_key": str(
+                            selected_candidate["output_key"]
+                        ),
+                    },
+                )
+                return result
+            cce_evidence["selected_candidate"] = {
+                "participant_key": str(selected_candidate["participant_key"]),
+                "output_key": str(selected_candidate["output_key"]),
+                "output_index": int(selected_candidate["output_index"]),
+                "persona_id": str(selected_candidate["persona_id"]),
+                "document_digest": str(selected_candidate["document_digest"]),
+            }
+            cce_binding = {
+                "selected": cce_selected,
+                "selected_value": projected_value,
+                "selected_value_type": projected_type_label,
+                "selected_output_index": int(selected_candidate["output_index"]),
+                "selected_member_id": (
+                    selected_candidate["member_id"]
+                    if selected_candidate["member_id"] is not None
+                    else member_id_by_output_key.get(
+                        str(selected_candidate["output_key"])
+                    )
+                ),
+            }
+
+        # (F) Both-mode precedence (binding decision 8): engine veto →
+        # VETOED (engine dissent consequential at mode level); Equal-Voice
+        # VETOED → VETOED (member-level governed veto, authoritative);
+        # both DECIDED → typed comparison (equal → DECIDED binding the
+        # Equal-Voice agreed value; mismatch → MODEL_CONFLICT); CCE decided
+        # with Equal-Voice unresolved → the Equal-Voice outcome stands
+        # verbatim; CCE unresolved with Equal-Voice decided → explicit
+        # NO_AGREEMENT with the CCE reason; both unresolved → the
+        # Equal-Voice outcome stands verbatim. No implicit arbitration and
+        # no silent conflict resolution anywhere.
+        final_status: str
+        final_reason: str | None
+        binding: dict[str, Any] | None = None
+        ev_status = result["equal_voice_decision_status"]
+        ev_reason = result["equal_voice_reason_code"]
+        ev_binding: dict[str, Any] | None = None
+        if mode == "both" and ev_status == "DECIDED":
+            # Equal-Voice binding evidence is resolved even when it never
+            # becomes the binding, so evaluation evidence stays complete.
+            ev_agreed_value = result["equal_voice_evidence"].get("agreed_value")
+            if ev_selected is None:
+                result["stage_error"] = canonical_error(
+                    code="runtime.stage.cce_integration_failed",
+                    message=(
+                        f"Cluster stage {stage_id!r} Equal-Voice evaluation "
+                        "reached a decision without a selectable member "
+                        "(agreement contract violation)"
+                    ),
+                    origin="stage_executor",
+                    metadata={"stage_id": stage_id, "phase": "adapter_contract"},
+                )
+                return result
+            ev_decision_field = str(
+                ws6d_contract["equal_voice"].get("decision_field") or ""
+            )
+            ev_binding = {
+                "selected": ev_selected,
+                "selected_value": ev_agreed_value,
+                "selected_value_type": str(
+                    result["equal_voice_evidence"].get("agreed_value_type") or ""
+                ),
+                "selected_output_index": self._ws6d_selected_output_index(
+                    ev_selected[2], ev_decision_field
+                ),
+                "selected_member_id": member_id_by_output_key.get(
+                    str(ev_selected[1])
+                ),
+            }
+        if mode == "both":
+            if cce_status == "VETOED":
+                final_status, final_reason = "VETOED", cce_reason
+            elif ev_status == "VETOED":
+                final_status, final_reason = "VETOED", ev_reason
+            elif cce_status == "DECIDED" and ev_status == "DECIDED":
+                compare_status, label_cce, label_ev = typed_compare(
+                    projected_value, ev_binding["selected_value"]
+                )
+                if compare_status == "equal":
+                    final_status, final_reason = "DECIDED", None
+                    binding = ev_binding
+                else:
+                    final_status, final_reason = (
+                        "MODEL_CONFLICT",
+                        "model_conflict",
+                    )
+                    result["model_conflict"] = {
+                        "outcome": compare_status,
+                        "cce_value_type": label_cce,
+                        "equal_voice_value_type": label_ev,
+                    }
+            elif cce_status == "DECIDED":
+                # CCE ranked a winner but Equal-Voice did not converge: the
+                # Equal-Voice outcome stands verbatim; ranking never
+                # silently overrides it.
+                final_status, final_reason = ev_status, ev_reason
+            elif ev_status == "DECIDED":
+                # Equal-Voice decided but CCE could not resolve an
+                # unambiguous winner: explicit non-success with the CCE
+                # reason; the decision is NOT taken from the ranking.
+                final_status, final_reason = "NO_AGREEMENT", cce_reason
+            else:
+                final_status, final_reason = ev_status, ev_reason
+        elif cce_status == "DECIDED":
+            final_status, final_reason = "DECIDED", None
+            binding = cce_binding
+        else:
+            final_status, final_reason = cce_status, cce_reason
+
+        result["decision_status"] = final_status
+        result["reason_code"] = final_reason
+        if binding is not None:
+            result["selected"] = binding["selected"]
+            result["selected_value"] = binding["selected_value"]
+            result["selected_value_type"] = binding["selected_value_type"]
+            result["selected_output_index"] = binding["selected_output_index"]
+            result["selected_member_id"] = binding["selected_member_id"]
+        return self._ws6d_finalise_cce_dispatch(result)
+
+    def _ws6d_collective_outcome_cce(
+        self,
+        *,
+        decision_status: str,
+        reason_code: str | None,
+        cce_result: Mapping[str, Any],
+        trace_id: str,
+        stage_id: str,
+    ) -> dict[str, Any]:
+        """WS6-D D0/D4b: build the collective-outcome stage output for a
+        CCE-integrated (``cce_only``/``both``) decision.
+
+        Schema ``ws6d-collective-outcome:1.0`` with the additive
+        ``decision_mode`` carriage. Optional-null fields are OMITTED rather
+        than emitted as explicit nulls (the frozen WS-3 walk treats an
+        explicit null as ``binding.reference.unresolved_path``). Non-DECIDED
+        outcomes omit ``decision.value`` entirely — never a fabricated
+        decision value and never a fabricated selected member. The CCE and
+        Equal-Voice evaluations remain independently addressable at
+        ``evaluations.cce`` and ``evaluations.equal_voice``.
+        """
+        mode = str(cce_result["mode"])
+        decided = decision_status == "DECIDED"
+        cce_evidence = cce_result.get("cce_evidence") or {}
+        outcome: dict[str, Any] = {
+            "schema_version": WS6D_COLLECTIVE_OUTCOME_SCHEMA_VERSION,
+            "execution_status": "completed",
+            "decision_mode": mode,
+            "decision_status": decision_status,
+            "decision": {"reached": decided, "value_present": decided},
+            "resolution": {
+                "strategy": str(cce_result["ranking_policy"]),
+                "attempted": bool(cce_evidence.get("evaluated", False)),
+                "result": (
+                    "decided"
+                    if decided
+                    else "vetoed"
+                    if decision_status == "VETOED"
+                    else "unresolved"
+                ),
+            },
+            "evaluations": {
+                "cce": dict(cce_evidence) if cce_evidence else {"evaluated": False},
+            },
+        }
+        if mode == "both":
+            ev_status = str(cce_result.get("equal_voice_decision_status") or "")
+            equal_voice_summary: dict[str, Any] = {
+                "evaluated": True,
+                "procedure": str(cce_result.get("equal_voice_procedure") or ""),
+                "result": (
+                    "decided"
+                    if ev_status == "DECIDED"
+                    else "vetoed"
+                    if ev_status == "VETOED"
+                    else "unresolved"
+                ),
+                "decision_status": ev_status,
+            }
+            if cce_result.get("equal_voice_reason_code") is not None:
+                equal_voice_summary["reason_code"] = str(
+                    cce_result["equal_voice_reason_code"]
+                )
+            outcome["evaluations"]["equal_voice"] = equal_voice_summary
+        else:
+            outcome["evaluations"]["equal_voice"] = {"evaluated": False}
+        if "eligible_member_count" in cce_evidence:
+            outcome["eligible_member_count"] = int(
+                cce_evidence["eligible_member_count"]
+            )
+        if "candidate_count" in cce_evidence:
+            outcome["candidate_count"] = int(cce_evidence["candidate_count"])
+        if decided:
+            outcome["decision"]["value"] = cce_result["selected_value"]
+            outcome["decision"]["value_type"] = str(
+                cce_result["selected_value_type"]
+            )
+            if cce_result.get("selected_member_id") is not None:
+                outcome["selected_member_id"] = str(
+                    cce_result["selected_member_id"]
+                )
+            if cce_result.get("selected_output_index") is not None:
+                outcome["selected_output_index"] = int(
+                    cce_result["selected_output_index"]
+                )
+        model_conflict = cce_result.get("model_conflict")
+        if model_conflict is not None:
+            outcome["model_conflict"] = dict(model_conflict)
+        if reason_code is not None:
+            outcome["reason"] = {"code": str(reason_code)}
+        outcome["journal_reference"] = {
+            "execution_id": trace_id,
+            "stage_id": stage_id,
+            "decision_mode": mode,
+        }
+        return outcome
+
     def _execute_cluster_stage(
         self,
         context: PersonaRuntimeContext,
@@ -5530,12 +6159,12 @@ class DefaultStageExecutor:
             if isinstance(ws6d_contract, StageResult):
                 return ws6d_contract
             if ws6d_contract is not None:
-                if ws6d_contract["mode"] == "equal_voice":
-                    ws6d_active_decision = ws6d_contract
-                else:
-                    return self._ws6d_collective_decision_not_active(
-                        stage.stage_id, ws6d_contract
-                    )
+                # WS6-D D4b: the D1-era interim activation gate is RETIRED
+                # (D4b disposition §5D) — equal_voice activated at D4a,
+                # cce_only and both at D4b. A validated contract activates
+                # unconditionally; mode-specific behavioural conformance is
+                # enforced at dispatch below.
+                ws6d_active_decision = ws6d_contract
         if authored_agreement is not None and ws6d_active_decision is not None:
             return self._ws6d_collective_decision_error(
                 stage.stage_id,
@@ -5999,7 +6628,109 @@ class DefaultStageExecutor:
         # evidence before its early return.
         agreement_evidence: dict[str, Any] | None = None
         selected: tuple[str, str, Mapping[str, Any]] | None = None
-        if ws6d_active_decision is not None:
+        # WS6-D D4b: CCE-integrated decision carriage. Populated only on the
+        # cce_only/both dispatch path below; the legacy WS6-C pathway and the
+        # D4a equal_voice pathway never touch these bindings (byte-identical
+        # compatibility).
+        ws6d_cce_result: dict[str, Any] | None = None
+        ws6d_cce_binding_active: bool = False
+        ws6d_cce_selected_value: Any = None
+        ws6d_cce_selected_value_type: str = "null"
+        if (
+            ws6d_active_decision is not None
+            and str(ws6d_active_decision["mode"]) in ("cce_only", "both")
+        ):
+            # WS6-D D4b dispatch (commission §3.1/§3.3): CCE ranking is
+            # delegated to the UNCHANGED consensus engine through the bounded
+            # adapter. Ranking evidence never silently confers decision
+            # authority — the DECIDED outcome requires an authorised ranking
+            # policy, an unambiguous top group and a present typed decision
+            # projection. Both-mode evaluates Equal-Voice independently inside
+            # the evaluator and never lets one evaluation silently override
+            # the other (MODEL_CONFLICT on disagreement). A non-DECIDED
+            # outcome is a VALID non-converged result, never a stage failure.
+            cce_dispatch = self._ws6d_evaluate_cce_mode(
+                ws6d_contract=ws6d_active_decision,
+                succeeded=succeeded,
+                alias_info=alias_info,
+                member_id_by_output_key=member_id_by_output_key,
+                member_reference_by_index=ws6d_member_reference_by_index,
+                context=context,
+                stage_id=stage.stage_id,
+            )
+            if cce_dispatch.get("stage_error") is not None:
+                return StageResult(
+                    status="error",
+                    errors=[cce_dispatch["stage_error"]],
+                    events=merged_events,
+                )
+            ws6d_cce_result = cce_dispatch
+            arbitration["strategy"] = str(cce_dispatch["strategy"])
+            arbitration["classification"] = (
+                "cce_integration_ranking_to_typed_decision"
+            )
+            arbitration["cce"] = dict(cce_dispatch["cce_summary"])
+            if cce_dispatch["mode"] == "both":
+                agreement_evidence = cce_dispatch.get("equal_voice_evidence")
+                arbitration["agreement"] = agreement_evidence
+            ws6d_decision_status = str(cce_dispatch["decision_status"])
+            if ws6d_decision_status != "DECIDED":
+                # Valid non-convergence (D0; commission §9): NO_AGREEMENT,
+                # DEADLOCK, VETOED and MODEL_CONFLICT are recorded collective
+                # outcomes, not runtime failures. No selection is fabricated
+                # and no output/selected keys are published.
+                collective_outcome = self._ws6d_collective_outcome_cce(
+                    decision_status=ws6d_decision_status,
+                    reason_code=cce_dispatch["reason_code"],
+                    cce_result=cce_dispatch,
+                    trace_id=context.trace_id,
+                    stage_id=stage.stage_id,
+                )
+                dissent_evidence = self._ws6b_build_dissent_evidence(
+                    agreement_evidence, member_statuses, []
+                )
+                multiplicity_evidence = self._ws6b_multiplicity_evidence(
+                    members, alias_info
+                )
+                provenance["status"] = "collective_decision_not_converged"
+                provenance["collective_outcome"] = collective_outcome
+                if agreement_evidence is not None:
+                    provenance["agreement"] = agreement_evidence
+                provenance["arbitration"] = dict(arbitration)
+                provenance["multiplicity"] = multiplicity_evidence["classification"]
+                state.stage_locals[WS6A_CLUSTER_PROVENANCE_KEY] = provenance
+                self._emr_journal_collective_outcome(
+                    context=context,
+                    stage=stage,
+                    decision_mode=str(cce_dispatch["mode"]),
+                    outcome=collective_outcome,
+                    round_provenance=self._ws6d_collective_round_provenance(
+                        cce_dispatch
+                    ),
+                )
+                ws6d_nonconverged_outputs: dict[str, Any] = {
+                    "cluster": {
+                        "name": cluster_name,
+                        "version": cluster_version,
+                    },
+                    "members": members,
+                    "arbitration": dict(arbitration),
+                    "dissent": dissent_evidence,
+                    "multiplicity": multiplicity_evidence,
+                    "collective_outcome": collective_outcome,
+                }
+                if agreement_evidence is not None:
+                    ws6d_nonconverged_outputs["agreement"] = agreement_evidence
+                return StageResult(
+                    status="success",
+                    outputs=ws6d_nonconverged_outputs,
+                    events=merged_events,
+                )
+            selected = cce_dispatch["selected"]
+            ws6d_cce_binding_active = True
+            ws6d_cce_selected_value = cce_dispatch["selected_value"]
+            ws6d_cce_selected_value_type = str(cce_dispatch["selected_value_type"])
+        elif ws6d_active_decision is not None:
             # WS6-D D4a dispatch (Instrument 2 §5/§7): the activated
             # equal_voice collective decision evaluates AFTER member
             # execution through the SAME runtime-local deterministic
@@ -6062,6 +6793,24 @@ class DefaultStageExecutor:
                 provenance["arbitration"] = dict(arbitration)
                 provenance["multiplicity"] = multiplicity_evidence["classification"]
                 state.stage_locals[WS6A_CLUSTER_PROVENANCE_KEY] = provenance
+                # WS6-D D4b: valid non-convergence is now journalled as a
+                # typed collective-outcome record (additive identity
+                # ``(execution_id, stage_id, decision_mode)``; commission §9
+                # journalled-evidence requirement supersedes the D4a
+                # no-record precedent for non-convergence).
+                self._emr_journal_collective_outcome(
+                    context=context,
+                    stage=stage,
+                    decision_mode="equal_voice",
+                    outcome=collective_outcome,
+                    round_provenance={
+                        "decision_mode": "equal_voice",
+                        "evaluations": {
+                            "cce": {"evaluated": False},
+                            "equal_voice": {"evaluated": True},
+                        },
+                    },
+                )
                 return StageResult(
                     status="success",
                     outputs={
@@ -6201,7 +6950,15 @@ class DefaultStageExecutor:
         selected_structured = (
             selected_structured if isinstance(selected_structured, Mapping) else None
         )
-        if selected_structured is not None and "content" in selected_structured:
+        if ws6d_cce_binding_active:
+            # WS6-D D4b: CCE-integrated binding — the typed projected decision
+            # value is authoritative (commission §8); the selected document is
+            # never re-extracted into the binding value. Both-mode compatible
+            # agreements bind the EV agreed value through the same carriage.
+            selected_value = ws6d_cce_selected_value
+            selected_value_type = ws6d_cce_selected_value_type
+            selected_typed = True
+        elif selected_structured is not None and "content" in selected_structured:
             selected_value = selected_structured.get("content")
             selected_typed = True
         else:
@@ -6306,7 +7063,13 @@ class DefaultStageExecutor:
         # legacy WS6-C pathway never gains the key — byte-identical
         # compatibility). The collective-result journal record above
         # already carries the correct decision-procedure identity.
-        if ws6d_active_decision is not None and agreement_evidence is not None:
+        if (
+            ws6d_active_decision is not None
+            and agreement_evidence is not None
+            and not ws6d_cce_binding_active
+        ):
+            # D4a equal_voice pathway: byte-identical outcome publication and
+            # collective-result journalling.
             outputs["collective_outcome"] = self._ws6d_collective_outcome(
                 decision_status="DECIDED",
                 reason_code=None,
@@ -6317,6 +7080,43 @@ class DefaultStageExecutor:
                 selected_output_key=selected_output_key,
                 selected_payload=selected_payload,
                 member_id_by_output_key=member_id_by_output_key,
+            )
+            # WS6-D D4b: the reached equal_voice outcome is ALSO journalled as
+            # a typed collective-outcome record (additive identity
+            # ``(execution_id, stage_id, decision_mode)``). The accepted
+            # collective-result record above is preserved unchanged.
+            self._emr_journal_collective_outcome(
+                context=context,
+                stage=stage,
+                decision_mode="equal_voice",
+                outcome=outputs["collective_outcome"],
+                round_provenance={
+                    "decision_mode": "equal_voice",
+                    "evaluations": {
+                        "cce": {"evaluated": False},
+                        "equal_voice": {"evaluated": True},
+                    },
+                },
+            )
+        elif ws6d_active_decision is not None:
+            # WS6-D D4b: cce_only/both DECIDED publication — the outcome is
+            # built once from the recorded CCE/Equal-Voice evaluation
+            # evidence and journalled under the actual authored decision mode.
+            outputs["collective_outcome"] = self._ws6d_collective_outcome_cce(
+                decision_status="DECIDED",
+                reason_code=None,
+                cce_result=ws6d_cce_result,
+                trace_id=context.trace_id,
+                stage_id=stage.stage_id,
+            )
+            self._emr_journal_collective_outcome(
+                context=context,
+                stage=stage,
+                decision_mode=str(ws6d_cce_result["mode"]),
+                outcome=outputs["collective_outcome"],
+                round_provenance=self._ws6d_collective_round_provenance(
+                    ws6d_cce_result
+                ),
             )
         return StageResult(status="success", outputs=outputs, events=merged_events)
 

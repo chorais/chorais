@@ -262,3 +262,29 @@ Verification performed at D4a close:
 No new XM8 membership is actioned by D4a. The D7 candidate list is unchanged from D3:
 `chorais/runtime/expression_evaluator.py`, `chorais/runtime/uses_resolution.py`,
 `chorais/runtime/candidate_selection.py`.
+
+## D4B ADDENDUM — WS6-D D4b CCE INTEGRATION AND THREE-MODE COLLECTIVE DECISIONS (2026-12-19)
+
+**Two superseded-digest entries (one XM8 member, one non-member), one new non-member
+implementation surface.** D4b executed under the authorised commission
+AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D4B-CCE-INTEGRATION-AND-THREE-MODE-ACCEPTANCE-COMMISSION-01
+(recorded verbatim at
+`tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D4B-CCE-INTEGRATION-AND-THREE-MODE-ACCEPTANCE-COMMISSION-01.md`).
+
+| Entry | Member | Prior recorded digest | Working-tree digest at D4b close | Attribution |
+| --- | --- | --- | --- | --- |
+| D4B-1 | `chorais/runtime/stage_executor.py` (XM8 member, PINNED-AND-DRIFTED) | `5a4258ba083de6b157cba100aa09b8bb70b3463a7e0cdfe1300264b1219be2e2` (D4A-1 value, superseded) | `c8885e13832a18597dfe09e9251f59779475b58b15414ff33352a024b1b187cd` | Commission §§3–9: the D1-era interim `collective_decision_not_active` gate is RETIRED for the two authorised modes and replaced by three-mode dispatch (`cce_only`/`equal_voice`/`both`); additive evaluator `_ws6d_evaluate_cce_mode` (~L5319), CCE-mode collective-outcome constructor `_ws6d_collective_outcome_cce` (~L5765), fail-closed ranking-policy authorisation `WS6D_CCE_RANKING_POLICIES = {"highest_rank_to_typed_decision"}` (~L227) enforced BEFORE engine invocation, pre-dispatch CCE contract validation (~L3869), cce/both dispatch site (~L6652), DECIDED cce/both publication (~L7102), and EMR collective-outcome journalling on ALL decision paths under identity `(execution_id, stage_id, decision_mode)` via `_emr_journal_collective_outcome` (~L1615). Existing Equal-Voice procedure path and legacy mode-absent clusters untouched; engine invocation is adapter-only. Digest-inversion proof via `git diff a9391ba3 -- chorais/runtime/stage_executor.py` (changes confined to additive three-mode code and the gate retirement). |
+| D4B-2 | `chorais/runtime/cce_adapter.py` (NEW — NOT an XM8 member) | n/a (file did not exist) | `17bb0f12453bb4f78804ea7c039ab04b479041223bd172f71ea9c3e888dcdae3` | Commission §4.2: narrowly scoped bounded adapter within the approved runtime integration boundary. `build_cce_candidates` (identity-preserving candidate construction by `(participant_key, output_index)`), `invoke_cce` (lazy engine import; `AdapterContractError` on contract violation; zero engine modification), `detect_top_group`, `reproduce_ranking` (deterministic stable sort `(-effective_score, dissent, persona_id)` — the engine's incidental ordering never becomes an unapproved tie-break), `project_decision`, `typed_compare` (`equal` / `value_mismatch` / `type_incompatible`; 1 ≠ 1.0, bool ≠ int). Candidate for D7 certified-surface membership. |
+| D4B-3 | `chorais/runtime/accepted_output_journal.py` (NOT an XM8 member) | `d3f6394adc89530bc991815216a1a3ccbedd5a546a38c7d0a40c451a84bdebe2` (= pre-D1 baseline value, unchanged through D4a) | `f20b64a2ca4a63b0a76db991021a42cecbebc1553faf0491f261915a81841baa` | Commission §§9/15 (D4B-D11): additive `CollectiveOutcomeRecord` dataclass (`record_version=1`, integrity field `outcome_digest`, `decision_mode` carriage, `round_provenance`), lookup/record helpers with idempotent identical re-record and loud `JournalConflictError` on digest change. Existing `AcceptedOutputRecord` shapes and legacy record-version semantics untouched. Candidate for D7 certified-surface membership. |
+
+Verification performed at D4b close:
+
+- XM8 manifest recomputed: SHA-256 `88747390c108686517767b9acb4dd7ebb275208d5199b2fd05ed7e522e83d922` (exact), membership 399, status locked, file untouched (verified at D4b open IMP03/IMP05 and at close).
+- Targeted regression (commission §14 population): D4b suite 36 passed; thirteen-suite WS6-B/C/D/WS5A batch 364 passed + 8 subtests; D2 L1–L5 + D3 CSP batch 277 passed + 10 subtests; WS-3 binding/replay batch 249 passed + 46 subtests; XM8 lockdown 13 failed / 3 passed / 392 subtests — the 13 re-verified 1:1 against the ledger-attributed members above (with `stage_executor.py` now held at the D4B-1 superseded digest `c8885e13…`). One M7-exempt-surface static test fails on a stale post-M7 digest pin for `stage_executor.py` (`test_ws6c_m7_fix_native_format_correction.py::TestFixC08NoTransportOrGovernanceModification::test_exempt_surfaces_byte_identical_to_post_m7_baseline`) — attributed to D4B-1 as an expected stale-pin consequence of the authorised supersession, not a product regression. **Zero new non-lockdown failures; zero unexplained drift.**
+- Protected-surface digest verification: `cognition/consensus/engine.py` `e0ce4ec9…` equals the ledger pre-D1 starting value (CCE engine BYTE-IDENTICAL and behaviourally unchanged; D4B/AC01, asserted by an executable digest pin in the D4b suite); grammar and generated parser, Registry, WS-4 coordinator and `parallel_coordinator.py` unmodified. No stop-condition surface modified.
+- The 13 attributed lockdown subfailures remain recorded FAILURES pending the Authority-reserved (D7) re-freeze disposition; no failure relabelled PASS; no manifest modification performed.
+
+No new XM8 membership is actioned by D4b. The D7 candidate list grows to five:
+`chorais/runtime/expression_evaluator.py`, `chorais/runtime/uses_resolution.py`,
+`chorais/runtime/candidate_selection.py`, `chorais/runtime/cce_adapter.py`,
+`chorais/runtime/accepted_output_journal.py`.

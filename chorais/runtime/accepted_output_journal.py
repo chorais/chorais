@@ -79,6 +79,15 @@ journalling are added additively.
 * ``lookup`` gains keyword-only ``member_id``/``output_index`` identity
   dimensions; legacy lookups (both ``None``) continue to match legacy
   records unchanged (no silent reinterpretation of historical shape).
+
+WS6-D D4b extension (commission AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D4B-CCE-
+INTEGRATION-AND-THREE-MODE-ACCEPTANCE-COMMISSION-01, additive only):
+
+* ``CollectiveOutcomeRecord`` journals one typed collective OUTCOME (the
+  ``ws6d-collective-outcome`` evidence payload, reached or non-converged)
+  keyed by ``(execution_id, stage_id, decision_mode)`` under the same
+  integrity, idempotency and conflict contract. Existing record shapes,
+  class layouts and method signatures are unchanged.
 """
 
 from __future__ import annotations
@@ -95,6 +104,7 @@ __all__ = [
     "ACCEPTED_OUTPUT_JOURNAL_SCHEMA_VERSION",
     "AcceptedOutputJournal",
     "AcceptedOutputRecord",
+    "CollectiveOutcomeRecord",
     "CollectiveResultRecord",
     "JournalConflictError",
     "build_accepted_output_record",
@@ -168,6 +178,46 @@ class CollectiveResultRecord:
     result_digest: str
     # Payload (deep-copied by the journal on store and on retrieval)
     result: Mapping[str, Any]
+    record_version: int = 1
+
+
+@dataclass(frozen=True, slots=True)
+class CollectiveOutcomeRecord:
+    """One typed collective OUTCOME, journalled at the WS6-D collective
+    boundary (WS6-D D4b; additive).
+
+    Identity: ``(execution_id, stage_id, decision_mode)`` — one journalled
+    collective outcome per authored decision mode per stage per execution.
+    Unlike ``CollectiveResultRecord`` (which is written only for an accepted
+    DECIDED collective result), this record carries the complete
+    ``ws6d-collective-outcome`` evidence payload INCLUDING valid
+    non-convergence (``NO_AGREEMENT``, ``DEADLOCK``, ``VETOED``,
+    ``MODEL_CONFLICT``), so recorded replay can reconstruct the outcome with
+    zero provider calls (commission §9).
+
+    Integrity: ``outcome_digest`` — canonical-JSON digest of ``outcome``
+    (same convention as every record in this journal), verified at write
+    time and recomputable for tamper detection.
+
+    Payload: ``outcome`` is the serialised collective-outcome evidence;
+    ``round_provenance`` is the round/evaluation attribution carried
+    additively alongside the outcome (both-mode writes both evaluations).
+    Both are deep-copied on store and on retrieval (EMJ-S05 isolation
+    contract).
+
+    ``record_version`` is ``1`` for the initial WS6-D collective-outcome
+    record shape.
+    """
+
+    # Identity
+    execution_id: str
+    stage_id: str
+    decision_mode: str
+    # Integrity
+    outcome_digest: str
+    # Payload (deep-copied by the journal on store and on retrieval)
+    outcome: Mapping[str, Any]
+    round_provenance: Mapping[str, Any]
     record_version: int = 1
 
 
@@ -282,6 +332,10 @@ class AcceptedOutputJournal:
         # (execution_id, stage_id, decision_procedure), same scope/integrity
         # contract as accepted-output records.
         self._collective_results: dict[tuple, CollectiveResultRecord] = {}
+        # WS6-D D4b: collective-outcome records keyed by
+        # (execution_id, stage_id, decision_mode), same scope/integrity
+        # contract as accepted-output records.
+        self._collective_outcomes: dict[tuple, CollectiveOutcomeRecord] = {}
 
     @property
     def execution_id(self) -> str:
@@ -479,6 +533,94 @@ class AcceptedOutputJournal:
         with self._lock:
             found = list(self._collective_results.values())
         return [self._isolated_collective(record) for record in found]
+
+    # ------------------------------------------------------------------
+    # WS6-D D4b: collective-outcome journalling (additive).
+
+    def record_collective_outcome(
+        self, record: CollectiveOutcomeRecord
+    ) -> CollectiveOutcomeRecord:
+        """Record one typed collective outcome; explicit duplicate contract.
+
+        Mirrors the collective-result ``record_collective_result`` contract
+        exactly: execution scope guard, write-time digest verification,
+        idempotent identical duplicates and loud ``JournalConflictError`` on
+        digest conflict (no silent overwrite, ever).
+        """
+        frozen = self._frozen_outcome(record)
+        if frozen.execution_id != self._execution_id:
+            raise ValueError(
+                "collective-outcome record execution identity mismatch: record "
+                f"execution_id {frozen.execution_id!r} does not match this "
+                f"journal's execution scope {self._execution_id!r}"
+            )
+        if _digest(frozen.outcome) != frozen.outcome_digest:
+            raise ValueError(
+                "collective-outcome record integrity mismatch: recorded "
+                "outcome_digest does not match the record's outcome"
+            )
+        key = (frozen.execution_id, frozen.stage_id, frozen.decision_mode)
+        with self._lock:
+            existing = self._collective_outcomes.get(key)
+            if existing is not None:
+                if existing.outcome_digest != frozen.outcome_digest:
+                    raise JournalConflictError(
+                        "conflicting collective-outcome record for identity "
+                        f"tuple {key[1:]}: existing digest "
+                        f"{existing.outcome_digest} != incoming digest "
+                        f"{frozen.outcome_digest}"
+                    )
+                return existing
+            self._collective_outcomes[key] = frozen
+        return frozen
+
+    def lookup_collective_outcome(
+        self, stage_id: str, decision_mode: str
+    ) -> CollectiveOutcomeRecord | None:
+        """Retrieve a collective-outcome record by stage and decision mode.
+
+        Write-side evidence API (mirrors the EMR-I/EMR-II boundary): read-side
+        REPLAY consumption of collective outcomes is not wired into the replay
+        harness under this commission. Returns None on explicit absence.
+        """
+        key = (self._execution_id, stage_id, decision_mode)
+        with self._lock:
+            found = self._collective_outcomes.get(key)
+        if found is None:
+            return None
+        return self._isolated_outcome(found)
+
+    def collective_outcomes(self) -> list[CollectiveOutcomeRecord]:
+        """All stored collective-outcome records (evidence helper; isolated)."""
+        with self._lock:
+            found = list(self._collective_outcomes.values())
+        return [self._isolated_outcome(record) for record in found]
+
+    def _frozen_outcome(self, record: CollectiveOutcomeRecord) -> CollectiveOutcomeRecord:
+        """Deep-copy the collective outcome away from the caller's graph."""
+        return CollectiveOutcomeRecord(
+            execution_id=record.execution_id,
+            stage_id=record.stage_id,
+            decision_mode=record.decision_mode,
+            outcome_digest=record.outcome_digest,
+            outcome=copy.deepcopy(dict(record.outcome)),
+            round_provenance=copy.deepcopy(dict(record.round_provenance)),
+            record_version=record.record_version,
+        )
+
+    def _isolated_outcome(
+        self, record: CollectiveOutcomeRecord
+    ) -> CollectiveOutcomeRecord:
+        """Hand out a mutation-isolated copy of a stored outcome record."""
+        return CollectiveOutcomeRecord(
+            execution_id=record.execution_id,
+            stage_id=record.stage_id,
+            decision_mode=record.decision_mode,
+            outcome_digest=record.outcome_digest,
+            outcome=copy.deepcopy(record.outcome),
+            round_provenance=copy.deepcopy(record.round_provenance),
+            record_version=record.record_version,
+        )
 
     def _frozen_collective(self, record: CollectiveResultRecord) -> CollectiveResultRecord:
         """Deep-copy the collective result away from the caller's graph."""
