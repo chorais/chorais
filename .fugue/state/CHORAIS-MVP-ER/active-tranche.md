@@ -1468,4 +1468,4 @@ WS-1..WS-11 per the accepted tranche proposal (`CHORAIS-MVP-EXECUTION-REALISATIO
 - **Posture**: D1 COMPLETE; D2/D3/D4a/D4b/D5 CLOSED WITH QUALIFICATIONS; D6 COMPLETE (GREEN, checkpoint awaiting Authority); D7 NOT RELEASED (live conformance + preservation reconciliation + XM8 re-freeze assessment, incl. now 15 lockdown subfailures and 4 stale M7 pins); WS-7 UNOPENED; Registry/CCE untouched; XM8 locked `88747390…`/399; NO remote push; records additive.
 - **STOPPED at the D6/D7 boundary** — D7 requires separate Authority approval.
 
-- **ADDENDUM — D6 milestone commit hash**: recorded post-commit (LOCAL ONLY, NO PUSH).
+- **ADDENDUM — D6 milestone commit hash**: `b6c229e58a923a396c0382f2b2795e1a0019766e` (parent `24241391`, zero XM8-manifest delta verified via `git diff 24241391 b6c229e5 -- tests/fixtures/mvp/lockdown_manifest.json` empty, 10 files +3930/−12, LOCAL ONLY, NO PUSH).
