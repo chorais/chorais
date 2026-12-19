@@ -1481,3 +1481,5 @@ WS-1..WS-11 per the accepted tranche proposal (`CHORAIS-MVP-EXECUTION-REALISATIO
 - **Report**: `WS6D-D7-LIVE-CONFORMANCE-AND-FINAL-REGRESSION-REPORT-01.md` — D7-D01..D16; AC01..24 24/24 (AC17 with carried qualifications); G0 15/15; LIVE-D01..16; PROV-D01..10; REPLAY-D01..10; residual qualifications RQ-1..RQ-7; recommendation: WS6-D READY for implementation acceptance review subject to RQ-1..RQ-6.
 - **Posture**: D1 COMPLETE; D2/D3/D4a/D4b/D5/D6 CLOSED WITH QUALIFICATIONS; D7 COMPLETE (GREEN, checkpoint awaiting Authority); WS6-D implementation acceptance, XM8 re-freeze and WS-6 closure AUTHORITY-RESERVED; WS-7 UNOPENED; Registry/CCE untouched (`e0ce4ec9…`); XM8 locked `88747390…`/399; NO remote push; records additive.
 - **STOPPED before WS6-D acceptance, preservation execution and closure** — awaiting Authority CONTINUE / HOLD / RETURN / STOP.
+
+- **ADDENDUM — D7 milestone commit hash**: `57f973da799334399cad499e035647ae92662d71` (parent `7ec24557d560b91ed480b88388622e3f85219c91`, zero XM8-manifest delta verified via `git diff 7ec24557 57f973da -- tests/fixtures/mvp/lockdown_manifest.json` empty, 9 files +13827/−0, LOCAL ONLY, NO PUSH).
