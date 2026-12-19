@@ -241,3 +241,24 @@ Verification performed at D3 close:
 D7 certified-surface candidates after D3 (no membership actioned):
 `chorais/runtime/expression_evaluator.py`, `chorais/runtime/uses_resolution.py`,
 `chorais/runtime/candidate_selection.py`.
+
+## D4A ADDENDUM — WS6-D D4a WEIGHTED AGREEMENT AND GOVERNED VETO (2026-12-19)
+
+**One superseded digest entry.** D4a modified the pinned member
+`chorais/runtime/stage_executor.py` under the authorised Instrument 2 commission
+(AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D4A-WEIGHTED-AGREEMENT-AND-GOVERNED-VETO-IMPLEMENTATION-COMMISSION-01).
+
+| Entry | Member | Prior recorded digest | Working-tree digest at D4a close | Attribution |
+| --- | --- | --- | --- | --- |
+| D4A-1 | `chorais/runtime/stage_executor.py` | `2d4385db99c81c095ce2a8668bfa19173f263f399699722317fb6786a8265477` (D2L4-2 post-L4 value, superseded) | `5a4258ba083de6b157cba100aa09b8bb70b3463a7e0cdfe1300264b1219be2e2` | Instrument 2 §§3–7: additive validator `_ws6d_validate_weighted_agreement`, evaluator `_ws6d_evaluate_weighted_agreement`, weighted gate site, weighted agreement evidence in `_ws6d_collective_outcome`; D1-era `collective_decision_not_active` gate amended so `equal_voice` mode is activated under D4a while `cce_only`/`both` remain fail-closed (D4b). Existing Equal-Voice procedure path untouched; digest-inversion proof via `git diff 5bf7a203 -- chorais/runtime/stage_executor.py` (changes confined to additive weighted-agreement code and the equal_voice activation). |
+
+Verification performed at D4a close:
+
+- XM8 manifest recomputed: SHA-256 `88747390c108686517767b9acb4dd7ebb275208d5199b2fd05ed7e522e83d922` (exact), membership 399, status locked, file untouched (verified at D4a open IMP03 and D4a close).
+- Targeted regression (Instrument 2 §12 population): D4a suite 29 passed + 4 subtests; nine-suite WS6-B/C/D batch 317 passed; dispatch baselines 72 passed + 4 subtests; XM8 lockdown 13 failed / 3 passed / 392 subtests — the 13 re-verified 1:1 against the ledger-attributed members above (with `stage_executor.py` now held at the D4A-1 superseded digest `5a4258ba…`). **Zero new failures; zero unexplained drift.**
+- Protected-surface digest verification: `cognition/consensus/engine.py` `e0ce4ec9…` equals the ledger pre-D1 starting value (CCE engine UNTOUCHED and UNWIRED by D4a); no stop-condition surface modified. Grammar, generated parser, Registry, WS-4 coordinator and journal schema unmodified.
+- The 13 attributed lockdown subfailures remain recorded FAILURES pending the Authority-reserved (D7) re-freeze disposition; no failure relabelled PASS; no manifest modification performed.
+
+No new XM8 membership is actioned by D4a. The D7 candidate list is unchanged from D3:
+`chorais/runtime/expression_evaluator.py`, `chorais/runtime/uses_resolution.py`,
+`chorais/runtime/candidate_selection.py`.

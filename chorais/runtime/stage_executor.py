@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import ast as _python_ast
+import math
 import re
 from dataclasses import dataclass, field
 from string import Formatter
@@ -182,6 +183,42 @@ WS6D_DECISION_PROJECTION_COMPARISONS: frozenset[str] = frozenset({"typed_exact"}
 WS6D_EQUAL_VOICE_PROCEDURES: frozenset[str] = frozenset(
     {"unanimous_agreement", "majority_agreement"}
 )
+
+# WS6-D D4a (commission AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D4A-WEIGHTED-
+# AGREEMENT-AND-GOVERNED-VETO-IMPLEMENTATION-COMMISSION-01): bounded weighted
+# agreement and governed veto vocabularies. Weighted agreement is a SEPARATE
+# Equal-Voice procedure authored inside the ``equal_voice`` sub-block; the
+# WS6-C M6 agreement vocabulary, the ``first_non_empty`` default pathway and
+# the CCE consensus engine remain untouched (AC03/AC19). Weights are always
+# explicit (``explicit_member_weights``); veto requires an explicitly authored
+# policy; silent first-match, implicit weighting and implicit veto are all
+# prohibited (D-4/D-6 of the D4a commission).
+WS6D_WEIGHTED_PROCEDURES: frozenset[str] = frozenset({"weighted_majority"})
+WS6D_WEIGHTED_AGREEMENT_KEYS: frozenset[str] = frozenset(
+    WS6C_AGREEMENT_KEYS | {"weighting", "veto"}
+)
+WS6D_WEIGHTING_KEYS: frozenset[str] = frozenset({"policy", "members"})
+WS6D_WEIGHTING_POLICIES: frozenset[str] = frozenset({"explicit_member_weights"})
+WS6D_VETO_KEYS: frozenset[str] = frozenset({"enabled", "policy", "threshold"})
+WS6D_VETO_POLICIES: frozenset[str] = frozenset({"member_dissent_threshold"})
+# D0 decision-outcome vocabulary (D0 design package; Addendum §3): the closed
+# eight-status decision vocabulary. D4a exercises the equal_voice subset
+# (DECIDED/NO_AGREEMENT/DEADLOCK/VETOED); the remaining statuses are
+# reserved to their authorised milestones (MODEL_CONFLICT/ESCALATED etc.) and
+# INVALID_CONFIGURATION remains a pre-dispatch failure, never an outcome.
+WS6D_DECISION_STATUSES: frozenset[str] = frozenset(
+    {
+        "DECIDED",
+        "NO_AGREEMENT",
+        "DEADLOCK",
+        "MODEL_CONFLICT",
+        "VETOED",
+        "ESCALATED",
+        "AUTHORITY_UNAVAILABLE",
+        "CEILING_EXCEEDED",
+    }
+)
+WS6D_COLLECTIVE_OUTCOME_SCHEMA_VERSION = "ws6d-collective-outcome:1.0"
 
 
 def _ws6c_decision_value_type(value: Any) -> str:
@@ -3585,6 +3622,7 @@ class DefaultStageExecutor:
         authored: Mapping[str, Any] | None,
         stage_id: str,
         alias_counts: Mapping[str, int],
+        member_reference_counts: Mapping[str, int] | None = None,
     ) -> None | dict[str, Any] | StageResult:
         """Validate the authored WS6-D collective-decision contract (D1).
 
@@ -3700,9 +3738,23 @@ class DefaultStageExecutor:
                     "equal_voice sub-block must be a mapping",
                     equal_voice_type=type(equal_voice_source).__name__,
                 )
-            validated_equal_voice = self._ws6c_validate_authored_agreement(
-                equal_voice_source, stage_id
-            )
+            # WS6-D D4a (commission §5/§7): the weighted_majority procedure
+            # validates through the dedicated weighted-agreement validator
+            # (mandatory explicit weighting, member-reference coverage,
+            # governed veto) instead of the WS6-C M6 agreement validator,
+            # whose closed vocabulary would reject it. Non-weighted
+            # procedures keep the accepted D1 validation unchanged.
+            if equal_voice_source.get("procedure") == "weighted_majority":
+                validated_equal_voice = self._ws6d_validate_weighted_agreement(
+                    equal_voice_source, stage_id, member_reference_counts
+                )
+                if isinstance(validated_equal_voice, StageResult):
+                    return validated_equal_voice
+                equal_voice = validated_equal_voice
+            else:
+                validated_equal_voice = self._ws6c_validate_authored_agreement(
+                    equal_voice_source, stage_id
+                )
             if isinstance(validated_equal_voice, StageResult):
                 return validated_equal_voice
             if validated_equal_voice is None:
@@ -4041,6 +4093,325 @@ class DefaultStageExecutor:
             ],
         )
 
+    def _ws6d_validate_weighted_agreement(
+        self,
+        authored: Mapping[str, Any],
+        stage_id: str,
+        member_reference_counts: Mapping[str, int] | None,
+    ) -> dict[str, Any] | StageResult:
+        """Validate the authored WS6-D weighted-agreement contract (D4a).
+
+        Mirrors the WS6-C M6 agreement validator's scalar rules
+        (``decision_field`` required, scalar ``abstain_value``, non-empty
+        string fields) with the CLOSED D4a weighted vocabulary: the
+        procedure must be exactly ``weighted_majority``; ``weighting`` is
+        mandatory and must carry ``policy: "explicit_member_weights"`` with
+        an explicit weight for EVERY declared cluster member reference
+        (authored alias or unaliased persona reference); ``veto`` is
+        optional and only accepted as a complete authored
+        ``member_dissent_threshold`` policy (an ``enabled: false``
+        declaration is inert and therefore rejected, mirroring the D1
+        inert-key philosophy — author no veto block instead).
+
+        ``member_reference_counts`` maps every declared member reference
+        (authored alias, else canonical persona reference) to the number of
+        declared members carrying it; it is built by the pre-dispatch gate
+        and is mandatory for weighted validation (weights are resolved
+        against the declared member population, never invented).
+
+        Validation runs BEFORE any member dispatch (fail-closed). Weight
+        values must be finite non-negative numbers (bool excluded); a zero
+        weight is a valid explicit declaration (the member participates with
+        no voting weight). Duplicate mapping keys collapse deterministically
+        at AST/IR construction (last-wins) before this boundary and are
+        therefore NOT detectable here — recorded as a D4a diagnostic
+        qualification, never fabricated as detection.
+        """
+        if member_reference_counts is None:
+            return self._ws6d_collective_decision_error(
+                stage_id,
+                "runtime.stage.collective_decision_invalid",
+                "weighted agreement validation requires the declared member "
+                "reference population (pre-dispatch gate builds it)",
+            )
+        unknown_keys = sorted(
+            str(key) for key in authored if key not in WS6D_WEIGHTED_AGREEMENT_KEYS
+        )
+        if unknown_keys:
+            return self._ws6d_collective_decision_error(
+                stage_id,
+                "runtime.stage.collective_decision_invalid",
+                "unknown weighted-agreement keys",
+                unknown_keys=unknown_keys,
+                accepted_keys=sorted(WS6D_WEIGHTED_AGREEMENT_KEYS),
+            )
+        procedure = authored.get("procedure")
+        if procedure != "weighted_majority":
+            return self._ws6d_collective_decision_error(
+                stage_id,
+                "runtime.stage.collective_decision_invalid",
+                "the weighted-agreement validator accepts only the "
+                "weighted_majority procedure",
+                procedure=(
+                    procedure if isinstance(procedure, str) else type(procedure).__name__
+                ),
+                accepted_procedures=sorted(WS6D_WEIGHTED_PROCEDURES),
+            )
+        decision_field = authored.get("decision_field")
+        if not isinstance(decision_field, str) or not decision_field:
+            return self._ws6d_collective_decision_error(
+                stage_id,
+                "runtime.stage.collective_decision_invalid",
+                "decision_field is required for the weighted_majority "
+                "procedure",
+                procedure=procedure,
+            )
+        dissent_field = authored.get("dissent_field")
+        if dissent_field is not None and (
+            not isinstance(dissent_field, str) or not dissent_field
+        ):
+            return self._ws6d_collective_decision_error(
+                stage_id,
+                "runtime.stage.collective_decision_invalid",
+                "dissent_field must be a non-empty string when present",
+                dissent_field_type=type(dissent_field).__name__,
+            )
+        if "abstain_value" in authored:
+            abstain_value = authored["abstain_value"]
+            if abstain_value is None:
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_invalid",
+                    "abstain_value must be a scalar when present; an explicit "
+                    "null is not an abstention value",
+                    abstain_value_type="null",
+                )
+            if not isinstance(abstain_value, (str, int, float, bool)):
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_invalid",
+                    "abstain_value must be a scalar (str/int/float/bool) "
+                    "when present",
+                    abstain_value_type=type(abstain_value).__name__,
+                )
+        else:
+            abstain_value = None
+
+        weighting_source = authored.get("weighting")
+        if weighting_source is None or (
+            isinstance(weighting_source, Mapping) and not weighting_source
+        ):
+            return self._ws6d_collective_decision_error(
+                stage_id,
+                "runtime.stage.collective_decision_weighting_invalid",
+                "weighting is mandatory for the weighted_majority procedure "
+                "(weights are always explicit; none are invented)",
+            )
+        if not isinstance(weighting_source, Mapping):
+            return self._ws6d_collective_decision_error(
+                stage_id,
+                "runtime.stage.collective_decision_weighting_invalid",
+                "weighting must be a mapping",
+                weighting_type=type(weighting_source).__name__,
+            )
+        weighting_unknown = sorted(
+            str(key) for key in weighting_source if key not in WS6D_WEIGHTING_KEYS
+        )
+        if weighting_unknown:
+            return self._ws6d_collective_decision_error(
+                stage_id,
+                "runtime.stage.collective_decision_weighting_invalid",
+                "unknown weighting keys",
+                unknown_keys=weighting_unknown,
+                accepted_keys=sorted(WS6D_WEIGHTING_KEYS),
+            )
+        weighting_policy = weighting_source.get("policy")
+        if (
+            not isinstance(weighting_policy, str)
+            or weighting_policy not in WS6D_WEIGHTING_POLICIES
+        ):
+            return self._ws6d_collective_decision_error(
+                stage_id,
+                "runtime.stage.collective_decision_weighting_invalid",
+                "weighting.policy must be one of the closed D4a weighting "
+                "policy vocabulary",
+                policy=(
+                    weighting_policy
+                    if isinstance(weighting_policy, str)
+                    else type(weighting_policy).__name__
+                ),
+                accepted_policies=sorted(WS6D_WEIGHTING_POLICIES),
+            )
+        members_source = weighting_source.get("members")
+        if members_source is None or (
+            isinstance(members_source, Mapping) and not members_source
+        ):
+            return self._ws6d_collective_decision_error(
+                stage_id,
+                "runtime.stage.collective_decision_weighting_invalid",
+                "weighting.members must be a non-empty mapping of explicit "
+                "member weights",
+            )
+        if not isinstance(members_source, Mapping):
+            return self._ws6d_collective_decision_error(
+                stage_id,
+                "runtime.stage.collective_decision_weighting_invalid",
+                "weighting.members must be a mapping",
+                members_type=type(members_source).__name__,
+            )
+        weights: dict[str, float | int] = {}
+        for member_key, raw_weight in members_source.items():
+            if not isinstance(member_key, str) or not member_key:
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_weighting_invalid",
+                    "weighting.members keys must be non-empty member "
+                    "references",
+                    member_key_type=type(member_key).__name__,
+                )
+            if member_key not in member_reference_counts:
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_weighting_invalid",
+                    "weighting.members keys must reference declared cluster "
+                    "members (authored alias or canonical member reference)",
+                    member_reference=member_key,
+                    declared_references=sorted(member_reference_counts),
+                )
+            if member_reference_counts[member_key] > 1:
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_weighting_invalid",
+                    "weighting.members keys must resolve to exactly one "
+                    "declared cluster member",
+                    member_reference=member_key,
+                    member_count=member_reference_counts[member_key],
+                )
+            if (
+                isinstance(raw_weight, bool)
+                or not isinstance(raw_weight, (int, float))
+                or not math.isfinite(raw_weight)
+            ):
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_weighting_invalid",
+                    "weight values must be finite numbers (bool excluded)",
+                    member_reference=member_key,
+                    weight_type=type(raw_weight).__name__,
+                )
+            if raw_weight < 0:
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_weighting_invalid",
+                    "weight values must be non-negative",
+                    member_reference=member_key,
+                    weight=raw_weight,
+                )
+            weights[member_key] = raw_weight
+        missing_weights = sorted(
+            reference
+            for reference in member_reference_counts
+            if reference not in weights
+        )
+        if missing_weights:
+            return self._ws6d_collective_decision_error(
+                stage_id,
+                "runtime.stage.collective_decision_weighting_invalid",
+                "every declared cluster member requires an explicit weight "
+                "under the explicit_member_weights policy",
+                missing_member_references=missing_weights,
+            )
+
+        veto: dict[str, Any] | None = None
+        veto_source = authored.get("veto")
+        if veto_source is not None:
+            if not isinstance(veto_source, Mapping) or not veto_source:
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_veto_invalid",
+                    "veto must be a non-empty mapping when present",
+                    veto_type=type(veto_source).__name__,
+                )
+            veto_unknown = sorted(
+                str(key) for key in veto_source if key not in WS6D_VETO_KEYS
+            )
+            if veto_unknown:
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_veto_invalid",
+                    "unknown veto keys",
+                    unknown_keys=veto_unknown,
+                    accepted_keys=sorted(WS6D_VETO_KEYS),
+                )
+            veto_enabled = veto_source.get("enabled")
+            if veto_enabled is not True:
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_veto_invalid",
+                    "a veto declaration must be a complete enabled policy; "
+                    "an inert veto declaration is rejected (author no veto "
+                    "block instead — no implicit veto exists)",
+                    enabled_type=type(veto_enabled).__name__,
+                )
+            veto_policy = veto_source.get("policy")
+            if (
+                not isinstance(veto_policy, str)
+                or veto_policy not in WS6D_VETO_POLICIES
+            ):
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_veto_invalid",
+                    "veto.policy must be one of the closed D4a veto policy "
+                    "vocabulary",
+                    policy=(
+                        veto_policy
+                        if isinstance(veto_policy, str)
+                        else type(veto_policy).__name__
+                    ),
+                    accepted_policies=sorted(WS6D_VETO_POLICIES),
+                )
+            veto_threshold = veto_source.get("threshold")
+            if (
+                isinstance(veto_threshold, bool)
+                or not isinstance(veto_threshold, (int, float))
+                or not math.isfinite(veto_threshold)
+                or veto_threshold <= 0
+                or veto_threshold > 1
+            ):
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_veto_invalid",
+                    "veto.threshold must be a finite number in (0, 1]",
+                    threshold_type=(
+                        type(veto_threshold).__name__
+                        if not isinstance(veto_threshold, (int, float))
+                        or isinstance(veto_threshold, bool)
+                        else str(veto_threshold)
+                    ),
+                )
+            if dissent_field is None:
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_veto_invalid",
+                    "the member_dissent_threshold veto policy requires an "
+                    "authored dissent_field (member-level dissent must be "
+                    "explicitly attributable, never inferred)",
+                )
+            veto = {
+                "enabled": True,
+                "policy": veto_policy,
+                "threshold": veto_threshold,
+            }
+
+        return {
+            "procedure": procedure,
+            "decision_field": decision_field,
+            "abstain_value": abstain_value,
+            "dissent_field": dissent_field,
+            "weighting": {"policy": weighting_policy, "members": dict(weights)},
+            "veto": veto,
+        }
+
     def _ws6c_evaluate_agreement(
         self,
         authored: Mapping[str, Any],
@@ -4234,6 +4605,630 @@ class DefaultStageExecutor:
                     selected = (key, output_key, payload)
                     break
         return {"reached": reached, "selected": selected, "evidence": evidence}
+
+    @staticmethod
+    def _ws6b_build_dissent_evidence(
+        agreement_evidence: dict[str, Any] | None,
+        member_statuses: dict[str, str],
+        non_selected_keys: list[str],
+    ) -> dict[str, Any]:
+        """WS6-B honest dissent record (commission §6.2).
+
+        Shared by the canonical selected-member pathway and the WS6-D D4a
+        non-convergence pathway (byte-identical extraction from the
+        selected path). The canonical cluster pathway has NO wired
+        dissent-generation mechanism; this is recorded explicitly. Dissent
+        is never fabricated and never inferred: non-selection, provider
+        failure and governance refusal are each classified as NOT dissent
+        (B-CS04).
+        """
+        dissent_evidence: dict[str, Any] = {
+            "available": False,
+            "mechanism": None,
+            "note": (
+                "no wired dissent-generation mechanism on the canonical "
+                "cluster pathway (O-R10); the absence of dissent evidence is "
+                "not unanimous agreement"
+            ),
+            "evidence": [],
+            "not_dissent": {
+                "non_selected_members": non_selected_keys,
+                "failed_members": sorted(
+                    key
+                    for key, status in member_statuses.items()
+                    if status == "failed"
+                ),
+                "refused_members": sorted(
+                    key
+                    for key, status in member_statuses.items()
+                    if status == "refused"
+                ),
+            },
+        }
+        if agreement_evidence is not None and agreement_evidence.get(
+            "dissent_entries"
+        ):
+            # WS6-C M6: authored dissent-field evidence (commission §3.3;
+            # M5 disposition §5). Genuine dissent is attributable from the
+            # authored dissent field of each member's decision document.
+            # Dissent never alters the agreement grouping, never infers
+            # dissent from non-selection and never fabricates objections.
+            dissent_evidence["available"] = True
+            dissent_evidence["mechanism"] = "authored_dissent_field"
+            dissent_evidence["evidence"] = list(
+                agreement_evidence["dissent_entries"]
+            )
+        return dissent_evidence
+
+    @staticmethod
+    def _ws6b_multiplicity_evidence(
+        members: dict[str, Any],
+        alias_info: dict[str, dict[str, Any]],
+    ) -> dict[str, Any]:
+        """WS6-B R-28 classification (commission §7.2; WS6-C M4 Option R).
+
+        Shared by the canonical selected-member pathway and the WS6-D D4a
+        non-convergence pathway (byte-identical extraction from the
+        selected path). A successful envelope classifies as
+        ``single_output_materialisation`` when every succeeded member
+        materialised exactly one document through the single pathway, and
+        as ``cardinality_validated_materialisation`` when any member
+        materialised an authored multiple-output document set.
+        """
+        multiple_output_members: list[dict[str, Any]] = []
+        for _m_key, _m_entry in members.items():
+            # Alias views carry ``outputs`` as a document list; base entries
+            # carry it as the canonical outputs mapping. Only base entries
+            # are enumerated here (alias views are derivable views).
+            if not isinstance(_m_entry, Mapping):
+                continue
+            _m_outputs = _m_entry.get("outputs")
+            if not isinstance(_m_outputs, Mapping):
+                continue
+            if _m_entry.get("status") != "succeeded":
+                continue
+            _m_structured = _m_outputs.get("structured")
+            _m_content = (
+                _m_structured.get("content")
+                if isinstance(_m_structured, Mapping)
+                else None
+            )
+            if isinstance(_m_content, list):
+                _m_info = alias_info.get(_m_key) or {}
+                _m_item: dict[str, Any] = {
+                    "output_key": _m_key,
+                    "output_count": len(_m_content),
+                }
+                if _m_info.get("authored_alias"):
+                    _m_item["authored_alias"] = _m_info["authored_alias"]
+                if _m_info.get("member_id"):
+                    _m_item["member_id"] = _m_info["member_id"]
+                multiple_output_members.append(_m_item)
+        if multiple_output_members:
+            _classification = "cardinality_validated_materialisation"
+            _note = (
+                "R-28 cardinality-validated materialisation: "
+                f"{len(multiple_output_members)} member(s) materialised "
+                "an authored multiple-output document set under authored "
+                "cardinality bounds; every document was strictly parsed and "
+                "CIET-validated"
+            )
+        else:
+            _classification = "single_output_materialisation"
+            _note = (
+                "single-output materialisation: every succeeded member "
+                "materialised exactly one validated JSON document under "
+                "R-28 cardinality-validated admission"
+            )
+        return {
+            "classification": _classification,
+            "unsupported_member_declarations": [],
+            "multiple_output_members": multiple_output_members,
+            "note": _note,
+        }
+
+    def _ws6d_evaluate_weighted_agreement(
+        self,
+        authored_weighted: Mapping[str, Any],
+        succeeded: list[tuple[str, str, Mapping[str, Any]]],
+        member_reference_by_index: Mapping[int, str],
+    ) -> dict[str, Any]:
+        """WS6-D D4a: evaluate the authored ``weighted_majority`` procedure.
+
+        Mirrors the accepted WS6-C agreement evidence shape with additive
+        weighting, member-level dissent-ratio and veto blocks (Instrument 2
+        §5/§6). Support weight is the sum of the explicitly authored member
+        weights over eligible non-abstaining members supporting the value;
+        a strict weighted majority requires ``top_support * 2 >
+        total_participating_weight`` with a single top group. Candidate
+        discovery order never determines the winner: grouping is by
+        canonical-JSON digest and evaluation runs over the sorted
+        participant population.
+
+        INV-M3 (weighted path): a member contributes exactly ONE
+        participation unit — the decision-field value is collected from
+        EVERY document of the member's materialised set and the member
+        participates only when all collected values agree by digest;
+        otherwise the member is excluded with reason
+        ``conflicting_member_outputs`` (the unweighted WS6-C evaluator
+        keeps its accepted first-document rule).
+
+        The governed veto is evaluated only over a REACHED agreement, only
+        under the authored ``member_dissent_threshold`` policy, and only
+        from the member-level dissent ratio (denominator: eligible
+        non-abstaining members; failed/refused members never count as
+        dissent and non-selection is never dissent). The CCE engine's
+        document-level ``dissent_ratio`` remains separate evidence and is
+        never promoted to the institutional veto.
+        """
+        procedure = str(authored_weighted["procedure"])
+        decision_field = str(authored_weighted["decision_field"])
+        abstain_value = authored_weighted.get("abstain_value")
+        dissent_field = authored_weighted.get("dissent_field")
+        weighting = authored_weighted["weighting"]
+        weighting_policy = str(weighting["policy"])
+        member_weights: dict[str, Any] = dict(weighting["members"])
+        veto = authored_weighted.get("veto")
+
+        participant_decisions: dict[str, dict[str, Any]] = {}
+        ineligible: dict[str, str] = {}
+        abstained: list[str] = []
+        eligible: list[str] = []
+        dissent_entries: list[dict[str, Any]] = []
+        groups: dict[str, dict[str, Any]] = {}
+
+        for participant_key, output_key, payload in sorted(
+            succeeded, key=lambda item: item[0]
+        ):
+            row_index = int(participant_key.rsplit("#", 1)[1])
+            if row_index not in member_reference_by_index:
+                # Loud internal-consistency failure: the weighting validator
+                # guarantees a declared reference for every member row.
+                raise ValueError(
+                    "weighted agreement member reference missing for "
+                    f"participant {participant_key!r}"
+                )
+            member_reference = member_reference_by_index[row_index]
+            try:
+                weight = member_weights[member_reference]
+            except KeyError as exc:
+                raise ValueError(
+                    "weighted agreement weight missing for member "
+                    f"reference {member_reference!r}"
+                ) from exc
+            structured = payload.get("structured")
+            if not isinstance(structured, Mapping) or "content" not in structured:
+                ineligible[participant_key] = "no_structured_output"
+                participant_decisions[participant_key] = {
+                    "output_key": output_key,
+                    "decision_field": decision_field,
+                    "member_reference": member_reference,
+                    "weight": weight,
+                    "value": None,
+                    "value_type": None,
+                    "digest": None,
+                    "eligibility": "ineligible",
+                    "reason": "no_structured_output",
+                }
+                continue
+            content = structured.get("content")
+            if isinstance(content, Mapping):
+                documents = [content]
+            elif isinstance(content, list):
+                documents = content
+            else:
+                ineligible[participant_key] = "content_not_object"
+                participant_decisions[participant_key] = {
+                    "output_key": output_key,
+                    "decision_field": decision_field,
+                    "member_reference": member_reference,
+                    "weight": weight,
+                    "value": None,
+                    "value_type": None,
+                    "digest": None,
+                    "eligibility": "ineligible",
+                    "reason": "content_not_object",
+                }
+                continue
+            # INV-M3: collect the decision-field value from EVERY document;
+            # participation requires digest agreement across the set. The
+            # first containing document supplies the dissent document.
+            decision_values: list[Any] = []
+            decision_doc: Mapping[str, Any] | None = None
+            decision_doc_index: int | None = None
+            for document_index, document in enumerate(documents):
+                if isinstance(document, Mapping) and decision_field in document:
+                    decision_values.append(document[decision_field])
+                    if decision_doc is None:
+                        decision_doc = document
+                        decision_doc_index = document_index
+            if decision_doc is None:
+                ineligible[participant_key] = "decision_field_absent"
+                participant_decisions[participant_key] = {
+                    "output_key": output_key,
+                    "decision_field": decision_field,
+                    "member_reference": member_reference,
+                    "weight": weight,
+                    "value": None,
+                    "value_type": None,
+                    "digest": None,
+                    "eligibility": "ineligible",
+                    "reason": "decision_field_absent",
+                }
+                continue
+            digests = [output_digest(value) for value in decision_values]
+            if len(set(digests)) > 1:
+                ineligible[participant_key] = "conflicting_member_outputs"
+                participant_decisions[participant_key] = {
+                    "output_key": output_key,
+                    "decision_field": decision_field,
+                    "member_reference": member_reference,
+                    "weight": weight,
+                    "value": None,
+                    "value_type": None,
+                    "digest": None,
+                    "eligibility": "ineligible",
+                    "reason": "conflicting_member_outputs",
+                }
+                continue
+            decision_value = decision_values[0]
+            digest = digests[0]
+            # Dissent is read from the SAME decision document, whether or
+            # not the member abstains; dissent is evidence and never alters
+            # the agreement grouping.
+            if dissent_field is not None and dissent_field in decision_doc:
+                dissent_value = decision_doc[dissent_field]
+                if _ws6c_truthy(dissent_value):
+                    dissent_entries.append(
+                        {
+                            "participant_key": participant_key,
+                            "output_key": output_key,
+                            "dissent_field": dissent_field,
+                            "dissent_value": dissent_value,
+                        }
+                    )
+            entry: dict[str, Any] = {
+                "output_key": output_key,
+                "decision_field": decision_field,
+                "member_reference": member_reference,
+                "weight": weight,
+                "decision_document_index": decision_doc_index,
+                "value": decision_value,
+                "value_type": _ws6c_decision_value_type(decision_value),
+                "digest": digest,
+            }
+            if abstain_value is not None and digest == output_digest(abstain_value):
+                abstained.append(participant_key)
+                entry["eligibility"] = "abstained"
+                entry["reason"] = "abstain_value_match"
+            else:
+                eligible.append(participant_key)
+                entry["eligibility"] = "eligible"
+                group = groups.get(digest)
+                if group is None:
+                    groups[digest] = {
+                        "digest": digest,
+                        "value": decision_value,
+                        "value_type": _ws6c_decision_value_type(decision_value),
+                        "participants": [participant_key],
+                        "participant_weights": {participant_key: weight},
+                    }
+                else:
+                    group["participants"].append(participant_key)
+                    group["participant_weights"][participant_key] = weight
+            participant_decisions[participant_key] = entry
+
+        ordered_groups = [groups[digest] for digest in sorted(groups)]
+        for group in ordered_groups:
+            group["support_weight"] = sum(group["participant_weights"].values())
+        total_weight = sum(
+            entry["weight"]
+            for entry in participant_decisions.values()
+            if entry.get("eligibility") == "eligible"
+        )
+        top_support = (
+            max(group["support_weight"] for group in ordered_groups)
+            if ordered_groups
+            else 0
+        )
+        top_groups = (
+            [
+                group
+                for group in ordered_groups
+                if group["support_weight"] == top_support
+            ]
+            if ordered_groups
+            else []
+        )
+        threshold: dict[str, Any] = {
+            "kind": "strict_weighted_majority",
+            "participants": len(eligible),
+            "total_participating_weight": total_weight,
+            "top_group_support_weight": top_support,
+        }
+        reached = (
+            total_weight > 0
+            and len(top_groups) == 1
+            and top_support * 2 > total_weight
+        )
+        winning = top_groups[0] if reached else None
+
+        dissenting_participants = sorted(
+            entry["participant_key"] for entry in dissent_entries
+        )
+        # Member-level dissent ratio (IMP09): numerator counts dissenting
+        # ELIGIBLE non-abstaining members; denominator is the eligible
+        # non-abstaining population. Abstentions are excluded from both;
+        # failed and refused members never count as dissent; non-selection
+        # is never dissent.
+        dissenting_eligible = sorted(
+            key
+            for key in dissenting_participants
+            if participant_decisions.get(key, {}).get("eligibility") == "eligible"
+        )
+        denominator = len(eligible)
+        numerator = len(dissenting_eligible)
+        dissent_ratio_value = (numerator / denominator) if denominator else None
+        dissent_ratio: dict[str, Any] = {
+            "numerator": numerator,
+            "denominator": denominator,
+            "ratio": dissent_ratio_value,
+            "eligible_non_abstaining_count": denominator,
+            "dissenting_eligible_members": dissenting_eligible,
+        }
+
+        if veto is not None:
+            veto_threshold = veto["threshold"]
+            veto_evaluated = reached and denominator > 0
+            veto_triggered = bool(
+                veto_evaluated
+                and dissent_ratio_value is not None
+                and dissent_ratio_value >= veto_threshold
+            )
+            veto_block: dict[str, Any] = {
+                "authored": True,
+                "policy": veto["policy"],
+                "threshold": veto_threshold,
+                "evaluated": veto_evaluated,
+                "dissent_ratio": dissent_ratio_value,
+                "dissenting_eligible_members": dissenting_eligible,
+                "eligible_non_abstaining_count": denominator,
+                "triggered": veto_triggered,
+                "status": "triggered" if veto_triggered else "not_triggered",
+            }
+        else:
+            # F21: no veto policy authored — no implicit veto and no
+            # automatic blocking authority from a dissenting member.
+            veto_triggered = False
+            veto_block = {
+                "authored": False,
+                "policy": None,
+                "threshold": None,
+                "evaluated": False,
+                "dissent_ratio": dissent_ratio_value,
+                "dissenting_eligible_members": dissenting_eligible,
+                "eligible_non_abstaining_count": denominator,
+                "triggered": False,
+                "status": "no_authored_veto_policy",
+            }
+
+        evidence: dict[str, Any] = {
+            "procedure": procedure,
+            "result": "reached" if reached else "not_reached",
+            "decision_field": decision_field,
+            "abstain_value": abstain_value,
+            "dissent_field": dissent_field,
+            "eligible_participants": eligible,
+            "abstained_participants": abstained,
+            "ineligible_participants": ineligible,
+            "dissenting_participants": dissenting_participants,
+            "participant_decisions": participant_decisions,
+            "groups": ordered_groups,
+            "threshold": threshold,
+            "dissent_entries": dissent_entries,
+            "weighting": {
+                "policy": weighting_policy,
+                "member_weights": dict(member_weights),
+                "total_participating_weight": total_weight,
+                "support_weights": {
+                    group["digest"]: group["support_weight"]
+                    for group in ordered_groups
+                },
+                "agreement_threshold": "strict_weighted_majority",
+            },
+            "dissent_ratio": dissent_ratio,
+            "veto": veto_block,
+        }
+
+        if veto_triggered:
+            # VETOED is a valid non-converged outcome (Instrument 2 §7): the
+            # agreement evidence keeps its reached result; no selection is
+            # fabricated and the veto attribution is explicit.
+            decision_status = "VETOED"
+            reason_code = "member_dissent_threshold_met"
+        elif reached:
+            decision_status = "DECIDED"
+            reason_code = None
+        elif (
+            total_weight > 0
+            and len(top_groups) == 2
+            and top_support * 2 == total_weight
+        ):
+            # Weighted 50/50 deadlock: exactly two top groups whose support
+            # weights tie at exactly half the participating weight. No
+            # implicit tie-break and no Arbiter appointment.
+            decision_status = "DEADLOCK"
+            reason_code = "equal_voice_tie"
+        else:
+            decision_status = "NO_AGREEMENT"
+            reason_code = "weighted_majority_not_reached"
+
+        selected: tuple[str, str, Mapping[str, Any]] | None = None
+        if reached and winning is not None:
+            selected_key = winning["participants"][0]
+            evidence["agreed_value"] = winning["value"]
+            evidence["agreed_value_type"] = winning["value_type"]
+            evidence["agreed_value_digest"] = winning["digest"]
+            for key, output_key, payload in sorted(
+                succeeded, key=lambda item: item[0]
+            ):
+                if key == selected_key:
+                    selected = (key, output_key, payload)
+                    break
+        return {
+            "reached": reached,
+            "selected": selected,
+            "evidence": evidence,
+            "decision_status": decision_status,
+            "reason_code": reason_code,
+        }
+
+    @staticmethod
+    def _ws6d_unweighted_decision_status(
+        evidence: Mapping[str, Any],
+    ) -> dict[str, Any]:
+        """WS6-D D4a: project an unweighted Equal-Voice agreement evidence
+        onto the D0 closed decision-status vocabulary.
+
+        The WS6-C evaluation semantics are UNCHANGED (D-5): this projection
+        only classifies the already-computed evidence. DEADLOCK is a
+        strict-majority tie — exactly two top groups whose participant
+        counts each cover exactly half the eligible population.
+        """
+        if evidence.get("result") == "reached":
+            return {"decision_status": "DECIDED", "reason_code": None}
+        threshold = evidence["threshold"]
+        procedure = str(evidence["procedure"])
+        if (
+            threshold["kind"] == "strict_majority"
+            and threshold["top_group_size"] * 2 == threshold["participants"]
+        ):
+            top_groups = [
+                group
+                for group in evidence["groups"]
+                if len(group["participants"]) == threshold["top_group_size"]
+            ]
+            if len(top_groups) == 2:
+                return {"decision_status": "DEADLOCK", "reason_code": "equal_voice_tie"}
+        reason_code = {
+            "unanimous_agreement": "unanimity_not_achieved",
+            "majority_agreement": "agreement_threshold_not_met",
+        }.get(procedure, "agreement_not_reached")
+        return {"decision_status": "NO_AGREEMENT", "reason_code": reason_code}
+
+    @staticmethod
+    def _ws6d_selected_output_index(
+        selected_payload: Mapping[str, Any],
+        decision_field: str,
+    ) -> int | None:
+        """WS6-D D0: document index (in materialised document order) of the
+        first document that is a mapping containing the decision field.
+        Omitted (None) when no such document exists."""
+        structured = selected_payload.get("structured")
+        content = structured.get("content") if isinstance(structured, Mapping) else None
+        if isinstance(content, Mapping):
+            documents: list[Any] = [content]
+        elif isinstance(content, list):
+            documents = list(content)
+        else:
+            return None
+        for document_index, document in enumerate(documents):
+            if isinstance(document, Mapping) and decision_field in document:
+                return document_index
+        return None
+
+    def _ws6d_collective_outcome(
+        self,
+        *,
+        decision_status: str,
+        reason_code: str | None,
+        evidence: Mapping[str, Any],
+        procedure: str,
+        trace_id: str,
+        stage_id: str,
+        selected_output_key: str | None,
+        selected_payload: Mapping[str, Any] | None,
+        member_id_by_output_key: Mapping[str, str],
+    ) -> dict[str, Any]:
+        """WS6-D D0: build the collective-outcome stage output.
+
+        Schema ``ws6d-collective-outcome:1.0``. Optional-null fields are
+        OMITTED rather than emitted as explicit nulls: the frozen WS-3
+        walk treats an explicit null as
+        ``binding.reference.unresolved_path``, so absent facts are absent
+        keys. NO_AGREEMENT, DEADLOCK and VETOED are valid unresolved
+        outcomes — never runtime failures and never fabricated decisions.
+        """
+        decided = decision_status == "DECIDED"
+        outcome: dict[str, Any] = {
+            "schema_version": WS6D_COLLECTIVE_OUTCOME_SCHEMA_VERSION,
+            "execution_status": "completed",
+            "decision_status": decision_status,
+            "decision": {"reached": decided, "value_present": decided},
+            "resolution": {
+                "strategy": procedure,
+                "attempted": False,
+                "result": (
+                    "decided"
+                    if decided
+                    else "vetoed"
+                    if decision_status == "VETOED"
+                    else "unresolved"
+                ),
+            },
+            "eligible_member_count": len(evidence["eligible_participants"]),
+            "candidate_count": len(evidence["groups"]),
+            "evaluations": {"cce": {"evaluated": False}},
+        }
+        if decided and selected_payload is not None and selected_output_key is not None:
+            outcome["decision"]["value"] = evidence.get("agreed_value")
+            outcome["decision"]["value_type"] = evidence.get("agreed_value_type")
+            selected_member_id = member_id_by_output_key.get(selected_output_key)
+            if selected_member_id is not None:
+                outcome["selected_member_id"] = selected_member_id
+            selected_output_index = self._ws6d_selected_output_index(
+                selected_payload, str(evidence["decision_field"])
+            )
+            if selected_output_index is not None:
+                outcome["selected_output_index"] = selected_output_index
+        if reason_code is not None:
+            outcome["reason"] = {"code": reason_code}
+        outcome["journal_reference"] = {
+            "execution_id": trace_id,
+            "stage_id": stage_id,
+            "decision_procedure": procedure,
+        }
+        # Weighting/veto addressability (Instrument 2 §8): the applied
+        # weighting policy, member weights, support weights, total
+        # participating weight, agreement threshold, dissent ratio and
+        # veto status are each addressable through the outcome's agreement
+        # summary (full evidence remains addressable at ``agreement``).
+        agreement_summary: dict[str, Any] = {
+            "procedure": procedure,
+            "agreement_threshold": evidence["threshold"]["kind"],
+        }
+        weighting_evidence = evidence.get("weighting")
+        if weighting_evidence is not None:
+            agreement_summary["weighting_policy"] = weighting_evidence["policy"]
+            agreement_summary["member_weights"] = dict(
+                weighting_evidence["member_weights"]
+            )
+            agreement_summary["support_weights"] = dict(
+                weighting_evidence["support_weights"]
+            )
+            agreement_summary["total_participating_weight"] = weighting_evidence[
+                "total_participating_weight"
+            ]
+        veto_evidence = evidence.get("veto")
+        if veto_evidence is not None:
+            agreement_summary["veto_policy"] = veto_evidence["policy"]
+            agreement_summary["veto_threshold"] = veto_evidence["threshold"]
+            agreement_summary["dissent_ratio"] = veto_evidence["dissent_ratio"]
+            agreement_summary["veto_status"] = veto_evidence["status"]
+        else:
+            agreement_summary["veto_status"] = "no_authored_veto_policy"
+        outcome["agreement"] = agreement_summary
+        return outcome
 
     def _execute_cluster_stage(
         self,
@@ -4473,40 +5468,82 @@ class DefaultStageExecutor:
         # member dispatch (fail-closed, mirroring the ceiling and agreement
         # gates). Alias-count computation is performed only when a
         # collective-decision source exists — the legacy WS6-C pathway
-        # computes nothing and remains byte-identical. A validated contract
-        # is currently gated by the interim ``
-        # collective_decision_not_active`` fail-closed gate (zero
-        # dispatches); D4b replaces this gate with three-mode dispatch.
+        # computes nothing and remains byte-identical.
+        # WS6-D D4a (Instrument 1 §7; Instrument 2 §2): the ``equal_voice``
+        # mode is ACTIVATED — the validated contract falls through to the
+        # collective-decision dispatch AFTER member execution
+        # (``ws6d_active_decision``); ``cce_only``/``both`` remain gated by
+        # the interim ``collective_decision_not_active`` fail-closed gate
+        # (zero dispatches); D4b replaces that gate with three-mode dispatch.
+        # Authoring BOTH the WS6-C agreement and the WS6-D
+        # collective_decision is decision-authority ambiguity and fails
+        # closed (no double evaluation, no journal identity conflict).
         ws6d_source = self._ws6d_collective_decision_source(
             carriage_config, stage.stage_id
         )
         if isinstance(ws6d_source, StageResult):
             return ws6d_source
+        ws6d_active_decision: dict[str, Any] | None = None
+        # D4a: row-index → declared member reference (authored alias else
+        # persona reference) for the weighted-agreement evaluator's weight
+        # resolution; declared-reference coverage is validator-guaranteed.
+        ws6d_member_reference_by_index: dict[int, str] = {}
         if ws6d_source is not None:
             ws6d_alias_counts: dict[str, int] = {}
-            for row in persona_rows:
+            # D4a: the weighted-agreement validator resolves weights against
+            # the DECLARED member-reference population — authored alias when
+            # the row carries one, else the persona reference. Counts cover
+            # every row; alias_counts semantics above are unchanged.
+            ws6d_member_reference_counts: dict[str, int] = {}
+            for row_index, row in enumerate(persona_rows):
+                row_target = str(row.get("target") or "")
                 row_arguments = row.get("arguments")
                 row_carriage = (
                     row_arguments.get(AUTHORED_PERSONA_ARGUMENT_KEY)
                     if isinstance(row_arguments, Mapping)
                     else None
                 )
-                if not isinstance(row_carriage, Mapping):
-                    continue
-                row_alias = row_carriage.get(AUTHORED_PERSONA_ALIAS_CARRIAGE_KEY)
+                row_alias = (
+                    row_carriage.get(AUTHORED_PERSONA_ALIAS_CARRIAGE_KEY)
+                    if isinstance(row_carriage, Mapping)
+                    else None
+                )
                 if isinstance(row_alias, str) and row_alias:
                     ws6d_alias_counts[row_alias] = (
                         ws6d_alias_counts.get(row_alias, 0) + 1
                     )
+                member_reference = (
+                    row_alias
+                    if isinstance(row_alias, str) and row_alias
+                    else row_target
+                )
+                ws6d_member_reference_counts[member_reference] = (
+                    ws6d_member_reference_counts.get(member_reference, 0) + 1
+                )
+                ws6d_member_reference_by_index[row_index] = member_reference
             ws6d_contract = self._ws6d_validate_collective_decision(
-                ws6d_source, stage.stage_id, ws6d_alias_counts
+                ws6d_source,
+                stage.stage_id,
+                ws6d_alias_counts,
+                member_reference_counts=ws6d_member_reference_counts,
             )
             if isinstance(ws6d_contract, StageResult):
                 return ws6d_contract
             if ws6d_contract is not None:
-                return self._ws6d_collective_decision_not_active(
-                    stage.stage_id, ws6d_contract
-                )
+                if ws6d_contract["mode"] == "equal_voice":
+                    ws6d_active_decision = ws6d_contract
+                else:
+                    return self._ws6d_collective_decision_not_active(
+                        stage.stage_id, ws6d_contract
+                    )
+        if authored_agreement is not None and ws6d_active_decision is not None:
+            return self._ws6d_collective_decision_error(
+                stage.stage_id,
+                "runtime.stage.collective_decision_invalid",
+                "decision authority is ambiguous: both the WS6-C agreement "
+                "and the WS6-D collective_decision are authored; author "
+                "exactly one decision authority",
+            )
 
         # WS6-B R-28 fail-closed multiplicity gate (commission §7.2): the
         # accepted materialisation pathway produces ONE JSON document per
@@ -4575,6 +5612,13 @@ class DefaultStageExecutor:
         # loudly at member dispatch (``runtime.stage.authored_member_alias_invalid``)
         # — the row is never silently reclassified as unaliased here.
         alias_info: dict[str, dict[str, Any]] = {}
+        # WS6-D D4a: authored logical-member-id attribution for every member
+        # row that carries member-ID carriage — captured BEFORE the
+        # alias-validity filter so selected-identity attribution does not
+        # depend on aliasing. Evidence attribution only: no second resolver,
+        # no re-keying of the accepted logical member identity and no
+        # canonical-name fallback.
+        member_id_by_output_key: dict[str, str] = {}
         for index, row in enumerate(persona_rows):
             target = str(row.get("target") or "")
             output_key = target if target_counts[target] == 1 else f"{target}#{index}"
@@ -4588,6 +5632,8 @@ class DefaultStageExecutor:
                 continue
             row_alias = row_carriage.get(AUTHORED_PERSONA_ALIAS_CARRIAGE_KEY)
             row_member_id = row_carriage.get(AUTHORED_PERSONA_MEMBER_ID_CARRIAGE_KEY)
+            if isinstance(row_member_id, str) and row_member_id:
+                member_id_by_output_key[output_key] = row_member_id
             if not isinstance(row_alias, str) or not row_alias:
                 continue
             alias_info[output_key] = {
@@ -4934,13 +5980,106 @@ class DefaultStageExecutor:
         # so refused/failed aliased members stay attributable in provenance.
         if members_identity:
             provenance["members_identity"] = members_identity
+        # WS6-D D4a: institutional-identity carriage on the activated
+        # collective-decision path — additive provenance so the validated
+        # appointment metadata remains attributable on the activation path
+        # (the D1 interim-gate error metadata was the D1-era carrier). No
+        # second resolver; the legacy WS6-C pathway never gains the key.
+        if ws6d_active_decision is not None:
+            provenance["collective_decision"] = {
+                "mode": ws6d_active_decision["mode"],
+                "chairman": ws6d_active_decision["chairman"],
+                "conflict_resolution": dict(
+                    ws6d_active_decision["conflict_resolution"]
+                ),
+            }
 
         # WS6-C M6: provenance is constructed BEFORE selection so the
         # agreement-not-reached fail-closed path can attach the agreement
         # evidence before its early return.
         agreement_evidence: dict[str, Any] | None = None
         selected: tuple[str, str, Mapping[str, Any]] | None = None
-        if (
+        if ws6d_active_decision is not None:
+            # WS6-D D4a dispatch (Instrument 2 §5/§7): the activated
+            # equal_voice collective decision evaluates AFTER member
+            # execution through the SAME runtime-local deterministic
+            # agreement machinery — weighted_majority through the dedicated
+            # D4a evaluator, unweighted Equal-Voice procedures through the
+            # UNCHANGED WS6-C evaluator with a D0 decision-status
+            # projection. A non-DECIDED outcome is a VALID non-converged
+            # result (success + collective_outcome), never a stage failure
+            # and never a fabricated selection.
+            ws6d_authored_decision = ws6d_active_decision["equal_voice"]
+            ws6d_procedure = str(ws6d_authored_decision["procedure"])
+            if ws6d_procedure == "weighted_majority":
+                agreement_result = self._ws6d_evaluate_weighted_agreement(
+                    ws6d_authored_decision,
+                    succeeded,
+                    ws6d_member_reference_by_index,
+                )
+            else:
+                agreement_result = self._ws6c_evaluate_agreement(
+                    ws6d_authored_decision, succeeded
+                )
+                agreement_result.update(
+                    self._ws6d_unweighted_decision_status(
+                        agreement_result["evidence"]
+                    )
+                )
+            ws6d_agreement_evidence: Mapping[str, Any] = agreement_result["evidence"]
+            agreement_evidence = agreement_result["evidence"]
+            arbitration["strategy"] = ws6d_procedure
+            arbitration["classification"] = "runtime_local_deterministic_agreement"
+            arbitration["agreement"] = agreement_evidence
+            ws6d_decision_status = str(agreement_result["decision_status"])
+            if ws6d_decision_status != "DECIDED":
+                # Valid non-convergence (Instrument 2 §7): NO_AGREEMENT,
+                # DEADLOCK and VETOED are recorded outcomes, not runtime
+                # failures. No selection is fabricated, no output/selected
+                # keys are published, the resolution stays unattempted and
+                # no collective-result journal record is written (M6
+                # precedent for non-convergence).
+                collective_outcome = self._ws6d_collective_outcome(
+                    decision_status=ws6d_decision_status,
+                    reason_code=agreement_result["reason_code"],
+                    evidence=ws6d_agreement_evidence,
+                    procedure=ws6d_procedure,
+                    trace_id=context.trace_id,
+                    stage_id=stage.stage_id,
+                    selected_output_key=None,
+                    selected_payload=None,
+                    member_id_by_output_key=member_id_by_output_key,
+                )
+                dissent_evidence = self._ws6b_build_dissent_evidence(
+                    agreement_evidence, member_statuses, []
+                )
+                multiplicity_evidence = self._ws6b_multiplicity_evidence(
+                    members, alias_info
+                )
+                provenance["status"] = "collective_decision_not_converged"
+                provenance["collective_outcome"] = collective_outcome
+                provenance["agreement"] = agreement_evidence
+                provenance["arbitration"] = dict(arbitration)
+                provenance["multiplicity"] = multiplicity_evidence["classification"]
+                state.stage_locals[WS6A_CLUSTER_PROVENANCE_KEY] = provenance
+                return StageResult(
+                    status="success",
+                    outputs={
+                        "cluster": {
+                            "name": cluster_name,
+                            "version": cluster_version,
+                        },
+                        "members": members,
+                        "arbitration": dict(arbitration),
+                        "dissent": dissent_evidence,
+                        "multiplicity": multiplicity_evidence,
+                        "agreement": agreement_evidence,
+                        "collective_outcome": collective_outcome,
+                    },
+                    events=merged_events,
+                )
+            selected = agreement_result["selected"]
+        elif (
             authored_agreement is not None
             and authored_agreement["procedure"] != "first_non_empty"
         ):
@@ -5090,111 +6229,19 @@ class DefaultStageExecutor:
             if (participant_key, output_key) != (selected_participant, selected_output_key)
         )
 
-        # WS6-B honest dissent record (commission §6.2): the canonical cluster
-        # pathway has NO wired dissent-generation mechanism; this is recorded
-        # explicitly. Dissent is never fabricated and never inferred:
-        # non-selection, provider failure and governance refusal are each
-        # classified as NOT dissent (B-CS04).
-        dissent_evidence: dict[str, Any] = {
-            "available": False,
-            "mechanism": None,
-            "note": (
-                "no wired dissent-generation mechanism on the canonical "
-                "cluster pathway (O-R10); the absence of dissent evidence is "
-                "not unanimous agreement"
-            ),
-            "evidence": [],
-            "not_dissent": {
-                "non_selected_members": non_selected_keys,
-                "failed_members": sorted(
-                    key
-                    for key, status in member_statuses.items()
-                    if status == "failed"
-                ),
-                "refused_members": sorted(
-                    key
-                    for key, status in member_statuses.items()
-                    if status == "refused"
-                ),
-            },
-        }
-        if agreement_evidence is not None and agreement_evidence.get(
-            "dissent_entries"
-        ):
-            # WS6-C M6: authored dissent-field evidence (commission §3.3;
-            # M5 disposition §5). Genuine dissent is attributable from the
-            # authored dissent field of each member's decision document.
-            # Dissent never alters the agreement grouping, never infers
-            # dissent from non-selection and never fabricates objections.
-            dissent_evidence["available"] = True
-            dissent_evidence["mechanism"] = "authored_dissent_field"
-            dissent_evidence["evidence"] = list(
-                agreement_evidence["dissent_entries"]
-            )
+        # WS6-B honest dissent record (commission §6.2): extracted to the
+        # shared helper (``_ws6b_build_dissent_evidence``) byte-identically
+        # so the WS6-D D4a non-convergence path publishes the same evidence
+        # shape. Dissent is never fabricated and never inferred (B-CS04).
+        dissent_evidence = self._ws6b_build_dissent_evidence(
+            agreement_evidence, member_statuses, non_selected_keys
+        )
 
-        # WS6-B R-28 classification (commission §7.2), updated by WS6-C M4
-        # (R-28 Option R): a successful envelope classifies as
-        # ``single_output_materialisation`` when every succeeded member
-        # materialised exactly one document through the single pathway, and
-        # as ``cardinality_validated_materialisation`` when any member
-        # materialised an authored multiple-output document set (each
-        # document validated under its authored cardinality bounds; multiple
-        # mode publishes the document set as a list, so a multiple-mode
-        # member materialising exactly one document still classifies as
-        # cardinality-validated). Malformed multiplicity declarations fail
-        # at per-member plan preparation; there are no unsupported
-        # declarations at this point.
-        multiple_output_members: list[dict[str, Any]] = []
-        for _m_key, _m_entry in members.items():
-            # Alias views carry ``outputs`` as a document list; base entries
-            # carry it as the canonical outputs mapping. Only base entries
-            # are enumerated here (alias views are derivable views).
-            if not isinstance(_m_entry, Mapping):
-                continue
-            _m_outputs = _m_entry.get("outputs")
-            if not isinstance(_m_outputs, Mapping):
-                continue
-            if _m_entry.get("status") != "succeeded":
-                continue
-            _m_structured = _m_outputs.get("structured")
-            _m_content = (
-                _m_structured.get("content")
-                if isinstance(_m_structured, Mapping)
-                else None
-            )
-            if isinstance(_m_content, list):
-                _m_info = alias_info.get(_m_key) or {}
-                _m_item: dict[str, Any] = {
-                    "output_key": _m_key,
-                    "output_count": len(_m_content),
-                }
-                if _m_info.get("authored_alias"):
-                    _m_item["authored_alias"] = _m_info["authored_alias"]
-                if _m_info.get("member_id"):
-                    _m_item["member_id"] = _m_info["member_id"]
-                multiple_output_members.append(_m_item)
-        if multiple_output_members:
-            _classification = "cardinality_validated_materialisation"
-            _note = (
-                "R-28 cardinality-validated materialisation: "
-                f"{len(multiple_output_members)} member(s) materialised "
-                "an authored multiple-output document set under authored "
-                "cardinality bounds; every document was strictly parsed and "
-                "CIET-validated"
-            )
-        else:
-            _classification = "single_output_materialisation"
-            _note = (
-                "single-output materialisation: every succeeded member "
-                "materialised exactly one validated JSON document under "
-                "R-28 cardinality-validated admission"
-            )
-        multiplicity_evidence: dict[str, Any] = {
-            "classification": _classification,
-            "unsupported_member_declarations": [],
-            "multiple_output_members": multiple_output_members,
-            "note": _note,
-        }
+        # WS6-B R-28 classification (commission §7.2; WS6-C M4 Option R):
+        # extracted to the shared helper (``_ws6b_multiplicity_evidence``)
+        # byte-identically so the WS6-D D4a non-convergence path publishes
+        # the same evidence shape.
+        multiplicity_evidence = self._ws6b_multiplicity_evidence(members, alias_info)
 
         provenance["status"] = "executed"
         provenance["arbitration"] = dict(arbitration)
@@ -5254,6 +6301,23 @@ class DefaultStageExecutor:
         # ``${stages.<stage>.agreement.agreed_value}``.
         if agreement_evidence is not None:
             outputs["agreement"] = agreement_evidence
+        # WS6-D D0: on the activated WS6-D decision path the reached
+        # collective outcome is published additively as a stage output (the
+        # legacy WS6-C pathway never gains the key — byte-identical
+        # compatibility). The collective-result journal record above
+        # already carries the correct decision-procedure identity.
+        if ws6d_active_decision is not None and agreement_evidence is not None:
+            outputs["collective_outcome"] = self._ws6d_collective_outcome(
+                decision_status="DECIDED",
+                reason_code=None,
+                evidence=agreement_evidence,
+                procedure=str(ws6d_active_decision["equal_voice"]["procedure"]),
+                trace_id=context.trace_id,
+                stage_id=stage.stage_id,
+                selected_output_key=selected_output_key,
+                selected_payload=selected_payload,
+                member_id_by_output_key=member_id_by_output_key,
+            )
         return StageResult(status="success", outputs=outputs, events=merged_events)
 
     def _execute_decision_stage(

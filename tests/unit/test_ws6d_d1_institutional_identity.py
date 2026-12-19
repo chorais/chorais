@@ -23,16 +23,22 @@ Covers the D1 checklist:
   unresolvable; more than one fails as ambiguous. "Missing/refused authority
   handled explicitly" at D1 is this pre-dispatch alias validation failure
   (approval-record determination #2).
-* Interim gate (approval-record determination #1): a validated WS6-D
-  contract is fail-closed behind ``collective_decision_not_active`` with
-  ZERO member dispatches; D4b replaces this gate with three-mode dispatch.
+* Interim gate (approval-record determination #1, amended by the D4a
+  commission): a validated WS6-D contract is fail-closed behind
+  ``collective_decision_not_active`` with ZERO member dispatches for the
+  ``cce_only`` and ``both`` modes; D4b replaces that gate with three-mode
+  dispatch. Under WS6-D D4a the ``equal_voice`` mode is ACTIVATED: the
+  validated contract evaluates runtime-local deterministic agreement
+  (weighted_majority through the D4a evaluator; unweighted Equal-Voice
+  through the unchanged WS6-C evaluator) and publishes a D0
+  ``collective_outcome`` stage output — non-DECIDED outcomes are valid
+  non-converged results, never runtime failures.
 * Legacy compatibility: absent or empty collective-decision configuration
   leaves the accepted WS6-C pathway byte-identical (``first_non_empty``
   arbitration, no ``collective_decision`` output key, no CCE invocation).
 
-No collective outcome is emitted, no consensus-engine wiring occurs and no
-CCE invocation happens at D1 (O-R10 activation is authorised for D4b;
-pause #5 narrow exception unused at D1).
+No CCE invocation occurs and the consensus engine remains unwired (O-R10
+activation is authorised for D4b; pause #5 narrow exception unused).
 """
 
 from __future__ import annotations
@@ -275,6 +281,23 @@ def _stage_outputs(result, stage_id: str = "stage_Deliberate") -> dict:
     outputs = result.accumulated_outputs.get(stage_id)
     assert isinstance(outputs, dict), type(outputs)
     return outputs
+
+
+def _cluster_provenance(result, stage_id: str = "stage_Deliberate") -> dict:
+    """Read the D4a collective-decision provenance from the ``stage_end``
+    event metadata (the stage-executor pops the reserved ``stage_locals``
+    key at stage end; the mirror ``RuntimeResult`` carries no ``stage_locals``)."""
+    for event in result.trace:
+        if not isinstance(event, dict):
+            continue
+        metadata = event.get("metadata") or {}
+        if (
+            event.get("event_kind") == "stage_end"
+            and metadata.get("stage_id") == stage_id
+            and "cluster_provenance" in metadata
+        ):
+            return metadata["cluster_provenance"]
+    raise AssertionError(f"no cluster_provenance in {stage_id} stage_end event")
 
 
 # ---------------------------------------------------------------------------
@@ -666,7 +689,9 @@ class TestWs6dConflictResolutionMirror(_JournalCleanupMixin, unittest.TestCase):
 
     def test_explicit_null_conflict_resolution_falls_back_to_default(self) -> None:
         """An explicit null records no override: the fail_explicit default is
-        applied and the validated contract reaches the interim gate."""
+        applied and, under D4a activation, the institutional identity is
+        carried in stage provenance (the D1-era interim-gate metadata was
+        the previous carrier)."""
         result = self.run_scena(
             "D1ValCrNull",
             _TWO_MEMBER_BODY,
@@ -675,15 +700,15 @@ class TestWs6dConflictResolutionMirror(_JournalCleanupMixin, unittest.TestCase):
                 _equal_voice_block(),
                 "conflict_resolution: null",
             ),
-            {},
+            {"Analyst": _doc("ship"), "Skeptic": _doc("ship")},
         )
-        self.assertEqual(result.status, "error")
-        error = _first_error(result)
-        self.assertEqual(
-            error["code"], "runtime.stage.collective_decision_not_active"
-        )
-        self.assertEqual(error["metadata"]["decision_mode"], "equal_voice")
-        self.assertIsNone(error["metadata"]["arbiter"])
+        self.assertEqual(result.status, "terminated")
+        provenance = _cluster_provenance(result)
+        identity = provenance["collective_decision"]
+        self.assertEqual(identity["mode"], "equal_voice")
+        self.assertIsNone(identity["chairman"])
+        self.assertEqual(identity["conflict_resolution"]["strategy"], "fail_explicit")
+        self.assertIsNone(identity["conflict_resolution"]["arbiter"])
 
 
 # The authored SOURCE shape consumed by the reused WS6-C M6 agreement
@@ -915,27 +940,40 @@ class TestWs6dAuthorityAliasResolution(unittest.TestCase):
 
 class TestWs6dInterimGate(_JournalCleanupMixin, unittest.TestCase):
     """A validated WS6-D collective-decision contract is fail-closed behind
-    ``collective_decision_not_active`` with ZERO member dispatches
-    (approval-record determination #1); D4b replaces this gate."""
+    ``collective_decision_not_active`` with ZERO member dispatches for the
+    ``cce_only`` and ``both`` modes (approval-record determination #1, as
+    amended by the D4a commission); D4b replaces that gate. Under D4a the
+    ``equal_voice`` mode is ACTIVATED: runtime-local deterministic
+    agreement evaluates and the D0 ``collective_outcome`` is published —
+    a 2-member majority split is a valid DEADLOCK non-convergence, never
+    a stage failure (Instrument 2 §7)."""
 
-    def test_valid_equal_voice_contract_interim_gated(self) -> None:
-        routed = _RoutedPersonaExecutor({})
+    def test_valid_equal_voice_contract_activates_d4a(self) -> None:
+        """A validated equal_voice contract dispatches both members and
+        publishes a valid non-converged DEADLOCK outcome for a 2-member
+        majority split (1/1: no strict majority, tied top groups).
+        ``weighted_majority``/activation behaviour is exhausted in the
+        dedicated D4a suite; this is the D1-gate replacement evidence."""
         result = self.run_scena(
             "D1GateEqualVoice",
             _TWO_MEMBER_BODY,
             _collective_decision('mode: "equal_voice"', _equal_voice_block()),
             {"Analyst": _doc("ship"), "Skeptic": _doc("hold")},
         )
-        self.assertEqual(result.status, "error")
-        error = _first_error(result)
-        self.assertEqual(
-            error["code"], "runtime.stage.collective_decision_not_active"
-        )
-        self.assertEqual(error["metadata"]["stage_id"], "stage_Deliberate")
-        self.assertEqual(error["metadata"]["decision_mode"], "equal_voice")
-        self.assertIsNone(error["metadata"]["chairman"])
-        self.assertIsNone(error["metadata"]["arbiter"])
-        self.assertEqual(routed.captured, [])
+        self.assertEqual(result.status, "terminated")
+        assert self._last_spy is not None
+        self.assertEqual(len(self._last_spy.captured), 2)
+        outputs = _stage_outputs(result)
+        outcome = outputs["collective_outcome"]
+        self.assertEqual(outcome["schema_version"], "ws6d-collective-outcome:1.0")
+        self.assertEqual(outcome["decision_status"], "DEADLOCK")
+        self.assertEqual(outcome["reason"]["code"], "equal_voice_tie")
+        self.assertEqual(outcome["resolution"]["result"], "unresolved")
+        self.assertFalse(outcome["decision"]["reached"])
+        # Valid non-convergence publishes no fabricated selection.
+        self.assertNotIn("output", outputs)
+        self.assertNotIn("selected", outputs)
+        self.assertNotIn("selected_persona", outputs)
 
     def test_valid_cce_only_contract_interim_gated(self) -> None:
         routed = _RoutedPersonaExecutor({})
@@ -976,9 +1014,10 @@ class TestWs6dInterimGate(_JournalCleanupMixin, unittest.TestCase):
         self.assertEqual(error["metadata"]["decision_mode"], "both")
         self.assertEqual(routed.captured, [])
 
-    def test_explicit_null_chairman_accepted_interim_gated(self) -> None:
+    def test_explicit_null_chairman_activated_provenance(self) -> None:
         """An explicit null chairman records no appointment (determination
-        #4); the contract is validated and reaches the interim gate."""
+        #4); the contract is validated and, under D4a activation, the null
+        appointment is carried in stage provenance."""
         result = self.run_scena(
             "D1GateChairmanNull",
             _TWO_MEMBER_BODY,
@@ -987,20 +1026,20 @@ class TestWs6dInterimGate(_JournalCleanupMixin, unittest.TestCase):
                 _equal_voice_block(),
                 "chairman: null",
             ),
-            {"Analyst": _doc("ship"), "Skeptic": _doc("hold")},
+            {"Analyst": _doc("ship"), "Skeptic": _doc("ship")},
         )
-        self.assertEqual(result.status, "error")
-        error = _first_error(result)
-        self.assertEqual(
-            error["code"], "runtime.stage.collective_decision_not_active"
-        )
-        self.assertIsNone(error["metadata"]["chairman"])
+        self.assertEqual(result.status, "terminated")
+        provenance = _cluster_provenance(result)
+        self.assertIsNone(provenance["collective_decision"]["chairman"])
+        outputs = _stage_outputs(result)
+        self.assertEqual(outputs["collective_outcome"]["decision_status"], "DECIDED")
 
-    def test_resolved_chairman_interim_gated(self) -> None:
+    def test_resolved_chairman_activated_provenance(self) -> None:
         """An authored chairman alias resolving to exactly one declared
-        member alias is accepted; the appointment metadata is carried to the
-        gate. (Arbiter appointments carry the reserved ``strategy`` keyword
-        and are exercised through the component evidence class.)"""
+        member alias is accepted; under D4a activation the appointment
+        metadata is carried in stage provenance. (Arbiter appointments
+        carry the reserved ``strategy`` keyword and are exercised through
+        the component evidence class.)"""
         result = self.run_scena(
             "D1GateResolvedAuthorities",
             _ALIASED_THREE_MEMBER_BODY,
@@ -1009,24 +1048,32 @@ class TestWs6dInterimGate(_JournalCleanupMixin, unittest.TestCase):
                 _equal_voice_block(),
                 'chairman: "Chair"',
             ),
-            {},
+            {
+                "Analyst": _doc("ship"),
+                "Skeptic": _doc("ship"),
+                "Echo": _doc("ship"),
+            },
         )
-        self.assertEqual(result.status, "error")
-        error = _first_error(result)
-        self.assertEqual(
-            error["code"], "runtime.stage.collective_decision_not_active"
+        self.assertEqual(result.status, "terminated")
+        provenance = _cluster_provenance(result)
+        self.assertEqual(provenance["collective_decision"]["chairman"], "Chair")
+        self.assertIsNone(
+            provenance["collective_decision"]["conflict_resolution"]["arbiter"]
         )
-        self.assertEqual(error["metadata"]["chairman"], "Chair")
-        self.assertIsNone(error["metadata"]["arbiter"])
+        outputs = _stage_outputs(result)
+        self.assertEqual(outputs["collective_outcome"]["decision_status"], "DECIDED")
 
-    def test_no_collective_outcome_is_emitted_at_d1(self) -> None:
-        """D1 emits no ``collective_decision`` or ``collective_outcome`` key:
-        no CCE invocation, no outcome construction (O-R10/pause #5 unused)."""
+    def test_cce_only_gated_emits_no_collective_outcome(self) -> None:
+        """The gated ``cce_only`` mode still emits no ``collective_decision``
+        or ``collective_outcome`` key: no CCE invocation, no outcome
+        construction (O-R10/pause #5 reserved for D4b)."""
         routed = _RoutedPersonaExecutor({})
         result = self.run_scena(
             "D1GateNoOutcomeKey",
             _TWO_MEMBER_BODY,
-            _collective_decision('mode: "equal_voice"', _equal_voice_block()),
+            _collective_decision(
+                'mode: "cce_only"', _CCE_BLOCK, _PROJECTION_BLOCK
+            ),
             {},
         )
         self.assertEqual(result.status, "error")

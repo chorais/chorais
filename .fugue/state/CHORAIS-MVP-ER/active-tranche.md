@@ -1413,3 +1413,14 @@ WS-1..WS-11 per the accepted tranche proposal (`CHORAIS-MVP-EXECUTION-REALISATIO
 - **STOPPED at the D3/D4a boundary** — D4a commencement requires separate Authority approval.
 
 - **ADDENDUM — D3 milestone commit hash**: `a709f786` (parent `141f60b3…`, zero XM8-manifest delta, LOCAL ONLY, NO PUSH). NINE local commits on the accepted lineage; pre-D2 rollback anchor `1919440b` preserved.
+
+## WS6-D D3 ACCEPTED AND CLOSED; D4a WEIGHTED AGREEMENT AND GOVERNED VETO COMPLETE — STOPPED BEFORE D4b (2026-12-19)
+
+- **Instrument 1 recorded verbatim**: D3 ACCEPTED AND CLOSED WITH RECORDED QUALIFICATIONS — CSP remains CONSUMER-OWNED; bounded policy vocabulary ACCEPTED; `selection_evidence` extension RATIFIED; canonical ordering-direction correction ACCEPTED; 13 XM8 discrepancies ATTRIBUTED AND UNRESOLVED; D7 new-pin candidates recorded (expression_evaluator, uses_resolution, candidate_selection).
+- **D4a executed under Instrument 2**: weighted agreement (`weighted_majority` / `explicit_member_weights`) and governed veto (`member_dissent_threshold`) implemented additively in `chorais/runtime/stage_executor.py` (validator + evaluator + gate + outcome evidence); strict majority `> total/2`; 50/50 → DEADLOCK (no tie-break); member-level dissent ratio over eligible non-abstaining denominator, never inferred; veto only under authored authorised policy; equal_voice mode ACTIVATED (D1 interim gate amended), cce_only/both fail-closed pending D4b.
+- **Acceptance**: D4A-IMP01..IMP12 12/12; D4A-AC01..AC20 20/20; D4A-F01..F24 24/24 (29 tests + 4 subtests, all executable). Report `WS6D-D4A-WEIGHTED-AGREEMENT-AND-GOVERNED-VETO-IMPLEMENTATION-REPORT-01.md` (D4A-D01..D12): GREEN / CONTINUE / STOP at D4a/D4b.
+- **Targeted regression**: 29+4 (D4a suite), 317 (nine-suite WS6-B/C/D batch), 72+4 (dispatch baselines); XM8 lockdown 13 failed / 3 passed / 392 subtests — all 13 attributed; zero new non-lockdown failures.
+- **XM8**: `88747390…922` / 399 / LOCKED / UNTOUCHED; ledger D4A-1 supersession recorded (`stage_executor.py` `2d4385db…` → `5a4258ba…`); CCE engine `e0ce4ec9…` unchanged, UNWIRED; zero unexplained drift; 13 subfailures remain recorded FAILURES pending D7.
+- **Qualifications recorded**: Q-D4A-1 duplicate weight keys collapse last-wins pre-validator (diagnostic); Q-D4A-2 F11/F12 component route; Q-D4A-3 dissent not inferred without authored `dissent_field`; Q-D4A-4 D1 interim gate amendment (equal_voice activated); Q-D4A-5 `terminated` boundary normalisation for non-converged outcomes; Q-D4A-6 stage_executor digest superseded pending D7.
+- **Posture**: D1 COMPLETE; D2 CLOSED WITH QUALIFICATIONS; D3 CLOSED WITH QUALIFICATIONS; D4a COMPLETE (checkpoint awaiting Authority); D4b NOT RELEASED; D5..D7 NOT STARTED; WS-7 UNOPENED; WS-LE UNOPENED; Registry/CCE untouched; NO remote push; records additive.
+- **STOPPED at the D4a/D4b boundary** — D4b (CCE-Only/Both-mode dispatch and CCE wiring) requires separate Authority release.
