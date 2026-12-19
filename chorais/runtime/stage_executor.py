@@ -2063,6 +2063,8 @@ class DefaultStageExecutor:
         decision_mode: str,
         outcome: Mapping[str, Any],
         round_provenance: Mapping[str, Any],
+        provenance: Mapping[str, Any] | None = None,
+        stage_events: Any = None,
     ) -> None:
         """WS6-D D4b: journal one typed collective OUTCOME.
 
@@ -2078,8 +2080,43 @@ class DefaultStageExecutor:
         idempotent identical duplicates and loud ``JournalConflictError`` on
         conflict — propagating to ``execute``'s except boundary (the
         mandated fail-explicit contract).
+
+        WS6-D D6: when the stage cluster provenance is carried, an
+        institutional source-of-origin provenance chain is built from the
+        evidenced surfaces at this boundary (cluster provenance, the
+        execution journal's accepted-output records for this stage, the
+        outcome/round evidence and the stage trace events) and journalled
+        additively on the record with its canonical-JSON integrity digest.
+        The chain lives ONLY in the journalled record: the published
+        ``ws6d-collective-outcome`` payload is unchanged (byte-identical
+        compatibility), and absent provenance is classified explicitly at
+        replay — never fabricated.
         """
         execution_id = str(context.trace_id)
+        journal = journal_for_execution(execution_id, self)
+        provenance_chain: dict[str, Any] | None = None
+        provenance_digest_value: str | None = None
+        if provenance is not None:
+            from chorais.runtime.institutional_provenance import (
+                build_institutional_provenance_chain,
+                chain_digest,
+            )
+
+            provenance_chain = build_institutional_provenance_chain(
+                execution_id=execution_id,
+                stage_id=stage.stage_id,
+                decision_mode=decision_mode,
+                outcome=dict(outcome),
+                round_provenance=dict(round_provenance),
+                cluster_provenance=dict(provenance),
+                member_records=[
+                    record
+                    for record in journal.records()
+                    if record.stage_id == stage.stage_id
+                ],
+                stage_events=list(stage_events or ()),
+            )
+            provenance_digest_value = chain_digest(provenance_chain)
         record = CollectiveOutcomeRecord(
             execution_id=execution_id,
             stage_id=stage.stage_id,
@@ -2087,8 +2124,9 @@ class DefaultStageExecutor:
             outcome_digest=output_digest(dict(outcome)),
             outcome=dict(outcome),
             round_provenance=dict(round_provenance),
+            provenance=provenance_chain,
+            provenance_digest=provenance_digest_value,
         )
-        journal = journal_for_execution(execution_id, self)
         journal.record_collective_outcome(record)
 
     def _ws5a_persona_admission_refusal_code(self, executor: Any, before: int) -> str | None:
@@ -7472,6 +7510,8 @@ class DefaultStageExecutor:
                                 self._ws6d_collective_round_provenance(cce_dispatch),
                                 ws6d_deliberation,
                             ),
+                            provenance=provenance,
+                            stage_events=merged_events,
                         )
                         ws6d_nonconverged_outputs: dict[str, Any] = {
                             "cluster": {
@@ -7641,6 +7681,8 @@ class DefaultStageExecutor:
                                 },
                                 ws6d_deliberation,
                             ),
+                            provenance=provenance,
+                            stage_events=merged_events,
                         )
                         return StageResult(
                             status="success",
@@ -7992,6 +8034,8 @@ class DefaultStageExecutor:
                     },
                     ws6d_deliberation,
                 ),
+                provenance=provenance,
+                stage_events=merged_events,
             )
         elif ws6d_active_decision is not None:
             # WS6-D D4b: cce_only/both DECIDED publication — the outcome is
@@ -8015,6 +8059,8 @@ class DefaultStageExecutor:
                     self._ws6d_collective_round_provenance(ws6d_cce_result),
                     ws6d_deliberation,
                 ),
+                provenance=provenance,
+                stage_events=merged_events,
             )
         return StageResult(status="success", outputs=outputs, events=merged_events)
 

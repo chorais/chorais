@@ -148,6 +148,22 @@ def _digest(value: Any) -> str:
     return hashlib.sha256(_canonical_json(value).encode("utf-8")).hexdigest()
 
 
+def _provenance_chain_digest(value: Any) -> str:
+    """Digest a provenance chain payload (WS6-D D6 convention).
+
+    The institutional provenance chain carries a self-describing
+    ``integrity`` block; its digest covers the chain payload WITHOUT that
+    block — the same payload convention as ``chain_digest`` in
+    ``institutional_provenance`` — so record-level verification and
+    chain-level verification recompute one identical digest. Values without
+    an ``integrity`` mapping digest whole (generic mapping convention).
+    """
+    if isinstance(value, Mapping) and "integrity" in value:
+        payload = {k: v for k, v in value.items() if k != "integrity"}
+        return _digest(payload)
+    return _digest(value)
+
+
 @dataclass(frozen=True, slots=True)
 class CollectiveResultRecord:
     """One accepted collective decision, journalled at the collective boundary
@@ -207,6 +223,21 @@ class CollectiveOutcomeRecord:
 
     ``record_version`` is ``1`` for the initial WS6-D collective-outcome
     record shape.
+
+    WS6-D D6 additive provenance carriage (defaulted; every existing
+    construction remains valid and byte-identical in shape):
+
+    * ``provenance`` — the institutional source-of-origin provenance chain
+      (``ws6d-institutional-provenance`` schema) carried alongside the
+      outcome. ``None`` on records journalled before D6; absent provenance
+      is classified explicitly, never fabricated.
+    * ``provenance_digest`` — canonical-JSON digest of the chain payload
+      (the chain WITHOUT its self-describing ``integrity`` block — the
+      ``chain_digest`` convention). Mandatory whenever
+      ``provenance`` is carried; verified at write time and recomputable
+      for tamper detection. The write-time conflict rule extends to it:
+      two records with the same identity but different provenance digests
+      CONFLICT exactly as differing outcome digests do.
     """
 
     # Identity
@@ -219,6 +250,10 @@ class CollectiveOutcomeRecord:
     outcome: Mapping[str, Any]
     round_provenance: Mapping[str, Any]
     record_version: int = 1
+    # WS6-D D6 additive provenance carriage (defaulted so legacy
+    # constructions remain byte-identical in shape)
+    provenance: Mapping[str, Any] | None = None
+    provenance_digest: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -546,6 +581,12 @@ class AcceptedOutputJournal:
         exactly: execution scope guard, write-time digest verification,
         idempotent identical duplicates and loud ``JournalConflictError`` on
         digest conflict (no silent overwrite, ever).
+
+        WS6-D D6: when the record carries an institutional provenance chain,
+        the chain's digest is verified at write time under the same
+        canonical-JSON convention; the duplicate-conflict rule extends to
+        the provenance digest (same identity + differing provenance =
+        conflict, never a silent overwrite).
         """
         frozen = self._frozen_outcome(record)
         if frozen.execution_id != self._execution_id:
@@ -559,29 +600,49 @@ class AcceptedOutputJournal:
                 "collective-outcome record integrity mismatch: recorded "
                 "outcome_digest does not match the record's outcome"
             )
+        if frozen.provenance is not None:
+            if frozen.provenance_digest is None:
+                raise ValueError(
+                    "collective-outcome record integrity mismatch: "
+                    "provenance_digest is mandatory when provenance is carried"
+                )
+            if _provenance_chain_digest(frozen.provenance) != frozen.provenance_digest:
+                raise ValueError(
+                    "collective-outcome record integrity mismatch: recorded "
+                    "provenance_digest does not match the record's provenance"
+                )
         key = (frozen.execution_id, frozen.stage_id, frozen.decision_mode)
         with self._lock:
             existing = self._collective_outcomes.get(key)
             if existing is not None:
-                if existing.outcome_digest != frozen.outcome_digest:
+                if (
+                    existing.outcome_digest != frozen.outcome_digest
+                    or existing.provenance_digest != frozen.provenance_digest
+                ):
                     raise JournalConflictError(
                         "conflicting collective-outcome record for identity "
-                        f"tuple {key[1:]}: existing digest "
-                        f"{existing.outcome_digest} != incoming digest "
-                        f"{frozen.outcome_digest}"
+                        f"tuple {key[1:]}: existing outcome digest "
+                        f"{existing.outcome_digest} / provenance digest "
+                        f"{existing.provenance_digest} != incoming outcome "
+                        f"digest {frozen.outcome_digest} / provenance digest "
+                        f"{frozen.provenance_digest}"
                     )
-                return existing
+                return self._isolated_outcome(existing)
             self._collective_outcomes[key] = frozen
-        return frozen
+        # EMJ-S05 deep-copy isolation: the write boundary hands out a
+        # mutation-isolated copy, never the stored record itself.
+        return self._isolated_outcome(frozen)
 
     def lookup_collective_outcome(
         self, stage_id: str, decision_mode: str
     ) -> CollectiveOutcomeRecord | None:
         """Retrieve a collective-outcome record by stage and decision mode.
 
-        Write-side evidence API (mirrors the EMR-I/EMR-II boundary): read-side
-        REPLAY consumption of collective outcomes is not wired into the replay
-        harness under this commission. Returns None on explicit absence.
+        Returns None on explicit absence. Since WS6-D D6 (Q-D5-7 resolution,
+        gate D6-09) read-side replay consumption of collective outcomes IS
+        wired into the replay harness via ``CollectiveOutcomeSelection`` /
+        ``ReplayOrchestrator._run_collective_outcome_replay``; this lookup
+        remains the write-side evidence API and is not itself a replay path.
         """
         key = (self._execution_id, stage_id, decision_mode)
         with self._lock:
@@ -596,6 +657,32 @@ class AcceptedOutputJournal:
             found = list(self._collective_outcomes.values())
         return [self._isolated_outcome(record) for record in found]
 
+    def verify_collective_outcome_integrity(
+        self, record: CollectiveOutcomeRecord
+    ) -> bool:
+        """Recompute the stored outcome digest — and the provenance digest
+        when the record carries an institutional provenance chain — and
+        compare (EMJ-S06 convention; WS6-D D6 additive).
+
+        Mirrors ``verify_integrity``: the record's identity tuple locates the
+        AUTHORITATIVE stored record; missing records fail (``False``), never
+        fabricate an acceptance.
+        """
+        with self._lock:
+            found = self._collective_outcomes.get(
+                (record.execution_id, record.stage_id, record.decision_mode)
+            )
+        if found is None:
+            return False
+        if _digest(found.outcome) != found.outcome_digest:
+            return False
+        if found.provenance is not None:
+            if found.provenance_digest is None:
+                return False
+            if _provenance_chain_digest(found.provenance) != found.provenance_digest:
+                return False
+        return True
+
     def _frozen_outcome(self, record: CollectiveOutcomeRecord) -> CollectiveOutcomeRecord:
         """Deep-copy the collective outcome away from the caller's graph."""
         return CollectiveOutcomeRecord(
@@ -606,6 +693,12 @@ class AcceptedOutputJournal:
             outcome=copy.deepcopy(dict(record.outcome)),
             round_provenance=copy.deepcopy(dict(record.round_provenance)),
             record_version=record.record_version,
+            provenance=(
+                copy.deepcopy(dict(record.provenance))
+                if record.provenance is not None
+                else None
+            ),
+            provenance_digest=record.provenance_digest,
         )
 
     def _isolated_outcome(
@@ -620,6 +713,12 @@ class AcceptedOutputJournal:
             outcome=copy.deepcopy(record.outcome),
             round_provenance=copy.deepcopy(record.round_provenance),
             record_version=record.record_version,
+            provenance=(
+                copy.deepcopy(record.provenance)
+                if record.provenance is not None
+                else None
+            ),
+            provenance_digest=record.provenance_digest,
         )
 
     def _frozen_collective(self, record: CollectiveResultRecord) -> CollectiveResultRecord:

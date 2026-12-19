@@ -4,7 +4,7 @@ from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
 from typing import Iterable
 
-from typing import Any, TYPE_CHECKING
+from typing import Any, Mapping, TYPE_CHECKING
 
 if TYPE_CHECKING:
     from chord.ir.effective_builder import GovernanceDiagnostic as _GovernanceDiagnostic
@@ -344,6 +344,20 @@ class ReplayOrchestrator:
         # is selected by deterministic identity and reused without provider
         # reinvocation (ADR-0113 C-1/C-2/C-3).
         if self.accepted_output_carriage is not None:
+            carriage = self.accepted_output_carriage
+            # WS6-D D6 (D6-09): collective-outcome replay consumption is
+            # dispatched BEFORE the accepted-output path — one carriage can
+            # carry only one selection kind, and the collective-outcome path
+            # never falls through to provider simulation either.
+            if carriage.collective_outcome_selection is not None:
+                return self._run_collective_outcome_replay(
+                    allowed=allowed,
+                    diag_accumulator=diag_accumulator,
+                    identity_state=identity_state,
+                    replay_restart_events=replay_restart_events,
+                    replay_lowering_events=replay_lowering_events,
+                    governance=governance,
+                )
             return self._run_journal_backed_replay(
                 allowed=allowed,
                 diag_accumulator=diag_accumulator,
@@ -798,6 +812,483 @@ class ReplayOrchestrator:
             ),
             # Provider chain remains the ORIGINAL events: nothing was
             # invoked during journal-backed replay.
+            governance_chain=_governance_chain_from_diagnostics(
+                diagnostics=diag_accumulator,
+                permission_drift_detected=self.context.scena_snapshot.permission_drift_detected,
+                lowered=self.context.scena_snapshot.lowered,
+            ),
+            final_outcome=_derive_outcome(
+                allowed=True,
+                context=self.context,
+                diagnostics=diag_accumulator,
+                terminal_failure=False,
+            ),
+        )
+
+        audit_record = governance.engine.last_audit_record
+        if audit_record is None:
+            raise RuntimeError("Replay governance evaluation produced no audit record")
+
+        replay_result = ReplayResult(
+            governance_decisions=replay_provenance.governance_chain,
+            diagnostics=diag_accumulator,
+            audit_record=audit_record,
+            trace_overlay=ExecutionTraceOverlay(
+                admissibility_decision=True,
+                diagnostics=diag_accumulator,
+            ),
+            final_outcome=replay_provenance.final_outcome,
+            schema_version=self.context.schema_version,
+        )
+
+        report = compare_provenance_bundles(self.original_provenance, replay_provenance)
+        report, replay_provenance = attach_canon_confidence(
+            replay_result=replay_result,
+            provenance=replay_provenance,
+            equivalence=report,
+        )
+        return replay_result, replay_provenance, report
+
+    def _run_collective_outcome_replay(
+        self,
+        *,
+        allowed: bool,
+        diag_accumulator: list[GovernanceDiagnostic],
+        identity_state: IdentityState,
+        replay_restart_events: list[RestartEvent],
+        replay_lowering_events: list[LoweringEvent],
+        governance: GovernanceInvoker,
+    ) -> tuple[ReplayResult, ProvenanceBundle, ReplayEquivalenceReport]:
+        """Consume a journalled WS6-D collective outcome from the carried
+        journal (WS6-D D6, D6-09 — the mandatory replay-harness integration).
+
+        Mirrors ``_run_journal_backed_replay``'s consumption order and
+        fail-explicit posture; NO provider or Registry rediscovery call is
+        ever made (D6-10/D6-11) and the result/bundle shapes are unchanged.
+
+        1. Refusal: current governance did not allow the replay — the
+           recorded outcome is NOT consumed and NOT published (C-4).
+        2. Selection: ``(stage_id, decision_mode)`` lookup in the journal's
+           execution scope; absence is classified explicitly (mode
+           mismatch, stage mismatch, missing record) — never substituted.
+        3. Execution-isolation, record integrity (outcome + provenance
+           digests), provenance-chain validation and outcome-schema checks.
+        4. Optional round-count assertion when the selection carries
+           ``expected_round_count``.
+        5. Reuse: the typed recorded outcome is reconstructed by the
+           CALLING surface from the returned record boundary evidence — the
+           harness itself evidences reuse with structural tokens only
+           (decision STATUS tokens, digests, counts) and never leaks raw
+           decision values into governance diagnostics.
+        """
+        carriage = self.accepted_output_carriage
+        assert carriage is not None
+        selection = carriage.collective_outcome_selection
+        assert selection is not None
+
+        if not allowed:
+            refusal = _provider_diagnostic(
+                code="replay.journal.governance_refused",
+                message=(
+                    "Journal-backed replay refused by current governance; "
+                    "collective outcome not published"
+                ),
+                details="collective_outcome_reuse=false;governance_revalidated=true",
+            )
+            return self._journal_failure_exit(
+                diag_accumulator=diag_accumulator,
+                identity_state=identity_state,
+                replay_restart_events=replay_restart_events,
+                replay_lowering_events=replay_lowering_events,
+                governance=governance,
+                diagnostic=refusal,
+                admissibility_allowed=False,
+                mismatch_description=(
+                    "Journal-backed replay refused by current governance; "
+                    "collective outcome not published"
+                ),
+                mismatch_original={"admissibility_decision": True},
+                mismatch_replay={
+                    "admissibility_decision": False,
+                    "failure_type": ReplayFailureType.JOURNAL_REUSE_FAILURE.value,
+                },
+            )
+
+        record = carriage.journal.lookup_collective_outcome(
+            selection.stage_id, selection.decision_mode
+        )
+        if record is None:
+            outcomes = carriage.journal.collective_outcomes()
+            if any(
+                existing.stage_id == selection.stage_id
+                and existing.decision_mode != selection.decision_mode
+                for existing in outcomes
+            ):
+                code = "replay.journal.collective_mode_mismatch"
+                reason = (
+                    "recorded collective outcomes for stage "
+                    f"{selection.stage_id!r} use different decision modes"
+                )
+            elif any(
+                existing.decision_mode == selection.decision_mode
+                and existing.stage_id != selection.stage_id
+                for existing in outcomes
+            ):
+                code = "replay.journal.collective_stage_mismatch"
+                reason = (
+                    "recorded collective outcomes for decision mode "
+                    f"{selection.decision_mode!r} belong to different stages"
+                )
+            else:
+                code = "replay.journal.collective_missing_record"
+                reason = "no collective-outcome record matches the selection identity"
+            expected_selection: dict[str, object] = {
+                "stage_id": selection.stage_id,
+                "decision_mode": selection.decision_mode,
+            }
+            if selection.expected_round_count is not None:
+                expected_selection["expected_round_count"] = (
+                    selection.expected_round_count
+                )
+            return self._journal_failure_exit(
+                diag_accumulator=diag_accumulator,
+                identity_state=identity_state,
+                replay_restart_events=replay_restart_events,
+                replay_lowering_events=replay_lowering_events,
+                governance=governance,
+                diagnostic=_provider_diagnostic(
+                    code=code,
+                    message=(
+                        "Journal-backed replay could not reuse a collective "
+                        "outcome: no record matches the selection identity"
+                    ),
+                    details=reason,
+                ),
+                admissibility_allowed=True,
+                mismatch_description=(
+                    "Journal-backed replay failed to reuse the collective "
+                    f"outcome ({code})"
+                ),
+                mismatch_original={"expected_selection": expected_selection},
+                mismatch_replay={
+                    "failure_type": ReplayFailureType.JOURNAL_REUSE_FAILURE.value,
+                    "code": code,
+                },
+            )
+
+        # Defence in depth (EMJ-S01): the journal scope guard already pins
+        # records to the journal's execution identity; a mismatch here means
+        # the storage contract was violated upstream and must fail loudly.
+        if record.execution_id != carriage.journal.execution_id:
+            return self._journal_failure_exit(
+                diag_accumulator=diag_accumulator,
+                identity_state=identity_state,
+                replay_restart_events=replay_restart_events,
+                replay_lowering_events=replay_lowering_events,
+                governance=governance,
+                diagnostic=_provider_diagnostic(
+                    code="replay.journal.execution_isolation_mismatch",
+                    message=(
+                        "Journal-backed replay found a collective-outcome "
+                        "record belonging to another execution"
+                    ),
+                    details=(
+                        f"record_execution_id={record.execution_id};"
+                        f"journal_execution_id={carriage.journal.execution_id}"
+                    ),
+                ),
+                admissibility_allowed=True,
+                mismatch_description=(
+                    "Journal-backed replay failed execution isolation "
+                    "verification for the collective outcome"
+                ),
+                mismatch_original={
+                    "expected_execution_id": carriage.journal.execution_id
+                },
+                mismatch_replay={
+                    "failure_type": ReplayFailureType.JOURNAL_REUSE_FAILURE.value,
+                    "code": "replay.journal.execution_isolation_mismatch",
+                },
+            )
+
+        if not carriage.journal.verify_collective_outcome_integrity(record):
+            return self._journal_failure_exit(
+                diag_accumulator=diag_accumulator,
+                identity_state=identity_state,
+                replay_restart_events=replay_restart_events,
+                replay_lowering_events=replay_lowering_events,
+                governance=governance,
+                diagnostic=_provider_diagnostic(
+                    code="replay.journal.collective_integrity_mismatch",
+                    message=(
+                        "Journal-backed replay found a corrupted "
+                        "collective-outcome record"
+                    ),
+                    details=(
+                        f"record_outcome_digest={record.outcome_digest};"
+                        "integrity=failed"
+                    ),
+                ),
+                admissibility_allowed=True,
+                mismatch_description=(
+                    "Journal-backed replay failed integrity verification "
+                    "for the collective outcome"
+                ),
+                mismatch_original={
+                    "expected_outcome_digest": record.outcome_digest
+                },
+                mismatch_replay={
+                    "failure_type": ReplayFailureType.JOURNAL_REUSE_FAILURE.value,
+                    "code": "replay.journal.collective_integrity_mismatch",
+                },
+            )
+
+        provenance = record.provenance
+        if provenance is not None:
+            # Lazy local import: the provenance module is a runtime-local
+            # evidence helper, not a replay-surface dependency (same
+            # discipline as the stage executor's EMJ-W12 boundary).
+            from chorais.runtime.institutional_provenance import (
+                validate_chain,
+                verify_chain_digest,
+            )
+
+            violations = validate_chain(provenance)
+            if violations:
+                return self._journal_failure_exit(
+                    diag_accumulator=diag_accumulator,
+                    identity_state=identity_state,
+                    replay_restart_events=replay_restart_events,
+                    replay_lowering_events=replay_lowering_events,
+                    governance=governance,
+                    diagnostic=_provider_diagnostic(
+                        code="replay.journal.collective_provenance_invalid",
+                        message=(
+                            "Journal-backed replay found an invalid "
+                            "institutional provenance chain"
+                        ),
+                        details="violations=" + ",".join(sorted(violations)),
+                    ),
+                    admissibility_allowed=True,
+                    mismatch_description=(
+                        "Journal-backed replay failed provenance-chain "
+                        "validation for the collective outcome"
+                    ),
+                    mismatch_original={"expected_chain_valid": True},
+                    mismatch_replay={
+                        "failure_type": ReplayFailureType.JOURNAL_REUSE_FAILURE.value,
+                        "code": "replay.journal.collective_provenance_invalid",
+                        "violations": sorted(violations),
+                    },
+                )
+            if not verify_chain_digest(provenance, record.provenance_digest or ""):
+                return self._journal_failure_exit(
+                    diag_accumulator=diag_accumulator,
+                    identity_state=identity_state,
+                    replay_restart_events=replay_restart_events,
+                    replay_lowering_events=replay_lowering_events,
+                    governance=governance,
+                    diagnostic=_provider_diagnostic(
+                        code="replay.journal.collective_provenance_invalid",
+                        message=(
+                            "Journal-backed replay found a collective-outcome "
+                            "record whose provenance chain digest does not "
+                            "recompute"
+                        ),
+                        details="chain_digest=failed",
+                    ),
+                    admissibility_allowed=True,
+                    mismatch_description=(
+                        "Journal-backed replay failed provenance-chain digest "
+                        "verification for the collective outcome"
+                    ),
+                    mismatch_original={
+                        "expected_provenance_digest": record.provenance_digest
+                    },
+                    mismatch_replay={
+                        "failure_type": ReplayFailureType.JOURNAL_REUSE_FAILURE.value,
+                        "code": "replay.journal.collective_provenance_invalid",
+                    },
+                )
+
+        outcome_payload = record.outcome
+        recorded_schema = outcome_payload.get("schema_version")
+        if recorded_schema != "ws6d-collective-outcome:1.0":
+            return self._journal_failure_exit(
+                diag_accumulator=diag_accumulator,
+                identity_state=identity_state,
+                replay_restart_events=replay_restart_events,
+                replay_lowering_events=replay_lowering_events,
+                governance=governance,
+                diagnostic=_provider_diagnostic(
+                    code="replay.journal.collective_schema_mismatch",
+                    message=(
+                        "Journal-backed replay found a collective-outcome "
+                        "record with an unknown outcome schema"
+                    ),
+                    details=f"recorded_schema={recorded_schema!r}",
+                ),
+                admissibility_allowed=True,
+                mismatch_description=(
+                    "Journal-backed replay failed schema verification for "
+                    "the collective outcome"
+                ),
+                mismatch_original={
+                    "expected_schema": "ws6d-collective-outcome:1.0"
+                },
+                mismatch_replay={
+                    "failure_type": ReplayFailureType.JOURNAL_REUSE_FAILURE.value,
+                    "code": "replay.journal.collective_schema_mismatch",
+                },
+            )
+
+        deliberation_entry = record.round_provenance.get("deliberation")
+        recorded_round_count: int | None = None
+        if isinstance(deliberation_entry, Mapping):
+            rounds_executed = deliberation_entry.get("rounds_executed")
+            if isinstance(rounds_executed, int) and not isinstance(
+                rounds_executed, bool
+            ):
+                recorded_round_count = rounds_executed
+        if (
+            selection.expected_round_count is not None
+            and recorded_round_count != selection.expected_round_count
+        ):
+            return self._journal_failure_exit(
+                diag_accumulator=diag_accumulator,
+                identity_state=identity_state,
+                replay_restart_events=replay_restart_events,
+                replay_lowering_events=replay_lowering_events,
+                governance=governance,
+                diagnostic=_provider_diagnostic(
+                    code="replay.journal.collective_round_mismatch",
+                    message=(
+                        "Journal-backed replay found a collective-outcome "
+                        "record whose deliberation round count does not "
+                        "match the selection"
+                    ),
+                    details=(
+                        f"recorded_round_count={recorded_round_count!r};"
+                        f"expected_round_count={selection.expected_round_count!r}"
+                    ),
+                ),
+                admissibility_allowed=True,
+                mismatch_description=(
+                    "Journal-backed replay failed the round-count assertion "
+                    "for the collective outcome"
+                ),
+                mismatch_original={
+                    "expected_round_count": selection.expected_round_count
+                },
+                mismatch_replay={
+                    "failure_type": ReplayFailureType.JOURNAL_REUSE_FAILURE.value,
+                    "code": "replay.journal.collective_round_mismatch",
+                    "recorded_round_count": recorded_round_count,
+                },
+            )
+
+        # Reuse path: distinct, attributable reuse evidence (D6-09/D6-14).
+        # Structural tokens only — decision STATUS tokens, digests and
+        # counts; raw decision values NEVER enter governance diagnostics.
+        evaluations = record.round_provenance.get("evaluations")
+        evaluated_flags: dict[str, bool] = {}
+        if isinstance(evaluations, Mapping):
+            for evaluation_name in sorted(evaluations):
+                entry = evaluations.get(evaluation_name)
+                if isinstance(entry, Mapping):
+                    evaluated_flags[str(evaluation_name)] = bool(
+                        entry.get("evaluated", False)
+                    )
+        evidence_payload: dict[str, object] = {
+            "round_count": recorded_round_count,
+            "evaluated": evaluated_flags,
+        }
+        provenance_payload: dict[str, object] = {}
+        if provenance is not None:
+            integrity_block = provenance.get("integrity")
+            chain_digest_value = (
+                integrity_block.get("digest")
+                if isinstance(integrity_block, Mapping)
+                else None
+            )
+            provenance_payload = {
+                **(
+                    {"chain_digest": chain_digest_value}
+                    if chain_digest_value is not None
+                    else {}
+                ),
+                **(
+                    {"node_count": len(provenance.get("nodes", []))}
+                    if isinstance(provenance.get("nodes"), list)
+                    else {}
+                ),
+                **(
+                    {"edge_count": len(provenance.get("edges", []))}
+                    if isinstance(provenance.get("edges"), list)
+                    else {}
+                ),
+            }
+        payload = {
+            "identity": {
+                "execution_id": record.execution_id,
+                "stage_id": record.stage_id,
+                "decision_mode": record.decision_mode,
+                "record_version": record.record_version,
+            },
+            "integrity": {
+                "outcome_digest": record.outcome_digest,
+                **(
+                    {"provenance_digest": record.provenance_digest}
+                    if record.provenance_digest is not None
+                    else {}
+                ),
+                "decision_status": outcome_payload.get("decision_status"),
+            },
+            "evidence": evidence_payload,
+            **(
+                {"provenance": provenance_payload}
+                if provenance_payload
+                else {}
+            ),
+            "flags": {
+                "reuse": True,
+                "governance_revalidated": True,
+                "admissibility_allowed": True,
+                "provider_reinvocation": False,
+                "registry_rediscovery": False,
+            },
+        }
+        payload_json = canonical_json(payload)
+        diag_accumulator.append(
+            _provider_diagnostic(
+                code="replay.journal.collective_outcome_reuse",
+                message=(
+                    "Collective outcome reused from the execution journal; "
+                    "provider and Registry rediscovery not invoked"
+                ),
+                details=payload_json,
+            )
+        )
+        reuse_event = OperationalEvent(
+            at=_ts_with_offset(_base_ts(), 50),
+            kind="collective_outcome_reuse",
+            details=payload_json,
+        )
+
+        replay_provenance = replace(
+            self.original_provenance,
+            identity_chain=identity_state.replay_identity_chain,
+            restart_chain=RestartEventChain(events=replay_restart_events),
+            lowering_chain=LoweringEventChain(events=replay_lowering_events),
+            operational_chain=replace(
+                self.original_provenance.operational_chain,
+                events=[
+                    *self.original_provenance.operational_chain.events,
+                    reuse_event,
+                ],
+            ),
+            # Provider chain remains the ORIGINAL events: nothing was
+            # invoked during collective-outcome replay.
             governance_chain=_governance_chain_from_diagnostics(
                 diagnostics=diag_accumulator,
                 permission_drift_detected=self.context.scena_snapshot.permission_drift_detected,

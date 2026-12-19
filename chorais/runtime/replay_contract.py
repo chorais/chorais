@@ -234,6 +234,27 @@ class AcceptedOutputSelection:
 
 
 @dataclass(frozen=True, slots=True)
+class CollectiveOutcomeSelection:
+    """Replay-selection identity for one journalled collective outcome
+    (WS6-D D6, D6-09).
+
+    Mirrors the collective-outcome record identity tuple MINUS
+    ``execution_id``: the journal's execution scope is fixed by the carriage
+    handle, not by the selection (same convention as
+    ``AcceptedOutputSelection``).
+
+    ``expected_round_count`` is an optional replay assertion over the
+    recorded deliberation round count. ``None`` (the default) disables the
+    assertion — no historical reinterpretation of records without
+    deliberation provenance.
+    """
+
+    stage_id: str
+    decision_mode: str
+    expected_round_count: int | None = None
+
+
+@dataclass(frozen=True, slots=True)
 class AcceptedOutputCarriage:
     """Explicit journal carriage for journal-backed replay (EMR-II-A).
 
@@ -243,10 +264,26 @@ class AcceptedOutputCarriage:
     and would break ``hash_replay_context`` determinism) and NOT a field on
     ``ReplayResult`` (replay goldens serialise results; an additive None field
     would change every golden payload).
+
+    WS6-D D6 additive: ``collective_outcome_selection`` selects a journalled
+    WS6-D collective-outcome record (including valid non-convergence and its
+    institutional provenance chain) for replay-harness consumption (D6-09).
+    ``selection`` becomes OPTIONAL so existing accepted-output constructions
+    remain valid; a carriage must carry AT LEAST ONE of the two selections —
+    construction fails explicitly otherwise (fail-explicit, no silent
+    reinterpretation).
     """
 
     journal: AcceptedOutputJournal
-    selection: AcceptedOutputSelection
+    selection: AcceptedOutputSelection | None = None
+    collective_outcome_selection: CollectiveOutcomeSelection | None = None
+
+    def __post_init__(self) -> None:
+        if self.selection is None and self.collective_outcome_selection is None:
+            raise ValueError(
+                "AcceptedOutputCarriage requires at least one selection: "
+                "an accepted-output selection or a collective-outcome selection"
+            )
 
 
 class ScenaOutcome(str, Enum):
