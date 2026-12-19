@@ -288,3 +288,34 @@ No new XM8 membership is actioned by D4b. The D7 candidate list grows to five:
 `chorais/runtime/expression_evaluator.py`, `chorais/runtime/uses_resolution.py`,
 `chorais/runtime/candidate_selection.py`, `chorais/runtime/cce_adapter.py`,
 `chorais/runtime/accepted_output_journal.py`.
+
+## D5 ADDENDUM — WS6-D D5 MULTI-ROUND DELIBERATION, CHAIRMAN PROCEDURE AND APPOINTED ARBITER (2026-12-19)
+
+**One superseded-digest entry (the same XM8 member carried since D4A-1); no new
+implementation surfaces; no membership change.** D5 executed under the adopted plan
+AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D5-MULTIROUND-DELIBERATION-IMPLEMENTATION-PLAN-AND-ACCEPTANCE-01
+(recorded verbatim at
+`tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D5-MULTIROUND-DELIBERATION-IMPLEMENTATION-PLAN-AND-ACCEPTANCE-01.md`).
+
+| Entry | Member | Prior recorded digest | Working-tree digest at D5 close | Attribution |
+| --- | --- | --- | --- | --- |
+| D5-1 | `chorais/runtime/stage_executor.py` (XM8 member, PINNED-AND-DRIFTED) | `c8885e13832a18597dfe09e9251f59779475b58b15414ff33352a024b1b187cd` (D4B-1 value, superseded) | `bb13090fc6ca38c4b7bbc1e240a56ef211243361ef495ff4e91a004bf89309b9` | Plan §§3–9 (D5-I1..I4): additive bounded multi-round deliberation over the accepted D4b three-mode foundation. Closed institutional permission vocabularies `WS6D_CHAIRMAN_PERMISSIONS = {"manage_rounds"}` (~L238) and `WS6D_ARBITER_PERMISSIONS` (~L239) with the conflict-class → permission map `WS6D_DELIBERATION_ARBITER_PERMISSION_BY_CLASS` (~L251) and appointment-key guard `WS6D_INSTITUTIONAL_APPOINTMENT_KEYS` (~L242); pre-dispatch institutional validation inside `_ws6d_validate_collective_decision` (~L4148 — dual-form Chairman/Arbiter appointments, closed permission vocabulary, duplicate/unknown/missing-permission and unresolvable-alias failure BEFORE any dispatch) plus `_ws6d_validate_authority_permissions` (~L4685); deliberation contract/evidence/round-provenance helpers `_ws6d_deliberation_contract`/`_ws6d_deliberation_evidence`/`_ws6d_deliberation_round_provenance` (~L1641–1714); round-steppable executor `_ws6d_deliberation_step` (~L1773) wrapping the accepted single-evaluation pathway — the wrap is re-indentation only (zero removed `def`/contract lines in the diff) and preserves round-0 byte-identity (`__tool_call_count__` seed `index + 1` and journal invocation seed `index + 1 + round*len(persona_rows)` degenerating to the accepted D4b value at round 0); appointed-Arbiter adjudication with governance admission, closed-class authorisation, typed adjudicated value and recorded rationale (`_ws6d_arbiter_adjudicated_value` ~L1715); terminal classifications CEILING_EXCEEDED (authored round ceiling, zero-based round indices), AUTHORITY_UNAVAILABLE (missing/refused Arbiter, no implicit substitute) and ESCALATED (`escalation` strategy) as valid completed collective outcomes; per-round EMR provenance and journal carriage. Existing D4b three-mode dispatch, D4a weighted agreement/governed veto and legacy mode-absent clusters unchanged (DS-16 byte-compatible). Digest-inversion proof via `git diff b189cc1f -- chorais/runtime/stage_executor.py` (changes confined to additive deliberation code and the re-indented single-evaluation wrap). |
+
+Non-member surfaces touched at D5 (no ledger entry required): the D5 acceptance suite
+`tests/unit/test_ws6d_d5_multiround_deliberation.py` (NEW, 35 tests) and the additive
+governance records (this addendum, the D5 report, session log, Working State).
+`chorais/runtime/cce_adapter.py` re-verified at its D4B-2 value `17bb0f12…` and
+`chorais/runtime/accepted_output_journal.py` at its D4B-3 value `f20b64a2…` — both
+UNCHANGED at D5.
+
+Verification performed at D5 close:
+
+- XM8 manifest recomputed: SHA-256 `88747390c108686517767b9acb4dd7ebb275208d5199b2fd05ed7e522e83d922` (exact), membership 399, status locked, file untouched (verified at D5 open RISK03/RISK06 and at close DS-18).
+- Targeted regression (plan §16 population): D5 suite 35 passed; thirteen-suite WS6-B/C/D/WS5A batch 399 passed + 8 subtests (incl. the D5 suite); D2 L1–L5 + D3 CSP batch 277 passed + 10 subtests; WS-3 binding/replay batch 249 passed + 46 subtests; EMR replay-reuse 17 passed; XM8 lockdown 13 failed / 3 passed / 392 subtests — the 13 re-verified 1:1 against the ledger-attributed members (with `stage_executor.py` now held at the D5-1 superseded digest `bb13090f…`). The single M7-exempt stale-digest failure (`test_ws6c_m7_fix_native_format_correction.py::TestFixC08NoTransportOrGovernanceModification::test_exempt_surfaces_byte_identical_to_post_m7_baseline`) carries forward attributed to the same member's supersession chain (D4B-1 → D5-1), not a product regression. **Zero new non-lockdown failures; zero unexplained drift.**
+- Protected-surface digest verification: `cognition/consensus/engine.py` `e0ce4ec9…` BYTE-IDENTICAL (D5-17 executable pin); grammar and generated parser, Registry, WS-4 coordinator and `parallel_coordinator.py` unmodified. No stop-condition surface modified; rollback anchor `5fd43c4d` verified intact at open (RISK14).
+- The 13 attributed lockdown subfailures remain recorded FAILURES pending the Authority-reserved (D7) re-freeze disposition; no failure relabelled PASS; no manifest modification performed.
+
+No new XM8 membership is actioned by D5. The D7 candidate list is unchanged at five:
+`chorais/runtime/expression_evaluator.py`, `chorais/runtime/uses_resolution.py`,
+`chorais/runtime/candidate_selection.py`, `chorais/runtime/cce_adapter.py`,
+`chorais/runtime/accepted_output_journal.py`.

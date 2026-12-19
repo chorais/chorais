@@ -227,6 +227,32 @@ WS6D_VETO_POLICIES: frozenset[str] = frozenset({"member_dissent_threshold"})
 WS6D_CCE_RANKING_POLICIES: frozenset[str] = frozenset(
     {"highest_rank_to_typed_decision"}
 )
+# WS6-D D5 (commission AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D5-MULTIROUND-
+# DELIBERATION-IMPLEMENTATION-PLAN-AND-ACCEPTANCE-01 §3/§6/§7): closed
+# institutional permission vocabularies and appointment keys. Chairman
+# authority is procedural only (``manage_rounds``); Arbiter authority is
+# bounded to the explicitly authorised conflict classes. No privilege is
+# ever inferred from a persona name, an unknown permission fails validation
+# BEFORE any member dispatch, and a duplicate permission entry fails rather
+# than silently collapsing (R-D5-04; Q-D4A-1 lesson applied to authority).
+WS6D_CHAIRMAN_PERMISSIONS: frozenset[str] = frozenset({"manage_rounds"})
+WS6D_ARBITER_PERMISSIONS: frozenset[str] = frozenset(
+    {"resolve_model_conflict", "resolve_deadlock", "resolve_no_agreement"}
+)
+WS6D_INSTITUTIONAL_APPOINTMENT_KEYS: frozenset[str] = frozenset(
+    {"member_alias", "authority"}
+)
+# D5 round-identity convention (plan §5): zero-based round indices; the
+# initial evaluation is round 0, so a three-round ceiling permits rounds
+# 0, 1 and 2 — never four evaluations.
+WS6D_DELIBERATION_CONFLICT_CLASSES: frozenset[str] = frozenset(
+    {"NO_AGREEMENT", "DEADLOCK", "MODEL_CONFLICT"}
+)
+WS6D_DELIBERATION_ARBITER_PERMISSION_BY_CLASS: dict[str, str] = {
+    "MODEL_CONFLICT": "resolve_model_conflict",
+    "DEADLOCK": "resolve_deadlock",
+    "NO_AGREEMENT": "resolve_no_agreement",
+}
 # D0 decision-outcome vocabulary (D0 design package; Addendum §3): the closed
 # eight-status decision vocabulary. D4a exercises the equal_voice subset
 # (DECIDED/NO_AGREEMENT/DEADLOCK/VETOED); the remaining statuses are
@@ -1611,6 +1637,423 @@ class DefaultStageExecutor:
                 "equal_voice": {"evaluated": mode == "both"},
             },
         }
+
+    def _ws6d_deliberation_contract(
+        self,
+        contract: Mapping[str, Any] | None,
+    ) -> dict[str, Any] | None:
+        """WS6-D D5 (plan §4): resolve the deliberation contract for a
+        validated collective decision.
+
+        ``fail_explicit`` — and every non-WS6-D pathway — deliberates NOT:
+        the accepted single-evaluation behaviour is preserved byte-identically
+        (the returned ``None`` routes those stages through exactly one loop
+        pass). ``bounded_deliberation`` carries its authored TOTAL round
+        ceiling (ceiling 3 → rounds 0, 1 and 2; zero-based, plan §5).
+        ``appointed_arbiter`` and ``escalation`` are single-evaluation
+        strategies: exactly one evaluation, then the institutional act; an
+        authored ``max_rounds`` is inert under them (recorded in the D5
+        report as a reconciliation qualification).
+        """
+        if contract is None:
+            return None
+        resolution = contract.get("conflict_resolution") or {}
+        strategy = str(resolution.get("strategy") or "fail_explicit")
+        if strategy == "fail_explicit":
+            return None
+        round_ceiling = resolution.get("max_rounds")
+        if strategy != "bounded_deliberation" or round_ceiling is None:
+            round_ceiling = None
+        return {
+            "strategy": strategy,
+            "round_ceiling": round_ceiling,
+            "rounds": [],
+        }
+
+    def _ws6d_deliberation_evidence(
+        self,
+        deliberation: Mapping[str, Any],
+    ) -> dict[str, Any]:
+        """WS6-D D5: snapshot the deliberation evidence for outcome,
+        provenance and journal carriage (immutable copies — R-D5-09 no
+        shared mutable state across rounds or publication boundaries)."""
+        evidence: dict[str, Any] = {
+            "strategy": deliberation["strategy"],
+            "rounds_executed": int(deliberation["rounds_executed"]),
+            "final_round_index": int(deliberation["final_round_index"]),
+            "termination": str(deliberation["termination"]),
+            "rounds": [dict(round) for round in deliberation["rounds"]],
+        }
+        if deliberation.get("round_ceiling") is not None:
+            evidence["round_ceiling"] = int(deliberation["round_ceiling"])
+        return evidence
+
+    def _ws6d_deliberation_round_provenance(
+        self,
+        base: Mapping[str, Any],
+        deliberation: Mapping[str, Any] | None,
+    ) -> dict[str, Any]:
+        """WS6-D D5: journal round provenance for a collective-outcome
+        record. Byte-identical to the accepted provenance when no
+        deliberation is configured; the ``deliberation`` entry (strategy,
+        ceiling, rounds executed, final round index) is additive only on
+        the deliberating paths, keeping round attribution distinct inside
+        one journal identity (R-D5-10: no silent record collision)."""
+        provenance = dict(base)
+        if deliberation is None:
+            return provenance
+        entry: dict[str, Any] = {
+            "strategy": deliberation["strategy"],
+            "rounds_executed": int(deliberation["rounds_executed"]),
+            "final_round_index": int(deliberation["final_round_index"]),
+        }
+        if deliberation.get("round_ceiling") is not None:
+            entry["round_ceiling"] = int(deliberation["round_ceiling"])
+        provenance["deliberation"] = entry
+        return provenance
+
+    def _ws6d_arbiter_adjudicated_value(
+        self,
+        payload: Mapping[str, Any],
+        decision_field: str,
+    ) -> tuple[Any, str, int | None, str | None, str | None]:
+        """WS6-D D5 (plan §7): extract the appointed arbiter's single typed
+        adjudication value.
+
+        The arbiter MUST produce a structured document carrying the authored
+        decision field. Multiple arbiter output documents must reconcile to
+        exactly ONE distinct typed value (the INV-M3 reconciliation applied
+        at the institutional boundary — a member with conflicting outputs
+        cannot adjudicate); zero values or conflicting values return the
+        ``arbiter_adjudication_invalid`` error reason. Typed equality is the
+        accepted deterministic ``typed_compare`` — no coercion, no
+        natural-language similarity.
+
+        Returns ``(value, value_type, document_index, rationale, error)``;
+        ``error`` is ``None`` on success.
+        """
+        structured = payload.get("structured")
+        if not isinstance(structured, Mapping) or "content" not in structured:
+            return None, "null", None, None, "arbiter_adjudication_invalid"
+        content = structured.get("content")
+        if isinstance(content, Mapping):
+            documents: list[Any] = [content]
+        elif isinstance(content, list):
+            documents = list(content)
+        else:
+            return None, "null", None, None, "arbiter_adjudication_invalid"
+        found: list[tuple[Any, int]] = []
+        rationale: str | None = None
+        for document_index, document in enumerate(documents):
+            if not isinstance(document, Mapping) or decision_field not in document:
+                continue
+            found.append((document[decision_field], document_index))
+            if rationale is None:
+                raw_rationale = document.get("rationale")
+                if isinstance(raw_rationale, str) and raw_rationale:
+                    rationale = raw_rationale
+        if not found:
+            return None, "null", None, None, "arbiter_adjudication_invalid"
+        distinct: list[tuple[str, Any, int]] = []
+        for value, document_index in found:
+            label = self._ws6d_typed_value_label(value)
+            duplicate = False
+            for seen_label, seen_value, _seen_index in distinct:
+                compare_status, _left, _right = typed_compare(value, seen_value)
+                if compare_status == "equal" and label == seen_label:
+                    duplicate = True
+                    break
+            if not duplicate:
+                distinct.append((label, value, document_index))
+        if len(distinct) != 1:
+            return None, "null", None, None, "arbiter_adjudication_invalid"
+        label, value, document_index = distinct[0]
+        return value, label, document_index, rationale, None
+
+    def _ws6d_deliberation_step(
+        self,
+        *,
+        contract: Mapping[str, Any] | None,
+        deliberation: dict[str, Any] | None,
+        round_index: int,
+        decision_mode: str,
+        decision_status: str,
+        reason_code: str | None,
+        member_statuses: Mapping[str, str],
+        succeeded: list[tuple[str, str, Mapping[str, Any]]],
+        alias_info: Mapping[str, Mapping[str, Any]],
+        member_id_by_output_key: Mapping[str, str],
+    ) -> dict[str, Any]:
+        """WS6-D D5 (plan §4/§8): evaluate the deliberation step for a
+        non-DECIDED collective outcome and decide continuation, terminal
+        publication or arbiter adjudication.
+
+        Strategy semantics (reconciled with the accepted D1 strategy
+        vocabulary — the authored key ``escalation`` realises the plan's
+        conceptual ``escalate``):
+
+        * ``fail_explicit`` (deliberation contract ``None``): the legacy
+          unresolved publication, byte-identical.
+        * ``bounded_deliberation``: continue while the outcome is a
+          continuable conflict class (NO_AGREEMENT / DEADLOCK /
+          MODEL_CONFLICT) and rounds remain under the authored TOTAL
+          ceiling; ceiling exhaustion reclassifies the terminal outcome as
+          ``CEILING_EXCEEDED`` / ``deliberation_ceiling_exhausted``.
+        * ``appointed_arbiter``: exactly ONE evaluation, then the appointed
+          arbiter resolves the authorised conflict class; an unavailable /
+          refused / invalid arbiter produces ``AUTHORITY_UNAVAILABLE``; a
+          class outside the declared authority keeps the unresolved outcome
+          with explicit not-authorised evidence (never
+          ``authority_unavailable`` — the authority exists, it is bounded).
+        * ``escalation``: a continuable unresolved conflict produces the
+          attributable ``ESCALATED`` outcome.
+
+        ``VETOED`` is terminal under every strategy (plan §8 precedence:
+        governance refusal and binding veto outrank continuation,
+        adjudication and escalation). A DECIDED outcome never reaches this
+        helper. Every invocation appends the round's attributable record to
+        the round trace (plan §5 round identity) — no risk in the register
+        may be silently omitted.
+        """
+        if deliberation is None:
+            return {
+                "action": "publish",
+                "status": decision_status,
+                "reason": reason_code,
+                "deliberation": None,
+                "arbiter_adjudication": None,
+            }
+        strategy = str(deliberation["strategy"])
+        continuable = decision_status in WS6D_DELIBERATION_CONFLICT_CLASSES
+        contract = contract or {}
+        chairman_alias = contract.get("chairman")
+        chairman_authority = set(contract.get("chairman_authority") or ())
+        # Procedural convening evidence only (plan §6): the chairman with an
+        # explicitly declared ``manage_rounds`` authority is recorded as the
+        # convener of every round after the initial one. A chairman without
+        # that permission — including the legacy alias-only form — convenes
+        # nothing, casts nothing and vetoes nothing.
+        convened_by = (
+            chairman_alias
+            if round_index > 0
+            and isinstance(chairman_alias, str)
+            and chairman_alias
+            and "manage_rounds" in chairman_authority
+            else None
+        )
+
+        def _round_record(termination: str) -> dict[str, Any]:
+            return {
+                "round_index": round_index,
+                "decision_mode": decision_mode,
+                "decision_status": decision_status,
+                "reason_code": reason_code,
+                "member_statuses": dict(member_statuses),
+                "eligible_member_count": len(
+                    {str(item[0]) for item in succeeded}
+                ),
+                "convened_by": convened_by,
+                "termination": termination,
+            }
+
+        def _finish(termination: str) -> None:
+            deliberation["rounds"].append(_round_record(termination))
+            deliberation["rounds_executed"] = round_index + 1
+            deliberation["final_round_index"] = round_index
+            deliberation["termination"] = termination
+
+        def _publish(
+            status: str,
+            reason: str | None,
+            termination: str,
+            arbiter_adjudication: dict[str, Any] | None = None,
+        ) -> dict[str, Any]:
+            _finish(termination)
+            return {
+                "action": "publish",
+                "status": status,
+                "reason": reason,
+                "deliberation": self._ws6d_deliberation_evidence(deliberation),
+                "arbiter_adjudication": arbiter_adjudication,
+            }
+
+        if decision_status == "VETOED":
+            return _publish(decision_status, reason_code, "vetoed")
+        if not continuable:
+            # Defensive: the step helper is invoked only on non-DECIDED
+            # outcomes; any other non-continuable classification publishes
+            # verbatim rather than being silently reclassified.
+            return _publish(decision_status, reason_code, "unresolved")
+        if strategy == "bounded_deliberation":
+            round_ceiling = int(deliberation.get("round_ceiling") or 0)
+            if round_index + 1 < round_ceiling:
+                deliberation["rounds"].append(_round_record("continued"))
+                return {
+                    "action": "continue",
+                    "status": decision_status,
+                    "reason": reason_code,
+                    "deliberation": None,
+                    "arbiter_adjudication": None,
+                }
+            return _publish(
+                "CEILING_EXCEEDED",
+                "deliberation_ceiling_exhausted",
+                "ceiling_exhausted",
+            )
+        if strategy == "appointed_arbiter":
+            arbiter_alias = str(
+                (contract.get("conflict_resolution") or {}).get("arbiter") or ""
+            )
+            arbiter_authority = set(contract.get("arbiter_authority") or ())
+            permission = WS6D_DELIBERATION_ARBITER_PERMISSION_BY_CLASS[
+                decision_status
+            ]
+            if (
+                not arbiter_alias
+                or not arbiter_authority
+                or permission not in arbiter_authority
+            ):
+                # The appointment exists (validation guarantees a non-null
+                # arbiter alias under appointed_arbiter) but its declared
+                # authority does not extend to this conflict class: the
+                # unresolved outcome stands with explicit not-authorised
+                # evidence. This is NOT ``authority_unavailable`` — the
+                # authority exists; it is bounded (D5-08).
+                return _publish(
+                    decision_status,
+                    reason_code,
+                    "unresolved",
+                    {
+                        "attempted": True,
+                        "authorised": False,
+                        "arbiter_alias": arbiter_alias or None,
+                        "conflict_class": decision_status,
+                        "permission_required": permission,
+                        "authority": sorted(arbiter_authority),
+                        "reason_code": "arbiter_class_not_authorised",
+                    },
+                )
+            # Arbiter resolution through the authored alias carriage: the
+            # appointed alias must resolve to exactly one succeeded member
+            # row. A refused, failed or absent arbiter member never reaches
+            # the succeeded population — no substitute is appointed, no
+            # implicit fallback runs (plan §7; DS-09).
+            arbiter_hits = [
+                (participant_key, output_key, payload)
+                for participant_key, output_key, payload in succeeded
+                if str(
+                    (alias_info.get(str(output_key)) or {}).get(
+                        "authored_alias"
+                    )
+                    or ""
+                )
+                == arbiter_alias
+            ]
+            if not arbiter_hits:
+                return _publish(
+                    "AUTHORITY_UNAVAILABLE",
+                    "arbiter_unavailable",
+                    "authority_unavailable",
+                    {
+                        "attempted": True,
+                        "authorised": True,
+                        "arbiter_alias": arbiter_alias,
+                        "conflict_class": decision_status,
+                        "permission": permission,
+                        "authority": sorted(arbiter_authority),
+                        "reason_code": "arbiter_unavailable",
+                    },
+                )
+            arbiter_participant, arbiter_output_key, arbiter_payload = (
+                arbiter_hits[0]
+            )
+            arbiter_field = (
+                str((contract.get("decision_projection") or {}).get("field") or "")
+                if contract.get("decision_projection") is not None
+                else str(
+                    (contract.get("equal_voice") or {}).get("decision_field")
+                    or ""
+                )
+            )
+            (
+                adjudicated_value,
+                adjudicated_type,
+                document_index,
+                adjudication_rationale,
+                adjudication_error,
+            ) = self._ws6d_arbiter_adjudicated_value(
+                arbiter_payload, arbiter_field
+            )
+            arbiter_member_id = (
+                (alias_info.get(str(arbiter_output_key)) or {}).get("member_id")
+                or member_id_by_output_key.get(str(arbiter_output_key))
+            )
+            if adjudication_error is not None:
+                return _publish(
+                    "AUTHORITY_UNAVAILABLE",
+                    adjudication_error,
+                    "authority_unavailable",
+                    {
+                        "attempted": True,
+                        "authorised": True,
+                        "arbiter_alias": arbiter_alias,
+                        "member_id": arbiter_member_id,
+                        "participant_key": str(arbiter_participant),
+                        "output_key": str(arbiter_output_key),
+                        "conflict_class": decision_status,
+                        "permission": permission,
+                        "authority": sorted(arbiter_authority),
+                        "reason_code": adjudication_error,
+                    },
+                )
+            adjudication_evidence: dict[str, Any] = {
+                "attempted": True,
+                "authorised": True,
+                "arbiter_alias": arbiter_alias,
+                "member_id": arbiter_member_id,
+                "participant_key": str(arbiter_participant),
+                "output_key": str(arbiter_output_key),
+                "conflict_class": decision_status,
+                "permission": permission,
+                "authority": sorted(arbiter_authority),
+                "adjudicated_value": adjudicated_value,
+                "value_type": adjudicated_type,
+                "governance_admitted": True,
+            }
+            if adjudication_rationale is not None:
+                adjudication_evidence["rationale"] = adjudication_rationale
+            _finish("arbiter_adjudication")
+            return {
+                "action": "decided",
+                "status": "DECIDED",
+                "reason": None,
+                "deliberation": self._ws6d_deliberation_evidence(deliberation),
+                "arbiter_adjudication": adjudication_evidence,
+                "selected": (
+                    arbiter_participant,
+                    arbiter_output_key,
+                    arbiter_payload,
+                ),
+                "selected_value": adjudicated_value,
+                "selected_value_type": adjudicated_type,
+                "selected_output_index": (
+                    document_index if document_index is not None else 0
+                ),
+                "selected_member_id": arbiter_member_id,
+            }
+        if strategy == "escalation":
+            # Authorised escalation (plan §8): the continuable unresolved
+            # conflict produces the attributable ESCALATED outcome — a valid
+            # non-convergence, never a runtime failure and never an implicit
+            # adjudication.
+            return _publish(
+                "ESCALATED",
+                "unresolved_conflict_escalated",
+                "escalated",
+            )
+        # Unreachable behind the closed strategy vocabulary; fail-safe
+        # publication rather than a silent reclassification.
+        return _publish(decision_status, reason_code, "unresolved")
 
     def _emr_journal_collective_outcome(
         self,
@@ -3780,18 +4223,69 @@ class DefaultStageExecutor:
                 accepted_modes=sorted(WS6D_DECISION_MODES),
             )
 
-        # Chairman: optional procedural role identified by an authored
-        # member alias (D-7: no privilege from persona name). An explicit
-        # null records no appointment.
+        # Chairman: optional procedural role. Accepted forms (WS6-D D5):
+        # an explicit null records no appointment; a legacy non-empty string
+        # alias names the appointment with NO declared authority (procedural
+        # evidence only — no convening authority; recorded qualification);
+        # the D5 mapping form {member_alias, authority} declares a
+        # closed-vocabulary permission set (plan §3 mandatory validation:
+        # authority explicitly declared, unknown permissions fail, duplicate
+        # entries fail). Authority is never inferred from a persona name
+        # (D-7). The contract carries the resolved alias string uniformly;
+        # the declared permission set travels additively as
+        # ``chairman_authority`` (the frozen D1 conflict_resolution/chairman
+        # shapes are never extended).
         chairman = authored.get("chairman")
-        if chairman is not None and (not isinstance(chairman, str) or not chairman):
-            return self._ws6d_collective_decision_error(
-                stage_id,
-                "runtime.stage.collective_decision_invalid",
-                "chairman must be a non-empty member alias when present "
-                "(an explicit null records no appointment)",
-                chairman_type=type(chairman).__name__,
-            )
+        chairman_authority: tuple[str, ...] = ()
+        if chairman is not None:
+            if isinstance(chairman, Mapping):
+                chairman_unknown = sorted(
+                    str(key)
+                    for key in chairman
+                    if key not in WS6D_INSTITUTIONAL_APPOINTMENT_KEYS
+                )
+                if chairman_unknown:
+                    return self._ws6d_collective_decision_error(
+                        stage_id,
+                        "runtime.stage.collective_decision_invalid",
+                        "unknown chairman appointment keys",
+                        unknown_keys=chairman_unknown,
+                        accepted_keys=sorted(WS6D_INSTITUTIONAL_APPOINTMENT_KEYS),
+                    )
+                chairman_alias = chairman.get("member_alias")
+                if not isinstance(chairman_alias, str) or not chairman_alias:
+                    return self._ws6d_collective_decision_error(
+                        stage_id,
+                        "runtime.stage.collective_decision_invalid",
+                        "chairman.member_alias must be a non-empty member "
+                        "alias when the mapping appointment form is authored",
+                        member_alias_type=type(chairman_alias).__name__,
+                    )
+                validated_chairman_authority = (
+                    self._ws6d_validate_authority_permissions(
+                        chairman.get("authority"),
+                        WS6D_CHAIRMAN_PERMISSIONS,
+                        "chairman",
+                        stage_id,
+                    )
+                )
+                if isinstance(validated_chairman_authority, StageResult):
+                    return validated_chairman_authority
+                chairman_authority = validated_chairman_authority
+                chairman = chairman_alias
+            elif isinstance(chairman, str) and chairman:
+                # Legacy D1 string form: an appointment without declared
+                # authority (procedural evidence only).
+                pass
+            else:
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_invalid",
+                    "chairman must be a non-empty member alias or an "
+                    "appointment mapping when present (an explicit null "
+                    "records no appointment)",
+                    chairman_type=type(chairman).__name__,
+                )
 
         equal_voice: dict[str, Any] | None = None
         cce: dict[str, Any] | None = None
@@ -3986,6 +4480,7 @@ class DefaultStageExecutor:
         # recommended default; no implicit Arbiter is ever introduced).
         strategy = "fail_explicit"
         arbiter: str | None = None
+        arbiter_authority: tuple[str, ...] = ()
         max_rounds: int | None = None
         resolution_source = authored.get("conflict_resolution")
         if resolution_source is None:
@@ -4024,19 +4519,68 @@ class DefaultStageExecutor:
                         ),
                         accepted_strategies=sorted(WS6D_CONFLICT_STRATEGIES),
                     )
+                # Arbiter: dual accepted form (WS6-D D5). A legacy non-empty
+                # string alias names the appointment with NO declared
+                # authority — the arbiter exercises NO adjudication (recorded
+                # qualification); the D5 mapping form
+                # {member_alias, authority} declares the bounded conflict
+                # classes the arbiter may resolve. Unknown permissions and
+                # duplicate entries fail before dispatch. The contract
+                # carries the resolved alias uniformly under the frozen
+                # ``conflict_resolution`` shape; the permission set travels
+                # additively as ``arbiter_authority``.
                 raw_arbiter = resolution_source.get("arbiter")
-                if raw_arbiter is not None and (
-                    not isinstance(raw_arbiter, str) or not raw_arbiter
-                ):
-                    return self._ws6d_collective_decision_error(
-                        stage_id,
-                        "runtime.stage.collective_decision_invalid",
-                        "conflict_resolution.arbiter must be a non-empty "
-                        "member alias when present (an explicit null "
-                        "records no appointment)",
-                        arbiter_type=type(raw_arbiter).__name__,
-                    )
-                arbiter = raw_arbiter
+                if raw_arbiter is not None:
+                    if isinstance(raw_arbiter, Mapping):
+                        arbiter_unknown = sorted(
+                            str(key)
+                            for key in raw_arbiter
+                            if key not in WS6D_INSTITUTIONAL_APPOINTMENT_KEYS
+                        )
+                        if arbiter_unknown:
+                            return self._ws6d_collective_decision_error(
+                                stage_id,
+                                "runtime.stage.collective_decision_invalid",
+                                "unknown arbiter appointment keys",
+                                unknown_keys=arbiter_unknown,
+                                accepted_keys=sorted(
+                                    WS6D_INSTITUTIONAL_APPOINTMENT_KEYS
+                                ),
+                            )
+                        arbiter_alias = raw_arbiter.get("member_alias")
+                        if not isinstance(arbiter_alias, str) or not arbiter_alias:
+                            return self._ws6d_collective_decision_error(
+                                stage_id,
+                                "runtime.stage.collective_decision_invalid",
+                                "arbiter.member_alias must be a non-empty "
+                                "member alias when the mapping appointment "
+                                "form is authored",
+                                member_alias_type=type(arbiter_alias).__name__,
+                            )
+                        validated_arbiter_authority = (
+                            self._ws6d_validate_authority_permissions(
+                                raw_arbiter.get("authority"),
+                                WS6D_ARBITER_PERMISSIONS,
+                                "arbiter",
+                                stage_id,
+                            )
+                        )
+                        if isinstance(validated_arbiter_authority, StageResult):
+                            return validated_arbiter_authority
+                        arbiter_authority = validated_arbiter_authority
+                        arbiter = arbiter_alias
+                    elif isinstance(raw_arbiter, str) and raw_arbiter:
+                        arbiter = raw_arbiter
+                    else:
+                        return self._ws6d_collective_decision_error(
+                            stage_id,
+                            "runtime.stage.collective_decision_invalid",
+                            "conflict_resolution.arbiter must be a non-empty "
+                            "member alias or an appointment mapping when "
+                            "present (an explicit null records no "
+                            "appointment)",
+                            arbiter_type=type(raw_arbiter).__name__,
+                        )
                 raw_max_rounds = resolution_source.get("max_rounds")
                 if raw_max_rounds is not None:
                     if (
@@ -4126,6 +4670,7 @@ class DefaultStageExecutor:
         return {
             "mode": mode,
             "chairman": chairman,
+            "chairman_authority": chairman_authority,
             "equal_voice": equal_voice,
             "cce": cce,
             "decision_projection": decision_projection,
@@ -4134,7 +4679,89 @@ class DefaultStageExecutor:
                 "arbiter": arbiter,
                 "max_rounds": max_rounds,
             },
+            "arbiter_authority": arbiter_authority,
         }
+
+    def _ws6d_validate_authority_permissions(
+        self,
+        raw: Any,
+        vocabulary: frozenset[str],
+        role: str,
+        stage_id: str,
+    ) -> StageResult | tuple[str, ...]:
+        """WS6-D D5 (plan §3 mandatory validation): validate an authored
+        institutional authority declaration against its closed permission
+        vocabulary.
+
+        Accepted forms: a single string naming one permission (the authored
+        Chord mapValue carriage — the grammar carries no list literals, so
+        the authored form is one permission per appointment), or a list/
+        tuple of permissions (the programmatic route). Authority must be
+        explicitly declared (never inferred, never defaulted); unknown
+        permissions, duplicates and empty declarations fail closed BEFORE
+        any member dispatch (zero provider calls on invalid configuration).
+        """
+        if raw is None:
+            return self._ws6d_collective_decision_error(
+                stage_id,
+                "runtime.stage.collective_decision_invalid",
+                f"{role}.authority must be explicitly declared; authority is "
+                "never inferred and never defaulted",
+                role=role,
+            )
+        if isinstance(raw, str):
+            if not raw or raw not in vocabulary:
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_invalid",
+                    f"{role}.authority names an unknown permission; the "
+                    f"{role} permission vocabulary is closed",
+                    role=role,
+                    authority=raw,
+                    accepted_permissions=sorted(vocabulary),
+                )
+            return (raw,)
+        if isinstance(raw, (list, tuple)):
+            if not raw:
+                return self._ws6d_collective_decision_error(
+                    stage_id,
+                    "runtime.stage.collective_decision_invalid",
+                    f"{role}.authority must declare at least one permission",
+                    role=role,
+                )
+            seen: set[str] = set()
+            for entry in raw:
+                if not isinstance(entry, str) or entry not in vocabulary:
+                    return self._ws6d_collective_decision_error(
+                        stage_id,
+                        "runtime.stage.collective_decision_invalid",
+                        f"{role}.authority names an unknown permission; the "
+                        f"{role} permission vocabulary is closed",
+                        role=role,
+                        authority=(
+                            entry if isinstance(entry, str) else type(entry).__name__
+                        ),
+                        accepted_permissions=sorted(vocabulary),
+                    )
+                if entry in seen:
+                    return self._ws6d_collective_decision_error(
+                        stage_id,
+                        "runtime.stage.collective_decision_invalid",
+                        f"{role}.authority declares a duplicate permission; "
+                        "duplicate authority entries are never collapsed",
+                        role=role,
+                        authority=entry,
+                    )
+                seen.add(entry)
+            return tuple(raw)
+        return self._ws6d_collective_decision_error(
+            stage_id,
+            "runtime.stage.collective_decision_invalid",
+            f"{role}.authority must be a permission string or a list of "
+            "permission strings",
+            role=role,
+            authority_type=type(raw).__name__,
+        )
 
     def _ws6d_validate_weighted_agreement(
         self,
@@ -5192,6 +5819,8 @@ class DefaultStageExecutor:
         selected_output_key: str | None,
         selected_payload: Mapping[str, Any] | None,
         member_id_by_output_key: Mapping[str, str],
+        deliberation: Mapping[str, Any] | None = None,
+        arbiter_adjudication: Mapping[str, Any] | None = None,
     ) -> dict[str, Any]:
         """WS6-D D0: build the collective-outcome stage output.
 
@@ -5201,6 +5830,11 @@ class DefaultStageExecutor:
         ``binding.reference.unresolved_path``, so absent facts are absent
         keys. NO_AGREEMENT, DEADLOCK and VETOED are valid unresolved
         outcomes — never runtime failures and never fabricated decisions.
+        WS6-D D5 extends the valid vocabulary with CEILING_EXCEEDED,
+        ESCALATED and AUTHORITY_UNAVAILABLE (plan §9); their additive
+        resolution classifications never alter the accepted D0/D4a
+        outcomes (byte-identical compatibility when the kwargs are
+        omitted).
         """
         decided = decision_status == "DECIDED"
         outcome: dict[str, Any] = {
@@ -5216,6 +5850,12 @@ class DefaultStageExecutor:
                     if decided
                     else "vetoed"
                     if decision_status == "VETOED"
+                    else "ceiling_exceeded"
+                    if decision_status == "CEILING_EXCEEDED"
+                    else "escalated"
+                    if decision_status == "ESCALATED"
+                    else "authority_unavailable"
+                    if decision_status == "AUTHORITY_UNAVAILABLE"
                     else "unresolved"
                 ),
             },
@@ -5271,6 +5911,13 @@ class DefaultStageExecutor:
         else:
             agreement_summary["veto_status"] = "no_authored_veto_policy"
         outcome["agreement"] = agreement_summary
+        # WS6-D D5: additive deliberation/adjudication carriage on the
+        # deliberating pathways only — never present on the accepted D4a
+        # outcomes (byte-identical compatibility).
+        if deliberation is not None:
+            outcome["deliberation"] = dict(deliberation)
+        if arbiter_adjudication is not None:
+            outcome["arbiter_adjudication"] = dict(arbiter_adjudication)
         return outcome
 
     @staticmethod
@@ -5770,6 +6417,8 @@ class DefaultStageExecutor:
         cce_result: Mapping[str, Any],
         trace_id: str,
         stage_id: str,
+        deliberation: Mapping[str, Any] | None = None,
+        arbiter_adjudication: Mapping[str, Any] | None = None,
     ) -> dict[str, Any]:
         """WS6-D D0/D4b: build the collective-outcome stage output for a
         CCE-integrated (``cce_only``/``both``) decision.
@@ -5800,6 +6449,12 @@ class DefaultStageExecutor:
                     if decided
                     else "vetoed"
                     if decision_status == "VETOED"
+                    else "ceiling_exceeded"
+                    if decision_status == "CEILING_EXCEEDED"
+                    else "escalated"
+                    if decision_status == "ESCALATED"
+                    else "authority_unavailable"
+                    if decision_status == "AUTHORITY_UNAVAILABLE"
                     else "unresolved"
                 ),
             },
@@ -5857,6 +6512,13 @@ class DefaultStageExecutor:
             "stage_id": stage_id,
             "decision_mode": mode,
         }
+        # WS6-D D5: additive deliberation/adjudication carriage on the
+        # deliberating pathways only — never present on the accepted D4b
+        # outcomes (byte-identical compatibility).
+        if deliberation is not None:
+            outcome["deliberation"] = dict(deliberation)
+        if arbiter_adjudication is not None:
+            outcome["arbiter_adjudication"] = dict(arbiter_adjudication)
         return outcome
 
     def _execute_cluster_stage(
@@ -6279,609 +6941,832 @@ class DefaultStageExecutor:
                 },
             }
 
-        participants: list[Participant] = []
-        pid_by_participant_key: dict[str, str] = {}
-        for index, row in enumerate(persona_rows):
-            target = str(row.get("target") or "")
-            output_key = target if target_counts[target] == 1 else f"{target}#{index}"
-            # Per-participant state isolation (D2 §6 precedent): each member
-            # works on a forked RuntimeState; counter allocation happens on
-            # the dispatching thread; pool threads mutate only their fork.
-            fork = RuntimeState(
-                current_stage_id=stage.stage_id,
-                logical_time=state.logical_time,
-                stage_counter=state.stage_counter,
-                tool_invocation_counter=base_counter + index,
-                recursion_depth=state.recursion_depth,
-                accumulated_outputs=dict(state.accumulated_outputs),
-                memory_deltas={key: list(value) for key, value in state.memory_deltas.items()},
-                stage_locals={"__tool_call_count__": index + 1},
+        # WS6-D D5 (plan §4/§5): bounded multi-round deliberation wrap.
+        # The deliberation contract is None for ``fail_explicit`` and
+        # every non-WS6-D pathway, so those stages route through exactly
+        # one loop pass and their accepted behaviour is preserved
+        # byte-identically (round 0: round_base_counter == base_counter).
+        ws6d_deliberation = self._ws6d_deliberation_contract(
+            ws6d_active_decision
+        )
+        ws6d_deliberation_evidence: dict[str, Any] | None = None
+        ws6d_arbiter_adjudication_evidence: dict[str, Any] | None = None
+        ws6d_round_decision_mode: str | None = None
+        ws6d_round_index = 0
+        while True:
+            round_base_counter = (
+                base_counter + ws6d_round_index * len(persona_rows)
             )
-            work = self._parallel_persona_work(
-                context=context,
-                plan=plan,
+            participants: list[Participant] = []
+            pid_by_participant_key: dict[str, str] = {}
+            for index, row in enumerate(persona_rows):
+                target = str(row.get("target") or "")
+                output_key = target if target_counts[target] == 1 else f"{target}#{index}"
+                # Per-participant state isolation (D2 §6 precedent): each member
+                # works on a forked RuntimeState; counter allocation happens on
+                # the dispatching thread; pool threads mutate only their fork.
+                fork = RuntimeState(
+                    current_stage_id=stage.stage_id,
+                    logical_time=state.logical_time,
+                    stage_counter=state.stage_counter,
+                    tool_invocation_counter=round_base_counter + index,
+                    recursion_depth=state.recursion_depth,
+                    accumulated_outputs=dict(state.accumulated_outputs),
+                    memory_deltas={key: list(value) for key, value in state.memory_deltas.items()},
+                    # WS6-D D5 (R-D5-10): the journal invocation seed is
+                    # round-shifted so every round's accepted-output record
+                    # carries a distinct invocation_index. Round 0 keeps the
+                    # accepted legacy seed (index + 1) byte-identically; a
+                    # round-1 re-dispatch writes a new record instead of
+                    # colliding with (or silently collapsing onto) the
+                    # round-0 identity tuple.
+                    stage_locals={
+                        "__tool_call_count__": index
+                        + 1
+                        + ws6d_round_index * len(persona_rows),
+                    },
+                )
+                work = self._parallel_persona_work(
+                    context=context,
+                    plan=plan,
+                    stage=stage,
+                    fork=fork,
+                    row=row,
+                    output_key=output_key,
+                    invocation_index=index,
+                )
+                participant_key = f"persona:{target}#{index}"
+                participants.append(
+                    Participant(
+                        key=participant_key,
+                        authored_order=index,
+                        work=work,
+                    )
+                )
+                pid_by_participant_key[participant_key] = output_key
+
+            # Members fork at the parent's logical time (block-stage precedent).
+            base_logical_time = int(state.logical_time)
+            try:
+                result = ParallelCoordinator().join(
+                    participants,
+                    strategy="all",
+                    quorum_n=None,
+                    required_set=frozenset(),
+                    timeout_mode=timeout_mode,
+                    scope_deadline_s=scope_deadline_s,
+                    participant_deadline_s=participant_deadline_s,
+                    deterministic=deterministic,
+                )
+            except StrategyError as exc:
+                return StageResult(
+                    status="error",
+                    errors=[
+                        canonical_error(
+                            code=exc.code,
+                            message=str(exc),
+                            origin="parallel_coordinator",
+                            metadata={"stage_id": stage.stage_id, **dict(exc.metadata)},
+                        )
+                    ],
+                )
+            # Counter analogue of the block stage (which adds its tool-row
+            # count): the cluster's executable population is its persona member
+            # rows, so the stage counter advances by the member count.
+            state.tool_invocation_counter = round_base_counter + len(persona_rows)
+
+            # Evidence completeness (block-stage precedent): member trace events
+            # are merged for every member that produced an outcome — including
+            # refused/failed members and post-join drained stragglers — so
+            # governance refusals remain attributable in the stage event stream.
+            evidence_keys = [record.key for record in result.records if record.outcome is not None]
+            merged_events, next_logical_time = merge_participant_events(
+                result.records,
+                base_logical_time=base_logical_time + 1,
+                aggregated_keys=evidence_keys,
+            )
+            state.logical_time = next_logical_time - 1
+
+            # WS-3-B precedent: record the member population for the ``joins.``
+            # root through the existing recording boundary, so downstream stages
+            # can consume member results through the accepted generic binding
+            # contract without a new cluster-specific namespace.
+            self._ws3b_record_join_results(
+                context,
+                state,
                 stage=stage,
-                fork=fork,
-                row=row,
-                output_key=output_key,
-                invocation_index=index,
+                result=result,
+                pid_by_participant_key=pid_by_participant_key,
             )
-            participant_key = f"persona:{target}#{index}"
-            participants.append(
-                Participant(
-                    key=participant_key,
-                    authored_order=index,
-                    work=work,
-                )
-            )
-            pid_by_participant_key[participant_key] = output_key
+            state.stage_locals[WS4_JOIN_EVIDENCE_KEY] = dict(result.join_evidence)
 
-        # Members fork at the parent's logical time (block-stage precedent).
-        base_logical_time = int(state.logical_time)
-        try:
-            result = ParallelCoordinator().join(
-                participants,
-                strategy="all",
-                quorum_n=None,
-                required_set=frozenset(),
-                timeout_mode=timeout_mode,
-                scope_deadline_s=scope_deadline_s,
-                participant_deadline_s=participant_deadline_s,
-                deterministic=deterministic,
-            )
-        except StrategyError as exc:
-            return StageResult(
-                status="error",
-                errors=[
-                    canonical_error(
-                        code=exc.code,
-                        message=str(exc),
-                        origin="parallel_coordinator",
-                        metadata={"stage_id": stage.stage_id, **dict(exc.metadata)},
+            # Member evidence: every member stays attributable (A-G10/A-G14).
+            # Succeeded members carry their canonical outputs payload; failed and
+            # refused members carry status and error evidence and can never enter
+            # the arbitration population.
+            members: dict[str, Any] = {}
+            member_statuses: dict[str, str] = {}
+            succeeded: list[tuple[str, str, Mapping[str, Any]]] = []
+            for record in result.records:
+                output_key = pid_by_participant_key.get(record.key)
+                if output_key is None:
+                    continue
+                member_statuses[output_key] = str(record.status)
+                entry: dict[str, Any] = {"participant_key": record.key, "status": str(record.status)}
+                outcome = record.outcome
+                if outcome is not None:
+                    payload = outcome.outputs.get(output_key)
+                    if isinstance(payload, Mapping):
+                        entry["outputs"] = canonical_payload(dict(payload))
+                    if outcome.errors:
+                        entry["errors"] = [dict(error) for error in outcome.errors]
+                    if record.status == "succeeded" and isinstance(payload, Mapping):
+                        succeeded.append((record.key, output_key, payload))
+                members[output_key] = entry
+
+            # WS6-C M3 alias-keyed view (D-3/D-4/D-7): aliased members publish an
+            # additive alias-keyed entry over the SAME accepted members mapping.
+            # Unaliased member keys and entry shapes stay byte-identical; no
+            # canonical-name fallback occurs; collisions fail closed (D-N-A4).
+            members_identity: list[dict[str, Any]] = []
+            if alias_info:
+                # Phase 1 — fail closed BEFORE any insertion: an alias colliding
+                # with a canonical member reference key (or another alias) would
+                # create an ambiguous WS-3 member reference.
+                claimed_aliases: set[str] = set()
+                for _output_key, _info in alias_info.items():
+                    _alias = str(_info["authored_alias"])
+                    if _alias in members or _alias in claimed_aliases:
+                        return StageResult(
+                            status="error",
+                            errors=[
+                                canonical_error(
+                                    code="runtime.stage.member_alias_key_collision",
+                                    message=(
+                                        f"Cluster stage {stage.stage_id!r} member "
+                                        f"alias {_alias!r} collides with an "
+                                        "existing member reference key; ambiguous "
+                                        "member references are never silently "
+                                        "shadowed"
+                                    ),
+                                    origin="stage_executor",
+                                    metadata={
+                                        "stage_id": stage.stage_id,
+                                        "alias": _alias,
+                                        "output_key": _output_key,
+                                    },
+                                )
+                            ],
+                            events=merged_events,
+                        )
+                    claimed_aliases.add(_alias)
+                # Phase 2 — annotate base entries and insert alias-keyed views.
+                # Alias-view docs are materialised output documents carrying
+                # ``output_identity`` (M2 disposition §2 mandatory demo:
+                # ``…members.<alias>.outputs.<index>.<field>``); failed and
+                # refused aliased members publish an empty output sequence and
+                # never fabricate documents.
+                for _output_key, _info in alias_info.items():
+                    _alias = str(_info["authored_alias"])
+                    _member_id = _info["member_id"]
+                    members_identity.append(
+                        {
+                            "output_key": _output_key,
+                            "authored_alias": _alias,
+                            "member_id": _member_id,
+                            "canonical_persona": dict(_info["canonical_persona"]),
+                        }
                     )
-                ],
-            )
-        # Counter analogue of the block stage (which adds its tool-row
-        # count): the cluster's executable population is its persona member
-        # rows, so the stage counter advances by the member count.
-        state.tool_invocation_counter = base_counter + len(persona_rows)
-
-        # Evidence completeness (block-stage precedent): member trace events
-        # are merged for every member that produced an outcome — including
-        # refused/failed members and post-join drained stragglers — so
-        # governance refusals remain attributable in the stage event stream.
-        evidence_keys = [record.key for record in result.records if record.outcome is not None]
-        merged_events, next_logical_time = merge_participant_events(
-            result.records,
-            base_logical_time=base_logical_time + 1,
-            aggregated_keys=evidence_keys,
-        )
-        state.logical_time = next_logical_time - 1
-
-        # WS-3-B precedent: record the member population for the ``joins.``
-        # root through the existing recording boundary, so downstream stages
-        # can consume member results through the accepted generic binding
-        # contract without a new cluster-specific namespace.
-        self._ws3b_record_join_results(
-            context,
-            state,
-            stage=stage,
-            result=result,
-            pid_by_participant_key=pid_by_participant_key,
-        )
-        state.stage_locals[WS4_JOIN_EVIDENCE_KEY] = dict(result.join_evidence)
-
-        # Member evidence: every member stays attributable (A-G10/A-G14).
-        # Succeeded members carry their canonical outputs payload; failed and
-        # refused members carry status and error evidence and can never enter
-        # the arbitration population.
-        members: dict[str, Any] = {}
-        member_statuses: dict[str, str] = {}
-        succeeded: list[tuple[str, str, Mapping[str, Any]]] = []
-        for record in result.records:
-            output_key = pid_by_participant_key.get(record.key)
-            if output_key is None:
-                continue
-            member_statuses[output_key] = str(record.status)
-            entry: dict[str, Any] = {"participant_key": record.key, "status": str(record.status)}
-            outcome = record.outcome
-            if outcome is not None:
-                payload = outcome.outputs.get(output_key)
-                if isinstance(payload, Mapping):
-                    entry["outputs"] = canonical_payload(dict(payload))
-                if outcome.errors:
-                    entry["errors"] = [dict(error) for error in outcome.errors]
-                if record.status == "succeeded" and isinstance(payload, Mapping):
-                    succeeded.append((record.key, output_key, payload))
-            members[output_key] = entry
-
-        # WS6-C M3 alias-keyed view (D-3/D-4/D-7): aliased members publish an
-        # additive alias-keyed entry over the SAME accepted members mapping.
-        # Unaliased member keys and entry shapes stay byte-identical; no
-        # canonical-name fallback occurs; collisions fail closed (D-N-A4).
-        members_identity: list[dict[str, Any]] = []
-        if alias_info:
-            # Phase 1 — fail closed BEFORE any insertion: an alias colliding
-            # with a canonical member reference key (or another alias) would
-            # create an ambiguous WS-3 member reference.
-            claimed_aliases: set[str] = set()
-            for _output_key, _info in alias_info.items():
-                _alias = str(_info["authored_alias"])
-                if _alias in members or _alias in claimed_aliases:
-                    return StageResult(
-                        status="error",
-                        errors=[
-                            canonical_error(
-                                code="runtime.stage.member_alias_key_collision",
-                                message=(
-                                    f"Cluster stage {stage.stage_id!r} member "
-                                    f"alias {_alias!r} collides with an "
-                                    "existing member reference key; ambiguous "
-                                    "member references are never silently "
-                                    "shadowed"
-                                ),
-                                origin="stage_executor",
-                                metadata={
-                                    "stage_id": stage.stage_id,
-                                    "alias": _alias,
-                                    "output_key": _output_key,
-                                },
-                            )
-                        ],
-                        events=merged_events,
+                    _base_entry = members.get(_output_key)
+                    _payload = (
+                        _base_entry.get("outputs")
+                        if isinstance(_base_entry, Mapping)
+                        else None
                     )
-                claimed_aliases.add(_alias)
-            # Phase 2 — annotate base entries and insert alias-keyed views.
-            # Alias-view docs are materialised output documents carrying
-            # ``output_identity`` (M2 disposition §2 mandatory demo:
-            # ``…members.<alias>.outputs.<index>.<field>``); failed and
-            # refused aliased members publish an empty output sequence and
-            # never fabricate documents.
-            for _output_key, _info in alias_info.items():
-                _alias = str(_info["authored_alias"])
-                _member_id = _info["member_id"]
-                members_identity.append(
-                    {
-                        "output_key": _output_key,
-                        "authored_alias": _alias,
-                        "member_id": _member_id,
-                        "canonical_persona": dict(_info["canonical_persona"]),
-                    }
-                )
-                _base_entry = members.get(_output_key)
-                _payload = (
-                    _base_entry.get("outputs")
-                    if isinstance(_base_entry, Mapping)
-                    else None
-                )
-                _structured = (
-                    _payload.get("structured")
-                    if isinstance(_payload, Mapping)
-                    else None
-                )
-                _structured = _structured if isinstance(_structured, Mapping) else None
-                if _structured is not None and "content" in _structured:
-                    _content = _structured.get("content")
-                else:
-                    _content = _payload.get("output") if isinstance(_payload, Mapping) else None
-                if (
-                    member_statuses.get(_output_key) == "succeeded"
-                    and isinstance(_payload, Mapping)
-                ):
-                    if isinstance(_base_entry, dict):
-                        _base_entry["authored_alias"] = _alias
-                        _base_entry["identity_origin"] = "authored_alias"
-                        if _member_id is not None:
-                            _base_entry["member_id"] = _member_id
-                            _base_entry["output_identity"] = {
-                                "member_id": _member_id,
-                                "output_index": 0,
-                            }
-                            # WS6-C M4 (R-28): multiple-output members expose
-                            # their materialised document count additively on
-                            # the base entry; the primary document remains
-                            # output index 0.
-                            if isinstance(_content, list):
-                                _base_entry["output_count"] = len(_content)
-                _docs: list[dict[str, Any]] = []
-                if (
-                    member_statuses.get(_output_key) == "succeeded"
-                    and isinstance(_payload, Mapping)
-                ):
-                    if isinstance(_content, list):
-                        # WS6-C M4 (R-28): one alias-view document per
-                        # materialised output, preserving the deterministic
-                        # zero-based document order established at
-                        # materialisation; each document carries its own
-                        # ``output_identity``.
-                        for _index, _element in enumerate(_content):
-                            if isinstance(_element, Mapping):
-                                if "output_identity" in _element:
-                                    return StageResult(
-                                        status="error",
-                                        errors=[
-                                            canonical_error(
-                                                code="runtime.stage.member_alias_output_identity_collision",
-                                                message=(
-                                                    f"Cluster stage {stage.stage_id!r} "
-                                                    f"member {_alias!r} produced a "
-                                                    "structured document whose own "
-                                                    "content declares 'output_identity'; "
-                                                    "the reserved output-identity key is "
-                                                    "never overwritten"
-                                                ),
-                                                origin="stage_executor",
-                                                metadata={
-                                                    "stage_id": stage.stage_id,
-                                                    "alias": _alias,
-                                                    "output_key": _output_key,
-                                                    "output_index": _index,
-                                                },
-                                            )
-                                        ],
-                                        events=merged_events,
-                                    )
-                                _doc: dict[str, Any] = dict(_element)
-                            else:
-                                _doc = {"output": _element}
+                    _structured = (
+                        _payload.get("structured")
+                        if isinstance(_payload, Mapping)
+                        else None
+                    )
+                    _structured = _structured if isinstance(_structured, Mapping) else None
+                    if _structured is not None and "content" in _structured:
+                        _content = _structured.get("content")
+                    else:
+                        _content = _payload.get("output") if isinstance(_payload, Mapping) else None
+                    if (
+                        member_statuses.get(_output_key) == "succeeded"
+                        and isinstance(_payload, Mapping)
+                    ):
+                        if isinstance(_base_entry, dict):
+                            _base_entry["authored_alias"] = _alias
+                            _base_entry["identity_origin"] = "authored_alias"
+                            if _member_id is not None:
+                                _base_entry["member_id"] = _member_id
+                                _base_entry["output_identity"] = {
+                                    "member_id": _member_id,
+                                    "output_index": 0,
+                                }
+                                # WS6-C M4 (R-28): multiple-output members expose
+                                # their materialised document count additively on
+                                # the base entry; the primary document remains
+                                # output index 0.
+                                if isinstance(_content, list):
+                                    _base_entry["output_count"] = len(_content)
+                    _docs: list[dict[str, Any]] = []
+                    if (
+                        member_statuses.get(_output_key) == "succeeded"
+                        and isinstance(_payload, Mapping)
+                    ):
+                        if isinstance(_content, list):
+                            # WS6-C M4 (R-28): one alias-view document per
+                            # materialised output, preserving the deterministic
+                            # zero-based document order established at
+                            # materialisation; each document carries its own
+                            # ``output_identity``.
+                            for _index, _element in enumerate(_content):
+                                if isinstance(_element, Mapping):
+                                    if "output_identity" in _element:
+                                        return StageResult(
+                                            status="error",
+                                            errors=[
+                                                canonical_error(
+                                                    code="runtime.stage.member_alias_output_identity_collision",
+                                                    message=(
+                                                        f"Cluster stage {stage.stage_id!r} "
+                                                        f"member {_alias!r} produced a "
+                                                        "structured document whose own "
+                                                        "content declares 'output_identity'; "
+                                                        "the reserved output-identity key is "
+                                                        "never overwritten"
+                                                    ),
+                                                    origin="stage_executor",
+                                                    metadata={
+                                                        "stage_id": stage.stage_id,
+                                                        "alias": _alias,
+                                                        "output_key": _output_key,
+                                                        "output_index": _index,
+                                                    },
+                                                )
+                                            ],
+                                            events=merged_events,
+                                        )
+                                    _doc: dict[str, Any] = dict(_element)
+                                else:
+                                    _doc = {"output": _element}
+                                if _member_id is not None:
+                                    _doc["output_identity"] = {
+                                        "member_id": _member_id,
+                                        "output_index": _index,
+                                    }
+                                _docs.append(_doc)
+                        elif isinstance(_content, Mapping):
+                            if "output_identity" in _content:
+                                return StageResult(
+                                    status="error",
+                                    errors=[
+                                        canonical_error(
+                                            code="runtime.stage.member_alias_output_identity_collision",
+                                            message=(
+                                                f"Cluster stage {stage.stage_id!r} "
+                                                f"member {_alias!r} produced a "
+                                                "structured document whose own "
+                                                "content declares 'output_identity'; "
+                                                "the reserved output-identity key is "
+                                                "never overwritten"
+                                            ),
+                                            origin="stage_executor",
+                                            metadata={
+                                                "stage_id": stage.stage_id,
+                                                "alias": _alias,
+                                                "output_key": _output_key,
+                                            },
+                                        )
+                                    ],
+                                    events=merged_events,
+                                )
+                            _doc: dict[str, Any] = dict(_content)
                             if _member_id is not None:
                                 _doc["output_identity"] = {
                                     "member_id": _member_id,
-                                    "output_index": _index,
+                                    "output_index": 0,
                                 }
                             _docs.append(_doc)
-                    elif isinstance(_content, Mapping):
-                        if "output_identity" in _content:
-                            return StageResult(
-                                status="error",
-                                errors=[
-                                    canonical_error(
-                                        code="runtime.stage.member_alias_output_identity_collision",
-                                        message=(
-                                            f"Cluster stage {stage.stage_id!r} "
-                                            f"member {_alias!r} produced a "
-                                            "structured document whose own "
-                                            "content declares 'output_identity'; "
-                                            "the reserved output-identity key is "
-                                            "never overwritten"
-                                        ),
-                                        origin="stage_executor",
-                                        metadata={
-                                            "stage_id": stage.stage_id,
-                                            "alias": _alias,
-                                            "output_key": _output_key,
-                                        },
-                                    )
-                                ],
-                                events=merged_events,
-                            )
-                        _doc: dict[str, Any] = dict(_content)
-                        if _member_id is not None:
-                            _doc["output_identity"] = {
-                                "member_id": _member_id,
-                                "output_index": 0,
-                            }
-                        _docs.append(_doc)
-                    else:
-                        _doc = {"output": _content}
-                        if _member_id is not None:
-                            _doc["output_identity"] = {
-                                "member_id": _member_id,
-                                "output_index": 0,
-                            }
-                        _docs.append(_doc)
-                _view_entry: dict[str, Any] = {
-                    "participant_key": _info["participant_key"],
-                    "status": str(member_statuses.get(_output_key, "")),
-                    "authored_alias": _alias,
-                    "identity_origin": "authored_alias",
-                    "canonical_persona": dict(_info["canonical_persona"]),
-                    "outputs": _docs,
-                }
-                if _member_id is not None:
-                    _view_entry["member_id"] = _member_id
-                members[_alias] = _view_entry
+                        else:
+                            _doc = {"output": _content}
+                            if _member_id is not None:
+                                _doc["output_identity"] = {
+                                    "member_id": _member_id,
+                                    "output_index": 0,
+                                }
+                            _docs.append(_doc)
+                    _view_entry: dict[str, Any] = {
+                        "participant_key": _info["participant_key"],
+                        "status": str(member_statuses.get(_output_key, "")),
+                        "authored_alias": _alias,
+                        "identity_origin": "authored_alias",
+                        "canonical_persona": dict(_info["canonical_persona"]),
+                        "outputs": _docs,
+                    }
+                    if _member_id is not None:
+                        _view_entry["member_id"] = _member_id
+                    members[_alias] = _view_entry
 
-        # Accepted deterministic minimal arbitration: first_non_empty over
-        # succeeded members in sorted participant-key order (semantic anchor
-        # cluster_executor._arbitrate). Never consensus/voting/synthesis/veto.
-        arbitration: dict[str, Any] = {
-            "strategy": "first_non_empty",
-            "classification": "deterministic_minimal_arbitration",
-            "members_considered": sorted(key for key, _, _ in succeeded),
-            "failed_members": sorted(
-                key for key, status in member_statuses.items() if status == "failed"
-            ),
-            "refused_members": sorted(
-                key for key, status in member_statuses.items() if status == "refused"
-            ),
-            "selected_participant": None,
-            "selected_output_key": None,
-        }
-        provenance: dict[str, Any] = {
-            "cluster": {"name": cluster_name, "version": cluster_version},
-            "source": "authored_chord_cluster",
-            "arbitration": dict(arbitration),
-            "member_statuses": dict(member_statuses),
-        }
-        # WS6-C M3 (D-3/D-4): ordered aliased-member identity attribution in
-        # authored member order — present on the arbitration-empty path too,
-        # so refused/failed aliased members stay attributable in provenance.
-        if members_identity:
-            provenance["members_identity"] = members_identity
-        # WS6-D D4a: institutional-identity carriage on the activated
-        # collective-decision path — additive provenance so the validated
-        # appointment metadata remains attributable on the activation path
-        # (the D1 interim-gate error metadata was the D1-era carrier). No
-        # second resolver; the legacy WS6-C pathway never gains the key.
-        if ws6d_active_decision is not None:
-            provenance["collective_decision"] = {
-                "mode": ws6d_active_decision["mode"],
-                "chairman": ws6d_active_decision["chairman"],
-                "conflict_resolution": dict(
-                    ws6d_active_decision["conflict_resolution"]
-                ),
-            }
-
-        # WS6-C M6: provenance is constructed BEFORE selection so the
-        # agreement-not-reached fail-closed path can attach the agreement
-        # evidence before its early return.
-        agreement_evidence: dict[str, Any] | None = None
-        selected: tuple[str, str, Mapping[str, Any]] | None = None
-        # WS6-D D4b: CCE-integrated decision carriage. Populated only on the
-        # cce_only/both dispatch path below; the legacy WS6-C pathway and the
-        # D4a equal_voice pathway never touch these bindings (byte-identical
-        # compatibility).
-        ws6d_cce_result: dict[str, Any] | None = None
-        ws6d_cce_binding_active: bool = False
-        ws6d_cce_selected_value: Any = None
-        ws6d_cce_selected_value_type: str = "null"
-        if (
-            ws6d_active_decision is not None
-            and str(ws6d_active_decision["mode"]) in ("cce_only", "both")
-        ):
-            # WS6-D D4b dispatch (commission §3.1/§3.3): CCE ranking is
-            # delegated to the UNCHANGED consensus engine through the bounded
-            # adapter. Ranking evidence never silently confers decision
-            # authority — the DECIDED outcome requires an authorised ranking
-            # policy, an unambiguous top group and a present typed decision
-            # projection. Both-mode evaluates Equal-Voice independently inside
-            # the evaluator and never lets one evaluation silently override
-            # the other (MODEL_CONFLICT on disagreement). A non-DECIDED
-            # outcome is a VALID non-converged result, never a stage failure.
-            cce_dispatch = self._ws6d_evaluate_cce_mode(
-                ws6d_contract=ws6d_active_decision,
-                succeeded=succeeded,
-                alias_info=alias_info,
-                member_id_by_output_key=member_id_by_output_key,
-                member_reference_by_index=ws6d_member_reference_by_index,
-                context=context,
-                stage_id=stage.stage_id,
-            )
-            if cce_dispatch.get("stage_error") is not None:
-                return StageResult(
-                    status="error",
-                    errors=[cce_dispatch["stage_error"]],
-                    events=merged_events,
-                )
-            ws6d_cce_result = cce_dispatch
-            arbitration["strategy"] = str(cce_dispatch["strategy"])
-            arbitration["classification"] = (
-                "cce_integration_ranking_to_typed_decision"
-            )
-            arbitration["cce"] = dict(cce_dispatch["cce_summary"])
-            if cce_dispatch["mode"] == "both":
-                agreement_evidence = cce_dispatch.get("equal_voice_evidence")
-                arbitration["agreement"] = agreement_evidence
-            ws6d_decision_status = str(cce_dispatch["decision_status"])
-            if ws6d_decision_status != "DECIDED":
-                # Valid non-convergence (D0; commission §9): NO_AGREEMENT,
-                # DEADLOCK, VETOED and MODEL_CONFLICT are recorded collective
-                # outcomes, not runtime failures. No selection is fabricated
-                # and no output/selected keys are published.
-                collective_outcome = self._ws6d_collective_outcome_cce(
-                    decision_status=ws6d_decision_status,
-                    reason_code=cce_dispatch["reason_code"],
-                    cce_result=cce_dispatch,
-                    trace_id=context.trace_id,
-                    stage_id=stage.stage_id,
-                )
-                dissent_evidence = self._ws6b_build_dissent_evidence(
-                    agreement_evidence, member_statuses, []
-                )
-                multiplicity_evidence = self._ws6b_multiplicity_evidence(
-                    members, alias_info
-                )
-                provenance["status"] = "collective_decision_not_converged"
-                provenance["collective_outcome"] = collective_outcome
-                if agreement_evidence is not None:
-                    provenance["agreement"] = agreement_evidence
-                provenance["arbitration"] = dict(arbitration)
-                provenance["multiplicity"] = multiplicity_evidence["classification"]
-                state.stage_locals[WS6A_CLUSTER_PROVENANCE_KEY] = provenance
-                self._emr_journal_collective_outcome(
-                    context=context,
-                    stage=stage,
-                    decision_mode=str(cce_dispatch["mode"]),
-                    outcome=collective_outcome,
-                    round_provenance=self._ws6d_collective_round_provenance(
-                        cce_dispatch
-                    ),
-                )
-                ws6d_nonconverged_outputs: dict[str, Any] = {
-                    "cluster": {
-                        "name": cluster_name,
-                        "version": cluster_version,
-                    },
-                    "members": members,
-                    "arbitration": dict(arbitration),
-                    "dissent": dissent_evidence,
-                    "multiplicity": multiplicity_evidence,
-                    "collective_outcome": collective_outcome,
-                }
-                if agreement_evidence is not None:
-                    ws6d_nonconverged_outputs["agreement"] = agreement_evidence
-                return StageResult(
-                    status="success",
-                    outputs=ws6d_nonconverged_outputs,
-                    events=merged_events,
-                )
-            selected = cce_dispatch["selected"]
-            ws6d_cce_binding_active = True
-            ws6d_cce_selected_value = cce_dispatch["selected_value"]
-            ws6d_cce_selected_value_type = str(cce_dispatch["selected_value_type"])
-        elif ws6d_active_decision is not None:
-            # WS6-D D4a dispatch (Instrument 2 §5/§7): the activated
-            # equal_voice collective decision evaluates AFTER member
-            # execution through the SAME runtime-local deterministic
-            # agreement machinery — weighted_majority through the dedicated
-            # D4a evaluator, unweighted Equal-Voice procedures through the
-            # UNCHANGED WS6-C evaluator with a D0 decision-status
-            # projection. A non-DECIDED outcome is a VALID non-converged
-            # result (success + collective_outcome), never a stage failure
-            # and never a fabricated selection.
-            ws6d_authored_decision = ws6d_active_decision["equal_voice"]
-            ws6d_procedure = str(ws6d_authored_decision["procedure"])
-            if ws6d_procedure == "weighted_majority":
-                agreement_result = self._ws6d_evaluate_weighted_agreement(
-                    ws6d_authored_decision,
-                    succeeded,
-                    ws6d_member_reference_by_index,
-                )
-            else:
-                agreement_result = self._ws6c_evaluate_agreement(
-                    ws6d_authored_decision, succeeded
-                )
-                agreement_result.update(
-                    self._ws6d_unweighted_decision_status(
-                        agreement_result["evidence"]
-                    )
-                )
-            ws6d_agreement_evidence: Mapping[str, Any] = agreement_result["evidence"]
-            agreement_evidence = agreement_result["evidence"]
-            arbitration["strategy"] = ws6d_procedure
-            arbitration["classification"] = "runtime_local_deterministic_agreement"
-            arbitration["agreement"] = agreement_evidence
-            ws6d_decision_status = str(agreement_result["decision_status"])
-            if ws6d_decision_status != "DECIDED":
-                # Valid non-convergence (Instrument 2 §7): NO_AGREEMENT,
-                # DEADLOCK and VETOED are recorded outcomes, not runtime
-                # failures. No selection is fabricated, no output/selected
-                # keys are published, the resolution stays unattempted and
-                # no collective-result journal record is written (M6
-                # precedent for non-convergence).
-                collective_outcome = self._ws6d_collective_outcome(
-                    decision_status=ws6d_decision_status,
-                    reason_code=agreement_result["reason_code"],
-                    evidence=ws6d_agreement_evidence,
-                    procedure=ws6d_procedure,
-                    trace_id=context.trace_id,
-                    stage_id=stage.stage_id,
-                    selected_output_key=None,
-                    selected_payload=None,
-                    member_id_by_output_key=member_id_by_output_key,
-                )
-                dissent_evidence = self._ws6b_build_dissent_evidence(
-                    agreement_evidence, member_statuses, []
-                )
-                multiplicity_evidence = self._ws6b_multiplicity_evidence(
-                    members, alias_info
-                )
-                provenance["status"] = "collective_decision_not_converged"
-                provenance["collective_outcome"] = collective_outcome
-                provenance["agreement"] = agreement_evidence
-                provenance["arbitration"] = dict(arbitration)
-                provenance["multiplicity"] = multiplicity_evidence["classification"]
-                state.stage_locals[WS6A_CLUSTER_PROVENANCE_KEY] = provenance
-                # WS6-D D4b: valid non-convergence is now journalled as a
-                # typed collective-outcome record (additive identity
-                # ``(execution_id, stage_id, decision_mode)``; commission §9
-                # journalled-evidence requirement supersedes the D4a
-                # no-record precedent for non-convergence).
-                self._emr_journal_collective_outcome(
-                    context=context,
-                    stage=stage,
-                    decision_mode="equal_voice",
-                    outcome=collective_outcome,
-                    round_provenance={
-                        "decision_mode": "equal_voice",
-                        "evaluations": {
-                            "cce": {"evaluated": False},
-                            "equal_voice": {"evaluated": True},
-                        },
-                    },
-                )
-                return StageResult(
-                    status="success",
-                    outputs={
-                        "cluster": {
-                            "name": cluster_name,
-                            "version": cluster_version,
-                        },
-                        "members": members,
-                        "arbitration": dict(arbitration),
-                        "dissent": dissent_evidence,
-                        "multiplicity": multiplicity_evidence,
-                        "agreement": agreement_evidence,
-                        "collective_outcome": collective_outcome,
-                    },
-                    events=merged_events,
-                )
-            selected = agreement_result["selected"]
-        elif (
-            authored_agreement is not None
-            and authored_agreement["procedure"] != "first_non_empty"
-        ):
-            # Runtime-local deterministic agreement (O-R10 activation act,
-            # commission §3.3): the authored procedure is resolved explicitly
-            # and evaluated over validated structured member contributions.
-            # The journal (called later with this arbitration dict) records
-            # the ACTUAL procedure — a reached agreement is never journalled
-            # as a first_non_empty decision (M5 disposition §6).
-            agreement_result = self._ws6c_evaluate_agreement(
-                authored_agreement, succeeded
-            )
-            agreement_evidence = agreement_result["evidence"]
-            arbitration["strategy"] = authored_agreement["procedure"]
-            arbitration["classification"] = "runtime_local_deterministic_agreement"
-            arbitration["agreement"] = agreement_evidence
-            if not agreement_result["reached"]:
-                provenance["arbitration"] = dict(arbitration)
-                provenance["status"] = "agreement_not_reached"
-                provenance["agreement"] = agreement_evidence
-                state.stage_locals[WS6A_CLUSTER_PROVENANCE_KEY] = provenance
-                error = canonical_error(
-                    code="runtime.stage.agreement_not_reached",
-                    message=(
-                        f"Cluster stage {stage.stage_id!r} did not reach "
-                        f"{authored_agreement['procedure']} agreement over "
-                        f"decision field {authored_agreement['decision_field']!r}"
-                    ),
-                    origin="stage_executor",
-                    metadata={
-                        "stage_id": stage.stage_id,
-                        "procedure": authored_agreement["procedure"],
-                        "decision_field": authored_agreement["decision_field"],
-                        "agreement": agreement_evidence,
-                        "member_statuses": dict(member_statuses),
-                    },
-                )
-                return StageResult(
-                    status="error", errors=[error], events=merged_events
-                )
-            selected = agreement_result["selected"]
-        else:
             # Accepted deterministic minimal arbitration: first_non_empty over
-            # succeeded members in sorted participant-key order (semantic
-            # anchor cluster_executor._arbitrate). Never
-            # consensus/voting/synthesis/veto.
-            for participant_key, output_key, payload in sorted(
-                succeeded, key=lambda item: item[0]
+            # succeeded members in sorted participant-key order (semantic anchor
+            # cluster_executor._arbitrate). Never consensus/voting/synthesis/veto.
+            arbitration: dict[str, Any] = {
+                "strategy": "first_non_empty",
+                "classification": "deterministic_minimal_arbitration",
+                "members_considered": sorted(key for key, _, _ in succeeded),
+                "failed_members": sorted(
+                    key for key, status in member_statuses.items() if status == "failed"
+                ),
+                "refused_members": sorted(
+                    key for key, status in member_statuses.items() if status == "refused"
+                ),
+                "selected_participant": None,
+                "selected_output_key": None,
+            }
+            provenance: dict[str, Any] = {
+                "cluster": {"name": cluster_name, "version": cluster_version},
+                "source": "authored_chord_cluster",
+                "arbitration": dict(arbitration),
+                "member_statuses": dict(member_statuses),
+            }
+            # WS6-C M3 (D-3/D-4): ordered aliased-member identity attribution in
+            # authored member order — present on the arbitration-empty path too,
+            # so refused/failed aliased members stay attributable in provenance.
+            if members_identity:
+                provenance["members_identity"] = members_identity
+            # WS6-D D4a: institutional-identity carriage on the activated
+            # collective-decision path — additive provenance so the validated
+            # appointment metadata remains attributable on the activation path
+            # (the D1 interim-gate error metadata was the D1-era carrier). No
+            # second resolver; the legacy WS6-C pathway never gains the key.
+            if ws6d_active_decision is not None:
+                provenance["collective_decision"] = {
+                    "mode": ws6d_active_decision["mode"],
+                    "chairman": ws6d_active_decision["chairman"],
+                    "conflict_resolution": dict(
+                        ws6d_active_decision["conflict_resolution"]
+                    ),
+                }
+
+            # WS6-C M6: provenance is constructed BEFORE selection so the
+            # agreement-not-reached fail-closed path can attach the agreement
+            # evidence before its early return.
+            agreement_evidence: dict[str, Any] | None = None
+            selected: tuple[str, str, Mapping[str, Any]] | None = None
+            # WS6-D D4b: CCE-integrated decision carriage. Populated only on the
+            # cce_only/both dispatch path below; the legacy WS6-C pathway and the
+            # D4a equal_voice pathway never touch these bindings (byte-identical
+            # compatibility).
+            ws6d_cce_result: dict[str, Any] | None = None
+            ws6d_cce_binding_active: bool = False
+            ws6d_cce_selected_value: Any = None
+            ws6d_cce_selected_value_type: str = "null"
+            if (
+                ws6d_active_decision is not None
+                and str(ws6d_active_decision["mode"]) in ("cce_only", "both")
             ):
-                output_value = payload.get("output")
-                if output_value:
-                    selected = (participant_key, output_key, payload)
-                    break
+                # WS6-D D4b dispatch (commission §3.1/§3.3): CCE ranking is
+                # delegated to the UNCHANGED consensus engine through the bounded
+                # adapter. Ranking evidence never silently confers decision
+                # authority — the DECIDED outcome requires an authorised ranking
+                # policy, an unambiguous top group and a present typed decision
+                # projection. Both-mode evaluates Equal-Voice independently inside
+                # the evaluator and never lets one evaluation silently override
+                # the other (MODEL_CONFLICT on disagreement). A non-DECIDED
+                # outcome is a VALID non-converged result, never a stage failure.
+                cce_dispatch = self._ws6d_evaluate_cce_mode(
+                    ws6d_contract=ws6d_active_decision,
+                    succeeded=succeeded,
+                    alias_info=alias_info,
+                    member_id_by_output_key=member_id_by_output_key,
+                    member_reference_by_index=ws6d_member_reference_by_index,
+                    context=context,
+                    stage_id=stage.stage_id,
+                )
+                if cce_dispatch.get("stage_error") is not None:
+                    return StageResult(
+                        status="error",
+                        errors=[cce_dispatch["stage_error"]],
+                        events=merged_events,
+                    )
+                ws6d_cce_result = cce_dispatch
+                arbitration["strategy"] = str(cce_dispatch["strategy"])
+                arbitration["classification"] = (
+                    "cce_integration_ranking_to_typed_decision"
+                )
+                arbitration["cce"] = dict(cce_dispatch["cce_summary"])
+                if cce_dispatch["mode"] == "both":
+                    agreement_evidence = cce_dispatch.get("equal_voice_evidence")
+                    arbitration["agreement"] = agreement_evidence
+                ws6d_round_decision_mode = str(cce_dispatch["mode"])
+                ws6d_decision_status = str(cce_dispatch["decision_status"])
+                if ws6d_decision_status != "DECIDED":
+                    # Valid non-convergence (D0; commission §9): NO_AGREEMENT,
+                    # DEADLOCK, VETOED and MODEL_CONFLICT are recorded collective
+                    # outcomes, not runtime failures. No selection is fabricated
+                    # and no output/selected keys are published. WS6-D D5 (plan
+                    # §4): the deliberation step determines continuation,
+                    # terminal publication or appointed-arbiter adjudication.
+                    ws6d_deliberation_step = self._ws6d_deliberation_step(
+                        contract=ws6d_active_decision,
+                        deliberation=ws6d_deliberation,
+                        round_index=ws6d_round_index,
+                        decision_mode=str(cce_dispatch["mode"]),
+                        decision_status=ws6d_decision_status,
+                        reason_code=cce_dispatch["reason_code"],
+                        member_statuses=member_statuses,
+                        succeeded=succeeded,
+                        alias_info=alias_info,
+                        member_id_by_output_key=member_id_by_output_key,
+                    )
+                    if ws6d_deliberation_step["action"] == "continue":
+                        ws6d_round_index += 1
+                        continue
+                    ws6d_deliberation_evidence = ws6d_deliberation_step[
+                        "deliberation"
+                    ]
+                    ws6d_arbiter_adjudication_evidence = ws6d_deliberation_step.get(
+                        "arbiter_adjudication"
+                    )
+                    if ws6d_deliberation_step["action"] == "decided":
+                        # WS6-D D5 (plan §7): the appointed arbiter resolved an
+                        # authorised conflict class into a typed decision. The
+                        # dispatch record is completed with the adjudicated
+                        # value so the accepted bottom publication path builds
+                        # the DECIDED outcome unchanged — ranking evidence never
+                        # silently conferred the decision; the recorded
+                        # adjudication did.
+                        cce_dispatch.update(
+                            {
+                                "decision_status": "DECIDED",
+                                "reason_code": None,
+                                "selected": ws6d_deliberation_step["selected"],
+                                "selected_value": ws6d_deliberation_step[
+                                    "selected_value"
+                                ],
+                                "selected_value_type": ws6d_deliberation_step[
+                                    "selected_value_type"
+                                ],
+                                "selected_output_index": ws6d_deliberation_step[
+                                    "selected_output_index"
+                                ],
+                                "selected_member_id": ws6d_deliberation_step[
+                                    "selected_member_id"
+                                ],
+                            }
+                        )
+                        ws6d_decision_status = "DECIDED"
+                    else:
+                        # Terminal publication (ceiling exhaustion, escalation,
+                        # unavailable/invalid arbiter, bounded-not-authorised
+                        # class, or the legacy fail_explicit path): the
+                        # unresolved outcome stands with its deliberation
+                        # evidence attached.
+                        ws6d_decision_status = str(ws6d_deliberation_step["status"])
+                        cce_dispatch["reason_code"] = ws6d_deliberation_step["reason"]
+                        if ws6d_arbiter_adjudication_evidence is not None:
+                            cce_dispatch["arbiter_adjudication"] = (
+                                ws6d_arbiter_adjudication_evidence
+                            )
+                    if ws6d_decision_status != "DECIDED":
+                        # Valid non-convergence publication: the recorded
+                        # outcome is a completed collective execution result,
+                        # never a runtime failure and never a fabricated
+                        # decision.
+                        collective_outcome = self._ws6d_collective_outcome_cce(
+                            decision_status=ws6d_decision_status,
+                            reason_code=cce_dispatch["reason_code"],
+                            cce_result=cce_dispatch,
+                            trace_id=context.trace_id,
+                            stage_id=stage.stage_id,
+                            deliberation=ws6d_deliberation_evidence,
+                            arbiter_adjudication=ws6d_arbiter_adjudication_evidence,
+                        )
+                        dissent_evidence = self._ws6b_build_dissent_evidence(
+                            agreement_evidence, member_statuses, []
+                        )
+                        multiplicity_evidence = self._ws6b_multiplicity_evidence(
+                            members, alias_info
+                        )
+                        provenance["status"] = "collective_decision_not_converged"
+                        provenance["collective_outcome"] = collective_outcome
+                        if agreement_evidence is not None:
+                            provenance["agreement"] = agreement_evidence
+                        provenance["arbitration"] = dict(arbitration)
+                        provenance["multiplicity"] = multiplicity_evidence[
+                            "classification"
+                        ]
+                        if ws6d_deliberation_evidence is not None:
+                            provenance["deliberation"] = ws6d_deliberation_evidence
+                        state.stage_locals[WS6A_CLUSTER_PROVENANCE_KEY] = provenance
+                        self._emr_journal_collective_outcome(
+                            context=context,
+                            stage=stage,
+                            decision_mode=str(cce_dispatch["mode"]),
+                            outcome=collective_outcome,
+                            round_provenance=self._ws6d_deliberation_round_provenance(
+                                self._ws6d_collective_round_provenance(cce_dispatch),
+                                ws6d_deliberation,
+                            ),
+                        )
+                        ws6d_nonconverged_outputs: dict[str, Any] = {
+                            "cluster": {
+                                "name": cluster_name,
+                                "version": cluster_version,
+                            },
+                            "members": members,
+                            "arbitration": dict(arbitration),
+                            "dissent": dissent_evidence,
+                            "multiplicity": multiplicity_evidence,
+                            "collective_outcome": collective_outcome,
+                        }
+                        if agreement_evidence is not None:
+                            ws6d_nonconverged_outputs["agreement"] = agreement_evidence
+                        return StageResult(
+                            status="success",
+                            outputs=ws6d_nonconverged_outputs,
+                            events=merged_events,
+                        )
+                    # Arbiter-adjudicated DECIDED falls through to the accepted
+                    # selected-binding path below.
+                selected = cce_dispatch["selected"]
+                ws6d_cce_binding_active = True
+                ws6d_cce_selected_value = cce_dispatch["selected_value"]
+                ws6d_cce_selected_value_type = str(cce_dispatch["selected_value_type"])
+            elif ws6d_active_decision is not None:
+                # WS6-D D4a dispatch (Instrument 2 §5/§7): the activated
+                # equal_voice collective decision evaluates AFTER member
+                # execution through the SAME runtime-local deterministic
+                # agreement machinery — weighted_majority through the dedicated
+                # D4a evaluator, unweighted Equal-Voice procedures through the
+                # UNCHANGED WS6-C evaluator with a D0 decision-status
+                # projection. A non-DECIDED outcome is a VALID non-converged
+                # result (success + collective_outcome), never a stage failure
+                # and never a fabricated selection.
+                ws6d_authored_decision = ws6d_active_decision["equal_voice"]
+                ws6d_round_decision_mode = "equal_voice"
+                ws6d_procedure = str(ws6d_authored_decision["procedure"])
+                if ws6d_procedure == "weighted_majority":
+                    agreement_result = self._ws6d_evaluate_weighted_agreement(
+                        ws6d_authored_decision,
+                        succeeded,
+                        ws6d_member_reference_by_index,
+                    )
+                else:
+                    agreement_result = self._ws6c_evaluate_agreement(
+                        ws6d_authored_decision, succeeded
+                    )
+                    agreement_result.update(
+                        self._ws6d_unweighted_decision_status(
+                            agreement_result["evidence"]
+                        )
+                    )
+                ws6d_agreement_evidence: Mapping[str, Any] = agreement_result["evidence"]
+                agreement_evidence = agreement_result["evidence"]
+                arbitration["strategy"] = ws6d_procedure
+                arbitration["classification"] = "runtime_local_deterministic_agreement"
+                arbitration["agreement"] = agreement_evidence
+                ws6d_decision_status = str(agreement_result["decision_status"])
+                if ws6d_decision_status != "DECIDED":
+                    # Valid non-convergence (Instrument 2 §7): NO_AGREEMENT,
+                    # DEADLOCK and VETOED are recorded outcomes, not runtime
+                    # failures. No selection is fabricated, no output/selected
+                    # keys are published, the resolution stays unattempted and
+                    # no collective-result journal record is written (M6
+                    # precedent for non-convergence). WS6-D D5 (plan §4): the
+                    # deliberation step determines continuation, terminal
+                    # publication or appointed-arbiter adjudication.
+                    ws6d_deliberation_step = self._ws6d_deliberation_step(
+                        contract=ws6d_active_decision,
+                        deliberation=ws6d_deliberation,
+                        round_index=ws6d_round_index,
+                        decision_mode="equal_voice",
+                        decision_status=ws6d_decision_status,
+                        reason_code=agreement_result["reason_code"],
+                        member_statuses=member_statuses,
+                        succeeded=succeeded,
+                        alias_info=alias_info,
+                        member_id_by_output_key=member_id_by_output_key,
+                    )
+                    if ws6d_deliberation_step["action"] == "continue":
+                        ws6d_round_index += 1
+                        continue
+                    ws6d_deliberation_evidence = ws6d_deliberation_step[
+                        "deliberation"
+                    ]
+                    ws6d_arbiter_adjudication_evidence = ws6d_deliberation_step.get(
+                        "arbiter_adjudication"
+                    )
+                    if ws6d_deliberation_step["action"] == "decided":
+                        # WS6-D D5 (plan §7): the appointed arbiter resolved an
+                        # authorised conflict class into a typed decision. The
+                        # agreement result is completed with the adjudicated
+                        # value IN PLACE — the evidence dict is mutated (never
+                        # rebound) so the accepted bottom publication path, the
+                        # WS-3 agreement carriage and the collective-outcome
+                        # builder all carry the adjudicated value.
+                        agreement_result["decision_status"] = "DECIDED"
+                        agreement_result["reason_code"] = None
+                        agreement_result["selected"] = ws6d_deliberation_step[
+                            "selected"
+                        ]
+                        ws6d_agreement_evidence["agreed_value"] = (
+                            ws6d_deliberation_step["selected_value"]
+                        )
+                        ws6d_agreement_evidence["agreed_value_type"] = (
+                            ws6d_deliberation_step["selected_value_type"]
+                        )
+                        ws6d_decision_status = "DECIDED"
+                    else:
+                        # Terminal publication (ceiling exhaustion, escalation,
+                        # unavailable/invalid arbiter, bounded-not-authorised
+                        # class, or the legacy fail_explicit path): the
+                        # unresolved outcome stands with its deliberation
+                        # evidence attached.
+                        ws6d_decision_status = str(ws6d_deliberation_step["status"])
+                        agreement_result["reason_code"] = ws6d_deliberation_step[
+                            "reason"
+                        ]
+                    if ws6d_decision_status != "DECIDED":
+                        collective_outcome = self._ws6d_collective_outcome(
+                            decision_status=ws6d_decision_status,
+                            reason_code=agreement_result["reason_code"],
+                            evidence=ws6d_agreement_evidence,
+                            procedure=ws6d_procedure,
+                            trace_id=context.trace_id,
+                            stage_id=stage.stage_id,
+                            selected_output_key=None,
+                            selected_payload=None,
+                            member_id_by_output_key=member_id_by_output_key,
+                            deliberation=ws6d_deliberation_evidence,
+                            arbiter_adjudication=ws6d_arbiter_adjudication_evidence,
+                        )
+                        dissent_evidence = self._ws6b_build_dissent_evidence(
+                            agreement_evidence, member_statuses, []
+                        )
+                        multiplicity_evidence = self._ws6b_multiplicity_evidence(
+                            members, alias_info
+                        )
+                        provenance["status"] = "collective_decision_not_converged"
+                        provenance["collective_outcome"] = collective_outcome
+                        provenance["agreement"] = agreement_evidence
+                        provenance["arbitration"] = dict(arbitration)
+                        provenance["multiplicity"] = multiplicity_evidence[
+                            "classification"
+                        ]
+                        if ws6d_deliberation_evidence is not None:
+                            provenance["deliberation"] = ws6d_deliberation_evidence
+                        state.stage_locals[WS6A_CLUSTER_PROVENANCE_KEY] = provenance
+                        # WS6-D D4b: valid non-convergence is now journalled as a
+                        # typed collective-outcome record (additive identity
+                        # ``(execution_id, stage_id, decision_mode)``; commission §9
+                        # journalled-evidence requirement supersedes the D4a
+                        # no-record precedent for non-convergence).
+                        self._emr_journal_collective_outcome(
+                            context=context,
+                            stage=stage,
+                            decision_mode="equal_voice",
+                            outcome=collective_outcome,
+                            round_provenance=self._ws6d_deliberation_round_provenance(
+                                {
+                                    "decision_mode": "equal_voice",
+                                    "evaluations": {
+                                        "cce": {"evaluated": False},
+                                        "equal_voice": {"evaluated": True},
+                                    },
+                                },
+                                ws6d_deliberation,
+                            ),
+                        )
+                        return StageResult(
+                            status="success",
+                            outputs={
+                                "cluster": {
+                                    "name": cluster_name,
+                                    "version": cluster_version,
+                                },
+                                "members": members,
+                                "arbitration": dict(arbitration),
+                                "dissent": dissent_evidence,
+                                "multiplicity": multiplicity_evidence,
+                                "agreement": agreement_evidence,
+                                "collective_outcome": collective_outcome,
+                            },
+                            events=merged_events,
+                        )
+                    # Arbiter-adjudicated DECIDED falls through to the accepted
+                    # selected-binding path below.
+                selected = agreement_result["selected"]
+            elif (
+                authored_agreement is not None
+                and authored_agreement["procedure"] != "first_non_empty"
+            ):
+                # Runtime-local deterministic agreement (O-R10 activation act,
+                # commission §3.3): the authored procedure is resolved explicitly
+                # and evaluated over validated structured member contributions.
+                # The journal (called later with this arbitration dict) records
+                # the ACTUAL procedure — a reached agreement is never journalled
+                # as a first_non_empty decision (M5 disposition §6).
+                agreement_result = self._ws6c_evaluate_agreement(
+                    authored_agreement, succeeded
+                )
+                agreement_evidence = agreement_result["evidence"]
+                arbitration["strategy"] = authored_agreement["procedure"]
+                arbitration["classification"] = "runtime_local_deterministic_agreement"
+                arbitration["agreement"] = agreement_evidence
+                if not agreement_result["reached"]:
+                    provenance["arbitration"] = dict(arbitration)
+                    provenance["status"] = "agreement_not_reached"
+                    provenance["agreement"] = agreement_evidence
+                    state.stage_locals[WS6A_CLUSTER_PROVENANCE_KEY] = provenance
+                    error = canonical_error(
+                        code="runtime.stage.agreement_not_reached",
+                        message=(
+                            f"Cluster stage {stage.stage_id!r} did not reach "
+                            f"{authored_agreement['procedure']} agreement over "
+                            f"decision field {authored_agreement['decision_field']!r}"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage.stage_id,
+                            "procedure": authored_agreement["procedure"],
+                            "decision_field": authored_agreement["decision_field"],
+                            "agreement": agreement_evidence,
+                            "member_statuses": dict(member_statuses),
+                        },
+                    )
+                    return StageResult(
+                        status="error", errors=[error], events=merged_events
+                    )
+                selected = agreement_result["selected"]
+            else:
+                # Accepted deterministic minimal arbitration: first_non_empty over
+                # succeeded members in sorted participant-key order (semantic
+                # anchor cluster_executor._arbitrate). Never
+                # consensus/voting/synthesis/veto.
+                for participant_key, output_key, payload in sorted(
+                    succeeded, key=lambda item: item[0]
+                ):
+                    output_value = payload.get("output")
+                    if output_value:
+                        selected = (participant_key, output_key, payload)
+                        break
+            if ws6d_deliberation is not None:
+                # WS6-D D5 (plan §5, DS-11/DS-15): the deciding round of a
+                # plain (non-arbiter) decision is attributable too — its
+                # round record is appended here, mirroring the step helper's
+                # record shape (chairman convening evidence included; round 0
+                # and authority-less chairmen convene nothing). The
+                # arbiter-adjudicated path already carries its own round
+                # record and evidence snapshot and is never rebuilt.
+                if (
+                    ws6d_deliberation_evidence is None
+                    and ws6d_round_decision_mode is not None
+                ):
+                    ws6d_chairman_alias = ws6d_active_decision.get("chairman")
+                    ws6d_chairman_authority = set(
+                        ws6d_active_decision.get("chairman_authority") or ()
+                    )
+                    ws6d_deliberation["rounds"].append(
+                        {
+                            "round_index": ws6d_round_index,
+                            "decision_mode": ws6d_round_decision_mode,
+                            "decision_status": "DECIDED",
+                            "reason_code": None,
+                            "member_statuses": dict(member_statuses),
+                            "eligible_member_count": len(
+                                {str(item[0]) for item in succeeded}
+                            ),
+                            "convened_by": (
+                                ws6d_chairman_alias
+                                if ws6d_round_index > 0
+                                and isinstance(ws6d_chairman_alias, str)
+                                and ws6d_chairman_alias
+                                and "manage_rounds" in ws6d_chairman_authority
+                                else None
+                            ),
+                            "termination": "decided",
+                        }
+                    )
+                ws6d_deliberation["rounds_executed"] = ws6d_round_index + 1
+                ws6d_deliberation["final_round_index"] = ws6d_round_index
+                # An arbiter-adjudicated decision keeps its recorded
+                # termination; the plain decided path finalises here.
+                if "termination" not in ws6d_deliberation:
+                    ws6d_deliberation["termination"] = "decided"
+            break
+        # WS6-D D5: the plain-decided path finalised the carrier in the
+        # loop finale; snapshot its evidence for the bottom publication.
+        # An arbiter-adjudicated decision already carries the step's
+        # evidence and is never rebuilt (immutable round records).
+        if ws6d_deliberation is not None and ws6d_deliberation_evidence is None:
+            ws6d_deliberation_evidence = self._ws6d_deliberation_evidence(
+                ws6d_deliberation
+            )
         if selected is None:
             # No succeeded member produced a non-empty output: arbitration is
             # empty and the stage fails loudly (never silently succeeds with
@@ -7003,6 +7888,11 @@ class DefaultStageExecutor:
         provenance["status"] = "executed"
         provenance["arbitration"] = dict(arbitration)
         provenance["selected_persona"] = dict(selected_persona)
+        # WS6-D D5: additive deliberation carriage on the decided path
+        # (the final round's recorded deliberation evidence). Never
+        # present on the accepted legacy pathways (byte-identical).
+        if ws6d_deliberation_evidence is not None:
+            provenance["deliberation"] = ws6d_deliberation_evidence
         provenance["multiplicity"] = multiplicity_evidence["classification"]
         state.stage_locals[WS6A_CLUSTER_PROVENANCE_KEY] = provenance
 
@@ -7080,6 +7970,8 @@ class DefaultStageExecutor:
                 selected_output_key=selected_output_key,
                 selected_payload=selected_payload,
                 member_id_by_output_key=member_id_by_output_key,
+                deliberation=ws6d_deliberation_evidence,
+                arbiter_adjudication=ws6d_arbiter_adjudication_evidence,
             )
             # WS6-D D4b: the reached equal_voice outcome is ALSO journalled as
             # a typed collective-outcome record (additive identity
@@ -7090,13 +7982,16 @@ class DefaultStageExecutor:
                 stage=stage,
                 decision_mode="equal_voice",
                 outcome=outputs["collective_outcome"],
-                round_provenance={
-                    "decision_mode": "equal_voice",
-                    "evaluations": {
-                        "cce": {"evaluated": False},
-                        "equal_voice": {"evaluated": True},
+                round_provenance=self._ws6d_deliberation_round_provenance(
+                    {
+                        "decision_mode": "equal_voice",
+                        "evaluations": {
+                            "cce": {"evaluated": False},
+                            "equal_voice": {"evaluated": True},
+                        },
                     },
-                },
+                    ws6d_deliberation,
+                ),
             )
         elif ws6d_active_decision is not None:
             # WS6-D D4b: cce_only/both DECIDED publication — the outcome is
@@ -7108,14 +8003,17 @@ class DefaultStageExecutor:
                 cce_result=ws6d_cce_result,
                 trace_id=context.trace_id,
                 stage_id=stage.stage_id,
+                deliberation=ws6d_deliberation_evidence,
+                arbiter_adjudication=ws6d_arbiter_adjudication_evidence,
             )
             self._emr_journal_collective_outcome(
                 context=context,
                 stage=stage,
                 decision_mode=str(ws6d_cce_result["mode"]),
                 outcome=outputs["collective_outcome"],
-                round_provenance=self._ws6d_collective_round_provenance(
-                    ws6d_cce_result
+                round_provenance=self._ws6d_deliberation_round_provenance(
+                    self._ws6d_collective_round_provenance(ws6d_cce_result),
+                    ws6d_deliberation,
                 ),
             )
         return StageResult(status="success", outputs=outputs, events=merged_events)
