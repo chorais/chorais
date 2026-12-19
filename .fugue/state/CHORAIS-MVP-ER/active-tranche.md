@@ -1521,3 +1521,14 @@ WS-1..WS-11 per the accepted tranche proposal (`CHORAIS-MVP-EXECUTION-REALISATIO
 - **STOPPED before WS-7 scope ratification** — awaiting separate Authority instruments.
 
 - **ADDENDUM — assessment commits**: commission `51adfbe4`; report `3440ba9e`; session-log/active-tranche appends committed additively (LOCAL ONLY, NO PUSH).
+
+## WS-7 READINESS AUTHORITY CHECKPOINT RECORDED — SCOPE REAFFIRMED, DESIGN ENTRY READY (2026-12-19)
+
+- **Checkpoint recorded verbatim** at `be7cd492` (parent `6528f147`): `WS7-READINESS-AUTHORITY-CHECKPOINT-REVIEW-01.md` — readiness assessment ACCEPTED WITH CONDITIONS (WS7-AP01..AP24 24/24, WS7-AP-D01..D17 17/17).
+- **Original WS-7 scope REAFFIRMED (AD-1)**: WS-7 = Governance, Provenance and Execution Evidence. Runtime Resilience/durable restart/checkpoint recovery/mesh and execution rebinding/general automatic retry/Registry rediscovery/new recovery scheduler EXCLUDED (AD-2/AD-3 ownership preserved — WS-7 defines contracts and interfaces, never recovery machinery). AD-4: existing automatic retries (three mechanisms, backoff computed-never-slept) require design reconciliation before ANY retry behavioural change. AD-5: revised certified-surface schedule to original scope; NO protected-surface modification authorised now. AD-6: ON_ERROR transition reconciliation IN WS-7 DESIGN SCOPE; Chord `on error` syntax remains WS-LE. AD-7: R-29 PROVISIONAL WS-7 DESIGN CANDIDATE — no concern mutated.
+- **Standing pauses**: all thirteen BINDING; pause #6/#12 exceptions explicitly NOT granted for the design phase; WS6-D pause #1/#5 exceptions remain expired.
+- **Next**: D0 design commission `AUTHORITY-CHORAIS-MVP-ER-01-WS7-D0-GOVERNANCE-PROVENANCE-AND-EXECUTION-EVIDENCE-DESIGN-COMMISSION-01` (GOV/ERR/ROUTE/PROV/REPLAY/FCQR/PAUSE/WSLE populations, evidence-only) RECOMMENDED and AWAITING FORMAL ISSUE.
+- **Posture**: WS-6 CLOSED WITH QUALIFICATIONS; **WS-7 DESIGN ENTRY READY** — behavioural implementation NOT AUTHORISED; Runtime Resilience SEPARATE SUCCESSOR; WS-LE unified, post-WS-7, UNOPENED; XM8 `43060214…`/405/LOCKED; FCQR statuses unchanged; records additive; NO remote push.
+- **STOPPED before D0 design** — awaiting the formally issued D0 design commission.
+
+- **ADDENDUM — checkpoint commit**: `be7cd492` (parent `6528f147`, 1 file +292/−0); appends committed additively (LOCAL ONLY, NO PUSH).
