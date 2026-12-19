@@ -1424,3 +1424,5 @@ WS-1..WS-11 per the accepted tranche proposal (`CHORAIS-MVP-EXECUTION-REALISATIO
 - **Qualifications recorded**: Q-D4A-1 duplicate weight keys collapse last-wins pre-validator (diagnostic); Q-D4A-2 F11/F12 component route; Q-D4A-3 dissent not inferred without authored `dissent_field`; Q-D4A-4 D1 interim gate amendment (equal_voice activated); Q-D4A-5 `terminated` boundary normalisation for non-converged outcomes; Q-D4A-6 stage_executor digest superseded pending D7.
 - **Posture**: D1 COMPLETE; D2 CLOSED WITH QUALIFICATIONS; D3 CLOSED WITH QUALIFICATIONS; D4a COMPLETE (checkpoint awaiting Authority); D4b NOT RELEASED; D5..D7 NOT STARTED; WS-7 UNOPENED; WS-LE UNOPENED; Registry/CCE untouched; NO remote push; records additive.
 - **STOPPED at the D4a/D4b boundary** — D4b (CCE-Only/Both-mode dispatch and CCE wiring) requires separate Authority release.
+
+- **ADDENDUM — D4a checkpoint commit hash**: `eb9fdd9f` (parent `5bf7a203…`, zero XM8-manifest delta, LOCAL ONLY, NO PUSH). TEN local commits on the accepted lineage; pre-D2 rollback anchor `1919440b` preserved.
