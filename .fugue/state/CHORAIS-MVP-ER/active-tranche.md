@@ -1495,3 +1495,17 @@ WS-1..WS-11 per the accepted tranche proposal (`CHORAIS-MVP-EXECUTION-REALISATIO
 - **STOPPED before WS6-D implementation acceptance, final preservation acceptance and closure** — awaiting the Authority preservation-acceptance decision and the formal implementation-acceptance instrument.
 
 - **ADDENDUM — preservation execution commit hash**: `a1c6ec86793ce714980baa9a963f6c40dba126f7` (parent `f667d322aa581926d567bac2f2d122a2f9ca10e0`, 4 files +307/−20; LOCAL ONLY, NO PUSH).
+
+## WS6-D AND WS-6 FORMAL CLOSURE EXECUTED — CLOSED WITH RECORDED QUALIFICATIONS; WS-7 AND WS-LE UNOPENED (2026-12-19)
+
+- **Instruments recorded verbatim** at `d13ec9d6cb05ae1abc0f39478030e61ebd7e7c50`: Instrument 1 (WS6-D implementation ACCEPTED WITH RECORDED QUALIFICATIONS; live conformance PASS; regression ACCEPTED WITH QUALIFICATION), Instrument 2 (XM8 final preservation ACCEPTED — anchor `43060214c39924d6334d220b506eba4db6db2ffcbcfc95a60b4f770c521daa1b`/405/LOCKED; **RQ-6 DISCHARGED**), Instrument 3 (conditional closure commission).
+- **Closure executed**: **CLOSE-C01..C16 16/16 PASS**; closure-entry validation 107 passed / 429 subtests / 0 failed (XM8 lockdown 405/405, M7 exempt, XM7 golden, chord sanity, EMR journal/replay-reuse); XM8 digest recomputed at closure entry AND after recording = `43060214…`/405/X.M.8/LOCKED, zero unexplained drift. Closure report `WS6D-AND-WS6-FINAL-CLOSURE-REPORT-01.md` — WS6-CLOSE-D01..D14 complete.
+- **FORMAL CLOSURE (Instrument 3 §7/§8)**: **WS6-D CLOSED WITH RECORDED QUALIFICATIONS; WS-6 OVERALL (WS6-A/B/C/D) FORMALLY CLOSED WITH RECORDED QUALIFICATIONS.** No further WS6-D behavioural implementation authority remains; no general cluster unfencing or institutional authority expansion follows automatically.
+- **Qualifications**: RQ-1..RQ-5 PRESERVED (retained qualifications / successor dependencies recorded in the closure report); RQ-6 DISCHARGED (Instrument 2); RQ-7 DISCHARGED (formal closure).
+- **FCQR**: R-17/R-27/R-29/R-30 verified OPEN, R-28 verified CLOSED — statuses unchanged; no concern closed, merged or reassigned; no new concern registered; ownership authoritative.
+- **Standing pauses**: all thirteen reconciled against `P-D1-STANDING-PAUSE-INVENTORY-01.md` and RETAINED — NO permanent release; the narrow WS6-D pause #1 and pause #5 exceptions EXPIRED upon closure with the underlying pauses IN FORCE; pause #2 continuing-use remains bounded; O-R10 activation act marked COMPLETED for its authorised implementation purpose only.
+- **Successors**: WS-7 NOT OPENED (handover package recorded in WS6-CLOSE-D11 — capability contracts, FCQR concerns, pause restrictions, error-code taxonomy and ON_ERROR dependencies, replay/provenance limitations RQ-1/RQ-2/RQ-5, XM8 baseline); WS-LE unified and scheduled AFTER WS-7, NOT OPENED (continuing exclusions preserved).
+- **Posture**: WS-6 CLOSED WITH QUALIFICATIONS; XM8 `43060214…`/405/LOCKED; Registry/CCE engine untouched (`e0ce4ec9…`); records additive; LOCAL commits only, NO remote push.
+- **STOPPED after closure recording** — WS-7 opening, WS-LE opening or any pause disposition requires a separate Authority instrument.
+
+- **ADDENDUM — closure commits**: instruments `d13ec9d6cb05ae1abc0f39478030e61ebd7e7c50` (3 files +876/−0); closure records committed additively (closure report + session-log/active-tranche appends; LOCAL ONLY, NO PUSH).
