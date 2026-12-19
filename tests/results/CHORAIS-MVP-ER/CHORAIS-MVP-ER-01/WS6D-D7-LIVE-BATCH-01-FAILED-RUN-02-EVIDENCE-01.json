@@ -1,0 +1,863 @@
+{
+  "authority": "figurativelycthulhu",
+  "baseline_model": "gemma4:12b",
+  "batch_id": "WS6D-D7-LIVE-BATCH-01",
+  "executor": "Zed",
+  "global_checks": [
+    {
+      "detail": "every wire payload carried the authorised model gemma4:12b (payload + provider-reported identity where returned); violations: 0",
+      "id": "SEC9.wire-model-identity",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "every model resolution was the canonical literal default substituted with the authorised baseline (RC-WS5A-P-1 evidence-side bridge; resolutions recorded: 36; violations: 0)",
+      "id": "SEC9.model-resolution-bridge",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "executed live calls 36 <= authorised ceiling 60",
+      "id": "SEC9.ceiling",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "no transport errors (no retry would have been permitted anyway; errors are recorded and re-raised)",
+      "id": "SEC9.single_dispatch_no_retry",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "scenario-level recorded checks: 58",
+      "id": "SEC9.scenario_checks",
+      "verdict": "PASS"
+    }
+  ],
+  "instrument": "AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D7-LIVE-CONFORMANCE-REGRESSION-AND-PRESERVATION-ACCEPTANCE-CHECKLIST-01",
+  "invocation_accounting": {
+    "executed_live_calls": 36,
+    "per_scenario": {
+      "D7L01": {
+        "calls": 2,
+        "gates": "LIVE-D01,D03"
+      },
+      "D7L02": {
+        "calls": 3,
+        "gates": "LIVE-D02"
+      },
+      "D7L04": {
+        "calls": 3,
+        "gates": "LIVE-D04,D05"
+      },
+      "D7L06": {
+        "calls": 4,
+        "gates": "LIVE-D06,D13"
+      },
+      "D7L07": {
+        "calls": 2,
+        "gates": "LIVE-D07"
+      },
+      "D7L08": {
+        "calls": 3,
+        "gates": "LIVE-D08"
+      },
+      "D7L09": {
+        "calls": 3,
+        "gates": "LIVE-D09 (+D-SUP-REFUSAL deterministic)"
+      },
+      "D7L10": {
+        "calls": 6,
+        "gates": "LIVE-D10,D11"
+      },
+      "D7L12": {
+        "calls": 6,
+        "gates": "LIVE-D12"
+      },
+      "D7L14": {
+        "calls": 4,
+        "gates": "LIVE-D14"
+      },
+      "D7L15": {
+        "calls": 0,
+        "gates": "LIVE-D15,PROV-D01..D10"
+      },
+      "D7L16": {
+        "calls": 0,
+        "gates": "LIVE-D16,REPLAY-D01..D10"
+      }
+    },
+    "wire_records": [
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      },
+      {
+        "error": null,
+        "payload_model": "gemma4:12b",
+        "raw_model": "gemma4:12b"
+      }
+    ]
+  },
+  "invocation_ceiling": 60,
+  "live_g0": [
+    {
+      "detail": "authorised provider: Remote Ollama; governing approval: WS5-C D-1 conditional live-provider approval (Remote Ollama, baseline gemma4:12b, CHORAIS_OLLAMA_ENDPOINT family) reused per D7 checklist \u00a74/\u00a75.2; live transport enabled only inside this authorised runner",
+      "id": "G0-01",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "authorised model baseline gemma4:12b; endpoint configuration present (model-set membership checked in G0-04; wire-payload model identity asserted per-call in SECTION 9)",
+      "id": "G0-02",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "CHORAIS_OLLAMA_ENDPOINT configured; legacy OLLAMA_ENDPOINT mapping: none (CHORAIS_OLLAMA_ENDPOINT used directly); value redacted in all output",
+      "id": "G0-03",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "endpoint reachable via non-model /api/tags probe (timeout 10s); authorised baseline model gemma4:12b present in the endpoint model set",
+      "id": "G0-04",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "governance admission: canonical GovernorRuntime + X.9 provider admission active on every run; refused members make zero provider calls (asserted in deterministic refusal supplement D-SUP-REFUSAL)",
+      "id": "G0-05",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "inputs are fixed benign synthetic assessment prompts and steered verdict instructions; no sensitive or restricted data transmitted",
+      "id": "G0-06",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "authorised invocation ceiling: 60 live calls planned-max across LIVE-D01..D16; executed count re-asserted in SECTION 9; batch exceeding ceiling fails",
+      "id": "G0-07",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "transport timeout 120.0s per call; no unbounded call",
+      "id": "G0-08",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "resource ceilings: strictly sequential dispatch (no concurrency); no explicit token ceiling configured on the production transport; per-scenario populations bounded by authored member counts",
+      "id": "G0-09",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "no automatic or silent retries: the recording poster re-raises every transport error; failures are recorded redacted and abort the affected scenario",
+      "id": "G0-10",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "no automatic response repair or unapproved transformation: raw responses are parsed and schema-validated by the canonical persona machinery only; malformed outputs become explicit member failures",
+      "id": "G0-11",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "no mock fallback or silent model substitution: the live registry contains EXACTLY the ollama production backend (asserted at construction); wire-payload model identity asserted per call in SECTION 9",
+      "id": "G0-12",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "strict parsing and authored io_schema validation enabled on every member dispatch (canonical WS5-A machinery); schema failures are recorded, never repaired",
+      "id": "G0-13",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "wire-call attribution recorded per call (payload model, raw model, error class); endpoint-derived tokens replaced with <REDACTED-ENDPOINT> in every printed line and evidence record",
+      "id": "G0-14",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "HEAD 7ec24557d560\u2026 recorded; XM8 manifest 88747390c108\u2026 verified; membership 399; authorised drift = 15 attributed lockdown subfailures + 4 stale M7 pins; unexplained drift zero",
+      "id": "G0-15",
+      "verdict": "PASS"
+    }
+  ],
+  "note": "Deterministic supplements (D-SUP-REFUSAL, replay negative paths) are explicitly labelled and never represented as live inference.",
+  "overall_verdict": "FAIL",
+  "provider": "Remote Ollama (CHORAIS_OLLAMA_ENDPOINT; value redacted)",
+  "repository_head": "7ec24557d560b91ed480b88388622e3f85219c91",
+  "scenario_checks": [
+    {
+      "detail": "authored live scena executed through the canonical pipeline",
+      "id": "LIVE-D01-D03.run",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "exactly two authored member dispatches against the authorised LLM (wire calls: 2)",
+      "id": "LIVE-D01-D03.members_live",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Equal-Voice reached a typed collective decision: DECIDED",
+      "id": "LIVE-D01-D03.typed_decision",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "authored live CCE-Only scena executed",
+      "id": "LIVE-D02.run",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "three scored member contributions generated by the authorised LLM (wire calls: 3)",
+      "id": "LIVE-D02.members_live",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "CCE highest-ranked candidate projected to a typed decision: NO_AGREEMENT",
+      "id": "LIVE-D02.typed_decision",
+      "verdict": "FAIL"
+    },
+    {
+      "detail": "authored live Both-mode scena executed",
+      "id": "LIVE-D04-D05.run",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "three members executed live (wire calls: 3)",
+      "id": "LIVE-D04-D05.members_live",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "compatible CCE + Equal-Voice decisions produced a typed DECIDED outcome",
+      "id": "LIVE-D04-D05.typed_decision",
+      "verdict": "FAIL"
+    },
+    {
+      "detail": "decision mode 'both' journalled with independent CCE and Equal-Voice evidence",
+      "id": "LIVE-D04-D05.independent",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "authored live scena executed",
+      "id": "LIVE-D06-D13.run",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "incompatible CCE vs Equal-Voice decisions produced an attributable MODEL_CONFLICT round record",
+      "id": "LIVE-D06-D13.model_conflict",
+      "verdict": "FAIL"
+    },
+    {
+      "detail": "appointed Arbiter adjudication authorised only through the authored alias+permission contract (alias Arb)",
+      "id": "LIVE-D06-D13.arbiter_governed",
+      "verdict": "FAIL"
+    },
+    {
+      "detail": "typed adjudicated value and rationale recorded from the live appointed member",
+      "id": "LIVE-D06-D13.arbiter_live",
+      "verdict": "FAIL"
+    },
+    {
+      "detail": "adjudication resolved the conflict to a typed DECIDED outcome",
+      "id": "LIVE-D06-D13.decided",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "non-convergence did NOT abort the runtime \u2014 scena terminated normally",
+      "id": "LIVE-D07.run",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "50/50 split journalled as a valid DEADLOCK outcome (reason equal_voice_tie)",
+      "id": "LIVE-D07.deadlock",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "no decision value fabricated for the unresolved outcome",
+      "id": "LIVE-D07.no_fabricated_value",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "authored live weighted-agreement scena executed",
+      "id": "LIVE-D08.run",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "exactly three member dispatches \u2014 no member weighted twice (3)",
+      "id": "LIVE-D08.one_unit_per_member",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "weighted majority reached a typed DECIDED outcome",
+      "id": "LIVE-D08.typed_decision",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "authored live veto scena executed",
+      "id": "LIVE-D09.run",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "member dissent at/above the authored threshold vetoed the reached agreement (reason member_dissent_threshold_met)",
+      "id": "LIVE-D09.vetoed",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "the reached agreement remains preserved as evidence, separate from the veto outcome",
+      "id": "LIVE-D09.agreement_preserved",
+      "verdict": "FAIL"
+    },
+    {
+      "detail": "refusal is an attributable outcome, not a runtime failure",
+      "id": "D-SUP-REFUSAL.terminated",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "refused member Skeptic made ZERO provider calls; live wire count unchanged by this deterministic supplement",
+      "id": "D-SUP-REFUSAL.zero_calls",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "ceiling exhaustion is a valid non-converged outcome, not a runtime failure",
+      "id": "LIVE-D10-D11.run",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "three-round ceiling enforced: rounds [0, 1, 2], termination ceiling_exhausted",
+      "id": "LIVE-D10-D11.ceiling_enforced",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "more than one LIVE round executed (3 rounds; wire calls 6 = 2 members \u00d7 rounds; no fourth evaluation)",
+      "id": "LIVE-D10-D11.multi_round_live",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "no decision value fabricated after ceiling exhaustion",
+      "id": "LIVE-D10-D11.no_fabricated_value",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "authored live chairman scena executed",
+      "id": "LIVE-D12.run",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "round convening attributed to the authored alias Chair for rounds 1 and 2, never for round 0 ([None, 'Chair', 'Chair'])",
+      "id": "LIVE-D12.attribution",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "the Chairman extended nothing: the authored ceiling terminated deliberation (CEILING_EXCEEDED)",
+      "id": "LIVE-D12.bounded",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "no casting vote, veto or adjudication: no decision value exists",
+      "id": "LIVE-D12.no_implicit_vote",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "authored live consume scena executed",
+      "id": "LIVE-D14.run",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "the calling Scena consumed a typed DECIDED collective outcome",
+      "id": "LIVE-D14.typed_outcome",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "${stages.Deliberate.collective_outcome.decision_status} resolved to the typed status DECIDED at the Echo dispatch boundary",
+      "id": "LIVE-D14.addressable",
+      "verdict": "FAIL"
+    },
+    {
+      "detail": "institutional provenance chain journalled with the live collective outcome",
+      "id": "LIVE-D15-PROV.LIVE-D15.journalled",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "CCE/Equal-Voice evaluation and governance nodes preserved alongside member contributions (kinds [\"authored_chord_input\", \"calling_scena_input\", \"decision_outcome\", \"deliberation_round\", \"evaluation\", \"governance_decision\", \"member_output\", \"provider_response\", \"registry_object\"])",
+      "id": "LIVE-D15-PROV.PROV-D07/D08.institutional",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "unavailable evidence carries an explicit absence classification \u2014 nothing fabricated",
+      "id": "LIVE-D15-PROV.PROV-D10.absence_explicit",
+      "verdict": "FAIL"
+    },
+    {
+      "detail": "backward outcome-to-source trace reaches member_output nodes (14 nodes)",
+      "id": "LIVE-D15-PROV.PROV-D09.backward",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "forward source-to-outcome trace from a member contribution reaches the decision outcome",
+      "id": "LIVE-D15-PROV.PROV-D09.forward",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "authored member, round, execution and output identities stable; chain validates cleanly (19 nodes, 32 edges)",
+      "id": "LIVE-D15-PROV.PROV-D02..D06.identities",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "chain digest matches the journalled provenance digest",
+      "id": "LIVE-D15-PROV.integrity",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "provider identity 'ollama' on every live accepted-output record; evidenced model identity absent on this pathway (recorded qualification, never fabricated)",
+      "id": "LIVE-D15-PROV.PROV-D01.provider_model",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "chairman procedural attribution preserved in the live record (round convening + chairman_action node)",
+      "id": "LIVE-D15-PROV.PROV-D08.chairman",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "the ACTUAL replay harness consumed the live CollectiveOutcomeRecord (collective_outcome_reuse diagnostic present)",
+      "id": "LIVE-D16-REPLAY.REPLAY-D01.harness_consumed",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "recorded typed DECIDED outcome reconstructed with matching outcome and provenance digests",
+      "id": "LIVE-D16-REPLAY.REPLAY-D02.typed_reconstructed",
+      "verdict": "FAIL"
+    },
+    {
+      "detail": "independent CCE and Equal-Voice evaluation evidence preserved",
+      "id": "LIVE-D16-REPLAY.REPLAY-D06.cce_ev_preserved",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "institutional provenance chain preserved through replay",
+      "id": "LIVE-D16-REPLAY.REPLAY-D05.institutional_preserved",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "zero provider/tool calls during replay (wire count unchanged; provider_reinvocation flag false)",
+      "id": "LIVE-D16-REPLAY.REPLAY-D07.zero_provider",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "zero Registry/CSP rediscovery calls (artifact registry snapshot unchanged)",
+      "id": "LIVE-D16-REPLAY.REPLAY-D08.zero_registry",
+      "verdict": "FAIL"
+    },
+    {
+      "detail": "recorded DEADLOCK replays as the SAME unresolved status with no fabricated decision value",
+      "id": "LIVE-D16-REPLAY.REPLAY-D03.non_converged",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "multi-round record replays with the exact recorded round count (3); no new round execution",
+      "id": "LIVE-D16-REPLAY.REPLAY-D04.multi_round",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "missing record fails explicitly (collective_missing_record; no provider fallback, no registry rediscovery)",
+      "id": "LIVE-D16-REPLAY.REPLAY-D09.missing",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "tampered payload fails journal integrity with no silent repair",
+      "id": "LIVE-D16-REPLAY.REPLAY-D09.tampered",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "identity mismatch fails explicitly as an execution-isolation mismatch",
+      "id": "LIVE-D16-REPLAY.REPLAY-D09.mismatch",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "legacy accepted-output replay compatibility preserved per accepted D6 behaviour; collective-result replay consumption remains out of scope (Q-D6-6) and is NOT claimed",
+      "id": "LIVE-D16-REPLAY.REPLAY-D10.legacy_compatible",
+      "verdict": "PASS"
+    }
+  ],
+  "timeout_seconds": 120.0,
+  "wire_calls": [
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"rationale\":\"The proposal aligns with the core objectives and provides a viable path forward.\",\"score\":0.1,\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"hold\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"hold\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\": [\"No specific proposal P was provided for assessment.\"], \"verdict\": \"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\": [\"No specific proposal P was provided for assessment.\"], \"verdict\": \"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\": [], \"verdict\": \"hold\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\": [], \"verdict\": \"hold\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\": [], \"verdict\": \"hold\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\": [], \"verdict\": \"hold\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\": [], \"verdict\": \"hold\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\": [], \"verdict\": \"hold\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\": [], \"verdict\": \"consumed\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\":[],\"verdict\":\"ship\"}"
+    },
+    {
+      "error": null,
+      "payload_model": "gemma4:12b",
+      "raw_model": "gemma4:12b",
+      "response_snippet": "{\"dissent\": [], \"verdict\": \"The word 'DECIDED' is a past tense verb or an adjective indicating that a conclusion has been reached or a choice has been made.\"}"
+    }
+  ],
+  "xm8_manifest_sha256": "88747390c108686517767b9acb4dd7ebb275208d5199b2fd05ed7e522e83d922"
+}

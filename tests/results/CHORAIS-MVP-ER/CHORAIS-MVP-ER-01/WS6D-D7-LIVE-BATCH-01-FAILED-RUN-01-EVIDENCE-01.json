@@ -1,0 +1,97 @@
+{
+  "authority": "figurativelycthulhu",
+  "baseline_model": "gemma4:12b",
+  "batch_id": "WS6D-D7-LIVE-BATCH-01",
+  "executor": "Zed",
+  "global_checks": [],
+  "instrument": "AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D7-LIVE-CONFORMANCE-REGRESSION-AND-PRESERVATION-ACCEPTANCE-CHECKLIST-01",
+  "invocation_accounting": {
+    "executed_live_calls": 2,
+    "per_scenario": {}
+  },
+  "invocation_ceiling": 60,
+  "live_g0": [
+    {
+      "detail": "authorised provider: Remote Ollama; governing approval: WS5-C D-1 conditional live-provider approval (Remote Ollama, baseline gemma4:12b, CHORAIS_OLLAMA_ENDPOINT family) reused per D7 checklist \u00a74/\u00a75.2; live transport enabled only inside this authorised runner",
+      "id": "G0-01",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "authorised model baseline gemma4:12b; endpoint configuration present (model-set membership checked in G0-04; wire-payload model identity asserted per-call in SECTION 9)",
+      "id": "G0-02",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "CHORAIS_OLLAMA_ENDPOINT configured; legacy OLLAMA_ENDPOINT mapping: none (CHORAIS_OLLAMA_ENDPOINT used directly); value redacted in all output",
+      "id": "G0-03",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "endpoint reachable via non-model /api/tags probe (timeout 10s); authorised baseline model gemma4:12b present in the endpoint model set",
+      "id": "G0-04",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "governance admission: canonical GovernorRuntime + X.9 provider admission active on every run; refused members make zero provider calls (asserted in deterministic refusal supplement D-SUP-REFUSAL)",
+      "id": "G0-05",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "inputs are fixed benign synthetic assessment prompts and steered verdict instructions; no sensitive or restricted data transmitted",
+      "id": "G0-06",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "authorised invocation ceiling: 60 live calls planned-max across LIVE-D01..D16; executed count re-asserted in SECTION 9; batch exceeding ceiling fails",
+      "id": "G0-07",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "transport timeout 120.0s per call; no unbounded call",
+      "id": "G0-08",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "resource ceilings: strictly sequential dispatch (no concurrency); no explicit token ceiling configured on the production transport; per-scenario populations bounded by authored member counts",
+      "id": "G0-09",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "no automatic or silent retries: the recording poster re-raises every transport error; failures are recorded redacted and abort the affected scenario",
+      "id": "G0-10",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "no automatic response repair or unapproved transformation: raw responses are parsed and schema-validated by the canonical persona machinery only; malformed outputs become explicit member failures",
+      "id": "G0-11",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "no mock fallback or silent model substitution: the live registry contains EXACTLY the ollama production backend (asserted at construction); wire-payload model identity asserted per call in SECTION 9",
+      "id": "G0-12",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "strict parsing and authored io_schema validation enabled on every member dispatch (canonical WS5-A machinery); schema failures are recorded, never repaired",
+      "id": "G0-13",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "wire-call attribution recorded per call (payload model, raw model, error class); endpoint-derived tokens replaced with <REDACTED-ENDPOINT> in every printed line and evidence record",
+      "id": "G0-14",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "HEAD 7ec24557d560\u2026 recorded; XM8 manifest 88747390c108\u2026 verified; membership 399; authorised drift = 15 attributed lockdown subfailures + 4 stale M7 pins; unexplained drift zero",
+      "id": "G0-15",
+      "verdict": "PASS"
+    }
+  ],
+  "note": "Deterministic supplements (D-SUP-REFUSAL, replay negative paths) are explicitly labelled and never represented as live inference.",
+  "overall_verdict": "PASS",
+  "provider": "Remote Ollama (CHORAIS_OLLAMA_ENDPOINT; value redacted)",
+  "repository_head": "7ec24557d560b91ed480b88388622e3f85219c91",
+  "scenario_checks": [],
+  "timeout_seconds": 120.0,
+  "xm8_manifest_sha256": "88747390c108686517767b9acb4dd7ebb275208d5199b2fd05ed7e522e83d922"
+}
