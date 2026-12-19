@@ -1426,3 +1426,5 @@ WS-1..WS-11 per the accepted tranche proposal (`CHORAIS-MVP-EXECUTION-REALISATIO
 - **STOPPED at the D4a/D4b boundary** — D4b (CCE-Only/Both-mode dispatch and CCE wiring) requires separate Authority release.
 
 - **ADDENDUM — D4a checkpoint commit hash**: `eb9fdd9f` (parent `5bf7a203…`, zero XM8-manifest delta, LOCAL ONLY, NO PUSH). TEN local commits on the accepted lineage; pre-D2 rollback anchor `1919440b` preserved.
+
+- **ADDENDUM — Q-D4A-2 corrective addendum (2026-12-19)**: `WS6D-D4A-Q-D4A-2-CORRECTIVE-ADDENDUM-01.md` recorded — negative integers/floats VERIFIED usable, parsed and lowered correctly wherever grammatically applicable (WIDE_NUMBER superset; scena/chorus/profile metadata carriage; authored negative weight reaches the D4a validator and fails closed `runtime.stage.collective_decision_weighting_invalid`); non-finite guard stands (`1e400` → explicit ChordParseError); original Q-D4A-2 rationale's negative half corrected (non-finite half stands); NO acceptance result changes; NO product/XM8 changes; signed-literal surface expansion deferred to future programmes per Authority determination; LOCAL commit only.
