@@ -429,8 +429,16 @@ def error_termination_record(
     termination_kind: str | None = None,
     termination_reason: str | None = None,
     transition_reference: str | None = None,
+    effective_priority: int | None = None,
+    selection_reason: str | None = None,
 ) -> dict[str, Any]:
     """Authoritative error-termination evidence record builder (W7-M3).
+
+    W7-M4 additive routing evidence (commission §9): ``effective_priority``
+    and ``selection_reason`` are optional, transition-selected-only fields
+    preserving the authored-order precedence contract. They are omitted when
+    absent (mandatory absence semantics) so every pre-M4 record remains
+    byte-identical.
 
     Keyword-only, additive evidence-only builder mirroring the W7-M1
     ``governance_evidence_record`` style. Enforces the closed event-kind,
@@ -573,6 +581,27 @@ def error_termination_record(
         raise ValueError(
             "transition_reference is only valid on event_kind "
             f"'transition_selected', got event_kind {event_kind!r}"
+        )
+    # W7-M4 additive routing evidence (commission §9): effective priority and
+    # selection reason are attributed only on transition-selected records.
+    if effective_priority is not None or (
+        selection_reason and str(selection_reason).strip()
+    ):
+        if event_kind != "transition_selected":
+            raise ValueError(
+                "effective_priority/selection_reason are only valid on "
+                f"event_kind 'transition_selected', got event_kind {event_kind!r}"
+            )
+    if effective_priority is not None:
+        if isinstance(effective_priority, bool) or not isinstance(effective_priority, int):
+            raise TypeError(
+                "error-termination effective_priority must be an int, got "
+                f"{effective_priority!r}"
+            )
+        record["effective_priority"] = int(effective_priority)
+    if selection_reason is not None and str(selection_reason).strip():
+        record["selection_reason"] = _require_error_termination_string(
+            "selection_reason", selection_reason
         )
     return record
 

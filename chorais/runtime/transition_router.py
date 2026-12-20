@@ -47,23 +47,23 @@ def _ws7_record_router_evidence(
     termination_kind: str | None = None,
     termination_reason: str | None = None,
     transition_reference: str | None = None,
+    effective_priority: int | None = None,
+    selection_reason: str | None = None,
 ) -> None:
-    """Record router error/termination evidence (WS-7 W7-M3).
+    """Record router error/termination evidence (WS-7 W7-M3, W7-M4)."""
 
-    Commission §9.1: ``transition_router.py`` is certified for EVIDENCE
-    ATTRIBUTION ONLY — no selection change, no trace-event change and no
-    routing-metadata change. This helper writes an error-termination record
-    into the execution's existing accepted-output journal (reached through
-    the read-only ``journals_for_execution_id`` accessor; the router owns no
-    journal and never creates one). When no journal exists for the execution
-    the record is skipped (explicit absence — never a second journal, never
-    a fabricated record).
-
-    Fail-explicit on evidence-construction errors, mirroring the W7-M1/W7-M3
-    journal-write precedents. Zero behavioural effect on the returned
-    ``NextStep``: termination kinds, reasons and selection logic are
-    untouched (W7-M4 obligations remain reserved).
-    """
+    # W7-M4 §9 additive carriage: ``effective_priority`` and
+    # ``selection_reason`` are optional transition-selected-only fields on the
+    # accepted M3 ErrorTerminationRecord (payload-only; trace events and the
+    # selected NextStep selection semantics are unchanged by this helper).
+    # The record is written into the execution's existing accepted-output
+    # journal (reached through the read-only ``journals_for_execution_id``
+    # accessor; the router owns no journal and never creates one). When no
+    # journal exists for the execution the record is skipped (explicit
+    # absence — never a second journal, never a fabricated record).
+    #
+    # Fail-explicit on evidence-construction errors, mirroring the
+    # W7-M1/W7-M3 journal-write precedents.
 
     execution_id = str(getattr(context, "trace_id", "") or "")
     journals = journals_for_execution_id(execution_id)
@@ -138,6 +138,8 @@ def _ws7_record_router_evidence(
         termination_kind=termination_kind,
         termination_reason=termination_reason,
         transition_reference=transition_reference,
+        effective_priority=effective_priority,
+        selection_reason=selection_reason,
     )
     record = ErrorTerminationRecord(
         execution_id=execution_id,
@@ -199,15 +201,152 @@ class DefaultTransitionRouter:
             )
 
         if stage_result.status == "error":
-            error_transitions = sorted(
-                (transition for transition in outgoing if self._is_error_transition(transition)),
-                key=lambda transition: transition.transition_id,
+            error_transitions = tuple(
+                transition for transition in outgoing if self._is_error_transition(transition)
             )
-            if error_transitions:
-                selected = error_transitions[0]
-                # WS-7 W7-M3 evidence-only: the error-transition selection is
-                # attributed; first-match selection semantics are untouched
-                # (W7-M4 obligations reserved).
+
+            # W7-M4 deterministic error routing (commission §6/§7). Precedence:
+            # governance refusal (handled above), explicit priority (ascending —
+            # the executable_plan bootstrap precedent at executable_plan.py:273
+            # assigns priority = canonical authored index, and the run_chord.py
+            # bootstrap orders error transitions ascending by the same tuple),
+            # then authored source order. Same-priority ties fail explicitly
+            # rather than being resolved incidentally (e.g. lexicographically).
+            unsupported_priority_ids = sorted(
+                transition.transition_id
+                for transition in error_transitions
+                if isinstance(transition.priority, bool)
+                or not isinstance(transition.priority, int)
+            )
+            if unsupported_priority_ids:
+                error = canonical_error(
+                    origin="router",
+                    code="runtime.router.termination_error",
+                    message=(
+                        f"Stage {stage_id!r} has error transitions with "
+                        f"unsupported priority values"
+                    ),
+                    metadata={
+                        "stage_id": stage_id,
+                        "validation_kind": "unsupported_error_transition_priority",
+                        "transition_ids": unsupported_priority_ids,
+                    },
+                )
+                _ws7_record_router_evidence(
+                    context=context,
+                    stage_id=stage_id,
+                    stage_result=stage_result,
+                    event_kind="termination",
+                    handling_disposition="unhandled",
+                    governance_disposition="admitted",
+                    termination_kind="terminate_error",
+                    termination_reason="normal",
+                )
+                return self._termination_next_step(
+                    stage_id=stage_id,
+                    reason="normal",
+                    events=events,
+                    logical_time=logical_time,
+                    kind="terminate_error",
+                    metadata={"error": error},
+                    error=error,
+                )
+
+            transitions_by_id: dict[str, list[ExecutableTransition]] = {}
+            for transition in error_transitions:
+                transitions_by_id.setdefault(transition.transition_id, []).append(transition)
+            duplicate_ids = sorted(
+                transition_id
+                for transition_id, group in transitions_by_id.items()
+                if len(group) > 1
+            )
+            if duplicate_ids:
+                error = canonical_error(
+                    origin="router",
+                    code="runtime.router.termination_error",
+                    message=(
+                        f"Stage {stage_id!r} has duplicate error transition IDs"
+                    ),
+                    metadata={
+                        "stage_id": stage_id,
+                        "validation_kind": "duplicate_error_transition_ids",
+                        "transition_ids": duplicate_ids,
+                    },
+                )
+                _ws7_record_router_evidence(
+                    context=context,
+                    stage_id=stage_id,
+                    stage_result=stage_result,
+                    event_kind="termination",
+                    handling_disposition="unhandled",
+                    governance_disposition="admitted",
+                    termination_kind="terminate_error",
+                    termination_reason="normal",
+                )
+                return self._termination_next_step(
+                    stage_id=stage_id,
+                    reason="normal",
+                    events=events,
+                    logical_time=logical_time,
+                    kind="terminate_error",
+                    metadata={"error": error},
+                    error=error,
+                )
+
+            # Authored-order precedence: priority carries the canonical authored
+            # index (executable_plan.py), so (priority, transition_id) ascending
+            # restores authored order; transition_id is the deterministic tie
+            # key for equal priorities that ambiguity resolution then rejects.
+            ordered = sorted(
+                error_transitions,
+                key=lambda transition: (transition.priority, transition.transition_id),
+            )
+            if len(ordered) > 1 and ordered[0].priority == ordered[1].priority:
+                tied_ids = sorted(
+                    transition.transition_id
+                    for transition in ordered
+                    if transition.priority == ordered[0].priority
+                )
+                error = canonical_error(
+                    origin="router",
+                    code="runtime.router.termination_error",
+                    message=(
+                        f"Stage {stage_id!r} has ambiguous error transitions "
+                        f"sharing effective priority {ordered[0].priority}"
+                    ),
+                    metadata={
+                        "stage_id": stage_id,
+                        "validation_kind": "ambiguous_error_transition_priority",
+                        "effective_priority": ordered[0].priority,
+                        "transition_ids": tied_ids,
+                    },
+                )
+                _ws7_record_router_evidence(
+                    context=context,
+                    stage_id=stage_id,
+                    stage_result=stage_result,
+                    event_kind="termination",
+                    handling_disposition="unhandled",
+                    governance_disposition="admitted",
+                    termination_kind="terminate_error",
+                    termination_reason="normal",
+                )
+                return self._termination_next_step(
+                    stage_id=stage_id,
+                    reason="normal",
+                    events=events,
+                    logical_time=logical_time,
+                    kind="terminate_error",
+                    metadata={"error": error},
+                    error=error,
+                )
+
+            if ordered:
+                selected = ordered[0]
+                # WS-7 W7-M4: error-transition selection under ratified
+                # authored-order precedence. The M3 transition_selected record
+                # now additionally carries effective_priority and the ratified
+                # selection reason; the trace event is unchanged.
                 _ws7_record_router_evidence(
                     context=context,
                     stage_id=stage_id,
@@ -216,6 +355,8 @@ class DefaultTransitionRouter:
                     handling_disposition="unavailable",
                     governance_disposition="admitted",
                     transition_reference=selected.transition_id,
+                    effective_priority=selected.priority,
+                    selection_reason="authored_order_precedence",
                 )
                 logical_time = self._emit_event(
                     events,
@@ -235,6 +376,8 @@ class DefaultTransitionRouter:
                         {
                             "transition_id": selected.transition_id,
                             "route_kind": "error",
+                            "effective_priority": selected.priority,
+                            "selection_reason": "authored_order_precedence",
                             "trace_events": events,
                         }
                     ),
@@ -561,10 +704,13 @@ class DefaultTransitionRouter:
             for error in stage_result.errors
         )
 
+    # W7-M4 AD-7 dormant-branch removal: the ``on_error`` attribute access was
+    # proven unreachable — ``ExecutableTransition`` is a frozen slots dataclass
+    # with no ``on_error`` field, so ``getattr`` could never return truthy, and
+    # grep confirms no code sets ``on_error`` on transitions (only stage
+    # ``error_handling["on_error"]`` and Scena ``continue_on_error``, which are
+    # different namespaces). Removal changes no accepted selection (F15/F16).
     def _is_error_transition(self, transition: ExecutableTransition) -> bool:
-        on_error = getattr(transition, "on_error", False)
-        if bool(on_error):
-            return True
         return transition.predicate_ir.kind == "error"
 
     def _is_predicate_transition(
