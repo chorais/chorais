@@ -3,7 +3,17 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Mapping, Protocol
 
-from .runtime_classes import CanonicalError, PersonaRuntimeContext, RuntimeState, RuntimeTraceEvent, to_canonical_dict
+from .accepted_output_journal import output_digest
+from .runtime_classes import (
+    CanonicalError,
+    GOVERNANCE_ENFORCEMENT_POINTS,
+    PersonaRuntimeContext,
+    RuntimeState,
+    RuntimeTraceEvent,
+    governance_evidence_record,
+    governance_policy_attribution,
+    to_canonical_dict,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -22,6 +32,7 @@ class PolicyViolationHandlerProtocol(Protocol):
         context: PersonaRuntimeContext,
         state: RuntimeState,
         stage_id: str | None,
+        enforcement_point: str = "authoring_validation",
     ) -> PolicyViolationOutcome:
         ...
 
@@ -37,7 +48,16 @@ class DefaultPolicyViolationHandler:
         context: PersonaRuntimeContext,
         state: RuntimeState,
         stage_id: str | None,
+        enforcement_point: str = "authoring_validation",
     ) -> PolicyViolationOutcome:
+        # WS-7 M1 (DP-4, commission §9 surface grant): additive refusal
+        # attribution only. Action resolution, event_id format and the
+        # enforcement outcome are unchanged; unknown enforcement points fail
+        # typed validation (commission §4).
+        if enforcement_point not in GOVERNANCE_ENFORCEMENT_POINTS:
+            raise ValueError(
+                f"unknown governance enforcement point: {enforcement_point!r}"
+            )
         canonical_violation = self._canonicalize_violation(violation)
 
         policy = self._as_mapping(context.governanceMetadata).get("policy_violation_policies")
@@ -52,13 +72,42 @@ class DefaultPolicyViolationHandler:
         termination_reason = "policy_violation_fatal" if terminate_run else None
 
         effective_stage_id = stage_id or state.current_stage_id or "runtime"
+        governance_attribution = self._ws7_policy_attribution(context)
         event = self._build_trace_event(
             stage_id=effective_stage_id,
             logical_time=int(state.logical_time) + 1,
             error=handled_error,
             terminate_run=terminate_run,
             termination_reason=termination_reason,
+            governance_attribution=governance_attribution,
+            enforcement_point=enforcement_point,
         )
+        # WS-7 M1 (DP-4): governance-evidence carriage. The handler is a
+        # wrapper surface with no journal, so the evidence record is exposed
+        # through diagnostics; it is only constructed when an execution
+        # identity exists (the evidence contract requires a non-empty
+        # execution_id) — absence is explicit, never fabricated.
+        governance_evidence: dict[str, Any] | None = None
+        governance_evidence_digest: str | None = None
+        trace_id = str(getattr(context, "trace_id", "") or "")
+        if trace_id:
+            payload = governance_evidence_record(
+                decision_id=(
+                    f"governance:{trace_id}:{effective_stage_id}::"
+                    f"{enforcement_point}"
+                ),
+                execution_id=trace_id,
+                enforcement_point=enforcement_point,
+                decision="refused",
+                execution_disposition=(
+                    "run_terminated" if terminate_run else "violation_warned"
+                ),
+                policy=governance_attribution,
+                stage_id=effective_stage_id or None,
+                subject_id=str(getattr(context, "persona_id", "") or "") or None,
+            )
+            governance_evidence = payload
+            governance_evidence_digest = output_digest(dict(payload))
 
         return PolicyViolationOutcome(
             canonical_error=handled_error,
@@ -69,7 +118,49 @@ class DefaultPolicyViolationHandler:
                 "rule_source": rule_source,
                 "trace_event": event,
                 "deterministic": True,
+                "enforcement_point": enforcement_point,
+                "governance_attribution": governance_attribution,
+                "governance_evidence": governance_evidence,
+                "governance_evidence_digest": governance_evidence_digest,
             },
+        )
+
+    def _ws7_policy_attribution(self, context: PersonaRuntimeContext) -> dict[str, Any]:
+        """WS-7 M1 (DP-4): policy attribution from runtime context surfaces.
+
+        Identity precedence: ``governanceMetadata['governanceId']`` then the
+        required ``governance_profile_id``. Version precedence:
+        ``governanceMetadata['governance_schema_version']`` then the G3-H2
+        runtime default. Absence is classified explicitly, never fabricated.
+        """
+        governance_metadata = self._as_mapping(getattr(context, "governanceMetadata", {}))
+        identity = str(governance_metadata.get("governanceId") or "").strip() or None
+        version = (
+            str(governance_metadata.get("governance_schema_version") or "").strip() or None
+        )
+        from_metadata = identity is not None or version is not None
+        if identity is None:
+            identity = str(getattr(context, "governance_profile_id", "") or "").strip() or None
+        if version is None:
+            version = (
+                str(getattr(context, "default_governance_schema_version", "") or "").strip()
+                or None
+            )
+        if identity is None and version is None:
+            absence_reason = "no_governance_metadata_available"
+        elif identity is None:
+            absence_reason = "no_policy_identity_available"
+        elif version is None:
+            absence_reason = "no_policy_version_available"
+        else:
+            absence_reason = None
+        return governance_policy_attribution(
+            identity=identity,
+            version=version,
+            absence_reason=absence_reason,
+            evidence_source=(
+                "runtime_governance_metadata" if from_metadata else "runtime_context_default"
+            ),
         )
 
     def _canonicalize_violation(self, violation: Any) -> CanonicalError:
@@ -159,6 +250,8 @@ class DefaultPolicyViolationHandler:
         error: CanonicalError,
         terminate_run: bool,
         termination_reason: str | None,
+        governance_attribution: Mapping[str, Any] | None = None,
+        enforcement_point: str = "authoring_validation",
     ) -> RuntimeTraceEvent:
         metadata = {
             "stage_id": stage_id,
@@ -168,6 +261,23 @@ class DefaultPolicyViolationHandler:
             "terminate_run": bool(terminate_run),
             "termination_reason": str(termination_reason or ""),
         }
+        # WS-7 M1 (DP-4): additive policy-attribution metadata keys. Existing
+        # keys, their values and the event_id format are unchanged.
+        metadata["enforcement_point"] = enforcement_point
+        if governance_attribution is not None:
+            if governance_attribution.get("identity_present") is True:
+                metadata["policy_identity_present"] = True
+                metadata["policy_identity"] = str(governance_attribution.get("identity") or "")
+            else:
+                metadata["policy_identity_present"] = False
+                metadata["policy_identity_absence_reason"] = str(
+                    governance_attribution.get("absence_reason") or ""
+                )
+            if governance_attribution.get("version_present") is True:
+                metadata["policy_version_present"] = True
+                metadata["policy_version"] = str(governance_attribution.get("version") or "")
+            else:
+                metadata["policy_version_present"] = False
         return {
             "event_id": f"{stage_id}:{logical_time:08d}:policy_violation",
             "event_kind": "policy_violation",

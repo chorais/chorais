@@ -3,7 +3,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Protocol
 
-from .runtime_classes import RUNTIME_TRACE_EVENT_KINDS, RuntimeTraceEvent
+from .runtime_classes import (
+    GOVERNANCE_ENFORCEMENT_POINTS,
+    RUNTIME_TRACE_EVENT_KINDS,
+    RuntimeTraceEvent,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -677,4 +681,117 @@ __all__ = [
     "TraceGovernanceReport",
     "TraceGovernanceValidatorProtocol",
     "TraceGovernanceViolation",
+    "check_governance_evidence_trace_consistency",
 ]
+
+
+# ---------------------------------------------------------------------------
+# WS-7 M1: governance-evidence trace consistency (report-only)
+# ---------------------------------------------------------------------------
+
+
+def check_governance_evidence_trace_consistency(
+    events: list[RuntimeTraceEvent],
+) -> TraceGovernanceReport:
+    """Report-only consistency check for WS-7 governance-evidence metadata.
+
+    Commission AUTHORITY-CHORAIS-MVP-ER-01-WS7-M1-...-01 §8/D10: verifies
+    that trace events carrying the additive WS-7 governance-evidence
+    metadata markers are internally consistent — enforcement-point
+    vocabulary, policy identity/version presence classification and
+    absence reasons. Pure: no events are mutated, no new events are
+    required and no new event kinds are introduced.
+
+    Legacy tolerance: events without any WS-7 governance-evidence markers
+    (the entire WS-1..WS-6 corpus) produce no violations, so historical
+    traces remain valid under this check.
+    """
+    violations: list[TraceGovernanceViolation] = []
+    for index, event in enumerate(events):
+        metadata = event.get("metadata")
+        if not isinstance(metadata, dict):
+            continue
+        if "enforcement_point" not in metadata:
+            # No WS-7 governance-evidence markers on this event: legacy
+            # tolerance, nothing to check.
+            continue
+        enforcement_point = str(metadata.get("enforcement_point") or "")
+        if enforcement_point not in GOVERNANCE_ENFORCEMENT_POINTS:
+            violations.append(TraceGovernanceViolation(
+                code="trace.governance.invalid_enforcement_point",
+                message=(
+                    f"Event {index} carries an unknown governance "
+                    f"enforcement point {enforcement_point!r}"
+                ),
+                event_index=index,
+                event_kind=str(event.get("event_kind") or ""),
+                metadata={"enforcement_point": enforcement_point},
+            ))
+        for presence_key, value_key, absence_key in (
+            ("policy_identity_present", "policy_identity", "policy_identity_absence_reason"),
+        ):
+            present = metadata.get(presence_key)
+            if present is None:
+                violations.append(TraceGovernanceViolation(
+                    code="trace.governance.missing_policy_presence_classification",
+                    message=(
+                        f"Event {index} carries governance-evidence metadata "
+                        f"without a {presence_key!r} classification"
+                    ),
+                    event_index=index,
+                    event_kind=str(event.get("event_kind") or ""),
+                    metadata={"enforcement_point": enforcement_point},
+                ))
+            elif present is True:
+                if not str(metadata.get(value_key) or ""):
+                    violations.append(TraceGovernanceViolation(
+                        code="trace.governance.empty_policy_value",
+                        message=(
+                            f"Event {index} declares {presence_key!r}=true "
+                            f"without a non-empty {value_key!r}"
+                        ),
+                        event_index=index,
+                        event_kind=str(event.get("event_kind") or ""),
+                        metadata={"enforcement_point": enforcement_point},
+                    ))
+            elif not str(metadata.get(absence_key) or ""):
+                violations.append(TraceGovernanceViolation(
+                    code="trace.governance.missing_policy_absence_reason",
+                    message=(
+                        f"Event {index} declares {presence_key!r}=false "
+                        f"without a non-empty {absence_key!r}"
+                    ),
+                    event_index=index,
+                    event_kind=str(event.get("event_kind") or ""),
+                    metadata={"enforcement_point": enforcement_point},
+                ))
+        version_present = metadata.get("policy_version_present")
+        if version_present is True and not str(metadata.get("policy_version") or ""):
+            violations.append(TraceGovernanceViolation(
+                code="trace.governance.empty_policy_value",
+                message=(
+                    f"Event {index} declares 'policy_version_present'=true "
+                    f"without a non-empty 'policy_version'"
+                ),
+                event_index=index,
+                event_kind=str(event.get("event_kind") or ""),
+                metadata={"enforcement_point": enforcement_point},
+            ))
+        # WS-7 governance-evidence metadata must stay inside the trace-
+        # governance forbidden-key families already enforced for all
+        # metadata; re-checked here so evidence-bearing events fail loudly
+        # under this report alone.
+        for key in metadata:
+            lowered = str(key).lower()
+            if lowered in _FORBIDDEN_TIMESTAMP_KEYS or lowered in _SENSITIVE_METADATA_KEYS:
+                violations.append(TraceGovernanceViolation(
+                    code="trace.governance.forbidden_evidence_metadata_key",
+                    message=(
+                        f"Event {index} carries governance-evidence metadata "
+                        f"under forbidden key {key!r}"
+                    ),
+                    event_index=index,
+                    event_kind=str(event.get("event_kind") or ""),
+                    metadata={"key": str(key)},
+                ))
+    return TraceGovernanceReport(valid=not violations, violations=violations)

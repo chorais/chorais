@@ -15,8 +15,15 @@ import json
 import uuid
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta, timezone
-from typing import Any, TYPE_CHECKING
+from typing import Any, Mapping, TYPE_CHECKING
 from chord.ir.types import GovernanceEnvelopeIR, ValueIR
+
+# WS-7 M1 (DP-1, commission AUTHORITY-CHORAIS-MVP-ER-01-WS7-M1-...-01 §9):
+# additive governance-evidence carriage on the RAE decision. Both imports are
+# cycle-safe: runtime_classes is a leaf contract module and
+# accepted_output_journal imports only stdlib plus execution_identity.
+from .accepted_output_journal import output_digest
+from .runtime_classes import governance_evidence_record, governance_policy_attribution
 
 if TYPE_CHECKING:
     from chord.ir.effective_builder import GovernanceDiagnostic as _GovernanceDiagnostic
@@ -1134,6 +1141,13 @@ class RuntimeAdmissibilityEngine:
         self.last_audit_record: RuntimeAuditRecord | None = None
         self.last_trace_overlay: ExecutionTraceGovernanceOverlay | None = None
         self.last_provenance_bundle: object | None = None
+        # WS-7 M1 (DP-1): additive governance-evidence carriage from the most
+        # recent evaluate_admissibility decision. The RAE has no journal, so
+        # the evidence is exposed as engine attributes (precedent:
+        # last_audit_record) rather than journalled; consumers decide whether
+        # to persist it.
+        self.last_governance_evidence: Mapping[str, Any] | None = None
+        self.last_governance_evidence_digest: str | None = None
         self.failure_engine = RuntimeFailureSemanticsEngine()
         self._logical_tick = 0
 
@@ -1148,6 +1162,7 @@ class RuntimeAdmissibilityEngine:
         rge: RuntimeGovernanceEnvelope,
         runtime_context: RuntimeContext | None = None,
         identity: RuntimeIdentityEnvelope | None = None,
+        enforcement_point: str = "runtime_admission",
     ) -> AdmissibilityResult:
         """Evaluate whether an entity may execute under the RGE.
         
@@ -1320,6 +1335,42 @@ class RuntimeAdmissibilityEngine:
             events=tuple(audit_events),
         )
         self._refresh_last_provenance_bundle(final_outcome="success" if allowed else "failed")
+        # WS-7 M1 (DP-1): the RAE decision itself is one governance
+        # enforcement act. Evidence-only — the decision, ordering and
+        # diagnostics are unchanged; the evidence is additive carriage.
+        # Policy attribution: the governing instrument here is the RGE; its
+        # identity is the envelope instrument, its version is the RGE
+        # runtime_version, and the audit metadata's policy_source classifies
+        # the evidence source. runtime_version is a required RGE field, so
+        # absence is only recorded when it is blank.
+        policy_source = str(getattr(rge.audit, "policy_source", "") or "")
+        policy = governance_policy_attribution(
+            identity="runtime_governance_envelope",
+            version=str(rge.runtime_version or "").strip() or None,
+            absence_reason=(
+                None if str(rge.runtime_version or "").strip() else "no_runtime_version_available"
+            ),
+            evidence_source=(f"runtime_audit:{policy_source}" if policy_source else None),
+        )
+        execution_id = str(identity.execution_id or "")
+        subject_id = str(
+            getattr(identity, "initiator_identity", "")
+            or getattr(identity, "effective_execution_identity", "")
+            or ""
+        )
+        decision_id = f"governance:{execution_id}:::{enforcement_point}"
+        payload = governance_evidence_record(
+            decision_id=decision_id,
+            execution_id=execution_id,
+            enforcement_point=enforcement_point,
+            decision="admitted" if result.allowed else "refused",
+            execution_disposition="dispatch_permitted" if result.allowed else "not_dispatched",
+            policy=policy,
+            subject_id=subject_id or None,
+            resource_id=f"rge:{rge_hash}",
+        )
+        self.last_governance_evidence = payload
+        self.last_governance_evidence_digest = output_digest(dict(payload))
         return result
 
     def restart_from_stasis(

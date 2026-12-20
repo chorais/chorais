@@ -807,7 +807,19 @@ class TestWs6cDissentAndRefusalE2E(_JournalCleanupMixin, unittest.TestCase):
         # EMJ-W11 precedent: a refused persona produces no accepted-output
         # record, so an all-refused execution journals NOTHING — neither
         # member records nor a collective result.
-        self.assertEqual(journals_for_execution_id("trace:M6Refused"), [])
+        #
+        # WS-7 M1 reconciliation (commission AUTHORITY-CHORAIS-MVP-ER-01-WS7-
+        # M1-CANONICAL-GOVERNANCE-AND-EXECUTION-EVIDENCE-IMPLEMENTATION-
+        # COMMISSION-01 §3/§8/§9): governance-refusal evidence (DP-5) is now
+        # recorded in the per-execution journal's dedicated governance-
+        # evidence namespace, so the journal object itself may exist for an
+        # all-refused execution. The EMJ-W11 promise is preserved verbatim:
+        # zero accepted-output records, zero collective records. Flagged for
+        # Authority ratification at the W7-M1 checkpoint (W7-M1-D12).
+        for journal in journals_for_execution_id("trace:M6Refused"):
+            self.assertEqual(journal.records(), [])
+            self.assertEqual(journal.collective_results(), [])
+            self.assertEqual(journal.collective_outcomes(), [])
 
 
 # ---------------------------------------------------------------------------

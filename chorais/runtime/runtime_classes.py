@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from dataclasses import InitVar, dataclass, field, fields, is_dataclass
 from types import MappingProxyType
-from typing import Any, Iterable, Literal, Mapping, Protocol, TypedDict
+from typing import Any, Iterable, Literal, Mapping, NotRequired, Protocol, TypedDict
 
 from .governance_defaults import resolve_runtime_governance_posture
 from .governance_provider_pipe_contract import PipeMetadata, ProviderMetadata
@@ -166,6 +166,164 @@ class CanonicalError(TypedDict):
     message: str
     origin: CanonicalErrorOrigin
     metadata: dict[str, Any]
+
+
+# ---------------------------------------------------------------------------
+# WS-7 W7-M1 canonical governance-evidence contract (W7-M1 evidence identity).
+# Additive evidence-only vocabulary: describes actual governance enforcement,
+# it does not change any admission/refusal decision, ordering or eligibility.
+# ---------------------------------------------------------------------------
+
+GovernanceEnforcementPoint = Literal[
+    "authoring_validation",
+    "runtime_admission",
+    "dispatch_validation",
+    "replay_revalidation",
+]
+
+GOVERNANCE_ENFORCEMENT_POINTS: tuple[GovernanceEnforcementPoint, ...] = (
+    "authoring_validation",
+    "runtime_admission",
+    "dispatch_validation",
+    "replay_revalidation",
+)
+
+GovernanceDecisionValue = Literal["admitted", "refused", "excluded"]
+
+GOVERNANCE_DECISION_VALUES: tuple[GovernanceDecisionValue, ...] = (
+    "admitted",
+    "refused",
+    "excluded",
+)
+
+GOVERNANCE_EVIDENCE_SCHEMA_VERSION = "ws7-governance-evidence:1.0"
+
+
+class GovernancePolicyAttribution(TypedDict):
+    """Policy identity/version attribution block with explicit presence indicators.
+
+    Absent optional values are omitted (never fabricated); when identity or
+    version is unavailable, ``identity_present``/``version_present`` are False
+    and an ``absence_reason`` is recorded instead of a default value.
+    """
+
+    identity_present: bool
+    version_present: bool
+    identity: NotRequired[str]
+    version: NotRequired[str]
+    absence_reason: NotRequired[str]
+    evidence_source: NotRequired[str]
+
+
+class GovernanceEvidenceRecord(TypedDict):
+    """Canonical governance-evidence record (W7-M1 §3.1 logical shape).
+
+    Illustrative-only in the commission; the authoritative executable shape is
+    this TypedDict plus the journal-level frozen dataclass in
+    ``accepted_output_journal.py``. Optional values are omitted when absent.
+    """
+
+    schema_version: str
+    decision_id: str
+    enforcement_point: GovernanceEnforcementPoint
+    decision: GovernanceDecisionValue
+    execution_id: str
+    policy: GovernancePolicyAttribution
+    execution_disposition: str
+    stage_id: NotRequired[str]
+    invocation_id: NotRequired[str]
+    subject_id: NotRequired[str]
+    resource_id: NotRequired[str]
+    evidence_digest: NotRequired[str]
+
+
+def governance_policy_attribution(
+    *,
+    identity: str | None,
+    version: str | None,
+    absence_reason: str | None = None,
+    evidence_source: str | None = None,
+) -> GovernancePolicyAttribution:
+    """Build explicit policy attribution with presence indicators (no fabrication)."""
+
+    attribution: GovernancePolicyAttribution = {
+        "identity_present": bool(identity and str(identity).strip()),
+        "version_present": bool(version and str(version).strip()),
+    }
+    if identity and str(identity).strip():
+        attribution["identity"] = str(identity).strip()
+    if version and str(version).strip():
+        attribution["version"] = str(version).strip()
+    if not (identity and str(identity).strip()) or not (version and str(version).strip()):
+        if absence_reason and str(absence_reason).strip():
+            attribution["absence_reason"] = str(absence_reason).strip()
+    if evidence_source and str(evidence_source).strip():
+        attribution["evidence_source"] = str(evidence_source).strip()
+    return attribution
+
+
+def governance_evidence_record(
+    *,
+    decision_id: str,
+    execution_id: str,
+    enforcement_point: str,
+    decision: str,
+    execution_disposition: str,
+    policy: GovernancePolicyAttribution,
+    stage_id: str | None = None,
+    invocation_id: str | None = None,
+    subject_id: str | None = None,
+    resource_id: str | None = None,
+    evidence_digest: str | None = None,
+) -> GovernanceEvidenceRecord:
+    """Authoritative governance-evidence record constructor (W7-M1).
+
+    Keyword-only, additive evidence-only builder mirroring ``canonical_error``
+    style. Enforces the closed enforcement-point and decision vocabularies at
+    construction time (unknown values fail typed validation) and omits absent
+    optional values rather than fabricating them.
+    """
+
+    if enforcement_point not in GOVERNANCE_ENFORCEMENT_POINTS:
+        raise ValueError(
+            "governance enforcement_point must be one of "
+            f"{GOVERNANCE_ENFORCEMENT_POINTS}, got {enforcement_point!r}"
+        )
+    if decision not in GOVERNANCE_DECISION_VALUES:
+        raise ValueError(
+            "governance decision must be one of "
+            f"{GOVERNANCE_DECISION_VALUES}, got {decision!r}"
+        )
+    _require_evidence_string("decision_id", decision_id)
+    _require_evidence_string("execution_id", execution_id)
+    _require_evidence_string("execution_disposition", execution_disposition)
+    if not isinstance(policy, Mapping):
+        raise TypeError("policy attribution must be a mapping")
+    record: GovernanceEvidenceRecord = {
+        "schema_version": GOVERNANCE_EVIDENCE_SCHEMA_VERSION,
+        "decision_id": decision_id.strip(),
+        "enforcement_point": enforcement_point,
+        "decision": decision,
+        "execution_id": execution_id.strip(),
+        "policy": policy,
+        "execution_disposition": execution_disposition.strip(),
+    }
+    if stage_id and str(stage_id).strip():
+        record["stage_id"] = str(stage_id).strip()
+    if invocation_id and str(invocation_id).strip():
+        record["invocation_id"] = str(invocation_id).strip()
+    if subject_id and str(subject_id).strip():
+        record["subject_id"] = str(subject_id).strip()
+    if resource_id and str(resource_id).strip():
+        record["resource_id"] = str(resource_id).strip()
+    if evidence_digest and str(evidence_digest).strip():
+        record["evidence_digest"] = str(evidence_digest).strip()
+    return record
+
+
+def _require_evidence_string(field_name: str, value: str) -> None:
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"governance evidence {field_name} must be a non-empty string")
 
 
 @dataclass(frozen=True, slots=True)
@@ -1049,6 +1207,15 @@ __all__ = [
     "ExecutablePlan",
     "ExecutableStage",
     "GovernanceMetadata",
+    "GovernanceDecisionValue",
+    "GovernanceEnforcementPoint",
+    "GovernanceEvidenceRecord",
+    "GovernancePolicyAttribution",
+    "GOVERNANCE_DECISION_VALUES",
+    "GOVERNANCE_ENFORCEMENT_POINTS",
+    "GOVERNANCE_EVIDENCE_SCHEMA_VERSION",
+    "governance_evidence_record",
+    "governance_policy_attribution",
     "PipeMetadata",
     "MemoryAdapter",
     "MemoryReadResult",

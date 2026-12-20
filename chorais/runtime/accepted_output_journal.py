@@ -88,6 +88,19 @@ INTEGRATION-AND-THREE-MODE-ACCEPTANCE-COMMISSION-01, additive only):
   keyed by ``(execution_id, stage_id, decision_mode)`` under the same
   integrity, idempotency and conflict contract. Existing record shapes,
   class layouts and method signatures are unchanged.
+
+WS-7 W7-M1 extension (commission AUTHORITY-CHORAIS-MVP-ER-01-WS7-M1-CANONICAL-
+GOVERNANCE-AND-EXECUTION-EVIDENCE-IMPLEMENTATION-COMMISSION-01, additive only):
+
+* ``GovernanceEvidenceRecord`` journals one attributed governance decision
+  (decision identity, policy identity/version attribution, enforcement point,
+  decision, execution disposition and evidence digest) keyed by
+  ``(execution_id, stage_id, invocation_id, subject_id, enforcement_point,
+  decision_sequence)`` under the same integrity, idempotency and conflict
+  contract. Evidence-only: recording governance evidence changes no
+  admission/refusal decision, no eligibility and no journal identity of any
+  pre-existing record shape. Absent identity dimensions are represented by
+  the empty string in the tuple and omitted from the evidence payload.
 """
 
 from __future__ import annotations
@@ -114,6 +127,11 @@ __all__ = [
     "output_digest",
     "release_execution",
 ]
+# WS-7 M1 (commission §9): the GovernanceEvidenceRecord journalling
+# dataclass is importable (stage_executor imports it directly) but is
+# deliberately NOT re-declared in ``__all__`` — the frozen EMJ-W12 public-
+# API declaration is preserved; governance evidence is an additive
+# namespace, not a new public journal record class.
 
 # WS6-C M5: accepted-output journal contract version. Version 1 is the
 # legacy EMR-I record shape (no member/output identity dimensions);
@@ -257,6 +275,44 @@ class CollectiveOutcomeRecord:
 
 
 @dataclass(frozen=True, slots=True)
+class GovernanceEvidenceRecord:
+    """One attributed governance decision, journalled at the governance-evidence
+    boundary (WS-7 W7-M1; additive evidence-only).
+
+    Identity: ``(execution_id, stage_id, invocation_id, subject_id,
+    enforcement_point, decision_sequence)`` — the minimum accepted identity
+    tuple per commission §5.1. Absent identity dimensions are the empty
+    string (explicit absence; never fabricated). ``decision_sequence`` is a
+    deterministic within-execution ordinal (no process-global counter, no
+    randomness).
+
+    Integrity: ``evidence_digest`` — canonical-JSON digest of ``evidence``
+    (same convention as every record in this journal), verified at write
+    time and recomputable for tamper detection.
+
+    Payload: ``evidence`` is the canonical governance-evidence mapping
+    (schema ``ws7-governance-evidence:1.0``; see ``runtime_classes.py``).
+    It is deep-copied on store and on retrieval (EMJ-S05 isolation
+    contract).
+
+    ``record_version`` is ``1`` for the initial W7-M1 record shape.
+    """
+
+    # Identity
+    execution_id: str
+    stage_id: str
+    invocation_id: str
+    subject_id: str
+    enforcement_point: str
+    decision_sequence: int
+    # Integrity
+    evidence_digest: str
+    # Payload (deep-copied by the journal on store and on retrieval)
+    evidence: Mapping[str, Any]
+    record_version: int = 1
+
+
+@dataclass(frozen=True, slots=True)
 class AcceptedOutputRecord:
     """One accepted persona output, recorded at the acceptance boundary.
 
@@ -371,6 +427,11 @@ class AcceptedOutputJournal:
         # (execution_id, stage_id, decision_mode), same scope/integrity
         # contract as accepted-output records.
         self._collective_outcomes: dict[tuple, CollectiveOutcomeRecord] = {}
+        # WS-7 W7-M1: governance-evidence records keyed by
+        # (execution_id, stage_id, invocation_id, subject_id,
+        # enforcement_point, decision_sequence), same scope/integrity
+        # contract as accepted-output records.
+        self._governance_evidence: dict[tuple, GovernanceEvidenceRecord] = {}
 
     @property
     def execution_id(self) -> str:
@@ -719,6 +780,149 @@ class AcceptedOutputJournal:
                 else None
             ),
             provenance_digest=record.provenance_digest,
+        )
+
+    # ------------------------------------------------------------------
+    # WS-7 W7-M1: governance-evidence journalling (additive, evidence-only).
+
+    def record_governance_evidence(
+        self, record: GovernanceEvidenceRecord
+    ) -> GovernanceEvidenceRecord:
+        """Record one attributed governance decision; explicit duplicate contract.
+
+        Mirrors the accepted-output ``record`` contract exactly: execution
+        scope guard, write-time digest verification, idempotent identical
+        duplicates and loud ``JournalConflictError`` on digest conflict (no
+        silent overwrite, ever).
+
+        Evidence-only (commission §2.2): recording evidence admits no
+        previously refused invocation, changes no policy decision, confers
+        no retry eligibility and alters no pre-existing record's identity or
+        digest.
+        """
+        frozen = self._frozen_governance_evidence(record)
+        if frozen.execution_id != self._execution_id:
+            raise ValueError(
+                "governance-evidence record execution identity mismatch: record "
+                f"execution_id {frozen.execution_id!r} does not match this "
+                f"journal's execution scope {self._execution_id!r}"
+            )
+        if _digest(frozen.evidence) != frozen.evidence_digest:
+            raise ValueError(
+                "governance-evidence record integrity mismatch: recorded "
+                "evidence_digest does not match the record's evidence"
+            )
+        key = (
+            frozen.execution_id,
+            frozen.stage_id,
+            frozen.invocation_id,
+            frozen.subject_id,
+            frozen.enforcement_point,
+            int(frozen.decision_sequence),
+        )
+        with self._lock:
+            existing = self._governance_evidence.get(key)
+            if existing is not None:
+                if existing.evidence_digest != frozen.evidence_digest:
+                    raise JournalConflictError(
+                        "conflicting governance-evidence record for identity "
+                        f"tuple {key[1:]}: existing digest "
+                        f"{existing.evidence_digest} != incoming digest "
+                        f"{frozen.evidence_digest}"
+                    )
+                return self._isolated_governance_evidence(existing)
+            self._governance_evidence[key] = frozen
+        # EMJ-S05 deep-copy isolation: the write boundary hands out a
+        # mutation-isolated copy, never the stored record itself.
+        return self._isolated_governance_evidence(frozen)
+
+    def lookup_governance_evidence(
+        self,
+        stage_id: str,
+        invocation_id: str,
+        subject_id: str,
+        enforcement_point: str,
+        decision_sequence: int,
+    ) -> GovernanceEvidenceRecord | None:
+        """Retrieve a governance-evidence record by its identity tuple.
+
+        Write-side evidence API (mirrors the EMR-I/EMR-II boundary): returns
+        None on explicit absence.
+        """
+        key = (
+            self._execution_id,
+            stage_id,
+            invocation_id,
+            subject_id,
+            enforcement_point,
+            int(decision_sequence),
+        )
+        with self._lock:
+            found = self._governance_evidence.get(key)
+        if found is None:
+            return None
+        return self._isolated_governance_evidence(found)
+
+    def governance_evidence_records(self) -> list[GovernanceEvidenceRecord]:
+        """All stored governance-evidence records (evidence helper; isolated)."""
+        with self._lock:
+            found = list(self._governance_evidence.values())
+        return [self._isolated_governance_evidence(record) for record in found]
+
+    def verify_governance_evidence_integrity(
+        self, record: GovernanceEvidenceRecord
+    ) -> bool:
+        """Recompute the stored evidence digest and compare (EMJ-S06 convention).
+
+        Mirrors ``verify_integrity``: the record's identity tuple locates the
+        AUTHORITATIVE stored record; missing records fail (``False``), never
+        fabricate an acceptance.
+        """
+        with self._lock:
+            found = self._governance_evidence.get(
+                (
+                    record.execution_id,
+                    record.stage_id,
+                    record.invocation_id,
+                    record.subject_id,
+                    record.enforcement_point,
+                    int(record.decision_sequence),
+                )
+            )
+        if found is None:
+            return False
+        return _digest(found.evidence) == found.evidence_digest
+
+    def _frozen_governance_evidence(
+        self, record: GovernanceEvidenceRecord
+    ) -> GovernanceEvidenceRecord:
+        """Deep-copy the governance evidence away from the caller's graph."""
+        return GovernanceEvidenceRecord(
+            execution_id=record.execution_id,
+            stage_id=record.stage_id,
+            invocation_id=record.invocation_id,
+            subject_id=record.subject_id,
+            enforcement_point=record.enforcement_point,
+            decision_sequence=record.decision_sequence,
+            evidence_digest=record.evidence_digest,
+            evidence=copy.deepcopy(dict(record.evidence)),
+            record_version=record.record_version,
+        )
+
+    def _isolated_governance_evidence(
+        self, record: GovernanceEvidenceRecord
+    ) -> GovernanceEvidenceRecord:
+        """Hand out a mutation-isolated copy of a stored governance record."""
+        return GovernanceEvidenceRecord(
+            execution_id=record.execution_id,
+            stage_id=record.stage_id,
+            invocation_id=record.invocation_id,
+            subject_id=record.subject_id,
+            enforcement_point=record.enforcement_point,
+            decision_sequence=record.decision_sequence,
+            evidence_digest=record.evidence_digest,
+            evidence=copy.deepcopy(record.evidence),
+            record_version=record.record_version,
         )
 
     def _frozen_collective(self, record: CollectiveResultRecord) -> CollectiveResultRecord:

@@ -35,6 +35,7 @@ from .accepted_output_journal import (
     journal_for_execution,
     CollectiveOutcomeRecord,
     CollectiveResultRecord,
+    GovernanceEvidenceRecord as JournalledGovernanceEvidence,
     output_digest,
 )
 # WS6-D D4b (commission AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D4B-CCE-
@@ -94,6 +95,8 @@ from .runtime_classes import (
     ToolInvocationResult,
     canonical_error,
     canonical_payload,
+    governance_evidence_record,
+    governance_policy_attribution,
     sort_runtime_trace_events,
     to_canonical_dict,
 )
@@ -1245,6 +1248,20 @@ class DefaultStageExecutor:
             if admission_code:
                 metadata["admission_code"] = admission_code
                 metadata["refused_before_provider_execution"] = True
+                # WS-7 M1 (DP-5): X.9 provider-admission refusal is the final
+                # governed validation before invocation; evidence-only.
+                self._ws7_record_governance_evidence(
+                    context,
+                    decision="refused",
+                    enforcement_point="dispatch_validation",
+                    subject_id=str(getattr(context, "persona_id", "") or "") or None,
+                    resource_id=(
+                        f"{provider_name}:{model_name}" if model_name else provider_name
+                    ),
+                    stage_id=stage.stage_id,
+                    invocation_id=str(invocation_index),
+                    execution_disposition="not_dispatched",
+                )
             error = canonical_error(
                 code="runtime.stage.persona_execution_failed",
                 message=str(exc) or exc.__class__.__name__,
@@ -9380,6 +9397,23 @@ class DefaultStageExecutor:
                 },
             )
             self._emit_error(events, state, stage_id, error)
+            # WS-7 M1 (DP-6): policy-coded tool-dispatch refusals are final
+            # governed validation before invocation; evidence-only.
+            if raw_code.startswith("runtime.policy."):
+                self._ws7_record_governance_evidence(
+                    context,
+                    decision="refused",
+                    enforcement_point="dispatch_validation",
+                    subject_id=str(getattr(context, "persona_id", "") or "") or None,
+                    resource_id=str(request.tool_id),
+                    stage_id=str(request.stage_id),
+                    invocation_id=(
+                        str(request.invocation_index)
+                        if request.invocation_index is not None
+                        else None
+                    ),
+                    execution_disposition="not_dispatched",
+                )
             return result, events, error
         return result, events, None
 
@@ -9552,6 +9586,7 @@ class DefaultStageExecutor:
                 )
                 self._ws3a_emit_refusal(
                     events, state, stage_id, absent_error,
+                    context=context,
                     reference=reference, invocation_index=invocation_index,
                 )
                 return None, absent_error
@@ -9601,6 +9636,7 @@ class DefaultStageExecutor:
             )
             self._ws3a_emit_refusal(
                 events, state, stage_id, error,
+                context=context,
                 reference="", invocation_index=invocation_index,
             )
             return None, error, ""
@@ -9619,6 +9655,7 @@ class DefaultStageExecutor:
         if error is not None:
             self._ws3a_emit_refusal(
                 events, state, stage_id, error,
+                context=context,
                 reference=reference, invocation_index=invocation_index,
             )
             return None, error, reference
@@ -9635,6 +9672,7 @@ class DefaultStageExecutor:
             if filter_error is not None:
                 self._ws3a_emit_refusal(
                     events, state, stage_id, filter_error,
+                    context=context,
                     reference=reference, invocation_index=invocation_index,
                 )
                 return None, filter_error, reference
@@ -9937,6 +9975,18 @@ class DefaultStageExecutor:
                 metadata={**base_metadata, **dict(governance_error.get("metadata", {}))},
             ), {}
         governance_outcome = "allowed"
+        # WS-7 M1 (DP-2): every admitted marker resolution is one runtime-
+        # admission enforcement act; evidence-only, ordering unchanged.
+        self._ws7_record_governance_evidence(
+            context,
+            decision="admitted",
+            enforcement_point="runtime_admission",
+            subject_id=str(getattr(context, "persona_id", "") or "") or None,
+            resource_id=reference or None,
+            stage_id=stage_id,
+            invocation_id=str(invocation_index),
+            execution_disposition="reference_resolved",
+        )
 
         # WS3-C: the colon-format suffix is consumed upstream by
         # ``_ws3c_parse_marker_content`` as an ordered filter chain; this
@@ -10425,6 +10475,117 @@ class DefaultStageExecutor:
             metadata=metadata,
         )
 
+    def _ws7_record_governance_evidence(
+        self,
+        context: PersonaRuntimeContext,
+        *,
+        decision: str,
+        enforcement_point: str,
+        subject_id: str | None,
+        resource_id: str | None,
+        stage_id: str | None,
+        invocation_id: str | None = None,
+        execution_disposition: str,
+    ) -> None:
+        """Record one governance-decision evidence record (WS-7 M1).
+
+        Commission AUTHORITY-CHORAIS-MVP-ER-01-WS7-M1-...-01 §3/§5: each
+        call is one enforcement act, attributed with a deterministic
+        decision identity, policy identity/version attribution and a
+        canonical-JSON SHA-256 evidence digest, journalled through the
+        accepted-output-journal governance-evidence namespace.
+
+        Evidence-only: this method never changes which actions governance
+        admits or refuses (commission §2.2). Failures (scope guard,
+        digest-verify conflict) propagate fail-explicit, matching the
+        existing accepted-output journal-write precedent.
+
+        Policy attribution mirrors the X.9 envelope precedence in
+        ``_ws5a_persona_governance_metadata`` (authored governance map,
+        then runtime-context defaults) but keeps explicit absence
+        classification instead of collapsing to ``None``: missing policy
+        identity/version is recorded as a presence indicator plus absence
+        reason, never fabricated (commission §6).
+        """
+        execution_id = str(getattr(context, "trace_id", "") or "")
+        journal = journal_for_execution(execution_id, self)
+        decision_sequence = len(journal.governance_evidence_records())
+
+        governance_map: Mapping[str, Any] = {}
+        initial_payload = getattr(context, "initial_payload", None)
+        if isinstance(initial_payload, Mapping):
+            payload_metadata = initial_payload.get("metadata")
+            if isinstance(payload_metadata, Mapping):
+                raw_governance = payload_metadata.get("governance")
+                if isinstance(raw_governance, Mapping):
+                    governance_map = raw_governance
+
+        identity: str | None = str(governance_map.get("governanceId") or "").strip() or None
+        version: str | None = (
+            str(governance_map.get("governance_schema_version") or "").strip() or None
+        )
+        from_authored_map = identity is not None or version is not None
+        if identity is None:
+            identity = str(getattr(context, "governance_profile_id", "") or "").strip() or None
+        if version is None:
+            version = (
+                str(getattr(context, "default_governance_schema_version", "") or "").strip()
+                or None
+            )
+        evidence_source = (
+            "authored_governance_map" if from_authored_map else "runtime_context_default"
+        )
+        if identity is None and version is None:
+            absence_reason = "no_governance_metadata_available"
+        elif identity is None:
+            absence_reason = "no_policy_identity_available"
+        elif version is None:
+            absence_reason = "no_policy_version_available"
+        else:
+            absence_reason = None
+        policy = governance_policy_attribution(
+            identity=identity,
+            version=version,
+            absence_reason=absence_reason,
+            evidence_source=evidence_source,
+        )
+
+        # Decision identity (commission §5.1): deterministic within the
+        # execution, distinct across independent decisions, stable across
+        # recorded replay. The per-execution decision sequence is part of
+        # the accepted identity tuple, so two independent decisions under
+        # one policy carry distinct identities while a replay re-derives
+        # the same sequence from its own journal.
+        decision_id = (
+            f"governance:{execution_id}:"
+            f"{stage_id or ''}:{invocation_id or ''}:{enforcement_point}:"
+            f"{decision_sequence}"
+        )
+        payload = governance_evidence_record(
+            decision_id=decision_id,
+            execution_id=execution_id,
+            enforcement_point=enforcement_point,
+            decision=decision,
+            execution_disposition=execution_disposition,
+            policy=policy,
+            stage_id=stage_id or None,
+            invocation_id=invocation_id or None,
+            subject_id=subject_id or None,
+            resource_id=resource_id or None,
+        )
+        digest = output_digest(dict(payload))
+        record = JournalledGovernanceEvidence(
+            execution_id=execution_id,
+            stage_id=stage_id or "",
+            invocation_id=invocation_id or "",
+            subject_id=subject_id or "",
+            enforcement_point=enforcement_point,
+            decision_sequence=decision_sequence,
+            evidence_digest=digest,
+            evidence=payload,
+        )
+        journal.record_governance_evidence(record)
+
     def _ws3a_emit_refusal(
         self,
         events: list[RuntimeTraceEvent],
@@ -10432,6 +10593,7 @@ class DefaultStageExecutor:
         stage_id: str,
         error: CanonicalError,
         *,
+        context: PersonaRuntimeContext,
         reference: str,
         invocation_index: int,
     ) -> None:
@@ -10455,6 +10617,21 @@ class DefaultStageExecutor:
         # GOV1-07: the refusal is attributable — policy-coded refusals also
         # emit the existing policy_violation evidence event.
         self._emit_error(events, state, stage_id, error)
+        # WS-7 M1 (DP-3): policy-coded refusals additionally carry a
+        # governance-evidence refusal record. Non-policy refusals (binding
+        # shape errors etc.) are not governance decisions and stay
+        # evidence-unchanged. Enforcement semantics are unchanged.
+        if str(error.get("code")).startswith("runtime.policy."):
+            self._ws7_record_governance_evidence(
+                context,
+                decision="refused",
+                enforcement_point="runtime_admission",
+                subject_id=str(getattr(context, "persona_id", "") or "") or None,
+                resource_id=reference or None,
+                stage_id=stage_id,
+                invocation_id=str(invocation_index),
+                execution_disposition="not_dispatched",
+            )
 
     def _render_prompt(self, template: str, bindings: Mapping[str, Any]) -> str:
         field_names = [field_name for _, field_name, _, _ in Formatter().parse(template) if field_name]

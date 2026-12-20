@@ -491,11 +491,18 @@ class EMJWriteSideConformance(_JournalCleanupMixin, unittest.TestCase):
         provs = _provenances(result)
         self.assertEqual(provs[0]["status"], "refused")
         self.assertNotIn("materialisation", provs[0])
-        self.assertEqual(
-            journals_for_execution_id("trace:EmrW11"),
-            [],
-            "a refused persona must not produce an accepted-output record",
-        )
+        # EMJ-W11 promise: a refused persona must not produce an accepted-
+        # output record. WS-7 M1 reconciliation (commission AUTHORITY-
+        # CHORAIS-MVP-ER-01-WS7-M1-...-COMMISSION-01 §3/§8/§9): governance-
+        # refusal evidence (DP-5) now lives in the journal's dedicated
+        # governance-evidence namespace, so the journal object may exist for
+        # a refused execution. The promise is asserted verbatim: zero
+        # accepted-output records, zero collective records. Flagged for
+        # Authority ratification at the W7-M1 checkpoint (W7-M1-D12).
+        for journal in journals_for_execution_id("trace:EmrW11"):
+            self.assertEqual(journal.records(), [])
+            self.assertEqual(journal.collective_results(), [])
+            self.assertEqual(journal.collective_outcomes(), [])
 
     def test_emj_w12_no_second_binding_resolver_and_no_replay_wiring(self) -> None:
         # EMJ-W12: the journal module introduces no second binding resolver
