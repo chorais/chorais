@@ -32,9 +32,11 @@ from chord.ir.types import PersonaIR
 # anywhere here; replay surfaces remain unchanged.
 from .accepted_output_journal import (
     build_accepted_output_record,
+    error_termination_record,
     journal_for_execution,
     CollectiveOutcomeRecord,
     CollectiveResultRecord,
+    ErrorTerminationRecord as JournalledErrorTermination,
     GovernanceEvidenceRecord as JournalledGovernanceEvidence,
     output_digest,
 )
@@ -756,6 +758,28 @@ class DefaultStageExecutor:
                         retry_events: list[RuntimeTraceEvent] = []
                         self._emit_error(retry_events, state, stage_id, error)
                         result = StageResult(status="error", errors=[error], events=retry_events)
+                        # WS-7 W7-M3 evidence-only: the raised error is
+                        # attributed at its origin boundary. The exception
+                        # CLASS NAME is the deterministic original diagnostic
+                        # identity (no fabricated code); each retry attempt
+                        # raises a distinct event (event_sequence). No
+                        # retry/recovery behaviour changes.
+                        self._ws7_record_error_termination(
+                            context,
+                            stage_id=stage_id,
+                            invocation_index=0,
+                            event_kind="error_raised",
+                            canonical_error_code="runtime.stage.unexpected_exception",
+                            severity="error",
+                            origin_subsystem="stage",
+                            origin_execution_scope="stage",
+                            causal_chain_reference=(
+                                "error-origin:stage:runtime.stage.unexpected_exception:"
+                                f"{exc.__class__.__name__}"
+                            ),
+                            original_error_code=exc.__class__.__name__,
+                            governance_disposition="admitted",
+                        )
                     # D2-L3 (L3-AC11): successful binding evaluation carries its
                     # ``binding_resolved`` evidence ahead of the body events so
                     # post-stage replay evidence is complete; the retry loop
@@ -3191,7 +3215,17 @@ class DefaultStageExecutor:
                 binding_error = marker_error
             if binding_error is not None:
                 errors.append(binding_error)
-                return self._finish_tool_stage_error(stage.stage_id, errors, tool_results, outputs, events, on_error, handling)
+                return self._finish_tool_stage_error(
+                    stage.stage_id,
+                    errors,
+                    tool_results,
+                    outputs,
+                    events,
+                    on_error,
+                    handling,
+                    context=context,
+                    invocation_index=invocation_index,
+                )
             state.stage_locals[f"tool:{tool_id}"] = arguments
             request = ToolInvocationRequest(
                 tool_id=tool_id,
@@ -3211,7 +3245,17 @@ class DefaultStageExecutor:
                 outputs[tool_id] = dict(tool_result.payload)
             if error is not None:
                 errors.append(error)
-                return self._finish_tool_stage_error(stage.stage_id, errors, tool_results, outputs, events, on_error, handling)
+                return self._finish_tool_stage_error(
+                    stage.stage_id,
+                    errors,
+                    tool_results,
+                    outputs,
+                    events,
+                    on_error,
+                    handling,
+                    context=context,
+                    invocation_index=invocation_index,
+                )
 
         return StageResult(status="success", outputs=outputs, tool_results=tool_results, events=events)
 
@@ -3224,7 +3268,57 @@ class DefaultStageExecutor:
         events: list[RuntimeTraceEvent],
         on_error: str,
         handling: Mapping[str, Any],
+        context: PersonaRuntimeContext | None = None,
+        invocation_index: int | None = None,
     ) -> StageResult:
+        # WS-7 W7-M3 evidence-only: handled classifications (on_error
+        # "continue" and "route_to_error_stage") are attributed as
+        # ``error_classified`` records. The classification mirrors the
+        # error-stage governance gate: a policy-coded or critical error is
+        # recorded as ``refused`` (it can never be handler-eligible through
+        # evidence conversion, commission §4), any other error as ``handled``.
+        # No behaviour change — the returned StageResult is byte-identical.
+        # The unhandled ``fail`` path records nothing here: its termination
+        # attribution belongs to the transition router's ``termination``
+        # evidence (unhandled_error), never to a handled classification.
+        if context is not None and errors and on_error in ("continue", "route_to_error_stage"):
+            classified_error = dict(errors[-1])
+            classified_code = str(classified_error.get("code") or "").strip()
+            classified_severity = str(classified_error.get("severity") or "error").strip()
+            classified_metadata = (
+                dict(classified_error.get("metadata"))
+                if isinstance(classified_error.get("metadata"), Mapping)
+                else {}
+            )
+            carried_subsystem = str(classified_metadata.get("ws7_origin_subsystem") or "").strip()
+            origin_subsystem = carried_subsystem or "tool"
+            carried_original = str(classified_metadata.get("ws7_original_code") or "").strip()
+            carried_causal = str(classified_metadata.get("ws7_causal_reference") or "").strip()
+            if not carried_causal:
+                carried_causal = (
+                    f"error-origin:{origin_subsystem}:{classified_code or 'unknown'}:"
+                    f"{classified_metadata.get('tool_id') or stage_id}"
+                )
+            governance_refused = classified_code.startswith("runtime.policy.") or (
+                classified_severity == "critical"
+            )
+            self._ws7_record_error_termination(
+                context,
+                stage_id=stage_id,
+                invocation_index=int(invocation_index if invocation_index is not None else 0),
+                event_kind="error_classified",
+                canonical_error_code=classified_code or "runtime.tool.error",
+                severity=classified_severity,
+                origin_subsystem=origin_subsystem,
+                origin_execution_scope="stage",
+                causal_chain_reference=carried_causal,
+                original_error_code=carried_original or None,
+                original_code_absent_reason=(
+                    None if carried_original else "no_original_code_available"
+                ),
+                handling_disposition="refused" if governance_refused else "handled",
+                governance_disposition="refused" if governance_refused else "admitted",
+            )
         if on_error == "continue":
             return StageResult(
                 status="handled_error",
@@ -8169,6 +8263,59 @@ class DefaultStageExecutor:
                             errors=errors,
                             events=events,
                         )
+                    # WS-7 W7-M3 evidence-only: a composite stage with
+                    # propagate_errors=False classifies the propagated sub-stage
+                    # error as handled; the same policy/critical refusal rule
+                    # as the tool-stage and error-stage gates applies. No
+                    # behaviour change.
+                    if errors:
+                        composite_error = dict(errors[-1])
+                        composite_code = str(composite_error.get("code") or "").strip()
+                        composite_severity = str(
+                            composite_error.get("severity") or "error"
+                        ).strip()
+                        composite_metadata = (
+                            dict(composite_error.get("metadata"))
+                            if isinstance(composite_error.get("metadata"), Mapping)
+                            else {}
+                        )
+                        composite_subsystem = (
+                            str(composite_metadata.get("ws7_origin_subsystem") or "").strip()
+                            or "stage"
+                        )
+                        composite_causal = str(
+                            composite_metadata.get("ws7_causal_reference") or ""
+                        ).strip() or (
+                            f"error-origin:{composite_subsystem}:"
+                            f"{composite_code or 'unknown'}:{sub_stage_id}"
+                        )
+                        composite_refused = composite_code.startswith("runtime.policy.") or (
+                            composite_severity == "critical"
+                        )
+                        self._ws7_record_error_termination(
+                            context,
+                            stage_id=stage.stage_id,
+                            invocation_index=0,
+                            event_kind="error_classified",
+                            canonical_error_code=composite_code or "runtime.stage.unexpected_exception",
+                            severity=composite_severity,
+                            origin_subsystem=composite_subsystem,
+                            origin_execution_scope="stage",
+                            causal_chain_reference=composite_causal,
+                            original_error_code=(
+                                str(composite_metadata.get("ws7_original_code") or "").strip()
+                                or None
+                            ),
+                            original_code_absent_reason=(
+                                None
+                                if str(composite_metadata.get("ws7_original_code") or "").strip()
+                                else "no_original_code_available"
+                            ),
+                            handling_disposition="refused" if composite_refused else "handled",
+                            governance_disposition=(
+                                "refused" if composite_refused else "admitted"
+                            ),
+                        )
                     handled_events: list[RuntimeTraceEvent] = []
                     self._emit_event(
                         state,
@@ -8250,6 +8397,45 @@ class DefaultStageExecutor:
 
         governance_error = bool(str(incoming_error.get("code", "")).startswith("runtime.policy.")) or incoming_error.get("severity") == "critical"
         events: list[RuntimeTraceEvent] = []
+        # WS-7 W7-M3 evidence-only: both the handled and the governance-refused
+        # classification outcomes are attributed as ``error_classified``
+        # records. A refused classification records handling_disposition
+        # ``refused`` (a governance refusal can never become handler-eligible
+        # through evidence conversion, commission §4/§11); the handled outcome
+        # records ``handled``. No behaviour change — the returned StageResult
+        # values and the gate condition are byte-identical.
+        classified_code = str(incoming_error.get("code") or "").strip()
+        classified_severity = str(incoming_error.get("severity") or "error").strip()
+        classified_metadata = (
+            dict(incoming_error.get("metadata"))
+            if isinstance(incoming_error.get("metadata"), Mapping)
+            else {}
+        )
+        classified_subsystem = (
+            str(classified_metadata.get("ws7_origin_subsystem") or "").strip() or "stage"
+        )
+        classified_causal = str(classified_metadata.get("ws7_causal_reference") or "").strip() or (
+            f"error-origin:{classified_subsystem}:"
+            f"{classified_code or 'unknown'}:{stage.stage_id}"
+        )
+        classified_original = str(classified_metadata.get("ws7_original_code") or "").strip()
+        self._ws7_record_error_termination(
+            context,
+            stage_id=stage.stage_id,
+            invocation_index=0,
+            event_kind="error_classified",
+            canonical_error_code=classified_code or "runtime.stage.missing_error_context",
+            severity=classified_severity,
+            origin_subsystem=classified_subsystem,
+            origin_execution_scope="stage",
+            causal_chain_reference=classified_causal,
+            original_error_code=classified_original or None,
+            original_code_absent_reason=(
+                None if classified_original else "no_original_code_available"
+            ),
+            handling_disposition="refused" if governance_error else "handled",
+            governance_disposition="refused" if governance_error else "admitted",
+        )
         if not governance_error:
             self._emit_event(
                 state,
@@ -9414,6 +9600,58 @@ class DefaultStageExecutor:
                     ),
                     execution_disposition="not_dispatched",
                 )
+            # WS-7 W7-M3 evidence-only: the raised tool error is attributed
+            # at its projection boundary. Originating identity comes from the
+            # additive ws7 carriage metadata when present (provider/tool
+            # adapter attribution), falling back to the raw upstream error's
+            # own code; absence is explicit, never fabricated (commission
+            # §2.1). Recording changes no dispatch, no admission and no
+            # retry behaviour.
+            upstream_metadata = (
+                error["metadata"].get("upstream_metadata")
+                if isinstance(error["metadata"].get("upstream_metadata"), Mapping)
+                else {}
+            )
+            carried_subsystem = str(upstream_metadata.get("ws7_origin_subsystem") or "").strip()
+            if carried_subsystem:
+                origin_subsystem = carried_subsystem
+            elif "provider" in raw_origin or raw_origin == "workspace_adapter":
+                origin_subsystem = "provider"
+            else:
+                origin_subsystem = "tool"
+            carried_original = str(upstream_metadata.get("ws7_original_code") or "").strip()
+            carried_causal = str(upstream_metadata.get("ws7_causal_reference") or "").strip()
+            if not carried_original:
+                raw_error_payload = error["metadata"].get("error")
+                if (
+                    isinstance(raw_error_payload, Mapping)
+                    and str(raw_error_payload.get("code") or "").strip()
+                ):
+                    carried_original = str(raw_error_payload["code"]).strip()
+            original_code_absent_reason = (
+                None if carried_original else "no_original_code_available"
+            )
+            if not carried_causal:
+                carried_causal = (
+                    f"error-origin:{origin_subsystem}:{raw_code}:"
+                    f"{request.tool_id}"
+                )
+            self._ws7_record_error_termination(
+                context,
+                stage_id=str(request.stage_id),
+                invocation_index=int(request.invocation_index or 0),
+                event_kind="error_raised",
+                canonical_error_code=raw_code,
+                severity=raw_severity,
+                origin_subsystem=origin_subsystem,
+                origin_execution_scope=(
+                    "provider" if origin_subsystem == "provider" else "tool"
+                ),
+                causal_chain_reference=carried_causal,
+                original_error_code=carried_original or None,
+                original_code_absent_reason=original_code_absent_reason,
+                governance_disposition="admitted",
+            )
             return result, events, error
         return result, events, None
 
@@ -10585,6 +10823,105 @@ class DefaultStageExecutor:
             evidence=payload,
         )
         journal.record_governance_evidence(record)
+
+    def _ws7_record_error_termination(
+        self,
+        context: PersonaRuntimeContext,
+        *,
+        stage_id: str,
+        invocation_index: int,
+        event_kind: str,
+        canonical_error_code: str,
+        severity: str,
+        origin_subsystem: str,
+        origin_execution_scope: str,
+        causal_chain_reference: str,
+        handling_disposition: str = "unavailable",
+        governance_disposition: str = "unavailable",
+        original_error_code: str | None = None,
+        original_code_absent_reason: str | None = None,
+        termination_kind: str | None = None,
+        termination_reason: str | None = None,
+        transition_reference: str | None = None,
+    ) -> None:
+        """Record one error/termination evidence record (WS-7 M3).
+
+        Commission AUTHORITY-CHORAIS-MVP-ER-01-WS7-M3-...-01 §§2–7: each call
+        attributes one error event (raised, classified, transition-selected or
+        terminating) with its originating identity, causal-chain reference,
+        handled/unhandled/refused classification, governance disposition and
+        canonical-JSON SHA-256 evidence digest, journalled through the
+        accepted-output-journal error-termination namespace.
+
+        Evidence-only: this method never retries a failed operation, invokes
+        no handler, changes no transition selection, no governance admission,
+        no termination classification and no execution ceiling (commission
+        §2.2). The event sequence is derived deterministically from the
+        journal's own population (no process-global counter, no randomness).
+        Failures (scope guard, schema validation, digest-verify conflict)
+        propagate fail-explicit, matching the W7-M1 governance-evidence and
+        accepted-output journal-write precedents.
+        """
+
+        # Evidence must never alter execution outcomes (commission §2.2).
+        # Stage errors may carry legacy diagnostic vocabularies (e.g.
+        # binding.*) with no runtime.* canonical classification; recording is
+        # skipped as explicit evidence absence — no canonical code is
+        # invented and no execution behaviour changes. Unmapped-identity
+        # remediation is Authority-reserved.
+        if not canonical_error_code.startswith("runtime."):
+            return
+        execution_id = str(getattr(context, "trace_id", "") or "")
+        journal = journal_for_execution(execution_id, self)
+        event_sequence = journal.error_termination_sequence(
+            stage_id, invocation_index, event_kind
+        )
+        # Causal-chain derivation (commission §3.1): a downstream event
+        # (classified / transition-selected / terminating) references the
+        # identity of the originating "error_raised" record for this stage
+        # when one exists, so the causal chain is reconstructable from the
+        # journal alone. Caller-provided carriage remains the fallback.
+        if event_kind != "error_raised":
+            prior = [
+                record
+                for record in journal.error_termination_records()
+                if record.stage_id == stage_id and record.event_kind == "error_raised"
+            ]
+            if prior:
+                raised = max(prior, key=lambda r: (r.invocation_index, r.event_sequence))
+                derived = str(raised.payload.get("event_reference") or "").strip()
+                if derived:
+                    causal_chain_reference = derived
+        payload = error_termination_record(
+            execution_id=execution_id,
+            stage_id=stage_id,
+            invocation_index=invocation_index,
+            event_kind=event_kind,
+            event_sequence=event_sequence,
+            canonical_error_code=canonical_error_code,
+            severity=severity,
+            origin_subsystem=origin_subsystem,
+            origin_execution_scope=origin_execution_scope,
+            causal_chain_reference=causal_chain_reference,
+            handling_disposition=handling_disposition,
+            governance_disposition=governance_disposition,
+            original_error_code=original_error_code,
+            original_code_absent_reason=original_code_absent_reason,
+            termination_kind=termination_kind,
+            termination_reason=termination_reason,
+            transition_reference=transition_reference,
+        )
+        digest = output_digest(dict(payload))
+        record = JournalledErrorTermination(
+            execution_id=execution_id,
+            stage_id=stage_id,
+            invocation_index=invocation_index,
+            event_kind=event_kind,
+            event_sequence=event_sequence,
+            record_digest=digest,
+            payload=payload,
+        )
+        journal.record_error_termination(record)
 
     def _ws3a_emit_refusal(
         self,

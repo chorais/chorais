@@ -1,7 +1,72 @@
 from __future__ import annotations
 
 import json
-from typing import Any
+from typing import Any, Mapping
+
+# ---------------------------------------------------------------------------
+# WS-7 W7-M3 typed error-origin carriage (commission §9.1: ``errors.py`` —
+# "Typed error-origin carriage"). Additive metadata keys only: no exception
+# class hierarchy, signature, or existing key changes. The carriage lets an
+# originating subsystem identity (and its causal reference) survive error
+# propagation through the runtime layers without changing any canonical error
+# identity, severity or governance classification (commission §2.1).
+# ---------------------------------------------------------------------------
+
+# Metadata key carrying the originating subsystem vocabulary (e.g. "provider",
+# "tool", "stage", "member", "scena", "execution", "router"). Kept open-validated
+# at the record boundary; the key itself is the carriage contract.
+WS7_ORIGIN_SUBSYSTEM_KEY = "ws7_origin_subsystem"
+# Metadata key carrying the earliest evidenced diagnostic identity (e.g. an
+# X5 code, an MCP raw code, an exception class name). Absence is explicit —
+# the key is omitted when no originating identity is available.
+WS7_ORIGINAL_CODE_KEY = "ws7_original_code"
+# Metadata key carrying the causal-chain reference linking this error to its
+# originating evidence (``error-origin:...`` or a prior error-termination
+# record reference).
+WS7_CAUSAL_REFERENCE_KEY = "ws7_causal_reference"
+# Metadata key carrying the exception TYPE name of a swallowed conversion
+# failure (evidence-only carriage for the accepted silent-swallow sites; the
+# swallow semantics themselves are preserved unchanged).
+WS7_CONVERSION_FAILURE_KEY = "ws7_conversion_failure"
+
+
+def attach_error_origin(
+    error: Mapping[str, Any],
+    *,
+    origin_subsystem: str | None = None,
+    original_error_code: str | None = None,
+    causal_reference: str | None = None,
+    conversion_failure: str | None = None,
+) -> dict[str, Any]:
+    """Return a NEW canonical error mapping with additive W7-M3 origin carriage.
+
+    Mirrors the W7-M2 ``ws7_origin_present`` compatibility style: additive
+    metadata keys merged ONLY when absent, so legacy constructions that
+    already carry these keys remain byte-identical and the input mapping is
+    never mutated. No top-level canonical key (severity/code/message/origin/
+    metadata) is added or changed; origin identity, severity and governance
+    classification are untouched (commission §2.1).
+    """
+
+    base_metadata = error.get("metadata")
+    metadata: dict[str, Any] = dict(base_metadata) if isinstance(base_metadata, Mapping) else {}
+    carriage: tuple[tuple[str, Any], ...] = (
+        (WS7_ORIGIN_SUBSYSTEM_KEY, origin_subsystem),
+        (WS7_ORIGINAL_CODE_KEY, original_error_code),
+        (WS7_CAUSAL_REFERENCE_KEY, causal_reference),
+        (WS7_CONVERSION_FAILURE_KEY, conversion_failure),
+    )
+    for key, value in carriage:
+        if value is None:
+            continue
+        text = str(value).strip()
+        if not text:
+            continue
+        if key not in metadata:
+            metadata[key] = text
+    carried = dict(error)
+    carried["metadata"] = metadata
+    return carried
 
 
 def context_snapshot_from_context(context: Any) -> dict[str, Any]:

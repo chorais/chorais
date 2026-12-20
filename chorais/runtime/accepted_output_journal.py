@@ -139,6 +139,58 @@ __all__ = [
 # carrying ``member_id``/``output_index``).
 ACCEPTED_OUTPUT_JOURNAL_SCHEMA_VERSION = "accepted-output-journal:2"
 
+# WS-7 W7-M3 (commission AUTHORITY-CHORAIS-MVP-ER-01-WS7-M3-ERROR-
+# PROPAGATION-TERMINATION-AND-EVIDENCE-INTEGRITY-IMPLEMENTATION-COMMISSION-01
+# §6/§7): error-termination evidence schema. Additive namespace only — the
+# four pre-existing record namespaces (accepted outputs, collective results,
+# collective outcomes, governance evidence) keep their identity tuples,
+# digest algorithms and record shapes byte-identical.
+WS7_ERROR_TERMINATION_SCHEMA_VERSION = "ws7-error-termination:1.0"
+
+# Closed event-kind vocabulary (commission §7 identity dimensions). New kinds
+# require separate Authority direction; unknown values fail typed validation.
+WS7_ERROR_TERMINATION_EVENT_KINDS: tuple[str, ...] = (
+    "error_raised",
+    "error_classified",
+    "transition_selected",
+    "termination",
+)
+
+# Handled/unhandled/refused classification (commission §4). ``unavailable``
+# is the explicit-absence value: missing classification evidence is recorded
+# as absence, never fabricated.
+WS7_ERROR_TERMINATION_HANDLING_DISPOSITIONS: tuple[str, ...] = (
+    "handled",
+    "unhandled",
+    "refused",
+    "unavailable",
+)
+
+# Governance disposition vocabulary (commission §3.1 logical fields).
+WS7_ERROR_TERMINATION_GOVERNANCE_DISPOSITIONS: tuple[str, ...] = (
+    "admitted",
+    "refused",
+    "unavailable",
+)
+
+# Termination kinds reuse the accepted ``NextStepKind`` values (runtime_classes
+# L102) — the only closed termination enum. NO new termination kind is
+# authorised (commission §6.1); the tuple is duplicated here rather than
+# imported to keep this module free of runtime_classes import cycles.
+WS7_ERROR_TERMINATION_KINDS: tuple[str, ...] = (
+    "next_stage",
+    "terminate_success",
+    "terminate_error",
+)
+
+# Accepted V5 execution severity vocabulary (W7-M2 severity contract).
+WS7_ERROR_TERMINATION_SEVERITIES: tuple[str, ...] = (
+    "info",
+    "warning",
+    "error",
+    "critical",
+)
+
 
 class JournalConflictError(Exception):
     """A second accepted-output record contradicts an existing record.
@@ -313,6 +365,219 @@ class GovernanceEvidenceRecord:
 
 
 @dataclass(frozen=True, slots=True)
+class ErrorTerminationRecord:
+    """One attributable error/termination evidence record (WS-7 W7-M3).
+
+    Identity: ``(execution_id, stage_id, invocation_index, event_kind,
+    event_sequence)`` — the minimum stable tuple per commission §7.
+    ``event_sequence`` is a deterministic within-scope ordinal (count of
+    existing records with the same ``(stage_id, invocation_index,
+    event_kind)`` at write time) that distinguishes multiple errors within
+    one invocation; no process-global counter and no randomness is involved.
+
+    Integrity: ``record_digest`` — canonical-JSON SHA-256 digest of
+    ``payload`` (same convention as every record in this journal), verified
+    at write time and recomputable for tamper detection.
+
+    Payload: the canonical error-termination evidence mapping (schema
+    ``ws7-error-termination:1.0``; built by ``error_termination_record``
+    below). Deep-copied on store and on retrieval (EMJ-S05 isolation).
+
+    ``record_version`` is ``1`` for the initial W7-M3 record shape.
+    """
+
+    # Identity
+    execution_id: str
+    stage_id: str
+    invocation_index: int
+    event_kind: str
+    event_sequence: int
+    # Integrity
+    record_digest: str
+    # Payload (deep-copied by the journal on store and on retrieval)
+    payload: Mapping[str, Any]
+    record_version: int = 1
+
+
+def _require_error_termination_string(field_name: str, value: Any) -> str:
+    """Require a non-empty string field; fail typed, never fabricate."""
+
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(
+            f"error-termination record field {field_name!r} must be a "
+            f"non-empty string, got {value!r}"
+        )
+    return value.strip()
+
+
+def error_termination_record(
+    *,
+    execution_id: str,
+    stage_id: str,
+    invocation_index: int,
+    event_kind: str,
+    event_sequence: int,
+    canonical_error_code: str,
+    severity: str,
+    origin_subsystem: str,
+    origin_execution_scope: str,
+    causal_chain_reference: str,
+    handling_disposition: str = "unavailable",
+    governance_disposition: str = "unavailable",
+    original_error_code: str | None = None,
+    original_code_absent_reason: str | None = None,
+    termination_kind: str | None = None,
+    termination_reason: str | None = None,
+    transition_reference: str | None = None,
+) -> dict[str, Any]:
+    """Authoritative error-termination evidence record builder (W7-M3).
+
+    Keyword-only, additive evidence-only builder mirroring the W7-M1
+    ``governance_evidence_record`` style. Enforces the closed event-kind,
+    disposition, severity and termination-kind vocabularies at construction
+    time (unknown values fail typed validation) and omits absent optional
+    values rather than fabricating them (commission §2.1 mandatory absence
+    semantics).
+
+    Evidence-only (commission §2.2): the returned mapping records evidence
+    about an error or termination; it retries nothing, invokes no handler,
+    changes no transition, no governance admission and no execution ceiling.
+    """
+
+    execution_id = _require_error_termination_string("execution_id", execution_id)
+    stage_id = _require_error_termination_string("stage_id", stage_id)
+    if not isinstance(invocation_index, int) or isinstance(invocation_index, bool):
+        raise TypeError("invocation_index must be an int")
+    if not isinstance(event_sequence, int) or isinstance(event_sequence, bool):
+        raise TypeError("event_sequence must be an int")
+    if invocation_index < 0 or event_sequence < 0:
+        raise ValueError(
+            "invocation_index and event_sequence must be non-negative, got "
+            f"invocation_index={invocation_index!r}, event_sequence={event_sequence!r}"
+        )
+    if event_kind not in WS7_ERROR_TERMINATION_EVENT_KINDS:
+        raise ValueError(
+            "error-termination event_kind must be one of "
+            f"{WS7_ERROR_TERMINATION_EVENT_KINDS}, got {event_kind!r}"
+        )
+    if handling_disposition not in WS7_ERROR_TERMINATION_HANDLING_DISPOSITIONS:
+        raise ValueError(
+            "error-termination handling_disposition must be one of "
+            f"{WS7_ERROR_TERMINATION_HANDLING_DISPOSITIONS}, got "
+            f"{handling_disposition!r}"
+        )
+    if governance_disposition not in WS7_ERROR_TERMINATION_GOVERNANCE_DISPOSITIONS:
+        raise ValueError(
+            "error-termination governance_disposition must be one of "
+            f"{WS7_ERROR_TERMINATION_GOVERNANCE_DISPOSITIONS}, got "
+            f"{governance_disposition!r}"
+        )
+    canonical_error_code = _require_error_termination_string(
+        "canonical_error_code", canonical_error_code
+    )
+    # Canonical execution identity belongs to the runtime.* vocabulary
+    # (W7-M2 D-2). Unknown codes are classified explicitly by the W7-M2
+    # taxonomy; the record builder rejects values outside the vocabulary so
+    # a non-canonical identity can never masquerade as canonical evidence.
+    # Diagnostic identities from other vocabularies (X5, binding.*, E-* …)
+    # are carried as original_error_code, never as canonical_error_code.
+    if not canonical_error_code.startswith("runtime."):
+        raise ValueError(
+            "error-termination canonical_error_code must use the runtime.* "
+            f"canonical vocabulary, got {canonical_error_code!r}"
+        )
+    if severity not in WS7_ERROR_TERMINATION_SEVERITIES:
+        raise ValueError(
+            "error-termination severity must be one of "
+            f"{WS7_ERROR_TERMINATION_SEVERITIES}, got {severity!r}"
+        )
+    origin_subsystem = _require_error_termination_string(
+        "origin_subsystem", origin_subsystem
+    )
+    origin_execution_scope = _require_error_termination_string(
+        "origin_execution_scope", origin_execution_scope
+    )
+    causal_chain_reference = _require_error_termination_string(
+        "causal_chain_reference", causal_chain_reference
+    )
+
+    # Original diagnostic identity: exactly one of the explicit value or the
+    # explicit absence reason (NEG01) — never both, never neither.
+    has_original = bool(original_error_code and str(original_error_code).strip())
+    has_absence = bool(
+        original_code_absent_reason and str(original_code_absent_reason).strip()
+    )
+    if has_original and has_absence:
+        raise ValueError(
+            "error-termination record must carry original_error_code XOR "
+            "original_code_absent_reason, not both"
+        )
+    if not has_original and not has_absence:
+        raise ValueError(
+            "error-termination record requires original_error_code or an "
+            "explicit original_code_absent_reason (missing original error "
+            "identity is never silently accepted)"
+        )
+
+    record: dict[str, Any] = {
+        "schema_version": WS7_ERROR_TERMINATION_SCHEMA_VERSION,
+        "event_reference": (
+            f"error-termination:{execution_id}:{stage_id}:"
+            f"{invocation_index}:{event_kind}:{event_sequence}"
+        ),
+        "execution_id": execution_id,
+        "stage_id": stage_id,
+        "invocation_index": invocation_index,
+        "event_kind": event_kind,
+        "event_sequence": event_sequence,
+        "canonical_error_code": canonical_error_code,
+        "severity": severity,
+        "origin_subsystem": origin_subsystem,
+        "origin_execution_scope": origin_execution_scope,
+        "causal_chain_reference": causal_chain_reference,
+        "handling_disposition": handling_disposition,
+        "governance_disposition": governance_disposition,
+    }
+    if has_original:
+        record["original_error_code"] = str(original_error_code).strip()
+    else:
+        record["original_code_absent_reason"] = str(original_code_absent_reason).strip()
+
+    # Termination-kind/reason attribution only on termination events
+    # (NEG08: a termination without a reason is rejected, never defaulted);
+    # transition-reference attribution only on transition-selected events.
+    if event_kind == "termination":
+        if termination_kind not in WS7_ERROR_TERMINATION_KINDS:
+            raise ValueError(
+                "error-termination termination_kind must be one of "
+                f"{WS7_ERROR_TERMINATION_KINDS}, got {termination_kind!r}"
+            )
+        termination_reason = _require_error_termination_string(
+            "termination_reason", termination_reason
+        )
+        record["termination_kind"] = termination_kind
+        record["termination_reason"] = termination_reason
+    else:
+        if termination_kind is not None or (
+            termination_reason and str(termination_reason).strip()
+        ):
+            raise ValueError(
+                "termination_kind/termination_reason are only valid on "
+                f"event_kind 'termination', got event_kind {event_kind!r}"
+            )
+    if event_kind == "transition_selected":
+        record["transition_reference"] = _require_error_termination_string(
+            "transition_reference", transition_reference
+        )
+    elif transition_reference is not None and str(transition_reference).strip():
+        raise ValueError(
+            "transition_reference is only valid on event_kind "
+            f"'transition_selected', got event_kind {event_kind!r}"
+        )
+    return record
+
+
+@dataclass(frozen=True, slots=True)
 class AcceptedOutputRecord:
     """One accepted persona output, recorded at the acceptance boundary.
 
@@ -432,6 +697,12 @@ class AcceptedOutputJournal:
         # enforcement_point, decision_sequence), same scope/integrity
         # contract as accepted-output records.
         self._governance_evidence: dict[tuple, GovernanceEvidenceRecord] = {}
+        # WS-7 W7-M3: error-termination evidence records keyed by
+        # (execution_id, stage_id, invocation_index, event_kind,
+        # event_sequence), same scope/integrity contract as accepted-output
+        # records. Separate namespace: no pre-existing identity tuple,
+        # digest algorithm or record shape is changed.
+        self._error_terminations: dict[tuple, ErrorTerminationRecord] = {}
 
     @property
     def execution_id(self) -> str:
@@ -922,6 +1193,240 @@ class AcceptedOutputJournal:
             decision_sequence=record.decision_sequence,
             evidence_digest=record.evidence_digest,
             evidence=copy.deepcopy(record.evidence),
+            record_version=record.record_version,
+        )
+
+    # ------------------------------------------------------------------
+    # WS-7 W7-M3: error-termination journalling (additive, evidence-only).
+
+    def record_error_termination(
+        self, record: ErrorTerminationRecord
+    ) -> ErrorTerminationRecord:
+        """Record one error/termination evidence record; explicit duplicates.
+
+        Mirrors the accepted-output ``record`` contract exactly: execution
+        scope guard, schema-version validation, write-time digest
+        verification, idempotent identical duplicates and loud
+        ``JournalConflictError`` on digest conflict (no silent overwrite,
+        ever).
+
+        Evidence-only (commission §2.2): recording evidence retries no
+        operation, invokes no handler, changes no transition and alters no
+        pre-existing record's identity or digest.
+        """
+
+        frozen = self._frozen_error_termination(record)
+        if frozen.execution_id != self._execution_id:
+            raise ValueError(
+                "error-termination record execution identity mismatch: record "
+                f"execution_id {frozen.execution_id!r} does not match this "
+                f"journal's execution scope {self._execution_id!r}"
+            )
+        payload_schema = frozen.payload.get("schema_version")
+        if payload_schema != WS7_ERROR_TERMINATION_SCHEMA_VERSION:
+            raise ValueError(
+                "error-termination record schema_version mismatch: expected "
+                f"{WS7_ERROR_TERMINATION_SCHEMA_VERSION!r}, got {payload_schema!r}"
+            )
+        if _digest(frozen.payload) != frozen.record_digest:
+            raise ValueError(
+                "error-termination record integrity mismatch: recorded "
+                "record_digest does not match the record's payload"
+            )
+        key = (
+            frozen.execution_id,
+            frozen.stage_id,
+            int(frozen.invocation_index),
+            frozen.event_kind,
+            int(frozen.event_sequence),
+        )
+        with self._lock:
+            existing = self._error_terminations.get(key)
+            if existing is not None:
+                if existing.record_digest != frozen.record_digest:
+                    raise JournalConflictError(
+                        "conflicting error-termination record for identity "
+                        f"tuple {key[1:]}: existing digest "
+                        f"{existing.record_digest} != incoming digest "
+                        f"{frozen.record_digest}"
+                    )
+                return self._isolated_error_termination(existing)
+            self._error_terminations[key] = frozen
+        # EMJ-S05 deep-copy isolation: the write boundary hands out a
+        # mutation-isolated copy, never the stored record itself.
+        return self._isolated_error_termination(frozen)
+
+    def lookup_error_termination(
+        self,
+        stage_id: str,
+        invocation_index: int,
+        event_kind: str,
+        event_sequence: int,
+    ) -> ErrorTerminationRecord | None:
+        """Retrieve an error-termination record by its identity tuple.
+
+        Write-side evidence API (mirrors the EMR-I/EMR-II boundary): returns
+        None on explicit absence.
+        """
+
+        key = (
+            self._execution_id,
+            stage_id,
+            int(invocation_index),
+            event_kind,
+            int(event_sequence),
+        )
+        with self._lock:
+            found = self._error_terminations.get(key)
+        if found is None:
+            return None
+        return self._isolated_error_termination(found)
+
+    def error_termination_records(self) -> list[ErrorTerminationRecord]:
+        """All stored error-termination records (evidence helper; isolated)."""
+
+        with self._lock:
+            found = list(self._error_terminations.values())
+        return [self._isolated_error_termination(record) for record in found]
+
+    def error_termination_sequence(
+        self, stage_id: str, invocation_index: int, event_kind: str
+    ) -> int:
+        """Next deterministic event sequence for one (stage, invocation, kind).
+
+        Commission §7: the event sequence distinguishes multiple errors
+        within one invocation. It is derived from the journal's own recorded
+        population — deterministic within the execution, stable across
+        recorded replay, never a process-global mutable counter.
+        """
+
+        with self._lock:
+            return sum(
+                1
+                for key in self._error_terminations
+                if key[1] == stage_id
+                and key[2] == int(invocation_index)
+                and key[3] == event_kind
+            )
+
+    def verify_error_termination_integrity(
+        self, record: ErrorTerminationRecord
+    ) -> bool:
+        """Recompute the stored payload digest and compare (EMJ-S06 convention).
+
+        Mirrors ``verify_integrity``: the record's identity tuple locates the
+        AUTHORITATIVE stored record; missing records fail (``False``), never
+        fabricate an acceptance.
+        """
+
+        with self._lock:
+            found = self._error_terminations.get(
+                (
+                    record.execution_id,
+                    record.stage_id,
+                    int(record.invocation_index),
+                    record.event_kind,
+                    int(record.event_sequence),
+                )
+            )
+        if found is None:
+            return False
+        return _digest(found.payload) == found.record_digest
+
+    def reconstruct_error_termination(
+        self, record: ErrorTerminationRecord
+    ) -> Mapping[str, Any]:
+        """Journal-backed reconstruction of one recorded error/termination.
+
+        Commission §8: recorded reconstruction verifies the record's schema
+        version and digest, verifies its execution identity against this
+        journal's scope, locates the AUTHORITATIVE stored record by identity
+        and hands out an isolated deep copy of its payload. Zero provider,
+        tool or Registry/CSP calls are involved — this is a pure in-memory
+        journal operation.
+
+        Fail-explicit (NEG11/NEG12/NEG13 and fixtures F33/F34):
+        * execution-identity mismatch → ``ValueError`` (cross-execution
+          isolation);
+        * schema-version mismatch → ``ValueError``;
+        * identity not found in this journal → ``ValueError`` (missing
+          recorded evidence);
+        * incoming record digest differing from the stored record →
+          ``JournalConflictError`` (conflicting recorded evidence);
+        * stored payload no longer hashing to its recorded digest →
+          ``ValueError`` (tampered evidence).
+        """
+
+        if record.execution_id != self._execution_id:
+            raise ValueError(
+                "error-termination reconstruction execution identity mismatch: "
+                f"record execution_id {record.execution_id!r} does not match "
+                f"this journal's execution scope {self._execution_id!r}"
+            )
+        key = (
+            record.execution_id,
+            record.stage_id,
+            int(record.invocation_index),
+            record.event_kind,
+            int(record.event_sequence),
+        )
+        with self._lock:
+            found = self._error_terminations.get(key)
+        if found is None:
+            raise ValueError(
+                "error-termination reconstruction missing recorded evidence: "
+                f"no stored record for identity tuple {key[1:]}"
+            )
+        if record.record_digest != found.record_digest:
+            raise JournalConflictError(
+                "conflicting error-termination record for identity tuple "
+                f"{key[1:]}: existing digest {found.record_digest} != incoming "
+                f"digest {record.record_digest}"
+            )
+        payload_schema = found.payload.get("schema_version")
+        if payload_schema != WS7_ERROR_TERMINATION_SCHEMA_VERSION:
+            raise ValueError(
+                "error-termination reconstruction schema_version mismatch: "
+                f"expected {WS7_ERROR_TERMINATION_SCHEMA_VERSION!r}, got "
+                f"{payload_schema!r}"
+            )
+        if _digest(found.payload) != found.record_digest:
+            raise ValueError(
+                "error-termination reconstruction integrity failure: stored "
+                "payload digest does not match the recorded record_digest "
+                "(tampered evidence)"
+            )
+        return copy.deepcopy(dict(found.payload))
+
+    def _frozen_error_termination(
+        self, record: ErrorTerminationRecord
+    ) -> ErrorTerminationRecord:
+        """Deep-copy the error-termination payload away from the caller's graph."""
+
+        return ErrorTerminationRecord(
+            execution_id=record.execution_id,
+            stage_id=record.stage_id,
+            invocation_index=record.invocation_index,
+            event_kind=record.event_kind,
+            event_sequence=record.event_sequence,
+            record_digest=record.record_digest,
+            payload=copy.deepcopy(dict(record.payload)),
+            record_version=record.record_version,
+        )
+
+    def _isolated_error_termination(
+        self, record: ErrorTerminationRecord
+    ) -> ErrorTerminationRecord:
+        """Hand out a mutation-isolated copy of a stored error-termination record."""
+
+        return ErrorTerminationRecord(
+            execution_id=record.execution_id,
+            stage_id=record.stage_id,
+            invocation_index=record.invocation_index,
+            event_kind=record.event_kind,
+            event_sequence=record.event_sequence,
+            record_digest=record.record_digest,
+            payload=copy.deepcopy(record.payload),
             record_version=record.record_version,
         )
 

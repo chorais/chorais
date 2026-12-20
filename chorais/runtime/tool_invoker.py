@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any, ClassVar, Mapping, Protocol
 from uuid import NAMESPACE_URL, uuid5
 
+from .errors import attach_error_origin
 from .provider_adapter import ProviderAdapterProtocol
 from .provider_binding_v1 import capability_for_tool_id
 from .tool_governance import ToolGovernanceEnforcerProtocol
@@ -197,24 +198,38 @@ class DefaultToolInvoker:
                 },
             )
         except Exception as exc:
+            # WS-7 W7-M3 evidence-only carriage: the swallowed conversion
+            # failure keeps its accepted swallow semantics unchanged; only
+            # its exception TYPE name is carried as evidence on the eventual
+            # generic error's metadata (commission §9.1 tool_invoker grant).
+            conversion_failure: str | None = None
             if hasattr(exc, "to_canonical_error"):
                 try:
                     canonical = exc.to_canonical_error(provider_id=request.provider_id)  # type: ignore[attr-defined]
                     typed_error = self._decorate_error(canonical, error_type="binding_error")
                     self._emit_error_event(state, events, stage_id, typed_error)
                     return self._error_result(request, events, typed_error, state=state)
-                except Exception:
-                    pass
+                except Exception as conv_exc:
+                    conversion_failure = conv_exc.__class__.__name__
             error = self._decorate_error(
-                        canonical_error(
-                            code="runtime.tool.unsupported_capability",
-                            message=str(exc) or exc.__class__.__name__,
-                            origin="provider_adapter",
-                            metadata={
-                    "stage_id": stage_id,
-                    "tool_id": request.tool_id,
-                    "provider_id": request.provider_id,
-                },
+                        attach_error_origin(
+                            canonical_error(
+                                code="runtime.tool.unsupported_capability",
+                                message=str(exc) or exc.__class__.__name__,
+                                origin="provider_adapter",
+                                metadata={
+                                    "stage_id": stage_id,
+                                    "tool_id": request.tool_id,
+                                    "provider_id": request.provider_id,
+                                },
+                            ),
+                            origin_subsystem="provider",
+                            original_error_code=exc.__class__.__name__,
+                            causal_reference=(
+                                f"error-origin:provider:{exc.__class__.__name__}:"
+                                f"{request.tool_id}"
+                            ),
+                            conversion_failure=conversion_failure,
                         ),
                         error_type="provider_error",
                     )
@@ -235,12 +250,24 @@ class DefaultToolInvoker:
             context=context,
         )
         if not envelope.success:
+            # WS-7 W7-M3: the provider envelope's canonical error (already
+            # carrying additive ws7 origin carriage from the provider adapter)
+            # rides through unchanged; the missing-envelope fallback carries
+            # the same additive origin carriage. Existing metadata keys are
+            # never clobbered (additive only-when-absent).
             error = envelope.canonical_errors[0] if envelope.canonical_errors else self._decorate_error(
-                                                                                       canonical_error(
-                                                                                           code="runtime.tool.invocation_failed",
-                                                                                           message="Provider invocation failed",
-                                                                                           origin="provider_adapter",
-                                                                                           metadata={"stage_id": stage_id, "provider_id": request.provider_id},
+                                                                                       attach_error_origin(
+                                                                                           canonical_error(
+                                                                                               code="runtime.tool.invocation_failed",
+                                                                                               message="Provider invocation failed",
+                                                                                               origin="provider_adapter",
+                                                                                               metadata={"stage_id": stage_id, "provider_id": request.provider_id},
+                                                                                           ),
+                                                                                           origin_subsystem="provider",
+                                                                                           causal_reference=(
+                                                                                               "error-origin:provider:unknown:"
+                                                                                               f"{request.tool_id}"
+                                                                                           ),
                                                                                        ),
                                                                                        error_type="execution_error",
                                                                                    )
@@ -616,6 +643,12 @@ class DefaultToolInvoker:
         return to_canonical_dict({"value": merged})["value"]
 
     def _decorate_error(self, error: Mapping[str, Any], *, error_type: str) -> CanonicalError:
+        # WS-7 W7-M3: provider-origin carriage (``ws7_origin_subsystem`` and
+        # sibling keys attached by ``attach_error_origin``) rides through this
+        # decorator unchanged — the metadata merge below only sets the
+        # error_code/error_message/error_type keys and never clobbers additive
+        # origin keys (additive only-when-absent; legacy constructions without
+        # the keys remain byte-identical).
         code = str(error.get("code") or "runtime.tool.invocation_failed")
         message = str(error.get("message") or "Tool invocation failed")
         origin = str(error.get("origin") or "tool_invoker")

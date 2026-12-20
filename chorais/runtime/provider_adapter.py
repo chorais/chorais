@@ -10,6 +10,7 @@ from .provider_binding_v1 import (
     capability_for_tool_id,
     is_mcp_provider_id,
 )
+from .errors import attach_error_origin
 from .runtime_classes import CanonicalError, PersonaRuntimeContext, canonical_error, to_canonical_dict
 
 
@@ -300,6 +301,12 @@ class DefaultProviderAdapter:
                 context=context,
             )
         except Exception as exc:
+            # WS-7 W7-M3 evidence-only carriage: the swallowed conversion
+            # failure keeps its accepted swallow semantics unchanged; only
+            # its exception TYPE name is carried as evidence on the eventual
+            # generic error's metadata (commission §9.1 provider_adapter
+            # grant — "Preserve provider-conversion failure evidence").
+            conversion_failure: str | None = None
             if hasattr(exc, "to_canonical_error"):
                 try:
                     canonical = exc.to_canonical_error(provider_id=target.provider_id)  # type: ignore[attr-defined]
@@ -309,17 +316,26 @@ class DefaultProviderAdapter:
                         raw_response={"exception_type": exc.__class__.__name__},
                         canonical_errors=(to_canonical_dict({"value": dict(canonical)})["value"],),
                     )
-                except Exception:
-                    pass
-            error = canonical_error(
-                code="runtime.tool.invocation_failed",
-                origin="workspace_adapter",
-                message=str(exc) or exc.__class__.__name__,
-                metadata={
-                    "provider_id": target.provider_id,
-                    "tool_id": target.resolved_tool_id,
-                    "backend_route": target.backend_route,
-                },
+                except Exception as conv_exc:
+                    conversion_failure = conv_exc.__class__.__name__
+            error = attach_error_origin(
+                canonical_error(
+                    code="runtime.tool.invocation_failed",
+                    origin="workspace_adapter",
+                    message=str(exc) or exc.__class__.__name__,
+                    metadata={
+                        "provider_id": target.provider_id,
+                        "tool_id": target.resolved_tool_id,
+                        "backend_route": target.backend_route,
+                    },
+                ),
+                origin_subsystem="provider",
+                original_error_code=exc.__class__.__name__,
+                causal_reference=(
+                    f"error-origin:provider:{exc.__class__.__name__}:"
+                    f"{target.resolved_tool_id}"
+                ),
+                conversion_failure=conversion_failure,
             )
             return ProviderInvocationEnvelope(
                 success=False,
@@ -331,13 +347,26 @@ class DefaultProviderAdapter:
         if isinstance(response, Mapping) and str(response.get("execution_status") or "").lower() == "error":
             error_payload = response.get("error")
             if isinstance(error_payload, Mapping):
-                error_record = {
-                    "severity": str(error_payload.get("severity") or "error"),
-                    "code": str(error_payload.get("code") or "runtime.tool.invocation_failed"),
-                    "origin": str(error_payload.get("origin") or "workspace_adapter"),
-                    "message": str(error_payload.get("message") or "Tool execution failed"),
-                    "metadata": to_canonical_dict({"value": dict(error_payload.get("metadata") or {})})["value"],
-                }
+                # WS-7 W7-M3 evidence-only carriage: the raw payload's own
+                # error identity rides the metadata as the original diagnostic
+                # code (omitted when the payload carries none — explicit
+                # absence, never fabricated).
+                raw_payload_code = str(error_payload.get("code") or "").strip()
+                error_record = attach_error_origin(
+                    {
+                        "severity": str(error_payload.get("severity") or "error"),
+                        "code": str(error_payload.get("code") or "runtime.tool.invocation_failed"),
+                        "origin": str(error_payload.get("origin") or "workspace_adapter"),
+                        "message": str(error_payload.get("message") or "Tool execution failed"),
+                        "metadata": to_canonical_dict({"value": dict(error_payload.get("metadata") or {})})["value"],
+                    },
+                    origin_subsystem="provider",
+                    original_error_code=raw_payload_code or None,
+                    causal_reference=(
+                        f"error-origin:provider:{raw_payload_code or 'unknown'}:"
+                        f"{target.resolved_tool_id}"
+                    ),
+                )
                 return ProviderInvocationEnvelope(
                     success=False,
                     normalized_output=None,

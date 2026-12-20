@@ -3,6 +3,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Mapping, Protocol
 
+from .accepted_output_journal import (
+    ErrorTerminationRecord,
+    error_termination_record,
+    journals_for_execution_id,
+    output_digest,
+)
 from .executable_plan import ExecutableTransition, PredicateIR
 from .predicate_evaluator import PredicateEvaluatorProtocol
 from .runtime_classes import (
@@ -28,6 +34,121 @@ class TransitionRouter(Protocol):
         stage_result: StageResult,
     ) -> NextStep:
         ...
+
+
+def _ws7_record_router_evidence(
+    *,
+    context: PersonaRuntimeContext,
+    stage_id: str,
+    stage_result: StageResult,
+    event_kind: str,
+    handling_disposition: str,
+    governance_disposition: str,
+    termination_kind: str | None = None,
+    termination_reason: str | None = None,
+    transition_reference: str | None = None,
+) -> None:
+    """Record router error/termination evidence (WS-7 W7-M3).
+
+    Commission §9.1: ``transition_router.py`` is certified for EVIDENCE
+    ATTRIBUTION ONLY — no selection change, no trace-event change and no
+    routing-metadata change. This helper writes an error-termination record
+    into the execution's existing accepted-output journal (reached through
+    the read-only ``journals_for_execution_id`` accessor; the router owns no
+    journal and never creates one). When no journal exists for the execution
+    the record is skipped (explicit absence — never a second journal, never
+    a fabricated record).
+
+    Fail-explicit on evidence-construction errors, mirroring the W7-M1/W7-M3
+    journal-write precedents. Zero behavioural effect on the returned
+    ``NextStep``: termination kinds, reasons and selection logic are
+    untouched (W7-M4 obligations remain reserved).
+    """
+
+    execution_id = str(getattr(context, "trace_id", "") or "")
+    journals = journals_for_execution_id(execution_id)
+    if not journals:
+        return
+    errors = tuple(getattr(stage_result, "errors", ()) or ())
+    if not errors:
+        return
+    first_error = dict(errors[0])
+    canonical_code = str(first_error.get("code") or "").strip()
+    if not canonical_code:
+        return
+    # Evidence must never alter execution outcomes (commission §2.2). Stage
+    # errors may carry legacy diagnostic vocabularies (e.g. binding.*) that
+    # have no runtime.* canonical classification; recording them is skipped
+    # as explicit evidence absence — no canonical code is invented and no
+    # execution behaviour changes. Unmapped-identity remediation is
+    # Authority-reserved.
+    if not canonical_code.startswith("runtime."):
+        return
+    error_metadata = (
+        dict(first_error.get("metadata"))
+        if isinstance(first_error.get("metadata"), Mapping)
+        else {}
+    )
+    severity = str(first_error.get("severity") or "error").strip()
+    origin_subsystem = (
+        str(error_metadata.get("ws7_origin_subsystem") or "").strip() or "router"
+    )
+    original_code = str(error_metadata.get("ws7_original_code") or "").strip()
+    causal_reference = str(error_metadata.get("ws7_causal_reference") or "").strip() or (
+        f"error-origin:{origin_subsystem}:{canonical_code}:{stage_id}"
+    )
+    journal = journals[0]
+    # Causal-chain derivation (commission §3.1): router downstream events
+    # (termination / transition_selected) reference the originating
+    # "error_raised" record for this stage when one exists, so the causal
+    # chain is reconstructable from the journal alone. Caller/ws7 carriage
+    # remains the fallback.
+    prior = [
+        record
+        for record in journal.error_termination_records()
+        if record.stage_id == stage_id and record.event_kind == "error_raised"
+    ]
+    if prior:
+        raised = max(prior, key=lambda r: (r.invocation_index, r.event_sequence))
+        derived = str(raised.payload.get("event_reference") or "").strip()
+        if derived:
+            causal_reference = derived
+    # Router-scope events carry no invocation identity; invocation_index 0
+    # denotes that absence. Event sequences never collide with stage_executor
+    # records because the identity tuple includes event_kind (the router
+    # writes only "termination" and "transition_selected" events).
+    event_sequence = journal.error_termination_sequence(stage_id, 0, event_kind)
+    payload = error_termination_record(
+        execution_id=execution_id,
+        stage_id=stage_id,
+        invocation_index=0,
+        event_kind=event_kind,
+        event_sequence=event_sequence,
+        canonical_error_code=canonical_code,
+        severity=severity,
+        origin_subsystem=origin_subsystem,
+        origin_execution_scope="router",
+        causal_chain_reference=causal_reference,
+        original_error_code=original_code or None,
+        original_code_absent_reason=(
+            None if original_code else "no_original_code_available"
+        ),
+        handling_disposition=handling_disposition,
+        governance_disposition=governance_disposition,
+        termination_kind=termination_kind,
+        termination_reason=termination_reason,
+        transition_reference=transition_reference,
+    )
+    record = ErrorTerminationRecord(
+        execution_id=execution_id,
+        stage_id=stage_id,
+        invocation_index=0,
+        event_kind=event_kind,
+        event_sequence=event_sequence,
+        record_digest=output_digest(dict(payload)),
+        payload=payload,
+    )
+    journal.record_error_termination(record)
 
 
 @dataclass(slots=True)
@@ -56,6 +177,18 @@ class DefaultTransitionRouter:
         )
 
         if self._contains_policy_violation(plan=plan, stage_id=stage_id, stage_result=stage_result):
+            # WS-7 W7-M3 evidence-only: governance refusal termination is
+            # attributed; selection behaviour is unchanged.
+            _ws7_record_router_evidence(
+                context=context,
+                stage_id=stage_id,
+                stage_result=stage_result,
+                event_kind="termination",
+                handling_disposition="refused",
+                governance_disposition="refused",
+                termination_kind="terminate_error",
+                termination_reason="policy_violation",
+            )
             return self._termination_next_step(
                 stage_id=stage_id,
                 reason="policy_violation",
@@ -72,6 +205,18 @@ class DefaultTransitionRouter:
             )
             if error_transitions:
                 selected = error_transitions[0]
+                # WS-7 W7-M3 evidence-only: the error-transition selection is
+                # attributed; first-match selection semantics are untouched
+                # (W7-M4 obligations reserved).
+                _ws7_record_router_evidence(
+                    context=context,
+                    stage_id=stage_id,
+                    stage_result=stage_result,
+                    event_kind="transition_selected",
+                    handling_disposition="unavailable",
+                    governance_disposition="admitted",
+                    transition_reference=selected.transition_id,
+                )
                 logical_time = self._emit_event(
                     events,
                     stage_id=stage_id,
@@ -94,6 +239,18 @@ class DefaultTransitionRouter:
                         }
                     ),
                 )
+            # WS-7 W7-M3 evidence-only: the unhandled-error termination is
+            # attributed; no handler becomes eligible and no transition changes.
+            _ws7_record_router_evidence(
+                context=context,
+                stage_id=stage_id,
+                stage_result=stage_result,
+                event_kind="termination",
+                handling_disposition="unhandled",
+                governance_disposition="admitted",
+                termination_kind="terminate_error",
+                termination_reason="unhandled_error",
+            )
             return self._termination_next_step(
                 stage_id=stage_id,
                 reason="unhandled_error",
