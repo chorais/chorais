@@ -110,6 +110,12 @@ class UnifiedMCPError:
     tool_id: str
     trace_hash: str
     metadata: dict[str, Any]
+    # WS-7 W7-M2 (commission §10): raw diagnostic identity preservation.
+    # The originating MCP raw error code is carried additively alongside the
+    # canonical classification; ``None`` records explicit absence. The field
+    # is deliberately excluded from ``trace_data`` so the deterministic
+    # trace-hash contract is unchanged.
+    raw_error_code: Optional[str] = None
     
     def to_canonical_dict(self) -> dict[str, Any]:
         """Convert to canonical deterministic dictionary with sorted keys."""
@@ -131,6 +137,7 @@ class UnifiedMCPError:
             "tool_id": self.tool_id,
             "trace_hash": self.trace_hash,
             "metadata": _sort_keys(self.metadata),
+            "raw_error_code": self.raw_error_code,
         }
         return _sort_keys(base_dict)
     
@@ -176,6 +183,15 @@ class UnifiedMCPErrorBuilder:
         """
         # Normalize error code
         canonical_code, error_type = MCPErrorCodeMapping.map_error_code(raw_error_code)
+
+        # WS-7 W7-M2 (commission §10): preserve the originating raw error
+        # identity additively. A missing/empty raw code records explicit
+        # absence (None). The raw code is deliberately NOT added to
+        # ``trace_data``: the deterministic trace-hash contract and all
+        # existing digest values remain unchanged.
+        raw_identity: Optional[str] = None
+        if raw_error_code is not None:
+            raw_identity = str(raw_error_code).strip().lower() or None
         
         # Ensure metadata has sorted keys
         normalized_metadata = {}
@@ -208,6 +224,7 @@ class UnifiedMCPErrorBuilder:
             tool_id=tool_id,
             trace_hash=trace_hash,
             metadata=normalized_metadata,
+            raw_error_code=raw_identity,
         )
     
     @staticmethod
@@ -220,7 +237,11 @@ class UnifiedMCPErrorBuilder:
         tool_id: str,
     ) -> UnifiedMCPError:
         """Build UnifiedMCPError from a Python exception."""
-        raw_code = getattr(exception, "error_code", "execution_failed")
+        # WS-7 W7-M2: no fabricated raw identity — an exception without an
+        # ``error_code`` attribute records explicit raw absence. The canonical
+        # mapping outcome is unchanged (the raw default maps to the same
+        # canonical tuple as the mapping default).
+        raw_code = getattr(exception, "error_code", None)
         message = str(exception)
         
         return UnifiedMCPErrorBuilder.build(
@@ -262,7 +283,7 @@ def normalize_mcp_error(
     
     if isinstance(error, dict):
         return UnifiedMCPErrorBuilder.build(
-            raw_error_code=error.get("error_code", "execution_failed"),
+            raw_error_code=error.get("error_code"),
             message=error.get("message", "Unknown error"),
             provider_id=provider_id,
             model_id=model_id,

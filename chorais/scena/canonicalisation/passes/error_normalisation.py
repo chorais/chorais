@@ -34,15 +34,85 @@ _SEVERITY_SYNONYMS: dict[str, str] = {
     "critical": "fatal",
 }
 
+# ---------------------------------------------------------------------------
+# WS-7 W7-M2 (AD-2/AD-4): severity conversion and error-identity preservation.
+# ``critical`` and ``fatal`` are the explicitly mapped top-tier pair. The
+# former silent downgrade of unsupported severities to ``error`` is replaced
+# by an explicit typed failure (commission W7-M2-AC08): severity information
+# is never silently lost. Known X5 diagnostic identities survive collapse to
+# ``SCENA_UNKNOWN_ERROR`` via the identity sidecar carried in ``details``;
+# genuinely unknown codes remain distinguishable from known-but-unmapped X5
+# codes through the recorded identity classification.
+# ---------------------------------------------------------------------------
+
+WS7_ERROR_IDENTITY_SCHEMA_VERSION = "ws7-error-identity:1.0"
+
+WS7_X5_KNOWN_CODES: frozenset[str] = frozenset(
+    {
+        "X5-VAL-001",
+        "X5-VAL-002",
+        "X5-VAL-003",
+        "X5-VAL-004",
+        "X5-VAL-010",
+        "X5-REF-001",
+        "X5-REF-002",
+        "X5-REF-003",
+    }
+)
+
+WS7_ERROR_IDENTITY_CLASSIFICATIONS = ("preserved", "unknown_unmapped")
+
+WS7_ORIGINAL_CODE_SIDECAR_KEY = "ws7_original_code"
+WS7_ORIGINAL_SEVERITY_SIDECAR_KEY = "ws7_original_severity"
+WS7_IDENTITY_CLASSIFICATION_SIDECAR_KEY = "ws7_identity_classification"
+
 
 def _normalise_severity(raw: Any) -> str:
     """Map incoming severities into canonical severity levels.
 
-    Canonical levels: info, warning, error, fatal
-    Unknown severities default to error.
+    Canonical levels: info, warning, error, fatal. Unsupported severities
+    fail explicitly (W7-M2-AC08); no silent downgrade to ``error``.
     """
     value = str(raw).strip().lower() if raw is not None else ""
-    return _SEVERITY_SYNONYMS.get(value, "error")
+    normalised = _SEVERITY_SYNONYMS.get(value)
+    if normalised is None:
+        raise ValueError(
+            f"unsupported error severity {raw!r}: expected one of "
+            f"{sorted(_SEVERITY_SYNONYMS)!r}"
+        )
+    return normalised
+
+
+def _attach_identity_sidecar(
+    details: dict[str, Any],
+    raw_code: Any,
+    raw_severity: Any,
+    normalised_code: str,
+) -> dict[str, Any]:
+    """Attach the WS-7 error-identity sidecar when a code collapses.
+
+    Collapse is detected by comparing the upper-snake candidate against the
+    normalised code: accepted codes (registry, SCENA_/EXPANSION_/METADATA_
+    prefix families) pass through unchanged and carry no sidecar, so existing
+    canonical output is byte-compatible for unaffected routes. When a non-empty
+    original code collapses to ``SCENA_UNKNOWN_ERROR`` its identity, original
+    severity and identity classification are preserved in ``details``.
+    """
+    candidate = _to_upper_snake_case(str(raw_code) if raw_code is not None else "")
+    if not candidate or candidate == normalised_code:
+        return details
+    classification = (
+        "preserved"
+        if candidate in WS7_X5_KNOWN_CODES or str(raw_code).strip().upper() in WS7_X5_KNOWN_CODES
+        else "unknown_unmapped"
+    )
+    sidecar: dict[str, Any] = {
+        WS7_ORIGINAL_CODE_SIDECAR_KEY: str(raw_code),
+        WS7_IDENTITY_CLASSIFICATION_SIDECAR_KEY: classification,
+    }
+    if raw_severity is not None:
+        sidecar[WS7_ORIGINAL_SEVERITY_SIDECAR_KEY] = str(raw_severity)
+    return {**details, **sidecar}
 
 
 def _to_upper_snake_case(value: str) -> str:
@@ -108,10 +178,13 @@ class ErrorNormalisationPass:
         normalised: list[CanonicalError] = []
 
         for raw_error in ctx.expanded.errors:
-            severity = _normalise_severity(getattr(raw_error, "severity", None))
-            code = _normalise_error_code(getattr(raw_error, "code", None))
+            raw_code = getattr(raw_error, "code", None)
+            raw_severity = getattr(raw_error, "severity", None)
+            severity = _normalise_severity(raw_severity)
+            code = _normalise_error_code(raw_code)
             message = _normalise_message(getattr(raw_error, "message", None))
             details = _normalise_details(getattr(raw_error, "details", None), raw_error)
+            details = _attach_identity_sidecar(details, raw_code, raw_severity, code)
 
             normalised.append(
                 CanonicalError(
@@ -130,4 +203,10 @@ __all__ = [
     "_normalise_severity",
     "_normalise_error_code",
     "_normalise_message",
+    "WS7_ERROR_IDENTITY_SCHEMA_VERSION",
+    "WS7_X5_KNOWN_CODES",
+    "WS7_ERROR_IDENTITY_CLASSIFICATIONS",
+    "WS7_ORIGINAL_CODE_SIDECAR_KEY",
+    "WS7_ORIGINAL_SEVERITY_SIDECAR_KEY",
+    "WS7_IDENTITY_CLASSIFICATION_SIDECAR_KEY",
 ]

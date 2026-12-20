@@ -37,6 +37,51 @@ except ImportError:
     CHORD_IR_AVAILABLE = False
 
 
+# ---------------------------------------------------------------------------
+# WS-7 W7-M2 (AD-4): second SCENA_UNKNOWN_ERROR collapse site — reconstruction
+# of ``CanonicalError`` records from serialised payloads. When a payload error
+# carries no code, the ``SCENA_UNKNOWN_ERROR`` default is retained (no new
+# admitted codes) but the absence is explicitly classified in ``details`` via
+# the shared WS-7 error-identity sidecar vocabulary, so a missing code is
+# distinguishable from an identity-preserving unknown. Payload errors whose
+# code is present — including those carrying a normalisation sidecar — are
+# reconstructed unchanged, keeping round-trip output byte-compatible.
+# ---------------------------------------------------------------------------
+
+# Lazy import note: the sidecar key lives in ``error_normalisation`` (single
+# authoritative definition). It must be imported inside the reconstruction
+# helper, not at module level — serialisation is itself imported by
+# ``canonicalisation.hashing``, so a module-level import would re-enter the
+# partially-initialised ``passes`` package and create a circular import.
+
+_WS7_IDENTITY_ABSENT_CODE = "unknown_no_code"
+
+
+def _reconstruct_canonical_error(err: Mapping[str, Any]) -> CanonicalError:
+    """Reconstruct one ``CanonicalError`` from a serialised payload mapping."""
+    code = err.get("code")
+    details = err.get("details", {})
+    if isinstance(code, str) and code.strip():
+        return CanonicalError(
+            severity=err.get("severity", "error"),
+            code=code,
+            message=err.get("message", "Unknown error"),
+            details=details,
+        )
+    from chorais.scena.canonicalisation.passes.error_normalisation import (
+        WS7_IDENTITY_CLASSIFICATION_SIDECAR_KEY,
+    )
+
+    classified_details: dict[str, Any] = dict(details) if isinstance(details, Mapping) else {}
+    classified_details[WS7_IDENTITY_CLASSIFICATION_SIDECAR_KEY] = _WS7_IDENTITY_ABSENT_CODE
+    return CanonicalError(
+        severity=err.get("severity", "error"),
+        code="SCENA_UNKNOWN_ERROR",
+        message=err.get("message", "Unknown error"),
+        details=classified_details,
+    )
+
+
 def _format_float(value: float) -> str:
     """Format float deterministically without scientific notation."""
     if math.isnan(value) or math.isinf(value):
@@ -235,12 +280,7 @@ def deserialise(data: bytes | str) -> CanonicalScena:
     )
 
     errors = tuple(
-        CanonicalError(
-            severity=err.get("severity", "error"),
-            code=err.get("code", "SCENA_UNKNOWN_ERROR"),
-            message=err.get("message", "Unknown error"),
-            details=err.get("details", {}),
-        )
+        _reconstruct_canonical_error(err)
         for err in payload.get("errors", [])
     )
 

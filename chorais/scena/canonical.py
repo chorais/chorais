@@ -300,6 +300,140 @@ class CanonicalError:
         }
 
 
+# ---------------------------------------------------------------------------
+# WS-7 W7-M2 dual CanonicalError conversion (AD-3).
+# Additive conversion contract between the runtime CanonicalError TypedDict
+# representation and the frozen Scena ``CanonicalError`` dataclass at the
+# accepted Chord/Scena execution boundary. Conversion preserves identity,
+# severity (via the AD-2 V4<->V5 map), origin and metadata; unavailable
+# optional fields are omitted, never fabricated; unsupported representations
+# fail explicitly and are never silently replaced by a generic error or
+# ``SCENA_UNKNOWN_ERROR``.
+# ---------------------------------------------------------------------------
+
+WS7_CANONICAL_ERROR_CONVERSION_SCHEMA_VERSION = "ws7-canonical-error-conversion:1.0"
+
+_WS7_EXECUTION_SCOPE_SIDECAR_KEY = "ws7_execution_scope"
+
+# Explicit-absence marker for the optional ``origin`` field across the
+# conversion boundary (commission §7.1 mandatory absence semantics).
+_WS7_ORIGIN_PRESENCE_SIDECAR_KEY = "ws7_origin_present"
+
+
+def _runtime_severity_to_scena(severity: Any) -> str:
+    from chorais.scena.errors import severity_v5_to_v4
+
+    if not isinstance(severity, str):
+        raise ValueError(
+            f"runtime CanonicalError.severity must be a string, got {type(severity).__name__}"
+        )
+    return severity_v5_to_v4(severity)
+
+
+def runtime_canonical_error_to_scena(record: Mapping[str, Any]) -> CanonicalError:
+    """Convert a runtime ``CanonicalError`` TypedDict into a Scena ``CanonicalError``.
+
+    Preservation contract (AD-3): canonical code, original subsystem code,
+    severity, origin, execution scope, error category, metadata, causal
+    reference, governance classification and evidence reference survive where
+    available as data; absent optionals stay absent. Unsupported severity or a
+    missing code/message raises ``ValueError`` — there is no string-only lossy
+    conversion and no silent fallback to ``SCENA_UNKNOWN_ERROR``.
+    """
+    if not isinstance(record, Mapping):
+        raise ValueError(
+            "runtime CanonicalError conversion requires a mapping record, "
+            f"got {type(record).__name__}"
+        )
+    code = record.get("code")
+    if not isinstance(code, str) or not code.strip():
+        raise ValueError("runtime CanonicalError conversion requires a non-empty 'code'")
+    message = record.get("message")
+    if not isinstance(message, str) or not message.strip():
+        raise ValueError("runtime CanonicalError conversion requires a non-empty 'message'")
+    severity = _runtime_severity_to_scena(record.get("severity"))
+
+    metadata = record.get("metadata")
+    details: dict[str, Any] = dict(metadata) if isinstance(metadata, Mapping) else {}
+    origin = record.get("origin")
+    if origin is not None:
+        # Metadata may legitimately carry its own ``origin``; the converting
+        # record's origin is preserved without overwriting it.
+        details.setdefault("origin", origin)
+    else:
+        # Explicit absence classification (commission §7.1): an unavailable
+        # optional is marked absent rather than fabricated. The marker lets
+        # the reverse conversion distinguish a legitimately origin-less
+        # record from a representation that simply lost its origin.
+        details[_WS7_ORIGIN_PRESENCE_SIDECAR_KEY] = False
+    execution_scope = record.get("execution_scope")
+    if execution_scope is not None:
+        details[_WS7_EXECUTION_SCOPE_SIDECAR_KEY] = execution_scope
+    return CanonicalError(
+        severity=severity,
+        code=code,
+        message=message,
+        details=details,
+    )
+
+
+def scena_canonical_error_to_runtime(
+    error: CanonicalError,
+    *,
+    origin: str | None = None,
+) -> dict[str, Any]:
+    """Convert a Scena ``CanonicalError`` into the runtime ``CanonicalError`` shape.
+
+    Severity converts via the AD-2 map. ``origin`` is taken from the explicit
+    argument, else from ``details.origin``; neither may be fabricated. A
+    Scena error carrying the forward conversion's explicit absence marker
+    (``ws7_origin_present = False``) converts without an ``origin`` key —
+    absence is preserved, not invented. Any other error with no usable
+    origin fails explicitly rather than emitting an invented origin or a
+    generic error.
+    """
+    from chorais.scena.errors import severity_v4_to_v5
+
+    if not isinstance(error, CanonicalError):
+        raise ValueError(
+            "scena CanonicalError conversion requires a CanonicalError, "
+            f"got {type(error).__name__}"
+        )
+    severity = severity_v4_to_v5(error.severity)
+    details = dict(error.details)
+    resolved_origin = origin if origin is not None else details.get("origin")
+    if resolved_origin is None:
+        if details.get(_WS7_ORIGIN_PRESENCE_SIDECAR_KEY) is not False:
+            raise ValueError(
+                "scena CanonicalError conversion requires an origin: pass 'origin' "
+                "explicitly or carry 'origin' in details"
+            )
+        # Explicit-absence round trip: omit the key entirely.
+        metadata = {
+            key: value
+            for key, value in details.items()
+            if key != "origin" and key != _WS7_ORIGIN_PRESENCE_SIDECAR_KEY
+        }
+        return {
+            "severity": severity,
+            "code": error.code,
+            "message": error.message,
+            "metadata": metadata,
+        }
+    metadata = {
+        key: value
+        for key, value in details.items()
+        if key != "origin" and key != _WS7_ORIGIN_PRESENCE_SIDECAR_KEY
+    }
+    return {
+        "severity": severity,
+        "code": error.code,
+        "message": error.message,
+        "origin": resolved_origin,
+        "metadata": metadata,
+    }
+
+
 @dataclass(frozen=True)
 class CanonicalStage:
     """Represents a stage after canonicalisation."""
@@ -573,6 +707,9 @@ __all__ = [
     "CanonicalProjectionRecord",
     "ENTRY_STAGE_METADATA_KEY",
     "derive_entry_stage",
+    "WS7_CANONICAL_ERROR_CONVERSION_SCHEMA_VERSION",
+    "runtime_canonical_error_to_scena",
+    "scena_canonical_error_to_runtime",
 ]
 
 

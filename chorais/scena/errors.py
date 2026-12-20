@@ -330,6 +330,65 @@ class ScenaVersionError(ScenaError):
 # Legacy compatibility: ScenaSemanticError is now an alias for ScenaError
 ScenaSemanticError = ScenaError
 
+
+# ---------------------------------------------------------------------------
+# WS-7 W7-M2 V4<->V5 severity conversion (AD-2).
+# Additive compatibility-only vocabulary: deterministic bidirectional mapping
+# between the runtime execution-time severity vocabulary (V5, ``critical``
+# top tier) and the Scena canonical-output severity vocabulary (V4, ``fatal``
+# top tier). ``fatal`` and ``critical`` are the same top tier under different
+# names. Unsupported values fail explicitly; severity is never silently
+# downgraded or fabricated. Original severity evidence remains with the
+# carrying record; this mapping never rewrites it.
+# ---------------------------------------------------------------------------
+
+WS7_SEVERITY_CONVERSION_SCHEMA_VERSION = "ws7-severity-conversion:1.0"
+
+SEVERITY_V5_TO_V4: dict[str, str] = {
+    "info": "info",
+    "warning": "warning",
+    "error": "error",
+    "critical": "fatal",
+}
+
+SEVERITY_V4_TO_V5: dict[str, str] = {
+    "info": "info",
+    "warning": "warning",
+    "error": "error",
+    "fatal": "critical",
+}
+
+
+def severity_v5_to_v4(severity: str) -> str:
+    """Convert a V5 (runtime) severity into its V4 (Scena) equivalent.
+
+    ``critical`` and ``fatal`` are the explicitly mapped top-tier pair.
+    Unsupported severities raise ``ValueError``; no silent downgrade.
+    """
+    converted = SEVERITY_V5_TO_V4.get(str(severity))
+    if converted is None:
+        raise ValueError(
+            f"unsupported V5 severity {severity!r}: expected one of "
+            f"{sorted(SEVERITY_V5_TO_V4)!r}"
+        )
+    return converted
+
+
+def severity_v4_to_v5(severity: str) -> str:
+    """Convert a V4 (Scena) severity into its V5 (runtime) equivalent.
+
+    ``fatal`` and ``critical`` are the explicitly mapped top-tier pair.
+    Unsupported severities raise ``ValueError``; no silent downgrade.
+    """
+    converted = SEVERITY_V4_TO_V5.get(str(severity))
+    if converted is None:
+        raise ValueError(
+            f"unsupported V4 severity {severity!r}: expected one of "
+            f"{sorted(SEVERITY_V4_TO_V5)!r}"
+        )
+    return converted
+
+
 __all__ = [
     "ScenaErrorSeverity",
     "ScenaErrorSource",
@@ -341,4 +400,9 @@ __all__ = [
     "ScenaCanonicalisationError",
     "ScenaCompilationError",
     "ScenaVersionError",
+    "WS7_SEVERITY_CONVERSION_SCHEMA_VERSION",
+    "SEVERITY_V5_TO_V4",
+    "SEVERITY_V4_TO_V5",
+    "severity_v5_to_v4",
+    "severity_v4_to_v5",
 ]

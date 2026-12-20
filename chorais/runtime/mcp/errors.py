@@ -33,6 +33,11 @@ class MCPIntegrationError(RuntimeError):
     error_message: str
     error_type: str
     metadata: Mapping[str, Any] = field(default_factory=dict)
+    # WS-7 W7-M2 (commission §10): additive raw diagnostic identity. The
+    # pre-mapping MCP raw code survives alongside the canonical classification;
+    # ``None`` records explicit absence. Legacy construction sites that omit
+    # the field keep byte-identical canonical output.
+    raw_error_code: str | None = None
 
     def to_canonical_error(self, *, provider_id: str) -> dict[str, Any]:
         payload = {
@@ -42,6 +47,10 @@ class MCPIntegrationError(RuntimeError):
             "error_type": self.error_type,
             **dict(self.metadata),
         }
+        # Additive raw-identity carriage: present only when a raw code was
+        # actually supplied, so legacy records stay byte-identical.
+        if self.raw_error_code is not None:
+            payload["raw_error_code"] = self.raw_error_code
         return {
             "severity": "error",
             "code": self.error_code,
@@ -56,11 +65,13 @@ class MCPIntegrationError(RuntimeError):
 
 def build_mcp_error(*, code: str, message: str, metadata: Mapping[str, Any] | None = None) -> MCPIntegrationError:
     mapped_code, error_type = map_mcp_error(code)
+    raw_identity = str(code).strip() or None if code is not None else None
     return MCPIntegrationError(
         error_code=mapped_code,
         error_message=message,
         error_type=error_type,
         metadata=metadata or {},
+        raw_error_code=raw_identity,
     )
 
 
