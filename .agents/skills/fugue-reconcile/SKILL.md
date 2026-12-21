@@ -5,7 +5,7 @@ description: Reconcile an active tranche approaching closure — verify declared
 
 # Fugue Reconcile
 
-**Version: 1.4**
+**Version: 1.5**
 
 ## Purpose
 
@@ -399,6 +399,25 @@ copies, or preservation obligations:
 - Cross-programme transfer requires the owning programme's authority;
   unresolved ownership is retained without mutation and returned for
   Authority determination.
+
+### Production-Surface Conformance Gates (FM-M9)
+
+When reconciling declared work against recorded programme outputs,
+reconciliation consults the FM-M9 production-conformance classifications
+when dispositioning capabilities: passing unit, integration, golden, dark
+or mock tests does not independently establish production reachability.
+
+- PC-1 (production conformant) is the default required classification for
+  capabilities the tranche promised as delivered; PC-5 (authorised
+  downstream dependency) requires an explicit Authority record with a
+  successor owner and successor acceptance obligation.
+- PC-2, PC-3, PC-4 and PC-6 findings are reported as production-conformance
+  gaps with their evidence, ownership and required Authority disposition —
+  never silently treated as completed production delivery.
+- Reconciliation never recommends exposing restricted, test-only or
+  security-governed functionality to satisfy a conformance gate.
+
+Consultation only: this gate adds no phase, taxonomy or closure rule.
 
 ---
 
@@ -836,6 +855,19 @@ unexercised tech-lead authority decision.
 ---
 
 ## Changelog
+
+## v1.5 — Production-surface conformance gates (FM-M9) (2026-12-21)
+
+- New gate subsection "Production-Surface Conformance Gates (FM-M9)":
+  reconciliation consults the FM-M9 production-conformance classifications
+  (PC-1..PC-6) when dispositioning capabilities; passing tests do not
+  independently establish production reachability; PC-2/PC-3/PC-4/PC-6
+  findings are reported as gaps with evidence, ownership and required
+  Authority disposition; no-automatic-exposure preserved; PC-5 requires an
+  explicit Authority record with successor ownership.
+- Consultation only: no phase, taxonomy or closure rule is changed.
+  Adopted per the ratified FM-M9 methodology instrument and its promotion
+  addendum (`.fugue/history/governance/FM-M9/`); prospective only.
 
 ## v1.4 — Work-state preservation and retirement gates (FM-M8) (2026-12-15)
 

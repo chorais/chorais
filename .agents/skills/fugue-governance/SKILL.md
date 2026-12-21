@@ -5,7 +5,7 @@ description: Shared governance core binding all Fugue skills — skill contract,
 
 # Fugue Governance Core
 
-**Version: 1.8**
+**Version: 1.9**
 
 ## Purpose
 
@@ -413,6 +413,63 @@ Work-State Preservation Pattern of the ratified FM-M8 directive: inventory
 additive reference mappings → assess dependencies → determine retirement
 eligibility → retire only under applicable Authority. The pattern
 establishes required controls, not permission to execute them.
+
+### Production-Surface Conformance (FM-M9)
+
+Adopted per the ratified methodology instrument
+**AUTHORITY-FUGUE-FM-M9-ROLE-APPROPRIATE-PRODUCTION-CONFORMANCE-METHODOLOGY-ADOPTION-01**
+and its promotion addendum
+**AUTHORITY-FUGUE-FM-M9-OFFICIAL-GOVERNANCE-AND-AGENT-SKILL-PROMOTION-ADDENDUM-01**.
+Chorais records: `.fugue/history/governance/FM-M9/`.
+
+**Standing principle.** A tranche SHALL NOT be declared complete — and a
+capability SHALL NOT be represented as fully delivered — solely because
+its unit, integration, golden, dark, mock or component test suites pass,
+where an authorised user would reasonably expect to exercise that
+capability through a production interface. Production conformance is
+assessed against the intended user, the authorised interface, the
+deployment environment and applicable security and governance
+constraints.
+
+**Role-appropriate surfaces.** The production surface is not
+CLI-specific and not universal: an end user may be served by a web,
+desktop, mobile or CLI surface; a developer by an SDK, API, CLI or IDE
+integration; an administrator or operator by governed administration and
+operational interfaces; a service by authenticated APIs and event
+contracts; an internal subsystem by accepted internal production
+consumers. FM-M9 does not require every capability to have a CLI.
+
+**No automatic exposure.** No Executor may automatically expose
+functionality merely to satisfy production-conformance acceptance.
+Exposing internal, privileged, unsafe, deferred or test-only
+functionality to make a conformance gate pass is prohibited.
+
+**Exception precedence.** Security, governance and platform constraints
+take precedence over production conformance. Where exposure would weaken
+governance admission, bypass authentication or authorisation, introduce
+a security vulnerability, expose privileged internal functionality,
+enable prohibited execution or breach a standing pause, the capability
+remains unexposed and every exception carries an explicit reason,
+supporting evidence, responsible owner and Authority disposition.
+
+**Tranche-completion controls.** At tranche completion (not
+automatically at every milestone): reconcile accepted capabilities
+against production reachability using the adopted controls —
+TRANCHE-PROD01..PROD16 acceptance gates; production-conformance
+classifications PC-1..PC-6 (PC-1 production-conformant is the default
+required classification for delivered capabilities; PC-2/PC-3/PC-4/PC-6
+SHALL NOT be silently treated as completed production delivery; PC-5
+authorised downstream dependency requires explicit Authority acceptance
+with an identified successor owner and successor acceptance obligation);
+completion deliverables TP-D01..TP-D10; role-appropriate assessment
+questions FM9-01..05; evidence classifications E1..E9, where E1 (actual
+user-facing production execution) is the strongest end-user conformance
+evidence.
+
+**Golden/dark interpretation.** Golden and dark tests remain valid and
+important acceptance evidence, but they do not independently prove that
+a capability is reachable by an end user; some tests must remain tests,
+and test-only functionality may remain intentionally unexposed.
 
 ### Executive Summaries (FM-M1)
 
@@ -951,3 +1008,30 @@ work-unit lifecycle semantics are altered.
   AUTHORITY-FUGUE-FM-M8-GOVERNANCE-IMPLEMENTATION-ISSUE-01). Forward-only:
   no existing rule, record class, lifecycle or mutation discipline is
   modified or weakened; historical records are untouched.
+
+## v1.9 — Production-surface conformance (FM-M9) (2026-12-21)
+
+- New §8 subsection "Production-Surface Conformance (FM-M9)": the standing
+  principle that a tranche SHALL NOT claim full delivery solely from passing
+  unit/integration/golden/dark/mock/component suites where an authorised
+  user would reasonably expect to exercise the capability through a
+  production interface; role-appropriate surface selection (not CLI-specific,
+  not universal access); the hard no-automatic-exposure prohibition;
+  security/governance/platform/downstream-dependency precedence with
+  explicit Authority-recorded exceptions; tranche-completion controls
+  (TRANCHE-PROD01..PROD16 gates, PC-1..PC-6 classifications with PC-1 as
+  the delivered-capability default and PC-5 as Authority-controlled with a
+  successor acceptance obligation, TP-D01..TP-D10 deliverables, FM9-01..05
+  assessment questions, E1..E9 evidence classifications); and golden/dark
+  tests retained as legitimate evidence that do not independently prove
+  end-user reachability.
+- Adopted per the ratified FM-M9 methodology instrument
+  (AUTHORITY-FUGUE-FM-M9-ROLE-APPROPRIATE-PRODUCTION-CONFORMANCE-METHODOLOGY-ADOPTION-01)
+  and its promotion addendum
+  (AUTHORITY-FUGUE-FM-M9-OFFICIAL-GOVERNANCE-AND-AGENT-SKILL-PROMOTION-ADDENDUM-01).
+  Chorais records: `.fugue/history/governance/FM-M9/`.
+- Forward-only: additive consultation guidance only — no existing rule,
+  record class, lifecycle, mutation discipline, FM-M7 execution model or
+  other methodology contract is modified or weakened; application is
+  prospective only, with no retrospective reclassification of closed
+  workstreams.

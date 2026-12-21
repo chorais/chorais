@@ -4,7 +4,7 @@ description: Final lifecycle stage. Consumes the complete tranche evidence packa
 ---
 # Fugue Tranche Close
 
-Version: 1.1
+Version: 1.2
 
 ## Purpose
 
@@ -304,6 +304,34 @@ Every capability claim must be classified as:
 Capabilities may not be silently promoted.
 
 Closure must preserve capability truth.
+
+### Production-Surface Conformance Reconciliation (FM-M9)
+
+During capability reconstruction, closure consults the FM-M9
+production-conformance classifications when dispositioning accepted
+capabilities (consultation only — this subsection does not alter the
+capacity classification taxonomy above, any closure phase, or any closure
+rule):
+
+- PC-1: production conformant — exercised through an authorised
+  production path with its accepted observable behaviour; the default
+  required classification for capabilities the tranche promised as
+  delivered.
+- PC-2: production reachable, evidence incomplete.
+- PC-3: test-only implementation.
+- PC-4: declared but not executable.
+- PC-5: authorised downstream dependency — accepted only with an explicit
+  Authority record identifying the missing prerequisite, successor owner
+  and successor acceptance obligation.
+- PC-6: contract conflict — production behaviour contradicts the accepted
+  implementation contract.
+
+PC-2, PC-3, PC-4 and PC-6 findings SHALL NOT be silently treated as
+completed production delivery, and capabilities SHALL NOT be silently
+promoted between classifications. Closure never recommends exposing
+restricted, test-only, negative-path or security-governed functionality to
+satisfy conformance; any production-conformance gap is reported with its
+evidence, ownership and required Authority disposition.
 
 Produce:
 
@@ -768,6 +796,23 @@ non-authoritative (FM-M1).
 ---
 
 # Changelog
+
+## v1.2 — Production-surface conformance reconciliation (FM-M9) (2026-12-21)
+
+- New Phase 7 — Capability Reconstruction subsection "Production-Surface
+  Conformance Reconciliation (FM-M9)": closure consults the FM-M9
+  production-conformance classifications (PC-1..PC-6) when dispositioning
+  accepted capabilities; PC-1 is the default required classification for
+  capabilities promised as delivered; PC-2/PC-3/PC-4/PC-6 findings are not
+  silently treated as completed production delivery; PC-5 requires an
+  explicit Authority record with successor ownership; closure never
+  recommends exposing restricted, test-only or security-governed
+  functionality to satisfy conformance — gaps are reported with evidence,
+  ownership and required Authority disposition.
+- Consultation only: the existing capability classification taxonomy,
+  closure phases and closure rules are unchanged. Adopted per the ratified
+  FM-M9 methodology instrument and its promotion addendum
+  (`.fugue/history/governance/FM-M9/`); prospective only.
 
 ## v1.1 — Executive Summary Layer (FM-M1) (2026-10-19)
 
