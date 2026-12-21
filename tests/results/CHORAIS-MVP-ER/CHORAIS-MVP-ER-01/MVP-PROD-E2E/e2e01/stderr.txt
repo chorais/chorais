@@ -1,0 +1,2 @@
+/Users/calum.shaw-mackay/dev/chorais/chord/test_runner/loader.py:31: UserWarning: stdlib load skipped: root does not exist at /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-PROD-E2E/e2e01/standard_library
+  stdlib_records = tuple(discover_standard_library(stdlib_root))

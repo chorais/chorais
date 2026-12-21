@@ -1,0 +1,22 @@
+<frozen runpy>:128: RuntimeWarning: 'chorais.cli.main' found in sys.modules after import of package 'chorais.cli', but prior to execution of 'chorais.cli.main'; this may result in unpredictable behaviour
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/calum.shaw-mackay/dev/chorais/chorais/cli/main.py", line 2035, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Users/calum.shaw-mackay/dev/chorais/chorais/cli/main.py", line 1274, in main
+    output = build_runtime_cli_output(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/calum.shaw-mackay/dev/chorais/chorais/cli/runtime_cli.py", line 976, in build_runtime_cli_output
+    result = run_runtime_pipeline(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/calum.shaw-mackay/dev/chorais/chorais/cli/runtime_cli.py", line 373, in run_runtime_pipeline
+    runtime_scena = RuntimeHydrationLayer(timestamp=timestamp).hydrate(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/calum.shaw-mackay/dev/chorais/chorais/runtime/hydration.py", line 760, in hydrate
+    providers, provider_config = self._hydrate_providers(effective_ir, hub, ts, logs)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/calum.shaw-mackay/dev/chorais/chorais/runtime/hydration.py", line 947, in _hydrate_providers
+    raise ProviderHydrationError(
+chorais.runtime.hydration.ProviderHydrationError: provider 'mock-llm' map form requires a 'provider' (or chord-authored 'backend') key naming the backend

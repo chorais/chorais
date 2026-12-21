@@ -1,0 +1,111 @@
+{
+  "diagnostics": [
+    {
+      "code": "governance_blocked",
+      "details": {
+        "phase": "envelope",
+        "run_id": "e2e05-scena-dag",
+        "source_error_type": "EvaluatorPipelineBlockedError"
+      },
+      "error_code": "runtime.governance.blocked",
+      "error_type": "GovernanceBlockedError",
+      "message": "Evaluator pipeline blocked scena_execution_envelope for scenas:e2e05-scena-dag (codes=['X7G01'])",
+      "node_id": "",
+      "run_id": "e2e05-scena-dag"
+    },
+    {
+      "code": "scena_diagnostics",
+      "payload": {
+        "binding_issues": [],
+        "blocked_nodes": 0,
+        "executed_nodes": 0,
+        "failed_nodes": 0,
+        "pipe_hotspots": [],
+        "policy_effects_summary": {
+          "fallback_nodes": 0,
+          "memory_policy_nodes": 0,
+          "retry_nodes": 0,
+          "status": "blocked"
+        },
+        "slowest_node_id": "",
+        "total_duration_ms": 0,
+        "total_nodes": 0
+      },
+      "run_id": "e2e05-scena-dag"
+    }
+  ],
+  "provenance_chain": {
+    "diagnostics": {
+      "binding_issues": [],
+      "blocked_nodes": 0,
+      "executed_nodes": 0,
+      "failed_nodes": 0,
+      "pipe_hotspots": [],
+      "policy_effects_summary": {
+        "fallback_nodes": 0,
+        "memory_policy_nodes": 0,
+        "retry_nodes": 0,
+        "status": "blocked"
+      },
+      "slowest_node_id": "",
+      "total_duration_ms": 0,
+      "total_nodes": 0
+    },
+    "event_index": {
+      "nodes": {},
+      "runtime": {
+        "runtime_end": {
+          "event_id": "e2e05-scena-dag:00000002:runtime_end",
+          "snapshot_id": "snapshot:runtime:00000002",
+          "status": "blocked"
+        },
+        "runtime_start": {
+          "event_id": "e2e05-scena-dag:00000000:runtime_start",
+          "snapshot_id": "snapshot:runtime:00000001"
+        }
+      }
+    },
+    "node_diagnostics": {},
+    "node_provenance": {},
+    "run_id": "e2e05-scena-dag",
+    "scena_provenance": {
+      "counts": {
+        "blocked": 0,
+        "executed": 0,
+        "failed": 0,
+        "success": 0
+      },
+      "duration_ms": 0,
+      "finished_at": "2026-12-21T09:21:16.909594+00:00",
+      "run_id": "e2e05-scena-dag",
+      "scena_end_snapshot_id": "snapshot:runtime:00000002",
+      "scena_start_snapshot_id": "snapshot:runtime:00000001",
+      "started_at": "2026-12-21T09:21:16.908919+00:00",
+      "status": "blocked"
+    },
+    "snapshot_index": {
+      "snapshot:runtime:00000001": {
+        "run_id": "None",
+        "snapshot_id": "snapshot:runtime:00000001",
+        "snapshot_kind": "runtime",
+        "timestamp": "2026-12-21T09:21:16.908934+00:00"
+      },
+      "snapshot:runtime:00000002": {
+        "run_id": "None",
+        "snapshot_id": "snapshot:runtime:00000002",
+        "snapshot_kind": "runtime",
+        "timestamp": "2026-12-21T09:21:16.909563+00:00"
+      }
+    }
+  },
+  "scena_result": {
+    "node_results": {},
+    "outputs": {},
+    "run_id": "e2e05-scena-dag",
+    "status": "blocked"
+  },
+  "snapshot_ids": [
+    "snapshot:runtime:00000001",
+    "snapshot:runtime:00000002"
+  ]
+}

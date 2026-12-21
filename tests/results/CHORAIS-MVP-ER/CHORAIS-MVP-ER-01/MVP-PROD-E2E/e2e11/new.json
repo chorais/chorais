@@ -1,0 +1,869 @@
+{
+  "envelope_type": "runtime.success",
+  "envelope_version": 1,
+  "execution_id": "98cafe6f-a0b7-4cfc-a031-4b72204a73b6",
+  "namespace": "exec/98cafe6f-a0b7-4cfc-a031-4b72204a73b6",
+  "outputs": {
+    "arbitration_strategy": "first_non_empty",
+    "dissent_available": false,
+    "downstream_output": "mock-output",
+    "non_selected": [
+      "Skeptic"
+    ],
+    "selected_value": "mock-output",
+    "selected_value_type": "string"
+  },
+  "runtime_result": {
+    "accumulated_outputs": {
+      "__ws3b_join_results__": {
+        "Deliberate": {
+          "decision_kind": "complete",
+          "eligible_participants": [
+            "Analyst",
+            "Skeptic"
+          ],
+          "evidence": {
+            "cancelled_keys": [],
+            "completion_order_observed": [
+              "persona:Analyst#0",
+              "persona:Skeptic#1"
+            ],
+            "decision": {
+              "cause": null,
+              "kind": "complete",
+              "metadata": {},
+              "stage_status": "success",
+              "winner": null
+            },
+            "deterministic_asserted": false,
+            "drain": {},
+            "join_strategy": "all",
+            "merge_order": [
+              "persona:Analyst#0",
+              "persona:Skeptic#1"
+            ],
+            "participant_deadline_s": null,
+            "participants": [
+              {
+                "attribution_codes": [],
+                "authored_order": 0,
+                "completion_order": 1,
+                "drain_expired": false,
+                "key": "persona:Analyst#0",
+                "post_join": false,
+                "terminal_status": "succeeded"
+              },
+              {
+                "attribution_codes": [],
+                "authored_order": 1,
+                "completion_order": 2,
+                "drain_expired": false,
+                "key": "persona:Skeptic#1",
+                "post_join": false,
+                "terminal_status": "succeeded"
+              }
+            ],
+            "quorum_n": null,
+            "scope_deadline_s": null,
+            "timeout_mode": null,
+            "timeout_partial": false
+          },
+          "join_id": "Deliberate",
+          "plan_stage_id": "stage_Deliberate",
+          "selected": {
+            "Analyst": {
+              "Analyst": {
+                "output": "mock-output",
+                "persona": {
+                  "name": "Analyst",
+                  "version": "1.0.0"
+                },
+                "provider_metadata": {
+                  "invocation_count": 2,
+                  "model": "default",
+                  "provider": "mock"
+                }
+              }
+            },
+            "Skeptic": {
+              "Skeptic": {
+                "output": "mock-output",
+                "persona": {
+                  "name": "Skeptic",
+                  "version": "1.0.0"
+                },
+                "provider_metadata": {
+                  "invocation_count": 1,
+                  "model": "default",
+                  "provider": "mock"
+                }
+              }
+            }
+          },
+          "stage_status": "success",
+          "strategy": "all",
+          "winner_pid": null
+        }
+      },
+      "stage_Consume": {
+        "output": "mock-output",
+        "persona": {
+          "name": "Echo",
+          "version": "1.0.0"
+        },
+        "provider_metadata": {
+          "invocation_count": 3,
+          "model": "default",
+          "provider": "mock"
+        }
+      },
+      "stage_Deliberate": {
+        "arbitration": {
+          "classification": "deterministic_minimal_arbitration",
+          "failed_members": [],
+          "members_considered": [
+            "persona:Analyst#0",
+            "persona:Skeptic#1"
+          ],
+          "refused_members": [],
+          "selected_output_key": "Analyst",
+          "selected_participant": "persona:Analyst#0",
+          "strategy": "first_non_empty"
+        },
+        "cluster": {
+          "name": "DownstreamCluster",
+          "version": "1.0.0"
+        },
+        "dissent": {
+          "available": false,
+          "evidence": [],
+          "mechanism": null,
+          "not_dissent": {
+            "failed_members": [],
+            "non_selected_members": [
+              "Skeptic"
+            ],
+            "refused_members": []
+          },
+          "note": "no wired dissent-generation mechanism on the canonical cluster pathway (O-R10); the absence of dissent evidence is not unanimous agreement"
+        },
+        "members": {
+          "Analyst": {
+            "outputs": {
+              "output": "mock-output",
+              "persona": {
+                "name": "Analyst",
+                "version": "1.0.0"
+              },
+              "provider_metadata": {
+                "invocation_count": 2,
+                "model": "default",
+                "provider": "mock"
+              }
+            },
+            "participant_key": "persona:Analyst#0",
+            "status": "succeeded"
+          },
+          "Skeptic": {
+            "outputs": {
+              "output": "mock-output",
+              "persona": {
+                "name": "Skeptic",
+                "version": "1.0.0"
+              },
+              "provider_metadata": {
+                "invocation_count": 1,
+                "model": "default",
+                "provider": "mock"
+              }
+            },
+            "participant_key": "persona:Skeptic#1",
+            "status": "succeeded"
+          }
+        },
+        "multiplicity": {
+          "classification": "single_output_materialisation",
+          "multiple_output_members": [],
+          "note": "single-output materialisation: every succeeded member materialised exactly one validated JSON document under R-28 cardinality-validated admission",
+          "unsupported_member_declarations": []
+        },
+        "output": "mock-output",
+        "selected": {
+          "non_selected": [
+            "Skeptic"
+          ],
+          "output_key": "Analyst",
+          "participant_key": "persona:Analyst#0",
+          "persona": {
+            "name": "Analyst",
+            "version": "1.0.0"
+          },
+          "typed": false,
+          "value": "mock-output",
+          "value_type": "string"
+        },
+        "selected_persona": {
+          "name": "Analyst",
+          "version": "1.0.0"
+        }
+      },
+      "stage_ScenaOutputs": {
+        "arbitration_strategy": "first_non_empty",
+        "dissent_available": false,
+        "downstream_output": "mock-output",
+        "non_selected": [
+          "Skeptic"
+        ],
+        "selected_value": "mock-output",
+        "selected_value_type": "string"
+      }
+    },
+    "canonical_errors": [],
+    "debug_snapshots": [],
+    "final_stage_id": "stage_ScenaOutputs",
+    "memory_deltas": {
+      "stage_Consume": [],
+      "stage_Deliberate": [],
+      "stage_End": [],
+      "stage_ScenaOutputs": []
+    },
+    "observability_report": {
+      "diagnostics": {
+        "entry_stage_id": "stage_Deliberate",
+        "initial_logical_time": 1,
+        "stage_metrics": {
+          "stage_Consume": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 0
+          },
+          "stage_Deliberate": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 2
+          },
+          "stage_End": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 0
+          },
+          "stage_ScenaOutputs": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 0
+          }
+        },
+        "stage_status_counts": {
+          "success": 4
+        },
+        "tool_invocation_metric": {
+          "counter_derived": 2,
+          "note": "Ratified per-attempt ordinal counter (HITL-3 Batch M S4/S6) increments at stage-executor and tool-invoker layers; this metric counts actual tool_invocation trace events.",
+          "source": "trace_events:tool_invocation",
+          "value": 0
+        }
+      },
+      "logical_time_end": 39,
+      "policy_violations": 0,
+      "routing_decisions": 4,
+      "termination_reason": "normal_no_transitions",
+      "total_memory_operations": 0,
+      "total_stages_executed": 4,
+      "total_tool_invocations": 0
+    },
+    "state_transition_snapshot": {
+      "records": [
+        {
+          "from_stage_id": "stage_Deliberate",
+          "predicate_expression": null,
+          "predicate_kind": "always",
+          "predicate_raw": null,
+          "priority": 1,
+          "state_digest": "4104fd4bbf4be14288ff97fa2b3fda95b933ea1c634ef8fae8793a8dbc629565",
+          "to_stage_id": "stage_Consume",
+          "transition_id": "stage_Deliberate:stage_Consume:1"
+        },
+        {
+          "from_stage_id": "stage_Consume",
+          "predicate_expression": null,
+          "predicate_kind": "always",
+          "predicate_raw": null,
+          "priority": 0,
+          "state_digest": "b2afa23020593962603da54a95c4ded9115198222645ff565d29289ef49034f9",
+          "to_stage_id": "stage_End",
+          "transition_id": "stage_Consume:stage_End:0"
+        },
+        {
+          "from_stage_id": "stage_End",
+          "predicate_expression": null,
+          "predicate_kind": "always",
+          "predicate_raw": null,
+          "priority": 2,
+          "state_digest": "ba9178cb36980a58267689ffb0b3a5d8350b2e48b07bbcca9fab2b636036f259",
+          "to_stage_id": "stage_ScenaOutputs",
+          "transition_id": "stage_End:stage_ScenaOutputs:2"
+        }
+      ],
+      "state": {
+        "accumulated_outputs": {},
+        "current_stage_id": "stage_ScenaOutputs",
+        "logical_time": 0,
+        "memory_deltas": {},
+        "recursion_depth": 0,
+        "stage_counter": 3,
+        "stage_locals": {},
+        "terminated": false,
+        "tool_invocation_counter": 0
+      },
+      "transition_digests": [
+        "4104fd4bbf4be14288ff97fa2b3fda95b933ea1c634ef8fae8793a8dbc629565",
+        "b2afa23020593962603da54a95c4ded9115198222645ff565d29289ef49034f9",
+        "ba9178cb36980a58267689ffb0b3a5d8350b2e48b07bbcca9fab2b636036f259"
+      ]
+    },
+    "status": "terminated",
+    "termination_reason": "normal_no_transitions",
+    "trace": [
+      {
+        "event_id": "runtime_loop:00000001:runtime_loop_start",
+        "event_kind": "runtime_loop_start",
+        "logical_time": 1,
+        "metadata": {
+          "canonical_runtime_step_ids": [
+            "plan:stage_Consume",
+            "plan:stage_Deliberate",
+            "plan:stage_End",
+            "plan:stage_ScenaOutputs"
+          ],
+          "entry_stage_id": "stage_Deliberate",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "runtime_loop:00000002:runtime_loop_observability_start",
+        "event_kind": "runtime_loop_observability_start",
+        "logical_time": 2,
+        "metadata": {
+          "entry_stage_id": "stage_Deliberate",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Deliberate:00000003:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 3,
+        "metadata": {
+          "stage_id": "stage_Deliberate"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Deliberate:00000004:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 4,
+        "metadata": {
+          "stage_id": "stage_Deliberate"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Deliberate:00000005:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 5,
+        "metadata": {
+          "stage_id": "stage_Deliberate",
+          "stage_type": "cluster"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Deliberate:00000006:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 6,
+        "metadata": {
+          "cluster_provenance": {
+            "arbitration": {
+              "classification": "deterministic_minimal_arbitration",
+              "failed_members": [],
+              "members_considered": [
+                "persona:Analyst#0",
+                "persona:Skeptic#1"
+              ],
+              "refused_members": [],
+              "selected_output_key": "Analyst",
+              "selected_participant": "persona:Analyst#0",
+              "strategy": "first_non_empty"
+            },
+            "cluster": {
+              "name": "DownstreamCluster",
+              "version": "1.0.0"
+            },
+            "member_statuses": {
+              "Analyst": "succeeded",
+              "Skeptic": "succeeded"
+            },
+            "multiplicity": "single_output_materialisation",
+            "selected_persona": {
+              "name": "Analyst",
+              "version": "1.0.0"
+            },
+            "source": "authored_chord_cluster",
+            "status": "executed"
+          },
+          "join_evidence": {
+            "cancelled_keys": [],
+            "completion_order_observed": [
+              "persona:Analyst#0",
+              "persona:Skeptic#1"
+            ],
+            "decision": {
+              "cause": null,
+              "kind": "complete",
+              "metadata": {},
+              "stage_status": "success",
+              "winner": null
+            },
+            "deterministic_asserted": false,
+            "drain": {},
+            "join_strategy": "all",
+            "merge_order": [
+              "persona:Analyst#0",
+              "persona:Skeptic#1"
+            ],
+            "participant_deadline_s": null,
+            "participants": [
+              {
+                "attribution_codes": [],
+                "authored_order": 0,
+                "completion_order": 1,
+                "drain_expired": false,
+                "key": "persona:Analyst#0",
+                "post_join": false,
+                "terminal_status": "succeeded"
+              },
+              {
+                "attribution_codes": [],
+                "authored_order": 1,
+                "completion_order": 2,
+                "drain_expired": false,
+                "key": "persona:Skeptic#1",
+                "post_join": false,
+                "terminal_status": "succeeded"
+              }
+            ],
+            "quorum_n": null,
+            "scope_deadline_s": null,
+            "timeout_mode": null,
+            "timeout_partial": false
+          },
+          "stage_id": "stage_Deliberate",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Deliberate:00000007:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 7,
+        "metadata": {
+          "stage_id": "stage_Deliberate",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Deliberate:00000008:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 8,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_Deliberate",
+          "status": "success",
+          "tool_invocations": 0
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Deliberate:00000009:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 9,
+        "metadata": {
+          "next_stage_id": "stage_Consume",
+          "next_step_kind": "next_stage",
+          "stage_id": "stage_Deliberate",
+          "termination_reason": ""
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Consume:00000010:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 10,
+        "metadata": {
+          "stage_id": "stage_Consume"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Consume:00000011:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 11,
+        "metadata": {
+          "stage_id": "stage_Consume"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Consume:00000012:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 12,
+        "metadata": {
+          "stage_id": "stage_Consume",
+          "stage_type": "persona"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Consume:00000014:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 14,
+        "metadata": {
+          "persona_provenance": {
+            "governance": "ungoverned",
+            "materialisation": "opaque_text",
+            "model": null,
+            "persona": {
+              "name": "Echo",
+              "version": "1.0.0"
+            },
+            "provider": "mock-llm",
+            "source": "authored_chord_persona",
+            "status": "executed"
+          },
+          "stage_id": "stage_Consume",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Consume:00000015:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 15,
+        "metadata": {
+          "stage_id": "stage_Consume",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Consume:00000016:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 16,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_Consume",
+          "status": "success",
+          "tool_invocations": 0
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Consume:00000017:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 17,
+        "metadata": {
+          "next_stage_id": "stage_End",
+          "next_step_kind": "next_stage",
+          "stage_id": "stage_Consume",
+          "termination_reason": ""
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000018:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 18,
+        "metadata": {
+          "stage_id": "stage_End"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000019:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 19,
+        "metadata": {
+          "stage_id": "stage_End"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000020:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 20,
+        "metadata": {
+          "stage_id": "stage_End",
+          "stage_type": "custom"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_End:00000021:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 21,
+        "metadata": {
+          "stage_id": "stage_End",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_End:00000022:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 22,
+        "metadata": {
+          "stage_id": "stage_End",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000023:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 23,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_End",
+          "status": "success",
+          "tool_invocations": 0
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000024:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 24,
+        "metadata": {
+          "next_stage_id": "stage_ScenaOutputs",
+          "next_step_kind": "next_stage",
+          "stage_id": "stage_End",
+          "termination_reason": ""
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ScenaOutputs:00000025:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 25,
+        "metadata": {
+          "stage_id": "stage_ScenaOutputs"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ScenaOutputs:00000026:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 26,
+        "metadata": {
+          "stage_id": "stage_ScenaOutputs"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ScenaOutputs:00000027:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 27,
+        "metadata": {
+          "stage_id": "stage_ScenaOutputs",
+          "stage_type": "terminal"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_ScenaOutputs:00000028:binding_resolved",
+        "event_kind": "binding_resolved",
+        "logical_time": 28,
+        "metadata": {
+          "authored_stage_ref": "Deliberate",
+          "governance_outcome": "allowed",
+          "identity_source": "authored_stage_mapping",
+          "invocation_index": 0,
+          "origin": "authored_marker",
+          "plan_stage_id": "stage_Deliberate",
+          "reference": "stages.Deliberate.arbitration.strategy",
+          "resolved_type": "str",
+          "root": "stages",
+          "stage_id": "stage_ScenaOutputs"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_ScenaOutputs:00000029:binding_resolved",
+        "event_kind": "binding_resolved",
+        "logical_time": 29,
+        "metadata": {
+          "authored_stage_ref": "Deliberate",
+          "governance_outcome": "allowed",
+          "identity_source": "authored_stage_mapping",
+          "invocation_index": 0,
+          "origin": "authored_marker",
+          "plan_stage_id": "stage_Deliberate",
+          "reference": "stages.Deliberate.dissent.available",
+          "resolved_type": "bool",
+          "root": "stages",
+          "stage_id": "stage_ScenaOutputs"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_ScenaOutputs:00000030:binding_resolved",
+        "event_kind": "binding_resolved",
+        "logical_time": 30,
+        "metadata": {
+          "authored_stage_ref": "Consume",
+          "governance_outcome": "allowed",
+          "identity_source": "authored_stage_mapping",
+          "invocation_index": 0,
+          "origin": "authored_marker",
+          "plan_stage_id": "stage_Consume",
+          "reference": "stages.Consume.output",
+          "resolved_type": "str",
+          "root": "stages",
+          "stage_id": "stage_ScenaOutputs"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_ScenaOutputs:00000031:binding_resolved",
+        "event_kind": "binding_resolved",
+        "logical_time": 31,
+        "metadata": {
+          "authored_stage_ref": "Deliberate",
+          "governance_outcome": "allowed",
+          "identity_source": "authored_stage_mapping",
+          "invocation_index": 0,
+          "origin": "authored_marker",
+          "plan_stage_id": "stage_Deliberate",
+          "reference": "stages.Deliberate.selected.non_selected",
+          "resolved_type": "list",
+          "root": "stages",
+          "stage_id": "stage_ScenaOutputs"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_ScenaOutputs:00000032:binding_resolved",
+        "event_kind": "binding_resolved",
+        "logical_time": 32,
+        "metadata": {
+          "authored_stage_ref": "Deliberate",
+          "governance_outcome": "allowed",
+          "identity_source": "authored_stage_mapping",
+          "invocation_index": 0,
+          "origin": "authored_marker",
+          "plan_stage_id": "stage_Deliberate",
+          "reference": "stages.Deliberate.selected.value",
+          "resolved_type": "str",
+          "root": "stages",
+          "stage_id": "stage_ScenaOutputs"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_ScenaOutputs:00000033:binding_resolved",
+        "event_kind": "binding_resolved",
+        "logical_time": 33,
+        "metadata": {
+          "authored_stage_ref": "Deliberate",
+          "governance_outcome": "allowed",
+          "identity_source": "authored_stage_mapping",
+          "invocation_index": 0,
+          "origin": "authored_marker",
+          "plan_stage_id": "stage_Deliberate",
+          "reference": "stages.Deliberate.selected.value_type",
+          "resolved_type": "str",
+          "root": "stages",
+          "stage_id": "stage_ScenaOutputs"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_ScenaOutputs:00000034:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 34,
+        "metadata": {
+          "stage_id": "stage_ScenaOutputs",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_ScenaOutputs:00000035:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 35,
+        "metadata": {
+          "stage_id": "stage_ScenaOutputs",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ScenaOutputs:00000036:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 36,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_ScenaOutputs",
+          "status": "success",
+          "tool_invocations": 0
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ScenaOutputs:00000037:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 37,
+        "metadata": {
+          "next_stage_id": "",
+          "next_step_kind": "terminate_success",
+          "stage_id": "stage_ScenaOutputs",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ScenaOutputs:00000038:runtime_loop_observability_end",
+        "event_kind": "runtime_loop_observability_end",
+        "logical_time": 38,
+        "metadata": {
+          "stage_id": "stage_ScenaOutputs",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ScenaOutputs:00000039:runtime_loop_terminated",
+        "event_kind": "runtime_loop_terminated",
+        "logical_time": 39,
+        "metadata": {
+          "stage_id": "stage_ScenaOutputs",
+          "status": "terminated",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      }
+    ]
+  },
+  "source_file": "/Users/calum.shaw-mackay/dev/chorais/tests/fixtures/cluster/ws6b_cluster_downstream.chord",
+  "trace_id": "5f66449c-81a4-496e-aaeb-a96cd6fc4aa7"
+}

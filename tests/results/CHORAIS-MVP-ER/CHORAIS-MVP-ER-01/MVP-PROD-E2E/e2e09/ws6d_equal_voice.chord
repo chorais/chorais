@@ -1,0 +1,61 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > WS6DSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+persona > cognition ReviewerA@1.0.0 {
+  description: "Equal-voice member A."
+  reasoning_modality: "analytical"
+}
+
+persona > cognition ReviewerB@1.0.0 {
+  description: "Equal-voice member B."
+  reasoning_modality: "evaluative"
+}
+
+cluster > cognition VoiceCluster@1.0.0 {
+  description: "Equal-voice cluster."
+  reasoning_modality: "adjudicative"
+}
+
+cluster > config VoiceCluster@1.0.0 {
+  consensus_behaviour {
+    collective_decision {
+      mode: "equal_voice"
+      equal_voice {
+        procedure: "majority_agreement"
+        decision_field: "verdict"
+      }
+      conflict_resolution {
+        strategy: "fail_explicit"
+      }
+    }
+  }
+}
+
+scena > WS6DEqualVoice@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Deliberate : cluster {
+    cluster VoiceCluster
+    persona ReviewerA(question: "assess")
+    persona ReviewerB(question: "assess")
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: WS6DSuite@1.0
+  }
+}

@@ -1,0 +1,37 @@
+// MVP-PROD E2E11 replay probe: providers block-form with CLI-registered backend.
+persona > cognition Analyst@1.0.0 {
+  description: "Deterministic replay probe persona."
+  reasoning_modality: "analytical"
+}
+
+scena > ReplayProbe@1.0.0 {
+  providers {
+    primary: {
+      backend: "openai-gpt4"
+      model: "gpt-4"
+    }
+  }
+  stage Ask : persona {
+    as persona {
+      Analyst(question: "Say hello.")
+    }
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}

@@ -1,0 +1,63 @@
+{
+  "execution_log": {
+    "command": "run",
+    "determinism": {
+      "confidence": 0.95,
+      "gates_failed": 0,
+      "gates_passed": 1,
+      "status": "passed"
+    },
+    "error_message": null,
+    "governance": {
+      "confidence": 0.0,
+      "decisions_approved": 0,
+      "decisions_rejected": 1,
+      "posture": "strict",
+      "status": "violated"
+    },
+    "provenance": {
+      "confidence": 1.0,
+      "lineages_drifted": 0,
+      "lineages_sealed": 1,
+      "status": "sealed"
+    },
+    "registry": {
+      "confidence": 1.0,
+      "partitions_consistent": 1,
+      "partitions_diverged": 0,
+      "status": "consistent"
+    },
+    "replay": {
+      "confidence": 0.95,
+      "status": "aligned",
+      "traces_aligned": 1,
+      "traces_mismatched": 0
+    },
+    "routing": {
+      "confidence": 0.7324999999999999,
+      "envelope_hash": "11c8d9e2c58f9838a181c1c9df2c6068c5008d8ad97d9d30ec3ee6371e3ef97a",
+      "routes_approved": 0,
+      "routes_rejected": 1
+    },
+    "status": "success",
+    "timings": {},
+    "total_duration_ms": 0.0
+  },
+  "security_audit": {
+    "all_issues": [],
+    "critical_count": 0,
+    "governance_audits": [],
+    "high_count": 0,
+    "issue_count": 0,
+    "provenance_audits": [],
+    "security_score": {
+      "determinism_score": 1.0,
+      "governance_score": 1.0,
+      "overall_score": 1.0,
+      "provenance_score": 1.0,
+      "registry_score": 1.0,
+      "replay_score": 1.0
+    }
+  },
+  "status": "success"
+}

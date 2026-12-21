@@ -1,0 +1,540 @@
+{
+  "accumulated_outputs": {
+    "__last_error__": {
+      "code": "runtime.stage.agreement_not_reached",
+      "message": "Cluster stage 'stage_Deliberate' did not reach unanimous_agreement agreement over decision field 'verdict'",
+      "metadata": {
+        "agreement": {
+          "abstain_value": "hold",
+          "abstained_participants": [],
+          "decision_field": "verdict",
+          "dissent_entries": [],
+          "dissent_field": "dissent",
+          "dissenting_participants": [],
+          "eligible_participants": [],
+          "groups": [],
+          "ineligible_participants": {},
+          "participant_decisions": {},
+          "procedure": "unanimous_agreement",
+          "result": "not_reached",
+          "threshold": {
+            "kind": "unanimity",
+            "participants": 0,
+            "required": 0,
+            "top_group_size": 0
+          }
+        },
+        "decision_field": "verdict",
+        "member_statuses": {
+          "Critic": "failed",
+          "Explorer": "failed",
+          "Summariser": "failed"
+        },
+        "procedure": "unanimous_agreement",
+        "stage_id": "stage_Deliberate"
+      },
+      "origin": "stage_executor",
+      "severity": "error"
+    },
+    "__ws3b_join_results__": {
+      "Deliberate": {
+        "decision_kind": "complete",
+        "eligible_participants": [],
+        "evidence": {
+          "cancelled_keys": [],
+          "completion_order_observed": [
+            "persona:Summariser#0",
+            "persona:Critic#1",
+            "persona:Explorer#2"
+          ],
+          "decision": {
+            "cause": null,
+            "kind": "complete",
+            "metadata": {},
+            "stage_status": "error",
+            "winner": null
+          },
+          "deterministic_asserted": false,
+          "drain": {},
+          "join_strategy": "all",
+          "merge_order": [],
+          "participant_deadline_s": null,
+          "participants": [
+            {
+              "attribution_codes": [
+                "runtime.stage.persona_output_parse_failed"
+              ],
+              "authored_order": 0,
+              "completion_order": 1,
+              "drain_expired": false,
+              "key": "persona:Summariser#0",
+              "post_join": false,
+              "terminal_status": "failed"
+            },
+            {
+              "attribution_codes": [
+                "runtime.stage.persona_output_parse_failed"
+              ],
+              "authored_order": 1,
+              "completion_order": 2,
+              "drain_expired": false,
+              "key": "persona:Critic#1",
+              "post_join": false,
+              "terminal_status": "failed"
+            },
+            {
+              "attribution_codes": [
+                "runtime.stage.persona_output_parse_failed"
+              ],
+              "authored_order": 2,
+              "completion_order": 3,
+              "drain_expired": false,
+              "key": "persona:Explorer#2",
+              "post_join": false,
+              "terminal_status": "failed"
+            }
+          ],
+          "quorum_n": null,
+          "scope_deadline_s": null,
+          "timeout_mode": null,
+          "timeout_partial": false
+        },
+        "join_id": "Deliberate",
+        "plan_stage_id": "stage_Deliberate",
+        "selected": {},
+        "stage_status": "error",
+        "strategy": "all",
+        "winner_pid": null
+      }
+    }
+  },
+  "canonical_errors": [
+    {
+      "code": "runtime.stage.agreement_not_reached",
+      "message": "Cluster stage 'stage_Deliberate' did not reach unanimous_agreement agreement over decision field 'verdict'",
+      "metadata": {
+        "agreement": {
+          "abstain_value": "hold",
+          "abstained_participants": [],
+          "decision_field": "verdict",
+          "dissent_entries": [],
+          "dissent_field": "dissent",
+          "dissenting_participants": [],
+          "eligible_participants": [],
+          "groups": [],
+          "ineligible_participants": {},
+          "participant_decisions": {},
+          "procedure": "unanimous_agreement",
+          "result": "not_reached",
+          "threshold": {
+            "kind": "unanimity",
+            "participants": 0,
+            "required": 0,
+            "top_group_size": 0
+          }
+        },
+        "decision_field": "verdict",
+        "member_statuses": {
+          "Critic": "failed",
+          "Explorer": "failed",
+          "Summariser": "failed"
+        },
+        "procedure": "unanimous_agreement",
+        "stage_id": "stage_Deliberate"
+      },
+      "origin": "stage_executor",
+      "severity": "error"
+    }
+  ],
+  "debug_snapshots": [],
+  "final_stage_id": "stage_Deliberate",
+  "memory_deltas": {
+    "stage_Deliberate": []
+  },
+  "observability_report": {
+    "diagnostics": {
+      "entry_stage_id": "stage_Deliberate",
+      "initial_logical_time": 1,
+      "stage_metrics": {
+        "stage_Deliberate": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "status": "error",
+          "tool_invocations": 3
+        }
+      },
+      "stage_status_counts": {
+        "error": 1
+      },
+      "tool_invocation_metric": {
+        "counter_derived": 3,
+        "note": "Ratified per-attempt ordinal counter (HITL-3 Batch M S4/S6) increments at stage-executor and tool-invoker layers; this metric counts actual tool_invocation trace events.",
+        "source": "trace_events:tool_invocation",
+        "value": 0
+      }
+    },
+    "logical_time_end": 14,
+    "policy_violations": 0,
+    "routing_decisions": 1,
+    "termination_reason": "unhandled_error",
+    "total_memory_operations": 0,
+    "total_stages_executed": 1,
+    "total_tool_invocations": 0
+  },
+  "outputs": {},
+  "outputs_failures": {
+    "branches_second_branch_id": {
+      "last_error_code": "runtime.stage.agreement_not_reached",
+      "reason": "terminal output stage 'stage_ScenaOutputs' published no bindings"
+    },
+    "challenger_statement": {
+      "last_error_code": "runtime.stage.agreement_not_reached",
+      "reason": "terminal output stage 'stage_ScenaOutputs' published no bindings"
+    },
+    "downstream_output": {
+      "last_error_code": "runtime.stage.agreement_not_reached",
+      "reason": "terminal output stage 'stage_ScenaOutputs' published no bindings"
+    },
+    "scribe_statement": {
+      "last_error_code": "runtime.stage.agreement_not_reached",
+      "reason": "terminal output stage 'stage_ScenaOutputs' published no bindings"
+    },
+    "scribe_verdict": {
+      "last_error_code": "runtime.stage.agreement_not_reached",
+      "reason": "terminal output stage 'stage_ScenaOutputs' published no bindings"
+    }
+  },
+  "state_transition_snapshot": {
+    "records": [],
+    "state": {
+      "accumulated_outputs": {},
+      "current_stage_id": "stage_Deliberate",
+      "logical_time": 0,
+      "memory_deltas": {},
+      "recursion_depth": 0,
+      "stage_counter": 0,
+      "stage_locals": {},
+      "terminated": false,
+      "tool_invocation_counter": 0
+    },
+    "transition_digests": []
+  },
+  "status": "error",
+  "termination_reason": "unhandled_error",
+  "trace": [
+    {
+      "event_id": "runtime_loop:00000001:runtime_loop_start",
+      "event_kind": "runtime_loop_start",
+      "logical_time": 1,
+      "metadata": {
+        "canonical_runtime_step_ids": [
+          "plan:stage_Consume",
+          "plan:stage_Deliberate",
+          "plan:stage_End",
+          "plan:stage_Review",
+          "plan:stage_ScenaOutputs"
+        ],
+        "entry_stage_id": "stage_Deliberate",
+        "stage_id": "runtime_loop"
+      },
+      "source": "runtime_loop"
+    },
+    {
+      "event_id": "runtime_loop:00000002:runtime_loop_observability_start",
+      "event_kind": "runtime_loop_observability_start",
+      "logical_time": 2,
+      "metadata": {
+        "entry_stage_id": "stage_Deliberate",
+        "stage_id": "runtime_loop"
+      },
+      "source": "runtime_loop"
+    },
+    {
+      "event_id": "stage_Deliberate:00000003:stage_execution_start",
+      "event_kind": "stage_execution_start",
+      "logical_time": 3,
+      "metadata": {
+        "stage_id": "stage_Deliberate"
+      },
+      "source": "runtime_loop"
+    },
+    {
+      "event_id": "stage_Deliberate:00000004:stage_observability_start",
+      "event_kind": "stage_observability_start",
+      "logical_time": 4,
+      "metadata": {
+        "stage_id": "stage_Deliberate"
+      },
+      "source": "runtime_loop"
+    },
+    {
+      "event_id": "stage_Deliberate:00000005:stage_start",
+      "event_kind": "stage_start",
+      "logical_time": 5,
+      "metadata": {
+        "stage_id": "stage_Deliberate",
+        "stage_type": "cluster"
+      },
+      "source": "stage_executor"
+    },
+    {
+      "event_id": "stage_Deliberate:00000006:error_raised",
+      "event_kind": "error_raised",
+      "logical_time": 6,
+      "metadata": {
+        "code": "runtime.stage.persona_output_parse_failed",
+        "origin": "stage_executor",
+        "participant_key": "persona:Summariser#0",
+        "participant_logical_time": 6,
+        "stage_id": "stage_Deliberate"
+      },
+      "source": "stage_executor"
+    },
+    {
+      "event_id": "stage_Deliberate:00000007:error_raised",
+      "event_kind": "error_raised",
+      "logical_time": 7,
+      "metadata": {
+        "code": "runtime.stage.persona_output_parse_failed",
+        "origin": "stage_executor",
+        "participant_key": "persona:Critic#1",
+        "participant_logical_time": 6,
+        "stage_id": "stage_Deliberate"
+      },
+      "source": "stage_executor"
+    },
+    {
+      "event_id": "stage_Deliberate:00000008:error_raised",
+      "event_kind": "error_raised",
+      "logical_time": 8,
+      "metadata": {
+        "code": "runtime.stage.persona_output_parse_failed",
+        "origin": "stage_executor",
+        "participant_key": "persona:Explorer#2",
+        "participant_logical_time": 6,
+        "stage_id": "stage_Deliberate"
+      },
+      "source": "stage_executor"
+    },
+    {
+      "event_id": "stage_Deliberate:00000009:stage_end",
+      "event_kind": "stage_end",
+      "logical_time": 9,
+      "metadata": {
+        "cluster_provenance": {
+          "agreement": {
+            "abstain_value": "hold",
+            "abstained_participants": [],
+            "decision_field": "verdict",
+            "dissent_entries": [],
+            "dissent_field": "dissent",
+            "dissenting_participants": [],
+            "eligible_participants": [],
+            "groups": [],
+            "ineligible_participants": {},
+            "participant_decisions": {},
+            "procedure": "unanimous_agreement",
+            "result": "not_reached",
+            "threshold": {
+              "kind": "unanimity",
+              "participants": 0,
+              "required": 0,
+              "top_group_size": 0
+            }
+          },
+          "arbitration": {
+            "agreement": {
+              "abstain_value": "hold",
+              "abstained_participants": [],
+              "decision_field": "verdict",
+              "dissent_entries": [],
+              "dissent_field": "dissent",
+              "dissenting_participants": [],
+              "eligible_participants": [],
+              "groups": [],
+              "ineligible_participants": {},
+              "participant_decisions": {},
+              "procedure": "unanimous_agreement",
+              "result": "not_reached",
+              "threshold": {
+                "kind": "unanimity",
+                "participants": 0,
+                "required": 0,
+                "top_group_size": 0
+              }
+            },
+            "classification": "runtime_local_deterministic_agreement",
+            "failed_members": [
+              "Critic",
+              "Explorer",
+              "Summariser"
+            ],
+            "members_considered": [],
+            "refused_members": [],
+            "selected_output_key": null,
+            "selected_participant": null,
+            "strategy": "unanimous_agreement"
+          },
+          "cluster": {
+            "name": "UnanimousCluster",
+            "version": "1.0.0"
+          },
+          "member_statuses": {
+            "Critic": "failed",
+            "Explorer": "failed",
+            "Summariser": "failed"
+          },
+          "members_identity": [
+            {
+              "authored_alias": "Scribe",
+              "canonical_persona": {
+                "name": "Summariser",
+                "version": "1.0.0"
+              },
+              "member_id": "member:e944208ef1172863322ca1d2199643cee21a628ba40d90a591c4e88146098ca5",
+              "output_key": "Summariser"
+            },
+            {
+              "authored_alias": "Assessor",
+              "canonical_persona": {
+                "name": "Critic",
+                "version": "1.0.0"
+              },
+              "member_id": "member:9bb7c92580fd5879aa27688224df91f6384734eff7b6c94824a31828af9003f6",
+              "output_key": "Critic"
+            },
+            {
+              "authored_alias": "Branches",
+              "canonical_persona": {
+                "name": "Explorer",
+                "version": "1.0.0"
+              },
+              "member_id": "member:2756f64d9ae81807e692661ab14be9a8e7d6132b46b2f3e16665ba81468106c3",
+              "output_key": "Explorer"
+            }
+          ],
+          "source": "authored_chord_cluster",
+          "status": "agreement_not_reached"
+        },
+        "join_evidence": {
+          "cancelled_keys": [],
+          "completion_order_observed": [
+            "persona:Summariser#0",
+            "persona:Critic#1",
+            "persona:Explorer#2"
+          ],
+          "decision": {
+            "cause": null,
+            "kind": "complete",
+            "metadata": {},
+            "stage_status": "error",
+            "winner": null
+          },
+          "deterministic_asserted": false,
+          "drain": {},
+          "join_strategy": "all",
+          "merge_order": [],
+          "participant_deadline_s": null,
+          "participants": [
+            {
+              "attribution_codes": [
+                "runtime.stage.persona_output_parse_failed"
+              ],
+              "authored_order": 0,
+              "completion_order": 1,
+              "drain_expired": false,
+              "key": "persona:Summariser#0",
+              "post_join": false,
+              "terminal_status": "failed"
+            },
+            {
+              "attribution_codes": [
+                "runtime.stage.persona_output_parse_failed"
+              ],
+              "authored_order": 1,
+              "completion_order": 2,
+              "drain_expired": false,
+              "key": "persona:Critic#1",
+              "post_join": false,
+              "terminal_status": "failed"
+            },
+            {
+              "attribution_codes": [
+                "runtime.stage.persona_output_parse_failed"
+              ],
+              "authored_order": 2,
+              "completion_order": 3,
+              "drain_expired": false,
+              "key": "persona:Explorer#2",
+              "post_join": false,
+              "terminal_status": "failed"
+            }
+          ],
+          "quorum_n": null,
+          "scope_deadline_s": null,
+          "timeout_mode": null,
+          "timeout_partial": false
+        },
+        "stage_id": "stage_Deliberate",
+        "status": "error"
+      },
+      "source": "stage_executor"
+    },
+    {
+      "event_id": "stage_Deliberate:00000010:stage_execution_end",
+      "event_kind": "stage_execution_end",
+      "logical_time": 10,
+      "metadata": {
+        "stage_id": "stage_Deliberate",
+        "status": "error"
+      },
+      "source": "runtime_loop"
+    },
+    {
+      "event_id": "stage_Deliberate:00000011:stage_observability_end",
+      "event_kind": "stage_observability_end",
+      "logical_time": 11,
+      "metadata": {
+        "memory_operations": 0,
+        "policy_violations": 0,
+        "stage_id": "stage_Deliberate",
+        "status": "error",
+        "tool_invocations": 0
+      },
+      "source": "runtime_loop"
+    },
+    {
+      "event_id": "stage_Deliberate:00000012:routing_observability",
+      "event_kind": "routing_observability",
+      "logical_time": 12,
+      "metadata": {
+        "next_stage_id": "",
+        "next_step_kind": "terminate_error",
+        "stage_id": "stage_Deliberate",
+        "termination_reason": "unhandled_error"
+      },
+      "source": "runtime_loop"
+    },
+    {
+      "event_id": "stage_Deliberate:00000013:runtime_loop_observability_end",
+      "event_kind": "runtime_loop_observability_end",
+      "logical_time": 13,
+      "metadata": {
+        "stage_id": "stage_Deliberate",
+        "termination_reason": "unhandled_error"
+      },
+      "source": "runtime_loop"
+    },
+    {
+      "event_id": "stage_Deliberate:00000014:runtime_loop_terminated",
+      "event_kind": "runtime_loop_terminated",
+      "logical_time": 14,
+      "metadata": {
+        "stage_id": "stage_Deliberate",
+        "status": "error",
+        "termination_reason": "unhandled_error"
+      },
+      "source": "runtime_loop"
+    }
+  ]
+}

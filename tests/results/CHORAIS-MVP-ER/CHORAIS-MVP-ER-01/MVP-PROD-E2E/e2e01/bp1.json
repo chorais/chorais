@@ -1,0 +1,1 @@
+[31m[1m[error] [chord.parse_error] mismatched input near '"Start"' expected '>', IDENTIFIER at line 2:15 in "/Users/calum.shaw-mackay/dev/chorais/ecosystem/blueprints/examples/templates/simple-scena/chord/main.chord" | kind=mismatched_input; offending_token="Start"; expected_tokens=['>', IDENTIFIER]; snippet=  entry_stage: "Start"\n               ^[0m

@@ -1,0 +1,13 @@
+{
+  "run_id": "e2e02-scena-single",
+  "steps": [
+    {
+      "id": "n1",
+      "kind": "provider",
+      "provider": "provider.integration",
+      "model": "model.integration",
+      "prompt": "hello",
+      "output_name": "out"
+    }
+  ]
+}

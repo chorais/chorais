@@ -1,0 +1,8 @@
+{
+  "run_id": "e2e05-scena-dag",
+  "steps": [
+    {"id": "extract", "kind": "provider", "provider": "provider.integration", "model": "model.integration", "prompt": "extract entities", "output_name": "entities"},
+    {"id": "classify", "kind": "provider", "provider": "provider.integration", "model": "model.integration", "prompt": "classify extracted", "depends_on": ["extract"], "input_ref": "entities", "output_name": "classes"},
+    {"id": "summarise", "kind": "provider", "provider": "provider.integration", "model": "model.integration", "prompt": "summarise classified", "depends_on": ["classify"], "input_ref": "classes", "output_name": "summary"}
+  ]
+}

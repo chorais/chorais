@@ -1,0 +1,55 @@
+<frozen runpy>:128: RuntimeWarning: 'chorais.cli.main' found in sys.modules after import of package 'chorais.cli', but prior to execution of 'chorais.cli.main'; this may result in unpredictable behaviour
+Traceback (most recent call last):
+  File "/Users/calum.shaw-mackay/dev/chorais/chorais/providers/registry.py", line 217, in get_entry
+    return super().get_entry(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/calum.shaw-mackay/dev/chorais/chorais/registry/base_registry.py", line 271, in get_entry
+    raise KeyError(name)
+KeyError: 'ollama'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/calum.shaw-mackay/dev/chorais/chorais/execution/hub.py", line 1748, in get_provider
+    entry = self.get_entry("providers", name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/calum.shaw-mackay/dev/chorais/chorais/execution/hub.py", line 385, in get_entry
+    entry = getter(name)
+            ^^^^^^^^^^^^
+  File "/Users/calum.shaw-mackay/dev/chorais/chorais/providers/registry.py", line 219, in get_entry
+    raise ProviderNotFoundError(name) from exc
+chorais.providers.adapter.ProviderNotFoundError: "Provider adapter 'ollama' is not registered"
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/calum.shaw-mackay/dev/chorais/chorais/runtime/hydration.py", line 972, in _hydrate_providers
+    adapter = hub.get_provider(backend_name)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/calum.shaw-mackay/dev/chorais/chorais/execution/hub.py", line 1763, in get_provider
+    raise ProviderNotFoundError(name) from exc
+chorais.providers.adapter.ProviderNotFoundError: "Provider adapter 'ollama' is not registered"
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/calum.shaw-mackay/dev/chorais/chorais/cli/main.py", line 2035, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Users/calum.shaw-mackay/dev/chorais/chorais/cli/main.py", line 1274, in main
+    output = build_runtime_cli_output(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/calum.shaw-mackay/dev/chorais/chorais/cli/runtime_cli.py", line 976, in build_runtime_cli_output
+    result = run_runtime_pipeline(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/calum.shaw-mackay/dev/chorais/chorais/cli/runtime_cli.py", line 373, in run_runtime_pipeline
+    runtime_scena = RuntimeHydrationLayer(timestamp=timestamp).hydrate(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/calum.shaw-mackay/dev/chorais/chorais/runtime/hydration.py", line 760, in hydrate
+    providers, provider_config = self._hydrate_providers(effective_ir, hub, ts, logs)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/calum.shaw-mackay/dev/chorais/chorais/runtime/hydration.py", line 974, in _hydrate_providers
+    raise ProviderHydrationError(
+chorais.runtime.hydration.ProviderHydrationError: provider 'ollama' is not available at runtime

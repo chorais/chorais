@@ -1,0 +1,608 @@
+{
+  "actor_reference": "/Users/calum.shaw-mackay/dev/chorais/tests/fixtures/concurrency/aggregate_strategy_any.chord",
+  "actor_type": "chord_program",
+  "artefact_kind": "chord_run_trace",
+  "artefact_version": 1,
+  "chain": {
+    "runtime_canonical_chain": {
+      "mechanism": "sha256(json.dumps(to_canonical_dict(runtime_result), sort_keys=True, separators=(',', ':'))) \u2014 same construction as chord/test_runner/replay_validator.validate_replay",
+      "present": true,
+      "verified": true
+    }
+  },
+  "created_at": "2026-12-21T09:17:41.203310+00:00",
+  "execution_id": "aggregate_strategy_any-chord-20261221T091741202988",
+  "runtime_result": {
+    "accumulated_outputs": {
+      "__ws3b_join_results__": {
+        "Join": {
+          "decision_kind": "complete",
+          "eligible_participants": [
+            "Fan"
+          ],
+          "evidence": {
+            "cancelled_keys": [
+              "stage:stage_Alt"
+            ],
+            "completion_order_observed": [
+              "stage:stage_Fan",
+              "stage:stage_Alt"
+            ],
+            "decision": {
+              "cause": null,
+              "kind": "complete",
+              "metadata": {},
+              "stage_status": "success",
+              "winner": "stage:stage_Fan"
+            },
+            "deterministic_asserted": false,
+            "drain": {
+              "stage:stage_Alt": {
+                "abandoned_outcome": "succeeded",
+                "drain_expired": false,
+                "post_join": true
+              }
+            },
+            "join_strategy": "any",
+            "merge_order": [
+              "stage:stage_Fan"
+            ],
+            "participant_deadline_s": null,
+            "participants": [
+              {
+                "attribution_codes": [],
+                "authored_order": 0,
+                "completion_order": 1,
+                "drain_expired": false,
+                "key": "stage:stage_Fan",
+                "post_join": false,
+                "terminal_status": "succeeded"
+              },
+              {
+                "attribution_codes": [],
+                "authored_order": 1,
+                "completion_order": 2,
+                "drain_expired": false,
+                "key": "stage:stage_Alt",
+                "post_join": true,
+                "terminal_status": "abandoned"
+              }
+            ],
+            "quorum_n": null,
+            "scope_deadline_s": null,
+            "timeout_mode": null,
+            "timeout_partial": false
+          },
+          "join_id": "Join",
+          "plan_stage_id": "stage_Join",
+          "selected": {
+            "Fan": {
+              "stage:stage_Fan": {}
+            }
+          },
+          "stage_status": "success",
+          "strategy": "any",
+          "winner_pid": "Fan"
+        }
+      },
+      "stage:stage_Fan": {}
+    },
+    "canonical_errors": [],
+    "debug_snapshots": [],
+    "final_stage_id": "stage_Report",
+    "memory_deltas": {
+      "stage_Join": [],
+      "stage_Report": []
+    },
+    "observability_report": {
+      "diagnostics": {
+        "entry_stage_id": "stage_Fan",
+        "initial_logical_time": 1,
+        "stage_metrics": {
+          "stage_Alt": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 0
+          },
+          "stage_Fan": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 0
+          },
+          "stage_Join": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 2
+          },
+          "stage_Report": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 0
+          }
+        },
+        "stage_status_counts": {
+          "success": 4
+        },
+        "tool_invocation_metric": {
+          "counter_derived": 2,
+          "note": "Ratified per-attempt ordinal counter (HITL-3 Batch M S4/S6) increments at stage-executor and tool-invoker layers; this metric counts actual tool_invocation trace events.",
+          "source": "trace_events:tool_invocation",
+          "value": 0
+        }
+      },
+      "logical_time_end": 32,
+      "policy_violations": 0,
+      "routing_decisions": 4,
+      "termination_reason": "normal_no_transitions",
+      "total_memory_operations": 0,
+      "total_stages_executed": 4,
+      "total_tool_invocations": 0
+    },
+    "state_transition_snapshot": {
+      "records": [
+        {
+          "from_stage_id": "stage_Fan",
+          "predicate_expression": null,
+          "predicate_kind": "always",
+          "predicate_raw": null,
+          "priority": 1,
+          "state_digest": "a8dd629a804f1cf9243f8b19f2e965782ca9fdb0a838f4cd49ab804177a6b446",
+          "to_stage_id": "stage_Alt",
+          "transition_id": "stage_Fan:stage_Alt:1"
+        },
+        {
+          "from_stage_id": "stage_Alt",
+          "predicate_expression": null,
+          "predicate_kind": "always",
+          "predicate_raw": null,
+          "priority": 0,
+          "state_digest": "e6b46590fd1cd538e1fa54f732318f6e5f9fbd9e870e0d6cef09eb2837a64040",
+          "to_stage_id": "stage_Join",
+          "transition_id": "stage_Alt:stage_Join:0"
+        },
+        {
+          "from_stage_id": "stage_Join",
+          "predicate_expression": null,
+          "predicate_kind": "always",
+          "predicate_raw": null,
+          "priority": 2,
+          "state_digest": "4eeb2279176eefb1fd589dc4ba2f36ca8aac009c655469b6a45632183881f683",
+          "to_stage_id": "stage_Report",
+          "transition_id": "stage_Join:stage_Report:2"
+        }
+      ],
+      "state": {
+        "accumulated_outputs": {},
+        "current_stage_id": "stage_Report",
+        "logical_time": 0,
+        "memory_deltas": {},
+        "recursion_depth": 0,
+        "stage_counter": 3,
+        "stage_locals": {},
+        "terminated": false,
+        "tool_invocation_counter": 0
+      },
+      "transition_digests": [
+        "a8dd629a804f1cf9243f8b19f2e965782ca9fdb0a838f4cd49ab804177a6b446",
+        "e6b46590fd1cd538e1fa54f732318f6e5f9fbd9e870e0d6cef09eb2837a64040",
+        "4eeb2279176eefb1fd589dc4ba2f36ca8aac009c655469b6a45632183881f683"
+      ]
+    },
+    "status": "terminated",
+    "termination_reason": "normal_no_transitions",
+    "trace": [
+      {
+        "event_id": "runtime_loop:00000001:runtime_loop_start",
+        "event_kind": "runtime_loop_start",
+        "logical_time": 1,
+        "metadata": {
+          "canonical_runtime_step_ids": [
+            "plan:stage_Alt",
+            "plan:stage_Fan",
+            "plan:stage_Join",
+            "plan:stage_Report"
+          ],
+          "entry_stage_id": "stage_Fan",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "runtime_loop:00000002:runtime_loop_observability_start",
+        "event_kind": "runtime_loop_observability_start",
+        "logical_time": 2,
+        "metadata": {
+          "entry_stage_id": "stage_Fan",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Fan:00000003:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 3,
+        "metadata": {
+          "stage_id": "stage_Fan"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Fan:00000004:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 4,
+        "metadata": {
+          "stage_id": "stage_Fan"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Fan:00000005:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 5,
+        "metadata": {
+          "stage_id": "stage_Fan",
+          "status": "deferred"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Fan:00000006:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 6,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_Fan",
+          "status": "success",
+          "tool_invocations": 0
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Fan:00000007:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 7,
+        "metadata": {
+          "next_stage_id": "stage_Alt",
+          "next_step_kind": "next_stage",
+          "stage_id": "stage_Fan",
+          "termination_reason": ""
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Alt:00000008:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 8,
+        "metadata": {
+          "stage_id": "stage_Alt"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Alt:00000009:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 9,
+        "metadata": {
+          "stage_id": "stage_Alt"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Alt:00000010:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 10,
+        "metadata": {
+          "stage_id": "stage_Alt",
+          "status": "deferred"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Alt:00000011:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 11,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_Alt",
+          "status": "success",
+          "tool_invocations": 0
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Alt:00000012:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 12,
+        "metadata": {
+          "next_stage_id": "stage_Join",
+          "next_step_kind": "next_stage",
+          "stage_id": "stage_Alt",
+          "termination_reason": ""
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Fan:00000013:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 13,
+        "metadata": {
+          "participant_key": "stage:stage_Fan",
+          "participant_logical_time": 13,
+          "stage_id": "stage_Fan",
+          "stage_type": "custom"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Fan:00000014:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 14,
+        "metadata": {
+          "participant_key": "stage:stage_Fan",
+          "participant_logical_time": 14,
+          "stage_id": "stage_Fan",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Alt:00000015:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 15,
+        "metadata": {
+          "participant_key": "stage:stage_Alt",
+          "participant_logical_time": 13,
+          "stage_id": "stage_Alt",
+          "stage_type": "custom"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Alt:00000016:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 16,
+        "metadata": {
+          "participant_key": "stage:stage_Alt",
+          "participant_logical_time": 14,
+          "stage_id": "stage_Alt",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Join:00000017:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 17,
+        "metadata": {
+          "stage_id": "stage_Join"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Join:00000018:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 18,
+        "metadata": {
+          "stage_id": "stage_Join"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Join:00000019:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 19,
+        "metadata": {
+          "stage_id": "stage_Join",
+          "stage_type": "custom"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Join:00000020:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 20,
+        "metadata": {
+          "stage_id": "stage_Join",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Join:00000021:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 21,
+        "metadata": {
+          "join_flush": {
+            "cancelled_keys": [
+              "stage:stage_Alt"
+            ],
+            "completion_order_observed": [
+              "stage:stage_Fan",
+              "stage:stage_Alt"
+            ],
+            "decision": {
+              "cause": null,
+              "kind": "complete",
+              "metadata": {},
+              "stage_status": "success",
+              "winner": "stage:stage_Fan"
+            },
+            "deferred_participants": [
+              "stage_Fan",
+              "stage_Alt"
+            ],
+            "deterministic_asserted": false,
+            "drain": {
+              "stage:stage_Alt": {
+                "abandoned_outcome": "succeeded",
+                "drain_expired": false,
+                "post_join": true
+              }
+            },
+            "join_strategy": "any",
+            "merge_order": [
+              "stage:stage_Fan"
+            ],
+            "participant_deadline_s": null,
+            "participants": [
+              {
+                "attribution_codes": [],
+                "authored_order": 0,
+                "completion_order": 1,
+                "drain_expired": false,
+                "key": "stage:stage_Fan",
+                "post_join": false,
+                "terminal_status": "succeeded"
+              },
+              {
+                "attribution_codes": [],
+                "authored_order": 1,
+                "completion_order": 2,
+                "drain_expired": false,
+                "key": "stage:stage_Alt",
+                "post_join": true,
+                "terminal_status": "abandoned"
+              }
+            ],
+            "quorum_n": null,
+            "scope_deadline_s": null,
+            "stage_id": "stage_Join",
+            "timeout_mode": null,
+            "timeout_partial": false
+          },
+          "stage_id": "stage_Join",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Join:00000022:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 22,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_Join",
+          "status": "success",
+          "tool_invocations": 0
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Join:00000023:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 23,
+        "metadata": {
+          "next_stage_id": "stage_Report",
+          "next_step_kind": "next_stage",
+          "stage_id": "stage_Join",
+          "termination_reason": ""
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Report:00000024:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 24,
+        "metadata": {
+          "stage_id": "stage_Report"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Report:00000025:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 25,
+        "metadata": {
+          "stage_id": "stage_Report"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Report:00000026:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 26,
+        "metadata": {
+          "stage_id": "stage_Report",
+          "stage_type": "custom"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Report:00000027:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 27,
+        "metadata": {
+          "stage_id": "stage_Report",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Report:00000028:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 28,
+        "metadata": {
+          "stage_id": "stage_Report",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Report:00000029:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 29,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_Report",
+          "status": "success",
+          "tool_invocations": 0
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Report:00000030:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 30,
+        "metadata": {
+          "next_stage_id": "",
+          "next_step_kind": "terminate_success",
+          "stage_id": "stage_Report",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Report:00000031:runtime_loop_observability_end",
+        "event_kind": "runtime_loop_observability_end",
+        "logical_time": 31,
+        "metadata": {
+          "stage_id": "stage_Report",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Report:00000032:runtime_loop_terminated",
+        "event_kind": "runtime_loop_terminated",
+        "logical_time": 32,
+        "metadata": {
+          "stage_id": "stage_Report",
+          "status": "terminated",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      }
+    ]
+  },
+  "trace_hashes": {
+    "runtime_canonical_digest": "9de4877b94b9165a2b261e71b9fba469d50b827d89bb0400b7fa5a383be74c6a"
+  }
+}
