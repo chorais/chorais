@@ -61,6 +61,7 @@ from .cce_adapter import (
 from .expression_evaluator import (
     ExpressionEvaluationError,
     LexicalScope,
+    _gate_computed_index_value,
     evaluate_binding_declaration,
     evaluate_expression_operand,
 )
@@ -357,6 +358,19 @@ class _WS5APersonaDispatchContext:
 # existing governance metadata — no competing governance authority is
 # introduced.
 WS3A_MARKER_RE = re.compile(r"\$\{([^{}]*)\}|\{\{([^{}]*)\}\}")
+# WS-LE LE-M1 (GOLD08): innermost balanced bracket groups inside marker base
+# paths. The group excludes brackets, so the FIRST round matches only
+# bracket groups with no nested brackets; deeper nesting resolves over
+# successive rounds (inner ordinals are spliced before outer groups match).
+WSLE_INNERMOST_BRACKET_RE = re.compile(r"\[((?:\[\]|[^\]\[])*)\]")
+# Bound on successive innermost-first rewrite rounds (defensive; authored
+# computed indices are expected at depth 1, recursion through dotted
+# WS-3-rooted operands is bounded by the same expression machinery).
+WSLE_COMPUTED_INDEX_MAX_REWRITE_ROUNDS = 8
+# Canonical non-negative integer literal (no leading zero, no sign).
+WSLE_CANONICAL_INDEX_RE = re.compile(r"0|[1-9][0-9]*")
+# Bare lexical binding name (same identifier shape as authored lets).
+WSLE_LEXICAL_NAME_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 WS3A_BINDING_ROOTS = frozenset({"inputs", "stages", "joins", "memory", "error"})
 # Vocabulary-only roots (historical). ``joins`` became operational under
 # WS3-B and ``memory`` became operational under WS3-D, so the set is now
@@ -9870,8 +9884,21 @@ class DefaultStageExecutor:
             return value, None
         whole = WS3A_MARKER_RE.fullmatch(value)
         if whole is not None:
+            # WS-LE LE-M1 (GOLD08): additive computed-index pre-pass; markers
+            # without bracketed operands pass through byte-identically.
+            content = self._ws3a_marker_reference(whole)
+            content, rewrite_error = self._ws3a_rewrite_computed_marker_indices(
+                content,
+                context=context,
+                state=state,
+                stage_id=stage_id,
+                invocation_index=invocation_index,
+                events=events,
+            )
+            if rewrite_error is not None:
+                return None, rewrite_error
             resolved, error, reference = self._ws3c_resolve_marker(
-                self._ws3a_marker_reference(whole),
+                content,
                 whole.group(0),
                 context=context,
                 state=state,
@@ -9885,8 +9912,19 @@ class DefaultStageExecutor:
             return value, None
         substitutions: list[tuple[str, str]] = []
         for match in matches:
+            content = self._ws3a_marker_reference(match)
+            content, rewrite_error = self._ws3a_rewrite_computed_marker_indices(
+                content,
+                context=context,
+                state=state,
+                stage_id=stage_id,
+                invocation_index=invocation_index,
+                events=events,
+            )
+            if rewrite_error is not None:
+                return None, rewrite_error
             resolved, error, reference = self._ws3c_resolve_marker(
-                self._ws3a_marker_reference(match),
+                content,
                 match.group(0),
                 context=context,
                 state=state,
@@ -9921,6 +9959,237 @@ class DefaultStageExecutor:
         for token, replacement in substitutions:
             rendered = rendered.replace(token, replacement, 1)
         return rendered, None
+
+    def _ws3a_rewrite_computed_marker_indices(
+        self,
+        content: str,
+        *,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage_id: str,
+        invocation_index: int,
+        events: list[RuntimeTraceEvent],
+    ) -> tuple[str, CanonicalError | None]:
+        """Rewrite computed-index brackets in a marker's base path (LE-M1).
+
+        WS-LE LE-M1 (GOLD08): the runtime is text-based, so interpolated
+        markers carry computed indices as authored bracket text
+        (``${stages.Src.items[i].name}``). This additive pre-pass evaluates
+        supported computed-index operands and rewrites them into the
+        accepted dotted-numeric ordinal form BEFORE the unchanged WS3-C/WS3-A
+        machinery resolves the marker — one resolver, no new resolution
+        semantics; the spliced marker resolves exactly like accepted
+        ``${stages.Src.items.2.name}`` authoring.
+
+        Scanning is confined to the base path: the content is split on the
+        top-level filter delimiter ``|`` first and only ``segments[0]`` is
+        rewritten, so filter chains are never touched.
+
+        Supported operand forms and their typed gates (same codes as the
+        structured operand path, LE-M1 commission §3):
+        - canonical non-negative integer literal (``[2]``) → spliced verbatim;
+        - non-canonical integer literal (``[01]``) →
+          ``binding.index.malformed_literal`` (parse-time contract mirror);
+        - negative integer literal (``[-1]``) → ``binding.index.negative_rejected``
+          (no Python-style wraparound);
+        - bare lexical binding name (``[i]``) → typed value looked up in the
+          reserved ``__lexical_bindings__`` channel (always populated when
+          markers resolve, because bindings evaluate first), gated through
+          the same bool-first typed gate as the structured path; an
+          undeclared name fails ``binding.index.missing_binding``;
+        - dotted operand (``[stages.O.idx]``) → resolved through the SAME
+          existing marker machinery by recursive whole-marker resolution,
+          then gated identically — no second resolver;
+        - anything else (arithmetic, calls, empty brackets, non-finite
+          literals) → ``binding.index.unsupported_expression``; unsupported
+          constructs never execute (LE-LANG05).
+
+        Returns ``(rewritten_content, error)``; ``error`` is non-None only on
+        a typed gate violation (refusal evidence already emitted).
+        """
+        segments = _ws3c_split_top_level(content, "|")
+        base_path = segments[0] if segments else content
+        if "[" not in base_path:
+            return content, None
+        for _round in range(WSLE_COMPUTED_INDEX_MAX_REWRITE_ROUNDS):
+            matches = list(WSLE_INNERMOST_BRACKET_RE.finditer(base_path))
+            if not matches:
+                break
+            rebuilt = base_path
+            for match in reversed(matches):
+                ordinal, error = self._ws3a_computed_marker_ordinal(
+                    match.group(1).strip(),
+                    reference=base_path,
+                    context=context,
+                    state=state,
+                    stage_id=stage_id,
+                    invocation_index=invocation_index,
+                    events=events,
+                )
+                if error is not None:
+                    return "", error
+                rebuilt = (
+                    rebuilt[: match.start()] + "." + str(ordinal) + rebuilt[match.end() :]
+                )
+            base_path = rebuilt
+        if "[" in base_path:
+            # Depth bound exceeded: nested computed indices deeper than the
+            # rewrite rounds fail closed rather than pass through unresolved.
+            error = canonical_error(
+                code="binding.index.unsupported_expression",
+                message=(
+                    f"Marker reference {base_path!r} carries computed-index "
+                    "nesting deeper than the supported bound; only bounded "
+                    "computed-index operands are authorised"
+                ),
+                origin="stage_executor",
+                metadata={"stage_id": stage_id, "operand": base_path},
+            )
+            self._ws3a_emit_refusal(
+                events, state, stage_id, error,
+                context=context, reference=base_path,
+                invocation_index=invocation_index,
+            )
+            return "", error
+        if not segments:
+            return base_path, None
+        # Reattach the untouched filter chain after the rewritten base path.
+        return base_path + content[len(segments[0]) :], None
+
+    def _ws3a_computed_marker_ordinal(
+        self,
+        operand_text: str,
+        *,
+        reference: str,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage_id: str,
+        invocation_index: int,
+        events: list[RuntimeTraceEvent],
+    ) -> tuple[int, CanonicalError | None]:
+        """Evaluate one innermost computed-index operand to its ordinal.
+
+        Returns ``(ordinal, None)`` on success or ``(-1, error)`` on a typed
+        gate violation; refusal evidence is emitted before returning.
+        """
+
+        def _reject(code: str, message: str) -> tuple[int, CanonicalError]:
+            error = canonical_error(
+                code=code,
+                message=message,
+                origin="stage_executor",
+                metadata={"stage_id": stage_id, "reference": reference, "operand": operand_text},
+            )
+            self._ws3a_emit_refusal(
+                events, state, stage_id, error,
+                context=context, reference=reference,
+                invocation_index=invocation_index,
+            )
+            return -1, error
+
+        if WSLE_CANONICAL_INDEX_RE.fullmatch(operand_text):
+            return int(operand_text), None
+        if re.fullmatch(r"[0-9]+", operand_text):
+            return _reject(
+                "binding.index.malformed_literal",
+                (
+                    f"Computed index operand '{operand_text}' is a "
+                    "non-canonical integer literal (leading zero); literal "
+                    "indices are canonical non-negative integers"
+                ),
+            )
+        if re.fullmatch(r"-(?:0|[1-9][0-9]*)", operand_text):
+            return _reject(
+                "binding.index.negative_rejected",
+                (
+                    f"Computed index operand '{operand_text}' is negative; "
+                    "negative indices are not authorised (no Python-style "
+                    "wraparound)"
+                ),
+            )
+        if WSLE_LEXICAL_NAME_RE.fullmatch(operand_text):
+            lexical = state.stage_locals.get(LEXICAL_BINDINGS_KEY)
+            entry = lexical.get(operand_text) if isinstance(lexical, dict) else None
+            if entry is None:
+                return _reject(
+                    "binding.index.missing_binding",
+                    (
+                        f"Computed index operand '{operand_text}' is neither a "
+                        "declared lexical binding in this stage nor a supported "
+                        "literal; computed indices resolve against the stage's "
+                        "immutable lexical scope"
+                    ),
+                )
+            try:
+                ordinal = _gate_computed_index_value(
+                    entry.get("value"), operand_text=operand_text
+                )
+            except ExpressionEvaluationError as exc:
+                error = canonical_error(
+                    code=exc.code,
+                    message=exc.message,
+                    origin="stage_executor",
+                    metadata={
+                        "stage_id": stage_id,
+                        "reference": reference,
+                        "operand": operand_text,
+                        **exc.details,
+                    },
+                )
+                self._ws3a_emit_refusal(
+                    events, state, stage_id, error,
+                    context=context, reference=reference,
+                    invocation_index=invocation_index,
+                )
+                return -1, error
+            return ordinal, None
+        if "." in operand_text:
+            # WS-3-rooted (or otherwise resolvable) dotted operand: resolve
+            # through the SAME existing marker machinery, then apply the
+            # identical typed gate. No second resolver is created.
+            resolved, resolve_error = self._ws3a_resolve_authored_value(
+                "${" + operand_text + "}",
+                context=context,
+                state=state,
+                stage_id=stage_id,
+                invocation_index=invocation_index,
+                events=events,
+            )
+            if resolve_error is not None:
+                return -1, resolve_error
+            try:
+                ordinal = _gate_computed_index_value(
+                    resolved, operand_text=operand_text
+                )
+            except ExpressionEvaluationError as exc:
+                error = canonical_error(
+                    code=exc.code,
+                    message=exc.message,
+                    origin="stage_executor",
+                    metadata={
+                        "stage_id": stage_id,
+                        "reference": reference,
+                        "operand": operand_text,
+                        **exc.details,
+                    },
+                )
+                self._ws3a_emit_refusal(
+                    events, state, stage_id, error,
+                    context=context, reference=reference,
+                    invocation_index=invocation_index,
+                )
+                return -1, error
+            return ordinal, None
+        return _reject(
+            "binding.index.unsupported_expression",
+            (
+                f"Computed index operand '{operand_text}' is not a supported "
+                "form (canonical non-negative integer literal, declared "
+                "lexical binding name, or resolved dotted reference); the "
+                "bounded D2 expression language admits no other index "
+                "operands"
+            ),
+        )
 
     def _ws3c_resolve_marker(
         self,

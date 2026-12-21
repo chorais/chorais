@@ -781,10 +781,14 @@ def _render_predicate_operand(operand: dict, _context: str = "or") -> str:
         kinds = operand.get("segment_kinds") or ["field"] * len(path)
         rendered = str(path[0])
         for kind, text in zip(kinds[1:], path[1:]):
-            if kind == "index":
+            if kind in ("index", "computed_index"):
                 # Bracket form re-parses with kind 'index' and the identical
                 # raw text (LANG-AP25..AP30); numeric-segment dotted form
                 # would re-parse as field kind and break the roundtrip.
+                # WS-LE LE-M1: computed_index segments render as their raw
+                # operand source in brackets so where-predicate roundtrips
+                # preserve the computed form (LE-M1 certified-surface
+                # addendum: minimum emitter addition for round-trip fidelity).
                 rendered += f"[{text}]"
             else:
                 rendered += f".{text}"

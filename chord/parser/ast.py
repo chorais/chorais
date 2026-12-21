@@ -286,30 +286,58 @@ def _scalar_value_type(value: Any) -> str:
     return 'string'
 
 
-def _reference_segments(ctx: 'ChordParser.ReferenceContext') -> List[Dict[str, str]]:
-    """Extract typed path segments from the regenerated reference rule.
+def _reference_segments(
+    ctx: 'ChordParser.ReferenceContext',
+    visitor: Any = None,
+) -> Tuple[List[Dict[str, str]], List[Any]]:
+    """Extract typed path segments (and computed-index operands) from the
+    regenerated reference rule.
 
-    Grammar shape: ``reference : mapKey referenceSuffix*`` where each suffix is
-    either ``DOT mapKey`` (field) or ``LBRACKET NUMBER_LITERAL RBRACKET``
-    (literal ordinal index, LANG-AP25..AP30). Index segments keep their raw
+    Grammar shape: ``reference : mapKey referenceSuffix*`` where each suffix
+    is ``DOT mapKey`` (field), ``LBRACKET NUMBER_LITERAL RBRACKET`` (literal
+    ordinal index, LANG-AP25..AP30) or ``LBRACKET expression RBRACKET``
+    (computed index, WS-LE LE-M1 addendum-01). Index segments keep their raw
     token text so downstream validation can reject leading-zero / fractional
     indices fail-closed (WS6C_SEQUENCE_INDEX_RE).
+
+    Returns ``(segments, index_operands)``. ``index_operands`` is aligned
+    with ``segments``: ``None`` at non-computed positions and at computed
+    positions when ``visitor`` is None (dotted-string consumers reject
+    computed segments before operands matter); otherwise the typed operand
+    dict visited from the suffix expression through the single existing
+    expression machinery (complexity bounds included).
     """
     root = ctx.mapKey()
     if root is None:
         # Defensive: legacy shape where reference was IDENTIFIER-based.
-        return [{'kind': 'field', 'text': t.getText()} for t in ctx.IDENTIFIER()]
+        return [{'kind': 'field', 'text': t.getText()} for t in ctx.IDENTIFIER()], []
     segments: List[Dict[str, str]] = [{'kind': 'field', 'text': root.getText()}]
+    index_operands: List[Any] = [None]
     for suffix in (ctx.referenceSuffix() or []):
         if suffix.mapKey() is not None:
             segments.append({'kind': 'field', 'text': suffix.mapKey().getText()})
-        else:
+            index_operands.append(None)
+        elif suffix.NUMBER_LITERAL() is not None:
             index_text = suffix.NUMBER_LITERAL().getText()
             # Parse-time malformed-index gate (LANG-AP32, L5-AC05): fractional,
             # signed or empty index text fails here, before any AST/IR exists.
             _validate_literal_index_text(index_text)
             segments.append({'kind': 'index', 'text': index_text})
-    return segments
+            index_operands.append(None)
+        else:
+            # WS-LE LE-M1: computed-index suffix. The segment carries the raw
+            # operand source text; the typed operand dict is visited through
+            # the single existing expression machinery.
+            expr_ctx = suffix.expression()
+            if expr_ctx is None:
+                raise ChordParseError(
+                    "reference suffix bracket neither carries an index literal "
+                    "nor an expression; the generated parser and the AST "
+                    "builder disagree on the reference grammar"
+                )
+            segments.append({'kind': 'computed_index', 'text': expr_ctx.getText()})
+            index_operands.append(None if visitor is None else visitor.visit(expr_ctx))
+    return segments, index_operands
 
 
 def _flatten_expression(op: str, operands: List[Any]) -> Any:
@@ -363,7 +391,15 @@ def _check_expression_complexity(node: Any) -> None:
                 for operand in operands:
                     stack.append((operand, depth))
         elif current.get('type') == 'reference':
-            pass
+            # WS-LE LE-M1: computed-index operands are themselves visited
+            # expressions carried on the reference operand; aggregate them
+            # into the same deterministic depth/operand ceilings so nesting
+            # through index operands cannot exceed the bounds.
+            index_operands = current.get('index_operands')
+            if isinstance(index_operands, list):
+                for index_operand in index_operands:
+                    if index_operand is not None:
+                        stack.append((index_operand, depth))
     if max_depth > MAX_EXPRESSION_DEPTH:
         raise ChordParseError(
             f"expression complexity exceeded: nesting depth {max_depth} "
@@ -2296,7 +2332,21 @@ class ASTBuilder(ChordVisitor):
         # numeric-segment form (`a.b[0].result` -> `a.b.0.result`); bracket and
         # numeric-segment authoring therefore resolve through the SAME existing
         # WS-3 resolver — no second resolver, no new runtime semantics.
-        return '.'.join(segment['text'] for segment in _reference_segments(ctx))
+        segments, _index_operands = _reference_segments(ctx)
+        # WS-LE LE-M1: computed indices are authorised ONLY in evaluated
+        # operand positions (binding values, conditional expressions, where
+        # predicates). Dotted-string consumers have no operand channel, so a
+        # computed segment here would be silently dropped or misresolved;
+        # fail closed instead.
+        if any(segment['kind'] == 'computed_index' for segment in segments):
+            raise ChordParseError(
+                "computed index suffixes are only authorised in evaluated "
+                "reference operand positions (binding values, conditional "
+                "expressions, where predicates); this reference position "
+                "accepts literal ordinal indices only "
+                "(wsle.computed_index.position)"
+            )
+        return '.'.join(segment['text'] for segment in segments)
 
     # ---------- WS6-D D2 bounded scalar expression family ----------
     # Operand contract (LANG-AP14/LANG-AP15, LANG-D06):
@@ -2367,12 +2417,19 @@ class ASTBuilder(ChordVisitor):
         if ctx.NULL_LITERAL() is not None:
             return {'type': 'literal', 'value_type': 'null', 'value': None}
         if ctx.reference() is not None:
-            segments = _reference_segments(ctx.reference())
-            return {
+            segments, index_operands = _reference_segments(ctx.reference(), visitor=self)
+            operand = {
                 'type': 'reference',
                 'path': [segment['text'] for segment in segments],
                 'segment_kinds': [segment['kind'] for segment in segments],
             }
+            # WS-LE LE-M1: the operand channel is the ONLY authorisation for
+            # computed indices; the typed operand dicts are carried additively
+            # so operands without computed segments remain byte-identical to
+            # the accepted D2 shape.
+            if any(kind == 'computed_index' for kind in operand['segment_kinds']):
+                operand['index_operands'] = index_operands
+            return operand
         if ctx.LPAREN() is not None:
             return self.visit(ctx.expression())
         return None

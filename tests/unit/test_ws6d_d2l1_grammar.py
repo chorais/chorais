@@ -375,9 +375,28 @@ class TestAC07LiteralBracketIndexing:
         with pytest.raises(ChordParseError, match="malformed literal index"):
             _parse(_scena("    let v = a.b[0.5].c"))
 
-    def test_negative_index_fails_at_parse(self):
-        with pytest.raises(ChordParseError):
-            _parse(_scena("    let v = a.b[-1].c"))
+    def test_negative_index_is_graduated_computed_operand(self):
+        """WS-LE LE-M1 graduation (attributed): the computed-index
+        expression branch admits signed numeric literals, so ``a.b[-1].c``
+        parses as a computed-index reference carrying a literal ``-1``
+        operand; the negative index fails at typed evaluation with
+        ``binding.index.negative_rejected`` (evaluated by the stage
+        executor). The malformed-literal gate remains parse-time for
+        fractional and empty literal bracket forms."""
+        ast = _parse(_scena("    let v = a.b[-1].c"))
+        decls = [
+            node
+            for node in _walk(ast, lambda n: isinstance(n, dict) and n.get("type") == "binding_decl")
+            if isinstance(node, dict)
+        ]
+        assert len(decls) == 1
+        value = decls[0]["value"]
+        assert value["segment_kinds"] == ["field", "field", "computed_index", "field"]
+        assert value["index_operands"][2] == {
+            "type": "literal",
+            "value_type": "integer",
+            "value": -1,
+        }
 
     def test_leading_zero_index_fails_at_validation(self):
         # [01] parses (integer literal) and is rejected by the validator as

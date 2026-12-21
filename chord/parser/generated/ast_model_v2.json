@@ -942,6 +942,31 @@
               }
             ],
             "kind": "sequence"
+          },
+          {
+            "items": [
+              {
+                "kind": "literal",
+                "value": "\"[\""
+              },
+              {
+                "kind": "ref",
+                "name": "_"
+              },
+              {
+                "kind": "ref",
+                "name": "Expression"
+              },
+              {
+                "kind": "ref",
+                "name": "_"
+              },
+              {
+                "kind": "literal",
+                "value": "\"]\""
+              }
+            ],
+            "kind": "sequence"
           }
         ]
       },
@@ -963,10 +988,16 @@
           "repeated": false,
           "required": false,
           "source": "IndexLiteral"
+        },
+        {
+          "name": "expression",
+          "repeated": false,
+          "required": false,
+          "source": "Expression"
         }
       ],
       "name": "ReferenceSuffix",
-      "rhs": "\".\" ReferencePart | \"[\" _ IndexLiteral _ \"]\""
+      "rhs": "\".\" ReferencePart | \"[\" _ IndexLiteral _ \"]\" | \"[\" _ Expression _ \"]\""
     },
     {
       "ast_node": "IndexLiteralAstNode",
@@ -7725,5 +7756,5 @@
   ],
   "schema_version": "ast-model-v2/1.0",
   "source": "spec/chord.ebnf",
-  "spec_sha256": "1e1e3e3e50b302b3445697f3f3a52abdcc5e6eb8ebe60ca63d6e398921f635aa"
+  "spec_sha256": "7d8fee6713a94dc14f814d8a00e829c679e4f5b948aebf90178bdd6115c55672"
 }

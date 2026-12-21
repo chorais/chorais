@@ -3749,7 +3749,7 @@ class IRBuilder:
 WS3_BINDING_ROOT_NAMES = frozenset({"inputs", "stages", "joins", "memory", "error"})
 
 _BINDING_LITERAL_VALUE_TYPES = frozenset({"integer", "number", "string", "boolean", "null"})
-_BINDING_REFERENCE_SEGMENT_KINDS = frozenset({"field", "index"})
+_BINDING_REFERENCE_SEGMENT_KINDS = frozenset({"field", "index", "computed_index"})
 
 
 def _validate_binding_operand_dict(operand: Any, *, binding_name: str, stage_name: str) -> None:
@@ -3834,6 +3834,26 @@ def _validate_binding_operand_dict(operand: Any, *, binding_name: str, stage_nam
                     "has a reference operand whose segment_kinds do not match "
                     "its path segments"
                 )
+        # WS-LE LE-M1: computed-index operand carriage. Present only on
+        # operands carrying computed segments; aligned 1:1 with the path so
+        # each computed segment has exactly one typed operand dict.
+        index_operands = operand.get("index_operands")
+        if index_operands is not None:
+            if (
+                not isinstance(index_operands, list)
+                or len(index_operands) != len(path)
+            ):
+                raise ValueError(
+                    f"Lexical binding '{binding_name}' in stage '{stage_name}' "
+                    "has a reference operand whose index_operands do not match "
+                    "its path segments"
+                )
+            for index_operand in index_operands:
+                if index_operand is None:
+                    continue
+                _validate_binding_operand_dict(
+                    index_operand, binding_name=binding_name, stage_name=stage_name
+                )
         return
     if operand_type == "expression":
         op = operand.get("op")
@@ -3868,6 +3888,14 @@ def _iter_reference_operands(operand: Any) -> Any:
         if isinstance(path, list) and path:
             kinds = operand.get("segment_kinds")
             yield path, list(kinds) if isinstance(kinds, list) else []
+        # WS-LE LE-M1: computed-index operands are themselves reference or
+        # expression operands (e.g. ``items[idx]`` where ``idx`` is itself a
+        # reference); walk them so lexical classification and undeclared-name
+        # fail-closed behaviour apply inside index positions too.
+        index_operands = operand.get("index_operands")
+        if isinstance(index_operands, list):
+            for index_operand in index_operands:
+                yield from _iter_reference_operands(index_operand)
         return
     if operand_type == "expression":
         for child in operand.get("operands") or []:
@@ -3955,7 +3983,7 @@ def _build_stage_binding_decls(binding_decls: Any, *, stage_name: str) -> list[B
                 # resolver chain via marker reconstruction.
                 continue
             if root in declared:
-                if any(kind == "index" for kind in kinds):
+                if any(kind in ("index", "computed_index") for kind in kinds):
                     raise ValueError(
                         f"Lexical binding '{name}' in stage '{stage_name}' "
                         f"references binding '{root}' with an index segment; "
@@ -4097,6 +4125,27 @@ def _validate_condition_operand_dict(
                     "has a condition reference operand whose segment_kinds do "
                     "not match its path segments"
                 )
+        # WS-LE LE-M1: computed-index operand carriage (same contract as the
+        # binding-operand validator; condition-scoped messages).
+        index_operands = operand.get("index_operands")
+        if index_operands is not None:
+            if (
+                not isinstance(index_operands, list)
+                or len(index_operands) != len(path)
+            ):
+                raise ValueError(
+                    f"Conditional '{conditional_path}' in stage '{stage_name}' "
+                    "has a condition reference operand whose index_operands do "
+                    "not match its path segments"
+                )
+            for index_operand in index_operands:
+                if index_operand is None:
+                    continue
+                _validate_condition_operand_dict(
+                    index_operand,
+                    stage_name=stage_name,
+                    conditional_path=conditional_path,
+                )
         return
     if operand_type == "expression":
         op = operand.get("op")
@@ -4144,7 +4193,7 @@ def _classify_conditional_references(
         if root in WS3_BINDING_ROOT_NAMES:
             continue
         if root in visible_bindings:
-            if any(kind == "index" for kind in kinds):
+            if any(kind in ("index", "computed_index") for kind in kinds):
                 raise ValueError(
                     f"Conditional '{conditional_path}' in stage '{stage_name}' "
                     f"{what} references lexical binding '{root}' with an index "
@@ -4226,7 +4275,7 @@ def _build_branch_binding_decl(
         if root in WS3_BINDING_ROOT_NAMES:
             continue
         if root in visible_bindings or root in declared:
-            if any(kind == "index" for kind in kinds):
+            if any(kind in ("index", "computed_index") for kind in kinds):
                 raise ValueError(
                     f"Lexical binding '{name}' in stage '{stage_name}' "
                     f"conditional '{conditional_path}' branch references "

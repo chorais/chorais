@@ -2176,7 +2176,7 @@ class IRValidator:
                             )
                         )
                         continue
-                    if "index" in [str(kind) for kind in ref_kinds]:
+                    if {"index", "computed_index"} & {str(kind) for kind in ref_kinds}:
                         issues.append(
                             IRValidationIssue(
                                 code="binding.lexical_index_segment",
@@ -2463,7 +2463,7 @@ class IRValidator:
             if root in WS3_BINDING_ROOT_NAMES:
                 continue
             if root in visible_bindings or root in declared:
-                if "index" in [str(kind) for kind in ref_kinds]:
+                if {"index", "computed_index"} & {str(kind) for kind in ref_kinds}:
                     issues.append(
                         IRValidationIssue(
                             code="binding.lexical_index_segment",

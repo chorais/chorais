@@ -1,5 +1,11 @@
 """WS6-D D2-L5 acceptance tests — literal ordinal indexing and D2 integration.
 
+WS-LE LE-M1 graduation note (attributed): F-L5-11 and F-L5-15 graduate to
+the authorised computed-index contract (signed literal operands now parse
+as computed-index operands and fail at typed evaluation; undeclared index
+names fail closed at IR build and declared bindings resolve). The original
+texts are recorded in the LE-M1 report fixture-graduation register.
+
 AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-L5-ORDINAL-INDEXING-IMPLEMENTATION-AND-
 ACCEPTANCE-CHECKLIST-01 (controlling: COMMISSION-02 plus the D2-L4 checkpoint
 disposition): fixtures F-L5-01..F-L5-32 evidencing gates L5-AC01..L5-AC10.
@@ -613,16 +619,47 @@ class TestL5AC03BracketDottedCompatibility(IndexingHarness):
 
 
 class TestL5AC05NegativePaths(IndexingHarness):
-    def test_f_l5_11_negative_index_rejected_at_parse_both_positions(self):
-        """F-L5-11 — ``items[-1]`` is a parse error in let and condition
-        positions."""
+    def test_f_l5_11_negative_index_rejected_at_typed_evaluation(self):
+        """F-L5-11 (WS-LE LE-M1 graduation, attributed) — the LE-M1
+        computed-index expression branch admits signed numeric literals, so
+        ``items[-1]`` now parses in both operand positions as a
+        computed-index reference carrying a literal ``-1`` operand, and
+        fails at typed evaluation with ``binding.index.negative_rejected``
+        (no Python-style wraparound). The fractional and empty literal
+        forms remain parse-time rejections (F-L5-12/F-L5-14). Previously
+        (D2-L5) the signed literal was rejected at parse time via the
+        literal-branch gate; this fixture graduates that negative path to
+        the typed evaluation gate and is recorded as a deliberate fixture
+        graduation in the LE-M1 report."""
         for source in (
             _scena("let v = stages.Src.items[-1]"),
             _scena("if stages.Src.items[-1] {\n      tool greet(name: \"x\")\n    }"),
         ):
             with self.subTest(source=source.splitlines()[1].strip()):
-                with pytest.raises(ChordParseError):
-                    _parse(source)
+                _parse(source)
+        # Typed evaluation gate: zero tool calls, canonical negative-index
+        # refusal with refusal evidence.
+        decl_name, operand = _first_stage_decl_values(_scena("let v = stages.Src.items[-1]"))[0]
+        self.assertEqual(operand["segment_kinds"][-1], "computed_index")
+        result, invoker, _ = self._run(
+            _stage_payload(
+                [],
+                ["tool-a"],
+                [_inv("tool-a")],
+                [_decl(decl_name, operand)],
+            ),
+            accumulated={"src": {"items": ("first", "second")}},
+        )
+        self.assertEqual(result.status, "error")
+        self.assertEqual(result.errors[0]["code"], "binding.index.negative_rejected")
+        refusals = [
+            event
+            for event in result.events
+            if event["event_kind"] == "binding_refused"
+            and event.get("metadata", {}).get("code") == "binding.index.negative_rejected"
+        ]
+        self.assertEqual(len(refusals), 1)
+        self.assertEqual(_requested_tools(invoker), [])
 
     def test_f_l5_12_fractional_index_rejected_at_parse_both_positions(self):
         """F-L5-12 — ``items[1.5]`` is a malformed literal index in let and
@@ -667,17 +704,74 @@ class TestL5AC05NegativePaths(IndexingHarness):
                 with pytest.raises(ChordParseError):
                     _parse(source)
 
-    def test_f_l5_15_computed_index_rejected_at_parse_both_positions(self):
-        """F-L5-15 — ``items[abc]`` is a rejected computed index: only
-        literal numeric indices are authorised (CHECKLIST-01 D-6; computed
-        indexing remains deferred to WS-LE)."""
+    def test_f_l5_15_computed_index_graduated_contract(self):
+        """F-L5-15 (WS-LE LE-M1 graduation, attributed) — ``items[abc]`` is
+        accepted at parse as a computed-index operand; the IR builder
+        rejects undeclared index names fail-closed in both operand
+        positions (binding value and conditional condition), and a declared
+        lexical binding resolves through the single existing evaluation and
+        resolution machinery. Previously (D2-L5) computed indices were
+        rejected at parse time (computed indexing deferred to WS-LE); this
+        fixture graduates to the authorised LE-M1 contract and is recorded
+        as a deliberate fixture graduation in the LE-M1 report."""
+        # Parse acceptance in both operand positions.
         for source in (
             _scena("let v = stages.Src.items[abc]"),
             _scena("if stages.Src.items[abc] {\n      tool greet(name: \"x\")\n    }"),
         ):
             with self.subTest(source=source.splitlines()[1].strip()):
-                with pytest.raises(ChordParseError):
-                    _parse(source)
+                _parse(source)
+        # Undeclared index names fail closed at IR build in both positions.
+        with pytest.raises(ValueError, match="undeclared name 'abc'"):
+            _build(_scena("let v = stages.Src.items[abc]"))
+        with pytest.raises(ValueError, match="undeclared name 'abc'"):
+            _build(_scena("if stages.Src.items[abc] {\n      tool greet(name: \"x\")\n    }"))
+        # A declared lexical binding resolves: the computed ordinal is
+        # evaluated through the stage's immutable lexical scope and the
+        # spliced segment resolves exactly like accepted literal indexing.
+        file_ir = _build(_scena("let abc = 2\nlet v = stages.Src.items[abc]"))
+        decls = [
+            (decl.name, decl.value)
+            for stage in next(iter(file_ir.scenas.values())).stages.values()
+            for decl in stage.binding_decls
+        ]
+        self.assertEqual(decls[1][1]["segment_kinds"][-1], "computed_index")
+        # Harness runtime shape: stage identities in accumulated outputs are
+        # case-sensitive, mirroring the accepted L5 fixtures (lowercase
+        # ``src``). The computed operand is carried unchanged.
+        computed_operand = {
+            "type": "reference",
+            "path": ["stages", "src", "items", "abc"],
+            "segment_kinds": ["field", "field", "field", "computed_index"],
+            "index_operands": [
+                None,
+                None,
+                None,
+                {"type": "reference", "path": ["abc"], "segment_kinds": ["field"]},
+            ],
+        }
+        result, invoker, _ = self._run(
+            _stage_payload(
+                [],
+                ["tool-a"],
+                [_inv("tool-a")],
+                [
+                    _decl("abc", {"type": "literal", "value_type": "integer", "value": 2}),
+                    _decl("v", computed_operand),
+                ],
+            ),
+            accumulated={"src": {"items": ("first", "second", "third")}},
+        )
+        self.assertEqual(result.status, "success")
+        resolved = [
+            event
+            for event in result.events
+            if event["event_kind"] == "binding_resolved"
+            and event.get("metadata", {}).get("binding") == "v"
+        ]
+        self.assertEqual(len(resolved), 1)
+        self.assertEqual(resolved[0]["metadata"]["value"], "third")
+        self.assertEqual(_requested_tools(invoker), ["tool-a"])
 
     def test_f_l5_16_out_of_range_binding_fails_closed_with_zero_calls(self):
         """F-L5-16 — ``items[999]`` against a two-element sequence fails

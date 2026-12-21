@@ -217,6 +217,87 @@ def _walk_typed_value(value: Any, segments: list[str]) -> Any:
     return node
 
 
+def _gate_computed_index_value(value: Any, *, operand_text: str) -> int:
+    """Typed computed-index gate (WS-LE LE-M1, IDX01..IDX12).
+
+    Bool-first: Python treats ``bool`` as an ``int`` subclass, so the boolean
+    check MUST precede integer admissibility — ``true`` is NOT a valid index
+    merely because Python treats ``True`` as integer-like (critical type
+    rule, LE-M1 commission §3). No implicit coercion, no negative-index
+    wraparound, no non-finite acceptance; every violation is an explicit
+    typed :class:`ExpressionEvaluationError`, never a silent substitution.
+    """
+    if isinstance(value, bool):
+        raise ExpressionEvaluationError(
+            code="binding.index.boolean_rejected",
+            message=(
+                f"computed index '{operand_text}' evaluated to a Boolean; "
+                "Boolean values are not valid indices (true is not an "
+                "integer-like index in Chord)"
+            ),
+            details={"operand": operand_text, "value_type": "boolean"},
+        )
+    if isinstance(value, int):
+        if value < 0:
+            raise ExpressionEvaluationError(
+                code="binding.index.negative_rejected",
+                message=(
+                    f"computed index '{operand_text}' evaluated to {value}; "
+                    "negative indices are not authorised (no Python-style "
+                    "wraparound)"
+                ),
+                details={"operand": operand_text, "value": value},
+            )
+        return value
+    if isinstance(value, float):
+        if not math.isfinite(value):
+            raise ExpressionEvaluationError(
+                code="binding.index.non_finite_rejected",
+                message=(
+                    f"computed index '{operand_text}' evaluated to a "
+                    "non-finite number; Chord rejects NaN, infinity and "
+                    "out-of-range numeric values as indices"
+                ),
+                details={"operand": operand_text, "value_type": "number"},
+            )
+        raise ExpressionEvaluationError(
+            code="binding.index.float_rejected",
+            message=(
+                f"computed index '{operand_text}' evaluated to the "
+                f"non-integer number {value!r}; only non-negative integers "
+                "are valid indices (no implicit float-to-integer conversion)",
+            ),
+            details={"operand": operand_text, "value_type": "number", "value": value},
+        )
+    if value is None:
+        raise ExpressionEvaluationError(
+            code="binding.index.null_rejected",
+            message=(
+                f"computed index '{operand_text}' evaluated to null; null is "
+                "not a valid index"
+            ),
+            details={"operand": operand_text, "value_type": "null"},
+        )
+    if isinstance(value, str):
+        raise ExpressionEvaluationError(
+            code="binding.index.string_rejected",
+            message=(
+                f"computed index '{operand_text}' evaluated to a string; "
+                "strings are not valid indices (no implicit conversion)"
+            ),
+            details={"operand": operand_text, "value_type": "string"},
+        )
+    raise ExpressionEvaluationError(
+        code="binding.index.unsupported_expression",
+        message=(
+            f"computed index '{operand_text}' evaluated to a "
+            f"{_type_category(value)} value; only non-negative integer "
+            "values are valid indices"
+        ),
+        details={"operand": operand_text, "value_type": _type_category(value)},
+    )
+
+
 def _evaluate_reference(
     operand: Mapping[str, Any],
     *,
@@ -241,6 +322,54 @@ def _evaluate_reference(
     kinds = [str(kind) for kind in kinds_raw] if isinstance(kinds_raw, (list, tuple)) else []
     segments = [str(segment).strip() for segment in path]
     root = segments[0]
+
+    # WS-LE LE-M1 computed-index pre-pass (GOLD03..GOLD09): evaluate every
+    # computed-index operand left-to-right through the SAME single typed
+    # expression machinery (recursive reuse, no second evaluator), apply the
+    # typed non-negative-integer gate, then splice the canonical decimal
+    # ordinal into the path as an ordinary literal 'index' segment so the
+    # downstream resolution is byte-identical to accepted literal indexing.
+    # Out-of-range, scalar-target and missing-collection failures ride the
+    # existing canonical resolution errors (D06).
+    if "computed_index" in kinds:
+        index_operands_raw = operand.get("index_operands")
+        if (
+            not isinstance(index_operands_raw, (list, tuple))
+            or len(index_operands_raw) != len(path)
+        ):
+            raise ExpressionEvaluationError(
+                code="expression.reference_shape",
+                message=(
+                    "computed-index reference operand must carry index_operands "
+                    "aligned 1:1 with its path segments"
+                ),
+                details={"operand": dict(operand)},
+            )
+        evaluated_segments: list[str] = []
+        evaluated_kinds: list[str] = []
+        for segment, kind, index_operand in zip(segments, kinds, index_operands_raw):
+            if kind != "computed_index":
+                evaluated_segments.append(segment)
+                evaluated_kinds.append(kind)
+                continue
+            if index_operand is None:
+                raise ExpressionEvaluationError(
+                    code="expression.reference_shape",
+                    message=(
+                        f"computed-index segment '{segment}' carries no typed "
+                        "index operand"
+                    ),
+                    details={"operand": dict(operand), "segment": segment},
+                )
+            value = evaluate_expression_operand(
+                index_operand, scope=scope, resolve_reference=resolve_reference
+            )
+            ordinal = _gate_computed_index_value(value, operand_text=segment)
+            evaluated_segments.append(str(ordinal))
+            evaluated_kinds.append("index")
+        segments = evaluated_segments
+        kinds = evaluated_kinds
+        root = segments[0]
 
     # Namespace separation (COMMISSION-02 §5.4): lexical names never shadow
     # WS-3 roots and WS-3 roots can never be lexical bindings (the builder

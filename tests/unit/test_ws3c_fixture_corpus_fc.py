@@ -481,12 +481,18 @@ class WS3CFixtureCorpusFCTest(unittest.TestCase):
         # predicate-filtered uses, let, typed expressions, if/else, literal
         # bracket indexing; regenerated via scripts/rebuild_chord_parser.sh).
         # Prior WS6-C baseline was 720f1177….
+        # Baseline moved under AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M1-COMPUTED-
+        # INDEXING-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-01 §6
+        # (LE-M1 authorised computed-index grammar: 3-source reconciliation
+        # spec/chord.ebnf → generator grammar_text → Chord.g4, strict pinned-
+        # ANTLR regeneration via scripts/rebuild_chord_parser.sh; literal
+        # ordinal indexing preserved).
         import hashlib
 
         parser_path = _PROJECT_ROOT / "chord" / "parser" / "generated" / "ChordParser.py"
         digest = hashlib.sha256(parser_path.read_bytes()).hexdigest()
         self.assertEqual(
             digest,
-            "e6add18766ff5594db5a1aad47f4d72a25fec5505fb8676539c9a93c966cc2bf",
+            "fc2221cf479032b2873da6c231f39ce8915f1489b08916441911643cdf81a99b",
             "the pinned generated parser must remain unchanged since the WS6-D D2-L1 consolidated regeneration",
         )

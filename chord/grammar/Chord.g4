@@ -1,7 +1,7 @@
 /**
  * Chord ANTLR Grammar
  * Generated from spec/chord.ebnf
- * spec_sha256: 1e1e3e3e50b302b3445697f3f3a52abdcc5e6eb8ebe60ca63d6e398921f635aa
+ * spec_sha256: 7d8fee6713a94dc14f814d8a00e829c679e4f5b948aebf90178bdd6115c55672
  */
 
 grammar Chord;
@@ -1179,9 +1179,18 @@ name
 // WS6-D D2 addendum-01 (LANG-D18): bracket suffixes normalise to dotted
 // integer segments (a.b[0].result -> a.b.0.result) at AST construction, so
 // bracket indexing rides the single existing WS-3 resolver unchanged.
-// Only unsigned NUMBER_LITERAL is admitted inside brackets; negative and
-// computed indices are grammatically impossible. Leading-zero and fractional
-// literals ([01], [1.0]) parse but fail at AST/IR validation.
+// Only unsigned NUMBER_LITERAL is admitted inside brackets; negative
+// indices are grammatically impossible for the literal branch. Leading-zero
+// and fractional literals ([01], [1.0]) parse but fail at AST/IR validation.
+//
+// WS-LE LE-M1 addendum-01 (computed indexing): a bracket suffix may also
+// carry an expression. The operand is evaluated to a typed non-negative
+// integer at binding/conditional evaluation and spliced as a canonical
+// decimal segment before WS-3 resolution; negative, non-integer and
+// unsupported computed indices fail at typed evaluation with additive
+// binding.index.* codes. Lexical computed indexing is rejected at IR
+// validation. The literal alternative retains precedence: [0] remains a
+// literal ordinal index unchanged.
 
 reference
     : mapKey referenceSuffix*
@@ -1190,6 +1199,7 @@ reference
 referenceSuffix
     : DOT mapKey
     | LBRACKET NUMBER_LITERAL RBRACKET
+    | LBRACKET expression RBRACKET
     ;
 
 version

@@ -73,13 +73,23 @@ ReferencePart    ::= Identifier
 /* WS6-D D2 addendum-01 (LANG-D18): bracket suffixes normalise to dotted
    integer segments at AST construction (a.b[0].result -> a.b.0.result), so
    bracket indexing rides the single existing WS-3 resolver unchanged. Only
-   unsigned index literals are admitted; negative and computed indices are
-   grammatically impossible. Leading-zero and fractional literals ([01],
-   [1.0]) parse but fail at AST/IR validation. */
+   unsigned index literals are admitted; negative indices are grammatically
+   impossible for the literal branch. Leading-zero and fractional literals
+   ([01], [1.0]) parse but fail at AST/IR validation.
+
+   WS-LE LE-M1 addendum-01 (computed indexing): a bracket suffix may also
+   carry an Expression. The operand is evaluated to a typed non-negative
+   integer at binding/conditional evaluation and spliced as a canonical
+   decimal segment before WS-3 resolution; negative, non-integer and
+   unsupported computed indices fail at typed evaluation with additive
+   binding.index.* codes. Lexical computed indexing is rejected at IR
+   validation. The literal alternative retains precedence: [0] remains a
+   literal ordinal index unchanged. */
 Reference        ::= ReferencePart { ReferenceSuffix } ;
 
 ReferenceSuffix  ::= "." ReferencePart
-                   | "[" _ IndexLiteral _ "]" ;
+                   | "[" _ IndexLiteral _ "]"
+                   | "[" _ Expression _ "]" ;
 
 IndexLiteral     ::= Digit { Digit } [ "." Digit { Digit } ] ;
 
