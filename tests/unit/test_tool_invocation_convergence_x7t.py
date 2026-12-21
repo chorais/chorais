@@ -221,7 +221,7 @@ class TestT2FailureProjection:
             error={"code": code, "message": "boom", "origin": "tool_invoker", "metadata": {"attempt": 1}},
         )
         executor = self._executor(result)
-        request = ToolInvocationRequest(tool_id="t1", provider_id="provider.alpha", call_kind="tool", persona_id="persona-1")
+        request = ToolInvocationRequest(tool_id="t1", provider_id="provider.alpha", call_kind="tool", persona_id="persona-1", stage_id="s1")
         state = RuntimeState(current_stage_id="s1")
         context = _runtime_context(providers=())
         return executor._invoke_tool(request, context, state, "s1")
