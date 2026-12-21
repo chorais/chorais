@@ -1,0 +1,8 @@
+{
+  "error_codes": [],
+  "example": "ensemble/examples/language/basic_syntax/source.chord",
+  "exit": 0,
+  "label": "gallery-basic-syntax",
+  "stdout_bytes": 15226,
+  "tool_events": []
+}

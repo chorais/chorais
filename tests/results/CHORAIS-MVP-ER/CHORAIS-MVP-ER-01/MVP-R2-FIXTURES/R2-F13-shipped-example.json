@@ -1,91 +1,194 @@
 {
-  "envelope_type": "runtime.error",
+  "envelope_type": "runtime.success",
   "envelope_version": 1,
-  "execution_id": "753087f6-72f2-4a89-a61e-8f3bc07d4402",
-  "namespace": "exec/753087f6-72f2-4a89-a61e-8f3bc07d4402",
+  "execution_id": "44de3cbc-aba1-41d8-b09e-b9026004b4f0",
+  "namespace": "exec/44de3cbc-aba1-41d8-b09e-b9026004b4f0",
   "runtime_result": {
     "accumulated_outputs": {
-      "__last_error__": {
-        "code": "runtime.binding.provider_not_found",
-        "message": "Provider hint not found: provider.default",
-        "metadata": {
-          "error": {
-            "code": "runtime.binding.provider_not_found",
-            "error_code": "runtime.binding.provider_not_found",
-            "error_message": "Provider hint not found: provider.default",
-            "error_type": "binding_error",
-            "message": "Provider hint not found: provider.default",
-            "metadata": {
-              "capability": "llm.generate",
-              "error_code": "runtime.binding.provider_not_found",
-              "error_message": "Provider hint not found: provider.default",
-              "error_type": "binding_error",
-              "provider_hint": "provider.default",
-              "provider_id": "provider.default"
-            },
-            "origin": "provider_binding_v1",
-            "severity": "error"
-          },
-          "provider_id": "provider.default",
-          "recoverability_class": "FAIL_STOP",
-          "tool_id": "llm_generate",
-          "upstream_metadata": {
-            "capability": "llm.generate",
-            "error_code": "runtime.binding.provider_not_found",
-            "error_message": "Provider hint not found: provider.default",
-            "error_type": "binding_error",
-            "provider_hint": "provider.default",
-            "provider_id": "provider.default"
-          }
-        },
-        "origin": "provider_binding_v1",
-        "severity": "error"
-      },
       "stage_Start": {
-        "llm_generate": {}
+        "llm_generate": {
+          "execution_status": "success",
+          "output_metadata": {
+            "execution_status": "success",
+            "input_schema_version": "1.0",
+            "invocation_id": "df145d12-fcaf-562c-b3e2-6340485b6855",
+            "invocation_timestamp": "1970-01-01T00:00:00Z",
+            "model": "default",
+            "output_schema_version": "1.0",
+            "provider_binding": {
+              "capability": "llm.generate",
+              "provider_name": "Provider Default",
+              "provider_parameters": {
+                "region": "global"
+              },
+              "provider_version": "1.0.0"
+            },
+            "replay_metadata_version": "1.0",
+            "tool_invocation": {
+              "capability": "llm.generate",
+              "contract_version": "1.0",
+              "provider_id": "provider.default",
+              "tool_name": "llm_generate"
+            },
+            "tool_name": "llm_generate",
+            "tool_version": "1.0"
+          },
+          "output_payload": {
+            "opaque_output": {
+              "provider_payload": {
+                "model": "default",
+                "tokens_used": 25
+              }
+            },
+            "text": "hello chorais :: generated"
+          },
+          "provider_binding": {
+            "capability": "llm.generate",
+            "provider_name": "Provider Default",
+            "provider_parameters": {
+              "region": "global"
+            },
+            "provider_version": "1.0.0"
+          },
+          "provider_raw": {
+            "execution_status": "success",
+            "output_metadata": {
+              "execution_status": "success",
+              "input_schema_version": "1.0",
+              "invocation_id": "provider-backed:llm_generate",
+              "invocation_timestamp": "deterministic",
+              "model": "default",
+              "output_schema_version": "1.0",
+              "provider_binding": {
+                "capability": "llm.generate",
+                "provider_name": "Provider Default",
+                "provider_parameters": {
+                  "region": "global"
+                },
+                "provider_version": "1.0.0"
+              },
+              "replay_metadata_version": "1.0",
+              "tool_invocation": {
+                "capability": "llm.generate",
+                "contract_version": "1.0",
+                "provider_id": "provider.default",
+                "tool_name": "llm_generate"
+              },
+              "tool_name": "llm_generate",
+              "tool_version": "1.0"
+            },
+            "output_payload": {
+              "opaque_output": {
+                "provider_payload": {
+                  "model": "default",
+                  "tokens_used": 25
+                }
+              },
+              "text": "hello chorais :: generated"
+            },
+            "provider_binding": {
+              "capability": "llm.generate",
+              "provider_name": "Provider Default",
+              "provider_parameters": {
+                "region": "global"
+              },
+              "provider_version": "1.0.0"
+            },
+            "replay_metadata": {
+              "provider_name": "Provider Default",
+              "provider_version": "1.0.0",
+              "tool_error": null,
+              "tool_input": {
+                "prompt": "hello chorais"
+              },
+              "tool_name": "llm_generate",
+              "tool_output": {
+                "opaque_output": {
+                  "provider_payload": {
+                    "model": "default",
+                    "tokens_used": 25
+                  }
+                },
+                "text": "hello chorais :: generated"
+              }
+            },
+            "replay_sealing_contract": {
+              "provider_name": "Provider Default",
+              "provider_version": "1.0.0",
+              "tool_error": null,
+              "tool_input": {
+                "prompt": "hello chorais"
+              },
+              "tool_name": "llm_generate",
+              "tool_output": {
+                "opaque_output": {
+                  "provider_payload": {
+                    "model": "default",
+                    "tokens_used": 25
+                  }
+                },
+                "text": "hello chorais :: generated"
+              }
+            },
+            "tool_invocation": {
+              "capability": "llm.generate",
+              "contract_version": "1.0",
+              "provider_id": "provider.default",
+              "tool_name": "llm_generate"
+            },
+            "tool_name": "llm_generate"
+          },
+          "replay_metadata": {
+            "provider_name": "Provider Default",
+            "provider_version": "1.0.0",
+            "tool_error": null,
+            "tool_input": {
+              "prompt": "hello chorais"
+            },
+            "tool_name": "llm_generate",
+            "tool_output": {
+              "opaque_output": {
+                "provider_payload": {
+                  "model": "default",
+                  "tokens_used": 25
+                }
+              },
+              "text": "hello chorais :: generated"
+            }
+          },
+          "replay_sealing_contract": {
+            "provider_name": "Provider Default",
+            "provider_version": "1.0.0",
+            "tool_error": null,
+            "tool_input": {
+              "prompt": "hello chorais"
+            },
+            "tool_name": "llm_generate",
+            "tool_output": {
+              "opaque_output": {
+                "provider_payload": {
+                  "model": "default",
+                  "tokens_used": 25
+                }
+              },
+              "text": "hello chorais :: generated"
+            }
+          },
+          "tool_invocation": {
+            "capability": "llm.generate",
+            "contract_version": "1.0",
+            "provider_id": "provider.default",
+            "tool_name": "llm_generate"
+          },
+          "tool_name": "llm_generate"
+        }
       }
     },
-    "canonical_errors": [
-      {
-        "code": "runtime.binding.provider_not_found",
-        "message": "Provider hint not found: provider.default",
-        "metadata": {
-          "error": {
-            "code": "runtime.binding.provider_not_found",
-            "error_code": "runtime.binding.provider_not_found",
-            "error_message": "Provider hint not found: provider.default",
-            "error_type": "binding_error",
-            "message": "Provider hint not found: provider.default",
-            "metadata": {
-              "capability": "llm.generate",
-              "error_code": "runtime.binding.provider_not_found",
-              "error_message": "Provider hint not found: provider.default",
-              "error_type": "binding_error",
-              "provider_hint": "provider.default",
-              "provider_id": "provider.default"
-            },
-            "origin": "provider_binding_v1",
-            "severity": "error"
-          },
-          "provider_id": "provider.default",
-          "recoverability_class": "FAIL_STOP",
-          "tool_id": "llm_generate",
-          "upstream_metadata": {
-            "capability": "llm.generate",
-            "error_code": "runtime.binding.provider_not_found",
-            "error_message": "Provider hint not found: provider.default",
-            "error_type": "binding_error",
-            "provider_hint": "provider.default",
-            "provider_id": "provider.default"
-          }
-        },
-        "origin": "provider_binding_v1",
-        "severity": "error"
-      }
-    ],
+    "canonical_errors": [],
     "debug_snapshots": [],
-    "final_stage_id": "stage_Start",
+    "final_stage_id": "stage_Done",
     "memory_deltas": {
+      "stage_Done": [],
       "stage_Start": []
     },
     "observability_report": {
@@ -93,42 +196,67 @@
         "entry_stage_id": "stage_Start",
         "initial_logical_time": 1,
         "stage_metrics": {
+          "stage_Done": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 0
+          },
           "stage_Start": {
             "memory_operations": 0,
             "policy_violations": 0,
-            "status": "error",
-            "tool_invocations": 1
+            "status": "success",
+            "tool_invocations": 2
           }
         },
         "stage_status_counts": {
-          "error": 1
+          "success": 2
+        },
+        "tool_invocation_metric": {
+          "counter_derived": 2,
+          "note": "Ratified per-attempt ordinal counter (HITL-3 Batch M S4/S6) increments at stage-executor and tool-invoker layers; this metric counts actual tool_invocation trace events.",
+          "source": "trace_events:tool_invocation",
+          "value": 1
         }
       },
-      "logical_time_end": 19,
+      "logical_time_end": 26,
       "policy_violations": 0,
-      "routing_decisions": 1,
-      "termination_reason": "unhandled_error",
+      "routing_decisions": 2,
+      "termination_reason": "normal_no_transitions",
       "total_memory_operations": 0,
-      "total_stages_executed": 1,
+      "total_stages_executed": 2,
       "total_tool_invocations": 1
     },
     "state_transition_snapshot": {
-      "records": [],
+      "records": [
+        {
+          "from_stage_id": "stage_Start",
+          "predicate_expression": null,
+          "predicate_kind": "always",
+          "predicate_raw": null,
+          "priority": 0,
+          "state_digest": "fb9949173a78d20c15dcd668114daaae1707b7e34a57bf7d459989e284616e36",
+          "to_stage_id": "stage_Done",
+          "transition_id": "stage_Start:stage_Done:0"
+        }
+      ],
       "state": {
         "accumulated_outputs": {},
-        "current_stage_id": "stage_Start",
+        "current_stage_id": "stage_Done",
         "logical_time": 0,
         "memory_deltas": {},
         "recursion_depth": 0,
-        "stage_counter": 0,
+        "stage_counter": 1,
         "stage_locals": {},
         "terminated": false,
         "tool_invocation_counter": 0
       },
-      "transition_digests": []
+      "transition_digests": [
+        "fb9949173a78d20c15dcd668114daaae1707b7e34a57bf7d459989e284616e36"
+      ]
     },
-    "status": "error",
-    "termination_reason": "unhandled_error",
+    "status": "terminated",
+    "termination_reason": "normal_no_transitions",
     "trace": [
       {
         "event_id": "runtime_loop:00000001:runtime_loop_start",
@@ -194,26 +322,15 @@
         "source": "tool_invoker"
       },
       {
-        "event_id": "stage_Start:00000012:tool_result",
+        "event_id": "stage_Start:00000013:tool_result",
         "event_kind": "tool_result",
-        "logical_time": 12,
+        "logical_time": 13,
         "metadata": {
           "stage_id": "stage_Start",
-          "status": "error",
+          "status": "success",
           "tool_id": "llm_generate"
         },
         "source": "tool_invoker"
-      },
-      {
-        "event_id": "stage_Start:00000013:error_raised",
-        "event_kind": "error_raised",
-        "logical_time": 13,
-        "metadata": {
-          "code": "runtime.binding.provider_not_found",
-          "origin": "provider_binding_v1",
-          "stage_id": "stage_Start"
-        },
-        "source": "stage_executor"
       },
       {
         "event_id": "stage_Start:00000014:stage_end",
@@ -221,7 +338,7 @@
         "logical_time": 14,
         "metadata": {
           "stage_id": "stage_Start",
-          "status": "error"
+          "status": "success"
         },
         "source": "stage_executor"
       },
@@ -231,7 +348,7 @@
         "logical_time": 15,
         "metadata": {
           "stage_id": "stage_Start",
-          "status": "error"
+          "status": "success"
         },
         "source": "runtime_loop"
       },
@@ -243,7 +360,7 @@
           "memory_operations": 0,
           "policy_violations": 0,
           "stage_id": "stage_Start",
-          "status": "error",
+          "status": "success",
           "tool_invocations": 1
         },
         "source": "runtime_loop"
@@ -253,36 +370,109 @@
         "event_kind": "routing_observability",
         "logical_time": 17,
         "metadata": {
-          "next_stage_id": "",
-          "next_step_kind": "terminate_error",
+          "next_stage_id": "stage_Done",
+          "next_step_kind": "next_stage",
           "stage_id": "stage_Start",
-          "termination_reason": "unhandled_error"
+          "termination_reason": ""
         },
         "source": "runtime_loop"
       },
       {
-        "event_id": "stage_Start:00000018:runtime_loop_observability_end",
-        "event_kind": "runtime_loop_observability_end",
+        "event_id": "stage_Done:00000018:stage_execution_start",
+        "event_kind": "stage_execution_start",
         "logical_time": 18,
         "metadata": {
-          "stage_id": "stage_Start",
-          "termination_reason": "unhandled_error"
+          "stage_id": "stage_Done"
         },
         "source": "runtime_loop"
       },
       {
-        "event_id": "stage_Start:00000019:runtime_loop_terminated",
-        "event_kind": "runtime_loop_terminated",
+        "event_id": "stage_Done:00000019:stage_observability_start",
+        "event_kind": "stage_observability_start",
         "logical_time": 19,
         "metadata": {
-          "stage_id": "stage_Start",
-          "status": "error",
-          "termination_reason": "unhandled_error"
+          "stage_id": "stage_Done"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Done:00000020:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 20,
+        "metadata": {
+          "stage_id": "stage_Done",
+          "stage_type": "custom"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Done:00000021:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 21,
+        "metadata": {
+          "stage_id": "stage_Done",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Done:00000022:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 22,
+        "metadata": {
+          "stage_id": "stage_Done",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Done:00000023:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 23,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_Done",
+          "status": "success",
+          "tool_invocations": 0
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Done:00000024:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 24,
+        "metadata": {
+          "next_stage_id": "",
+          "next_step_kind": "terminate_success",
+          "stage_id": "stage_Done",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Done:00000025:runtime_loop_observability_end",
+        "event_kind": "runtime_loop_observability_end",
+        "logical_time": 25,
+        "metadata": {
+          "stage_id": "stage_Done",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Done:00000026:runtime_loop_terminated",
+        "event_kind": "runtime_loop_terminated",
+        "logical_time": 26,
+        "metadata": {
+          "stage_id": "stage_Done",
+          "status": "terminated",
+          "termination_reason": "normal_no_transitions"
         },
         "source": "runtime_loop"
       }
     ]
   },
   "source_file": "ensemble/onboarding/examples/example1_basic/input.chord",
-  "trace_id": "6a496869-bfd7-437a-9d4b-95e7cd5915c0"
+  "trace_id": "5fd618cc-1802-4eba-a00c-641770a85ce7"
 }

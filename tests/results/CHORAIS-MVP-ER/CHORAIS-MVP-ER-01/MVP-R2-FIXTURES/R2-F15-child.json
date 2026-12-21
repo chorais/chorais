@@ -2,7 +2,7 @@
   "final_stage": "stage_Fetch",
   "last_error": {
     "code": "runtime.binding.provider_not_found",
-    "message": "Provider hint not found: provider.default"
+    "message": "Provider hint not found: provider.nonexistent"
   },
   "observed_subprocess_starts": [],
   "outputs": {

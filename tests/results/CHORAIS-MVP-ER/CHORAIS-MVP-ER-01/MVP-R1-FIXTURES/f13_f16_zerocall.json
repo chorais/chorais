@@ -7,8 +7,8 @@
   "memory_call_attempts": 0,
   "provider_registry_constructions": 1,
   "recorded_result_present": true,
-  "recorded_result_digest_sha256": "62d36b2b84f4363956ae9f077150dbbb20aff96b293ffeee9583f4e4a02b5112",
-  "envelope_execution_result_digest_sha256": "62d36b2b84f4363956ae9f077150dbbb20aff96b293ffeee9583f4e4a02b5112",
+  "recorded_result_digest_sha256": "a946a13708438e0ce1ea4be689625cc3d280e5210aa26364c2a4fd69cbad4ea5",
+  "envelope_execution_result_digest_sha256": "a946a13708438e0ce1ea4be689625cc3d280e5210aa26364c2a4fd69cbad4ea5",
   "digests_equal": true,
   "attempted_calls": [],
   "assertion": "PASS"

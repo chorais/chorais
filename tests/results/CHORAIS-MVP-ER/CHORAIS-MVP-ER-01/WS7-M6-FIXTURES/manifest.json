@@ -1013,7 +1013,7 @@
       },
       "fixture": "F32",
       "governance": "replay revalidated against current governance; historical governance preserved",
-      "journal_digest": "33b184ff6c85814b12bb2efce28ef09f6a4eca8ce168e1e9e9082ca417fd9f9e",
+      "journal_digest": "f9ffc5550f94c80e794142c8887d0aaba7c3f6300df66190540d94ff5839e17a",
       "model_identities": {
         "note": "error-termination evidence carries no model identity by contract"
       },

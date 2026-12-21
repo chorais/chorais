@@ -1,0 +1,8 @@
+{
+  "error_codes": [],
+  "example": "ensemble/examples/lsp/lsp_editor_workflow/source.chord",
+  "exit": 0,
+  "label": "gallery-lsp-editor",
+  "stdout_bytes": 22005,
+  "tool_events": []
+}

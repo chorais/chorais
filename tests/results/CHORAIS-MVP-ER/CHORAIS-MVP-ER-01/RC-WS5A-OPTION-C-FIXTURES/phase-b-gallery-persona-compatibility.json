@@ -1,0 +1,678 @@
+{
+  "envelope_type": "runtime.success",
+  "envelope_version": 1,
+  "execution_id": "0a22822b-0172-4c9e-8a8e-a655e8802a64",
+  "namespace": "exec/0a22822b-0172-4c9e-8a8e-a655e8802a64",
+  "runtime_result": {
+    "accumulated_outputs": {
+      "stage_ExecutePersona": {
+        "llm_generate": {
+          "execution_status": "success",
+          "output_metadata": {
+            "execution_status": "success",
+            "input_schema_version": "1.0",
+            "invocation_id": "d33dbde5-a9aa-51de-85c8-59d227b1ebe9",
+            "invocation_timestamp": "1970-01-01T00:00:00Z",
+            "model": "default",
+            "output_schema_version": "1.0",
+            "provider_binding": {
+              "capability": "llm.generate",
+              "provider_name": "Provider Default",
+              "provider_parameters": {
+                "region": "global"
+              },
+              "provider_version": "1.0.0"
+            },
+            "replay_metadata_version": "1.0",
+            "tool_invocation": {
+              "capability": "llm.generate",
+              "contract_version": "1.0",
+              "provider_id": "provider.default",
+              "tool_name": "llm_generate"
+            },
+            "tool_name": "llm_generate",
+            "tool_version": "1.0"
+          },
+          "output_payload": {
+            "opaque_output": {
+              "provider_payload": {
+                "model": "default",
+                "tokens_used": 37
+              }
+            },
+            "text": "persona-compatible output :: generated"
+          },
+          "provider_binding": {
+            "capability": "llm.generate",
+            "provider_name": "Provider Default",
+            "provider_parameters": {
+              "region": "global"
+            },
+            "provider_version": "1.0.0"
+          },
+          "provider_raw": {
+            "execution_status": "success",
+            "output_metadata": {
+              "execution_status": "success",
+              "input_schema_version": "1.0",
+              "invocation_id": "provider-backed:llm_generate",
+              "invocation_timestamp": "deterministic",
+              "model": "default",
+              "output_schema_version": "1.0",
+              "provider_binding": {
+                "capability": "llm.generate",
+                "provider_name": "Provider Default",
+                "provider_parameters": {
+                  "region": "global"
+                },
+                "provider_version": "1.0.0"
+              },
+              "replay_metadata_version": "1.0",
+              "tool_invocation": {
+                "capability": "llm.generate",
+                "contract_version": "1.0",
+                "provider_id": "provider.default",
+                "tool_name": "llm_generate"
+              },
+              "tool_name": "llm_generate",
+              "tool_version": "1.0"
+            },
+            "output_payload": {
+              "opaque_output": {
+                "provider_payload": {
+                  "model": "default",
+                  "tokens_used": 37
+                }
+              },
+              "text": "persona-compatible output :: generated"
+            },
+            "provider_binding": {
+              "capability": "llm.generate",
+              "provider_name": "Provider Default",
+              "provider_parameters": {
+                "region": "global"
+              },
+              "provider_version": "1.0.0"
+            },
+            "replay_metadata": {
+              "provider_name": "Provider Default",
+              "provider_version": "1.0.0",
+              "tool_error": null,
+              "tool_input": {
+                "prompt": "persona-compatible output"
+              },
+              "tool_name": "llm_generate",
+              "tool_output": {
+                "opaque_output": {
+                  "provider_payload": {
+                    "model": "default",
+                    "tokens_used": 37
+                  }
+                },
+                "text": "persona-compatible output :: generated"
+              }
+            },
+            "replay_sealing_contract": {
+              "provider_name": "Provider Default",
+              "provider_version": "1.0.0",
+              "tool_error": null,
+              "tool_input": {
+                "prompt": "persona-compatible output"
+              },
+              "tool_name": "llm_generate",
+              "tool_output": {
+                "opaque_output": {
+                  "provider_payload": {
+                    "model": "default",
+                    "tokens_used": 37
+                  }
+                },
+                "text": "persona-compatible output :: generated"
+              }
+            },
+            "tool_invocation": {
+              "capability": "llm.generate",
+              "contract_version": "1.0",
+              "provider_id": "provider.default",
+              "tool_name": "llm_generate"
+            },
+            "tool_name": "llm_generate"
+          },
+          "replay_metadata": {
+            "provider_name": "Provider Default",
+            "provider_version": "1.0.0",
+            "tool_error": null,
+            "tool_input": {
+              "prompt": "persona-compatible output"
+            },
+            "tool_name": "llm_generate",
+            "tool_output": {
+              "opaque_output": {
+                "provider_payload": {
+                  "model": "default",
+                  "tokens_used": 37
+                }
+              },
+              "text": "persona-compatible output :: generated"
+            }
+          },
+          "replay_sealing_contract": {
+            "provider_name": "Provider Default",
+            "provider_version": "1.0.0",
+            "tool_error": null,
+            "tool_input": {
+              "prompt": "persona-compatible output"
+            },
+            "tool_name": "llm_generate",
+            "tool_output": {
+              "opaque_output": {
+                "provider_payload": {
+                  "model": "default",
+                  "tokens_used": 37
+                }
+              },
+              "text": "persona-compatible output :: generated"
+            }
+          },
+          "tool_invocation": {
+            "capability": "llm.generate",
+            "contract_version": "1.0",
+            "provider_id": "provider.default",
+            "tool_name": "llm_generate"
+          },
+          "tool_name": "llm_generate"
+        }
+      },
+      "stage_ResolvePersona": {
+        "llm_generate": {
+          "execution_status": "success",
+          "output_metadata": {
+            "execution_status": "success",
+            "input_schema_version": "1.0",
+            "invocation_id": "55c800ba-a540-57c0-b5f4-8e702761b486",
+            "invocation_timestamp": "1970-01-01T00:00:00Z",
+            "model": "default",
+            "output_schema_version": "1.0",
+            "provider_binding": {
+              "capability": "llm.generate",
+              "provider_name": "Provider Default",
+              "provider_parameters": {
+                "region": "global"
+              },
+              "provider_version": "1.0.0"
+            },
+            "replay_metadata_version": "1.0",
+            "tool_invocation": {
+              "capability": "llm.generate",
+              "contract_version": "1.0",
+              "provider_id": "provider.default",
+              "tool_name": "llm_generate"
+            },
+            "tool_name": "llm_generate",
+            "tool_version": "1.0"
+          },
+          "output_payload": {
+            "opaque_output": {
+              "provider_payload": {
+                "model": "default",
+                "tokens_used": 42
+              }
+            },
+            "text": "deliberative analyst selection :: generated"
+          },
+          "provider_binding": {
+            "capability": "llm.generate",
+            "provider_name": "Provider Default",
+            "provider_parameters": {
+              "region": "global"
+            },
+            "provider_version": "1.0.0"
+          },
+          "provider_raw": {
+            "execution_status": "success",
+            "output_metadata": {
+              "execution_status": "success",
+              "input_schema_version": "1.0",
+              "invocation_id": "provider-backed:llm_generate",
+              "invocation_timestamp": "deterministic",
+              "model": "default",
+              "output_schema_version": "1.0",
+              "provider_binding": {
+                "capability": "llm.generate",
+                "provider_name": "Provider Default",
+                "provider_parameters": {
+                  "region": "global"
+                },
+                "provider_version": "1.0.0"
+              },
+              "replay_metadata_version": "1.0",
+              "tool_invocation": {
+                "capability": "llm.generate",
+                "contract_version": "1.0",
+                "provider_id": "provider.default",
+                "tool_name": "llm_generate"
+              },
+              "tool_name": "llm_generate",
+              "tool_version": "1.0"
+            },
+            "output_payload": {
+              "opaque_output": {
+                "provider_payload": {
+                  "model": "default",
+                  "tokens_used": 42
+                }
+              },
+              "text": "deliberative analyst selection :: generated"
+            },
+            "provider_binding": {
+              "capability": "llm.generate",
+              "provider_name": "Provider Default",
+              "provider_parameters": {
+                "region": "global"
+              },
+              "provider_version": "1.0.0"
+            },
+            "replay_metadata": {
+              "provider_name": "Provider Default",
+              "provider_version": "1.0.0",
+              "tool_error": null,
+              "tool_input": {
+                "prompt": "deliberative analyst selection"
+              },
+              "tool_name": "llm_generate",
+              "tool_output": {
+                "opaque_output": {
+                  "provider_payload": {
+                    "model": "default",
+                    "tokens_used": 42
+                  }
+                },
+                "text": "deliberative analyst selection :: generated"
+              }
+            },
+            "replay_sealing_contract": {
+              "provider_name": "Provider Default",
+              "provider_version": "1.0.0",
+              "tool_error": null,
+              "tool_input": {
+                "prompt": "deliberative analyst selection"
+              },
+              "tool_name": "llm_generate",
+              "tool_output": {
+                "opaque_output": {
+                  "provider_payload": {
+                    "model": "default",
+                    "tokens_used": 42
+                  }
+                },
+                "text": "deliberative analyst selection :: generated"
+              }
+            },
+            "tool_invocation": {
+              "capability": "llm.generate",
+              "contract_version": "1.0",
+              "provider_id": "provider.default",
+              "tool_name": "llm_generate"
+            },
+            "tool_name": "llm_generate"
+          },
+          "replay_metadata": {
+            "provider_name": "Provider Default",
+            "provider_version": "1.0.0",
+            "tool_error": null,
+            "tool_input": {
+              "prompt": "deliberative analyst selection"
+            },
+            "tool_name": "llm_generate",
+            "tool_output": {
+              "opaque_output": {
+                "provider_payload": {
+                  "model": "default",
+                  "tokens_used": 42
+                }
+              },
+              "text": "deliberative analyst selection :: generated"
+            }
+          },
+          "replay_sealing_contract": {
+            "provider_name": "Provider Default",
+            "provider_version": "1.0.0",
+            "tool_error": null,
+            "tool_input": {
+              "prompt": "deliberative analyst selection"
+            },
+            "tool_name": "llm_generate",
+            "tool_output": {
+              "opaque_output": {
+                "provider_payload": {
+                  "model": "default",
+                  "tokens_used": 42
+                }
+              },
+              "text": "deliberative analyst selection :: generated"
+            }
+          },
+          "tool_invocation": {
+            "capability": "llm.generate",
+            "contract_version": "1.0",
+            "provider_id": "provider.default",
+            "tool_name": "llm_generate"
+          },
+          "tool_name": "llm_generate"
+        }
+      }
+    },
+    "canonical_errors": [],
+    "debug_snapshots": [],
+    "final_stage_id": "stage_ExecutePersona",
+    "memory_deltas": {
+      "stage_ExecutePersona": [],
+      "stage_ResolvePersona": []
+    },
+    "observability_report": {
+      "diagnostics": {
+        "entry_stage_id": "stage_ResolvePersona",
+        "initial_logical_time": 1,
+        "stage_metrics": {
+          "stage_ExecutePersona": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 2
+          },
+          "stage_ResolvePersona": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 2
+          }
+        },
+        "stage_status_counts": {
+          "success": 2
+        },
+        "tool_invocation_metric": {
+          "counter_derived": 4,
+          "note": "Ratified per-attempt ordinal counter (HITL-3 Batch M S4/S6) increments at stage-executor and tool-invoker layers; this metric counts actual tool_invocation trace events.",
+          "source": "trace_events:tool_invocation",
+          "value": 2
+        }
+      },
+      "logical_time_end": 34,
+      "policy_violations": 0,
+      "routing_decisions": 2,
+      "termination_reason": "normal_no_transitions",
+      "total_memory_operations": 0,
+      "total_stages_executed": 2,
+      "total_tool_invocations": 2
+    },
+    "state_transition_snapshot": {
+      "records": [
+        {
+          "from_stage_id": "stage_ResolvePersona",
+          "predicate_expression": null,
+          "predicate_kind": "always",
+          "predicate_raw": null,
+          "priority": 0,
+          "state_digest": "d192a185ccb67dcbd101051283dea571371b98147d06bb7a2b7f99e39a058fe7",
+          "to_stage_id": "stage_ExecutePersona",
+          "transition_id": "stage_ResolvePersona:stage_ExecutePersona:0"
+        }
+      ],
+      "state": {
+        "accumulated_outputs": {},
+        "current_stage_id": "stage_ExecutePersona",
+        "logical_time": 0,
+        "memory_deltas": {},
+        "recursion_depth": 0,
+        "stage_counter": 1,
+        "stage_locals": {},
+        "terminated": false,
+        "tool_invocation_counter": 0
+      },
+      "transition_digests": [
+        "d192a185ccb67dcbd101051283dea571371b98147d06bb7a2b7f99e39a058fe7"
+      ]
+    },
+    "status": "terminated",
+    "termination_reason": "normal_no_transitions",
+    "trace": [
+      {
+        "event_id": "runtime_loop:00000001:runtime_loop_start",
+        "event_kind": "runtime_loop_start",
+        "logical_time": 1,
+        "metadata": {
+          "canonical_runtime_step_ids": [
+            "plan:stage_ExecutePersona",
+            "plan:stage_ResolvePersona"
+          ],
+          "entry_stage_id": "stage_ResolvePersona",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "runtime_loop:00000002:runtime_loop_observability_start",
+        "event_kind": "runtime_loop_observability_start",
+        "logical_time": 2,
+        "metadata": {
+          "entry_stage_id": "stage_ResolvePersona",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ResolvePersona:00000003:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 3,
+        "metadata": {
+          "stage_id": "stage_ResolvePersona"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ResolvePersona:00000004:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 4,
+        "metadata": {
+          "stage_id": "stage_ResolvePersona"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ResolvePersona:00000005:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 5,
+        "metadata": {
+          "stage_id": "stage_ResolvePersona",
+          "stage_type": "tool"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_ResolvePersona:00000006:tool_invocation",
+        "event_kind": "tool_invocation",
+        "logical_time": 6,
+        "metadata": {
+          "provider_id": "provider.default",
+          "stage_id": "stage_ResolvePersona",
+          "tool_id": "llm_generate"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_ResolvePersona:00000013:tool_result",
+        "event_kind": "tool_result",
+        "logical_time": 13,
+        "metadata": {
+          "stage_id": "stage_ResolvePersona",
+          "status": "success",
+          "tool_id": "llm_generate"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_ResolvePersona:00000014:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 14,
+        "metadata": {
+          "stage_id": "stage_ResolvePersona",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_ResolvePersona:00000015:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 15,
+        "metadata": {
+          "stage_id": "stage_ResolvePersona",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ResolvePersona:00000016:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 16,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_ResolvePersona",
+          "status": "success",
+          "tool_invocations": 1
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ResolvePersona:00000017:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 17,
+        "metadata": {
+          "next_stage_id": "stage_ExecutePersona",
+          "next_step_kind": "next_stage",
+          "stage_id": "stage_ResolvePersona",
+          "termination_reason": ""
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ExecutePersona:00000018:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 18,
+        "metadata": {
+          "stage_id": "stage_ExecutePersona"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ExecutePersona:00000019:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 19,
+        "metadata": {
+          "stage_id": "stage_ExecutePersona"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ExecutePersona:00000020:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 20,
+        "metadata": {
+          "stage_id": "stage_ExecutePersona",
+          "stage_type": "tool"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_ExecutePersona:00000021:tool_invocation",
+        "event_kind": "tool_invocation",
+        "logical_time": 21,
+        "metadata": {
+          "provider_id": "provider.default",
+          "stage_id": "stage_ExecutePersona",
+          "tool_id": "llm_generate"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_ExecutePersona:00000028:tool_result",
+        "event_kind": "tool_result",
+        "logical_time": 28,
+        "metadata": {
+          "stage_id": "stage_ExecutePersona",
+          "status": "success",
+          "tool_id": "llm_generate"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_ExecutePersona:00000029:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 29,
+        "metadata": {
+          "stage_id": "stage_ExecutePersona",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_ExecutePersona:00000030:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 30,
+        "metadata": {
+          "stage_id": "stage_ExecutePersona",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ExecutePersona:00000031:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 31,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_ExecutePersona",
+          "status": "success",
+          "tool_invocations": 1
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ExecutePersona:00000032:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 32,
+        "metadata": {
+          "next_stage_id": "",
+          "next_step_kind": "terminate_success",
+          "stage_id": "stage_ExecutePersona",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ExecutePersona:00000033:runtime_loop_observability_end",
+        "event_kind": "runtime_loop_observability_end",
+        "logical_time": 33,
+        "metadata": {
+          "stage_id": "stage_ExecutePersona",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ExecutePersona:00000034:runtime_loop_terminated",
+        "event_kind": "runtime_loop_terminated",
+        "logical_time": 34,
+        "metadata": {
+          "stage_id": "stage_ExecutePersona",
+          "status": "terminated",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      }
+    ]
+  },
+  "source_file": "ensemble/examples/personas/persona_compatibility_workflow/source.chord",
+  "trace_id": "78819065-a25d-4355-96f5-bb9251a8332a"
+}

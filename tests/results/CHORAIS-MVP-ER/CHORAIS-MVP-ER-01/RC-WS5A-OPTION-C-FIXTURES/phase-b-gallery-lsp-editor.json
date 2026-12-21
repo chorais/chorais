@@ -1,0 +1,678 @@
+{
+  "envelope_type": "runtime.success",
+  "envelope_version": 1,
+  "execution_id": "62688d2d-bd8a-4080-9f52-1e4f7bc33003",
+  "namespace": "exec/62688d2d-bd8a-4080-9f52-1e4f7bc33003",
+  "runtime_result": {
+    "accumulated_outputs": {
+      "stage_Review": {
+        "llm_generate": {
+          "execution_status": "success",
+          "output_metadata": {
+            "execution_status": "success",
+            "input_schema_version": "1.0",
+            "invocation_id": "0f580209-0931-5983-8f67-68aa05084d4e",
+            "invocation_timestamp": "1970-01-01T00:00:00Z",
+            "model": "default",
+            "output_schema_version": "1.0",
+            "provider_binding": {
+              "capability": "llm.generate",
+              "provider_name": "Provider Default",
+              "provider_parameters": {
+                "region": "global"
+              },
+              "provider_version": "1.0.0"
+            },
+            "replay_metadata_version": "1.0",
+            "tool_invocation": {
+              "capability": "llm.generate",
+              "contract_version": "1.0",
+              "provider_id": "provider.default",
+              "tool_name": "llm_generate"
+            },
+            "tool_name": "llm_generate",
+            "tool_version": "1.0"
+          },
+          "output_payload": {
+            "opaque_output": {
+              "provider_payload": {
+                "model": "default",
+                "tokens_used": 30
+              }
+            },
+            "text": "strict review pass :: generated"
+          },
+          "provider_binding": {
+            "capability": "llm.generate",
+            "provider_name": "Provider Default",
+            "provider_parameters": {
+              "region": "global"
+            },
+            "provider_version": "1.0.0"
+          },
+          "provider_raw": {
+            "execution_status": "success",
+            "output_metadata": {
+              "execution_status": "success",
+              "input_schema_version": "1.0",
+              "invocation_id": "provider-backed:llm_generate",
+              "invocation_timestamp": "deterministic",
+              "model": "default",
+              "output_schema_version": "1.0",
+              "provider_binding": {
+                "capability": "llm.generate",
+                "provider_name": "Provider Default",
+                "provider_parameters": {
+                  "region": "global"
+                },
+                "provider_version": "1.0.0"
+              },
+              "replay_metadata_version": "1.0",
+              "tool_invocation": {
+                "capability": "llm.generate",
+                "contract_version": "1.0",
+                "provider_id": "provider.default",
+                "tool_name": "llm_generate"
+              },
+              "tool_name": "llm_generate",
+              "tool_version": "1.0"
+            },
+            "output_payload": {
+              "opaque_output": {
+                "provider_payload": {
+                  "model": "default",
+                  "tokens_used": 30
+                }
+              },
+              "text": "strict review pass :: generated"
+            },
+            "provider_binding": {
+              "capability": "llm.generate",
+              "provider_name": "Provider Default",
+              "provider_parameters": {
+                "region": "global"
+              },
+              "provider_version": "1.0.0"
+            },
+            "replay_metadata": {
+              "provider_name": "Provider Default",
+              "provider_version": "1.0.0",
+              "tool_error": null,
+              "tool_input": {
+                "prompt": "strict review pass"
+              },
+              "tool_name": "llm_generate",
+              "tool_output": {
+                "opaque_output": {
+                  "provider_payload": {
+                    "model": "default",
+                    "tokens_used": 30
+                  }
+                },
+                "text": "strict review pass :: generated"
+              }
+            },
+            "replay_sealing_contract": {
+              "provider_name": "Provider Default",
+              "provider_version": "1.0.0",
+              "tool_error": null,
+              "tool_input": {
+                "prompt": "strict review pass"
+              },
+              "tool_name": "llm_generate",
+              "tool_output": {
+                "opaque_output": {
+                  "provider_payload": {
+                    "model": "default",
+                    "tokens_used": 30
+                  }
+                },
+                "text": "strict review pass :: generated"
+              }
+            },
+            "tool_invocation": {
+              "capability": "llm.generate",
+              "contract_version": "1.0",
+              "provider_id": "provider.default",
+              "tool_name": "llm_generate"
+            },
+            "tool_name": "llm_generate"
+          },
+          "replay_metadata": {
+            "provider_name": "Provider Default",
+            "provider_version": "1.0.0",
+            "tool_error": null,
+            "tool_input": {
+              "prompt": "strict review pass"
+            },
+            "tool_name": "llm_generate",
+            "tool_output": {
+              "opaque_output": {
+                "provider_payload": {
+                  "model": "default",
+                  "tokens_used": 30
+                }
+              },
+              "text": "strict review pass :: generated"
+            }
+          },
+          "replay_sealing_contract": {
+            "provider_name": "Provider Default",
+            "provider_version": "1.0.0",
+            "tool_error": null,
+            "tool_input": {
+              "prompt": "strict review pass"
+            },
+            "tool_name": "llm_generate",
+            "tool_output": {
+              "opaque_output": {
+                "provider_payload": {
+                  "model": "default",
+                  "tokens_used": 30
+                }
+              },
+              "text": "strict review pass :: generated"
+            }
+          },
+          "tool_invocation": {
+            "capability": "llm.generate",
+            "contract_version": "1.0",
+            "provider_id": "provider.default",
+            "tool_name": "llm_generate"
+          },
+          "tool_name": "llm_generate"
+        }
+      },
+      "stage_Start": {
+        "llm_generate": {
+          "execution_status": "success",
+          "output_metadata": {
+            "execution_status": "success",
+            "input_schema_version": "1.0",
+            "invocation_id": "df145d12-fcaf-562c-b3e2-6340485b6855",
+            "invocation_timestamp": "1970-01-01T00:00:00Z",
+            "model": "default",
+            "output_schema_version": "1.0",
+            "provider_binding": {
+              "capability": "llm.generate",
+              "provider_name": "Provider Default",
+              "provider_parameters": {
+                "region": "global"
+              },
+              "provider_version": "1.0.0"
+            },
+            "replay_metadata_version": "1.0",
+            "tool_invocation": {
+              "capability": "llm.generate",
+              "contract_version": "1.0",
+              "provider_id": "provider.default",
+              "tool_name": "llm_generate"
+            },
+            "tool_name": "llm_generate",
+            "tool_version": "1.0"
+          },
+          "output_payload": {
+            "opaque_output": {
+              "provider_payload": {
+                "model": "default",
+                "tokens_used": 31
+              }
+            },
+            "text": "lsp workspace setup :: generated"
+          },
+          "provider_binding": {
+            "capability": "llm.generate",
+            "provider_name": "Provider Default",
+            "provider_parameters": {
+              "region": "global"
+            },
+            "provider_version": "1.0.0"
+          },
+          "provider_raw": {
+            "execution_status": "success",
+            "output_metadata": {
+              "execution_status": "success",
+              "input_schema_version": "1.0",
+              "invocation_id": "provider-backed:llm_generate",
+              "invocation_timestamp": "deterministic",
+              "model": "default",
+              "output_schema_version": "1.0",
+              "provider_binding": {
+                "capability": "llm.generate",
+                "provider_name": "Provider Default",
+                "provider_parameters": {
+                  "region": "global"
+                },
+                "provider_version": "1.0.0"
+              },
+              "replay_metadata_version": "1.0",
+              "tool_invocation": {
+                "capability": "llm.generate",
+                "contract_version": "1.0",
+                "provider_id": "provider.default",
+                "tool_name": "llm_generate"
+              },
+              "tool_name": "llm_generate",
+              "tool_version": "1.0"
+            },
+            "output_payload": {
+              "opaque_output": {
+                "provider_payload": {
+                  "model": "default",
+                  "tokens_used": 31
+                }
+              },
+              "text": "lsp workspace setup :: generated"
+            },
+            "provider_binding": {
+              "capability": "llm.generate",
+              "provider_name": "Provider Default",
+              "provider_parameters": {
+                "region": "global"
+              },
+              "provider_version": "1.0.0"
+            },
+            "replay_metadata": {
+              "provider_name": "Provider Default",
+              "provider_version": "1.0.0",
+              "tool_error": null,
+              "tool_input": {
+                "prompt": "lsp workspace setup"
+              },
+              "tool_name": "llm_generate",
+              "tool_output": {
+                "opaque_output": {
+                  "provider_payload": {
+                    "model": "default",
+                    "tokens_used": 31
+                  }
+                },
+                "text": "lsp workspace setup :: generated"
+              }
+            },
+            "replay_sealing_contract": {
+              "provider_name": "Provider Default",
+              "provider_version": "1.0.0",
+              "tool_error": null,
+              "tool_input": {
+                "prompt": "lsp workspace setup"
+              },
+              "tool_name": "llm_generate",
+              "tool_output": {
+                "opaque_output": {
+                  "provider_payload": {
+                    "model": "default",
+                    "tokens_used": 31
+                  }
+                },
+                "text": "lsp workspace setup :: generated"
+              }
+            },
+            "tool_invocation": {
+              "capability": "llm.generate",
+              "contract_version": "1.0",
+              "provider_id": "provider.default",
+              "tool_name": "llm_generate"
+            },
+            "tool_name": "llm_generate"
+          },
+          "replay_metadata": {
+            "provider_name": "Provider Default",
+            "provider_version": "1.0.0",
+            "tool_error": null,
+            "tool_input": {
+              "prompt": "lsp workspace setup"
+            },
+            "tool_name": "llm_generate",
+            "tool_output": {
+              "opaque_output": {
+                "provider_payload": {
+                  "model": "default",
+                  "tokens_used": 31
+                }
+              },
+              "text": "lsp workspace setup :: generated"
+            }
+          },
+          "replay_sealing_contract": {
+            "provider_name": "Provider Default",
+            "provider_version": "1.0.0",
+            "tool_error": null,
+            "tool_input": {
+              "prompt": "lsp workspace setup"
+            },
+            "tool_name": "llm_generate",
+            "tool_output": {
+              "opaque_output": {
+                "provider_payload": {
+                  "model": "default",
+                  "tokens_used": 31
+                }
+              },
+              "text": "lsp workspace setup :: generated"
+            }
+          },
+          "tool_invocation": {
+            "capability": "llm.generate",
+            "contract_version": "1.0",
+            "provider_id": "provider.default",
+            "tool_name": "llm_generate"
+          },
+          "tool_name": "llm_generate"
+        }
+      }
+    },
+    "canonical_errors": [],
+    "debug_snapshots": [],
+    "final_stage_id": "stage_Review",
+    "memory_deltas": {
+      "stage_Review": [],
+      "stage_Start": []
+    },
+    "observability_report": {
+      "diagnostics": {
+        "entry_stage_id": "stage_Start",
+        "initial_logical_time": 1,
+        "stage_metrics": {
+          "stage_Review": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 2
+          },
+          "stage_Start": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 2
+          }
+        },
+        "stage_status_counts": {
+          "success": 2
+        },
+        "tool_invocation_metric": {
+          "counter_derived": 4,
+          "note": "Ratified per-attempt ordinal counter (HITL-3 Batch M S4/S6) increments at stage-executor and tool-invoker layers; this metric counts actual tool_invocation trace events.",
+          "source": "trace_events:tool_invocation",
+          "value": 2
+        }
+      },
+      "logical_time_end": 34,
+      "policy_violations": 0,
+      "routing_decisions": 2,
+      "termination_reason": "normal_no_transitions",
+      "total_memory_operations": 0,
+      "total_stages_executed": 2,
+      "total_tool_invocations": 2
+    },
+    "state_transition_snapshot": {
+      "records": [
+        {
+          "from_stage_id": "stage_Start",
+          "predicate_expression": null,
+          "predicate_kind": "always",
+          "predicate_raw": null,
+          "priority": 0,
+          "state_digest": "e9e71894b1c288648870bcc63f79d2644708a41ba1f4cfa9921f7cd72d46741e",
+          "to_stage_id": "stage_Review",
+          "transition_id": "stage_Start:stage_Review:0"
+        }
+      ],
+      "state": {
+        "accumulated_outputs": {},
+        "current_stage_id": "stage_Review",
+        "logical_time": 0,
+        "memory_deltas": {},
+        "recursion_depth": 0,
+        "stage_counter": 1,
+        "stage_locals": {},
+        "terminated": false,
+        "tool_invocation_counter": 0
+      },
+      "transition_digests": [
+        "e9e71894b1c288648870bcc63f79d2644708a41ba1f4cfa9921f7cd72d46741e"
+      ]
+    },
+    "status": "terminated",
+    "termination_reason": "normal_no_transitions",
+    "trace": [
+      {
+        "event_id": "runtime_loop:00000001:runtime_loop_start",
+        "event_kind": "runtime_loop_start",
+        "logical_time": 1,
+        "metadata": {
+          "canonical_runtime_step_ids": [
+            "plan:stage_Review",
+            "plan:stage_Start"
+          ],
+          "entry_stage_id": "stage_Start",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "runtime_loop:00000002:runtime_loop_observability_start",
+        "event_kind": "runtime_loop_observability_start",
+        "logical_time": 2,
+        "metadata": {
+          "entry_stage_id": "stage_Start",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000003:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 3,
+        "metadata": {
+          "stage_id": "stage_Start"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000004:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 4,
+        "metadata": {
+          "stage_id": "stage_Start"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000005:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 5,
+        "metadata": {
+          "stage_id": "stage_Start",
+          "stage_type": "tool"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Start:00000006:tool_invocation",
+        "event_kind": "tool_invocation",
+        "logical_time": 6,
+        "metadata": {
+          "provider_id": "provider.default",
+          "stage_id": "stage_Start",
+          "tool_id": "llm_generate"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_Start:00000013:tool_result",
+        "event_kind": "tool_result",
+        "logical_time": 13,
+        "metadata": {
+          "stage_id": "stage_Start",
+          "status": "success",
+          "tool_id": "llm_generate"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_Start:00000014:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 14,
+        "metadata": {
+          "stage_id": "stage_Start",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Start:00000015:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 15,
+        "metadata": {
+          "stage_id": "stage_Start",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000016:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 16,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_Start",
+          "status": "success",
+          "tool_invocations": 1
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000017:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 17,
+        "metadata": {
+          "next_stage_id": "stage_Review",
+          "next_step_kind": "next_stage",
+          "stage_id": "stage_Start",
+          "termination_reason": ""
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Review:00000018:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 18,
+        "metadata": {
+          "stage_id": "stage_Review"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Review:00000019:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 19,
+        "metadata": {
+          "stage_id": "stage_Review"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Review:00000020:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 20,
+        "metadata": {
+          "stage_id": "stage_Review",
+          "stage_type": "tool"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Review:00000021:tool_invocation",
+        "event_kind": "tool_invocation",
+        "logical_time": 21,
+        "metadata": {
+          "provider_id": "provider.default",
+          "stage_id": "stage_Review",
+          "tool_id": "llm_generate"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_Review:00000028:tool_result",
+        "event_kind": "tool_result",
+        "logical_time": 28,
+        "metadata": {
+          "stage_id": "stage_Review",
+          "status": "success",
+          "tool_id": "llm_generate"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_Review:00000029:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 29,
+        "metadata": {
+          "stage_id": "stage_Review",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Review:00000030:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 30,
+        "metadata": {
+          "stage_id": "stage_Review",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Review:00000031:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 31,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_Review",
+          "status": "success",
+          "tool_invocations": 1
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Review:00000032:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 32,
+        "metadata": {
+          "next_stage_id": "",
+          "next_step_kind": "terminate_success",
+          "stage_id": "stage_Review",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Review:00000033:runtime_loop_observability_end",
+        "event_kind": "runtime_loop_observability_end",
+        "logical_time": 33,
+        "metadata": {
+          "stage_id": "stage_Review",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Review:00000034:runtime_loop_terminated",
+        "event_kind": "runtime_loop_terminated",
+        "logical_time": 34,
+        "metadata": {
+          "stage_id": "stage_Review",
+          "status": "terminated",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      }
+    ]
+  },
+  "source_file": "ensemble/examples/lsp/lsp_editor_workflow/source.chord",
+  "trace_id": "7849472d-11bc-486d-ab60-a9bee7336f2a"
+}

@@ -1,41 +1,41 @@
 {
   "envelope_type": "runtime.error",
   "envelope_version": 1,
-  "execution_id": "6446a13f-6a25-4847-a48c-bc57a3ba7dba",
-  "namespace": "exec/6446a13f-6a25-4847-a48c-bc57a3ba7dba",
+  "execution_id": "9718261e-cf98-4fc2-9236-755f3e3c8cd0",
+  "namespace": "exec/9718261e-cf98-4fc2-9236-755f3e3c8cd0",
   "runtime_result": {
     "accumulated_outputs": {
       "__last_error__": {
         "code": "runtime.binding.provider_not_found",
-        "message": "Provider hint not found: provider.default",
+        "message": "Provider hint not found: provider.nonexistent",
         "metadata": {
           "error": {
             "code": "runtime.binding.provider_not_found",
             "error_code": "runtime.binding.provider_not_found",
-            "error_message": "Provider hint not found: provider.default",
+            "error_message": "Provider hint not found: provider.nonexistent",
             "error_type": "binding_error",
-            "message": "Provider hint not found: provider.default",
+            "message": "Provider hint not found: provider.nonexistent",
             "metadata": {
               "capability": "http.fetch",
               "error_code": "runtime.binding.provider_not_found",
-              "error_message": "Provider hint not found: provider.default",
+              "error_message": "Provider hint not found: provider.nonexistent",
               "error_type": "binding_error",
-              "provider_hint": "provider.default",
-              "provider_id": "provider.default"
+              "provider_hint": "provider.nonexistent",
+              "provider_id": "provider.nonexistent"
             },
             "origin": "provider_binding_v1",
             "severity": "error"
           },
-          "provider_id": "provider.default",
+          "provider_id": "provider.nonexistent",
           "recoverability_class": "FAIL_STOP",
           "tool_id": "http_fetch",
           "upstream_metadata": {
             "capability": "http.fetch",
             "error_code": "runtime.binding.provider_not_found",
-            "error_message": "Provider hint not found: provider.default",
+            "error_message": "Provider hint not found: provider.nonexistent",
             "error_type": "binding_error",
-            "provider_hint": "provider.default",
-            "provider_id": "provider.default"
+            "provider_hint": "provider.nonexistent",
+            "provider_id": "provider.nonexistent"
           }
         },
         "origin": "provider_binding_v1",
@@ -48,35 +48,35 @@
     "canonical_errors": [
       {
         "code": "runtime.binding.provider_not_found",
-        "message": "Provider hint not found: provider.default",
+        "message": "Provider hint not found: provider.nonexistent",
         "metadata": {
           "error": {
             "code": "runtime.binding.provider_not_found",
             "error_code": "runtime.binding.provider_not_found",
-            "error_message": "Provider hint not found: provider.default",
+            "error_message": "Provider hint not found: provider.nonexistent",
             "error_type": "binding_error",
-            "message": "Provider hint not found: provider.default",
+            "message": "Provider hint not found: provider.nonexistent",
             "metadata": {
               "capability": "http.fetch",
               "error_code": "runtime.binding.provider_not_found",
-              "error_message": "Provider hint not found: provider.default",
+              "error_message": "Provider hint not found: provider.nonexistent",
               "error_type": "binding_error",
-              "provider_hint": "provider.default",
-              "provider_id": "provider.default"
+              "provider_hint": "provider.nonexistent",
+              "provider_id": "provider.nonexistent"
             },
             "origin": "provider_binding_v1",
             "severity": "error"
           },
-          "provider_id": "provider.default",
+          "provider_id": "provider.nonexistent",
           "recoverability_class": "FAIL_STOP",
           "tool_id": "http_fetch",
           "upstream_metadata": {
             "capability": "http.fetch",
             "error_code": "runtime.binding.provider_not_found",
-            "error_message": "Provider hint not found: provider.default",
+            "error_message": "Provider hint not found: provider.nonexistent",
             "error_type": "binding_error",
-            "provider_hint": "provider.default",
-            "provider_id": "provider.default"
+            "provider_hint": "provider.nonexistent",
+            "provider_id": "provider.nonexistent"
           }
         },
         "origin": "provider_binding_v1",
@@ -187,7 +187,7 @@
         "event_kind": "tool_invocation",
         "logical_time": 6,
         "metadata": {
-          "provider_id": "provider.default",
+          "provider_id": "provider.nonexistent",
           "stage_id": "stage_Fetch",
           "tool_id": "http_fetch"
         },
@@ -284,5 +284,5 @@
     ]
   },
   "source_file": "tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f15_restricted.chord",
-  "trace_id": "f765eb46-5987-4140-bd19-f35b47bd900c"
+  "trace_id": "fdf39cd9-be36-4484-b1ff-bbaf412de10b"
 }

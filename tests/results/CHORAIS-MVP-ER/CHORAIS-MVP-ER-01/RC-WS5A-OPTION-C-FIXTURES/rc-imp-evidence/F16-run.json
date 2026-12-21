@@ -1,0 +1,478 @@
+{
+  "envelope_type": "runtime.success",
+  "envelope_version": 1,
+  "execution_id": "a865544d-a9b2-4ed0-b067-cd587163c261",
+  "namespace": "exec/a865544d-a9b2-4ed0-b067-cd587163c261",
+  "runtime_result": {
+    "accumulated_outputs": {
+      "stage_Generate": {
+        "llm_generate": {
+          "execution_status": "success",
+          "output_metadata": {
+            "execution_status": "success",
+            "input_schema_version": "1.0",
+            "invocation_id": "99017cd3-aaf5-5274-813c-4b00266e7267",
+            "invocation_timestamp": "1970-01-01T00:00:00Z",
+            "model": "default",
+            "output_schema_version": "1.0",
+            "provider_binding": {
+              "capability": "llm.generate",
+              "provider_name": "Provider Default",
+              "provider_parameters": {
+                "region": "global"
+              },
+              "provider_version": "1.0.0"
+            },
+            "replay_metadata_version": "1.0",
+            "tool_invocation": {
+              "capability": "llm.generate",
+              "contract_version": "1.0",
+              "provider_id": "provider.default",
+              "tool_name": "llm_generate"
+            },
+            "tool_name": "llm_generate",
+            "tool_version": "1.0"
+          },
+          "output_payload": {
+            "opaque_output": {
+              "provider_payload": {
+                "model": "default",
+                "tokens_used": 55
+              }
+            },
+            "text": "declared-value join through providers block :: generated"
+          },
+          "provider_binding": {
+            "capability": "llm.generate",
+            "provider_name": "Provider Default",
+            "provider_parameters": {
+              "region": "global"
+            },
+            "provider_version": "1.0.0"
+          },
+          "provider_raw": {
+            "execution_status": "success",
+            "output_metadata": {
+              "execution_status": "success",
+              "input_schema_version": "1.0",
+              "invocation_id": "provider-backed:llm_generate",
+              "invocation_timestamp": "deterministic",
+              "model": "default",
+              "output_schema_version": "1.0",
+              "provider_binding": {
+                "capability": "llm.generate",
+                "provider_name": "Provider Default",
+                "provider_parameters": {
+                  "region": "global"
+                },
+                "provider_version": "1.0.0"
+              },
+              "replay_metadata_version": "1.0",
+              "tool_invocation": {
+                "capability": "llm.generate",
+                "contract_version": "1.0",
+                "provider_id": "provider.default",
+                "tool_name": "llm_generate"
+              },
+              "tool_name": "llm_generate",
+              "tool_version": "1.0"
+            },
+            "output_payload": {
+              "opaque_output": {
+                "provider_payload": {
+                  "model": "default",
+                  "tokens_used": 55
+                }
+              },
+              "text": "declared-value join through providers block :: generated"
+            },
+            "provider_binding": {
+              "capability": "llm.generate",
+              "provider_name": "Provider Default",
+              "provider_parameters": {
+                "region": "global"
+              },
+              "provider_version": "1.0.0"
+            },
+            "replay_metadata": {
+              "provider_name": "Provider Default",
+              "provider_version": "1.0.0",
+              "tool_error": null,
+              "tool_input": {
+                "prompt": "declared-value join through providers block"
+              },
+              "tool_name": "llm_generate",
+              "tool_output": {
+                "opaque_output": {
+                  "provider_payload": {
+                    "model": "default",
+                    "tokens_used": 55
+                  }
+                },
+                "text": "declared-value join through providers block :: generated"
+              }
+            },
+            "replay_sealing_contract": {
+              "provider_name": "Provider Default",
+              "provider_version": "1.0.0",
+              "tool_error": null,
+              "tool_input": {
+                "prompt": "declared-value join through providers block"
+              },
+              "tool_name": "llm_generate",
+              "tool_output": {
+                "opaque_output": {
+                  "provider_payload": {
+                    "model": "default",
+                    "tokens_used": 55
+                  }
+                },
+                "text": "declared-value join through providers block :: generated"
+              }
+            },
+            "tool_invocation": {
+              "capability": "llm.generate",
+              "contract_version": "1.0",
+              "provider_id": "provider.default",
+              "tool_name": "llm_generate"
+            },
+            "tool_name": "llm_generate"
+          },
+          "replay_metadata": {
+            "provider_name": "Provider Default",
+            "provider_version": "1.0.0",
+            "tool_error": null,
+            "tool_input": {
+              "prompt": "declared-value join through providers block"
+            },
+            "tool_name": "llm_generate",
+            "tool_output": {
+              "opaque_output": {
+                "provider_payload": {
+                  "model": "default",
+                  "tokens_used": 55
+                }
+              },
+              "text": "declared-value join through providers block :: generated"
+            }
+          },
+          "replay_sealing_contract": {
+            "provider_name": "Provider Default",
+            "provider_version": "1.0.0",
+            "tool_error": null,
+            "tool_input": {
+              "prompt": "declared-value join through providers block"
+            },
+            "tool_name": "llm_generate",
+            "tool_output": {
+              "opaque_output": {
+                "provider_payload": {
+                  "model": "default",
+                  "tokens_used": 55
+                }
+              },
+              "text": "declared-value join through providers block :: generated"
+            }
+          },
+          "tool_invocation": {
+            "capability": "llm.generate",
+            "contract_version": "1.0",
+            "provider_id": "provider.default",
+            "tool_name": "llm_generate"
+          },
+          "tool_name": "llm_generate"
+        }
+      }
+    },
+    "canonical_errors": [],
+    "debug_snapshots": [],
+    "final_stage_id": "stage_End",
+    "memory_deltas": {
+      "stage_End": [],
+      "stage_Generate": []
+    },
+    "observability_report": {
+      "diagnostics": {
+        "entry_stage_id": "stage_Generate",
+        "initial_logical_time": 1,
+        "stage_metrics": {
+          "stage_End": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 0
+          },
+          "stage_Generate": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 2
+          }
+        },
+        "stage_status_counts": {
+          "success": 2
+        },
+        "tool_invocation_metric": {
+          "counter_derived": 2,
+          "note": "Ratified per-attempt ordinal counter (HITL-3 Batch M S4/S6) increments at stage-executor and tool-invoker layers; this metric counts actual tool_invocation trace events.",
+          "source": "trace_events:tool_invocation",
+          "value": 1
+        }
+      },
+      "logical_time_end": 26,
+      "policy_violations": 0,
+      "routing_decisions": 2,
+      "termination_reason": "normal_no_transitions",
+      "total_memory_operations": 0,
+      "total_stages_executed": 2,
+      "total_tool_invocations": 1
+    },
+    "state_transition_snapshot": {
+      "records": [
+        {
+          "from_stage_id": "stage_Generate",
+          "predicate_expression": null,
+          "predicate_kind": "always",
+          "predicate_raw": null,
+          "priority": 0,
+          "state_digest": "f2ee5f64b86d97941a244884d9645d5d22086eb4b71b39ada38b4ed8406a7e91",
+          "to_stage_id": "stage_End",
+          "transition_id": "stage_Generate:stage_End:0"
+        }
+      ],
+      "state": {
+        "accumulated_outputs": {},
+        "current_stage_id": "stage_End",
+        "logical_time": 0,
+        "memory_deltas": {},
+        "recursion_depth": 0,
+        "stage_counter": 1,
+        "stage_locals": {},
+        "terminated": false,
+        "tool_invocation_counter": 0
+      },
+      "transition_digests": [
+        "f2ee5f64b86d97941a244884d9645d5d22086eb4b71b39ada38b4ed8406a7e91"
+      ]
+    },
+    "status": "terminated",
+    "termination_reason": "normal_no_transitions",
+    "trace": [
+      {
+        "event_id": "runtime_loop:00000001:runtime_loop_start",
+        "event_kind": "runtime_loop_start",
+        "logical_time": 1,
+        "metadata": {
+          "canonical_runtime_step_ids": [
+            "plan:stage_End",
+            "plan:stage_Generate"
+          ],
+          "entry_stage_id": "stage_Generate",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "runtime_loop:00000002:runtime_loop_observability_start",
+        "event_kind": "runtime_loop_observability_start",
+        "logical_time": 2,
+        "metadata": {
+          "entry_stage_id": "stage_Generate",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Generate:00000003:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 3,
+        "metadata": {
+          "stage_id": "stage_Generate"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Generate:00000004:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 4,
+        "metadata": {
+          "stage_id": "stage_Generate"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Generate:00000005:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 5,
+        "metadata": {
+          "stage_id": "stage_Generate",
+          "stage_type": "tool"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Generate:00000006:tool_invocation",
+        "event_kind": "tool_invocation",
+        "logical_time": 6,
+        "metadata": {
+          "provider_id": "provider.default",
+          "stage_id": "stage_Generate",
+          "tool_id": "llm_generate"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_Generate:00000013:tool_result",
+        "event_kind": "tool_result",
+        "logical_time": 13,
+        "metadata": {
+          "stage_id": "stage_Generate",
+          "status": "success",
+          "tool_id": "llm_generate"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_Generate:00000014:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 14,
+        "metadata": {
+          "stage_id": "stage_Generate",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Generate:00000015:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 15,
+        "metadata": {
+          "stage_id": "stage_Generate",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Generate:00000016:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 16,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_Generate",
+          "status": "success",
+          "tool_invocations": 1
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Generate:00000017:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 17,
+        "metadata": {
+          "next_stage_id": "stage_End",
+          "next_step_kind": "next_stage",
+          "stage_id": "stage_Generate",
+          "termination_reason": ""
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000018:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 18,
+        "metadata": {
+          "stage_id": "stage_End"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000019:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 19,
+        "metadata": {
+          "stage_id": "stage_End"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000020:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 20,
+        "metadata": {
+          "stage_id": "stage_End",
+          "stage_type": "custom"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_End:00000021:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 21,
+        "metadata": {
+          "stage_id": "stage_End",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_End:00000022:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 22,
+        "metadata": {
+          "stage_id": "stage_End",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000023:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 23,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_End",
+          "status": "success",
+          "tool_invocations": 0
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000024:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 24,
+        "metadata": {
+          "next_stage_id": "",
+          "next_step_kind": "terminate_success",
+          "stage_id": "stage_End",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000025:runtime_loop_observability_end",
+        "event_kind": "runtime_loop_observability_end",
+        "logical_time": 25,
+        "metadata": {
+          "stage_id": "stage_End",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000026:runtime_loop_terminated",
+        "event_kind": "runtime_loop_terminated",
+        "logical_time": 26,
+        "metadata": {
+          "stage_id": "stage_End",
+          "status": "terminated",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      }
+    ]
+  },
+  "source_file": "/Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/RC-WS5A-OPTION-C-FIXTURES/probes/f02_declared_value_block.chord",
+  "trace_id": "a0c0330e-31ec-42e7-b2f8-fdd5f63c0380"
+}

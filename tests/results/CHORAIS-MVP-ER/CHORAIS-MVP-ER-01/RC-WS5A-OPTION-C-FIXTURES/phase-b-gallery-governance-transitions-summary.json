@@ -1,0 +1,8 @@
+{
+  "error_codes": [],
+  "example": "ensemble/examples/language/governance_transitions/source.chord",
+  "exit": 0,
+  "label": "gallery-governance-transitions",
+  "stdout_bytes": 24930,
+  "tool_events": []
+}

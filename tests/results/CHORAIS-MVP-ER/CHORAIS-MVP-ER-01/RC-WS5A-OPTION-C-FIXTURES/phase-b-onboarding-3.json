@@ -1,0 +1,494 @@
+{
+  "envelope_type": "runtime.success",
+  "envelope_version": 1,
+  "execution_id": "2f5f5eab-8c6e-4e04-afab-8a0855031f24",
+  "namespace": "exec/2f5f5eab-8c6e-4e04-afab-8a0855031f24",
+  "runtime_result": {
+    "accumulated_outputs": {
+      "stage_Source": {
+        "chunk": {
+          "execution_status": "success",
+          "output_metadata": {
+            "chunk_order": "index_asc",
+            "execution_status": "success",
+            "input_schema_version": "1.0",
+            "invocation_id": "d749f598-7913-5428-9245-04c32f625f96",
+            "invocation_timestamp": "1970-01-01T00:00:00Z",
+            "output_schema_version": "1.0",
+            "provider_binding": {
+              "capability": "chunk",
+              "provider_name": "Provider Default",
+              "provider_parameters": {
+                "region": "global"
+              },
+              "provider_version": "1.0.0"
+            },
+            "replay_metadata_version": "1.0",
+            "tool_invocation": {
+              "capability": "chunk",
+              "contract_version": "1.0",
+              "provider_id": "provider.default",
+              "tool_name": "chunk"
+            },
+            "tool_name": "chunk",
+            "tool_version": "1.0"
+          },
+          "output_payload": {
+            "chunks": [
+              {
+                "end": 27,
+                "index": 0,
+                "start": 0,
+                "text": "expand this source material"
+              }
+            ],
+            "count": 1
+          },
+          "provider_binding": {
+            "capability": "chunk",
+            "provider_name": "Provider Default",
+            "provider_parameters": {
+              "region": "global"
+            },
+            "provider_version": "1.0.0"
+          },
+          "provider_raw": {
+            "execution_status": "success",
+            "output_metadata": {
+              "chunk_order": "index_asc",
+              "execution_status": "success",
+              "input_schema_version": "1.0",
+              "invocation_id": "provider-backed:chunk",
+              "invocation_timestamp": "deterministic",
+              "output_schema_version": "1.0",
+              "provider_binding": {
+                "capability": "chunk",
+                "provider_name": "Provider Default",
+                "provider_parameters": {
+                  "region": "global"
+                },
+                "provider_version": "1.0.0"
+              },
+              "replay_metadata_version": "1.0",
+              "tool_invocation": {
+                "capability": "chunk",
+                "contract_version": "1.0",
+                "provider_id": "provider.default",
+                "tool_name": "chunk"
+              },
+              "tool_name": "chunk",
+              "tool_version": "1.0"
+            },
+            "output_payload": {
+              "chunks": [
+                {
+                  "end": 27,
+                  "index": 0,
+                  "start": 0,
+                  "text": "expand this source material"
+                }
+              ],
+              "count": 1
+            },
+            "provider_binding": {
+              "capability": "chunk",
+              "provider_name": "Provider Default",
+              "provider_parameters": {
+                "region": "global"
+              },
+              "provider_version": "1.0.0"
+            },
+            "replay_metadata": {
+              "provider_name": "Provider Default",
+              "provider_version": "1.0.0",
+              "tool_error": null,
+              "tool_input": {
+                "max_chars": 64,
+                "text": "expand this source material"
+              },
+              "tool_name": "chunk",
+              "tool_output": {
+                "chunks": [
+                  {
+                    "end": 27,
+                    "index": 0,
+                    "start": 0,
+                    "text": "expand this source material"
+                  }
+                ],
+                "count": 1
+              }
+            },
+            "replay_sealing_contract": {
+              "provider_name": "Provider Default",
+              "provider_version": "1.0.0",
+              "tool_error": null,
+              "tool_input": {
+                "max_chars": 64,
+                "text": "expand this source material"
+              },
+              "tool_name": "chunk",
+              "tool_output": {
+                "chunks": [
+                  {
+                    "end": 27,
+                    "index": 0,
+                    "start": 0,
+                    "text": "expand this source material"
+                  }
+                ],
+                "count": 1
+              }
+            },
+            "tool_invocation": {
+              "capability": "chunk",
+              "contract_version": "1.0",
+              "provider_id": "provider.default",
+              "tool_name": "chunk"
+            },
+            "tool_name": "chunk"
+          },
+          "replay_metadata": {
+            "provider_name": "Provider Default",
+            "provider_version": "1.0.0",
+            "tool_error": null,
+            "tool_input": {
+              "max_chars": 64,
+              "text": "expand this source material"
+            },
+            "tool_name": "chunk",
+            "tool_output": {
+              "chunks": [
+                {
+                  "end": 27,
+                  "index": 0,
+                  "start": 0,
+                  "text": "expand this source material"
+                }
+              ],
+              "count": 1
+            }
+          },
+          "replay_sealing_contract": {
+            "provider_name": "Provider Default",
+            "provider_version": "1.0.0",
+            "tool_error": null,
+            "tool_input": {
+              "max_chars": 64,
+              "text": "expand this source material"
+            },
+            "tool_name": "chunk",
+            "tool_output": {
+              "chunks": [
+                {
+                  "end": 27,
+                  "index": 0,
+                  "start": 0,
+                  "text": "expand this source material"
+                }
+              ],
+              "count": 1
+            }
+          },
+          "tool_invocation": {
+            "capability": "chunk",
+            "contract_version": "1.0",
+            "provider_id": "provider.default",
+            "tool_name": "chunk"
+          },
+          "tool_name": "chunk"
+        }
+      }
+    },
+    "canonical_errors": [],
+    "debug_snapshots": [],
+    "final_stage_id": "stage_Sink",
+    "memory_deltas": {
+      "stage_Sink": [],
+      "stage_Source": []
+    },
+    "observability_report": {
+      "diagnostics": {
+        "entry_stage_id": "stage_Source",
+        "initial_logical_time": 1,
+        "stage_metrics": {
+          "stage_Sink": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 0
+          },
+          "stage_Source": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 2
+          }
+        },
+        "stage_status_counts": {
+          "success": 2
+        },
+        "tool_invocation_metric": {
+          "counter_derived": 2,
+          "note": "Ratified per-attempt ordinal counter (HITL-3 Batch M S4/S6) increments at stage-executor and tool-invoker layers; this metric counts actual tool_invocation trace events.",
+          "source": "trace_events:tool_invocation",
+          "value": 1
+        }
+      },
+      "logical_time_end": 26,
+      "policy_violations": 0,
+      "routing_decisions": 2,
+      "termination_reason": "normal_no_transitions",
+      "total_memory_operations": 0,
+      "total_stages_executed": 2,
+      "total_tool_invocations": 1
+    },
+    "state_transition_snapshot": {
+      "records": [
+        {
+          "from_stage_id": "stage_Source",
+          "predicate_expression": null,
+          "predicate_kind": "always",
+          "predicate_raw": null,
+          "priority": 0,
+          "state_digest": "e3b50907fa27e1a409c42c1543f79c0c0a2838b3317254863470563093f10876",
+          "to_stage_id": "stage_Sink",
+          "transition_id": "stage_Source:stage_Sink:0"
+        }
+      ],
+      "state": {
+        "accumulated_outputs": {},
+        "current_stage_id": "stage_Sink",
+        "logical_time": 0,
+        "memory_deltas": {},
+        "recursion_depth": 0,
+        "stage_counter": 1,
+        "stage_locals": {},
+        "terminated": false,
+        "tool_invocation_counter": 0
+      },
+      "transition_digests": [
+        "e3b50907fa27e1a409c42c1543f79c0c0a2838b3317254863470563093f10876"
+      ]
+    },
+    "status": "terminated",
+    "termination_reason": "normal_no_transitions",
+    "trace": [
+      {
+        "event_id": "runtime_loop:00000001:runtime_loop_start",
+        "event_kind": "runtime_loop_start",
+        "logical_time": 1,
+        "metadata": {
+          "canonical_runtime_step_ids": [
+            "plan:stage_Sink",
+            "plan:stage_Source"
+          ],
+          "entry_stage_id": "stage_Source",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "runtime_loop:00000002:runtime_loop_observability_start",
+        "event_kind": "runtime_loop_observability_start",
+        "logical_time": 2,
+        "metadata": {
+          "entry_stage_id": "stage_Source",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Source:00000003:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 3,
+        "metadata": {
+          "stage_id": "stage_Source"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Source:00000004:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 4,
+        "metadata": {
+          "stage_id": "stage_Source"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Source:00000005:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 5,
+        "metadata": {
+          "stage_id": "stage_Source",
+          "stage_type": "tool"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Source:00000006:tool_invocation",
+        "event_kind": "tool_invocation",
+        "logical_time": 6,
+        "metadata": {
+          "provider_id": "provider.default",
+          "stage_id": "stage_Source",
+          "tool_id": "chunk"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_Source:00000013:tool_result",
+        "event_kind": "tool_result",
+        "logical_time": 13,
+        "metadata": {
+          "stage_id": "stage_Source",
+          "status": "success",
+          "tool_id": "chunk"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_Source:00000014:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 14,
+        "metadata": {
+          "stage_id": "stage_Source",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Source:00000015:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 15,
+        "metadata": {
+          "stage_id": "stage_Source",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Source:00000016:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 16,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_Source",
+          "status": "success",
+          "tool_invocations": 1
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Source:00000017:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 17,
+        "metadata": {
+          "next_stage_id": "stage_Sink",
+          "next_step_kind": "next_stage",
+          "stage_id": "stage_Source",
+          "termination_reason": ""
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Sink:00000018:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 18,
+        "metadata": {
+          "stage_id": "stage_Sink"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Sink:00000019:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 19,
+        "metadata": {
+          "stage_id": "stage_Sink"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Sink:00000020:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 20,
+        "metadata": {
+          "stage_id": "stage_Sink",
+          "stage_type": "custom"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Sink:00000021:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 21,
+        "metadata": {
+          "stage_id": "stage_Sink",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Sink:00000022:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 22,
+        "metadata": {
+          "stage_id": "stage_Sink",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Sink:00000023:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 23,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_Sink",
+          "status": "success",
+          "tool_invocations": 0
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Sink:00000024:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 24,
+        "metadata": {
+          "next_stage_id": "",
+          "next_step_kind": "terminate_success",
+          "stage_id": "stage_Sink",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Sink:00000025:runtime_loop_observability_end",
+        "event_kind": "runtime_loop_observability_end",
+        "logical_time": 25,
+        "metadata": {
+          "stage_id": "stage_Sink",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Sink:00000026:runtime_loop_terminated",
+        "event_kind": "runtime_loop_terminated",
+        "logical_time": 26,
+        "metadata": {
+          "stage_id": "stage_Sink",
+          "status": "terminated",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      }
+    ]
+  },
+  "source_file": "ensemble/onboarding/examples/example3_scena_library/input.chord",
+  "trace_id": "24a7993c-346e-4871-9434-5728a04df688"
+}

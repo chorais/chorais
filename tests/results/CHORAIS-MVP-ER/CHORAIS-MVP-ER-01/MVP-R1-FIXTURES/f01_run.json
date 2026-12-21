@@ -1,8 +1,8 @@
 {
   "envelope_type": "runtime.success",
   "envelope_version": 1,
-  "execution_id": "159a53a3-28a2-4ba5-b6dd-7124d746fb2d",
-  "namespace": "exec/159a53a3-28a2-4ba5-b6dd-7124d746fb2d",
+  "execution_id": "a6b69122-2fb7-49e5-808a-9f8f2a67c2b1",
+  "namespace": "exec/a6b69122-2fb7-49e5-808a-9f8f2a67c2b1",
   "outputs": {
     "non_selected": [
       "Mid",
@@ -89,7 +89,7 @@
                   "version": "1.0.0"
                 },
                 "provider_metadata": {
-                  "invocation_count": 1,
+                  "invocation_count": 2,
                   "model": "default",
                   "model_attribution": {
                     "authored_provider": "mock-llm",
@@ -151,7 +151,7 @@
                   "version": "1.0.0"
                 },
                 "provider_metadata": {
-                  "invocation_count": 2,
+                  "invocation_count": 1,
                   "model": "default",
                   "model_attribution": {
                     "authored_provider": "mock-llm",
@@ -221,7 +221,7 @@
                 "version": "1.0.0"
               },
               "provider_metadata": {
-                "invocation_count": 1,
+                "invocation_count": 2,
                 "model": "default",
                 "model_attribution": {
                   "authored_provider": "mock-llm",
@@ -287,7 +287,7 @@
                 "version": "1.0.0"
               },
               "provider_metadata": {
-                "invocation_count": 2,
+                "invocation_count": 1,
                 "model": "default",
                 "model_attribution": {
                   "authored_provider": "mock-llm",
@@ -851,5 +851,5 @@
     ]
   },
   "source_file": "/Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three.chord",
-  "trace_id": "7d48432c-a407-4009-9771-45b8319fbefe"
+  "trace_id": "3b4d1184-4edb-4a89-9240-c12553144ca0"
 }

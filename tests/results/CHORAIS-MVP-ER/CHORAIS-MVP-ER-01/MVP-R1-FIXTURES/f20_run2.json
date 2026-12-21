@@ -1,8 +1,8 @@
 {
   "envelope_type": "runtime.success",
   "envelope_version": 1,
-  "execution_id": "985fb812-3cde-4f66-a14c-c1aa0f59280c",
-  "namespace": "exec/985fb812-3cde-4f66-a14c-c1aa0f59280c",
+  "execution_id": "a2a95426-5f7f-4656-9d86-8775e15750d9",
+  "namespace": "exec/a2a95426-5f7f-4656-9d86-8775e15750d9",
   "outputs": {
     "non_selected": [
       "Mid",
@@ -89,7 +89,7 @@
                   "version": "1.0.0"
                 },
                 "provider_metadata": {
-                  "invocation_count": 3,
+                  "invocation_count": 1,
                   "model": "default",
                   "model_attribution": {
                     "authored_provider": "mock-llm",
@@ -120,7 +120,7 @@
                   "version": "1.0.0"
                 },
                 "provider_metadata": {
-                  "invocation_count": 2,
+                  "invocation_count": 3,
                   "model": "default",
                   "model_attribution": {
                     "authored_provider": "mock-llm",
@@ -151,7 +151,7 @@
                   "version": "1.0.0"
                 },
                 "provider_metadata": {
-                  "invocation_count": 1,
+                  "invocation_count": 2,
                   "model": "default",
                   "model_attribution": {
                     "authored_provider": "mock-llm",
@@ -221,7 +221,7 @@
                 "version": "1.0.0"
               },
               "provider_metadata": {
-                "invocation_count": 3,
+                "invocation_count": 1,
                 "model": "default",
                 "model_attribution": {
                   "authored_provider": "mock-llm",
@@ -254,7 +254,7 @@
                 "version": "1.0.0"
               },
               "provider_metadata": {
-                "invocation_count": 2,
+                "invocation_count": 3,
                 "model": "default",
                 "model_attribution": {
                   "authored_provider": "mock-llm",
@@ -287,7 +287,7 @@
                 "version": "1.0.0"
               },
               "provider_metadata": {
-                "invocation_count": 1,
+                "invocation_count": 2,
                 "model": "default",
                 "model_attribution": {
                   "authored_provider": "mock-llm",
@@ -851,5 +851,5 @@
     ]
   },
   "source_file": "/Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three.chord",
-  "trace_id": "f9c107a2-ab98-4687-acde-00f0127d547f"
+  "trace_id": "60908e60-9b7f-4d56-82e6-420af190d9ae"
 }

@@ -1,0 +1,10 @@
+{
+  "error_codes": [
+    "runtime.binding.provider_not_found"
+  ],
+  "example": "ensemble/examples/lsp/lsp_editor_workflow/source.chord",
+  "exit": 1,
+  "label": "gallery-lsp-editor",
+  "stdout_bytes": 9322,
+  "tool_events": []
+}

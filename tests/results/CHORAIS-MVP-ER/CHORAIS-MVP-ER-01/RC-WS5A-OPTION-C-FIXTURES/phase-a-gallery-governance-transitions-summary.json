@@ -1,0 +1,10 @@
+{
+  "error_codes": [
+    "runtime.binding.provider_not_found"
+  ],
+  "example": "ensemble/examples/language/governance_transitions/source.chord",
+  "exit": 1,
+  "label": "gallery-governance-transitions",
+  "stdout_bytes": 9427,
+  "tool_events": []
+}

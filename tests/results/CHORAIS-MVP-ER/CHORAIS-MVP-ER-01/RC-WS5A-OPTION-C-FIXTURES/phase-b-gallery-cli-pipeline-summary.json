@@ -1,0 +1,8 @@
+{
+  "error_codes": [],
+  "example": "ensemble/examples/cli/cli_pipeline_walkthrough/source.chord",
+  "exit": 0,
+  "label": "gallery-cli-pipeline",
+  "stdout_bytes": 15221,
+  "tool_events": []
+}

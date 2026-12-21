@@ -1,0 +1,10 @@
+{
+  "error_codes": [
+    "runtime.binding.provider_not_found"
+  ],
+  "example": "ensemble/examples/personas/persona_compatibility_workflow/source.chord",
+  "exit": 1,
+  "label": "gallery-persona-compatibility",
+  "stdout_bytes": 9643,
+  "tool_events": []
+}

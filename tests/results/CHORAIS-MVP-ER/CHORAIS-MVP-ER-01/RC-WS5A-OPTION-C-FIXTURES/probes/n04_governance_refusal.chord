@@ -1,0 +1,35 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Probe@1.0 {}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Probe@1.0
+  }
+}
+
+scena > Probe@1.0.0 {
+  stage Generate: tool {
+    tool llm_generate(provider_id: "provider.default", prompt: "governance must refuse this")
+    goto End
+  }
+
+  stage End {}
+
+  metadata {
+    governance {
+      governanceId: "rc-ws5a-n04"
+      governance_schema_version: "chorais-governance:1.0.0"
+      namespace: "chord.bootstrap"
+      policySet: "rc-ws5a-n04"
+      tool_denylist: ["llm_generate"]
+    }
+  }
+
+  run {
+    chorus: Suite@1.0
+  }
+}

@@ -13,9 +13,9 @@
     "source_init_sha256": "64d623ef68f21ccbb2f5c94a82322854e4e1a5015bad072c49b3a2d67ee82706",
     "target": "/Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/probe-wheel-target",
     "wheel": "chorais_probe-0.1.0-py3-none-any.whl",
-    "wheel_sha256": "514970af54132fa50a337baa579881f53db514f8c88ffbf8dd3af7e8a8be8a73"
+    "wheel_sha256": "35f352f3792e02be85614e8c64d0ee5258caa007575c1a147d7f2de377c01748"
   },
-  "repo_head": "acdef99a10aa85cfc6eecb288f95d2313a87b982",
+  "repo_head": "55b42d02cbc288598ce85bd0ff315a6a003d5af0",
   "results": [
     {
       "cli_command": "chorais run tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f01_success.chord --output json",
@@ -34,7 +34,7 @@
       "fixture": "R2-F01",
       "governance_disposition": "governed admission; plugin policy admitted via CHORAIS_LOCAL_DEVELOPMENT_PLUGINS",
       "notes": "probe plugin wheel built by runner: chorais_probe-0.1.0-py3-none-any.whl",
-      "output_digest": "bc71a780baa1ea111322fed1fecc3e97f9675d4a391396332fd9dea8a83108e7",
+      "output_digest": "78c1312af38806207ce7ab796d3b71e4c083173d17429d919c15d99950015594",
       "production_conformance_classification": "PRODUCTION-REACHABLE (end-user CLI, authorised plugin posture)",
       "provider_identity": "probe@0.1.0 (authorised local-development plugin)",
       "result": "PASS",
@@ -68,7 +68,7 @@
       "fixture": "R2-F02",
       "governance_disposition": "governed admission",
       "notes": "",
-      "output_digest": "c8cca30d10a430e04f14a0e7813162ef579e8a6a06ebacc6c70117d3a2214127",
+      "output_digest": "c3384e0ebc276830cde3da4c5609f4bc3c63fba2cadf42bec18c0cc856e25025",
       "production_conformance_classification": "PRODUCTION-REACHABLE",
       "provider_identity": "probe@0.1.0",
       "result": "PASS",
@@ -101,7 +101,7 @@
       "fixture": "R2-F03",
       "governance_disposition": "governed admission",
       "notes": "",
-      "output_digest": "0156f37474838565e16bbafb6c56717f28bffdc26c0d56ade40321d6057751cd",
+      "output_digest": "65b7ceda5001842bd04ee6b4ced8d608ab55efcbe8e63f9d7574dcc98baa882c",
       "production_conformance_classification": "PRODUCTION-REACHABLE",
       "provider_identity": "probe@0.1.0",
       "result": "PASS",
@@ -129,7 +129,7 @@
       "fixture": "R2-F04",
       "governance_disposition": "governed admission",
       "notes": "",
-      "output_digest": "2aeee6c46d6f7bd46f345a8748368e12bab200125906b56700d92e3441a28fe5",
+      "output_digest": "14a3ea41a42d70be77b967330eb241896be95dfc0ceceb92f180e12d19f5974b",
       "production_conformance_classification": "PRODUCTION-REACHABLE",
       "provider_identity": "probe@0.1.0",
       "result": "PASS",
@@ -164,7 +164,7 @@
       "fixture": "R2-F05",
       "governance_disposition": "governed admission",
       "notes": "",
-      "output_digest": "016ab12a7f927b40f1aa4010534420010ded7e8e321a9d030c4edd36a6727d1c",
+      "output_digest": "984dc2a5866b5c3f97a518f027448d107f6c4cf3b8998e7ac99cc685e963a47e",
       "production_conformance_classification": "PRODUCTION-REACHABLE",
       "provider_identity": "probe@0.1.0",
       "result": "PASS",
@@ -195,7 +195,7 @@
       "fixture": "R2-F06",
       "governance_disposition": "governed admission",
       "notes": "Accumulated outputs are keyed by tool name and keep only the LAST invocation per name (observed behaviour recorded); ordering evidence uses trace logical_time.",
-      "output_digest": "637d9fb68cc528c0bfcffe3397051bdfce6871e589b9d8046f83dcdcf6e73e71",
+      "output_digest": "395bd5566ca788fd86c0e2d1c858fa4d89ad17d42725ce0134d8f2838ba1743b",
       "production_conformance_classification": "PRODUCTION-REACHABLE",
       "provider_identity": "probe@0.1.0",
       "result": "PASS",
@@ -378,7 +378,7 @@
           "tool_output": {
             "bridge": "chorais.runtime.plugin_invocation_bridge",
             "invocation_id": "818900647b8154a00bb91713c3236c38e861ae32d3b9893a0b7475a05d16cb60",
-            "latency_ms": 7.187833994976245,
+            "latency_ms": 7.480125001166016,
             "metadata": {
               "execution_model": "independent-shell-subprocess",
               "invocation_id": "818900647b8154a00bb91713c3236c38e861ae32d3b9893a0b7475a05d16cb60",
@@ -441,7 +441,7 @@
       "fixture": "R2-F12",
       "governance_disposition": "replay admissibility evaluated by the recorded replay contract (observed allowed=true for this envelope)",
       "notes": "PB-2 C10 limitations remain successor-owned: (1) tool-stage accepted-output journalling absent; (2) tool-stage provider evidence absent from the CLI envelope provider_resolution_hash (observed sha256-of-empty-object); (3) full tool-stage recorded replay (tamper rejection, eligibility gates, multi-tool-stage shapes, journal integration) remains unproven. This fixture records the observed boundary only: a single anchored tool stage recorded via --envelope-out replays in a fresh process with the plugin unavailable, reconstructing the identical tool record \u2014 i.e. zero tool reinvocation for this shape. No general tool-stage replay capability is claimed. Successor-owned per PB-2 assessment C10 and commission \u00a719.",
-      "output_digest": "59090b0cf8f0688d9ff7b0010d661ce40d30cc6cc3df0a6af08ed80cac997505",
+      "output_digest": "f5e7e9b4b3fb3ec63b6abc5a2ae434e6b897b83c9cd2d00824e6ef001fec651c",
       "production_conformance_classification": "LIMITATION-RECORDED \u2014 PARTIAL OBSERVATION ONLY",
       "provider_identity": "probe@0.1.0 (recorded); NOT reinvoked during replay (plugin absent)",
       "result": "PASS",
@@ -457,7 +457,7 @@
       "cli_command": "chorais run ensemble/onboarding/examples/example1_basic/input.chord --output json | chorais run tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f13_onboarding_variant.chord --output json",
       "error_classification": {
         "fail_closed": true,
-        "shipped_code": "runtime.binding.provider_not_found"
+        "shipped_code": null
       },
       "evidence_class": "observed (production CLI, both postures)",
       "evidence_files": [
@@ -467,22 +467,22 @@
         "R2-F13-plugin-variant.err"
       ],
       "exit_status": [
-        1,
+        0,
         0
       ],
-      "expected": "Shipped corrected example reaches tool invocation admission (tool_invocation llm_generate; NOT invocations_unexecuted) but provider.default cannot resolve under the frozen grammar mapKey wall. The identical corrected authoring pattern with a resolvable provider hint succeeds through the CLI.",
+      "expected": "Shipped corrected example binds provider.default (declared inner provider_id joined at the canonical bootstrap seam per Option C) and executes successfully through the ordinary CLI. The identical corrected authoring pattern with a plugin-resolvable provider hint also succeeds.",
       "expected_vs_actual": {
-        "actual": "shipped_exit=1, code=runtime.binding.provider_not_found, tool_events=['llm_generate'], codes=['runtime.binding.provider_not_found']; variant_exit=0, variant_output='Hello hello corrected onboarding'",
-        "expected": "shipped: exit 1, runtime.binding.provider_not_found, tool_invocation llm_generate present, invocations_unexecuted ABSENT; variant: exit 0, greet output"
+        "actual": "shipped_exit=0, code=None, tool_events=['llm_generate'], codes=[], llm_status=success, binding=Provider Default; variant_exit=0, variant_output='Hello hello corrected onboarding'",
+        "expected": "shipped: exit 0, runtime.success envelope, tool_invocation llm_generate present, llm_generate success with provider.default bound; variant: exit 0, greet output"
       },
       "fixture": "R2-F13",
       "governance_disposition": "governed admission both postures; shipped example fails at provider binding, not at stage admission",
-      "notes": "Recorded limitation (successor-owned, RC-WS5A-TOOL-BINDING-01): the corrected onboarding examples author provider_id: \"provider.default\" per the accepted registry contract, but the frozen chord grammar mapKey production cannot declare a dotted providers-block key, so provider.default cannot be resolved in the default CLI posture. The anchored tool-stage authoring pattern itself is production-executable as proven by the plugin-resolvable variant. No grammar, IR or runtime change was made (commission \u00a721).",
-      "output_digest": "806f9d83e962fe12fa482e7dfc3495fd3d68ec2b36806b6be92475072572808f",
-      "production_conformance_classification": "PASS-WITH-LIMITATION \u2014 ANCHORED FORM EXECUTES; PROVIDER DEFAULT BINDING BLOCKED BY FROZEN GRAMMAR",
-      "provider_identity": "provider.default (shipped; unresolvable) / probe@0.1.0 (variant)",
+      "notes": "HISTORICAL RECORD (pre-Option C, superseded 2026-12-21): this fixture previously asserted the recorded limitation (successor-owned, RC-WS5A-TOOL-BINDING-01) that provider_id: \"provider.default\" could not be resolved in the default CLI posture while the anchored authoring pattern executed via a plugin-resolvable variant. RC-WS5A-TOOL-BINDING-01 was closed by AUTHORITY-CHORAIS-MVP-ER-01-RC-WS5A-OPTION-C-PROVIDER-IDENTITY-BINDING-IMPLEMENTATION-COMMISSION-01 (declared inner provider_id values joined to runtime provider discovery at chord/bootstrap/run_chord.py::_to_persona_runtime_context; no grammar, IR or transport change). Per production-conformance fixture authority, the corrected example graduated to this ordinary positive conformance test; no permanent expected-failure classification is retained.",
+      "output_digest": "3f2b788b585bfb9cfb6695b5c3d285039c6ca20da6c0c12f91af1dc5b9633638",
+      "production_conformance_classification": "PASS \u2014 ANCHORED FORM EXECUTES; PROVIDER DEFAULT BOUND VIA RC-WS5A OPTION C (LIMITATION CLOSED)",
+      "provider_identity": "provider.default (shipped; bound via Option C join) / probe@0.1.0 (variant)",
       "result": "PASS",
-      "scenario": "Corrected onboarding example \u2014 production CLI (PASS WITH RECORDED LIMITATION)",
+      "scenario": "Corrected onboarding example \u2014 production CLI (POST OPTION-C POSITIVE CONFORMANCE)",
       "test_function": "f13_corrected_onboarding_example",
       "tool_identity": "llm_generate (shipped) / greet (variant)",
       "typed_result": {
@@ -508,7 +508,7 @@
       ],
       "expected": "Two fresh CLI runs exit 0 with equal execution_result digest after normalising the observed per-run concurrency-accounting variance; recorded replay reconstructs the exact result (accepted MVP-R1 replay contract); WS-1 golden loudness byte-unchanged (targeted regression)",
       "expected_vs_actual": {
-        "actual": "exits=0/0/0, two_run_digest_equal=True, run_vs_replay_digest_equal=True, observed_invocation_counts={\"a\": {\"Alpha\": 3, \"Zeta\": 1}, \"b\": {\"Alpha\": 2, \"Zeta\": 1}}",
+        "actual": "exits=0/0/0, two_run_digest_equal=True, run_vs_replay_digest_equal=True, observed_invocation_counts={\"a\": {\"Alpha\": 2, \"Zeta\": 1}, \"b\": {\"Alpha\": 1, \"Zeta\": 3}}",
         "expected": "exit 0 all; two-run digest equality (normalised); run-vs-replay digest exact equality"
       },
       "fixture": "R2-F14",
@@ -523,7 +523,7 @@
       "tool_identity": null,
       "typed_result": {
         "execution_result_digest": "f8f24a28acefdfc86f1c97cdc2210a5d95686c8148054b8947825f00b0258ae6",
-        "run_vs_replay_digest": "e6f537a46cfd7df8101099eb10c731dd430321b2b49491332ff4f58098d4ca3f"
+        "run_vs_replay_digest": "a946a13708438e0ce1ea4be689625cc3d280e5210aa26364c2a4fd69cbad4ea5"
       }
     },
     {
@@ -539,17 +539,17 @@
         "R2-F15-child.json"
       ],
       "exit_status": 1,
-      "expected": "Registered provider-backed http_fetch (externally consequential) attempted without an authorised provider: exit 1, canonical binding refusal, zero observed subprocess starts (Popen boundary), zero tool outputs \u2014 no side effects",
+      "expected": "Registered provider-backed http_fetch (externally consequential) attempted with an UNDECLARED provider identity: exit 1, canonical binding refusal, zero observed subprocess starts (Popen boundary), zero tool outputs \u2014 no side effects",
       "expected_vs_actual": {
         "actual": "cli_exit=1, code=runtime.binding.provider_not_found, child_status=error, starts=[], outputs={'stage_Fetch': {'http_fetch': {}}}",
         "expected": "exit 1; runtime.binding.provider_not_found; observed_subprocess_starts == []; no tool outputs"
       },
       "fixture": "R2-F15",
       "governance_disposition": "fail-closed binding refusal; no tool invocation admitted",
-      "notes": "A registered tool is not automatically authorised for invocation (commission \u00a717); externally consequential tools require an authorised provider identity.",
+      "notes": "A registered tool is not automatically authorised for invocation (commission \u00a717); externally consequential tools require an authorised provider identity. RC-WS5A Option C (2026-12-21) made authored provider_id declarations bindable, so the original provider.default form now executes through the built-in registry (simulated provider; no network access, zero subprocess starts observed) and this fixture was re-pointed to an undeclared identity to preserve the refusal property. Authorised execution of consequential tools through registered real providers remains governed by admission and capability checks.",
       "output_digest": null,
       "production_conformance_classification": "GOVERNED REFUSAL \u2014 correct negative path",
-      "provider_identity": "provider.default (unresolvable in default posture)",
+      "provider_identity": "provider.nonexistent (undeclared; fail-closed) \u2014 pre-Option C form used provider.default, which post-Option C is an authorised declared identity executing through the built-in simulated provider (observed: success envelope for example.invalid, empty body, zero subprocess starts)",
       "result": "PASS",
       "scenario": "Restricted/destructive tool \u2014 no unauthorised side effect",
       "test_function": "f15_restricted_tool_no_side_effects",
@@ -578,7 +578,7 @@
       "fixture": "R2-F16",
       "governance_disposition": "governed admission",
       "notes": "",
-      "output_digest": "4f0979905e876a5e84974f0093632ad3437dbc587aaff93474f196a2fcdd343a",
+      "output_digest": "633cb02a92c7c509f3fb8001f04fe1dba071f8fe1b1b1f2063025aeefd28e011",
       "production_conformance_classification": "PRODUCTION-CONFORMANT (end-user CLI flow, authorised plugin posture)",
       "provider_identity": "probe@0.1.0",
       "result": "PASS",

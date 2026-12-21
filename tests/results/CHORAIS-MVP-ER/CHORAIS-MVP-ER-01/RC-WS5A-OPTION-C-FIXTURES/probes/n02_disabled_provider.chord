@@ -1,0 +1,29 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Probe@1.0 {}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Probe@1.0
+  }
+}
+
+scena > Probe@1.0.0 {
+  providers {
+    dis: { provider_id: "provider.disabled" }
+  }
+
+  stage Generate: tool {
+    tool llm_generate(provider_id: "provider.disabled", prompt: "must stay disabled")
+    goto End
+  }
+
+  stage End {}
+
+  run {
+    chorus: Suite@1.0
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "cli": [
+    "/Users/calum.shaw-mackay/dev/chorais/.venv/bin/python",
+    "-m",
+    "chorais.cli.main",
+    "run",
+    "<example>",
+    "--output",
+    "json"
+  ],
+  "instrument": "AUTHORITY-CHORAIS-MVP-ER-01-RC-WS5A-PRODUCTION-CONFORMANCE-REGRESSION-FIXTURE-AUTHORITY-01",
+  "phase": "A",
+  "plugin_posture": false,
+  "results": [
+    {
+      "error_codes": [
+        "runtime.binding.provider_not_found"
+      ],
+      "example": "ensemble/onboarding/examples/example1_basic/input.chord",
+      "exit": 1,
+      "label": "onboarding-1",
+      "stdout_bytes": 9321,
+      "tool_events": []
+    },
+    {
+      "error_codes": [
+        "runtime.binding.provider_not_found"
+      ],
+      "example": "ensemble/onboarding/examples/example2_provider_persona/input.chord",
+      "exit": 1,
+      "label": "onboarding-2",
+      "stdout_bytes": 9706,
+      "tool_events": []
+    },
+    {
+      "error_codes": [
+        "runtime.binding.provider_not_found"
+      ],
+      "example": "ensemble/onboarding/examples/example3_scena_library/input.chord",
+      "exit": 1,
+      "label": "onboarding-3",
+      "stdout_bytes": 9299,
+      "tool_events": []
+    },
+    {
+      "error_codes": [
+        "runtime.binding.provider_not_found"
+      ],
+      "example": "ensemble/examples/language/basic_syntax/source.chord",
+      "exit": 1,
+      "label": "gallery-basic-syntax",
+      "stdout_bytes": 9320,
+      "tool_events": []
+    },
+    {
+      "error_codes": [
+        "runtime.binding.provider_not_found"
+      ],
+      "example": "ensemble/examples/language/governance_transitions/source.chord",
+      "exit": 1,
+      "label": "gallery-governance-transitions",
+      "stdout_bytes": 9427,
+      "tool_events": []
+    },
+    {
+      "error_codes": [
+        "runtime.binding.provider_not_found"
+      ],
+      "example": "ensemble/examples/personas/persona_compatibility_workflow/source.chord",
+      "exit": 1,
+      "label": "gallery-persona-compatibility",
+      "stdout_bytes": 9643,
+      "tool_events": []
+    },
+    {
+      "error_codes": [
+        "runtime.binding.provider_not_found"
+      ],
+      "example": "ensemble/examples/providers/provider_selection_workflow/source.chord",
+      "exit": 1,
+      "label": "gallery-provider-selection",
+      "stdout_bytes": 9674,
+      "tool_events": []
+    },
+    {
+      "error_codes": [
+        "runtime.binding.provider_not_found"
+      ],
+      "example": "ensemble/examples/cli/cli_pipeline_walkthrough/source.chord",
+      "exit": 1,
+      "label": "gallery-cli-pipeline",
+      "stdout_bytes": 9325,
+      "tool_events": []
+    },
+    {
+      "error_codes": [
+        "runtime.binding.provider_not_found"
+      ],
+      "example": "ensemble/examples/lsp/lsp_editor_workflow/source.chord",
+      "exit": 1,
+      "label": "gallery-lsp-editor",
+      "stdout_bytes": 9322,
+      "tool_events": []
+    },
+    {
+      "error_codes": [
+        "runtime.binding.provider_not_found"
+      ],
+      "example": "ensemble/examples/scena_library/template_two_stage/source.chord",
+      "exit": 1,
+      "label": "gallery-scena-template-two-stage",
+      "stdout_bytes": 9299,
+      "tool_events": []
+    }
+  ]
+}

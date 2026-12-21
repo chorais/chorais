@@ -1,0 +1,8 @@
+{
+  "error_codes": [],
+  "example": "ensemble/onboarding/examples/example1_basic/input.chord",
+  "exit": 0,
+  "label": "onboarding-1",
+  "stdout_bytes": 15127,
+  "tool_events": []
+}

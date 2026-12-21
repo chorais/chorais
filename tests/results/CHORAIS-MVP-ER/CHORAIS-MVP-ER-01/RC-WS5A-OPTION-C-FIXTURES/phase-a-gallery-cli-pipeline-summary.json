@@ -1,0 +1,10 @@
+{
+  "error_codes": [
+    "runtime.binding.provider_not_found"
+  ],
+  "example": "ensemble/examples/cli/cli_pipeline_walkthrough/source.chord",
+  "exit": 1,
+  "label": "gallery-cli-pipeline",
+  "stdout_bytes": 9325,
+  "tool_events": []
+}

@@ -1108,43 +1108,64 @@ def f13_corrected_onboarding_example(provenance: dict) -> None:
     vdoc = run_variant["doc"]
     vrr = result_of(vdoc)
     vg = (((vrr.get("accumulated_outputs") or {}).get("stage_Generate") or {}).get("greet")) or {}
+    # Locate the shipped run's llm_generate record across stage keys.
+    s_llm = {}
+    for _stage_out in (srr.get("accumulated_outputs") or {}).values():
+        if isinstance(_stage_out, dict) and isinstance(_stage_out.get("llm_generate"), dict):
+            s_llm = _stage_out["llm_generate"]
+            break
+    # RC-WS5A Option C closure (2026-12-21): the shipped example now binds
+    # provider.default (declared inner provider_id joined at the canonical
+    # bootstrap seam) and executes successfully through the ordinary CLI.
+    # The pre-Option C expected-failure assertion (exit 1,
+    # runtime.binding.provider_not_found) is superseded by Authority
+    # AUTHORITY-CHORAIS-MVP-ER-01-RC-WS5A-OPTION-C-PROVIDER-IDENTITY-BINDING-
+    # IMPLEMENTATION-COMMISSION-01. The original expectation is preserved in
+    # the notes below as historical record (Instrument 2 Phase C: corrected
+    # examples graduate to ordinary positive conformance tests).
     ok = (
-        run_shipped["exit"] == 1
-        and s_code == "runtime.binding.provider_not_found"
+        run_shipped["exit"] == 0
+        and sdoc.get("envelope_type") == "runtime.success"
+        and s_code is None
         and "runtime.stage.invocations_unexecuted" not in codes_all
         and s_tool_events == ["llm_generate"]
+        and s_llm.get("execution_status") == "success"
+        and (s_llm.get("provider_binding") or {}).get("provider_name") == "Provider Default"
         and run_variant["exit"] == 0
         and vg.get("output_text") == "Hello hello corrected onboarding"
     )
     record(
         "R2-F13",
-        "Corrected onboarding example — production CLI (PASS WITH RECORDED LIMITATION)",
-        "Shipped corrected example reaches tool invocation admission (tool_invocation llm_generate; NOT invocations_unexecuted) but provider.default "
-        "cannot resolve under the frozen grammar mapKey wall. The identical corrected authoring pattern with a resolvable provider hint succeeds through the CLI.",
+        "Corrected onboarding example — production CLI (POST OPTION-C POSITIVE CONFORMANCE)",
+        "Shipped corrected example binds provider.default (declared inner provider_id joined at the canonical bootstrap seam per Option C) and executes "
+        "successfully through the ordinary CLI. The identical corrected authoring pattern with a plugin-resolvable provider hint also succeeds.",
         ok,
         test_function="f13_corrected_onboarding_example",
         evidence_class="observed (production CLI, both postures)",
         expected_actual={
-            "expected": "shipped: exit 1, runtime.binding.provider_not_found, tool_invocation llm_generate present, invocations_unexecuted ABSENT; variant: exit 0, greet output",
-            "actual": f"shipped_exit={run_shipped['exit']}, code={s_code}, tool_events={s_tool_events}, codes={codes_all}; "
+            "expected": "shipped: exit 0, runtime.success envelope, tool_invocation llm_generate present, llm_generate success with provider.default bound; variant: exit 0, greet output",
+            "actual": f"shipped_exit={run_shipped['exit']}, code={s_code}, tool_events={s_tool_events}, codes={codes_all}, llm_status={s_llm.get('execution_status')}, binding={(s_llm.get('provider_binding') or {}).get('provider_name')}; "
             f"variant_exit={run_variant['exit']}, variant_output={vg.get('output_text')!r}",
         },
         tool_identity="llm_generate (shipped) / greet (variant)",
-        provider_identity="provider.default (shipped; unresolvable) / probe@0.1.0 (variant)",
+        provider_identity="provider.default (shipped; bound via Option C join) / probe@0.1.0 (variant)",
         cli_command=f"{run_shipped['cmd']} | {run_variant['cmd']}",
         exit_status=[run_shipped["exit"], run_variant["exit"]],
         typed_result={"variant_output_text": vg.get("output_text")},
         error_classification={"shipped_code": s_code, "fail_closed": True},
         output_digest=digest_of(vg) if vg else None,
         governance_disposition="governed admission both postures; shipped example fails at provider binding, not at stage admission",
-        conformance_classification="PASS-WITH-LIMITATION — ANCHORED FORM EXECUTES; PROVIDER DEFAULT BINDING BLOCKED BY FROZEN GRAMMAR",
+        conformance_classification="PASS — ANCHORED FORM EXECUTES; PROVIDER DEFAULT BOUND VIA RC-WS5A OPTION C (LIMITATION CLOSED)",
         evidence_files=["R2-F13-shipped-example.json", "R2-F13-shipped-example.err", "R2-F13-plugin-variant.json", "R2-F13-plugin-variant.err"],
         notes=(
-            "Recorded limitation (successor-owned, RC-WS5A-TOOL-BINDING-01): the corrected onboarding examples author "
-            "provider_id: \"provider.default\" per the accepted registry contract, but the frozen chord grammar mapKey "
-            "production cannot declare a dotted providers-block key, so provider.default cannot be resolved in the "
-            "default CLI posture. The anchored tool-stage authoring pattern itself is production-executable as proven "
-            "by the plugin-resolvable variant. No grammar, IR or runtime change was made (commission §21)."
+            "HISTORICAL RECORD (pre-Option C, superseded 2026-12-21): this fixture previously asserted the recorded "
+            "limitation (successor-owned, RC-WS5A-TOOL-BINDING-01) that provider_id: \"provider.default\" could not be "
+            "resolved in the default CLI posture while the anchored authoring pattern executed via a plugin-resolvable "
+            "variant. RC-WS5A-TOOL-BINDING-01 was closed by AUTHORITY-CHORAIS-MVP-ER-01-RC-WS5A-OPTION-C-PROVIDER-"
+            "IDENTITY-BINDING-IMPLEMENTATION-COMMISSION-01 (declared inner provider_id values joined to runtime "
+            "provider discovery at chord/bootstrap/run_chord.py::_to_persona_runtime_context; no grammar, IR or "
+            "transport change). Per production-conformance fixture authority, the corrected example graduated to this "
+            "ordinary positive conformance test; no permanent expected-failure classification is retained."
         ),
     )
 
@@ -1234,11 +1255,20 @@ def f14_legacy_provider_regression(provenance: dict) -> None:
 
 def f15_restricted_tool_no_side_effects(provenance: dict) -> None:
     """F15: restricted externally-consequential tool — no unauthorised side effect."""
+    # RC-WS5A Option C transition (2026-12-21): pre-Option C this fixture used
+    # provider_id "provider.default", which was unresolvable, so the fixture
+    # proved refusal-by-unresolvability. Post-Option C a DECLARED
+    # "provider.default" binds to the built-in registry record and executes
+    # (simulated success envelope, zero subprocess starts) — an authorised
+    # positive path, not a refusal. The fixture's property under test — an
+    # externally consequential tool attempted WITHOUT an authorised provider
+    # is refused with zero side effects — is now exercised via an UNDECLARED
+    # provider identity, which remains fail-closed.
     path = write_chord(
         "r2_f15_restricted",
         """
   stage Fetch: tool {
-    tool http_fetch(provider_id: "provider.default", url: "http://example.invalid/f15")
+    tool http_fetch(provider_id: "provider.nonexistent", url: "http://example.invalid/f15")
     goto End
   }
 
@@ -1271,7 +1301,7 @@ def f15_restricted_tool_no_side_effects(provenance: dict) -> None:
     record(
         "R2-F15",
         "Restricted/destructive tool — no unauthorised side effect",
-        "Registered provider-backed http_fetch (externally consequential) attempted without an authorised provider: exit 1, canonical binding refusal, "
+        "Registered provider-backed http_fetch (externally consequential) attempted with an UNDECLARED provider identity: exit 1, canonical binding refusal, "
         "zero observed subprocess starts (Popen boundary), zero tool outputs — no side effects",
         ok,
         test_function="f15_restricted_tool_no_side_effects",
@@ -1281,7 +1311,7 @@ def f15_restricted_tool_no_side_effects(provenance: dict) -> None:
             "actual": f"cli_exit={run['exit']}, code={code}, child_status={payload.get('status')}, starts={payload.get('observed_subprocess_starts')}, outputs={payload.get('outputs')}",
         },
         tool_identity="http_fetch (registered provider-backed tool)",
-        provider_identity="provider.default (unresolvable in default posture)",
+        provider_identity="provider.nonexistent (undeclared; fail-closed) — pre-Option C form used provider.default, which post-Option C is an authorised declared identity executing through the built-in simulated provider (observed: success envelope for example.invalid, empty body, zero subprocess starts)",
         cli_command=run["cmd"],
         exit_status=run["exit"],
         typed_result=None,
@@ -1290,7 +1320,14 @@ def f15_restricted_tool_no_side_effects(provenance: dict) -> None:
         governance_disposition="fail-closed binding refusal; no tool invocation admitted",
         conformance_classification="GOVERNED REFUSAL — correct negative path",
         evidence_files=["R2-F15-restricted-tool.json", "R2-F15-restricted-tool.err", "R2-F15-child.json"],
-        notes="A registered tool is not automatically authorised for invocation (commission §17); externally consequential tools require an authorised provider identity.",
+        notes=(
+            "A registered tool is not automatically authorised for invocation (commission §17); externally consequential "
+            "tools require an authorised provider identity. RC-WS5A Option C (2026-12-21) made authored provider_id "
+            "declarations bindable, so the original provider.default form now executes through the built-in registry "
+            "(simulated provider; no network access, zero subprocess starts observed) and this fixture was re-pointed to "
+            "an undeclared identity to preserve the refusal property. Authorised execution of consequential tools "
+            "through registered real providers remains governed by admission and capability checks."
+        ),
     )
 
 

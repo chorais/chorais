@@ -1,0 +1,10 @@
+{
+  "error_codes": [
+    "runtime.binding.provider_not_found"
+  ],
+  "example": "ensemble/onboarding/examples/example3_scena_library/input.chord",
+  "exit": 1,
+  "label": "onboarding-3",
+  "stdout_bytes": 9299,
+  "tool_events": []
+}

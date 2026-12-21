@@ -1,8 +1,8 @@
 {
   "conflicts": [],
   "envelope_construction_hash": "6c253783d1321f8081a713a21fa3c984a6a122541a50064110e224c0e06c156c",
-  "envelope_determinism_hash": "d3a30f89a7e7f90b556966331696b93b74bee6fd1ac92afb5e86bce72f0f7736",
-  "envelope_id": "159a53a3-28a2-4ba5-b6dd-7124d746fb2d",
+  "envelope_determinism_hash": "6538e243cad38956673a238fd96741ee38cfb389a7c656537c57dfbb0ed775f0",
+  "envelope_id": "a6b69122-2fb7-49e5-808a-9f8f2a67c2b1",
   "execution_result": {
     "accumulated_outputs": {
       "__ws3b_join_results__": {
@@ -81,7 +81,7 @@
                   "version": "1.0.0"
                 },
                 "provider_metadata": {
-                  "invocation_count": 1,
+                  "invocation_count": 2,
                   "model": "default",
                   "model_attribution": {
                     "authored_provider": "mock-llm",
@@ -143,7 +143,7 @@
                   "version": "1.0.0"
                 },
                 "provider_metadata": {
-                  "invocation_count": 2,
+                  "invocation_count": 1,
                   "model": "default",
                   "model_attribution": {
                     "authored_provider": "mock-llm",
@@ -213,7 +213,7 @@
                 "version": "1.0.0"
               },
               "provider_metadata": {
-                "invocation_count": 1,
+                "invocation_count": 2,
                 "model": "default",
                 "model_attribution": {
                   "authored_provider": "mock-llm",
@@ -279,7 +279,7 @@
                 "version": "1.0.0"
               },
               "provider_metadata": {
-                "invocation_count": 2,
+                "invocation_count": 1,
                 "model": "default",
                 "model_attribution": {
                   "authored_provider": "mock-llm",
@@ -868,7 +868,7 @@
   "persona_resolution_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "provider_resolution_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
   "resource_resolution_hash": "19dee7d17589ec67eddc878a1a522d972da3fa04aeee8b7e0d03c22ac621a7f2",
-  "run_id": "159a53a3-28a2-4ba5-b6dd-7124d746fb2d",
+  "run_id": "a6b69122-2fb7-49e5-808a-9f8f2a67c2b1",
   "safety_resolution_hash": "f4fc4123c35c20a0583e4d722ef9919c604fceb2e571c9cf7712cf4a9c27f832",
   "scena_name": "WS6BClusterThreeMember",
   "scena_version": "1.0.0",

@@ -1,0 +1,271 @@
+{
+  "instrument": "AUTHORITY-CHORAIS-MVP-ER-01-RC-WS5A-OPTION-C-PROVIDER-IDENTITY-BINDING-IMPLEMENTATION-COMMISSION-01",
+  "runner": "rc-imp-fixture-runner-01.py",
+  "date": "2026-12-21",
+  "cli": [
+    "/Users/calum.shaw-mackay/dev/chorais/.venv/bin/python",
+    "-m",
+    "chorais.cli.main",
+    "run",
+    "<file>",
+    "--output",
+    "json"
+  ],
+  "plugin_posture": false,
+  "totals": {
+    "gates": 26,
+    "passed": 26,
+    "failed": 0
+  },
+  "results": [
+    {
+      "gate": "F01",
+      "description": "Authored dotted provider value parses",
+      "result": "PASS",
+      "actual": "stage-arg provider_id values = ['provider.default']",
+      "evidence": [
+        "in-process chord_to_scena"
+      ]
+    },
+    {
+      "gate": "F02",
+      "description": "EBC-1B accepts declared provider identity (providers block)",
+      "result": "PASS",
+      "actual": "exit=0 codes=[]",
+      "evidence": [
+        "F02.json",
+        "F02.err"
+      ]
+    },
+    {
+      "gate": "F03",
+      "description": "Bootstrap carries declared value identity",
+      "result": "PASS",
+      "actual": "capability_profile.providers = ('provider.default',)",
+      "evidence": [
+        "in-process _to_persona_runtime_context"
+      ]
+    },
+    {
+      "gate": "F04",
+      "description": "Runtime capability profile contains eligible identity (deterministic order)",
+      "result": "PASS",
+      "actual": "providers=('provider.default',) sorted_dedup=True",
+      "evidence": [
+        "in-process _to_persona_runtime_context"
+      ]
+    },
+    {
+      "gate": "F05",
+      "description": "Provider discovery returns matching record",
+      "result": "PASS",
+      "actual": "discovered metadata = {\"provider_name\": \"Provider Default\", \"provider_version\": \"1.0.0\", \"enabled\": true, \"capabilities\": [\"audio.transcribe\", \"calendar.create_event\", \"chunk\", \"embe",
+      "evidence": [
+        "in-process discover_provider"
+      ]
+    },
+    {
+      "gate": "F13",
+      "description": "Shipped basic example executes through plain CLI",
+      "result": "PASS",
+      "actual": "exit=0 codes=[]",
+      "evidence": [
+        "F13.json",
+        "F13.err"
+      ]
+    },
+    {
+      "gate": "F14",
+      "description": "Shipped provider-selection workflow executes through plain CLI",
+      "result": "PASS",
+      "actual": "exit=0 codes=[]",
+      "evidence": [
+        "F14.json",
+        "F14.err"
+      ]
+    },
+    {
+      "gate": "F06",
+      "description": "Binding selects the intended provider",
+      "result": "PASS",
+      "actual": "provider.default present in success envelope: True",
+      "evidence": [
+        "F13.json"
+      ]
+    },
+    {
+      "gate": "F07",
+      "description": "llm_generate reaches existing bound execution",
+      "result": "PASS",
+      "actual": "llm_generate.execution_status = success",
+      "evidence": [
+        "F13.json"
+      ]
+    },
+    {
+      "gate": "F08",
+      "description": "Typed result materialises",
+      "result": "PASS",
+      "actual": "output_metadata = {\"execution_status\": \"success\", \"input_schema_version\": \"1.0\", \"invocation_id\": \"df145d12-fcaf-562c-b3e2-6340485b6855\", \"invocation_timestamp\": \"1970-01-01T00:0",
+      "evidence": [
+        "F13.json"
+      ]
+    },
+    {
+      "gate": "F09",
+      "description": "Governance admission preserved",
+      "result": "PASS",
+      "actual": "declared-provider documents pass governance preflight to successful execution",
+      "evidence": [
+        "F02.json",
+        "F13.json"
+      ]
+    },
+    {
+      "gate": "F10",
+      "description": "Governance refusal preserved",
+      "result": "PASS",
+      "actual": "exit=1 codes=['runtime.policy.tool_disallowed'] zero_executions=True attempts=1 (attempt-counter semantics, zero executions)",
+      "evidence": [
+        "N04.json",
+        "N04.err"
+      ]
+    },
+    {
+      "gate": "N04",
+      "description": "Governance-refused invocation produces zero execution calls",
+      "result": "PASS",
+      "actual": "codes=['runtime.policy.tool_disallowed']; no success execution in document: True; stage payload empty: True; refusal evidence present: True; attempts=1 (attempt-counter semantics, zero executions)",
+      "evidence": [
+        "N04.json"
+      ]
+    },
+    {
+      "gate": "F11",
+      "description": "Disabled provider rejected",
+      "result": "PASS",
+      "actual": "exit=1 codes=['runtime.binding.provider_disabled']",
+      "evidence": [
+        "N02.json"
+      ]
+    },
+    {
+      "gate": "N02",
+      "description": "Disabled provider rejected (fail-closed)",
+      "result": "PASS",
+      "actual": "codes=['runtime.binding.provider_disabled']",
+      "evidence": [
+        "N02.json"
+      ]
+    },
+    {
+      "gate": "F12",
+      "description": "Capability mismatch rejected",
+      "result": "PASS",
+      "actual": "exit=1 codes=['runtime.binding.capability_mismatch']",
+      "evidence": [
+        "N03.json"
+      ]
+    },
+    {
+      "gate": "N03",
+      "description": "Capability-incompatible provider rejected",
+      "result": "PASS",
+      "actual": "codes=['runtime.binding.capability_mismatch']",
+      "evidence": [
+        "N03.json"
+      ]
+    },
+    {
+      "gate": "N01",
+      "description": "Undeclared provider rejected (EBC-1B, block present)",
+      "result": "PASS",
+      "actual": "exit=1; ChordIRError 'missing provider: provider.nonexistent' raised",
+      "evidence": [
+        "N01.json",
+        "N01.err"
+      ]
+    },
+    {
+      "gate": "N07",
+      "description": "Unknown provider remains rejected (both block states)",
+      "result": "PASS",
+      "actual": "no-block: exit=1 codes=['runtime.binding.provider_not_found']; block: EBC-1B ChordIRError",
+      "evidence": [
+        "N07.json",
+        "N01.json"
+      ]
+    },
+    {
+      "gate": "N05",
+      "description": "Missing provider fails explicitly",
+      "result": "PASS",
+      "actual": "exit=1 codes=['runtime.binding.provider_not_found']",
+      "evidence": [
+        "N05.json"
+      ]
+    },
+    {
+      "gate": "N06",
+      "description": "Synthetic 'default' is not silently substituted",
+      "result": "PASS",
+      "actual": "provider_hint set = ['default']; provider.default absent from failure envelope: True",
+      "evidence": [
+        "N05.json"
+      ]
+    },
+    {
+      "gate": "N08",
+      "description": "No unauthorised provider fallback",
+      "result": "PASS",
+      "actual": "all five negative probes ended as explicit failures (no success envelope)",
+      "evidence": [
+        "N01.json",
+        "N02.json",
+        "N03.json",
+        "N05.json",
+        "N07.json"
+      ]
+    },
+    {
+      "gate": "N09",
+      "description": "No model-level authorisation claim introduced",
+      "result": "PASS",
+      "actual": "authorisation-claim keys in success envelope = none; provider-level admission only",
+      "evidence": [
+        "F13.json"
+      ]
+    },
+    {
+      "gate": "F15",
+      "description": "Sutarti delegation uses the same corrected bootstrap path",
+      "result": "PASS",
+      "actual": "run_chord_file(example1_basic) status=terminated; sutarti/runtime/core.py delegates via chord.bootstrap.run_chord.run_chord_file: True",
+      "evidence": [
+        "in-process run_chord_file",
+        "sutarti/runtime/core.py"
+      ]
+    },
+    {
+      "gate": "F16",
+      "description": "Recorded replay preserves effective provider identity",
+      "result": "PASS",
+      "actual": "replay exit=0; normalized accumulated-outputs digest run==replay: True; provider_binding run==replay: True ({\"capability\": \"llm.generate\", \"provider_name\": \"Provider Default\", \"provider_parameters\": {\"region\")",
+      "evidence": [
+        "F02.json",
+        "F16-run.json",
+        "F16-envelope.json",
+        "F16-replay.json"
+      ]
+    },
+    {
+      "gate": "N10",
+      "description": "Replay does not re-resolve provider configuration",
+      "result": "PASS",
+      "actual": "replay succeeded from the recorded envelope without consulting a providers block (replayed document's provider identity came from the journal, digest-equal result)",
+      "evidence": [
+        "F16-replay.json"
+      ]
+    }
+  ]
+}

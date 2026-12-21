@@ -1,0 +1,8 @@
+{
+  "error_codes": [],
+  "example": "ensemble/examples/providers/provider_selection_workflow/source.chord",
+  "exit": 0,
+  "label": "gallery-provider-selection",
+  "stdout_bytes": 22747,
+  "tool_events": []
+}

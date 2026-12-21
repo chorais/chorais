@@ -622,12 +622,12 @@
       },
       "expected": "Fresh-process CLI replay exit 0; exact execution_result digest equality; attribution sites preserved; no reinvocation",
       "expected_vs_actual": {
-        "actual": "run_digest=a946a13708438e0c\u2026, replay_digest=a946a13708438e0c\u2026, equal=True, sites run=6, replay=6, exits 0/0",
+        "actual": "run_digest=e6f537a46cfd7df8\u2026, replay_digest=e6f537a46cfd7df8\u2026, equal=True, sites run=6, replay=6, exits 0/0",
         "expected": "run digest == replay digest; attribution sites equal; exit 0 both"
       },
       "fixture": "R29-F14",
       "governance_disposition": "replay revalidated against current governance; historical governance preserved",
-      "journal_digest": "a946a13708438e0ce1ea4be689625cc3d280e5210aa26364c2a4fd69cbad4ea5",
+      "journal_digest": "e6f537a46cfd7df8101099eb10c731dd430321b2b49491332ff4f58098d4ca3f",
       "model_identities": {
         "note": "deterministic mock cluster fixture; attribution preserved verbatim through replay"
       },

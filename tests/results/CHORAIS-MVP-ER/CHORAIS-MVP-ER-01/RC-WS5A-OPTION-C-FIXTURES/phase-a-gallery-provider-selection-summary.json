@@ -1,0 +1,10 @@
+{
+  "error_codes": [
+    "runtime.binding.provider_not_found"
+  ],
+  "example": "ensemble/examples/providers/provider_selection_workflow/source.chord",
+  "exit": 1,
+  "label": "gallery-provider-selection",
+  "stdout_bytes": 9674,
+  "tool_events": []
+}

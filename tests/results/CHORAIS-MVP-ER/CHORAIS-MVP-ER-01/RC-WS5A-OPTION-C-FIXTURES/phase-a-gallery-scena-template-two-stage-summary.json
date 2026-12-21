@@ -1,0 +1,10 @@
+{
+  "error_codes": [
+    "runtime.binding.provider_not_found"
+  ],
+  "example": "ensemble/examples/scena_library/template_two_stage/source.chord",
+  "exit": 1,
+  "label": "gallery-scena-template-two-stage",
+  "stdout_bytes": 9299,
+  "tool_events": []
+}

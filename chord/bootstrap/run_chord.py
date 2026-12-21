@@ -468,9 +468,59 @@ def _to_persona_runtime_context(runtime_context: RuntimeContext) -> PersonaRunti
     tool_names = sorted(str(k) for k in runtime_context.tool_registry.keys())
     memory_scopes = sorted(str(k) for k in runtime_context.memory_registry.keys())
 
+    # RC-WS5A-TOOL-BINDING-01 (Option C identity-namespace join,
+    # AUTHORITY-CHORAIS-MVP-ER-01-RC-WS5A-OPTION-C-PROVIDER-IDENTITY-BINDING-
+    # IMPLEMENTATION-COMMISSION-01): the providers-block map keys and the
+    # authored inner provider_id VALUES form two namespaces that never joined;
+    # bound-tool provider discovery/registration consumes only this profile,
+    # so authored value identities (e.g. "provider.default") were invisible to
+    # the plain CLI. Join the EBC-1B-accepted declared value identities into
+    # the runtime identity population: (a) inner provider_id values declared
+    # inside providers-block entries, and (b) authored stage/invocation-level
+    # provider_id values. Collection mirrors EBC-1B accepted semantics
+    # (chorais/runtime/context_builder.py): string, non-empty, and the
+    # synthetic "default" (nothing authored) is exempt. When a providers block
+    # exists, EBC-1B has already rejected unresolvable authored values before
+    # this seam; with no block, no validation applies and the values are the
+    # authored declarations themselves. No implicit substitution, no fallback:
+    # identities not declared/accepted remain outside the profile and keep
+    # failing membership/binding as before. Key semantics, the synthetic
+    # "default"->first-key binding and governance admission are unchanged.
+    declared_provider_ids: set[str] = set(provider_names)
+    for registry_entry in runtime_context.provider_registry.values():
+        if isinstance(registry_entry, Mapping):
+            declared_provider_id = registry_entry.get("provider_id")
+            if isinstance(declared_provider_id, str) and declared_provider_id:
+                declared_provider_ids.add(declared_provider_id)
+    for stage in runtime_context.stage_graph.values():
+        stage_config = getattr(stage, "config", None)
+        if not isinstance(stage_config, Mapping):
+            continue
+        authored_candidates = [stage_config.get("provider_id")]
+        authored_candidates.extend(
+            inv.get("provider_id")
+            for inv in stage_config.get("invocations", ())
+            if isinstance(inv, Mapping)
+        )
+        authored_candidates.extend(
+            inv.get("provider_id")
+            for inv in stage_config.get("parallel_invocations", ())
+            if isinstance(inv, Mapping)
+        )
+        for authored_provider_id in authored_candidates:
+            if (
+                isinstance(authored_provider_id, str)
+                and authored_provider_id
+                and authored_provider_id != "default"
+            ):
+                declared_provider_ids.add(authored_provider_id)
+    provider_identities = sorted(declared_provider_ids)
+
     provider_bindings: dict[str, str] = {name: name for name in provider_names}
     if provider_names and "default" not in provider_bindings:
         provider_bindings["default"] = provider_names[0]
+    for provider_identity in provider_identities:
+        provider_bindings.setdefault(provider_identity, provider_identity)
 
     memory_bindings: dict[str, str] = {scope: scope for scope in memory_scopes}
 
@@ -511,7 +561,7 @@ def _to_persona_runtime_context(runtime_context: RuntimeContext) -> PersonaRunti
         "max_composite_recursion_depth": max_depth,
         "tool_allowlist": tool_names,
         "tool_denylist": sorted(str(t) for t in tool_denylist),
-        "provider_allowlist": provider_names,
+        "provider_allowlist": provider_identities,
         "memory_scope_permissions": memory_scopes,
     }
     # WS3-A / MVP-GOV1-01: author-facing binding-root permissions declared in
@@ -532,7 +582,7 @@ def _to_persona_runtime_context(runtime_context: RuntimeContext) -> PersonaRunti
         initial_memory_handles=tuple(),
         capability_profile=CapabilityProfile(
             tools=tuple(tool_names),
-            providers=tuple(provider_names),
+            providers=tuple(provider_identities),
             memory_scopes=tuple(memory_scopes),
         ),
         provider_registry_ref=f"provider-registry:{runtime_context.scena_id}",
