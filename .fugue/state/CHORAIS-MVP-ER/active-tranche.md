@@ -1677,3 +1677,12 @@ WS-1..WS-11 per the accepted tranche proposal (`CHORAIS-MVP-EXECUTION-REALISATIO
 - **STOPPED before behavioural promotion and before W7-M5** — awaiting Authority adjudication of PB-1/PB-2 and disposition.
 
 - **ADDENDUM — MVP-PROD audit commits**: commission `52862b9c` (verbatim recording, 1 file); audit report + evidence dir `31c2b687` (68 files +16621); session-log/active-tranche appends committed additively (LOCAL ONLY, NO PUSH).
+
+## WS-7 MVP-R1 CLI RECORDED REPLAY REMEDIATION — 2026-12-21
+
+- **Commission**: MVP-R1-CLI-RECORDED-REPLAY-CONTRACT-RECONCILIATION-AND-IMPLEMENTATION-COMMISSION-01 recorded `9cf1b6a4`; pre-edit reconciliation `80ac865b` (R1-CON01..CON12 12/12 PASS; authoritative metadata count SIXTEEN not seventeen).
+- **Implemented (3 certified surfaces, all non-XM8/non-M7)**: `cli/main.py` additive 16-key envelope metadata from actual executed evidence; `cli/runtime_cli.py` identity-only replay backends + recorded-result integrity verification; `runtime/hydration.py` additive `provider_id` map-form backend key (fail-closed preserved). `run_chord.py` XM8-locked untouched; validators byte-unchanged; eligibility NOT weakened; zero durable-restart machinery.
+- **Acceptance**: R1-AC01..AC24 24/24 PASS; R1-F01..F32 + NEG01..NEG12 41/41 PASS (fixtures dir `MVP-R1-FIXTURES/`); end-user CLI replay round-trip restored with exact result digest equality, zero provider/tool/rediscovery calls (spy-proven), fail-closed tamper/governance/integrity. Targeted regression green except the two pre-existing never-fix attributed failures (M7 pin 22/23, DS18) — unchanged. XM8: zero new drift, 14 WS-7 attributions unchanged.
+- **Qualifications**: R1-Q01/Q02 designed contract boundaries returned for Authority disposition; R1-Q04 pre-existing governance_posture str() serialization; R1-Q05 designed identity-stub behaviour.
+- **Reports**: `MVP-R1-IMPLEMENTATION-REPORT-01.md` (R1-D01..D13, GREEN/CONTINUE) + `MVP-R1-FM9-METHODOLOGY-ASSESSMENT-01.md` (FM9-D01..D05, ADOPT WITH MODIFICATIONS).
+- **Posture**: MVP-R1 COMPLETE AWAITING AUTHORITY ACCEPTANCE; PB-2 NOT implemented (STOPPED); **W7-M5 HELD**; all thirteen pauses binding; FCQR unchanged; XM8 43060214…/405/LOCKED untouched; LOCAL commits only, NO remote push.
