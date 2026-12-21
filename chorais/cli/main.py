@@ -148,6 +148,204 @@ def _envelope_declared_outputs(
     }
 
 
+def _envelope_replay_metadata(
+    path: str,
+    encoding: str,
+    result_dict: Mapping[str, Any],
+    execution_id: str,
+) -> dict[str, Any]:
+    """Derive replay-envelope metadata from actual accepted execution evidence.
+
+    MVP-R1 (commission AUTHORITY-CHORAIS-MVP-ER-01-MVP-R1-CLI-RECORDED-REPLAY-
+    CONTRACT-RECONCILIATION-AND-IMPLEMENTATION-COMMISSION-01, CON01..CON05):
+    the saved ``chorais run --envelope-out`` envelope carries the sixteen
+    replay-eligibility metadata keys (EM01..EM16) FLAT at the top level, so
+    the byte-unchanged eligibility validator accepts it. Every field is
+    derived from the executed runtime result or the authored source IR — no
+    field is fabricated, defaulted, or invented; no seventeenth key exists.
+
+    Honest-absence rule: when a field cannot be derived from available
+    evidence (e.g. the source cannot be parsed), the key is OMITTED so replay
+    eligibility rejects the envelope explicitly rather than replaying
+    placeholder values.
+    """
+    import hashlib
+
+    from chorais.runtime.replay_contract import canonical_hash
+
+    metadata: dict[str, Any] = {}
+
+    # --- authored source identity (read-only parse, same pattern as
+    # ``_envelope_declared_outputs``; failures degrade to omitted keys).
+    source_digest: str | None = None
+    scena_name: str | None = None
+    scena_version: str | None = None
+    authored_extends: str | None = None
+    authored_conflicts: list[Any] | None = None
+    authored_origins: dict[str, Any] | None = None
+    authored_inheritance: list[Any] | None = None
+    try:
+        from chord.ir.builder import IRBuilder
+        from chord.parser.ast import parse_chord_text
+
+        source_text = Path(path).read_text(encoding=encoding)
+        source_digest = hashlib.sha256(source_text.encode("utf-8")).hexdigest()
+        file_ir = IRBuilder().build_file_ir(
+            parse_chord_text(source_text, filename=str(path))
+        )
+        for scena in file_ir.scenas.values():
+            scena_name = str(scena.name) if scena.name else None
+            scena_version = str(scena.version) if scena.version else None
+            authored_extends = (
+                str(scena.extends) if getattr(scena, "extends", None) else None
+            )
+            raw_conflicts = getattr(scena, "conflicts", None)
+            authored_conflicts = list(raw_conflicts) if raw_conflicts else []
+            raw_origins = getattr(scena, "origins", None)
+            authored_origins = dict(raw_origins) if raw_origins else {}
+            raw_inheritance = getattr(scena, "inheritance_traces", None)
+            authored_inheritance = list(raw_inheritance) if raw_inheritance else []
+            break
+    except Exception:
+        # Degrade to omitted keys — never fabricate authored identity.
+        pass
+
+    # --- executed evidence extraction
+    accumulated = result_dict.get("accumulated_outputs")
+    accumulated = accumulated if isinstance(accumulated, Mapping) else {}
+    provider_metadata: dict[str, Any] = {}
+    for stage_id in sorted(str(k) for k in accumulated.keys()):
+        stage_record = accumulated.get(stage_id)
+        if isinstance(stage_record, Mapping):
+            pm = stage_record.get("provider_metadata")
+            if isinstance(pm, Mapping):
+                provider_metadata[stage_id] = dict(pm)
+
+    persona_provenance: list[dict[str, Any]] = []
+    stage_governance: set[str] = set()
+    trace = result_dict.get("trace")
+    if isinstance(trace, Sequence) and not isinstance(trace, (str, bytes)):
+        for entry in trace:
+            if not isinstance(entry, Mapping):
+                continue
+            entry_metadata = entry.get("metadata")
+            if not isinstance(entry_metadata, Mapping):
+                continue
+            provenance = entry_metadata.get("persona_provenance")
+            if isinstance(provenance, Mapping):
+                persona_provenance.append(dict(provenance))
+                governance = provenance.get("governance")
+                if isinstance(governance, str) and governance:
+                    stage_governance.add(governance)
+
+    observability = result_dict.get("observability_report")
+    observability = observability if isinstance(observability, Mapping) else {}
+    policy_violations = observability.get("policy_violations")
+
+    memory_deltas = result_dict.get("memory_deltas")
+    memory_deltas = dict(memory_deltas) if isinstance(memory_deltas, Mapping) else {}
+
+    snapshot = result_dict.get("state_transition_snapshot")
+    snapshot = snapshot if isinstance(snapshot, Mapping) else {}
+    transition_records = snapshot.get("records")
+    transition_records = list(transition_records) if isinstance(transition_records, Sequence) else []
+    transition_digests = snapshot.get("transition_digests")
+    transition_digests = list(transition_digests) if isinstance(transition_digests, Sequence) else []
+
+    canonical_errors = result_dict.get("canonical_errors")
+    canonical_errors = list(canonical_errors) if isinstance(canonical_errors, Sequence) and not isinstance(canonical_errors, (str, bytes)) else []
+
+    # --- EM hashes: each binds actual executed evidence (CON05)
+    provider_resolution_hash = canonical_hash(provider_metadata)
+    persona_resolution_hash = canonical_hash(persona_provenance)
+    safety_resolution_hash = canonical_hash(
+        {
+            "policy_violations": policy_violations,
+            "stage_governance": sorted(stage_governance),
+        }
+    )
+    resource_resolution_hash = canonical_hash(
+        {k: memory_deltas[k] for k in sorted(memory_deltas)}
+    )
+    transition_graph_hash = canonical_hash(
+        {"records": transition_records, "digests": transition_digests}
+    )
+    envelope_construction_hash = canonical_hash(
+        {
+            "provider": provider_resolution_hash,
+            "persona": persona_resolution_hash,
+            "safety": safety_resolution_hash,
+            "resource": resource_resolution_hash,
+            "transition": transition_graph_hash,
+        }
+    )
+    result_digest = hashlib.sha256(
+        json.dumps(result_dict, sort_keys=True, default=str).encode("utf-8")
+    ).hexdigest()
+    envelope_determinism_hash = canonical_hash(
+        {"result_digest": result_digest, "envelope_construction_hash": envelope_construction_hash}
+    )
+
+    # --- EM01/EM02/EM03 + additive run_id: actual execution and authored identity
+    if execution_id:
+        metadata["envelope_id"] = str(execution_id)
+        metadata["run_id"] = str(execution_id)
+    if scena_name:
+        metadata["scena_name"] = scena_name
+    if scena_version:
+        metadata["scena_version"] = scena_version
+
+    # --- EM04..EM10
+    metadata["provider_resolution_hash"] = provider_resolution_hash
+    metadata["persona_resolution_hash"] = persona_resolution_hash
+    metadata["safety_resolution_hash"] = safety_resolution_hash
+    metadata["resource_resolution_hash"] = resource_resolution_hash
+    metadata["transition_graph_hash"] = transition_graph_hash
+    metadata["envelope_construction_hash"] = envelope_construction_hash
+    metadata["envelope_determinism_hash"] = envelope_determinism_hash
+
+    # --- EM11..EM15: lineage and provenance from authored + executed evidence
+    lineage_inputs: dict[str, Any] = {}
+    if source_digest:
+        lineage_inputs["source_digest"] = source_digest
+    if scena_name:
+        lineage_inputs["scena_name"] = scena_name
+    if scena_version:
+        lineage_inputs["scena_version"] = scena_version
+    if lineage_inputs:
+        metadata["lineage_id"] = canonical_hash(lineage_inputs)
+    if authored_extends:
+        metadata["lineage_chain"] = [authored_extends]
+    else:
+        metadata["lineage_chain"] = []
+    origins: dict[str, Any] = {"source": str(path)}
+    if source_digest:
+        origins["source_digest"] = source_digest
+    if scena_name:
+        origins["scena"] = (
+            f"{scena_name}@{scena_version}" if scena_version else scena_name
+        )
+    if authored_origins:
+        origins["authored_fragments"] = authored_origins
+    metadata["origins"] = origins
+    error_conflicts = [
+        entry
+        for entry in canonical_errors
+        if isinstance(entry, Mapping)
+        and "conflict" in str(entry.get("code", "")).lower()
+    ]
+    metadata["conflicts"] = list(authored_conflicts or []) + error_conflicts
+    metadata["inheritance_traces"] = list(authored_inheritance or [])
+
+    # --- EM16: actual executed governance evidence (the runtime's own posture
+    # resolution stays inside run_chord.py; this records what executed).
+    metadata["governance_posture"] = {
+        "stage_governance": sorted(stage_governance),
+        "policy_violations": policy_violations,
+    }
+    return metadata
+
+
 def _render_text_value(value: Any, indent: int = 2) -> list[str]:
     """Render one resolved output value for the text block.
 
@@ -1270,6 +1468,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     build_runtime_cli_output,
                     format_output,
                 )
+                from chorais.runtime.errors import TypedRuntimeError
                 try:
                     output = build_runtime_cli_output(
                         str(args.path),
@@ -1279,6 +1478,12 @@ def main(argv: Sequence[str] | None = None) -> int:
                         include_golden=replay_golden,
                     )
                 except (RuntimeCliError, ReplayEligibilityError) as exc:
+                    print(json.dumps({"error": str(exc)}, indent=2), file=sys.stderr)
+                    return 1
+                except TypedRuntimeError as exc:
+                    # MVP-R1 (F31): typed hydration/validation failures surface
+                    # as clean JSON errors on the replay pathway — no traceback
+                    # leak; fail-closed classifications are preserved.
                     print(json.dumps({"error": str(exc)}, indent=2), file=sys.stderr)
                     return 1
                 # Ratified precedence (CLI option C): per-command --output,
@@ -1403,14 +1608,24 @@ def main(argv: Sequence[str] | None = None) -> int:
             
             # Save envelope if requested
             if args.envelope_out:
-                # Create minimal envelope from result
-                envelope = {
+                # MVP-R1 (CON01..CON05): the saved envelope carries the
+                # replay-eligibility metadata FLAT at the top level, derived
+                # from actual accepted execution evidence — never fabricated.
+                envelope: dict[str, Any] = {
                     "execution_result": result_dict,
                     "metadata": {
                         "source": args.path,
                         "execution_mode": "run",
                     }
                 }
+                envelope.update(
+                    _envelope_replay_metadata(
+                        str(args.path),
+                        args.encoding,
+                        result_dict,
+                        version_context.execution_id,
+                    )
+                )
                 EnvelopeIO.save_envelope(envelope, args.envelope_out)
             
             return 1 if runtime_status == "error" else 0

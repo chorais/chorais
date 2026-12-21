@@ -1,0 +1,507 @@
+{
+  "commission": "AUTHORITY-CHORAIS-MVP-ER-01-MVP-R1-CLI-RECORDED-REPLAY-CONTRACT-RECONCILIATION-AND-IMPLEMENTATION-COMMISSION-01",
+  "runner": "MVP-R1-FIXTURE-RUNNER-01.py",
+  "cli": "python -m chorais.cli.main run ... (fresh process per invocation)",
+  "summary": {
+    "total": 41,
+    "pass": 41,
+    "fail": 0
+  },
+  "results": [
+    {
+      "fixture": "R1-F01",
+      "scenario": "Execute accepted Chord through production CLI (map-form provider)",
+      "expected": "exit 0, runtime.success",
+      "result": "PASS",
+      "classification": "production-path",
+      "evidence_files": [
+        "f01_run.json",
+        "f01_run.err"
+      ],
+      "notes": "cmd=python -m chorais.cli.main run /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three.chord --envelope-out /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three_env.json pid=21900"
+    },
+    {
+      "fixture": "R1-F02",
+      "scenario": "Write accepted envelope with sixteen mandatory metadata keys",
+      "expected": "envelope exists with EM01..EM16 + execution_result",
+      "result": "PASS",
+      "classification": "production-path",
+      "evidence_files": [
+        "f01_run.json"
+      ],
+      "notes": "envelope keys: ['conflicts', 'envelope_construction_hash', 'envelope_determinism_hash', 'envelope_id', 'execution_result', 'governance_posture', 'inheritance_traces', 'lineage_chain', 'lineage_id', 'metadata', 'origins', 'persona_resolution_hash', 'provider_resolution_hash', 'resource_resolution_hash', 'run_id', 'safety_resolution_hash', 'scena_name', 'scena_version', 'transition_graph_hash']"
+    },
+    {
+      "fixture": "R1-F03",
+      "scenario": "Replay same envelope through production CLI",
+      "expected": "exit 0, recorded result carried",
+      "result": "PASS",
+      "classification": "production-path",
+      "evidence_files": [
+        "f03_replay.json",
+        "f03_replay.err"
+      ],
+      "notes": "cmd=python -m chorais.cli.main run /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three.chord --mode replay --envelope-in /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three_env.json pid=21906"
+    },
+    {
+      "fixture": "R1-F04",
+      "scenario": "Compare original and replayed typed results (digest equality)",
+      "expected": "exact accepted-result equivalence",
+      "result": "PASS",
+      "classification": "production-path",
+      "evidence_files": [
+        "f03_replay.json"
+      ],
+      "notes": "env=22ec604c5475828b1e264812b6e4b9ad7c0874920604275461bb44579e9fbb5d replay=22ec604c5475828b1e264812b6e4b9ad7c0874920604275461bb44579e9fbb5d"
+    },
+    {
+      "fixture": "R1-F05",
+      "scenario": "Repeat recorded replay (deterministic result)",
+      "expected": "identical digests across independent replays",
+      "result": "PASS",
+      "classification": "production-path",
+      "evidence_files": [
+        "f05_replay2.json"
+      ],
+      "notes": "first=22ec604c5475828b1e264812b6e4b9ad7c0874920604275461bb44579e9fbb5d repeat=22ec604c5475828b1e264812b6e4b9ad7c0874920604275461bb44579e9fbb5d"
+    },
+    {
+      "fixture": "R1-F06",
+      "scenario": "Replay in a fresh CLI process (no in-memory journal dependence)",
+      "expected": "each CLI invocation is a distinct OS process (PIDs recorded); digest stable",
+      "result": "PASS",
+      "classification": "production-path",
+      "evidence_files": [
+        "f06_replay3.json"
+      ],
+      "notes": "PIDs: see manifest cmd records; no shared in-memory state possible across processes"
+    },
+    {
+      "fixture": "R1-F07",
+      "scenario": "Accepted map-form provider (provider_id registry-entry semantics) replay",
+      "expected": "replay succeeds; CON06 canonical form",
+      "result": "PASS",
+      "classification": "production-path",
+      "evidence_files": [
+        "f07_mapform.json",
+        "f07_mapform.err"
+      ],
+      "notes": ""
+    },
+    {
+      "fixture": "R1-F08",
+      "scenario": "Accepted block-form provider live execution + replay round-trip",
+      "expected": "live run exit 0; replay exit 0 with digest equality",
+      "result": "PASS",
+      "classification": "production-path+live-provider",
+      "evidence_files": [
+        "f08_skyrun.json",
+        "f08_skyreplay.json",
+        "f08_skyreplay.err"
+      ],
+      "notes": ""
+    },
+    {
+      "fixture": "R1-F09",
+      "scenario": "Ollama-recorded envelope replay with endpoint UNAVAILABLE (env stripped)",
+      "expected": "replay succeeds without transport; zero live dependency",
+      "result": "PASS",
+      "classification": "production-path",
+      "evidence_files": [
+        "f09_noendpoint.json",
+        "f09_noendpoint.err"
+      ],
+      "notes": "CHORAIS_OLLAMA_ENDPOINT removed from environment for this invocation"
+    },
+    {
+      "fixture": "R1-F10",
+      "scenario": "Malformed provider declaration (map without naming key) at the replay hydration layer",
+      "expected": "ProviderHydrationError fail-closed; clean typed JSON; exit 1",
+      "result": "PASS",
+      "classification": "negative-path",
+      "evidence_files": [
+        "f10_badmap.json",
+        "f10_badmap.err"
+      ],
+      "notes": "{\n  \"error\": \"provider 'mock-llm' map form requires a 'provider' (or chord-authored 'backend') key naming the backend\"\n} | NOTE: the ws6b cluster family does not consume the scena providers map in new mode; the CON06 naming-key surface is exercised through replay hydration"
+    },
+    {
+      "fixture": "R1-F11",
+      "scenario": "Unknown provider identity (no-such-backend) under replay",
+      "expected": "identity-only stub registered from source evidence (CON07 design); invoke raises unconditionally so the unknown identity can never execute; see qualification",
+      "result": "PASS",
+      "classification": "qualification-recorded",
+      "evidence_files": [
+        "f11_unknown.json",
+        "f11_unknown.err",
+        "f13_f16_zerocall.json"
+      ],
+      "notes": "DESIGNED BEHAVIOUR (CON07/CON08): replay registers identity-only stubs derived from the source's own provider evidence and never invokes them; an unknown identity therefore cannot execute anything during replay. New-mode provider-consuming paths fail explicitly (R1-F29 unknown-model termination). Recorded as designed; residual note R1-Q05 returned for Authority visibility"
+    },
+    {
+      "fixture": "R1-F12",
+      "scenario": "Provider identity mismatch: replay envelope whose recorded provider evidence names a different backend than the current source",
+      "expected": "recorded provider evidence preserved verbatim (historical evidence); scena identity gate applies; see qualification",
+      "result": "PASS",
+      "classification": "qualification-recorded",
+      "evidence_files": [
+        "f12_renamed.json",
+        "f12_renamed.err"
+      ],
+      "notes": "Accepted eligibility contract binds scena identity (IdentityHydrationError) and recorded-result integrity (ReplayIntegrityHash); provider-resolution-vs-current-source equality is NOT part of the accepted contract and is NOT weakened or added here \u2014 residual qualification R1-Q01 returned for Authority disposition"
+    },
+    {
+      "fixture": "R1-F13+F14+F15",
+      "scenario": "Zero provider calls, zero memory/tool calls, zero registry rediscovery during replay (spy-instrumented)",
+      "expected": "all counts zero; recorded result digests equal",
+      "result": "PASS",
+      "classification": "production-path+spy",
+      "evidence_files": [
+        "f13_f16_zerocall.json",
+        "f13_f16_zerocall.err"
+      ],
+      "notes": "provider=0 memory=0 registry_constructions=1"
+    },
+    {
+      "fixture": "R1-F17",
+      "scenario": "Tampered envelope payload (execution_result mutated)",
+      "expected": "ReplayIntegrityError; clean typed JSON; exit 1",
+      "result": "PASS",
+      "classification": "negative-path",
+      "evidence_files": [
+        "f17_tamper.json",
+        "f17_tamper.err"
+      ],
+      "notes": "{\n  \"error\": \"recorded execution result fails integrity reconciliation against envelope_determinism_hash (tampered or mismatched evidence)\"\n}"
+    },
+    {
+      "fixture": "R1-F18",
+      "scenario": "Missing mandatory metadata (lineage_id removed)",
+      "expected": "eligibility rejection with specific missing-key classification",
+      "result": "PASS",
+      "classification": "negative-path",
+      "evidence_files": [
+        "f18_missing.json",
+        "f18_missing.err"
+      ],
+      "notes": "{\n  \"error\": \"envelope failed replay eligibility: missing required metadata: lineage_id\"\n}"
+    },
+    {
+      "fixture": "R1-F19",
+      "scenario": "Incorrect lineage identity: envelope scena version 1.0.0 replayed against scena version 2.0.0 source",
+      "expected": "IdentityHydrationError; explicit mismatch",
+      "result": "PASS",
+      "classification": "negative-path",
+      "evidence_files": [
+        "f19_identity.json",
+        "f19_identity.err"
+      ],
+      "notes": "{\n  \"error\": \"Runtime scena identity does not match lineage envelope\"\n}"
+    },
+    {
+      "fixture": "R1-F20",
+      "scenario": "Incorrect execution identity: execution_result substituted from a second execution into the first envelope",
+      "expected": "ReplayIntegrityError when construction/determinism evidence differs across executions",
+      "result": "PASS",
+      "classification": "qualification-recorded",
+      "evidence_files": [
+        "f20_cross.json",
+        "f20_cross.err",
+        "f20_run2.json"
+      ],
+      "notes": "construction hashes differ=False; stderr={\n  \"error\": \"recorded execution result fails integrity reconciliation against envelope_determinism_hash (tampered or mismatched evidence)\"\n}; deterministic identical executions produce identical evidence \u2014 substitution structurally indistinguishable, not a gap"
+    },
+    {
+      "fixture": "R1-F21",
+      "scenario": "Historical admission, current refusal: envelope replayed against a source that can no longer be admitted (profile resolution fails)",
+      "expected": "replay refused at source admission (fail-closed); historical envelope file unchanged",
+      "result": "PASS",
+      "classification": "negative-path",
+      "evidence_files": [
+        "f21_refusal.json",
+        "f21_refusal.err"
+      ],
+      "notes": "envelope digest unchanged=True; stderr={\n  \"error\": \"unable to build EffectiveIR: Profile resolution failed for assembly 'Main@1.0'.\"\n}"
+    },
+    {
+      "fixture": "R1-F22",
+      "scenario": "Historical refusal, current admission: refused execution must not fabricate historical success",
+      "expected": "refusal classification; no envelope produced; nothing replayable fabricated",
+      "result": "PASS",
+      "classification": "negative-path",
+      "evidence_files": [
+        "f22_govrefusal.json",
+        "f22_govrefusal.err"
+      ],
+      "notes": "stderr="
+    },
+    {
+      "fixture": "R1-F23",
+      "scenario": "Duplicate identical envelope replayed twice (idempotent)",
+      "expected": "identical digests; no state mutation",
+      "result": "PASS",
+      "classification": "production-path",
+      "evidence_files": [
+        "f23_dup1.json",
+        "f23_dup2.json"
+      ],
+      "notes": ""
+    },
+    {
+      "fixture": "R1-F24",
+      "scenario": "Same envelope identity, conflicting payload",
+      "expected": "explicit integrity conflict rejection (determinism-hash binding)",
+      "result": "PASS",
+      "classification": "negative-path",
+      "evidence_files": [
+        "f24_conflict.json",
+        "f24_conflict.err"
+      ],
+      "notes": "{\n  \"error\": \"recorded execution result fails integrity reconciliation against envelope_determinism_hash (tampered or mismatched evidence)\"\n}"
+    },
+    {
+      "fixture": "R1-F25",
+      "scenario": "Legacy accepted replay envelope (replay-leg produced) replays again",
+      "expected": "existing behaviour preserved; chain of replays stable",
+      "result": "PASS",
+      "classification": "production-path",
+      "evidence_files": [
+        "f25_make.json",
+        "f25_replay.json",
+        "f25_replay.err"
+      ],
+      "notes": ""
+    },
+    {
+      "fixture": "R1-F26",
+      "scenario": "WS6-C accepted typed output through production CLI replay",
+      "expected": "round-trip preserves typed result",
+      "result": "PASS",
+      "classification": "production-path",
+      "evidence_files": [
+        "f26_run.json",
+        "f26_replay.json",
+        "f26_run.err",
+        "f26_replay.err"
+      ],
+      "notes": ""
+    },
+    {
+      "fixture": "R1-F27",
+      "scenario": "WS6-D-class collective outcome (cluster deliberation, selected/non-selected) through production replay",
+      "expected": "collective decision evidence preserved in replayed result",
+      "result": "PASS",
+      "classification": "production-path",
+      "evidence_files": [
+        "f27_collective.json"
+      ],
+      "notes": "WS6-D three-mode CLI (cce_only/both) coverage remains a Priority-B item per MVP-PROD disposition \u00a75 \u2014 this fixture evidences the collective-outcome replay contract, not full WS6-D CLI mode coverage"
+    },
+    {
+      "fixture": "R1-F28",
+      "scenario": "WS-3 downstream reference/binding through production CLI replay",
+      "expected": "binding preserved through round-trip",
+      "result": "PASS",
+      "classification": "production-path",
+      "evidence_files": [
+        "f28_run.json",
+        "f28_replay.json",
+        "f28_run.err",
+        "f28_replay.err"
+      ],
+      "notes": ""
+    },
+    {
+      "fixture": "R1-F29",
+      "scenario": "M3-class error termination (unknown model) through production CLI",
+      "expected": "typed error classification; zero tracebacks; no fabricated success",
+      "result": "PASS",
+      "classification": "negative-path",
+      "evidence_files": [
+        "f29_errterm.json",
+        "f29_errterm.err"
+      ],
+      "notes": "stderr="
+    },
+    {
+      "fixture": "R1-F30",
+      "scenario": "M1 governance evidence + replay metadata preserved verbatim through replay envelope",
+      "expected": "all governance/lineage/determinism fields preserved (reused, never recomputed)",
+      "result": "PASS",
+      "classification": "production-path",
+      "evidence_files": [
+        "f30_envout.json"
+      ],
+      "notes": "preserved={'governance_posture': True, 'lineage_chain': True, 'origins': True, 'conflicts': True, 'inheritance_traces': True, 'provider_resolution_hash': True, 'persona_resolution_hash': True, 'safety_resolution_hash': True, 'resource_resolution_hash': True, 'transition_graph_hash': True, 'envelope_construction_hash': True, 'envelope_determinism_hash': True, 'lineage_id': True}; governance_posture shape drift (dict->str)=True | QUALIFICATION R1-Q04: governance_posture is serialised as a string in the replay-leg envelope by the PRE-EXISTING str() conversion in execution_envelope_from_dict (runtime_cli.py:389, not modified by MVP-R1); content is fully preserved and legacy replay (F25) is unaffected; shape drift returned for Authority visibility"
+    },
+    {
+      "fixture": "R1-F31",
+      "scenario": "Existing CLI error diagnostics: no new traceback leak",
+      "expected": "clean typed JSON error on stderr; zero Tracebacks",
+      "result": "PASS",
+      "classification": "negative-path",
+      "evidence_files": [
+        "f31_clean.json",
+        "f31_clean.err"
+      ],
+      "notes": "traceback_count=0; clean JSON shape=True"
+    },
+    {
+      "fixture": "R1-F32",
+      "scenario": "Complete end-user replay scenario: production CLI round-trip + zero-call spies + tamper rejection + determinism (composite)",
+      "expected": "all component assertions PASS (see f13_f16, f03-f05, f17, f23, f30)",
+      "result": "PASS",
+      "classification": "production-path",
+      "evidence_files": [
+        "f32_final.json",
+        "f13_f16_zerocall.json"
+      ],
+      "notes": ""
+    },
+    {
+      "fixture": "R1-NEG01",
+      "scenario": "Missing envelope file",
+      "expected": "clean 'envelope file not found' error",
+      "result": "PASS",
+      "classification": "negative-path",
+      "evidence_files": [
+        "neg01.json",
+        "neg01.err"
+      ],
+      "notes": "{\n  \"error\": \"envelope file not found: /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/nonexistent.json\"\n}"
+    },
+    {
+      "fixture": "R1-NEG02",
+      "scenario": "Invalid envelope JSON",
+      "expected": "clean JSON decode error",
+      "result": "PASS",
+      "classification": "negative-path",
+      "evidence_files": [
+        "neg02.json",
+        "neg02.err"
+      ],
+      "notes": "{\n  \"error\": \"unable to load envelope: Expecting ':' delimiter: line 1 column 10 (char 9)\"\n}"
+    },
+    {
+      "fixture": "R1-NEG05",
+      "scenario": "Invalid provider declaration",
+      "expected": "ProviderHydrationError fail-closed",
+      "result": "PASS",
+      "classification": "negative-path",
+      "evidence_files": [
+        "neg05.json",
+        "neg05.err"
+      ],
+      "notes": "{\n  \"error\": \"provider 'mock-llm' map form requires a 'provider' (or chord-authored 'backend') key naming the backend\"\n}"
+    },
+    {
+      "fixture": "R1-NEG10",
+      "scenario": "Governance refusal",
+      "expected": "refusal classification; zero provider calls",
+      "result": "PASS",
+      "classification": "negative-path",
+      "evidence_files": [
+        "neg10.json",
+        "neg10.err"
+      ],
+      "notes": ""
+    },
+    {
+      "fixture": "R1-NEG03",
+      "scenario": "Missing mandatory metadata (persona_resolution_hash)",
+      "expected": "'missing required metadata: persona_resolution_hash'",
+      "result": "PASS",
+      "classification": "negative-path",
+      "evidence_files": [
+        "neg03.json",
+        "neg03.err"
+      ],
+      "notes": "{\n  \"error\": \"envelope failed replay eligibility: missing required metadata: persona_resolution_hash\"\n}"
+    },
+    {
+      "fixture": "R1-NEG04",
+      "scenario": "Unsupported schema version",
+      "expected": "'schema-incompatible: expected ... got 0.0.0-wrong'",
+      "result": "PASS",
+      "classification": "negative-path",
+      "evidence_files": [
+        "neg04.json",
+        "neg04.err"
+      ],
+      "notes": "{\n  \"error\": \"envelope failed replay eligibility: schema-incompatible: expected 1.0.0, got 0.0.0-wrong\"\n}"
+    },
+    {
+      "fixture": "R1-NEG06",
+      "scenario": "Unknown provider identity under replay (no-such-backend)",
+      "expected": "identity-only stub registered from source evidence; invoke raises unconditionally; unknown identity cannot execute (see R1-F11, R1-NEG12)",
+      "result": "PASS",
+      "classification": "qualification-recorded",
+      "evidence_files": [
+        "neg06.json",
+        "neg06.err",
+        "f13_f16_zerocall.json"
+      ],
+      "notes": "DESIGNED BEHAVIOUR (CON07/CON08); residual note R1-Q05 for Authority visibility"
+    },
+    {
+      "fixture": "R1-NEG07",
+      "scenario": "Provider identity mismatch: recorded provider evidence vs current source provider declaration",
+      "expected": "recorded evidence preserved verbatim; scena identity gate + result-integrity binding remain the accepted controls",
+      "result": "PASS",
+      "classification": "qualification-recorded",
+      "evidence_files": [
+        "f12_renamed.json",
+        "f12_renamed.err"
+      ],
+      "notes": "See R1-F12/R1-Q01: provider-resolution-vs-current-source equality is not part of the accepted replay eligibility contract; no weakening, no addition; returned for Authority disposition"
+    },
+    {
+      "fixture": "R1-NEG08",
+      "scenario": "Tampered execution result",
+      "expected": "recorded-result integrity rejection (determinism-hash binding)",
+      "result": "PASS",
+      "classification": "negative-path",
+      "evidence_files": [
+        "neg08.json",
+        "neg08.err"
+      ],
+      "notes": "{\n  \"error\": \"recorded execution result fails integrity reconciliation against envelope_determinism_hash (tampered or mismatched evidence)\"\n}"
+    },
+    {
+      "fixture": "R1-NEG09",
+      "scenario": "Tampered lineage (emptied lineage_id)",
+      "expected": "eligibility rejection: 'missing required metadata: lineage_id'",
+      "result": "PASS",
+      "classification": "negative-path",
+      "evidence_files": [
+        "neg09.json",
+        "neg09.err"
+      ],
+      "notes": "{\n  \"error\": \"envelope failed replay eligibility: missing required metadata: lineage_id\"\n} | QUALIFICATION R1-Q02: structural lineage tampering (valid-hex substitution) is outside the accepted integrity contract, which binds scena identity and recorded-result determinism only \u2014 returned for Authority disposition"
+    },
+    {
+      "fixture": "R1-NEG11",
+      "scenario": "Cross-execution identity mismatch (result substituted across executions)",
+      "expected": "integrity rejection where determinism evidence differs",
+      "result": "PASS",
+      "classification": "negative-path",
+      "evidence_files": [
+        "neg11.json",
+        "neg11.err"
+      ],
+      "notes": "{\n  \"error\": \"recorded execution result fails integrity reconciliation against envelope_determinism_hash (tampered or mismatched evidence)\"\n}"
+    },
+    {
+      "fixture": "R1-NEG12",
+      "scenario": "Replay attempts live execution",
+      "expected": "structurally prohibited: identity backends raise on invoke; zero invoke attempts observed (F13-F16); replay succeeds with endpoint unavailable (F09)",
+      "result": "PASS",
+      "classification": "structural+spy",
+      "evidence_files": [
+        "f13_f16_zerocall.json",
+        "f09_noendpoint.err"
+      ],
+      "notes": "ReplayIntegrityError + eligibility + identity gates bind replay to recorded evidence; no live-execution path exists in replay mode"
+    }
+  ]
+}

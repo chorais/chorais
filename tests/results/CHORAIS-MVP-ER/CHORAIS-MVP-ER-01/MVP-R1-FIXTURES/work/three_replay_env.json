@@ -1,0 +1,55 @@
+{
+  "conflicts": [],
+  "envelope_construction_hash": "6c253783d1321f8081a713a21fa3c984a6a122541a50064110e224c0e06c156c",
+  "envelope_determinism_hash": "3cc0bf3ca3888bfed71d26295112fa1c45af198882595e153aa50f8babc9273a",
+  "envelope_hydration_logs": [
+    {
+      "details": "Replay of WS6BClusterThreeMember@1.0.0 (envelope_id=389f0b52-31d6-41e8-9f57-e5cc81ee274a)",
+      "event_kind": "replay_mode_selected",
+      "ordering_index": 0,
+      "step": "identity",
+      "timestamp": "0"
+    }
+  ],
+  "envelope_id": "389f0b52-31d6-41e8-9f57-e5cc81ee274a",
+  "envelope_trace_events": [],
+  "envelope_validation_logs": [],
+  "environment": {},
+  "execution_mode": "replay",
+  "extends": null,
+  "governance_compatibility": [],
+  "governance_forbids": [],
+  "governance_posture": "{'policy_violations': 0, 'stage_governance': []}",
+  "governance_requirements": [],
+  "inheritance_traces": [],
+  "lineage_chain": [],
+  "lineage_id": "c68809ea0267597674cae69013d42d6e80a0a0ba27e0a02cf987048ef0190f13",
+  "origins": {
+    "authored_fragments": {
+      "outputs.non_selected": "fragment:0",
+      "outputs.result": "fragment:0",
+      "outputs.selected": "fragment:0",
+      "providers.mock-llm": "fragment:0",
+      "stages.Deliberate": "fragment:0",
+      "stages.End": "fragment:0"
+    },
+    "scena": "WS6BClusterThreeMember@1.0.0",
+    "source": "/Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three.chord",
+    "source_digest": "3edbc2e2a689a3dbca67014b520511fc296bef47a1155cfdacd6c6600e0b6f33"
+  },
+  "parameters": {},
+  "parent_chain": [],
+  "persona_resolution_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "posture": "default",
+  "provider_resolution_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "resource_resolution_hash": "19dee7d17589ec67eddc878a1a522d972da3fa04aeee8b7e0d03c22ac621a7f2",
+  "run_id": "389f0b52-31d6-41e8-9f57-e5cc81ee274a",
+  "safety_resolution_hash": "f4fc4123c35c20a0583e4d722ef9919c604fceb2e571c9cf7712cf4a9c27f832",
+  "scena_id": "WS6BClusterThreeMember@1.0.0",
+  "scena_name": "WS6BClusterThreeMember",
+  "scena_version": "1.0.0",
+  "security_level": "authorized",
+  "timestamp": "0",
+  "transition_graph_hash": "262763d60fa01a2d505261b71f00259cf1fb5cd07797c47dd8d4a82b1fd0ea3b",
+  "workspace_id": null
+}

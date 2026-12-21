@@ -934,10 +934,17 @@ class RuntimeHydrationLayer:
                 # tests/fixtures/breakthrough/sky_blue.chord); the ratified
                 # Batch M R-C contract names it ``provider``. Both spellings
                 # are accepted here; absence of both remains fail-closed.
+                # MVP-R1 replay-contract reconciliation (CON06): the accepted
+                # canonical E-S registry-entry representation names the
+                # backend with ``provider_id`` (chorais/runtime/
+                # context_builder.py resolvable-provider semantics; see the
+                # ws6b production fixtures). That spelling is accepted here
+                # additively; genuinely malformed declarations remain
+                # fail-closed with unchanged classifications.
                 backend_key = next(
                     (
                         key
-                        for key in ("provider", "backend")
+                        for key in ("provider", "backend", "provider_id")
                         if isinstance(python_value.get(key), str)
                         and python_value.get(key)
                     ),

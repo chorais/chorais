@@ -1,0 +1,44 @@
+// WS5-A fixture — persona governance refusal (X9.E002) source shape.
+// The source itself parses and lowers cleanly; refusal is a runtime
+// governance outcome. Provider allowlists are NOT authored Chord vocabulary:
+// the canonical conformance execution narrows the execution-context
+// governanceMetadata allowlist (tests/unit/test_ws5a_persona_e2e.py E2E-P7),
+// after which admission refuses BEFORE provider execution with X9.E002 and
+// the refused persona can never publish a successful output (PA-13/PA-14).
+persona > cognition Analyst@1.0.0 {
+  description: "Deterministic conformance persona."
+  reasoning_modality: "analytical"
+}
+
+persona > config Analyst@1.0.0 {
+  io_schema {
+    outputs {
+      fields {
+        summary: "string"
+      }
+    }
+  }
+}
+
+scena > Demo@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "mock-llm"
+      model: "mock-model"
+    }
+  }
+  stage Invoke : persona {
+    Analyst(question: "hi")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    result: "${stages.Invoke.structured.content.summary}"
+  }
+  run {
+    chorus: PatternChorus@1.0.0
+  }
+}
+
+chorus > PatternChorus@1.0.0 {}

@@ -1,0 +1,402 @@
+{
+  "envelope_type": "runtime.error",
+  "envelope_version": 1,
+  "execution_id": "31710781-3417-4df0-b6da-b876d9c17059",
+  "namespace": "exec/31710781-3417-4df0-b6da-b876d9c17059",
+  "runtime_result": {
+    "accumulated_outputs": {
+      "__last_error__": {
+        "code": "runtime.tool.invocation_failed",
+        "message": "Ollama production transport request failed: HTTP Error 404: Not Found",
+        "metadata": {
+          "error": {
+            "code": "runtime.tool.invocation_failed",
+            "error_code": "runtime.tool.invocation_failed",
+            "error_message": "Ollama production transport request failed: HTTP Error 404: Not Found",
+            "error_type": "execution_error",
+            "message": "Ollama production transport request failed: HTTP Error 404: Not Found",
+            "metadata": {
+              "endpoint": "http://192.168.68.86:11434",
+              "error_code": "runtime.tool.invocation_failed",
+              "error_message": "Ollama production transport request failed: HTTP Error 404: Not Found",
+              "error_type": "execution_error",
+              "exception_type": "TypedProviderError",
+              "model": "made_up_model",
+              "tool_id": "made_up_model",
+              "ws7_causal_reference": "error-origin:provider:runtime.tool.invocation_failed:made_up_model",
+              "ws7_origin_subsystem": "provider",
+              "ws7_original_code": "runtime.tool.invocation_failed"
+            },
+            "origin": "workspace_adapter",
+            "severity": "error"
+          },
+          "provider_id": "ollama",
+          "recoverability_class": "FAIL_STOP",
+          "tool_id": "made_up_model",
+          "upstream_metadata": {
+            "endpoint": "http://192.168.68.86:11434",
+            "error_code": "runtime.tool.invocation_failed",
+            "error_message": "Ollama production transport request failed: HTTP Error 404: Not Found",
+            "error_type": "execution_error",
+            "exception_type": "TypedProviderError",
+            "model": "made_up_model",
+            "tool_id": "made_up_model",
+            "ws7_causal_reference": "error-origin:provider:runtime.tool.invocation_failed:made_up_model",
+            "ws7_origin_subsystem": "provider",
+            "ws7_original_code": "runtime.tool.invocation_failed"
+          }
+        },
+        "origin": "workspace_adapter",
+        "severity": "error"
+      }
+    },
+    "canonical_errors": [
+      {
+        "code": "runtime.tool.invocation_failed",
+        "message": "Ollama production transport request failed: HTTP Error 404: Not Found",
+        "metadata": {
+          "error": {
+            "code": "runtime.tool.invocation_failed",
+            "error_code": "runtime.tool.invocation_failed",
+            "error_message": "Ollama production transport request failed: HTTP Error 404: Not Found",
+            "error_type": "execution_error",
+            "message": "Ollama production transport request failed: HTTP Error 404: Not Found",
+            "metadata": {
+              "endpoint": "http://192.168.68.86:11434",
+              "error_code": "runtime.tool.invocation_failed",
+              "error_message": "Ollama production transport request failed: HTTP Error 404: Not Found",
+              "error_type": "execution_error",
+              "exception_type": "TypedProviderError",
+              "model": "made_up_model",
+              "tool_id": "made_up_model",
+              "ws7_causal_reference": "error-origin:provider:runtime.tool.invocation_failed:made_up_model",
+              "ws7_origin_subsystem": "provider",
+              "ws7_original_code": "runtime.tool.invocation_failed"
+            },
+            "origin": "workspace_adapter",
+            "severity": "error"
+          },
+          "provider_id": "ollama",
+          "recoverability_class": "FAIL_STOP",
+          "tool_id": "made_up_model",
+          "upstream_metadata": {
+            "endpoint": "http://192.168.68.86:11434",
+            "error_code": "runtime.tool.invocation_failed",
+            "error_message": "Ollama production transport request failed: HTTP Error 404: Not Found",
+            "error_type": "execution_error",
+            "exception_type": "TypedProviderError",
+            "model": "made_up_model",
+            "tool_id": "made_up_model",
+            "ws7_causal_reference": "error-origin:provider:runtime.tool.invocation_failed:made_up_model",
+            "ws7_origin_subsystem": "provider",
+            "ws7_original_code": "runtime.tool.invocation_failed"
+          }
+        },
+        "origin": "workspace_adapter",
+        "severity": "error"
+      }
+    ],
+    "debug_snapshots": [],
+    "final_stage_id": "stage_ask_ollama",
+    "memory_deltas": {
+      "stage_Start": [],
+      "stage_ask_ollama": []
+    },
+    "observability_report": {
+      "diagnostics": {
+        "entry_stage_id": "stage_Start",
+        "initial_logical_time": 1,
+        "stage_metrics": {
+          "stage_Start": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 0
+          },
+          "stage_ask_ollama": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "error",
+            "tool_invocations": 2
+          }
+        },
+        "stage_status_counts": {
+          "error": 1,
+          "success": 1
+        },
+        "tool_invocation_metric": {
+          "counter_derived": 2,
+          "note": "Ratified per-attempt ordinal counter (HITL-3 Batch M S4/S6) increments at stage-executor and tool-invoker layers; this metric counts actual tool_invocation trace events.",
+          "source": "trace_events:tool_invocation",
+          "value": 1
+        }
+      },
+      "logical_time_end": 27,
+      "policy_violations": 0,
+      "routing_decisions": 2,
+      "termination_reason": "unhandled_error",
+      "total_memory_operations": 0,
+      "total_stages_executed": 2,
+      "total_tool_invocations": 1
+    },
+    "state_transition_snapshot": {
+      "records": [
+        {
+          "from_stage_id": "stage_Start",
+          "predicate_expression": null,
+          "predicate_kind": "always",
+          "predicate_raw": null,
+          "priority": 0,
+          "state_digest": "71d2a9762500af2854d3c258e2bdec9a01b3ccb37db59bb7d0cf30f7c95c0a0f",
+          "to_stage_id": "stage_ask_ollama",
+          "transition_id": "stage_Start:stage_ask_ollama:0"
+        }
+      ],
+      "state": {
+        "accumulated_outputs": {},
+        "current_stage_id": "stage_ask_ollama",
+        "logical_time": 0,
+        "memory_deltas": {},
+        "recursion_depth": 0,
+        "stage_counter": 1,
+        "stage_locals": {},
+        "terminated": false,
+        "tool_invocation_counter": 0
+      },
+      "transition_digests": [
+        "71d2a9762500af2854d3c258e2bdec9a01b3ccb37db59bb7d0cf30f7c95c0a0f"
+      ]
+    },
+    "status": "error",
+    "termination_reason": "unhandled_error",
+    "trace": [
+      {
+        "event_id": "runtime_loop:00000001:runtime_loop_start",
+        "event_kind": "runtime_loop_start",
+        "logical_time": 1,
+        "metadata": {
+          "canonical_runtime_step_ids": [
+            "plan:stage_End",
+            "plan:stage_Start",
+            "plan:stage_ask_ollama"
+          ],
+          "entry_stage_id": "stage_Start",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "runtime_loop:00000002:runtime_loop_observability_start",
+        "event_kind": "runtime_loop_observability_start",
+        "logical_time": 2,
+        "metadata": {
+          "entry_stage_id": "stage_Start",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000003:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 3,
+        "metadata": {
+          "stage_id": "stage_Start"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000004:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 4,
+        "metadata": {
+          "stage_id": "stage_Start"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000005:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 5,
+        "metadata": {
+          "stage_id": "stage_Start",
+          "stage_type": "composite"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Start:00000006:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 6,
+        "metadata": {
+          "stage_id": "stage_Start",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Start:00000007:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 7,
+        "metadata": {
+          "stage_id": "stage_Start",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000008:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 8,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_Start",
+          "status": "success",
+          "tool_invocations": 0
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000009:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 9,
+        "metadata": {
+          "next_stage_id": "stage_ask_ollama",
+          "next_step_kind": "next_stage",
+          "stage_id": "stage_Start",
+          "termination_reason": ""
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ask_ollama:00000010:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 10,
+        "metadata": {
+          "stage_id": "stage_ask_ollama"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ask_ollama:00000011:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 11,
+        "metadata": {
+          "stage_id": "stage_ask_ollama"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ask_ollama:00000012:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 12,
+        "metadata": {
+          "stage_id": "stage_ask_ollama",
+          "stage_type": "prompt"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_ask_ollama:00000013:tool_invocation",
+        "event_kind": "tool_invocation",
+        "logical_time": 13,
+        "metadata": {
+          "provider_id": "ollama",
+          "stage_id": "stage_ask_ollama",
+          "tool_id": "made_up_model"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_ask_ollama:00000020:tool_result",
+        "event_kind": "tool_result",
+        "logical_time": 20,
+        "metadata": {
+          "stage_id": "stage_ask_ollama",
+          "status": "error",
+          "tool_id": "made_up_model"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_ask_ollama:00000021:error_raised",
+        "event_kind": "error_raised",
+        "logical_time": 21,
+        "metadata": {
+          "code": "runtime.tool.invocation_failed",
+          "origin": "workspace_adapter",
+          "stage_id": "stage_ask_ollama"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_ask_ollama:00000022:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 22,
+        "metadata": {
+          "stage_id": "stage_ask_ollama",
+          "status": "error"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_ask_ollama:00000023:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 23,
+        "metadata": {
+          "stage_id": "stage_ask_ollama",
+          "status": "error"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ask_ollama:00000024:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 24,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_ask_ollama",
+          "status": "error",
+          "tool_invocations": 1
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ask_ollama:00000025:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 25,
+        "metadata": {
+          "next_stage_id": "",
+          "next_step_kind": "terminate_error",
+          "stage_id": "stage_ask_ollama",
+          "termination_reason": "unhandled_error"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ask_ollama:00000026:runtime_loop_observability_end",
+        "event_kind": "runtime_loop_observability_end",
+        "logical_time": 26,
+        "metadata": {
+          "stage_id": "stage_ask_ollama",
+          "termination_reason": "unhandled_error"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ask_ollama:00000027:runtime_loop_terminated",
+        "event_kind": "runtime_loop_terminated",
+        "logical_time": 27,
+        "metadata": {
+          "stage_id": "stage_ask_ollama",
+          "status": "error",
+          "termination_reason": "unhandled_error"
+        },
+        "source": "runtime_loop"
+      }
+    ]
+  },
+  "source_file": "/Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/sky_unknown_model.chord",
+  "trace_id": "7584e938-1946-45c3-8825-3e0156de0d40"
+}

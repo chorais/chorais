@@ -1,0 +1,117 @@
+// FAT-1 fixture: unknown-model refusal (ALPHA-DEMO:4 FAT-1)
+// Goal: first grammar-valid parser-passing source file for v0.0.1 end-to-end test
+// Runtime status (ALPHA-DEMO:4 WP5, DP-7-A ratified configuration):
+//   - Assembly graph lowers to governed runtime stages (assembly_lowering v1) ✅
+//   - Executes via `chorais run` through the governed runtime pathway ✅
+//   - Provider 'ollama' requires CHORAIS_OLLAMA_ENDPOINT (fail-closed, FAT-2) ✅
+//   - FAT-1: node model is deliberately unknown (made_up_model) — must fail
+//   - Provenance/truthfulness notes:
+//     * persona "Researcher" is carriage metadata; prompt is the declared literal
+//     * chorus/scena model declarations intentionally carry the unknown model
+
+// ── Profile & Governance ─────────────────────────────────────────────────────
+// Declares the default governance posture and compatibility contracts for this
+// Chord file. This must be present for effective-ir mode to resolve profiles.
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+// ── Persona ──────────────────────────────────────────────────────────────────
+// Encodes the style/tone intent from the original sketch via the canonical
+// persona cognition fields: description + temperament map.
+
+persona > cognition Researcher@1.0 {
+  description: "Clear, concise scientific explainer with a friendly tone"
+  reasoning_modality: "deductive"
+  temperament {
+    tone: "friendly"
+    clarity: "high"
+    conciseness: "high"
+  }
+}
+
+// ── Assembly ──────────────────────────────────────────────────────────────────
+// The assembly node is the grammar-correct home for provider+model selection
+// and for declaring the named output (sky_answer).
+// The 'call "ask_ollama"' intent maps to a graph node; provider/model selection
+// maps to node-level providers{} and models{} maps.
+
+assembly SkyAnswer@1.0 {
+  description: "Ask one Ollama-backed persona why the sky is blue"
+
+  uses {
+    persona Researcher@1.0 as explainer
+  }
+
+  graph {
+    node ask_ollama using explainer {
+      args {
+        prompt: "Why is the sky blue?"
+      }
+      providers {
+        primary: "ollama"
+      }
+      models {
+        primary: "made_up_model"
+      }
+    }
+  }
+
+  output: {
+    sky_answer: "{{ask_ollama.output.response}}"
+  }
+}
+
+// ── Chorus ────────────────────────────────────────────────────────────────────
+// Wires the assembly into a named chorus entry point.
+// The providers block here declares the ollama backend at chorus scope —
+// the runtime will need to resolve this against a registered Ollama backend.
+
+chorus > SkyExplanation@1.0 {
+  assemblies {
+    main SkyAnswer@1.0
+  }
+  providers {
+    ollama {
+      backend: "ollama"
+      model: "made_up_model"
+    }
+  }
+}
+
+// ── Scena ─────────────────────────────────────────────────────────────────────
+// Runtime envelope: declares the provider registration, memory slot, stage
+// graph, and chorus entry point.
+//
+// The 'output -> result.sky_answer' intent maps to:
+//   1. The assembly output: {} declaration above (canonical named output shape)
+//   2. The scena memory { sky_answer: {} } block below (slot declaration)
+//
+// The runtime is expected to honour the assembly output map and write
+// sky_answer to the declared memory slot automatically. There is no
+// explicit write statement in the stage because the grammar's memory-stage
+// → custom-stage transition is not yet permitted, and the assembly output
+// contract is the authoritative declaration anyway.
+// This is part of the runtime gap tracked in the audit.
+
+scena > SkyRun@1.0.0 {
+  providers {
+    ollama: {
+      backend: "ollama"
+      model: "made_up_model"
+    }
+  }
+
+  memory {
+    sky_answer: {
+      scope: "session"
+      writable: true
+    }
+  }
+
+  run {
+    chorus: SkyExplanation@1.0
+  }
+}

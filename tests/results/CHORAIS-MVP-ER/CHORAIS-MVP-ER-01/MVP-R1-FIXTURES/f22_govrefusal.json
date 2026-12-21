@@ -1,0 +1,239 @@
+{
+  "envelope_type": "runtime.error",
+  "envelope_version": 1,
+  "execution_id": "920076e5-b2dd-402d-8e90-8eb19386147a",
+  "namespace": "exec/920076e5-b2dd-402d-8e90-8eb19386147a",
+  "outputs": {},
+  "outputs_failures": {
+    "result": {
+      "last_error_code": "runtime.stage.persona_output_parse_failed",
+      "reason": "terminal output stage 'stage_ScenaOutputs' published no bindings"
+    }
+  },
+  "runtime_result": {
+    "accumulated_outputs": {
+      "__last_error__": {
+        "code": "runtime.stage.persona_output_parse_failed",
+        "message": "Persona stage 'stage_Invoke' produced output that does not begin with parseable JSON; no structured persona result is materialised and no successful output is published",
+        "metadata": {
+          "model": null,
+          "output_length": 11,
+          "persona": "Analyst@1.0.0",
+          "provider": "mock-llm",
+          "reason": "invalid_json",
+          "stage_id": "stage_Invoke"
+        },
+        "origin": "stage_executor",
+        "severity": "error"
+      }
+    },
+    "canonical_errors": [
+      {
+        "code": "runtime.stage.persona_output_parse_failed",
+        "message": "Persona stage 'stage_Invoke' produced output that does not begin with parseable JSON; no structured persona result is materialised and no successful output is published",
+        "metadata": {
+          "model": null,
+          "output_length": 11,
+          "persona": "Analyst@1.0.0",
+          "provider": "mock-llm",
+          "reason": "invalid_json",
+          "stage_id": "stage_Invoke"
+        },
+        "origin": "stage_executor",
+        "severity": "error"
+      }
+    ],
+    "debug_snapshots": [],
+    "final_stage_id": "stage_Invoke",
+    "memory_deltas": {
+      "stage_Invoke": []
+    },
+    "observability_report": {
+      "diagnostics": {
+        "entry_stage_id": "stage_Invoke",
+        "initial_logical_time": 1,
+        "stage_metrics": {
+          "stage_Invoke": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "error",
+            "tool_invocations": 0
+          }
+        },
+        "stage_status_counts": {
+          "error": 1
+        }
+      },
+      "logical_time_end": 12,
+      "policy_violations": 0,
+      "routing_decisions": 1,
+      "termination_reason": "unhandled_error",
+      "total_memory_operations": 0,
+      "total_stages_executed": 1,
+      "total_tool_invocations": 0
+    },
+    "state_transition_snapshot": {
+      "records": [],
+      "state": {
+        "accumulated_outputs": {},
+        "current_stage_id": "stage_Invoke",
+        "logical_time": 0,
+        "memory_deltas": {},
+        "recursion_depth": 0,
+        "stage_counter": 0,
+        "stage_locals": {},
+        "terminated": false,
+        "tool_invocation_counter": 0
+      },
+      "transition_digests": []
+    },
+    "status": "error",
+    "termination_reason": "unhandled_error",
+    "trace": [
+      {
+        "event_id": "runtime_loop:00000001:runtime_loop_start",
+        "event_kind": "runtime_loop_start",
+        "logical_time": 1,
+        "metadata": {
+          "canonical_runtime_step_ids": [
+            "plan:stage_End",
+            "plan:stage_Invoke",
+            "plan:stage_ScenaOutputs"
+          ],
+          "entry_stage_id": "stage_Invoke",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "runtime_loop:00000002:runtime_loop_observability_start",
+        "event_kind": "runtime_loop_observability_start",
+        "logical_time": 2,
+        "metadata": {
+          "entry_stage_id": "stage_Invoke",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Invoke:00000003:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 3,
+        "metadata": {
+          "stage_id": "stage_Invoke"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Invoke:00000004:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 4,
+        "metadata": {
+          "stage_id": "stage_Invoke"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Invoke:00000005:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 5,
+        "metadata": {
+          "stage_id": "stage_Invoke",
+          "stage_type": "persona"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Invoke:00000006:error_raised",
+        "event_kind": "error_raised",
+        "logical_time": 6,
+        "metadata": {
+          "code": "runtime.stage.persona_output_parse_failed",
+          "origin": "stage_executor",
+          "stage_id": "stage_Invoke"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Invoke:00000007:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 7,
+        "metadata": {
+          "persona_provenance": {
+            "governance": "ungoverned",
+            "materialisation": "parse_failed",
+            "model": null,
+            "persona": {
+              "name": "Analyst",
+              "version": "1.0.0"
+            },
+            "provider": "mock-llm",
+            "source": "authored_chord_persona",
+            "status": "materialisation_failed"
+          },
+          "stage_id": "stage_Invoke",
+          "status": "error"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Invoke:00000008:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 8,
+        "metadata": {
+          "stage_id": "stage_Invoke",
+          "status": "error"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Invoke:00000009:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 9,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_Invoke",
+          "status": "error",
+          "tool_invocations": 0
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Invoke:00000010:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 10,
+        "metadata": {
+          "next_stage_id": "",
+          "next_step_kind": "terminate_error",
+          "stage_id": "stage_Invoke",
+          "termination_reason": "unhandled_error"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Invoke:00000011:runtime_loop_observability_end",
+        "event_kind": "runtime_loop_observability_end",
+        "logical_time": 11,
+        "metadata": {
+          "stage_id": "stage_Invoke",
+          "termination_reason": "unhandled_error"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Invoke:00000012:runtime_loop_terminated",
+        "event_kind": "runtime_loop_terminated",
+        "logical_time": 12,
+        "metadata": {
+          "stage_id": "stage_Invoke",
+          "status": "error",
+          "termination_reason": "unhandled_error"
+        },
+        "source": "runtime_loop"
+      }
+    ]
+  },
+  "source_file": "/Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/gov_refusal.chord",
+  "trace_id": "a1edf370-e7ee-40b4-bd23-1b09190683b1"
+}

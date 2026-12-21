@@ -1,0 +1,4 @@
+<frozen runpy>:128: RuntimeWarning: 'chorais.cli.main' found in sys.modules after import of package 'chorais.cli', but prior to execution of 'chorais.cli.main'; this may result in unpredictable behaviour
+{
+  "error": "recorded execution result fails integrity reconciliation against envelope_determinism_hash (tampered or mismatched evidence)"
+}

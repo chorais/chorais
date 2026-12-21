@@ -1,0 +1,76 @@
+// WS6-B fixture — three-member deterministic arbitration and non-selected
+// contribution preservation (COL-B02/B10; B-G02/B-G05/B-G06).
+// Commission AUTHORITY-CHORAIS-MVP-ER-01-WS6B-COLLECTIVE-RESULTS-AND-DECISION-
+// SEMANTICS-01 (§4.1) — canonical CLI route (literal bootstrap mock, no
+// injection; all members produce the same non-empty plain-string output).
+//
+// Authoring order is deliberately non-alphabetical (Zeta, Alpha, Mid):
+// first_non_empty arbitration iterates SUCCEEDED members in sorted
+// participant-key order (persona:Alpha#1 < persona:Mid#2 < persona:Zeta#0),
+// so Alpha is selected despite being authored second — the enrichment never
+// alters the selection input or its deterministic ordering (B-CS02).
+// Canonical conformance execution:
+// tests/unit/test_ws6b_collective_results.py (TestWS6BCanonicalCLI...).
+persona > cognition Zeta@1.0.0 {
+  description: "First-authored deliberation member persona."
+  reasoning_modality: "analytical"
+}
+
+persona > cognition Alpha@1.0.0 {
+  description: "Second-authored deliberation member persona."
+  reasoning_modality: "evaluative"
+}
+
+persona > cognition Mid@1.0.0 {
+  description: "Third-authored deliberation member persona."
+  reasoning_modality: "synthesising"
+}
+
+cluster > cognition TrioCluster@1.0.0 {
+  description: "Three-member deliberation cluster."
+  reasoning_modality: "adjudicative"
+}
+
+cluster > config TrioCluster@1.0.0 {
+}
+
+scena > WS6BClusterThreeMember@1.0.0 {
+  providers {
+    mock-llm: {
+      provider_id: "no-such-backend"
+      model: "mock-model"
+    }
+  }
+  stage Deliberate : cluster {
+    cluster TrioCluster
+    persona Zeta(question: "hi")
+    persona Alpha(question: "hi")
+    persona Mid(question: "hi")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    result: "${stages.Deliberate.output}"
+    selected: "${stages.Deliberate.selected_persona.name}"
+    non_selected: "${stages.Deliberate.selected.non_selected}"
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}

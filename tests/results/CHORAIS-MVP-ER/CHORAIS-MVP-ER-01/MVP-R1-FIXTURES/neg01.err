@@ -1,0 +1,4 @@
+<frozen runpy>:128: RuntimeWarning: 'chorais.cli.main' found in sys.modules after import of package 'chorais.cli', but prior to execution of 'chorais.cli.main'; this may result in unpredictable behaviour
+{
+  "error": "envelope file not found: /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/nonexistent.json"
+}

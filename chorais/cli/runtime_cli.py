@@ -50,7 +50,7 @@ from chorais.runtime.drift_detection import (
     DriftSeverity,
 )
 from chorais.runtime.envelope import ExecutionEnvelope, ExecutionEnvelopeHydrationLayer
-from chorais.runtime.hydration import RuntimeHydrationLayer, canonical_entity_key
+from chorais.runtime.hydration import RuntimeHydrationLayer, canonical_entity_key, value_to_python
 from chorais.runtime.replay_contract import (
     REPLAY_SCHEMA_VERSION,
     BackoffSchedule,
@@ -99,6 +99,63 @@ class ReplayEligibilityError(RuntimeCliError):
     """Raised when an envelope fails the Replay Eligibility Check."""
 
 
+class ReplayIntegrityError(RuntimeCliError):
+    """Raised when recorded envelope evidence fails integrity reconciliation.
+
+    MVP-R1 (AC17/F17): envelopes carrying a recorded ``execution_result``
+    bind its digest in ``envelope_determinism_hash`` at write time; the replay
+    entry recomputes the binding and fails explicitly on tampered or
+    mismatched evidence. Envelopes without a recorded result (legacy
+    hydration-pipeline envelopes) are validated by their own metadata path.
+    """
+
+
+def _verify_recorded_result_integrity(envelope_dict: Mapping[str, Any]) -> None:
+    """Reconcile a recorded ``execution_result`` against its determinism hash.
+
+    MVP-R1 (CON10, AC17/F17, F18): tampering with the recorded result (or with
+    the determinism/construction hashes) is rejected before hydration. The
+    reconciliation mirrors the writer's derivation exactly; envelopes that do
+    not carry a recorded result are skipped (legacy compatibility, F25).
+    """
+    recorded = envelope_dict.get("execution_result")
+    determinism_hash = envelope_dict.get("envelope_determinism_hash")
+    construction_hash = envelope_dict.get("envelope_construction_hash")
+    if recorded is None or not determinism_hash or not construction_hash:
+        return
+    result_digest = hashlib.sha256(
+        json.dumps(recorded, sort_keys=True, default=str).encode("utf-8")
+    ).hexdigest()
+    recomputed = canonical_hash(
+        {"result_digest": result_digest, "envelope_construction_hash": construction_hash}
+    )
+    if recomputed != determinism_hash:
+        raise ReplayIntegrityError(
+            "recorded execution result fails integrity reconciliation against "
+            "envelope_determinism_hash (tampered or mismatched evidence)"
+        )
+
+
+class _ReplayIdentityBackend(ProviderBackend):
+    """Identity-only replay backend stub (MVP-R1 CON07/CON08).
+
+    Registered so replay hydration can bind the provider identity recorded by
+    the accepted execution (e.g. block-form ollama declarations) without any
+    provider instantiation, model discovery or transport invocation. Its
+    ``invoke`` raises unconditionally: a live call is structurally impossible
+    on the replay path (F13-F16 zero-call guarantee).
+    """
+
+    def invoke(self, request: ProviderRequest) -> ProviderResponse:
+        raise RuntimeError(
+            "replay identity backend cannot execute: recorded replay performs "
+            "zero provider invocations"
+        )
+
+    def capabilities(self) -> ProviderBackendCapabilities:
+        return ProviderBackendCapabilities()
+
+
 # ---------------------------------------------------------------------------
 # Hub construction
 # ---------------------------------------------------------------------------
@@ -142,17 +199,30 @@ class _CliSafetyAdapter(SafetyAdapter):
         return None
 
 
-def build_runtime_hub() -> RuntimeRegistryHub:
+def build_runtime_hub(
+    *, replay_backends: tuple[str, ...] = (),
+) -> RuntimeRegistryHub:
     """Build a deterministic runtime hub with CLI backends.
 
     Providers, memory, safety, personas, and scenas are registered so that the
     hydration layer can resolve runtime instances deterministically.
+
+    ``replay_backends`` (MVP-R1 CON07): backend names referenced by the
+    recorded provider evidence of the source under replay. Each is registered
+    as an identity-only ``_ReplayIdentityBackend`` so hydration can bind the
+    previously accepted provider identity without constructing any live
+    provider execution path.
     """
     providers = ProviderRegistry()
     for name in ("openai-gpt4", "google"):
         # PC-2 fail-closed versioning (ADR-0151): CLI-registered backends
         # declare their identity version explicitly; keys are preserved.
         providers.register_backend(name, _CliProviderBackend(), identity_version="1.0")
+    for name in replay_backends:
+        # The registry is freshly built above; only the CLI's own backends
+        # must not be shadowed by an identity stub.
+        if name not in ("openai-gpt4", "google"):
+            providers.register_backend(name, _ReplayIdentityBackend(), identity_version="1.0")
 
     memory = MemoryRegistry()
     memory.register("default", _CliMemoryBackend(), identity_version="1.0")
@@ -365,8 +435,15 @@ def run_runtime_pipeline(
     Raises:
         RuntimeCliError: On pipeline failure.
     """
-    hub = hub or build_runtime_hub()
     effective_ir, file_ir = _load_effective_ir_parts(source_path)
+    # MVP-R1 CON07/CON08: identity-only stubs are registered for replay mode
+    # only, derived from the actual provider evidence of the source under
+    # replay (never a fixed global list, never instantiated).
+    hub = hub or build_runtime_hub(
+        replay_backends=(
+            _replay_provider_backend_names(effective_ir) if mode == "replay" else ()
+        )
+    )
     # K.4 fidelity (CR-16 / MP-6): feed the scena's co-declared persona through
     # the effective builder so authored cognition reaches the RuntimePersona
     # envelope instead of dying at the hydration seam.
@@ -386,6 +463,7 @@ def run_runtime_pipeline(
                 "envelope failed replay eligibility: "
                 + "; ".join(eligibility["reasons"])
             )
+        _verify_recorded_result_integrity(envelope_dict)
         lineage_envelope = execution_envelope_from_dict(envelope_dict, runtime_scena)
         execution_envelope = ExecutionEnvelopeHydrationLayer(timestamp=timestamp).hydrate_replay(
             lineage_envelope,
@@ -393,12 +471,18 @@ def run_runtime_pipeline(
             hub=hub,
             timestamp=timestamp,
         )
+        # MVP-R1 replay result carriage (F04): the recorded execution result
+        # is carried as recorded evidence — zero re-execution. Its digest is
+        # bound by the envelope's determinism metadata written at execution
+        # time, so tampering is rejected by integrity checks (F17).
+        recorded_execution_result: Any = envelope_dict.get("execution_result")
     else:
         execution_envelope = ExecutionEnvelopeHydrationLayer(timestamp=timestamp).hydrate_new(
             runtime_scena,
             run_id=run_id or "run-cli",
             hub=hub,
         )
+        recorded_execution_result = None
 
     validation_report = RuntimeValidationLayer(timestamp=timestamp).validate(
         runtime_scena,
@@ -417,7 +501,32 @@ def run_runtime_pipeline(
         "execution_envelope": execution_envelope,
         "validation_report": validation_report,
         "diagnostics_bundle": diagnostics_bundle,
+        "recorded_execution_result": recorded_execution_result,
     }
+
+
+def _replay_provider_backend_names(effective_ir: Any) -> tuple[str, ...]:
+    """Derive backend names referenced by the source's provider evidence.
+
+    MVP-R1 CON07: the stub set is derived from the actual provider
+    declarations of the source under replay — map-form naming keys
+    (``provider``/``backend``/``provider_id``) and legacy string form — so
+    only previously accepted identities are registered, and only identity
+    stubs (never instantiated providers).
+    """
+    names: list[str] = []
+    values = getattr(getattr(effective_ir, "providers", None), "values", None) or {}
+    for alias in sorted(values.keys()):
+        python_value = value_to_python(values[alias])
+        if isinstance(python_value, Mapping):
+            for key in ("provider", "backend", "provider_id"):
+                candidate = python_value.get(key)
+                if isinstance(candidate, str) and candidate:
+                    names.append(candidate)
+                    break
+        elif isinstance(python_value, str) and python_value:
+            names.append(python_value)
+    return tuple(dict.fromkeys(names))
 
 
 def load_envelope_dict(path: str) -> dict[str, Any]:
@@ -987,6 +1096,9 @@ def build_runtime_cli_output(
         "envelope": envelope_dict,
         "validation": result["validation_report"].to_canonical_dict(),
     }
+    if result.get("recorded_execution_result") is not None:
+        # MVP-R1 F04: recorded accepted-result carriage for replay evidence.
+        output["execution_result"] = result["recorded_execution_result"]
     if include_diagnostics:
         output["diagnostics"] = _diagnostics_to_dict(result["diagnostics_bundle"])
     if include_drift:
