@@ -1777,3 +1777,13 @@ WS-1..WS-11 per the accepted tranche proposal (`CHORAIS-MVP-EXECUTION-REALISATIO
 - **Deliverables**: RC-WS5A-OPTION-C-IMPLEMENTATION-REPORT-01.md (D01..D12) + RC-WS5A-DX-HANDOVER-01.md + RC-WS5A-OPTION-C-FIXTURES/ estate.
 - **Posture**: XM8 43060214…/405/X.M.8/LOCKED untouched; pauses binding; FCQR unchanged (R-17/R-27/R-29/R-30 OPEN, R-28 CLOSED); W7-M6 awaiting Authority acceptance (independent); W7-M7 NOT released; GOV reserved; records additive; scratch excluded; LOCAL commits only, NO remote push.
 - **RETURN: GREEN / ACCEPT — STOPPED before W7-M7.**
+
+## WS-7 W7-M7 ENTRY VERIFICATION — 2026-12-21
+
+- **Commission + Option C acceptance recorded verbatim** at `dde4c1c5` (W7-M7 final regression/evidence-integrity/closure commission; RC-WS5A Option C AUTHORITY ACCEPTANCE GREEN/ACCEPT `deb80d8d`).
+- **ENTRY 11/12 — ENTRY02 FAIL**: no W7-M6 Authority acceptance record exists (Option C acceptance D-8 defers it; PRE-M6 sign-off "AWAITING SEPARATE COMMISSION"; exhaustive search negative). Per commission §2 the missing record is reported, not inferred. Report: `WS7-M7-ENTRY-VERIFICATION-REPORT-01.md`.
+- **All other gates PASS**: W7-M1..M6 implementation records present; MVP-R1/R2 accepted; FM-M9 binding; HEAD `deb80d8d` tree clean; XM8 `43060214…`/405/X.M.8/LOCKED live-verified; 19 drift members 1:1 reconciled zero unexplained; 3 known preservation failures live-confirmed (M7 exempt-surface, persona pin, DS18) + x7t 48/48 passing; thirteen pauses binding; FCQR R-17/R-27/R-29/R-30 OPEN R-28 CLOSED; no unauthorised implementation/remote push.
+- **Mandatory full-unit sweep NOT executed** (12/12 precondition unmet; suite-once policy unspent). No reconciliation/deliverables produced. Zero source/test/fixture/governance change.
+- **Awaiting Authority disposition**: issue W7-M6 acceptance record (evidence base complete) OR explicit continuation exception OR stop/redirect.
+- **Posture**: records additive; pauses binding; FCQR unchanged; LOCAL commits only, NO remote push.
+- **RETURN: ENTRY-HELD — STOPPED before the sweep, awaiting Authority disposition on ENTRY02.**
