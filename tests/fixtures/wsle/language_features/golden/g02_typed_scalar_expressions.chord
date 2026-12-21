@@ -1,0 +1,56 @@
+// LG-G02 — Typed scalar expressions (LE-M5 language-feature corpus, golden).
+// Demonstrates: immutable lexical let bindings carrying string, integer and
+// Boolean scalar values; typed values observed in bare-reference condition
+// position (the accepted observation surface — bare tool-argument
+// identifiers are string literals by the recorded D2-L1 contract).
+// Origin: WS6-D D2 (LE-M5 fixture-corpus addendum).
+// Expected: golden — three gated invocations fire; conditions admit only
+// Boolean results.
+// Documentation mapping: DOC-EX-064 candidate source (status remains
+// EVIDENCE-PENDING).
+// Runner note: no seeds required.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    let name = "chorais"
+    let count = 3
+    let ready = true
+    if name == "chorais" {
+      tool greet(value: "string-matched", provider_id: "probe@0.1.0")
+    }
+    if count == 3 {
+      tool greet(value: "int-matched", provider_id: "probe@0.1.0")
+    }
+    if ready {
+      tool greet(value: "bool-matched", provider_id: "probe@0.1.0")
+    }
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

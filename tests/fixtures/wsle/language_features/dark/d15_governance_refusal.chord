@@ -1,0 +1,55 @@
+// LG-D15 — Governance refusal cannot be intercepted (LE-M5 corpus, dark).
+// Demonstrates: governance refusal precedence — a refused tool invocation
+// terminates at the originating stage with disposition refused and no
+// error_classified record; governance refusal is never routable through
+// on_error and can never be handled into continuation.
+// Origin: WS-7 / WS-LE LE-M4 (LE-M5 fixture-corpus addendum).
+// Expected: dark — with the policy-refusal invoker code
+// runtime.policy.tool_disallowed, the plan run status is error with reason
+// policy_violation, the final stage is stage_Try, and the journal contains
+// exactly [error_raised, termination] (no transition_selected and no
+// error_classified); the termination payload carries governance disposition
+// refused.
+// Documentation mapping: governance-refusal dark companion (status remains
+// EVIDENCE-PENDING).
+// Runner note: failing invoker code runtime.policy.tool_disallowed; no
+// seeds required.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    tool greet(value: "x", provider_id: "probe@0.1.0")
+    on_error HandleFailure
+    goto End
+  }
+  stage HandleFailure : error {
+    let note = "unreachable"
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

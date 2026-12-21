@@ -1,0 +1,54 @@
+// LG-I03 — Computed index through define to downstream binding (LE-M5 corpus, integration).
+// Demonstrates: LE-M1 computed indexing feeding LE-M2 publication and then
+// downstream cross-stage consumption — a let-bound integer index selects an
+// item, the selection is published once, and a later stage consumes the
+// published value through the ${definitions.*} root.
+// Origin: WS-LE LE-M1 + LE-M2 (LE-M5 fixture-corpus addendum).
+// Expected: integration — two invocations carrying "picked beta" then
+// "downstream beta" for a two-item seeded collection.
+// Documentation mapping: DOC-EX-068 candidate source (status remains
+// EVIDENCE-PENDING).
+// Runner note: seed stage_Src = {"outputs": ["alpha", "beta"]}.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Pick
+  }
+  stage Pick : tool {
+    let i = 1
+    define chosen = stages.Src.outputs[i]
+    tool greet(value: "picked ${definitions.chosen}", provider_id: "probe@0.1.0")
+    goto Use
+  }
+  stage Use : tool {
+    tool greet(value: "downstream ${definitions.chosen}", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage Src : tool {
+    tool system_name(provider_id: "probe@0.1.0")
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

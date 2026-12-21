@@ -1,0 +1,47 @@
+// LG-G09 — Nested reference indexing (LE-M5 language-feature corpus, golden).
+// Demonstrates: nested bracket indexing through a WS-3 reference —
+// outputs[0].statement[1] resolves the deeply nested typed value.
+// Origin: WS6-D D2 L5 (LE-M5 fixture-corpus addendum).
+// Expected: golden — the nested value "s1" resolves and the branch fires.
+// Runner note: seed stage_Src =
+// {"outputs": [{"statement": ["s0", "s1"]}]}.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    let v = stages.Src.outputs[0].statement[1]
+    if v == "s1" {
+      tool greet(value: "nested-s1", provider_id: "probe@0.1.0")
+    }
+    goto End
+  }
+  stage Src : tool {
+    tool system_name(provider_id: "probe@0.1.0")
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

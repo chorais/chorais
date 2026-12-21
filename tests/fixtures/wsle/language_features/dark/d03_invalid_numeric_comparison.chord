@@ -1,0 +1,42 @@
+// LG-D03 — Invalid numeric comparison rejected (LE-M5 corpus, dark).
+// Demonstrates: typed comparison admissibility — a string compared with
+// >= against an integer fails typed (expression.typed_comparison_invalid).
+// Origin: WS6-D D2 (LE-M5 fixture-corpus addendum).
+// Expected: dark — plan run status error with canonical error code
+// expression.typed_comparison_invalid and zero invocations.
+// Runner note: no seeds required.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    if "a" >= 2 {
+      tool greet(value: "x", provider_id: "probe@0.1.0")
+    }
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

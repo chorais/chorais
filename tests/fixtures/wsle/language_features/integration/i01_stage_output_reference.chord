@@ -1,0 +1,50 @@
+// LG-I01 — Stage output through WS-3 reference to typed result (LE-M5 corpus, integration).
+// Demonstrates: a tool stage's real accumulated output flowing through the
+// WS-3 ${stages.*} interpolation root into a downstream tool argument — the
+// ordinary production value path from execution to consumption.
+// Origin: WS6-D D2 / WS-3 (LE-M5 fixture-corpus addendum).
+// Expected: integration — two invocations; the downstream greet argument
+// carries the upstream system_name tool output interpolated into the
+// authored string.
+// Documentation mapping: none assigned (planning record only; status remains
+// EVIDENCE-PENDING).
+// Runner note: no seeds required — the upstream output accumulates from a
+// real system_name invocation.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Src
+  }
+  stage Src : tool {
+    tool system_name(provider_id: "probe@0.1.0")
+    goto Consume
+  }
+  stage Consume : tool {
+    tool greet(value: "src ${stages.Src.system_name.tool_id}", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

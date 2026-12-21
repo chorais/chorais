@@ -1,0 +1,49 @@
+// LG-I04 — Returned collection through bounded for each to typed results (LE-M5 corpus, integration).
+// Demonstrates: a seeded collection flowing through bounded for each with
+// one deterministic invocation per item and per-iteration identity evidence
+// (ordinals 0, 1, 2 recorded in collection order).
+// Origin: WS-LE LE-M3 (LE-M5 fixture-corpus addendum).
+// Expected: integration — three invocations; iteration identity records
+// carry construct 'foreach', ordinals [0, 1, 2] and paths foreach[0].
+// Documentation mapping: DOC-WT-018 candidate source (status remains
+// EVIDENCE-PENDING).
+// Runner note: seed stage_Src = {"outputs": ["alpha", "beta", "gamma"]}.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    for each item in stages.Src.outputs {
+      tool greet(value: "visit", provider_id: "probe@0.1.0")
+    }
+    goto End
+  }
+  stage Src : tool {
+    tool system_name(provider_id: "probe@0.1.0")
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

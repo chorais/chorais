@@ -1,0 +1,50 @@
+// LG-G08 — Computed indexing (LE-M5 language-feature corpus, golden).
+// Demonstrates: LE-M1 computed indexing — a non-negative integer let
+// binding used as a bracket index into a WS-3 stage reference; the indexed
+// value is observed in condition position.
+// Origin: WS-LE LE-M1 (LE-M5 fixture-corpus addendum).
+// Expected: golden — outputs[1] resolves "beta" and the branch fires.
+// Documentation mapping: DOC-EX-067 candidate source (status remains
+// EVIDENCE-PENDING).
+// Runner note: seed stage_Src = {"outputs": ["alpha", "beta"]}.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    let i = 1
+    let v = stages.Src.outputs[i]
+    if v == "beta" {
+      tool greet(value: "computed-beta", provider_id: "probe@0.1.0")
+    }
+    goto End
+  }
+  stage Src : tool {
+    tool system_name(provider_id: "probe@0.1.0")
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

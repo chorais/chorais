@@ -1,0 +1,49 @@
+// LG-G03 — Immutable lexical let and let-to-let chain (LE-M5 corpus, golden).
+// Demonstrates: a bare-identifier let right-hand side resolves the earlier
+// lexical binding (let b = a carries the value of a, not a literal 'a'),
+// proven by chaining a WS-3 stage reference through two lets and comparing
+// the chained value in condition position.
+// Origin: WS6-D D2 (LE-M5 fixture-corpus addendum).
+// Expected: golden — one invocation fires with the chained comparison true.
+// Runner note: seed stage_Src = {"outputs": ["alpha", "beta"]}.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    let a = stages.Src.outputs[0]
+    let b = a
+    if b == "alpha" {
+      tool greet(value: "chain-resolved", provider_id: "probe@0.1.0")
+    }
+    goto End
+  }
+  stage Src : tool {
+    tool system_name(provider_id: "probe@0.1.0")
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

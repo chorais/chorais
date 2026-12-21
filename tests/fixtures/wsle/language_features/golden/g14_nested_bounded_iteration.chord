@@ -1,0 +1,54 @@
+// LG-G14 — Nested bounded iteration (LE-M5 language-feature corpus, golden).
+// Demonstrates: a foreach nested inside a foreach body; the inner
+// iteration binds its own current item from the outer item's field
+// (item.kids) and inner ordinals reset per outer item. Iteration bodies
+// carry invocation rows only (conditionals inside iteration bodies are
+// parse-rejected — recorded grammar contract).
+// Origin: WS-LE LE-M3 (LE-M5 fixture-corpus addendum).
+// Expected: golden — three invocations (2 + 1); identity records carry
+// nested paths foreach[0].foreach[0] with inner ordinals resetting.
+// Documentation mapping: DOC-TUT-014 candidate source (status remains
+// EVIDENCE-PENDING).
+// Runner note: seed stage_Src = {"outputs": [
+//   {"title": "T0", "kids": ["k1", "k2"]}, {"title": "T1", "kids": ["k3"]}]}.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    for each item in stages.Src.outputs {
+      for each leaf in item.kids {
+        tool greet(value: "leaf", provider_id: "probe@0.1.0")
+      }
+    }
+    goto End
+  }
+  stage Src : tool {
+    tool system_name(provider_id: "probe@0.1.0")
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

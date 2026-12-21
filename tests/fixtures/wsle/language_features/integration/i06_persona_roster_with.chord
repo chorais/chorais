@@ -1,0 +1,60 @@
+// LG-I06 — Persona roster through persona-scoped with (LE-M5 corpus, integration).
+// Demonstrates: a two-persona roster executing through persona-scoped with
+// with deterministic roster order — named-target and with-all fan-out both
+// resolve against the authored persona declarations with per-target identity
+// evidence.
+// Origin: WS-LE LE-M3 (LE-M5 fixture-corpus addendum).
+// Expected: integration — the with-all stage fans out to two invocations in
+// deterministic roster order (ProbeHelper@1.0.0 then ProbeWorker@1.0.0 via
+// identity records), and a named-target stage executes once for its single
+// persona.
+// Documentation mapping: DOC-EX-069 candidate source (status remains
+// EVIDENCE-PENDING).
+// Runner note: no seeds required.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeHelper@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe helper"
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    with all {
+      tool greet(value: "fanout", provider_id: "probe@0.1.0")
+    }
+    goto Named
+  }
+  stage Named : tool {
+    with ProbeWorker {
+      tool greet(value: "named", provider_id: "probe@0.1.0")
+    }
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

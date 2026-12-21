@@ -1,0 +1,48 @@
+// LG-G05 — if / else branching (LE-M5 language-feature corpus, golden).
+// Demonstrates: a false Boolean condition selects the else branch; branch
+// bodies carry invocation rows (goto/when/on_error/define inside branches
+// are separately fail-closed — see LG dark corpus).
+// Origin: WS6-D D2 (LE-M5 fixture-corpus addendum).
+// Expected: golden — exactly one invocation, with the else-branch literal.
+// Documentation mapping: DOC-EX-065 companion (status remains
+// EVIDENCE-PENDING).
+// Runner note: no seeds required.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    let flag = false
+    if flag {
+      tool greet(value: "then-branch", provider_id: "probe@0.1.0")
+    } else {
+      tool greet(value: "else-branch", provider_id: "probe@0.1.0")
+    }
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

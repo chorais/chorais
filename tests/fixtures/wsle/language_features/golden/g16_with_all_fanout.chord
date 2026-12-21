@@ -1,0 +1,51 @@
+// LG-G16 — with all fan-out (LE-M5 language-feature corpus, golden).
+// Demonstrates: with all normalising to the lowering-resolved roster of
+// ALL authored persona declarations; each target executes the body
+// exactly once in deterministic roster order (sorted name, version).
+// Origin: WS-LE LE-M3 (LE-M5 fixture-corpus addendum).
+// Expected: golden — two invocations, one per authored persona, in
+// deterministic roster order with per-target identity records.
+// Documentation mapping: DOC-WT-016 companion (status remains
+// EVIDENCE-PENDING).
+// Runner note: no seeds required.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeHelper@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe helper"
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    with all {
+      tool greet(value: "fanout", provider_id: "probe@0.1.0")
+    }
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

@@ -1,0 +1,47 @@
+// LG-G06 — Numeric and Boolean comparisons (LE-M5 corpus, golden).
+// Demonstrates: a WS-3 referenced integer compared with >= against a
+// literal, gating a then/else selection.
+// Origin: WS6-D D2 (LE-M5 fixture-corpus addendum).
+// Expected: golden — with score seeded to 3, the then-branch (high) fires.
+// Runner note: seed stage_Src = {"score": 3}.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    if stages.Src.score >= 2 {
+      tool greet(value: "high", provider_id: "probe@0.1.0")
+    } else {
+      tool greet(value: "low", provider_id: "probe@0.1.0")
+    }
+    goto End
+  }
+  stage Src : tool {
+    tool system_name(provider_id: "probe@0.1.0")
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

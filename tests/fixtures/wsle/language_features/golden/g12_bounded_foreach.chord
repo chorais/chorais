@@ -1,0 +1,48 @@
+// LG-G12 — Bounded for each (LE-M5 language-feature corpus, golden).
+// Demonstrates: finite, deterministic iteration over a WS-3 stage-output
+// collection; one invocation row executes per item in collection order.
+// Origin: WS-LE LE-M3 (LE-M5 fixture-corpus addendum).
+// Expected: golden — exactly two invocations for a two-item collection,
+// terminated with no canonical errors.
+// Documentation mapping: DOC-WT-015 candidate source (status remains
+// EVIDENCE-PENDING).
+// Runner note: seed stage_Src = {"outputs": ["alpha", "beta"]}.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    for each item in stages.Src.outputs {
+      tool greet(value: "visit", provider_id: "probe@0.1.0")
+    }
+    goto End
+  }
+  stage Src : tool {
+    tool system_name(provider_id: "probe@0.1.0")
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

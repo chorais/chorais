@@ -1,0 +1,44 @@
+// LG-D12 — Unsupported with stage kind rejected (LE-M5 corpus, dark).
+// Demonstrates: persona-scoped with is only supported on tool-anchored
+// stages — a with body inside an unanchored stage fails typed at
+// materialisation; unsupported with forms stay REJECTED-LOUD.
+// Origin: WS-LE LE-M3 (LE-M5 fixture-corpus addendum).
+// Expected: dark — materialisation failure with canonical error code
+// scena.materialisation.unsupported_with_blocks; no run occurs.
+// Runner note: no seeds required.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try {
+    with all {
+      tool greet(value: "scoped", provider_id: "probe@0.1.0")
+    }
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

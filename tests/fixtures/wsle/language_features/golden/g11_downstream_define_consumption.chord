@@ -1,0 +1,52 @@
+// LG-G11 — Downstream ${definitions.name} consumption (LE-M5 corpus, golden).
+// Demonstrates: a define publication in one stage consumed by a later
+// stage through the definitions interpolation root (cross-stage
+// downstream binding).
+// Origin: WS-LE LE-M2 (LE-M5 fixture-corpus addendum).
+// Expected: golden — both invocations resolve the published value; the
+// downstream stage sees "echo published-value".
+// Documentation mapping: DOC-WT-014 companion (status remains
+// EVIDENCE-PENDING).
+// Runner note: seed stage_Src = {"outputs": ["published-value"]}.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    define answer = stages.Src.outputs[0]
+    tool greet(value: "say ${definitions.answer}", provider_id: "probe@0.1.0")
+    goto Consume
+  }
+  stage Consume : tool {
+    tool greet(value: "echo ${definitions.answer}", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage Src : tool {
+    tool system_name(provider_id: "probe@0.1.0")
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

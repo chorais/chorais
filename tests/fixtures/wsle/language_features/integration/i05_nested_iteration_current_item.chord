@@ -1,0 +1,54 @@
+// LG-I05 — Nested iteration with current-item references (LE-M5 corpus, integration).
+// Demonstrates: bounded for each nested inside bounded for each — the inner
+// loop iterates the outer current item's collection, and per-iteration
+// identity evidence carries hierarchical paths (foreach[0].foreach[0]) with
+// inner ordinals resetting per outer item.
+// Origin: WS-LE LE-M3 (LE-M5 fixture-corpus addendum).
+// Expected: integration — three invocations (2 kids + 1 kid); identity
+// records carry paths foreach[0].foreach[0] / foreach[1].foreach[0] and
+// ordinals [0, 1, 0] with construct 'foreach'.
+// Documentation mapping: DOC-WT-019 candidate source (status remains
+// EVIDENCE-PENDING).
+// Runner note: seed stage_Src = {"outputs": [{"title": "T0", "kids":
+// ["k1", "k2"]}, {"title": "T1", "kids": ["k3"]}]}.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    for each item in stages.Src.outputs {
+      for each kid in item.kids {
+        tool greet(value: "visit", provider_id: "probe@0.1.0")
+      }
+    }
+    goto End
+  }
+  stage Src : tool {
+    tool system_name(provider_id: "probe@0.1.0")
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

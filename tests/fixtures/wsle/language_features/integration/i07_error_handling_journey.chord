@@ -1,0 +1,56 @@
+// LG-I07 — Tool failure through on_error to authored ERROR stage (LE-M5 corpus, integration).
+// Demonstrates: the complete governed error-handling journey — a failing
+// tool invocation raises a canonical error, the existing on_error stage
+// transition selects the authored ERROR stage, the handler inspects the
+// error.* diagnostic binding through immutable lets, and authorises an
+// explicit continuation to the success terminal.
+// Origin: WS-7 / WS-LE LE-M4 (LE-M5 fixture-corpus addendum).
+// Expected: integration — with a scripted failing tool invoker, the run
+// terminates at stage_End with journal kinds
+// [error_raised, transition_selected, error_classified], transition
+// reference stage_Try:stage_HandleFailure:1, and the handler outputs present
+// in the accumulated outputs.
+// Documentation mapping: DOC-TUT-013 candidate source (status remains
+// EVIDENCE-PENDING).
+// Runner note: failing invoker code runtime.tool.execution_failed; no seeds
+// required.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    tool greet(value: "x", provider_id: "probe@0.1.0")
+    on_error HandleFailure
+    goto End
+  }
+  stage HandleFailure : error {
+    let code = error.code
+    let note = "handled"
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

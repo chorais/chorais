@@ -1,0 +1,47 @@
+// LG-G15 — Persona-scoped with (LE-M5 language-feature corpus, golden).
+// Demonstrates: a named persona target resolving to the authored persona
+// declaration; the scoped body executes once per target with persona
+// identity preserved on the per-target evidence record.
+// Origin: WS-LE LE-M3 (LE-M5 fixture-corpus addendum).
+// Expected: golden — one invocation; the identity record carries
+// construct 'with', ordinal 0, target identity ProbeWorker@1.0.0 and path
+// with[0].
+// Documentation mapping: DOC-WT-016 candidate source (status remains
+// EVIDENCE-PENDING).
+// Runner note: no seeds required.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    with ProbeWorker {
+      tool greet(value: "scoped", provider_id: "probe@0.1.0")
+    }
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

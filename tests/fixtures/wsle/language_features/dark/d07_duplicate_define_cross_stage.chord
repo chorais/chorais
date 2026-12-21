@@ -1,0 +1,53 @@
+// LG-D07 — Duplicate define publication across stages rejected (LE-M5 corpus, dark).
+// Demonstrates: LE-M2 single-assignment publication — publishing the same
+// definition name from two different stages fails typed at runtime; the
+// definition namespace is single-assignment across the whole scena.
+// (The same-stage forward form resolves in authored row order and is not a
+// rejection surface — this fixture uses the cross-stage duplicate form.)
+// Origin: WS-LE LE-M2 (LE-M5 fixture-corpus addendum).
+// Expected: dark — plan run status error with canonical error code
+// definition.duplicate_publication; the second publication never lands.
+// Runner note: seed stage_Src = {"outputs": ["dup"]}.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: First
+  }
+  stage First : tool {
+    tool greet(value: "first", provider_id: "probe@0.1.0")
+    define answer = stages.Src.outputs[0]
+    goto Second
+  }
+  stage Second : tool {
+    tool greet(value: "second", provider_id: "probe@0.1.0")
+    define answer = stages.Src.outputs[0]
+    goto End
+  }
+  stage Src : tool {
+    tool system_name(provider_id: "probe@0.1.0")
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

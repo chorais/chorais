@@ -1,0 +1,49 @@
+// LG-D16 — try/catch/finally remains rejected (LE-M5 corpus, dark).
+// Demonstrates: structured exception-handling syntax is not part of the
+// accepted language — a try/catch block inside a stage body fails at parse
+// time (mismatched_input). Local lexical handlers are reserved for future
+// DX/RC work and must complement, never replace, stage-level on_error.
+// Origin: WS-LE LE-M4 normative on_error addendum (LE-M5 fixture-corpus
+// addendum).
+// Expected: dark — parse failure with canonical error code chord.parse_error
+// (mismatched_input near the try block); no lowering or run occurs.
+// Runner note: no seeds required.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    tool greet(value: "x", provider_id: "probe@0.1.0")
+    try {
+      tool greet(value: "y", provider_id: "probe@0.1.0")
+    } catch {
+      tool greet(value: "z", provider_id: "probe@0.1.0")
+    }
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

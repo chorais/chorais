@@ -1,0 +1,50 @@
+// LG-I08 — Failed-but-complete execution (LE-M5 corpus, integration).
+// Demonstrates: an unhandled canonical error propagating to the terminal
+// error boundary — the execution terminates with an attributable failed
+// outcome (COMPLETED_FAILED mapped onto the existing terminated-with-error
+// representation), preserving the raised error and termination evidence
+// without any implicit retry, restart or recovery.
+// Origin: WS-LE LE-M4 normative terminal-failure contract (LE-M5
+// fixture-corpus addendum).
+// Expected: integration — with a scripted failing tool invoker, the plan
+// run status is error with reason unhandled_error, the journal contains
+// exactly [error_raised, termination], and the termination payload carries
+// kind terminate_error with reason unhandled_error.
+// Documentation mapping: none assigned (planning record only; status remains
+// EVIDENCE-PENDING).
+// Runner note: failing invoker code runtime.tool.execution_failed; no seeds
+// required.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    tool greet(value: "x", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

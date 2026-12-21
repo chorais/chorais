@@ -1,0 +1,53 @@
+// LG-G17 — Authored ERROR stage, handled-and-terminated (LE-M5 corpus, golden).
+// Demonstrates: an authored stage ... : error destination reached through
+// the existing on_error transition when the tool invocation fails; the
+// handler performs authorised finalisation (immutable error.* lets) and
+// the execution terminates failed-but-complete — status stays terminated
+// (never success), the handler stage is final, and the classified
+// error-termination record carries the handled disposition.
+// Origin: WS-LE LE-M4 Model A' (LE-M5 fixture-corpus addendum).
+// Expected: golden — with a scripted failing tool invoker, the run
+// terminates at stage_HandleFailure with journal kinds
+// [error_raised, transition_selected, error_classified] and two canonical
+// errors (the raised failure and the failed-but-complete outcome).
+// Documentation mapping: DOC-WT-017 candidate source (status remains
+// EVIDENCE-PENDING).
+// Runner note: failing invoker code runtime.tool.execution_failed;
+// no seeds required.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    tool greet(value: "x", provider_id: "probe@0.1.0")
+    on_error HandleFailure
+  }
+  stage HandleFailure : error {
+    let note = "handled"
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

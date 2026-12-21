@@ -1,0 +1,57 @@
+// LG-G18 — Existing on_error transition, handled-and-continued
+// (LE-M5 language-feature corpus, golden).
+// Demonstrates: the existing WS-7 on_error stage transition selecting the
+// authored ERROR stage, which inspects the error.* diagnostic binding and
+// authorises an explicit continuation (goto End). The overall run then
+// completes through the ordinary success terminal — the handled-and-
+// continued disposition preserves the transition_selected evidence with
+// transition_reference stage_Try:stage_HandleFailure:1.
+// Origin: WS-7 / WS-LE LE-M4 (LE-M5 fixture-corpus addendum).
+// Expected: golden — with a scripted failing tool invoker, the run
+// terminates at stage_End with journal kinds
+// [error_raised, transition_selected, error_classified] and the handler
+// outputs present in the accumulated outputs.
+// Documentation mapping: DOC-WT-017 companion (status remains
+// EVIDENCE-PENDING).
+// Runner note: failing invoker code runtime.tool.execution_failed;
+// no seeds required.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    tool greet(value: "x", provider_id: "probe@0.1.0")
+    on_error HandleFailure
+    goto End
+  }
+  stage HandleFailure : error {
+    let code = error.code
+    let note = "handled"
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

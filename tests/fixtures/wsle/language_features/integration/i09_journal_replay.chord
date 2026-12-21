@@ -1,0 +1,55 @@
+// LG-I09 — Journalled execution through recorded replay (LE-M5 corpus, integration).
+// Demonstrates: a handled-error execution whose accepted-output journal
+// reconstructs the identical error-termination evidence during recorded
+// replay — exact payload equality, digest integrity, and zero provider/tool
+// reinvocation and zero Registry/CSP rediscovery during reconstruction.
+// Origin: WS-7 W7-M6 / WS-LE LE-M4 (LE-M5 fixture-corpus addendum).
+// Expected: integration — with a scripted failing tool invoker, the handled
+// run journals an error_classified record whose payload reconstructs exactly
+// during recorded replay with matching record digest and verified
+// integrity, inside a zero-call envelope.
+// Documentation mapping: none assigned (planning record only; status remains
+// EVIDENCE-PENDING).
+// Runner note: failing invoker code runtime.tool.execution_failed; replay
+// half wrapped in zero-call spies with provider capability resolution
+// prohibited; no seeds required.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    tool greet(value: "x", provider_id: "probe@0.1.0")
+    on_error HandleFailure
+    goto End
+  }
+  stage HandleFailure : error {
+    let code = error.code
+    let note = "handled"
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

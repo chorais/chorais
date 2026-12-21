@@ -1,0 +1,42 @@
+// LG-D01 — Duplicate let binding rejected (LE-M5 corpus, dark).
+// Demonstrates: the same lexical name declared twice in one stage fails
+// closed at lowering (ChordIRError) — lexical scope immutability is
+// enforced before execution.
+// Origin: WS6-D D2 (LE-M5 fixture-corpus addendum).
+// Expected: dark — lowering raises ChordIRError ("declared more than once
+// in the same lexical scope"); no run occurs.
+// Runner note: no seeds required.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    let v = "a"
+    let v = "b"
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

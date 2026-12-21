@@ -1,0 +1,48 @@
+// LG-D09 — Non-iterable collection rejected (LE-M5 corpus, dark).
+// Demonstrates: bounded for each requires an iterable collection — a seeded
+// scalar where a list is expected fails typed; iteration never coerces a
+// non-collection into a single-item loop.
+// Origin: WS-LE LE-M3 (LE-M5 fixture-corpus addendum).
+// Expected: dark — plan run status error with canonical error code
+// foreach.collection_not_iterable and zero invocations.
+// Runner note: seed stage_Src = {"outputs": "not-a-list"} (scalar, not a
+// collection).
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    for each item in stages.Src.outputs {
+      tool greet(value: "visit", provider_id: "probe@0.1.0")
+    }
+    goto End
+  }
+  stage Src : tool {
+    tool system_name(provider_id: "probe@0.1.0")
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

@@ -1,0 +1,44 @@
+// LG-D04 — Negative computed index rejected (LE-M5 corpus, dark).
+// Demonstrates: the computed-indexing non-negative integer gate — a
+// negative bracket index fails typed (binding.index.negative_rejected).
+// Origin: WS-LE LE-M1 (LE-M5 fixture-corpus addendum).
+// Expected: dark — plan run status error with canonical error code
+// binding.index.negative_rejected and zero invocations.
+// Runner note: seed stage_Src = {"outputs": ["alpha", "beta"]}.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    let v = stages.Src.outputs[-1]
+    tool greet(value: "unreachable", provider_id: "probe@0.1.0")
+  }
+  stage Src : tool {
+    tool system_name(provider_id: "probe@0.1.0")
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

@@ -1,0 +1,68 @@
+// LG-I10 — Multi-feature combined journey (LE-M5 corpus, integration).
+// Demonstrates: immutable let, Boolean conditional branching, computed
+// indexing, immutable define publication and bounded for each combined in a
+// single authored Chord — the language capabilities delivered through WS6-D
+// and WS-LE executing together through one governed run.
+// Origin: WS6-D D2 + WS-LE LE-M1..M3 (LE-M5 fixture-corpus addendum).
+// Expected: integration — five invocations in authored row order:
+// "threshold-met" (let != 0 branch), "picked-beta" (computed index ==
+// "beta"), "summary alpha" (published define interpolation), then two
+// "loop" invocations from the two-item bounded iteration.
+// Documentation mapping: DOC-EX-070 candidate source (status remains
+// EVIDENCE-PENDING).
+// Runner note: seed stage_Src = {"outputs": ["alpha", "beta"]}.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Start
+  }
+  stage Start : tool {
+    let threshold = 2
+    if threshold != 0 {
+      tool greet(value: "threshold-met", provider_id: "probe@0.1.0")
+    } else {
+      tool greet(value: "threshold-zero", provider_id: "probe@0.1.0")
+    }
+    let i = 1
+    let picked = stages.Src.outputs[i]
+    if picked == "beta" {
+      tool greet(value: "picked-beta", provider_id: "probe@0.1.0")
+    }
+    define summary = stages.Src.outputs[0]
+    tool greet(value: "summary ${definitions.summary}", provider_id: "probe@0.1.0")
+    goto Iterate
+  }
+  stage Iterate : tool {
+    for each item in stages.Src.outputs {
+      tool greet(value: "loop", provider_id: "probe@0.1.0")
+    }
+    goto End
+  }
+  stage Src : tool {
+    tool system_name(provider_id: "probe@0.1.0")
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

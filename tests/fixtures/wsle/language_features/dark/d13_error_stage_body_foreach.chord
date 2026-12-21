@@ -1,0 +1,52 @@
+// LG-D13 — for each inside an ERROR-stage body rejected (LE-M5 corpus, dark).
+// Demonstrates: authored ERROR-stage bodies remain restricted to accepted
+// configuration, transition and immutable let forms — an iteration construct
+// inside a stage ... : error body fails typed at materialisation.
+// Origin: WS-LE LE-M4 (LE-M5 fixture-corpus addendum).
+// Expected: dark — materialisation failure with canonical error code
+// scena.stage.error_stage_body_disallowed; no run occurs.
+// Runner note: no seeds required.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    tool greet(value: "x", provider_id: "probe@0.1.0")
+    on_error HandleFailure
+    goto End
+  }
+  stage HandleFailure : error {
+    for each item in stages.Src.outputs {
+      tool greet(value: "visit", provider_id: "probe@0.1.0")
+    }
+    goto End
+  }
+  stage Src : tool {
+    tool system_name(provider_id: "probe@0.1.0")
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

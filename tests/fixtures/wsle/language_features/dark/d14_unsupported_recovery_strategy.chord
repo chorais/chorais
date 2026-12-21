@@ -1,0 +1,62 @@
+// LG-D14 — Unsupported recovery strategy rejected (LE-M5 corpus, dark,
+// dual-form).
+// Demonstrates: the closed recovery-strategy vocabulary — recovery and
+// restart semantics are outside the accepted runtime contract (Pause #12).
+// Form 1 (authored): no authored config-row syntax exists for stage bodies,
+// so an authored recovery_strategy: fallback row inside a stage ... : error
+// body fails at parse time.
+// Form 2 (runtime configuration): a recovery_strategy: restart payload on
+// the runtime error-stage configuration fails typed with
+// runtime.stage.recovery_strategy_unsupported and no error_classified
+// record is produced.
+// Qualification recorded honestly: the strategy value fallback is inside
+// the accepted vocabulary and resolves to the handled-error status — only
+// unrecognised values are rejected.
+// Origin: WS-LE LE-M4 / Pause #12 (LE-M5 fixture-corpus addendum).
+// Expected: dark — Form 1: parse failure (chord.parse_error, no authored
+// config syntax). Form 2 (runner-executed runtime configuration half): plan
+// result errors include runtime.stage.recovery_strategy_unsupported and the
+// journal contains no error_classified record.
+// Runner note: no seeds required; Form 2 executed through the LE-M4
+// run_error_stage runtime-configuration harness with
+// {"recovery_strategy": "restart"} and the canonical WS-7 error payload.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    tool greet(value: "x", provider_id: "probe@0.1.0")
+    on_error HandleFailure
+    goto End
+  }
+  stage HandleFailure : error {
+    recovery_strategy: fallback
+    let note = "unreachable"
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}

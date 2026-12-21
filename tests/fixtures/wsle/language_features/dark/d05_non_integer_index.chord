@@ -1,0 +1,45 @@
+// LG-D05 — Non-integer literal index rejected (LE-M5 corpus, dark).
+// Demonstrates: the computed-indexing integer gate — a fractional literal
+// bracket index fails at parse time; Chord indices must be non-negative
+// integer literals or integer let bindings.
+// Origin: WS-LE LE-M1 (LE-M5 fixture-corpus addendum).
+// Expected: dark — parse failure with canonical error code chord.parse_error
+// ("malformed literal index '1.5'"); no lowering or run occurs.
+// Runner note: no seeds required.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProbeWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe worker"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "corpus probe assembly"
+}
+
+chorus > ProbeSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProbeScena@1.0.0 {
+  metadata {
+    entry_stage_id: Try
+  }
+  stage Try : tool {
+    let v = stages.Src.outputs[1.5]
+    tool greet(value: "unreachable", provider_id: "probe@0.1.0")
+  }
+  stage Src : tool {
+    tool system_name(provider_id: "probe@0.1.0")
+  }
+  stage End {}
+  run {
+    chorus: ProbeSuite@1.0.0
+  }
+}
