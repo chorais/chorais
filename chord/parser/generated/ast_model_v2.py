@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-SPEC_SHA256 = "7d8fee6713a94dc14f814d8a00e829c679e4f5b948aebf90178bdd6115c55672"
+SPEC_SHA256 = "da9b6e3a95a6abcb03d9abe57cfa3243516096d815fd62e0d9867f8c33f63f04"
 
 @dataclass(frozen=True, slots=True)
 class ProductionNode:

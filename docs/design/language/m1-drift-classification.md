@@ -571,3 +571,34 @@ Pins are permanent: `spec/grammar-guards-persona.pin` (47/47),
   hashes re-pinned incl. the consequential test-file pin; post-repin
   audit **405/405/0/0** — session log §13.11,
   `xm8-hash-audit-post-repin.txt`).
+---
+
+## 10. WS-LE LE-M2 reserved-word growth — `define` (2026-12-21)
+
+**Commission:** `AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M2-IMMUTABLE-DEFINE-PUBLICATION-IMPLEMENTATION-AND-ACCEPTANCE-COMMISSION-01`
+(Executor: Zed FM-M7 Fugue-Fast; Authority: figurativelycthulhu).
+
+**G3 finding:** reserved-word set grew 113 → 114 (`define` added; verified by
+live pin word count before and after the addition). Classification required by
+the G3 guard before ratification.
+
+**Classification: Spec Wins** — an Authority-authorised spec extension in which
+the EBNF keyword list (`spec/chord.ebnf` `KeyWord`) and the generated G4 token
+set (`DEFINE : 'define' ;`, generator `grammar_text`) moved together through
+the single authoritative pipeline (LE-M2 commission §9: canonical EBNF →
+generator reconciliation → `reconcile_grammar.py --check` →
+`rebuild_chord_parser.sh`, ANTLR 4.13.2). Runtime reality follows the spec;
+no reservation drift exists and no previously-valid identifier reliance is
+broken by design (the word `define` was previously unreserved only as an
+unused-authoring surface; existing `let` semantics are unchanged).
+
+**Scope of the keyword:**
+- `DEFINE` joins `mapKey` per the LANG-D14 item-4 parity step (G4 guard).
+- `ScenaBindingStmt ::= ("let" | "define") _ Identifier _ "=" _ Expression ;`
+  — `let` semantics unchanged; `define` is the LE-M2 immutable
+  execution-scoped single-assignment publication.
+- `FOR`/`EACH`/`ON`/`ERROR` remain deliberately absent (fail-closed posture,
+  COMMISSION-02 6.2; WS-LE LE-M3/LE-M4 reserved).
+
+**Guard evidence:** `reconcile_grammar.py --check` G1–G7 green post-classification
+(LE-M2 implementation report D03).

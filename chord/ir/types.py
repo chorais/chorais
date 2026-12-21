@@ -924,6 +924,12 @@ class BindingDeclIR:
     """WS6-D D2-L3 (COMMISSION-02 §8, IMP-04/LANG-D11): one immutable lexical
     ``let`` binding carried on its stage scope.
 
+    WS-LE LE-M2: the same IR row also carries ``define`` publications via the
+    additive ``kind`` field ('let' | 'define'). The ``'let'`` default keeps
+    every pre-existing constructor call and serialised shape byte-identical.
+    Publication semantics (single-assignment execution-scoped namespace) are
+    enforced at the runtime seam, not here — this field is carriage only.
+
     ``value`` carries the validated typed operand dict (literal/reference/
     expression) following the accepted D2-L2 DependencyIR.predicate carriage
     precedent — one canonical operand representation through IR → ScenaAST
@@ -936,6 +942,7 @@ class BindingDeclIR:
     name: str
     value: dict[str, Any]
     source_order: int = 0
+    kind: str = "let"
 
 
 @dataclass(slots=True, init=False)

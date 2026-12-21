@@ -569,8 +569,10 @@ scenaStageItem
 // bodies — never inside with/as (parallel fork) bodies — so parallel-block
 // conditionals are grammatically impossible (determinism, LANG-D07).
 
+// WS-LE LE-M2: DEFINE publishes an immutable execution-scoped value once;
+// LET remains the stage/branch-local lexical binding (unchanged semantics).
 scenaBindingStmt
-    : LET IDENTIFIER ASSIGN expression
+    : (LET | DEFINE) IDENTIFIER ASSIGN expression
     ;
 
 scenaConditionalStmt
@@ -1176,6 +1178,9 @@ mapKey
     | WHERE
     | SELECT
     | POLICY
+    // WS-LE LE-M2 (LANG-D14 item-4 parity): DEFINE joins mapKey with the
+    // other statement keywords so keyword-surface authoring does not regress.
+    | DEFINE
     | LET
     | IF
     | ELSE
@@ -1342,11 +1347,14 @@ IO_SCHEMA               : 'io_schema' ;
 IO_MULTIPLICITY         : 'io_multiplicity' ;
 
 // WS6-D D2 new keyword tokens (LANG-D02 token-delta table). Placed before
-// IDENTIFIER so keywords win longest-match/priority. FOR/DEFINE/EACH/ON/ERROR
+// IDENTIFIER so keywords win longest-match/priority. FOR/EACH/ON/ERROR
 // are deliberately absent (fail-closed posture, COMMISSION-02 6.2).
+// DEFINE is admitted by WS-LE LE-M2 (immutable define publication);
+// for each and on_error remain unauthored (LE-M3/LE-M4 reserved).
 WHERE               : 'where' ;
 SELECT              : 'select' ;
 POLICY              : 'policy' ;
+DEFINE              : 'define' ;
 LET                 : 'let' ;
 IF                  : 'if' ;
 ELSE                : 'else' ;
@@ -1368,9 +1376,9 @@ GT                  : '>' ;
 // WS6-D D2 typed-expression operator tokens (LANG-D06). GTE/LTE precede
 // GT/LT-style single-char matches; ANTLR longest-match resolves '>=' '>='
 // correctly in any order, but explicit ordering documents intent.
-// ASSIGN ('=') is the let-binding separator (spec/chord.ebnf ScenaBindingStmt
-// already authored "="); ANTLR longest-match keeps '==' on EQ regardless of
-// declaration order, but ASSIGN precedes EQ to document the intent.
+// ASSIGN ('=') is the let/define binding separator (spec/chord.ebnf
+// ScenaBindingStmt already authored "="); ANTLR longest-match keeps '==' on EQ
+// regardless of declaration order, but ASSIGN precedes EQ to document intent.
 ASSIGN              : '=' ;
 EQ                  : '==' ;
 NEQ                 : '!=' ;

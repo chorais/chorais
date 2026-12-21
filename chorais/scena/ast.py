@@ -263,6 +263,26 @@ def _walk_conditional_tool_targets(conditional_payloads: list[dict[str, Any]]) -
     return targets
 
 
+def _scena_binding_decl_payload(decl: Any) -> dict[str, Any]:
+    """WS-LE LE-M2: materialise one stage binding declaration, add-only.
+
+    Historical contract (WS6-D D2-L3): the fixed-key dict
+    ``{type, name, value, source_order}`` is byte-identical for ``let``.
+    ``define`` declarations (``BindingDeclIR.kind == 'define'``) carry the
+    additional ``kind`` key so the runtime publication seam can distinguish
+    the authored construct — without it the materialisation would silently
+    degrade a define to a let (EBC-1 class failure)."""
+    payload = {
+        "type": "binding_decl",
+        "name": decl.name,
+        "value": copy.deepcopy(decl.value),
+        "source_order": decl.source_order,
+    }
+    if getattr(decl, "kind", "let") == "define":
+        payload["kind"] = "define"
+    return payload
+
+
 @dataclass(frozen=True)
 class StageAST:
     name: str
@@ -672,12 +692,7 @@ class ScenaAST:
             stage_binding_decls = getattr(stage, "binding_decls", None) or []
             if stage_binding_decls:
                 stage_config["binding_decls"] = [
-                    {
-                        "type": "binding_decl",
-                        "name": decl.name,
-                        "value": copy.deepcopy(decl.value),
-                        "source_order": decl.source_order,
-                    }
+                    _scena_binding_decl_payload(decl)
                     for decl in sorted(
                         stage_binding_decls,
                         key=lambda decl: (decl.source_order, decl.name),

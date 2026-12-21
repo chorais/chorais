@@ -28,6 +28,7 @@
     "continue",
     "custom",
     "defaults",
+    "define",
     "deny",
     "description",
     "deterministic",

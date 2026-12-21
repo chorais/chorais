@@ -3746,7 +3746,12 @@ class IRBuilder:
 # stage_executor imports effective_builder lazily precisely to avoid the
 # import cycle). Divergence is caught by the reconciliation assertion in
 # tests/unit/test_ws6d_d2l3_expressions.py.
-WS3_BINDING_ROOT_NAMES = frozenset({"inputs", "stages", "joins", "memory", "error"})
+# WS-LE LE-M2: ``definitions`` joins the mirrored root vocabulary as the
+# read-only consumption root for the execution-scoped immutable define
+# publication namespace (runtime WS3A_BINDING_ROOTS remains authoritative;
+# the reconciliation assertion in test_ws6d_d2l3_expressions.py keeps the
+# mirror aligned).
+WS3_BINDING_ROOT_NAMES = frozenset({"inputs", "stages", "joins", "memory", "error", "definitions"})
 
 _BINDING_LITERAL_VALUE_TYPES = frozenset({"integer", "number", "string", "boolean", "null"})
 _BINDING_REFERENCE_SEGMENT_KINDS = frozenset({"field", "index", "computed_index"})
@@ -3937,6 +3942,17 @@ def _build_stage_binding_decls(binding_decls: Any, *, stage_name: str) -> list[B
                 "empty name"
             )
         name = name.strip()
+        # WS-LE LE-M2: additive kind carriage ('let' | 'define'); absence
+        # keeps the historical let shape. Unknown kinds fail closed so a
+        # future construct cannot silently degrade to a publication or a
+        # lexical binding.
+        decl_kind = raw.get("kind", "let")
+        if decl_kind not in ("let", "define"):
+            raise ValueError(
+                f"Stage '{stage_name}' binding '{name}' carries unsupported "
+                f"binding kind {decl_kind!r}; the admitted kinds are "
+                "'let' (WS6-D D2-L3) and 'define' (WS-LE LE-M2)"
+            )
         if name in WS3_BINDING_ROOT_NAMES:
             raise ValueError(
                 f"Lexical binding '{name}' in stage '{stage_name}' collides "
@@ -4011,6 +4027,7 @@ def _build_stage_binding_decls(binding_decls: Any, *, stage_name: str) -> list[B
                 name=name,
                 value=copy.deepcopy(value),
                 source_order=source_order,
+                kind=str(raw.get("kind", "let")),
             )
         )
     result.sort(key=lambda decl: (decl.source_order, decl.name))
@@ -4236,6 +4253,20 @@ def _build_branch_binding_decl(
             "carries a lexical binding with an empty name"
         )
     name = name.strip()
+    # WS-LE LE-M2: publication is stage-level in the commissioned minimum.
+    # A define inside a conditional branch would publish into the execution
+    # namespace from a branch body without a deterministic stage-scope
+    # publication identity, so it is rejected at IR validation with a typed
+    # code. Branch/lexical-scoped publication is a recorded successor
+    # dependency, not a silent degradation to let.
+    if raw.get("kind", "let") == "define":
+        raise ValueError(
+            f"definition.branch_publication_rejected: 'define' in stage "
+            f"'{stage_name}' conditional '{conditional_path}' branch is not "
+            "authorised — publication is stage-level in the commissioned "
+            "minimum (WS-LE LE-M2); use 'let' for branch-local bindings or "
+            "hoist the define to the stage body"
+        )
     if name in WS3_BINDING_ROOT_NAMES:
         raise ValueError(
             f"Lexical binding '{name}' in stage '{stage_name}' conditional "

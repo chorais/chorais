@@ -67,7 +67,7 @@ KeyWord          ::= "persona" | "cluster" | "assembly" | "chorus"
                    | "partial" | "freeze" | "inheritance" | "visibility"
                    | "imports" | "capabilities" | "override"
                    | "strategy" | "where" | "select" | "policy"
-                   | "let" | "if" | "else" ;
+                   | "define" | "let" | "if" | "else" ;
 ReferencePart    ::= Identifier
                    | KeyWord ;
 /* WS6-D D2 addendum-01 (LANG-D18): bracket suffixes normalise to dotted
@@ -570,7 +570,10 @@ ScenaStageItem   ::= ScenaInvocationStmt
                    | ScenaBindingStmt
                    | ScenaConditionalStmt ;
 
-ScenaBindingStmt ::= "let" _ Identifier _ "=" _ Expression ;
+/* WS-LE LE-M2: define publishes an immutable execution-scoped value once
+   (single-assignment publication). let remains the stage/branch-local
+   lexical binding with unchanged semantics. */
+ScenaBindingStmt ::= ("let" | "define") _ Identifier _ "=" _ Expression ;
 
 ScenaConditionalStmt
                  ::= "if" _ Expression _ ScenaBranchBlock

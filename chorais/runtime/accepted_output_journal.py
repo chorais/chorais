@@ -606,6 +606,152 @@ def error_termination_record(
     return record
 
 
+# ---------------------------------------------------------------------------
+# WS-LE LE-M2: publication evidence (ADDITIVE schema, commission §6).
+#
+# The journal event-kind vocabulary is closed (commission §6): this section
+# adds ONE explicitly documented additive record namespace —
+# ``wsle-publication:1.0`` with the single event kind ``definition_published``
+# — mirroring the W7-M3 error-termination record contract exactly (identity
+# tuple, write-time digest verification, idempotent identical duplicates,
+# loud conflict on digest mismatch, deep-copy isolation). No pre-existing
+# record kind, identity tuple, digest algorithm or schema is changed.
+# ---------------------------------------------------------------------------
+
+WSLE_PUBLICATION_SCHEMA_VERSION = "wsle-publication:1.0"
+
+# Closed event-kind vocabulary for publication records (additive extension,
+# documented per commission §6). New kinds require separate Authority
+# direction; unknown values fail typed validation.
+WSLE_PUBLICATION_EVENT_KINDS: tuple[str, ...] = (
+    "definition_published",
+)
+
+# Closed publication disposition vocabulary. A publication record exists only
+# for a committed publication (evaluate → validate → publish is atomic at
+# the publication boundary); refused/duplicate attempts are NOT publication
+# records — they ride the existing binding_refused event kind with their
+# canonical code in metadata.
+WSLE_PUBLICATION_DISPOSITIONS: tuple[str, ...] = (
+    "published",
+)
+
+
+def _require_publication_string(field_name: str, value: Any) -> str:
+    """Require a non-empty string field; fail typed, never fabricate."""
+
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(
+            f"publication record field {field_name!r} must be a "
+            f"non-empty string, got {value!r}"
+        )
+    return value.strip()
+
+
+def publication_record(
+    *,
+    execution_id: str,
+    stage_id: str,
+    name: str,
+    source_order: int,
+    value_type: str,
+    value_digest: str,
+    provenance_reference: str,
+    disposition: str = "published",
+    event_kind: str = "definition_published",
+) -> dict[str, Any]:
+    """Authoritative publication evidence record builder (WS-LE LE-M2).
+
+    Keyword-only, additive evidence-only builder mirroring the W7-M3
+    ``error_termination_record`` style. Enforces the closed event-kind and
+    disposition vocabularies at construction time (unknown values fail typed
+    validation). The published VALUE itself is deliberately not carried in
+    the record payload — ``value_digest`` (canonical-JSON SHA-256 of the
+    published value) and ``value_type`` carry the typed value identity; the
+    materialised value lives in the execution-scoped publication namespace.
+
+    Evidence-only: the returned mapping records evidence about a publication;
+    it publishes nothing, mutates no namespace and alters no pre-existing
+    record's identity or digest.
+    """
+
+    execution_id = _require_publication_string("execution_id", execution_id)
+    stage_id = _require_publication_string("stage_id", stage_id)
+    name = _require_publication_string("name", name)
+    value_type = _require_publication_string("value_type", value_type)
+    value_digest = _require_publication_string("value_digest", value_digest)
+    provenance_reference = _require_publication_string(
+        "provenance_reference", provenance_reference
+    )
+    if not isinstance(source_order, int) or isinstance(source_order, bool):
+        raise TypeError("source_order must be an int")
+    if source_order < 0:
+        raise ValueError(
+            f"source_order must be non-negative, got {source_order!r}"
+        )
+    if event_kind not in WSLE_PUBLICATION_EVENT_KINDS:
+        raise ValueError(
+            "publication event_kind must be one of "
+            f"{WSLE_PUBLICATION_EVENT_KINDS}, got {event_kind!r}"
+        )
+    if disposition not in WSLE_PUBLICATION_DISPOSITIONS:
+        raise ValueError(
+            "publication disposition must be one of "
+            f"{WSLE_PUBLICATION_DISPOSITIONS}, got {disposition!r}"
+        )
+
+    record: dict[str, Any] = {
+        "schema_version": WSLE_PUBLICATION_SCHEMA_VERSION,
+        "event_reference": (
+            f"publication:{execution_id}:{stage_id}:"
+            f"{name}:{source_order}"
+        ),
+        "execution_id": execution_id,
+        "stage_id": stage_id,
+        "name": name,
+        "source_order": source_order,
+        "event_kind": event_kind,
+        "value_type": value_type,
+        "value_digest": value_digest,
+        "provenance_reference": provenance_reference,
+        "disposition": disposition,
+    }
+    return record
+
+
+@dataclass(frozen=True, slots=True)
+class PublicationRecord:
+    """One immutable publication evidence record (WS-LE LE-M2).
+
+    Identity: ``(execution_id, stage_id, name, source_order)`` — the
+    publication identity dimensions per commission §4 (execution identity,
+    originating stage, publication name, source-order position). The typed
+    value identity (``value_type`` + ``value_digest``) and provenance live in
+    the payload, not in the identity tuple.
+
+    Integrity: ``record_digest`` — canonical-JSON SHA-256 digest of
+    ``payload`` (same convention as every record in this journal), verified
+    at write time and recomputable for tamper detection.
+
+    Payload: the publication evidence mapping (schema
+    ``wsle-publication:1.0``; built by ``publication_record`` above).
+    Deep-copied on store and on retrieval (EMJ-S05 isolation).
+
+    ``record_version`` is ``1`` for the initial LE-M2 record shape.
+    """
+
+    # Identity
+    execution_id: str
+    stage_id: str
+    name: str
+    source_order: int
+    # Integrity
+    record_digest: str
+    # Payload (deep-copied by the journal on store and on retrieval)
+    payload: Mapping[str, Any]
+    record_version: int = 1
+
+
 @dataclass(frozen=True, slots=True)
 class AcceptedOutputRecord:
     """One accepted persona output, recorded at the acceptance boundary.
@@ -739,6 +885,12 @@ class AcceptedOutputJournal:
         # records. Separate namespace: no pre-existing identity tuple,
         # digest algorithm or record shape is changed.
         self._error_terminations: dict[tuple, ErrorTerminationRecord] = {}
+        # WS-LE LE-M2: publication evidence records keyed by
+        # (execution_id, stage_id, name, source_order), same scope/integrity
+        # contract as error-termination records. Separate namespace: no
+        # pre-existing identity tuple, digest algorithm or record shape is
+        # changed.
+        self._publications: dict[tuple, PublicationRecord] = {}
 
     @property
     def execution_id(self) -> str:
@@ -1466,6 +1618,191 @@ class AcceptedOutputJournal:
             invocation_index=record.invocation_index,
             event_kind=record.event_kind,
             event_sequence=record.event_sequence,
+            record_digest=record.record_digest,
+            payload=copy.deepcopy(record.payload),
+            record_version=record.record_version,
+        )
+
+    # ------------------------------------------------------------------
+    # WS-LE LE-M2: publication journalling (additive, evidence-only).
+
+    def record_publication(self, record: PublicationRecord) -> PublicationRecord:
+        """Record one publication evidence record; explicit duplicates.
+
+        Mirrors the error-termination ``record_error_termination`` contract
+        exactly: execution scope guard, schema-version validation, write-time
+        digest verification, idempotent identical duplicates and loud
+        ``JournalConflictError`` on digest conflict (no silent overwrite,
+        ever).
+
+        Evidence-only: recording evidence publishes nothing, mutates no
+        namespace and alters no pre-existing record's identity or digest.
+        """
+
+        frozen = self._frozen_publication(record)
+        if frozen.execution_id != self._execution_id:
+            raise ValueError(
+                "publication record execution identity mismatch: record "
+                f"execution_id {frozen.execution_id!r} does not match this "
+                f"journal's execution scope {self._execution_id!r}"
+            )
+        payload_schema = frozen.payload.get("schema_version")
+        if payload_schema != WSLE_PUBLICATION_SCHEMA_VERSION:
+            raise ValueError(
+                "publication record schema_version mismatch: expected "
+                f"{WSLE_PUBLICATION_SCHEMA_VERSION!r}, got {payload_schema!r}"
+            )
+        if _digest(frozen.payload) != frozen.record_digest:
+            raise ValueError(
+                "publication record integrity mismatch: recorded "
+                "record_digest does not match the record's payload"
+            )
+        key = (
+            frozen.execution_id,
+            frozen.stage_id,
+            frozen.name,
+            int(frozen.source_order),
+        )
+        with self._lock:
+            existing = self._publications.get(key)
+            if existing is not None:
+                if existing.record_digest != frozen.record_digest:
+                    raise JournalConflictError(
+                        "conflicting publication record for identity tuple "
+                        f"{key[1:]}: existing digest "
+                        f"{existing.record_digest} != incoming digest "
+                        f"{frozen.record_digest}"
+                    )
+                return self._isolated_publication(existing)
+            self._publications[key] = frozen
+        # EMJ-S05 deep-copy isolation: the write boundary hands out a
+        # mutation-isolated copy, never the stored record itself.
+        return self._isolated_publication(frozen)
+
+    def lookup_publication(
+        self, stage_id: str, name: str, source_order: int
+    ) -> PublicationRecord | None:
+        """Locate one stored publication record by identity (isolated copy)."""
+
+        key = (self._execution_id, stage_id, name, int(source_order))
+        with self._lock:
+            found = self._publications.get(key)
+        if found is None:
+            return None
+        return self._isolated_publication(found)
+
+    def publication_records(self) -> list[PublicationRecord]:
+        """All stored publication records (evidence helper; isolated)."""
+
+        with self._lock:
+            found = list(self._publications.values())
+        return [self._isolated_publication(record) for record in found]
+
+    def verify_publication_integrity(self, record: PublicationRecord) -> bool:
+        """Recompute the stored payload digest and compare (EMJ-S06 convention).
+
+        Mirrors ``verify_error_termination_integrity``: the record's identity
+        tuple locates the AUTHORITATIVE stored record; missing records fail
+        (``False``), never fabricate an acceptance.
+        """
+
+        with self._lock:
+            found = self._publications.get(
+                (
+                    record.execution_id,
+                    record.stage_id,
+                    record.name,
+                    int(record.source_order),
+                )
+            )
+        if found is None:
+            return False
+        return _digest(found.payload) == found.record_digest
+
+    def reconstruct_publication(
+        self, record: PublicationRecord
+    ) -> Mapping[str, Any]:
+        """Journal-backed reconstruction of one recorded publication (LE-M2).
+
+        Verifies the record's schema version and digest, verifies its
+        execution identity against this journal's scope, locates the
+        AUTHORITATIVE stored record by identity and hands out an isolated
+        deep copy of its payload. Zero provider, tool or Registry/CSP calls
+        are involved — this is a pure in-memory journal operation.
+
+        Fail-explicit:
+        * execution-identity mismatch → ``ValueError`` (cross-execution
+          isolation);
+        * schema-version mismatch → ``ValueError``;
+        * identity not found in this journal → ``ValueError`` (missing
+          recorded evidence);
+        * incoming record digest differing from the stored record →
+          ``JournalConflictError`` (conflicting recorded evidence);
+        * stored payload no longer hashing to its recorded digest →
+          ``ValueError`` (tampered evidence).
+        """
+
+        if record.execution_id != self._execution_id:
+            raise ValueError(
+                "publication reconstruction execution identity mismatch: "
+                f"record execution_id {record.execution_id!r} does not match "
+                f"this journal's execution scope {self._execution_id!r}"
+            )
+        key = (
+            record.execution_id,
+            record.stage_id,
+            record.name,
+            int(record.source_order),
+        )
+        with self._lock:
+            found = self._publications.get(key)
+        if found is None:
+            raise ValueError(
+                "publication reconstruction missing recorded evidence: "
+                f"no stored record for identity tuple {key[1:]}"
+            )
+        if record.record_digest != found.record_digest:
+            raise JournalConflictError(
+                "conflicting publication record for identity tuple "
+                f"{key[1:]}: existing digest {found.record_digest} != incoming "
+                f"digest {record.record_digest}"
+            )
+        payload_schema = found.payload.get("schema_version")
+        if payload_schema != WSLE_PUBLICATION_SCHEMA_VERSION:
+            raise ValueError(
+                "publication reconstruction schema_version mismatch: "
+                f"expected {WSLE_PUBLICATION_SCHEMA_VERSION!r}, got "
+                f"{payload_schema!r}"
+            )
+        if _digest(found.payload) != found.record_digest:
+            raise ValueError(
+                "publication reconstruction integrity failure: stored "
+                "payload digest does not match the recorded record_digest "
+                "(tampered evidence)"
+            )
+        return copy.deepcopy(dict(found.payload))
+
+    def _frozen_publication(self, record: PublicationRecord) -> PublicationRecord:
+        """Deep-copy the publication payload away from the caller's graph."""
+
+        return PublicationRecord(
+            execution_id=record.execution_id,
+            stage_id=record.stage_id,
+            name=record.name,
+            source_order=record.source_order,
+            record_digest=record.record_digest,
+            payload=copy.deepcopy(dict(record.payload)),
+            record_version=record.record_version,
+        )
+
+    def _isolated_publication(self, record: PublicationRecord) -> PublicationRecord:
+        """Hand out a mutation-isolated copy of a stored publication record."""
+
+        return PublicationRecord(
+            execution_id=record.execution_id,
+            stage_id=record.stage_id,
+            name=record.name,
+            source_order=record.source_order,
             record_digest=record.record_digest,
             payload=copy.deepcopy(record.payload),
             record_version=record.record_version,

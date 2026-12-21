@@ -934,6 +934,13 @@ class AsBlockAST(ASTNode):
 class BindingDeclAST(ASTNode):
     """WS6-D D2 (IMP-04): immutable lexical binding ``let name = expression``.
 
+    WS-LE LE-M2: the same grammar row also carries ``define name = expression``
+    — immutable execution-scoped single-assignment publication. ``kind``
+    distinguishes the two authored constructs ('let' | 'define'); the default
+    preserves every pre-existing ``let`` shape byte-identically and the
+    serialised dict carries the ``kind`` key only when it is ``'define'``
+    (add-only carriage, else-branch precedent).
+
     The binding value is carried as a typed expression operand dict (literal /
     reference / expression) so the IR builder can detect and fail-close on
     bindings until the D2-L3 runtime contract is accepted.
@@ -942,14 +949,20 @@ class BindingDeclAST(ASTNode):
     name: str
     value: Any
     source_order: int = 0
+    kind: str = 'let'
 
     def to_dict(self) -> Dict[str, Any]:
-        return {
+        d = {
             'type': 'binding_decl',
             'name': self.name,
             'value': _ast_to_data(self.value),
             'source_order': self.source_order,
         }
+        # WS-LE LE-M2: add-only kind carriage — lets keep their historical
+        # dict shape exactly; defines carry the explicit authored kind.
+        if self.kind == 'define':
+            d['kind'] = 'define'
+        return d
 
 
 @dataclass(slots=True)
@@ -1865,9 +1878,14 @@ class ASTBuilder(ChordVisitor):
         return None
 
     def visitScenaBindingStmt(self, ctx: ChordParser.ScenaBindingStmtContext):
+        # Grammar row (WS-LE LE-M2): (LET | DEFINE) IDENTIFIER ASSIGN expression
+        # — child 0 is the keyword token; its text distinguishes the authored
+        # construct. 'let' remains the default (historical shape preserved).
+        kind = 'define' if ctx.getChild(0).getText() == 'define' else 'let'
         return BindingDeclAST(
             name=ctx.IDENTIFIER().getText(),
             value=self.visit(ctx.expression()),
+            kind=kind,
         )
 
     def visitScenaConditionalStmt(self, ctx: ChordParser.ScenaConditionalStmtContext):

@@ -30,15 +30,18 @@ from chord.ir.types import PersonaIR
 # chorais.natos.execution_identity identity machinery only — no initialisation
 # cycle. Read-side replay consumption (EMR-II) is deliberately NOT wired
 # anywhere here; replay surfaces remain unchanged.
+from .canonical import canonical_digest
 from .accepted_output_journal import (
     build_accepted_output_record,
     error_termination_record,
     journal_for_execution,
+    publication_record,
     CollectiveOutcomeRecord,
     CollectiveResultRecord,
     ErrorTerminationRecord as JournalledErrorTermination,
     GovernanceEvidenceRecord as JournalledGovernanceEvidence,
     output_digest,
+    PublicationRecord,
 )
 # WS6-D D4b (commission AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D4B-CCE-
 # INTEGRATION-AND-THREE-MODE-ACCEPTANCE-COMMISSION-01): bounded consumer-side
@@ -371,7 +374,24 @@ WSLE_COMPUTED_INDEX_MAX_REWRITE_ROUNDS = 8
 WSLE_CANONICAL_INDEX_RE = re.compile(r"0|[1-9][0-9]*")
 # Bare lexical binding name (same identifier shape as authored lets).
 WSLE_LEXICAL_NAME_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
-WS3A_BINDING_ROOTS = frozenset({"inputs", "stages", "joins", "memory", "error"})
+# WS-LE LE-M2: ``definitions`` joins the operational AD-1 root vocabulary as
+# the read-only consumption root for the execution-scoped immutable define
+# publication namespace; resolution flows through the unchanged single WS-3
+# resolver (``_ws3a_resolve_reference``), subject to the same governance
+# preflight as every other root.
+WS3A_BINDING_ROOTS = frozenset({"inputs", "stages", "joins", "memory", "error", "definitions"})
+
+
+def _is_reserved_publication_name(name: str) -> bool:
+    """True when a define publication name is reserved (WS-LE LE-M2).
+
+    Reserved shapes: the reserved runtime-key prefix (``__``) and the WS-3
+    binding-root vocabulary itself (``inputs``/``stages``/``joins``/
+    ``memory``/``error``/``definitions``). Publications cannot shadow the
+    reserved namespaces they are consumed through.
+    """
+
+    return name.startswith("__") or name in WS3A_BINDING_ROOTS
 # Vocabulary-only roots (historical). ``joins`` became operational under
 # WS3-B and ``memory`` became operational under WS3-D, so the set is now
 # empty. The constant is retained as an accepted WS3-A surface; the memory
@@ -391,6 +411,17 @@ LEXICAL_BINDINGS_KEY = "__lexical_bindings__"
 # zero provider calls, zero side effects, no bindings published); the key
 # never escapes the stage (``stage_locals`` is cleared at stage end).
 CONDITIONAL_ROWS_KEY = "__conditional_rows__"
+# WS-LE LE-M2 (commission AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M2-IMMUTABLE-
+# DEFINE-PUBLICATION-IMPLEMENTATION-AND-ACCEPTANCE-COMMISSION-01): the
+# execution-scoped immutable publication namespace, stored in accumulated
+# outputs under this reserved key as ``{name: {value, type, stage_id,
+# source_order, execution_id, provenance, digest}}``. Values are published
+# exactly once by authored ``define`` statements (single assignment;
+# duplicate publication fails closed; no last-write-wins) and are consumed
+# downstream through the ``definitions`` WS-3 root. The namespace is
+# execution-scoped: it never escapes the originating execution and never
+# persists across executions (no hidden memory write, no mutable globals).
+DEFINITIONS_PUBLICATIONS_KEY = "__definitions__"
 
 WS3A_RESERVED_KEYS = frozenset(
     {
@@ -409,6 +440,10 @@ WS3A_RESERVED_KEYS = frozenset(
         # reserved author-facing carriage (B-G-1); branch rows reach the tool
         # executor only through this key, never through author-facing paths.
         CONDITIONAL_ROWS_KEY,
+        # WS-LE LE-M2: the execution-scoped define publication namespace is
+        # reserved author-facing carriage (B-G-1); published values are
+        # addressed by name through the ``definitions`` WS-3 root only.
+        DEFINITIONS_PUBLICATIONS_KEY,
     }
 )
 
@@ -8573,6 +8608,14 @@ class DefaultStageExecutor:
         stage declares no bindings, because conditional conditions and
         branch bodies evaluate against that scope (F-C03..F-C06 resolve
         ``${decision.reached}`` in stages that author no ``let``).
+
+        WS-LE LE-M2: ``define`` declarations (``kind == "define"``) evaluate
+        through the SAME accepted typed evaluator (single evaluator, no
+        second evaluator) but publish into the execution-scoped immutable
+        namespace under :data:`DEFINITIONS_PUBLICATIONS_KEY` instead of the
+        stage lexical scope. Publication ordering per commission §5:
+        evaluate → validate → publish → journal → expose. ``let`` carriage
+        is byte-identical to the D2-L3 contract.
         """
         config = stage.config if isinstance(stage.config, Mapping) else {}
         stage_id = stage.stage_id
@@ -8586,12 +8629,44 @@ class DefaultStageExecutor:
         )
         for source_order, declaration in enumerate(declarations):
             name = ""
+            kind = "let"
             if isinstance(declaration, Mapping):
                 name = str(declaration.get("name") or "")
+                raw_kind = declaration.get("kind")
+                if raw_kind is not None:
+                    kind = str(raw_kind)
             try:
-                bound_name, value = evaluate_binding_declaration(
-                    declaration, scope=scope, resolve_reference=resolve_reference
-                )
+                if kind == "define":
+                    # WS-LE LE-M2: define evaluates its value operand through
+                    # the accepted evaluator directly (no lexical bind — the
+                    # publication namespace, not the stage scope, is the
+                    # consumption surface). Unknown kinds are rejected at IR
+                    # construction (chord/ir/builder.py); a stray unknown kind
+                    # reaching here fails closed as a let-shape violation.
+                    if not isinstance(declaration, Mapping):
+                        raise ExpressionEvaluationError(
+                            code="binding.decl_shape",
+                            message=(
+                                f"binding declaration must be a dict, got "
+                                f"{type(declaration).__name__}"
+                            ),
+                        )
+                    value = evaluate_expression_operand(
+                        declaration.get("value"),
+                        scope=scope,
+                        resolve_reference=resolve_reference,
+                    )
+                    self._validate_definition_publication(
+                        context=context,
+                        state=state,
+                        stage=stage,
+                        name=name,
+                        source_order=source_order,
+                    )
+                else:
+                    bound_name, value = evaluate_binding_declaration(
+                        declaration, scope=scope, resolve_reference=resolve_reference
+                    )
             except ExpressionEvaluationError as exc:
                 error = canonical_error(
                     code=exc.code,
@@ -8618,6 +8693,20 @@ class DefaultStageExecutor:
                 )
                 return error, scope
             typed_category = _type_category(value)
+            if kind == "define":
+                publication_error = self._commit_definition_publication(
+                    context=context,
+                    state=state,
+                    stage=stage,
+                    name=name,
+                    source_order=source_order,
+                    value=value,
+                    typed_category=typed_category,
+                    events=events,
+                )
+                if publication_error is not None:
+                    return publication_error, scope
+                continue
             lexical_channel[bound_name] = {
                 "value": value,
                 "type": typed_category,
@@ -8641,6 +8730,185 @@ class DefaultStageExecutor:
             )
         state.stage_locals[LEXICAL_BINDINGS_KEY] = lexical_channel
         return None, scope
+
+    def _validate_definition_publication(
+        self,
+        *,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage: ExecutableStage,
+        name: str,
+        source_order: int,
+    ) -> None:
+        """Validate one ``define`` publication before commit (WS-LE LE-M2).
+
+        Commission §5 ordering: evaluate → validate → publish. Raises
+        :class:`ExpressionEvaluationError` with the commissioned canonical
+        codes so every refusal rides the shared ``binding_refused`` evidence
+        path; nothing is published when validation fails.
+
+        Checks, fail closed, in order:
+
+        * non-empty publication name (``binding.name_empty``);
+        * no publication inside a parallel-block stage — the parallel
+          coordinator executes block invocations under real concurrency, so
+          publication ordering would be nondeterministic; parallel
+          conflicts fail closed with no last-write-wins winner selection
+          (``definition.parallel_publication_rejected``, no locks, no
+          implicit parallel publication);
+        * reserved publication names — reserved runtime-key shape or the
+          WS-3 binding-root vocabulary, including the ``definitions`` root
+          itself (``definition.reserved_name_rejected``);
+        * duplicate publication of an already-published execution-scoped
+          name — single assignment, no overwrite, no last-write-wins
+          (``definition.duplicate_publication``).
+        """
+        stage_id = stage.stage_id
+        if not name:
+            raise ExpressionEvaluationError(
+                code="binding.name_empty",
+                message="a define publication requires a non-empty name",
+                details={"stage_id": stage_id, "source_order": source_order},
+            )
+        config = stage.config if isinstance(stage.config, Mapping) else {}
+        parallel_invocations = config.get("parallel_invocations")
+        if isinstance(parallel_invocations, (list, tuple)) and parallel_invocations:
+            raise ExpressionEvaluationError(
+                code="definition.parallel_publication_rejected",
+                message=(
+                    f"Stage {stage_id!r} is a parallel block stage; define "
+                    f"publication {name!r} is rejected because parallel "
+                    "publication ordering would be nondeterministic; parallel "
+                    "publication conflicts fail closed (no last-write-wins)"
+                ),
+                details={
+                    "stage_id": stage_id,
+                    "publication": name,
+                    "source_order": source_order,
+                },
+            )
+        if _is_reserved_publication_name(name):
+            raise ExpressionEvaluationError(
+                code="definition.reserved_name_rejected",
+                message=(
+                    f"Publication name {name!r} is reserved (reserved runtime "
+                    "key shape or WS-3 binding-root vocabulary); define "
+                    "publications cannot shadow reserved namespaces"
+                ),
+                details={
+                    "stage_id": stage_id,
+                    "publication": name,
+                    "source_order": source_order,
+                },
+            )
+        publications = state.accumulated_outputs.get(DEFINITIONS_PUBLICATIONS_KEY)
+        if isinstance(publications, Mapping) and name in publications:
+            raise ExpressionEvaluationError(
+                code="definition.duplicate_publication",
+                message=(
+                    f"Publication {name!r} already exists in this execution "
+                    "(single assignment); duplicate publication fails closed "
+                    "and never overwrites an accepted published value"
+                ),
+                details={
+                    "stage_id": stage_id,
+                    "publication": name,
+                    "source_order": source_order,
+                    "origin_stage_id": publications[name].get("stage_id"),
+                },
+            )
+
+    def _commit_definition_publication(
+        self,
+        *,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage: ExecutableStage,
+        name: str,
+        source_order: int,
+        value: Any,
+        typed_category: str,
+        events: list[RuntimeTraceEvent],
+    ) -> CanonicalError | None:
+        """Commit one immutable execution-scoped publication (WS-LE LE-M2).
+
+        Atomic at this boundary: the namespace entry is fully assembled
+        before the single dict assignment, so a failed evaluation or
+        validation never leaves a partially published value (commission §5).
+        Evidence rides the existing accepted-output journal through the
+        publication record contract (identity tuple
+        ``(execution_id, stage_id, name, source_order)``, write-time digest
+        verification) and the single additive ``definition_published`` trace
+        event kind (documented additive schema change, commission §6). The
+        published VALUE itself lives in the namespace; the journalled record
+        carries digest + type only.
+        """
+        stage_id = stage.stage_id
+        execution_id = str(getattr(context, "trace_id", "") or "")
+        value_digest = canonical_digest(value)
+        provenance_reference = f"stage:{stage_id}:define:{name}:{source_order}"
+        publications = state.accumulated_outputs.get(DEFINITIONS_PUBLICATIONS_KEY)
+        if publications is not None and not isinstance(publications, Mapping):
+            return canonical_error(
+                code="runtime.stage.unexpected_exception",
+                message=(
+                    "execution-scoped publication namespace state is invalid; "
+                    "publication fails closed"
+                ),
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage_id,
+                    "publication": name,
+                    "source_order": source_order,
+                },
+            )
+        if publications is None:
+            publications = {}
+            state.accumulated_outputs[DEFINITIONS_PUBLICATIONS_KEY] = publications
+        publications[name] = {
+            "value": value,
+            "type": typed_category,
+            "stage_id": stage_id,
+            "source_order": source_order,
+            "execution_id": execution_id,
+            "provenance": provenance_reference,
+            "digest": value_digest,
+        }
+        payload = publication_record(
+            execution_id=execution_id,
+            stage_id=stage_id,
+            name=name,
+            source_order=source_order,
+            value_type=typed_category,
+            value_digest=value_digest,
+            provenance_reference=provenance_reference,
+        )
+        journal = journal_for_execution(execution_id, self)
+        journal.record_publication(
+            PublicationRecord(
+                execution_id=execution_id,
+                stage_id=stage_id,
+                name=name,
+                source_order=source_order,
+                record_digest=output_digest(dict(payload)),
+                payload=payload,
+            )
+        )
+        self._emit_event(
+            state,
+            events,
+            event_kind="definition_published",
+            source="stage_executor",
+            stage_id=stage_id,
+            metadata={
+                "publication": name,
+                "type": typed_category,
+                "source_order": source_order,
+                "value_digest": value_digest,
+                "provenance": provenance_reference,
+            },
+        )
+        return None
 
     def _evaluate_stage_conditionals(
         self,
@@ -10624,6 +10892,36 @@ class DefaultStageExecutor:
             value = self._lookup_path(last_error, ".".join(segments[1:]))
             if value is None:
                 return None, unresolved("the attributable error has no such field"), {}
+            return value, None, {}
+        # WS-LE LE-M2: the ``definitions`` root resolves the execution-scoped
+        # immutable publication namespace populated by authored ``define``
+        # statements. Same WS3-A contract as every other root: governance
+        # preflight above, single resolver, deterministic lookup; missing
+        # publications fail through the shared ``unresolved`` boundary.
+        # Publications are consumed read-only — no write path exists through
+        # references.
+        if root == "definitions":
+            if len(segments) < 2:
+                return None, unresolved("the definitions root requires a publication name"), {}
+            publication_name = segments[1]
+            publications = state.accumulated_outputs.get(DEFINITIONS_PUBLICATIONS_KEY)
+            if not isinstance(publications, Mapping):
+                publications = {}
+            entry = publications.get(publication_name)
+            if not isinstance(entry, Mapping):
+                return None, unresolved(
+                    f"no publication named {publication_name!r} exists in this execution"
+                ), {}
+            if len(segments) == 2:
+                # Whole-reference consumption. A published null is typed
+                # absence carriage here (same as a whole-marker stages
+                # reference resolving to None); inside binding VALUE operands
+                # that absence fails closed at the existing
+                # ``binding.reference.absent`` boundary.
+                return entry.get("value"), None, {}
+            value = self._lookup_path(entry.get("value"), ".".join(segments[2:]))
+            if value is None:
+                return None, unresolved(f"publication {publication_name!r} has no such field"), {}
             return value, None, {}
         if root == "joins":
             return self._ws3b_resolve_join_reference(
