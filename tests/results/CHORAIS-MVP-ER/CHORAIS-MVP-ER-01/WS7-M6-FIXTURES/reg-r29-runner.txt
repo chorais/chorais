@@ -1,0 +1,34 @@
+=== F01 ===
+[PASS] R29-F01: Explicit authored model declaration preserved
+=== F02 ===
+[PASS] R29-F02: Authored 'default' not misrepresented as the actual model
+=== F03 ===
+[PASS] R29-F03: Runtime model resolution (persona-field declaration) resolved correctly
+=== F04 ===
+[PASS] R29-F04: Effective wire model matches the actual dispatched provider request
+=== F05 ===
+[PASS] R29-F05: Provider-reported model identity independently preserved
+=== F06 ===
+[PASS] R29-F06: Provider omits the model — explicit absence classification
+=== F07 ===
+[PASS] R29-F07: Provider reports an unexpected model — mismatch independently attributable
+=== F08 ===
+[PASS] R29-F08: Multiple stage invocations — no identity cross-contamination
+=== F09 ===
+[PASS] R29-F09: Member-carried invocations — correct per-member attribution
+=== F10 ===
+[PASS] R29-F10: Governance-refused invocation performs zero provider calls
+=== F11 ===
+[PASS] R29-F11: Unauthorised model — explicit rejection determination
+=== F12 ===
+[PASS] R29-F12: Transport failure — requested identity retained on the error evidence
+=== F13 ===
+[PASS] R29-F13: Journalled invocation — digest-valid model evidence
+=== F14 ===
+[PASS] R29-F14: Recorded replay — identical evidence reconstruction, zero provider calls
+=== F15 ===
+[PASS] R29-F15: Legacy record without model metadata — compatible absence handling
+=== F16 ===
+[PASS] R29-F16: Governed live production invocation — actual wire-model evidence
+
+R29 fixtures: 16/16 PASS

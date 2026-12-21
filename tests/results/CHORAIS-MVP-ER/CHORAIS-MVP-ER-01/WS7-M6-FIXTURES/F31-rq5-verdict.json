@@ -1,0 +1,20 @@
+{
+  "consumers": [
+    "chorais/runtime/accepted_output_journal.py (definition + namespace)",
+    "chorais/runtime/stage_executor.py:1669 (write-side)",
+    "tests/unit/test_ws6c_emr_collective_replay.py (accepted WS6-C replay promises)",
+    "tests/unit/test_ws6d_d4a_weighted_agreement.py",
+    "tests/unit/test_emr_accepted_output_journal.py"
+  ],
+  "integrity": true,
+  "roundtrip": {
+    "decision": "ship",
+    "members": [
+      "Analyst",
+      "Skeptic"
+    ],
+    "schema_version": "ws6c-collective-result:1.0"
+  },
+  "verdict": "RETAIN AS LEGACY CONTRACT",
+  "w7_m6_changes": "none \u2014 no CollectiveResultRecord surface touched"
+}

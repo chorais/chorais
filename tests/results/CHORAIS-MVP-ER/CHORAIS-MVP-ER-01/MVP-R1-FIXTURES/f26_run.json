@@ -1,8 +1,8 @@
 {
   "envelope_type": "runtime.success",
   "envelope_version": 1,
-  "execution_id": "350e9a20-df65-46d2-8069-86ca1dcd4cbc",
-  "namespace": "exec/350e9a20-df65-46d2-8069-86ca1dcd4cbc",
+  "execution_id": "325e6d4f-a639-48a4-a2ff-cd306c5d6317",
+  "namespace": "exec/325e6d4f-a639-48a4-a2ff-cd306c5d6317",
   "runtime_result": {
     "accumulated_outputs": {
       "__ws3b_join_results__": {
@@ -71,6 +71,23 @@
                 "provider_metadata": {
                   "invocation_count": 1,
                   "model": "default",
+                  "model_attribution": {
+                    "authored_provider": "mock-llm",
+                    "effective_wire_model": "default",
+                    "evidence": {
+                      "authored_model": "unavailable",
+                      "authored_provider": "observed",
+                      "effective_wire_model": "observed",
+                      "persona_field_model": "unavailable",
+                      "persona_field_provider": "unavailable",
+                      "provider_reported_model": "observed",
+                      "request_resolved_model": "observed",
+                      "request_resolved_provider": "observed"
+                    },
+                    "provider_reported_model": "default",
+                    "request_resolved_model": "default",
+                    "request_resolved_provider": "mock-llm"
+                  },
                   "provider": "mock"
                 }
               }
@@ -144,6 +161,23 @@
               "provider_metadata": {
                 "invocation_count": 1,
                 "model": "default",
+                "model_attribution": {
+                  "authored_provider": "mock-llm",
+                  "effective_wire_model": "default",
+                  "evidence": {
+                    "authored_model": "unavailable",
+                    "authored_provider": "observed",
+                    "effective_wire_model": "observed",
+                    "persona_field_model": "unavailable",
+                    "persona_field_provider": "unavailable",
+                    "provider_reported_model": "observed",
+                    "request_resolved_model": "observed",
+                    "request_resolved_provider": "observed"
+                  },
+                  "provider_reported_model": "default",
+                  "request_resolved_model": "default",
+                  "request_resolved_provider": "mock-llm"
+                },
                 "provider": "mock"
               }
             },
@@ -534,5 +568,5 @@
     ]
   },
   "source_file": "/Users/calum.shaw-mackay/dev/chorais/tests/fixtures/cluster/ws6b_cluster_typed.chord",
-  "trace_id": "54fbdc77-0467-4386-8bd1-0bea0c3e80e4"
+  "trace_id": "912c7bc0-56a1-4748-8f00-457a5aec0e05"
 }

@@ -1,0 +1,52 @@
+{
+  "codes": [
+    "replay.journal.accepted_output_reuse"
+  ],
+  "final_outcome": "success",
+  "payload": {
+    "flags": {
+      "admissibility_allowed": true,
+      "governance_revalidated": true,
+      "provider_reinvocation": false,
+      "reuse": true
+    },
+    "identity": {
+      "execution_id": "trace:ComponentExec",
+      "input_hash": "573c68a405e781e2fa435b98227e14943d67d5f88acbdfe3edf9f22c3ecdf6b0",
+      "invocation_index": 0,
+      "persona_name": "Analyst",
+      "persona_version": "1.0.0",
+      "schema_identity": "7710da74e2173f1d8d62b4aa313336018ae32a7c927937725716db994a758732",
+      "stage_id": "stage_Invoke"
+    },
+    "integrity": {
+      "materialisation": "structured",
+      "output_digest": "1e933f6dfc8959460c411c8040c3752a6b50e998a576130a75ee0a677f51764c",
+      "value_type_tokens": {
+        "count": "int",
+        "meta": {
+          "flag": "bool",
+          "nested": [
+            "int",
+            {
+              "deep": "float"
+            }
+          ],
+          "nothing": null
+        },
+        "summary": "string",
+        "tags": [
+          "string",
+          "string"
+        ]
+      }
+    },
+    "provenance": {
+      "acceptance": "accepted",
+      "governance": "ungoverned",
+      "governance_schema_version": null,
+      "model": null,
+      "provider": "mock-llm"
+    }
+  }
+}

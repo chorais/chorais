@@ -1,0 +1,9 @@
+{
+  "admissibility": false,
+  "codes": [
+    "RESTART_AUTHORIZATION_LEVEL_CHANGED",
+    "replay.journal.governance_refused"
+  ],
+  "final_outcome": "failed",
+  "record_digest": "a2bf2e9e2bde36c524769a1330ca2936b5a64165f39dbf8f6ba4d85fad983a2e"
+}

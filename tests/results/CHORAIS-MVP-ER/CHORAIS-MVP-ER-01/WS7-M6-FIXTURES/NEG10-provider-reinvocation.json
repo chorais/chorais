@@ -1,0 +1,12 @@
+{
+  "codes": [
+    "replay.journal.error_termination_reuse"
+  ],
+  "flags": {
+    "admissibility_allowed": true,
+    "governance_revalidated": true,
+    "provider_reinvocation": false,
+    "registry_rediscovery": false,
+    "reuse": true
+  }
+}

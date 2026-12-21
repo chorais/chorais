@@ -1,0 +1,7 @@
+{
+  "code": "replay.journal.execution_isolation_mismatch",
+  "codes": [
+    "replay.journal.execution_isolation_mismatch"
+  ],
+  "final_outcome": "failed"
+}

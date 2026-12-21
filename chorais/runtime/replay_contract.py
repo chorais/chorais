@@ -255,6 +255,28 @@ class CollectiveOutcomeSelection:
 
 
 @dataclass(frozen=True, slots=True)
+class ErrorTerminationSelection:
+    """Replay-selection identity for one journalled WS7 error-termination
+    record (W7-M6 evidence-integrity commission).
+
+    Mirrors the error-termination record identity tuple MINUS
+    ``execution_id``: the journal's execution scope is fixed by the carriage
+    handle, not by the selection (same convention as
+    ``AcceptedOutputSelection`` and ``CollectiveOutcomeSelection``).
+
+    The four identity dimensions are exactly the journal's
+    ``lookup_error_termination`` parameters; ``event_sequence`` keeps
+    multiple events within one (stage, invocation, kind) scope
+    deterministically addressable.
+    """
+
+    stage_id: str
+    invocation_index: int
+    event_kind: str
+    event_sequence: int
+
+
+@dataclass(frozen=True, slots=True)
 class AcceptedOutputCarriage:
     """Explicit journal carriage for journal-backed replay (EMR-II-A).
 
@@ -268,21 +290,29 @@ class AcceptedOutputCarriage:
     WS6-D D6 additive: ``collective_outcome_selection`` selects a journalled
     WS6-D collective-outcome record (including valid non-convergence and its
     institutional provenance chain) for replay-harness consumption (D6-09).
-    ``selection`` becomes OPTIONAL so existing accepted-output constructions
-    remain valid; a carriage must carry AT LEAST ONE of the two selections —
-    construction fails explicitly otherwise (fail-explicit, no silent
-    reinterpretation).
+    W7-M6 additive: ``error_termination_selection`` selects one journalled
+    WS7 error-termination record (``ws7-error-termination:1.0``) for
+    replay-harness consumption (evidence-integrity commission). ``selection``
+    becomes OPTIONAL so existing accepted-output constructions remain valid;
+    a carriage must carry AT LEAST ONE of the three selections — construction
+    fails explicitly otherwise (fail-explicit, no silent reinterpretation).
     """
 
     journal: AcceptedOutputJournal
     selection: AcceptedOutputSelection | None = None
     collective_outcome_selection: CollectiveOutcomeSelection | None = None
+    error_termination_selection: ErrorTerminationSelection | None = None
 
     def __post_init__(self) -> None:
-        if self.selection is None and self.collective_outcome_selection is None:
+        if (
+            self.selection is None
+            and self.collective_outcome_selection is None
+            and self.error_termination_selection is None
+        ):
             raise ValueError(
                 "AcceptedOutputCarriage requires at least one selection: "
-                "an accepted-output selection or a collective-outcome selection"
+                "an accepted-output selection, a collective-outcome selection "
+                "or an error-termination selection"
             )
 
 

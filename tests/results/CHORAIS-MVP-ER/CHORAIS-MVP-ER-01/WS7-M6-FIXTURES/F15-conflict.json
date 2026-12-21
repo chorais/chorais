@@ -1,0 +1,4 @@
+{
+  "error": "conflicting error-termination record for identity tuple ('stage_Invoke', 0, 'error_raised', 0): existing digest a2bf2e9e2bde36c524769a1330ca2936b5a64165f39dbf8f6ba4d85fad983a2e != incoming digest a698c0691f68e198e24f9c5cae6b19eb4ba550f1a26f0769c5f122b7cbe36753",
+  "first_digest": "a2bf2e9e2bde36c524769a1330ca2936b5a64165f39dbf8f6ba4d85fad983a2e"
+}

@@ -1,0 +1,43 @@
+[PASS] R1-F01: Execute accepted Chord through production CLI (map-form provider)
+[PASS] R1-F02: Write accepted envelope with sixteen mandatory metadata keys
+[PASS] R1-F03: Replay same envelope through production CLI
+[PASS] R1-F04: Compare original and replayed typed results (digest equality)
+[PASS] R1-F05: Repeat recorded replay (deterministic result)
+[PASS] R1-F06: Replay in a fresh CLI process (no in-memory journal dependence)
+[PASS] R1-F07: Accepted map-form provider (provider_id registry-entry semantics) replay
+[PASS] R1-F08: Accepted block-form provider live execution + replay round-trip
+[PASS] R1-F09: Ollama-recorded envelope replay with endpoint UNAVAILABLE (env stripped)
+[PASS] R1-F10: Malformed provider declaration (map without naming key) at the replay hydration layer
+[PASS] R1-F11: Unknown provider identity (no-such-backend) under replay
+[PASS] R1-F12: Provider identity mismatch: replay envelope whose recorded provider evidence names a different backend than the current source
+[PASS] R1-F13+F14+F15: Zero provider calls, zero memory/tool calls, zero registry rediscovery during replay (spy-instrumented)
+[PASS] R1-F17: Tampered envelope payload (execution_result mutated)
+[PASS] R1-F18: Missing mandatory metadata (lineage_id removed)
+[PASS] R1-F19: Incorrect lineage identity: envelope scena version 1.0.0 replayed against scena version 2.0.0 source
+[PASS] R1-F20: Incorrect execution identity: execution_result substituted from a second execution into the first envelope
+[PASS] R1-F21: Historical admission, current refusal: envelope replayed against a source that can no longer be admitted (profile resolution fails)
+[PASS] R1-F22: Historical refusal, current admission: refused execution must not fabricate historical success
+[PASS] R1-F23: Duplicate identical envelope replayed twice (idempotent)
+[PASS] R1-F24: Same envelope identity, conflicting payload
+[PASS] R1-F25: Legacy accepted replay envelope (replay-leg produced) replays again
+[PASS] R1-F26: WS6-C accepted typed output through production CLI replay
+[PASS] R1-F27: WS6-D-class collective outcome (cluster deliberation, selected/non-selected) through production replay
+[PASS] R1-F28: WS-3 downstream reference/binding through production CLI replay
+[PASS] R1-F29: M3-class error termination (unknown model) through production CLI
+[PASS] R1-F30: M1 governance evidence + replay metadata preserved verbatim through replay envelope
+[PASS] R1-F31: Existing CLI error diagnostics: no new traceback leak
+[PASS] R1-F32: Complete end-user replay scenario: production CLI round-trip + zero-call spies + tamper rejection + determinism (composite)
+[PASS] R1-NEG01: Missing envelope file
+[PASS] R1-NEG02: Invalid envelope JSON
+[PASS] R1-NEG05: Invalid provider declaration
+[PASS] R1-NEG10: Governance refusal
+[PASS] R1-NEG03: Missing mandatory metadata (persona_resolution_hash)
+[PASS] R1-NEG04: Unsupported schema version
+[PASS] R1-NEG06: Unknown provider identity under replay (no-such-backend)
+[PASS] R1-NEG07: Provider identity mismatch: recorded provider evidence vs current source provider declaration
+[PASS] R1-NEG08: Tampered execution result
+[PASS] R1-NEG09: Tampered lineage (emptied lineage_id)
+[PASS] R1-NEG11: Cross-execution identity mismatch (result substituted across executions)
+[PASS] R1-NEG12: Replay attempts live execution
+
+41/41 fixtures PASS — manifest.json written

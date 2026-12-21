@@ -1,8 +1,8 @@
 {
   "envelope_type": "runtime.error",
   "envelope_version": 1,
-  "execution_id": "920076e5-b2dd-402d-8e90-8eb19386147a",
-  "namespace": "exec/920076e5-b2dd-402d-8e90-8eb19386147a",
+  "execution_id": "13dded1b-606a-4d1d-ac39-c6fe629f6730",
+  "namespace": "exec/13dded1b-606a-4d1d-ac39-c6fe629f6730",
   "outputs": {},
   "outputs_failures": {
     "result": {
@@ -163,6 +163,23 @@
             "governance": "ungoverned",
             "materialisation": "parse_failed",
             "model": null,
+            "model_attribution": {
+              "authored_provider": "mock-llm",
+              "effective_wire_model": "default",
+              "evidence": {
+                "authored_model": "unavailable",
+                "authored_provider": "observed",
+                "effective_wire_model": "observed",
+                "persona_field_model": "unavailable",
+                "persona_field_provider": "unavailable",
+                "provider_reported_model": "observed",
+                "request_resolved_model": "observed",
+                "request_resolved_provider": "observed"
+              },
+              "provider_reported_model": "default",
+              "request_resolved_model": "default",
+              "request_resolved_provider": "mock-llm"
+            },
             "persona": {
               "name": "Analyst",
               "version": "1.0.0"
@@ -235,5 +252,5 @@
     ]
   },
   "source_file": "/Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/gov_refusal.chord",
-  "trace_id": "a1edf370-e7ee-40b4-bd23-1b09190683b1"
+  "trace_id": "00868e7c-78a6-48e4-88c9-58137fc3cf97"
 }

@@ -1,0 +1,19 @@
+probe wheel: chorais_probe-0.1.0-py3-none-any.whl sha256=514970af54132fa5…
+[PASS] R2-F01: Anchored tool stage — production CLI execution succeeds
+[PASS] R2-F02: Resolved arguments — correct typed values (string and number)
+[PASS] R2-F03: WS-3 reference in tool argument — correct binding
+[PASS] R2-F04: Typed tool result materialisation — accepted record shape
+[PASS] R2-F05: Tool output consumed downstream — correct WS-3 result
+[PASS] R2-F06: Multiple declared invocations — deterministic authored ordering
+[PASS] R2-F07: Governance-refused tool — zero tool calls
+[PASS] R2-F08: Unknown tool — explicit typed failure
+[PASS] R2-F09: Invalid arguments — explicit validation failure
+[PASS] R2-F10: Tool execution failure — canonical error and provenance
+[PASS] R2-F11: Tool invocation identity — existing metadata preserved, stable across runs
+[PASS] R2-F12: Replay capability boundary — explicit qualification; no false replay claim
+[PASS] R2-F13: Corrected onboarding example — production CLI (PASS WITH RECORDED LIMITATION)
+[PASS] R2-F14: Legacy provider execution — no regression
+[PASS] R2-F15: Restricted/destructive tool — no unauthorised side effect
+[PASS] R2-F16: End-user production conformance — observable accepted result
+
+{'PASS': 16} of 16 fixtures — manifest.json written

@@ -13,9 +13,9 @@
     "source_init_sha256": "64d623ef68f21ccbb2f5c94a82322854e4e1a5015bad072c49b3a2d67ee82706",
     "target": "/Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/probe-wheel-target",
     "wheel": "chorais_probe-0.1.0-py3-none-any.whl",
-    "wheel_sha256": "0eb46dbe09e6ea030483535f3984ad801262fac21f123361d48ee99e70c8217f"
+    "wheel_sha256": "514970af54132fa50a337baa579881f53db514f8c88ffbf8dd3af7e8a8be8a73"
   },
-  "repo_head": "99157e2b11c536c841cdad8094c92e148695337b",
+  "repo_head": "acdef99a10aa85cfc6eecb288f95d2313a87b982",
   "results": [
     {
       "cli_command": "chorais run tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f01_success.chord --output json",
@@ -34,7 +34,7 @@
       "fixture": "R2-F01",
       "governance_disposition": "governed admission; plugin policy admitted via CHORAIS_LOCAL_DEVELOPMENT_PLUGINS",
       "notes": "probe plugin wheel built by runner: chorais_probe-0.1.0-py3-none-any.whl",
-      "output_digest": "dde64568a0381214a2230129b8557fe23c26fe1b74cc2453c8cb6eb9784f68e6",
+      "output_digest": "bc71a780baa1ea111322fed1fecc3e97f9675d4a391396332fd9dea8a83108e7",
       "production_conformance_classification": "PRODUCTION-REACHABLE (end-user CLI, authorised plugin posture)",
       "provider_identity": "probe@0.1.0 (authorised local-development plugin)",
       "result": "PASS",
@@ -68,7 +68,7 @@
       "fixture": "R2-F02",
       "governance_disposition": "governed admission",
       "notes": "",
-      "output_digest": "75202b882708c8cd8ba890b9ba4c54c6ebedd8b5aded3de0085e77cc7db5993e",
+      "output_digest": "c8cca30d10a430e04f14a0e7813162ef579e8a6a06ebacc6c70117d3a2214127",
       "production_conformance_classification": "PRODUCTION-REACHABLE",
       "provider_identity": "probe@0.1.0",
       "result": "PASS",
@@ -101,7 +101,7 @@
       "fixture": "R2-F03",
       "governance_disposition": "governed admission",
       "notes": "",
-      "output_digest": "1d074b74adef0aba176165aa3f7f5b280b2d8458475b054136ee8dc43c160a35",
+      "output_digest": "0156f37474838565e16bbafb6c56717f28bffdc26c0d56ade40321d6057751cd",
       "production_conformance_classification": "PRODUCTION-REACHABLE",
       "provider_identity": "probe@0.1.0",
       "result": "PASS",
@@ -129,7 +129,7 @@
       "fixture": "R2-F04",
       "governance_disposition": "governed admission",
       "notes": "",
-      "output_digest": "04303f32bbe90e50fd5bf06d99c38ea0a9f49a5e58c8d181a811163000dee1b1",
+      "output_digest": "2aeee6c46d6f7bd46f345a8748368e12bab200125906b56700d92e3441a28fe5",
       "production_conformance_classification": "PRODUCTION-REACHABLE",
       "provider_identity": "probe@0.1.0",
       "result": "PASS",
@@ -164,7 +164,7 @@
       "fixture": "R2-F05",
       "governance_disposition": "governed admission",
       "notes": "",
-      "output_digest": "0ab6c295c95b8f39840b4be0a80a6b3ede94dc661a9c0fa9489d7f5681192b24",
+      "output_digest": "016ab12a7f927b40f1aa4010534420010ded7e8e321a9d030c4edd36a6727d1c",
       "production_conformance_classification": "PRODUCTION-REACHABLE",
       "provider_identity": "probe@0.1.0",
       "result": "PASS",
@@ -195,7 +195,7 @@
       "fixture": "R2-F06",
       "governance_disposition": "governed admission",
       "notes": "Accumulated outputs are keyed by tool name and keep only the LAST invocation per name (observed behaviour recorded); ordering evidence uses trace logical_time.",
-      "output_digest": "678bc94f3f2902008ea5bac77a397dc46d2255577388a029912e5ddcaae5279b",
+      "output_digest": "637d9fb68cc528c0bfcffe3397051bdfce6871e589b9d8046f83dcdcf6e73e71",
       "production_conformance_classification": "PRODUCTION-REACHABLE",
       "provider_identity": "probe@0.1.0",
       "result": "PASS",
@@ -378,7 +378,7 @@
           "tool_output": {
             "bridge": "chorais.runtime.plugin_invocation_bridge",
             "invocation_id": "818900647b8154a00bb91713c3236c38e861ae32d3b9893a0b7475a05d16cb60",
-            "latency_ms": 8.731124995392747,
+            "latency_ms": 7.187833994976245,
             "metadata": {
               "execution_model": "independent-shell-subprocess",
               "invocation_id": "818900647b8154a00bb91713c3236c38e861ae32d3b9893a0b7475a05d16cb60",
@@ -441,7 +441,7 @@
       "fixture": "R2-F12",
       "governance_disposition": "replay admissibility evaluated by the recorded replay contract (observed allowed=true for this envelope)",
       "notes": "PB-2 C10 limitations remain successor-owned: (1) tool-stage accepted-output journalling absent; (2) tool-stage provider evidence absent from the CLI envelope provider_resolution_hash (observed sha256-of-empty-object); (3) full tool-stage recorded replay (tamper rejection, eligibility gates, multi-tool-stage shapes, journal integration) remains unproven. This fixture records the observed boundary only: a single anchored tool stage recorded via --envelope-out replays in a fresh process with the plugin unavailable, reconstructing the identical tool record \u2014 i.e. zero tool reinvocation for this shape. No general tool-stage replay capability is claimed. Successor-owned per PB-2 assessment C10 and commission \u00a719.",
-      "output_digest": "fb37dd1c81683abbba9cd1e135915bcdf0480b5c6cc7e3fcd5428e28e9689702",
+      "output_digest": "59090b0cf8f0688d9ff7b0010d661ce40d30cc6cc3df0a6af08ed80cac997505",
       "production_conformance_classification": "LIMITATION-RECORDED \u2014 PARTIAL OBSERVATION ONLY",
       "provider_identity": "probe@0.1.0 (recorded); NOT reinvoked during replay (plugin absent)",
       "result": "PASS",
@@ -478,7 +478,7 @@
       "fixture": "R2-F13",
       "governance_disposition": "governed admission both postures; shipped example fails at provider binding, not at stage admission",
       "notes": "Recorded limitation (successor-owned, RC-WS5A-TOOL-BINDING-01): the corrected onboarding examples author provider_id: \"provider.default\" per the accepted registry contract, but the frozen chord grammar mapKey production cannot declare a dotted providers-block key, so provider.default cannot be resolved in the default CLI posture. The anchored tool-stage authoring pattern itself is production-executable as proven by the plugin-resolvable variant. No grammar, IR or runtime change was made (commission \u00a721).",
-      "output_digest": "a8c1bc9b3808568de3c8f77a004f899528df309a015608e7e49af046356ff15f",
+      "output_digest": "806f9d83e962fe12fa482e7dfc3495fd3d68ec2b36806b6be92475072572808f",
       "production_conformance_classification": "PASS-WITH-LIMITATION \u2014 ANCHORED FORM EXECUTES; PROVIDER DEFAULT BINDING BLOCKED BY FROZEN GRAMMAR",
       "provider_identity": "provider.default (shipped; unresolvable) / probe@0.1.0 (variant)",
       "result": "PASS",
@@ -508,7 +508,7 @@
       ],
       "expected": "Two fresh CLI runs exit 0 with equal execution_result digest after normalising the observed per-run concurrency-accounting variance; recorded replay reconstructs the exact result (accepted MVP-R1 replay contract); WS-1 golden loudness byte-unchanged (targeted regression)",
       "expected_vs_actual": {
-        "actual": "exits=0/0/0, two_run_digest_equal=True, run_vs_replay_digest_equal=True, observed_invocation_counts={\"a\": {\"Alpha\": 1, \"Zeta\": 2}, \"b\": {\"Alpha\": 2, \"Zeta\": 1}}",
+        "actual": "exits=0/0/0, two_run_digest_equal=True, run_vs_replay_digest_equal=True, observed_invocation_counts={\"a\": {\"Alpha\": 3, \"Zeta\": 1}, \"b\": {\"Alpha\": 2, \"Zeta\": 1}}",
         "expected": "exit 0 all; two-run digest equality (normalised); run-vs-replay digest exact equality"
       },
       "fixture": "R2-F14",
@@ -523,7 +523,7 @@
       "tool_identity": null,
       "typed_result": {
         "execution_result_digest": "f8f24a28acefdfc86f1c97cdc2210a5d95686c8148054b8947825f00b0258ae6",
-        "run_vs_replay_digest": "62d36b2b84f4363956ae9f077150dbbb20aff96b293ffeee9583f4e4a02b5112"
+        "run_vs_replay_digest": "e6f537a46cfd7df8101099eb10c731dd430321b2b49491332ff4f58098d4ca3f"
       }
     },
     {
@@ -578,7 +578,7 @@
       "fixture": "R2-F16",
       "governance_disposition": "governed admission",
       "notes": "",
-      "output_digest": "54262e18faffe7cb8f44a089e773cff473946f97d07c89f66976725da3b6670f",
+      "output_digest": "4f0979905e876a5e84974f0093632ad3437dbc587aaff93474f196a2fcdd343a",
       "production_conformance_classification": "PRODUCTION-CONFORMANT (end-user CLI flow, authorised plugin posture)",
       "provider_identity": "probe@0.1.0",
       "result": "PASS",

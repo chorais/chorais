@@ -1,0 +1,31 @@
+{
+  "evidence": {
+    "canonical_error_code": "runtime.provider.execution_failed",
+    "causal_chain_reference": "error-origin:provider:runtime.provider.execution_failed:stage_Invoke",
+    "governance_disposition": "unavailable",
+    "handling_disposition": "unavailable",
+    "origin_execution_scope": "provider",
+    "origin_subsystem": "provider",
+    "original_error_code": "PROVIDER-X-01",
+    "severity": "error"
+  },
+  "flags": {
+    "admissibility_allowed": true,
+    "governance_revalidated": true,
+    "provider_reinvocation": false,
+    "registry_rediscovery": false,
+    "reuse": true
+  },
+  "identity": {
+    "event_kind": "error_raised",
+    "event_reference": "error-termination:trace:M6Fixture:stage_Classify:2:error_raised:3",
+    "event_sequence": 3,
+    "execution_id": "trace:M6Fixture",
+    "invocation_index": 2,
+    "record_version": 1,
+    "stage_id": "stage_Classify"
+  },
+  "integrity": {
+    "record_digest": "dde5b27128add9e772861a17cc925d1dab08fd3bfae3c8bf8e44dcf3180dfeb0"
+  }
+}

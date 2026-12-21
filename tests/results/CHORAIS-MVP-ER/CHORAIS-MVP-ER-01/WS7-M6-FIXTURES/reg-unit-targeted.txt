@@ -1,0 +1,100 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 14%]
+....................................s................................... [ 17%]
+........................................................................ [ 20%]
+.............................................................. [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+......................................................... [ 48%]
+............................................................ [ 51%]
+.................................................................. [ 53%]
+.............................................. [ 55%]
+...................................................................... [ 58%]
+.................................................................... [ 61%]
+........................................................................ [ 64%]
+........................................................................ [ 67%]
+........................................................................ [ 70%]
+...............................FF....................................... [ 73%]
+........................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+.............................................................. [ 84%]
+...................................................................... [ 87%]
+.........................................................F............ [ 90%]
+................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+................................                                         [100%]
+=================================== FAILURES ===================================
+_ TestFixC08NoTransportOrGovernanceModification.test_exempt_surfaces_byte_identical_to_post_m7_baseline _
+
+self = <tests.unit.test_ws6c_m7_fix_native_format_correction.TestFixC08NoTransportOrGovernanceModification testMethod=test_exempt_surfaces_byte_identical_to_post_m7_baseline>
+
+    def test_exempt_surfaces_byte_identical_to_post_m7_baseline(self) -> None:
+        for path, expected in _BASELINE_DIGESTS.items():
+>           self.assertEqual(
+                _sha256(path),
+                expected,
+                f"{path} changed; transport/governance modification is prohibited",
+            )
+E           AssertionError: '46c21b2e48df73bd29a38e48577c7746d6b28ea9a1ec1b37df2c0fe8e18cdac0' != 'a283bce4b10d60fca1bb880bb95942efde4b052b285508e7590b3c674fb57d65'
+E           - 46c21b2e48df73bd29a38e48577c7746d6b28ea9a1ec1b37df2c0fe8e18cdac0
+E           + a283bce4b10d60fca1bb880bb95942efde4b052b285508e7590b3c674fb57d65
+E            : chorais/runtime/stage_executor.py changed; transport/governance modification is prohibited
+
+tests/unit/test_ws6c_m7_fix_native_format_correction.py:559: AssertionError
+_ TestFixC08NoTransportOrGovernanceModification.test_persona_executor_amendment_recorded _
+
+self = <tests.unit.test_ws6c_m7_fix_native_format_correction.TestFixC08NoTransportOrGovernanceModification testMethod=test_persona_executor_amendment_recorded>
+
+    def test_persona_executor_amendment_recorded(self) -> None:
+        # The newly authorised surface carries its ledgered post-correction
+        # digest (pre-correction baseline ad752a54…; M7-FIX ledger entry).
+        digest = _sha256("chorais/runtime/persona_executor.py")
+        self.assertNotEqual(
+            digest,
+            "ad752a54302e23c30cfe50288b17a76637cd84051501b6fedffdbf1e0f1b1277",
+        )
+>       self.assertEqual(
+            digest,
+            "12490bbe2b26517602e197556e3032fcd964138551715b94de3e9205f74be5c7",
+        )
+E       AssertionError: 'f07bb2e6aa91bfff14f9bd7994c142aa75db56cadf3ffb986d08a8c984c034d8' != '12490bbe2b26517602e197556e3032fcd964138551715b94de3e9205f74be5c7'
+E       - f07bb2e6aa91bfff14f9bd7994c142aa75db56cadf3ffb986d08a8c984c034d8
+E       + 12490bbe2b26517602e197556e3032fcd964138551715b94de3e9205f74be5c7
+
+tests/unit/test_ws6c_m7_fix_native_format_correction.py:573: AssertionError
+______ TestWs6dD5MultiroundDeliberation.test_ds18_xm8_manifest_unchanged _______
+
+self = <tests.unit.test_ws6d_d5_multiround_deliberation.TestWs6dD5MultiroundDeliberation testMethod=test_ds18_xm8_manifest_unchanged>
+
+    def test_ds18_xm8_manifest_unchanged(self) -> None:
+        """DS-18/D5-18: the frozen XM8 lockdown manifest is byte-identical
+        at 399 members — no D5 re-freeze, no membership change."""
+        manifest_path = (
+            Path(__file__).resolve().parents[1]
+            / "fixtures"
+            / "mvp"
+            / "lockdown_manifest.json"
+        )
+        digest = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+>       self.assertEqual(digest, _XM8_MANIFEST_SHA256)
+E       AssertionError: '43060214c39924d6334d220b506eba4db6db2ffcbcfc95a60b4f770c521daa1b' != '88747390c108686517767b9acb4dd7ebb275208d5199b2fd05ed7e522e83d922'
+E       - 43060214c39924d6334d220b506eba4db6db2ffcbcfc95a60b4f770c521daa1b
+E       + 88747390c108686517767b9acb4dd7ebb275208d5199b2fd05ed7e522e83d922
+
+tests/unit/test_ws6d_d5_multiround_deliberation.py:1045: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_ws6c_m7_fix_native_format_correction.py::TestFixC08NoTransportOrGovernanceModification::test_exempt_surfaces_byte_identical_to_post_m7_baseline
+FAILED tests/unit/test_ws6c_m7_fix_native_format_correction.py::TestFixC08NoTransportOrGovernanceModification::test_persona_executor_amendment_recorded
+FAILED tests/unit/test_ws6d_d5_multiround_deliberation.py::TestWs6dD5MultiroundDeliberation::test_ds18_xm8_manifest_unchanged
+3 failed, 2451 passed, 1 skipped, 9136 deselected, 97 subtests passed in 196.10s (0:03:16)

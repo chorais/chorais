@@ -358,6 +358,19 @@ class ReplayOrchestrator:
                     replay_lowering_events=replay_lowering_events,
                     governance=governance,
                 )
+            # W7-M6 additive: error-termination evidence replay is dispatched
+            # BEFORE the accepted-output path — one carriage can carry only
+            # one selection kind, and the error-termination path never falls
+            # through to provider simulation either.
+            if carriage.error_termination_selection is not None:
+                return self._run_error_termination_replay(
+                    allowed=allowed,
+                    diag_accumulator=diag_accumulator,
+                    identity_state=identity_state,
+                    replay_restart_events=replay_restart_events,
+                    replay_lowering_events=replay_lowering_events,
+                    governance=governance,
+                )
             return self._run_journal_backed_replay(
                 allowed=allowed,
                 diag_accumulator=diag_accumulator,
@@ -1300,6 +1313,429 @@ class ReplayOrchestrator:
                 diagnostics=diag_accumulator,
                 terminal_failure=False,
             ),
+        )
+
+        audit_record = governance.engine.last_audit_record
+        if audit_record is None:
+            raise RuntimeError("Replay governance evaluation produced no audit record")
+
+        replay_result = ReplayResult(
+            governance_decisions=replay_provenance.governance_chain,
+            diagnostics=diag_accumulator,
+            audit_record=audit_record,
+            trace_overlay=ExecutionTraceOverlay(
+                admissibility_decision=True,
+                diagnostics=diag_accumulator,
+            ),
+            final_outcome=replay_provenance.final_outcome,
+            schema_version=self.context.schema_version,
+        )
+
+        report = compare_provenance_bundles(self.original_provenance, replay_provenance)
+        report, replay_provenance = attach_canon_confidence(
+            replay_result=replay_result,
+            provenance=replay_provenance,
+            equivalence=report,
+        )
+        return replay_result, replay_provenance, report
+
+    def _run_error_termination_replay(
+        self,
+        *,
+        allowed: bool,
+        diag_accumulator: list[GovernanceDiagnostic],
+        identity_state: IdentityState,
+        replay_restart_events: list[RestartEvent],
+        replay_lowering_events: list[LoweringEvent],
+        governance: GovernanceInvoker,
+    ) -> tuple[ReplayResult, ProvenanceBundle, ReplayEquivalenceReport]:
+        """Consume one journalled WS7 error-termination record from the
+        carried journal (W7-M6 evidence-integrity commission — the mandatory
+        replay-harness consumption of ``ErrorTerminationRecord``).
+
+        Mirrors ``_run_collective_outcome_replay``'s consumption order and
+        fail-explicit posture; NO provider, tool or Registry/CSP call is
+        ever made and the result/bundle shapes are unchanged.
+
+        1. Refusal: current governance did not allow the replay — the
+           recorded evidence is NOT consumed and NOT published (C-4).
+        2. Selection: ``(stage_id, invocation_index, event_kind,
+           event_sequence)`` lookup in the journal's execution scope;
+           absence is classified explicitly (sequence, kind, invocation,
+           stage mismatch, missing record) — never substituted.
+        3. Execution-isolation, record integrity (stored payload digest vs
+           recorded digest) and schema-version verification
+           (``ws7-error-termination:1.0``).
+        4. Reuse: the recorded evidence is reconstructed as structural
+           evidence tokens (canonical/original error identities, severity,
+           origin, causal reference, handling/termination/transition
+           evidence) — recorded values are carried VERBATIM, never
+           re-resolved, re-classified or fabricated; absent optional
+           evidence is carried as absent.
+
+        Historical/current governance separation: the record's own
+        ``governance_disposition`` is preserved verbatim (historical);
+        current revalidation is evidenced separately by the payload flags.
+        """
+        carriage = self.accepted_output_carriage
+        assert carriage is not None
+        selection = carriage.error_termination_selection
+        assert selection is not None
+
+        if not allowed:
+            refusal = _provider_diagnostic(
+                code="replay.journal.governance_refused",
+                message=(
+                    "Journal-backed replay refused by current governance; "
+                    "error-termination evidence not published"
+                ),
+                details="error_termination_reuse=false;governance_revalidated=true",
+            )
+            return self._journal_failure_exit(
+                diag_accumulator=diag_accumulator,
+                identity_state=identity_state,
+                replay_restart_events=replay_restart_events,
+                replay_lowering_events=replay_lowering_events,
+                governance=governance,
+                diagnostic=refusal,
+                admissibility_allowed=False,
+                mismatch_description=(
+                    "Journal-backed replay refused by current governance; "
+                    "error-termination evidence not published"
+                ),
+                mismatch_original={"admissibility_decision": True},
+                mismatch_replay={
+                    "admissibility_decision": False,
+                    "failure_type": ReplayFailureType.JOURNAL_REUSE_FAILURE.value,
+                },
+            )
+
+        record = carriage.journal.lookup_error_termination(
+            selection.stage_id,
+            selection.invocation_index,
+            selection.event_kind,
+            selection.event_sequence,
+        )
+        if record is None:
+            # Explicit absence is classified against the journal's PUBLIC
+            # records accessor — never substituted, never fabricated.
+            recorded = carriage.journal.error_termination_records()
+            if any(
+                existing.stage_id == selection.stage_id
+                and existing.invocation_index == selection.invocation_index
+                and existing.event_kind == selection.event_kind
+                and existing.event_sequence != selection.event_sequence
+                for existing in recorded
+            ):
+                code = "replay.journal.error_termination_sequence_mismatch"
+                reason = (
+                    "recorded error-termination events for the selected "
+                    "(stage, invocation, kind) scope use different event "
+                    f"sequences than {selection.event_sequence!r}"
+                )
+            elif any(
+                existing.stage_id == selection.stage_id
+                and existing.invocation_index == selection.invocation_index
+                and existing.event_kind != selection.event_kind
+                for existing in recorded
+            ):
+                code = "replay.journal.error_termination_kind_mismatch"
+                reason = (
+                    "recorded error-termination events for the selected "
+                    "(stage, invocation) scope use different event kinds "
+                    f"than {selection.event_kind!r}"
+                )
+            elif any(
+                existing.stage_id == selection.stage_id
+                and existing.invocation_index != selection.invocation_index
+                for existing in recorded
+            ):
+                code = "replay.journal.error_termination_invocation_mismatch"
+                reason = (
+                    "recorded error-termination events for stage "
+                    f"{selection.stage_id!r} belong to different invocations "
+                    f"than {selection.invocation_index!r}"
+                )
+            elif any(existing.stage_id == selection.stage_id for existing in recorded):
+                code = "replay.journal.error_termination_stage_present"
+                reason = (
+                    "recorded error-termination events exist for stage "
+                    f"{selection.stage_id!r} but none matches the selection "
+                    "identity"
+                )
+            else:
+                code = "replay.journal.error_termination_missing_record"
+                reason = "no error-termination record matches the selection identity"
+            return self._journal_failure_exit(
+                diag_accumulator=diag_accumulator,
+                identity_state=identity_state,
+                replay_restart_events=replay_restart_events,
+                replay_lowering_events=replay_lowering_events,
+                governance=governance,
+                diagnostic=_provider_diagnostic(
+                    code=code,
+                    message=(
+                        "Journal-backed replay could not reuse error-termination "
+                        "evidence: no record matches the selection identity"
+                    ),
+                    details=reason,
+                ),
+                admissibility_allowed=True,
+                mismatch_description=(
+                    "Journal-backed replay failed to reuse the error-termination "
+                    f"evidence ({code})"
+                ),
+                mismatch_original={
+                    "expected_selection": {
+                        "stage_id": selection.stage_id,
+                        "invocation_index": selection.invocation_index,
+                        "event_kind": selection.event_kind,
+                        "event_sequence": selection.event_sequence,
+                    }
+                },
+                mismatch_replay={
+                    "failure_type": ReplayFailureType.JOURNAL_REUSE_FAILURE.value,
+                    "code": code,
+                },
+            )
+
+        # Defence in depth (EMJ-S01): the journal scope guard already pins
+        # records to the journal's execution identity; a mismatch here means
+        # the storage contract was violated upstream and must fail loudly.
+        if record.execution_id != carriage.journal.execution_id:
+            return self._journal_failure_exit(
+                diag_accumulator=diag_accumulator,
+                identity_state=identity_state,
+                replay_restart_events=replay_restart_events,
+                replay_lowering_events=replay_lowering_events,
+                governance=governance,
+                diagnostic=_provider_diagnostic(
+                    code="replay.journal.execution_isolation_mismatch",
+                    message=(
+                        "Journal-backed replay found an error-termination "
+                        "record belonging to another execution"
+                    ),
+                    details=(
+                        f"record_execution_id={record.execution_id};"
+                        f"journal_execution_id={carriage.journal.execution_id}"
+                    ),
+                ),
+                admissibility_allowed=True,
+                mismatch_description=(
+                    "Journal-backed replay failed execution isolation "
+                    "verification for the error-termination evidence"
+                ),
+                mismatch_original={
+                    "expected_execution_id": carriage.journal.execution_id
+                },
+                mismatch_replay={
+                    "failure_type": ReplayFailureType.JOURNAL_REUSE_FAILURE.value,
+                    "code": "replay.journal.execution_isolation_mismatch",
+                },
+            )
+
+        if not carriage.journal.verify_error_termination_integrity(record):
+            return self._journal_failure_exit(
+                diag_accumulator=diag_accumulator,
+                identity_state=identity_state,
+                replay_restart_events=replay_restart_events,
+                replay_lowering_events=replay_lowering_events,
+                governance=governance,
+                diagnostic=_provider_diagnostic(
+                    code="replay.journal.error_termination_integrity_mismatch",
+                    message=(
+                        "Journal-backed replay found a corrupted "
+                        "error-termination record"
+                    ),
+                    details=(
+                        f"record_digest={record.record_digest};"
+                        "integrity=failed"
+                    ),
+                ),
+                admissibility_allowed=True,
+                mismatch_description=(
+                    "Journal-backed replay failed integrity verification "
+                    "for the error-termination evidence"
+                ),
+                mismatch_original={
+                    "expected_record_digest": record.record_digest
+                },
+                mismatch_replay={
+                    "failure_type": ReplayFailureType.JOURNAL_REUSE_FAILURE.value,
+                    "code": "replay.journal.error_termination_integrity_mismatch",
+                },
+            )
+
+        payload_data = record.payload
+        recorded_schema = payload_data.get("schema_version")
+        if recorded_schema != "ws7-error-termination:1.0":
+            return self._journal_failure_exit(
+                diag_accumulator=diag_accumulator,
+                identity_state=identity_state,
+                replay_restart_events=replay_restart_events,
+                replay_lowering_events=replay_lowering_events,
+                governance=governance,
+                diagnostic=_provider_diagnostic(
+                    code="replay.journal.error_termination_schema_mismatch",
+                    message=(
+                        "Journal-backed replay found an error-termination "
+                        "record with an unknown record schema"
+                    ),
+                    details=f"recorded_schema={recorded_schema!r}",
+                ),
+                admissibility_allowed=True,
+                mismatch_description=(
+                    "Journal-backed replay failed schema verification for "
+                    "the error-termination evidence"
+                ),
+                mismatch_original={
+                    "expected_schema": "ws7-error-termination:1.0"
+                },
+                mismatch_replay={
+                    "failure_type": ReplayFailureType.JOURNAL_REUSE_FAILURE.value,
+                    "code": "replay.journal.error_termination_schema_mismatch",
+                },
+            )
+
+        # Reuse path: distinct, attributable reuse evidence. Recorded
+        # evidence identities are carried VERBATIM — never re-resolved,
+        # re-classified or fabricated; absent optional evidence is omitted
+        # (mandatory absence semantics).
+        evidence_payload: dict[str, object] = {
+            "canonical_error_code": payload_data.get("canonical_error_code"),
+            "severity": payload_data.get("severity"),
+            "origin_subsystem": payload_data.get("origin_subsystem"),
+            "origin_execution_scope": payload_data.get("origin_execution_scope"),
+            "causal_chain_reference": payload_data.get("causal_chain_reference"),
+            "handling_disposition": payload_data.get("handling_disposition"),
+            "governance_disposition": payload_data.get("governance_disposition"),
+            # Exactly one of the two original-identity dimensions is present
+            # by construction (builder XOR contract); both keys are carried
+            # only when the record carries them.
+            **(
+                {"original_error_code": payload_data["original_error_code"]}
+                if "original_error_code" in payload_data
+                else {}
+            ),
+            **(
+                {
+                    "original_code_absent_reason": payload_data[
+                        "original_code_absent_reason"
+                    ]
+                }
+                if "original_code_absent_reason" in payload_data
+                else {}
+            ),
+            **(
+                {"termination_kind": payload_data["termination_kind"]}
+                if "termination_kind" in payload_data
+                else {}
+            ),
+            **(
+                {"termination_reason": payload_data["termination_reason"]}
+                if "termination_reason" in payload_data
+                else {}
+            ),
+            **(
+                {"transition_reference": payload_data["transition_reference"]}
+                if "transition_reference" in payload_data
+                else {}
+            ),
+            **(
+                {"effective_priority": payload_data["effective_priority"]}
+                if "effective_priority" in payload_data
+                else {}
+            ),
+            **(
+                {"selection_reason": payload_data["selection_reason"]}
+                if "selection_reason" in payload_data
+                else {}
+            ),
+        }
+        payload = {
+            "identity": {
+                "execution_id": record.execution_id,
+                "stage_id": record.stage_id,
+                "invocation_index": record.invocation_index,
+                "event_kind": record.event_kind,
+                "event_sequence": record.event_sequence,
+                "record_version": record.record_version,
+                "event_reference": payload_data.get("event_reference"),
+            },
+            "integrity": {
+                "record_digest": record.record_digest,
+            },
+            "evidence": evidence_payload,
+            "flags": {
+                "reuse": True,
+                "governance_revalidated": True,
+                "admissibility_allowed": True,
+                "provider_reinvocation": False,
+                "registry_rediscovery": False,
+            },
+        }
+        payload_json = canonical_json(payload)
+        diag_accumulator.append(
+            _provider_diagnostic(
+                code="replay.journal.error_termination_reuse",
+                message=(
+                    "Error-termination evidence reused from the execution "
+                    "journal; provider, tool and Registry rediscovery not "
+                    "invoked"
+                ),
+                details=payload_json,
+            )
+        )
+        reuse_event = OperationalEvent(
+            at=_ts_with_offset(_base_ts(), 50),
+            kind="error_termination_reuse",
+            details=payload_json,
+        )
+
+        # Recorded termination semantics are RECONSTRUCTED, not re-derived:
+        # a recorded terminate_error/terminate_success event maps to the
+        # matching outcome; every other recorded event (error_raised,
+        # error_classified, transition_selected, next_stage) left the
+        # recorded execution running, so the replay outcome derives from
+        # current revalidation exactly as the other reuse paths do.
+        if (
+            record.event_kind == "termination"
+            and payload_data.get("termination_kind") == "terminate_error"
+        ):
+            replay_outcome = ScenaOutcome.FAILED
+        elif (
+            record.event_kind == "termination"
+            and payload_data.get("termination_kind") == "terminate_success"
+        ):
+            replay_outcome = ScenaOutcome.SUCCESS
+        else:
+            replay_outcome = _derive_outcome(
+                allowed=True,
+                context=self.context,
+                diagnostics=diag_accumulator,
+                terminal_failure=False,
+            )
+
+        replay_provenance = replace(
+            self.original_provenance,
+            identity_chain=identity_state.replay_identity_chain,
+            restart_chain=RestartEventChain(events=replay_restart_events),
+            lowering_chain=LoweringEventChain(events=replay_lowering_events),
+            operational_chain=replace(
+                self.original_provenance.operational_chain,
+                events=[
+                    *self.original_provenance.operational_chain.events,
+                    reuse_event,
+                ],
+            ),
+            # Provider chain remains the ORIGINAL events: nothing was
+            # invoked during error-termination evidence replay.
+            governance_chain=_governance_chain_from_diagnostics(
+                diagnostics=diag_accumulator,
+                permission_drift_detected=self.context.scena_snapshot.permission_drift_detected,
+                lowered=self.context.scena_snapshot.lowered,
+            ),
+            final_outcome=replay_outcome,
         )
 
         audit_record = governance.engine.last_audit_record

@@ -18,7 +18,7 @@
         "f01_run.json",
         "f01_run.err"
       ],
-      "notes": "cmd=python -m chorais.cli.main run /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three.chord --envelope-out /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three_env.json pid=21900"
+      "notes": "cmd=python -m chorais.cli.main run /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three.chord --envelope-out /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three_env.json pid=41012"
     },
     {
       "fixture": "R1-F02",
@@ -41,7 +41,7 @@
         "f03_replay.json",
         "f03_replay.err"
       ],
-      "notes": "cmd=python -m chorais.cli.main run /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three.chord --mode replay --envelope-in /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three_env.json pid=21906"
+      "notes": "cmd=python -m chorais.cli.main run /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three.chord --mode replay --envelope-in /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three_env.json pid=41027"
     },
     {
       "fixture": "R1-F04",
@@ -52,7 +52,7 @@
       "evidence_files": [
         "f03_replay.json"
       ],
-      "notes": "env=22ec604c5475828b1e264812b6e4b9ad7c0874920604275461bb44579e9fbb5d replay=22ec604c5475828b1e264812b6e4b9ad7c0874920604275461bb44579e9fbb5d"
+      "notes": "env=62d36b2b84f4363956ae9f077150dbbb20aff96b293ffeee9583f4e4a02b5112 replay=62d36b2b84f4363956ae9f077150dbbb20aff96b293ffeee9583f4e4a02b5112"
     },
     {
       "fixture": "R1-F05",
@@ -63,7 +63,7 @@
       "evidence_files": [
         "f05_replay2.json"
       ],
-      "notes": "first=22ec604c5475828b1e264812b6e4b9ad7c0874920604275461bb44579e9fbb5d repeat=22ec604c5475828b1e264812b6e4b9ad7c0874920604275461bb44579e9fbb5d"
+      "notes": "first=62d36b2b84f4363956ae9f077150dbbb20aff96b293ffeee9583f4e4a02b5112 repeat=62d36b2b84f4363956ae9f077150dbbb20aff96b293ffeee9583f4e4a02b5112"
     },
     {
       "fixture": "R1-F06",

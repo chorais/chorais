@@ -1,0 +1,691 @@
+................................................ [ 20%]
+..................................................................... [ 49%]
+........................................................................ [ 80%]
+..............................................                              [100%]
+=================================== FAILURES ===================================
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/runtime/admissibility.py') _
+
+self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_matches_frozen_hashes_and_versions>
+
+    def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
+        manifest = _load_manifest()
+    
+        self.assertEqual(manifest["version"], "X.M.8")
+        self.assertEqual(manifest["status"], "locked")
+        self.assertEqual(
+            manifest["locked_surfaces"],
+            {
+                "grammar_version": "HITL-3-BATCH-M",
+                "ebnf_version": "HITL-3-BATCH-M",
+                "ir_version": "HITL-3-BATCH-M",
+                "scena_version": "X.M.3",
+                "governance_metadata_version": "X.M.3",
+                "runtime_surface_version": "X.M.4",
+                "documentation_version": "X.M.8",
+                "test_corpus_version": "X.M.8",
+            },
+        )
+    
+        files = manifest["files"]
+        self.assertIsInstance(files, dict)
+        self.assertTrue(files, "expected a non-empty lockdown manifest")
+    
+        for rel_path, expected_hash in files.items():
+            with self.subTest(path=rel_path):
+                path = ROOT / rel_path
+                self.assertTrue(path.is_file(), f"missing locked file: {rel_path}")
+>               self.assertEqual(_sha256(path), expected_hash)
+E               AssertionError: 'b8d145fddc52df75e5365ec99f8796b1376127d79d5f3d66db0428894e9699e4' != 'ed242a1325051dbeed22d37a2dbd4aa446726814d6b644e8dc3f3145dde17aee'
+E               - b8d145fddc52df75e5365ec99f8796b1376127d79d5f3d66db0428894e9699e4
+E               + ed242a1325051dbeed22d37a2dbd4aa446726814d6b644e8dc3f3145dde17aee
+
+tests/mvp/test_xm8_lockdown.py:72: AssertionError
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/runtime/errors.py') _
+
+self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_matches_frozen_hashes_and_versions>
+
+    def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
+        manifest = _load_manifest()
+    
+        self.assertEqual(manifest["version"], "X.M.8")
+        self.assertEqual(manifest["status"], "locked")
+        self.assertEqual(
+            manifest["locked_surfaces"],
+            {
+                "grammar_version": "HITL-3-BATCH-M",
+                "ebnf_version": "HITL-3-BATCH-M",
+                "ir_version": "HITL-3-BATCH-M",
+                "scena_version": "X.M.3",
+                "governance_metadata_version": "X.M.3",
+                "runtime_surface_version": "X.M.4",
+                "documentation_version": "X.M.8",
+                "test_corpus_version": "X.M.8",
+            },
+        )
+    
+        files = manifest["files"]
+        self.assertIsInstance(files, dict)
+        self.assertTrue(files, "expected a non-empty lockdown manifest")
+    
+        for rel_path, expected_hash in files.items():
+            with self.subTest(path=rel_path):
+                path = ROOT / rel_path
+                self.assertTrue(path.is_file(), f"missing locked file: {rel_path}")
+>               self.assertEqual(_sha256(path), expected_hash)
+E               AssertionError: '8a2aaa3194c052811a3c2098e4bd9f05cbca93ee880d161a5ef9d24b21dfcf1a' != 'd588943629d66683bd68fa71b59c61cbe4e5c67d453116e196e5d519a9f64c9c'
+E               - 8a2aaa3194c052811a3c2098e4bd9f05cbca93ee880d161a5ef9d24b21dfcf1a
+E               + d588943629d66683bd68fa71b59c61cbe4e5c67d453116e196e5d519a9f64c9c
+
+tests/mvp/test_xm8_lockdown.py:72: AssertionError
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/runtime/persona_executor.py') _
+
+self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_matches_frozen_hashes_and_versions>
+
+    def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
+        manifest = _load_manifest()
+    
+        self.assertEqual(manifest["version"], "X.M.8")
+        self.assertEqual(manifest["status"], "locked")
+        self.assertEqual(
+            manifest["locked_surfaces"],
+            {
+                "grammar_version": "HITL-3-BATCH-M",
+                "ebnf_version": "HITL-3-BATCH-M",
+                "ir_version": "HITL-3-BATCH-M",
+                "scena_version": "X.M.3",
+                "governance_metadata_version": "X.M.3",
+                "runtime_surface_version": "X.M.4",
+                "documentation_version": "X.M.8",
+                "test_corpus_version": "X.M.8",
+            },
+        )
+    
+        files = manifest["files"]
+        self.assertIsInstance(files, dict)
+        self.assertTrue(files, "expected a non-empty lockdown manifest")
+    
+        for rel_path, expected_hash in files.items():
+            with self.subTest(path=rel_path):
+                path = ROOT / rel_path
+                self.assertTrue(path.is_file(), f"missing locked file: {rel_path}")
+>               self.assertEqual(_sha256(path), expected_hash)
+E               AssertionError: 'f07bb2e6aa91bfff14f9bd7994c142aa75db56cadf3ffb986d08a8c984c034d8' != '12490bbe2b26517602e197556e3032fcd964138551715b94de3e9205f74be5c7'
+E               - f07bb2e6aa91bfff14f9bd7994c142aa75db56cadf3ffb986d08a8c984c034d8
+E               + 12490bbe2b26517602e197556e3032fcd964138551715b94de3e9205f74be5c7
+
+tests/mvp/test_xm8_lockdown.py:72: AssertionError
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/runtime/policy_violation_handler.py') _
+
+self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_matches_frozen_hashes_and_versions>
+
+    def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
+        manifest = _load_manifest()
+    
+        self.assertEqual(manifest["version"], "X.M.8")
+        self.assertEqual(manifest["status"], "locked")
+        self.assertEqual(
+            manifest["locked_surfaces"],
+            {
+                "grammar_version": "HITL-3-BATCH-M",
+                "ebnf_version": "HITL-3-BATCH-M",
+                "ir_version": "HITL-3-BATCH-M",
+                "scena_version": "X.M.3",
+                "governance_metadata_version": "X.M.3",
+                "runtime_surface_version": "X.M.4",
+                "documentation_version": "X.M.8",
+                "test_corpus_version": "X.M.8",
+            },
+        )
+    
+        files = manifest["files"]
+        self.assertIsInstance(files, dict)
+        self.assertTrue(files, "expected a non-empty lockdown manifest")
+    
+        for rel_path, expected_hash in files.items():
+            with self.subTest(path=rel_path):
+                path = ROOT / rel_path
+                self.assertTrue(path.is_file(), f"missing locked file: {rel_path}")
+>               self.assertEqual(_sha256(path), expected_hash)
+E               AssertionError: '6f8cba7aa1079b09634442f870e0bfbab0a5946d3a7a124a1718d48cca823328' != '96d216a85aab84ad53b294922772f1116a4816a2d549c3ba923105ca72bc614f'
+E               - 6f8cba7aa1079b09634442f870e0bfbab0a5946d3a7a124a1718d48cca823328
+E               + 96d216a85aab84ad53b294922772f1116a4816a2d549c3ba923105ca72bc614f
+
+tests/mvp/test_xm8_lockdown.py:72: AssertionError
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/runtime/provider_adapter.py') _
+
+self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_matches_frozen_hashes_and_versions>
+
+    def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
+        manifest = _load_manifest()
+    
+        self.assertEqual(manifest["version"], "X.M.8")
+        self.assertEqual(manifest["status"], "locked")
+        self.assertEqual(
+            manifest["locked_surfaces"],
+            {
+                "grammar_version": "HITL-3-BATCH-M",
+                "ebnf_version": "HITL-3-BATCH-M",
+                "ir_version": "HITL-3-BATCH-M",
+                "scena_version": "X.M.3",
+                "governance_metadata_version": "X.M.3",
+                "runtime_surface_version": "X.M.4",
+                "documentation_version": "X.M.8",
+                "test_corpus_version": "X.M.8",
+            },
+        )
+    
+        files = manifest["files"]
+        self.assertIsInstance(files, dict)
+        self.assertTrue(files, "expected a non-empty lockdown manifest")
+    
+        for rel_path, expected_hash in files.items():
+            with self.subTest(path=rel_path):
+                path = ROOT / rel_path
+                self.assertTrue(path.is_file(), f"missing locked file: {rel_path}")
+>               self.assertEqual(_sha256(path), expected_hash)
+E               AssertionError: '6a84cc8a92dd51189ff86bd21216d5a54f6d2f57421515966a387a7ab5997116' != 'db474001e6c6c1e5ef7d1fd8485cf7bebfc0e65bff2d9591d0bbec27646054ed'
+E               - 6a84cc8a92dd51189ff86bd21216d5a54f6d2f57421515966a387a7ab5997116
+E               + db474001e6c6c1e5ef7d1fd8485cf7bebfc0e65bff2d9591d0bbec27646054ed
+
+tests/mvp/test_xm8_lockdown.py:72: AssertionError
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/runtime/replay_contract.py') _
+
+self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_matches_frozen_hashes_and_versions>
+
+    def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
+        manifest = _load_manifest()
+    
+        self.assertEqual(manifest["version"], "X.M.8")
+        self.assertEqual(manifest["status"], "locked")
+        self.assertEqual(
+            manifest["locked_surfaces"],
+            {
+                "grammar_version": "HITL-3-BATCH-M",
+                "ebnf_version": "HITL-3-BATCH-M",
+                "ir_version": "HITL-3-BATCH-M",
+                "scena_version": "X.M.3",
+                "governance_metadata_version": "X.M.3",
+                "runtime_surface_version": "X.M.4",
+                "documentation_version": "X.M.8",
+                "test_corpus_version": "X.M.8",
+            },
+        )
+    
+        files = manifest["files"]
+        self.assertIsInstance(files, dict)
+        self.assertTrue(files, "expected a non-empty lockdown manifest")
+    
+        for rel_path, expected_hash in files.items():
+            with self.subTest(path=rel_path):
+                path = ROOT / rel_path
+                self.assertTrue(path.is_file(), f"missing locked file: {rel_path}")
+>               self.assertEqual(_sha256(path), expected_hash)
+E               AssertionError: '4ed52378d0fad8ef68cb37ae080e479538ed3444321d6f0c9e10832e53f41da7' != '7dfacc7d9b260a4a15e814542d8b1f9981fbe5bd142e8d49a51f6b45deb5ba17'
+E               - 4ed52378d0fad8ef68cb37ae080e479538ed3444321d6f0c9e10832e53f41da7
+E               + 7dfacc7d9b260a4a15e814542d8b1f9981fbe5bd142e8d49a51f6b45deb5ba17
+
+tests/mvp/test_xm8_lockdown.py:72: AssertionError
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/runtime/replay_harness.py') _
+
+self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_matches_frozen_hashes_and_versions>
+
+    def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
+        manifest = _load_manifest()
+    
+        self.assertEqual(manifest["version"], "X.M.8")
+        self.assertEqual(manifest["status"], "locked")
+        self.assertEqual(
+            manifest["locked_surfaces"],
+            {
+                "grammar_version": "HITL-3-BATCH-M",
+                "ebnf_version": "HITL-3-BATCH-M",
+                "ir_version": "HITL-3-BATCH-M",
+                "scena_version": "X.M.3",
+                "governance_metadata_version": "X.M.3",
+                "runtime_surface_version": "X.M.4",
+                "documentation_version": "X.M.8",
+                "test_corpus_version": "X.M.8",
+            },
+        )
+    
+        files = manifest["files"]
+        self.assertIsInstance(files, dict)
+        self.assertTrue(files, "expected a non-empty lockdown manifest")
+    
+        for rel_path, expected_hash in files.items():
+            with self.subTest(path=rel_path):
+                path = ROOT / rel_path
+                self.assertTrue(path.is_file(), f"missing locked file: {rel_path}")
+>               self.assertEqual(_sha256(path), expected_hash)
+E               AssertionError: '0a38fbc49a962fb594f143f8e801bc4496f5e85e9226ed8781be92c990167780' != '20583ffe61de055196ce760aee4a533dba64632eda82c4b285222799a7896578'
+E               - 0a38fbc49a962fb594f143f8e801bc4496f5e85e9226ed8781be92c990167780
+E               + 20583ffe61de055196ce760aee4a533dba64632eda82c4b285222799a7896578
+
+tests/mvp/test_xm8_lockdown.py:72: AssertionError
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/runtime/runtime_classes.py') _
+
+self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_matches_frozen_hashes_and_versions>
+
+    def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
+        manifest = _load_manifest()
+    
+        self.assertEqual(manifest["version"], "X.M.8")
+        self.assertEqual(manifest["status"], "locked")
+        self.assertEqual(
+            manifest["locked_surfaces"],
+            {
+                "grammar_version": "HITL-3-BATCH-M",
+                "ebnf_version": "HITL-3-BATCH-M",
+                "ir_version": "HITL-3-BATCH-M",
+                "scena_version": "X.M.3",
+                "governance_metadata_version": "X.M.3",
+                "runtime_surface_version": "X.M.4",
+                "documentation_version": "X.M.8",
+                "test_corpus_version": "X.M.8",
+            },
+        )
+    
+        files = manifest["files"]
+        self.assertIsInstance(files, dict)
+        self.assertTrue(files, "expected a non-empty lockdown manifest")
+    
+        for rel_path, expected_hash in files.items():
+            with self.subTest(path=rel_path):
+                path = ROOT / rel_path
+                self.assertTrue(path.is_file(), f"missing locked file: {rel_path}")
+>               self.assertEqual(_sha256(path), expected_hash)
+E               AssertionError: '4b1be93bacc2b8a1146eb72af3f8ad7143e082b101d12e96bbf4e14ea24b8d0b' != 'a18713dec7e1ed623dabfe6fd31e0b3d8b0e0007dce656d958d2e6f663f2ec63'
+E               - 4b1be93bacc2b8a1146eb72af3f8ad7143e082b101d12e96bbf4e14ea24b8d0b
+E               + a18713dec7e1ed623dabfe6fd31e0b3d8b0e0007dce656d958d2e6f663f2ec63
+
+tests/mvp/test_xm8_lockdown.py:72: AssertionError
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/runtime/stage_executor.py') _
+
+self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_matches_frozen_hashes_and_versions>
+
+    def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
+        manifest = _load_manifest()
+    
+        self.assertEqual(manifest["version"], "X.M.8")
+        self.assertEqual(manifest["status"], "locked")
+        self.assertEqual(
+            manifest["locked_surfaces"],
+            {
+                "grammar_version": "HITL-3-BATCH-M",
+                "ebnf_version": "HITL-3-BATCH-M",
+                "ir_version": "HITL-3-BATCH-M",
+                "scena_version": "X.M.3",
+                "governance_metadata_version": "X.M.3",
+                "runtime_surface_version": "X.M.4",
+                "documentation_version": "X.M.8",
+                "test_corpus_version": "X.M.8",
+            },
+        )
+    
+        files = manifest["files"]
+        self.assertIsInstance(files, dict)
+        self.assertTrue(files, "expected a non-empty lockdown manifest")
+    
+        for rel_path, expected_hash in files.items():
+            with self.subTest(path=rel_path):
+                path = ROOT / rel_path
+                self.assertTrue(path.is_file(), f"missing locked file: {rel_path}")
+>               self.assertEqual(_sha256(path), expected_hash)
+E               AssertionError: '46c21b2e48df73bd29a38e48577c7746d6b28ea9a1ec1b37df2c0fe8e18cdac0' != 'a283bce4b10d60fca1bb880bb95942efde4b052b285508e7590b3c674fb57d65'
+E               - 46c21b2e48df73bd29a38e48577c7746d6b28ea9a1ec1b37df2c0fe8e18cdac0
+E               + a283bce4b10d60fca1bb880bb95942efde4b052b285508e7590b3c674fb57d65
+
+tests/mvp/test_xm8_lockdown.py:72: AssertionError
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/runtime/tool_invoker.py') _
+
+self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_matches_frozen_hashes_and_versions>
+
+    def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
+        manifest = _load_manifest()
+    
+        self.assertEqual(manifest["version"], "X.M.8")
+        self.assertEqual(manifest["status"], "locked")
+        self.assertEqual(
+            manifest["locked_surfaces"],
+            {
+                "grammar_version": "HITL-3-BATCH-M",
+                "ebnf_version": "HITL-3-BATCH-M",
+                "ir_version": "HITL-3-BATCH-M",
+                "scena_version": "X.M.3",
+                "governance_metadata_version": "X.M.3",
+                "runtime_surface_version": "X.M.4",
+                "documentation_version": "X.M.8",
+                "test_corpus_version": "X.M.8",
+            },
+        )
+    
+        files = manifest["files"]
+        self.assertIsInstance(files, dict)
+        self.assertTrue(files, "expected a non-empty lockdown manifest")
+    
+        for rel_path, expected_hash in files.items():
+            with self.subTest(path=rel_path):
+                path = ROOT / rel_path
+                self.assertTrue(path.is_file(), f"missing locked file: {rel_path}")
+>               self.assertEqual(_sha256(path), expected_hash)
+E               AssertionError: '0c830a1598bc120d7fc2d65a4b21c41297687aba3cf2a15a6206429cb7db2442' != '4658f7762c51d844c8944b74111632e3abf1783ec3446f9b8449f33ab22fd7cf'
+E               - 0c830a1598bc120d7fc2d65a4b21c41297687aba3cf2a15a6206429cb7db2442
+E               + 4658f7762c51d844c8944b74111632e3abf1783ec3446f9b8449f33ab22fd7cf
+
+tests/mvp/test_xm8_lockdown.py:72: AssertionError
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/runtime/trace_governance.py') _
+
+self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_matches_frozen_hashes_and_versions>
+
+    def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
+        manifest = _load_manifest()
+    
+        self.assertEqual(manifest["version"], "X.M.8")
+        self.assertEqual(manifest["status"], "locked")
+        self.assertEqual(
+            manifest["locked_surfaces"],
+            {
+                "grammar_version": "HITL-3-BATCH-M",
+                "ebnf_version": "HITL-3-BATCH-M",
+                "ir_version": "HITL-3-BATCH-M",
+                "scena_version": "X.M.3",
+                "governance_metadata_version": "X.M.3",
+                "runtime_surface_version": "X.M.4",
+                "documentation_version": "X.M.8",
+                "test_corpus_version": "X.M.8",
+            },
+        )
+    
+        files = manifest["files"]
+        self.assertIsInstance(files, dict)
+        self.assertTrue(files, "expected a non-empty lockdown manifest")
+    
+        for rel_path, expected_hash in files.items():
+            with self.subTest(path=rel_path):
+                path = ROOT / rel_path
+                self.assertTrue(path.is_file(), f"missing locked file: {rel_path}")
+>               self.assertEqual(_sha256(path), expected_hash)
+E               AssertionError: '7dc3013aa5aaf9672d560659487bd2793c5c3cb8bdb2ebc59eee4c8c1559a9f2' != '1538c455c65fc45d85b28a20117381610ff8adc068d1715b8268da110bf1d80c'
+E               - 7dc3013aa5aaf9672d560659487bd2793c5c3cb8bdb2ebc59eee4c8c1559a9f2
+E               + 1538c455c65fc45d85b28a20117381610ff8adc068d1715b8268da110bf1d80c
+
+tests/mvp/test_xm8_lockdown.py:72: AssertionError
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/runtime/transition_router.py') _
+
+self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_matches_frozen_hashes_and_versions>
+
+    def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
+        manifest = _load_manifest()
+    
+        self.assertEqual(manifest["version"], "X.M.8")
+        self.assertEqual(manifest["status"], "locked")
+        self.assertEqual(
+            manifest["locked_surfaces"],
+            {
+                "grammar_version": "HITL-3-BATCH-M",
+                "ebnf_version": "HITL-3-BATCH-M",
+                "ir_version": "HITL-3-BATCH-M",
+                "scena_version": "X.M.3",
+                "governance_metadata_version": "X.M.3",
+                "runtime_surface_version": "X.M.4",
+                "documentation_version": "X.M.8",
+                "test_corpus_version": "X.M.8",
+            },
+        )
+    
+        files = manifest["files"]
+        self.assertIsInstance(files, dict)
+        self.assertTrue(files, "expected a non-empty lockdown manifest")
+    
+        for rel_path, expected_hash in files.items():
+            with self.subTest(path=rel_path):
+                path = ROOT / rel_path
+                self.assertTrue(path.is_file(), f"missing locked file: {rel_path}")
+>               self.assertEqual(_sha256(path), expected_hash)
+E               AssertionError: 'ec4b9d8e29678f08a97e0049ecde569d1807b74ab1a9f21c227f36ae2748eb7d' != 'dbb6bda9e759efdb7f41447fff4211ff31656dc9dc4ee66ae56a45d4c903dcdc'
+E               - ec4b9d8e29678f08a97e0049ecde569d1807b74ab1a9f21c227f36ae2748eb7d
+E               + dbb6bda9e759efdb7f41447fff4211ff31656dc9dc4ee66ae56a45d4c903dcdc
+
+tests/mvp/test_xm8_lockdown.py:72: AssertionError
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/scena/canonical.py') _
+
+self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_matches_frozen_hashes_and_versions>
+
+    def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
+        manifest = _load_manifest()
+    
+        self.assertEqual(manifest["version"], "X.M.8")
+        self.assertEqual(manifest["status"], "locked")
+        self.assertEqual(
+            manifest["locked_surfaces"],
+            {
+                "grammar_version": "HITL-3-BATCH-M",
+                "ebnf_version": "HITL-3-BATCH-M",
+                "ir_version": "HITL-3-BATCH-M",
+                "scena_version": "X.M.3",
+                "governance_metadata_version": "X.M.3",
+                "runtime_surface_version": "X.M.4",
+                "documentation_version": "X.M.8",
+                "test_corpus_version": "X.M.8",
+            },
+        )
+    
+        files = manifest["files"]
+        self.assertIsInstance(files, dict)
+        self.assertTrue(files, "expected a non-empty lockdown manifest")
+    
+        for rel_path, expected_hash in files.items():
+            with self.subTest(path=rel_path):
+                path = ROOT / rel_path
+                self.assertTrue(path.is_file(), f"missing locked file: {rel_path}")
+>               self.assertEqual(_sha256(path), expected_hash)
+E               AssertionError: 'a3f1b789e27f6a68c6012d3c0343850a26868339b3269eafa95d0efa51fa8c61' != 'e1c3bce6c74711381033231a69b868e5a3211dd771b02af24ee8f8375f27a642'
+E               - a3f1b789e27f6a68c6012d3c0343850a26868339b3269eafa95d0efa51fa8c61
+E               + e1c3bce6c74711381033231a69b868e5a3211dd771b02af24ee8f8375f27a642
+
+tests/mvp/test_xm8_lockdown.py:72: AssertionError
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/scena/canonicalisation/passes/error_normalisation.py') _
+
+self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_matches_frozen_hashes_and_versions>
+
+    def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
+        manifest = _load_manifest()
+    
+        self.assertEqual(manifest["version"], "X.M.8")
+        self.assertEqual(manifest["status"], "locked")
+        self.assertEqual(
+            manifest["locked_surfaces"],
+            {
+                "grammar_version": "HITL-3-BATCH-M",
+                "ebnf_version": "HITL-3-BATCH-M",
+                "ir_version": "HITL-3-BATCH-M",
+                "scena_version": "X.M.3",
+                "governance_metadata_version": "X.M.3",
+                "runtime_surface_version": "X.M.4",
+                "documentation_version": "X.M.8",
+                "test_corpus_version": "X.M.8",
+            },
+        )
+    
+        files = manifest["files"]
+        self.assertIsInstance(files, dict)
+        self.assertTrue(files, "expected a non-empty lockdown manifest")
+    
+        for rel_path, expected_hash in files.items():
+            with self.subTest(path=rel_path):
+                path = ROOT / rel_path
+                self.assertTrue(path.is_file(), f"missing locked file: {rel_path}")
+>               self.assertEqual(_sha256(path), expected_hash)
+E               AssertionError: '7b628f662319ed3f114cd3c341dda4148deaf4b74ce4a8276f716daed5eb2c40' != '1cedadd1326ff7ad8042d85638e89ecf0ff27c9c3bf95de8c5e00c6ffe6e9e00'
+E               - 7b628f662319ed3f114cd3c341dda4148deaf4b74ce4a8276f716daed5eb2c40
+E               + 1cedadd1326ff7ad8042d85638e89ecf0ff27c9c3bf95de8c5e00c6ffe6e9e00
+
+tests/mvp/test_xm8_lockdown.py:72: AssertionError
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/scena/canonicalisation/serialisation.py') _
+
+self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_matches_frozen_hashes_and_versions>
+
+    def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
+        manifest = _load_manifest()
+    
+        self.assertEqual(manifest["version"], "X.M.8")
+        self.assertEqual(manifest["status"], "locked")
+        self.assertEqual(
+            manifest["locked_surfaces"],
+            {
+                "grammar_version": "HITL-3-BATCH-M",
+                "ebnf_version": "HITL-3-BATCH-M",
+                "ir_version": "HITL-3-BATCH-M",
+                "scena_version": "X.M.3",
+                "governance_metadata_version": "X.M.3",
+                "runtime_surface_version": "X.M.4",
+                "documentation_version": "X.M.8",
+                "test_corpus_version": "X.M.8",
+            },
+        )
+    
+        files = manifest["files"]
+        self.assertIsInstance(files, dict)
+        self.assertTrue(files, "expected a non-empty lockdown manifest")
+    
+        for rel_path, expected_hash in files.items():
+            with self.subTest(path=rel_path):
+                path = ROOT / rel_path
+                self.assertTrue(path.is_file(), f"missing locked file: {rel_path}")
+>               self.assertEqual(_sha256(path), expected_hash)
+E               AssertionError: '0cc068a598beb3637371dc271a090d6adb273252fd729195c91bcacb5c3b36fd' != 'cee52e541d24357382cf618a0a341fa141584927eaaa4c06afa7478b573da57b'
+E               - 0cc068a598beb3637371dc271a090d6adb273252fd729195c91bcacb5c3b36fd
+E               + cee52e541d24357382cf618a0a341fa141584927eaaa4c06afa7478b573da57b
+
+tests/mvp/test_xm8_lockdown.py:72: AssertionError
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/scena/errors.py') _
+
+self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_matches_frozen_hashes_and_versions>
+
+    def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
+        manifest = _load_manifest()
+    
+        self.assertEqual(manifest["version"], "X.M.8")
+        self.assertEqual(manifest["status"], "locked")
+        self.assertEqual(
+            manifest["locked_surfaces"],
+            {
+                "grammar_version": "HITL-3-BATCH-M",
+                "ebnf_version": "HITL-3-BATCH-M",
+                "ir_version": "HITL-3-BATCH-M",
+                "scena_version": "X.M.3",
+                "governance_metadata_version": "X.M.3",
+                "runtime_surface_version": "X.M.4",
+                "documentation_version": "X.M.8",
+                "test_corpus_version": "X.M.8",
+            },
+        )
+    
+        files = manifest["files"]
+        self.assertIsInstance(files, dict)
+        self.assertTrue(files, "expected a non-empty lockdown manifest")
+    
+        for rel_path, expected_hash in files.items():
+            with self.subTest(path=rel_path):
+                path = ROOT / rel_path
+                self.assertTrue(path.is_file(), f"missing locked file: {rel_path}")
+>               self.assertEqual(_sha256(path), expected_hash)
+E               AssertionError: '288b857d9197640467f82fc38e4c83198e61cbb0434254d9272348c03e645dae' != '8e8554205641d1cb13e9cc6a1d91e9843feffb6c84cf752c1e0c38680047b797'
+E               - 288b857d9197640467f82fc38e4c83198e61cbb0434254d9272348c03e645dae
+E               + 8e8554205641d1cb13e9cc6a1d91e9843feffb6c84cf752c1e0c38680047b797
+
+tests/mvp/test_xm8_lockdown.py:72: AssertionError
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/runtime/accepted_output_journal.py') _
+
+self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_matches_frozen_hashes_and_versions>
+
+    def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
+        manifest = _load_manifest()
+    
+        self.assertEqual(manifest["version"], "X.M.8")
+        self.assertEqual(manifest["status"], "locked")
+        self.assertEqual(
+            manifest["locked_surfaces"],
+            {
+                "grammar_version": "HITL-3-BATCH-M",
+                "ebnf_version": "HITL-3-BATCH-M",
+                "ir_version": "HITL-3-BATCH-M",
+                "scena_version": "X.M.3",
+                "governance_metadata_version": "X.M.3",
+                "runtime_surface_version": "X.M.4",
+                "documentation_version": "X.M.8",
+                "test_corpus_version": "X.M.8",
+            },
+        )
+    
+        files = manifest["files"]
+        self.assertIsInstance(files, dict)
+        self.assertTrue(files, "expected a non-empty lockdown manifest")
+    
+        for rel_path, expected_hash in files.items():
+            with self.subTest(path=rel_path):
+                path = ROOT / rel_path
+                self.assertTrue(path.is_file(), f"missing locked file: {rel_path}")
+>               self.assertEqual(_sha256(path), expected_hash)
+E               AssertionError: '0f26bf1599761104ef97b6d0e77e630055e0f7a46434eb36b97d019acba2bb16' != '0269b66be35c789a7f2999b40b52cd36845538d306536838b29d538bd2ab532b'
+E               - 0f26bf1599761104ef97b6d0e77e630055e0f7a46434eb36b97d019acba2bb16
+E               + 0269b66be35c789a7f2999b40b52cd36845538d306536838b29d538bd2ab532b
+
+tests/mvp/test_xm8_lockdown.py:72: AssertionError
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/runtime/institutional_provenance.py') _
+
+self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_matches_frozen_hashes_and_versions>
+
+    def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
+        manifest = _load_manifest()
+    
+        self.assertEqual(manifest["version"], "X.M.8")
+        self.assertEqual(manifest["status"], "locked")
+        self.assertEqual(
+            manifest["locked_surfaces"],
+            {
+                "grammar_version": "HITL-3-BATCH-M",
+                "ebnf_version": "HITL-3-BATCH-M",
+                "ir_version": "HITL-3-BATCH-M",
+                "scena_version": "X.M.3",
+                "governance_metadata_version": "X.M.3",
+                "runtime_surface_version": "X.M.4",
+                "documentation_version": "X.M.8",
+                "test_corpus_version": "X.M.8",
+            },
+        )
+    
+        files = manifest["files"]
+        self.assertIsInstance(files, dict)
+        self.assertTrue(files, "expected a non-empty lockdown manifest")
+    
+        for rel_path, expected_hash in files.items():
+            with self.subTest(path=rel_path):
+                path = ROOT / rel_path
+                self.assertTrue(path.is_file(), f"missing locked file: {rel_path}")
+>               self.assertEqual(_sha256(path), expected_hash)
+E               AssertionError: '8f4dbe69c353725b6e44dcc8bb870134843d99fa57c3765220ffb45fa9f635ba' != '1a6f7c5412f39073ddd487f12fa9e49b9242ccd8328ec7d5d97dc27a0faac48c'
+E               - 8f4dbe69c353725b6e44dcc8bb870134843d99fa57c3765220ffb45fa9f635ba
+E               + 1a6f7c5412f39073ddd487f12fa9e49b9242ccd8328ec7d5d97dc27a0faac48c
+
+tests/mvp/test_xm8_lockdown.py:72: AssertionError
+=========================== short test summary info ============================
+SUBFAILED(path='chorais/runtime/admissibility.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chorais/runtime/errors.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chorais/runtime/persona_executor.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chorais/runtime/policy_violation_handler.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chorais/runtime/provider_adapter.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chorais/runtime/replay_contract.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chorais/runtime/replay_harness.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chorais/runtime/runtime_classes.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chorais/runtime/stage_executor.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chorais/runtime/tool_invoker.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chorais/runtime/trace_governance.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chorais/runtime/transition_router.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chorais/scena/canonical.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chorais/scena/canonicalisation/passes/error_normalisation.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chorais/scena/canonicalisation/serialisation.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chorais/scena/errors.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chorais/runtime/accepted_output_journal.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+SUBFAILED(path='chorais/runtime/institutional_provenance.py') tests/mvp/test_xm8_lockdown.py::TestXM8Lockdown::test_manifest_matches_frozen_hashes_and_versions
+18 failed, 235 passed, 438 subtests passed in 21.22s

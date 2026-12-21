@@ -1,8 +1,8 @@
 {
   "envelope_type": "runtime.success",
   "envelope_version": 1,
-  "execution_id": "6502c4ed-f7a4-4645-a3c9-48c2903cdff3",
-  "namespace": "exec/6502c4ed-f7a4-4645-a3c9-48c2903cdff3",
+  "execution_id": "985fb812-3cde-4f66-a14c-c1aa0f59280c",
+  "namespace": "exec/985fb812-3cde-4f66-a14c-c1aa0f59280c",
   "outputs": {
     "non_selected": [
       "Mid",
@@ -91,6 +91,23 @@
                 "provider_metadata": {
                   "invocation_count": 3,
                   "model": "default",
+                  "model_attribution": {
+                    "authored_provider": "mock-llm",
+                    "effective_wire_model": "default",
+                    "evidence": {
+                      "authored_model": "unavailable",
+                      "authored_provider": "observed",
+                      "effective_wire_model": "observed",
+                      "persona_field_model": "unavailable",
+                      "persona_field_provider": "unavailable",
+                      "provider_reported_model": "observed",
+                      "request_resolved_model": "observed",
+                      "request_resolved_provider": "observed"
+                    },
+                    "provider_reported_model": "default",
+                    "request_resolved_model": "default",
+                    "request_resolved_provider": "mock-llm"
+                  },
                   "provider": "mock"
                 }
               }
@@ -103,8 +120,25 @@
                   "version": "1.0.0"
                 },
                 "provider_metadata": {
-                  "invocation_count": 1,
+                  "invocation_count": 2,
                   "model": "default",
+                  "model_attribution": {
+                    "authored_provider": "mock-llm",
+                    "effective_wire_model": "default",
+                    "evidence": {
+                      "authored_model": "unavailable",
+                      "authored_provider": "observed",
+                      "effective_wire_model": "observed",
+                      "persona_field_model": "unavailable",
+                      "persona_field_provider": "unavailable",
+                      "provider_reported_model": "observed",
+                      "request_resolved_model": "observed",
+                      "request_resolved_provider": "observed"
+                    },
+                    "provider_reported_model": "default",
+                    "request_resolved_model": "default",
+                    "request_resolved_provider": "mock-llm"
+                  },
                   "provider": "mock"
                 }
               }
@@ -117,8 +151,25 @@
                   "version": "1.0.0"
                 },
                 "provider_metadata": {
-                  "invocation_count": 2,
+                  "invocation_count": 1,
                   "model": "default",
+                  "model_attribution": {
+                    "authored_provider": "mock-llm",
+                    "effective_wire_model": "default",
+                    "evidence": {
+                      "authored_model": "unavailable",
+                      "authored_provider": "observed",
+                      "effective_wire_model": "observed",
+                      "persona_field_model": "unavailable",
+                      "persona_field_provider": "unavailable",
+                      "provider_reported_model": "observed",
+                      "request_resolved_model": "observed",
+                      "request_resolved_provider": "observed"
+                    },
+                    "provider_reported_model": "default",
+                    "request_resolved_model": "default",
+                    "request_resolved_provider": "mock-llm"
+                  },
                   "provider": "mock"
                 }
               }
@@ -172,6 +223,23 @@
               "provider_metadata": {
                 "invocation_count": 3,
                 "model": "default",
+                "model_attribution": {
+                  "authored_provider": "mock-llm",
+                  "effective_wire_model": "default",
+                  "evidence": {
+                    "authored_model": "unavailable",
+                    "authored_provider": "observed",
+                    "effective_wire_model": "observed",
+                    "persona_field_model": "unavailable",
+                    "persona_field_provider": "unavailable",
+                    "provider_reported_model": "observed",
+                    "request_resolved_model": "observed",
+                    "request_resolved_provider": "observed"
+                  },
+                  "provider_reported_model": "default",
+                  "request_resolved_model": "default",
+                  "request_resolved_provider": "mock-llm"
+                },
                 "provider": "mock"
               }
             },
@@ -186,8 +254,25 @@
                 "version": "1.0.0"
               },
               "provider_metadata": {
-                "invocation_count": 1,
+                "invocation_count": 2,
                 "model": "default",
+                "model_attribution": {
+                  "authored_provider": "mock-llm",
+                  "effective_wire_model": "default",
+                  "evidence": {
+                    "authored_model": "unavailable",
+                    "authored_provider": "observed",
+                    "effective_wire_model": "observed",
+                    "persona_field_model": "unavailable",
+                    "persona_field_provider": "unavailable",
+                    "provider_reported_model": "observed",
+                    "request_resolved_model": "observed",
+                    "request_resolved_provider": "observed"
+                  },
+                  "provider_reported_model": "default",
+                  "request_resolved_model": "default",
+                  "request_resolved_provider": "mock-llm"
+                },
                 "provider": "mock"
               }
             },
@@ -202,8 +287,25 @@
                 "version": "1.0.0"
               },
               "provider_metadata": {
-                "invocation_count": 2,
+                "invocation_count": 1,
                 "model": "default",
+                "model_attribution": {
+                  "authored_provider": "mock-llm",
+                  "effective_wire_model": "default",
+                  "evidence": {
+                    "authored_model": "unavailable",
+                    "authored_provider": "observed",
+                    "effective_wire_model": "observed",
+                    "persona_field_model": "unavailable",
+                    "persona_field_provider": "unavailable",
+                    "provider_reported_model": "observed",
+                    "request_resolved_model": "observed",
+                    "request_resolved_provider": "observed"
+                  },
+                  "provider_reported_model": "default",
+                  "request_resolved_model": "default",
+                  "request_resolved_provider": "mock-llm"
+                },
                 "provider": "mock"
               }
             },
@@ -749,5 +851,5 @@
     ]
   },
   "source_file": "/Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three.chord",
-  "trace_id": "7d41e91f-c8a5-4e1c-bb71-bed93b948751"
+  "trace_id": "f9c107a2-ab98-4687-acde-00f0127d547f"
 }

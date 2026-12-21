@@ -1,0 +1,33 @@
+{
+  "evidence": {
+    "canonical_error_code": "runtime.governance.refusal",
+    "causal_chain_reference": "error-origin:governance:runtime.governance.refusal:stage_Invoke",
+    "governance_disposition": "unavailable",
+    "handling_disposition": "unavailable",
+    "origin_execution_scope": "governance",
+    "origin_subsystem": "governance",
+    "original_error_code": "PROVIDER-X-01",
+    "severity": "critical",
+    "termination_kind": "terminate_error",
+    "termination_reason": "critical governance error terminates execution"
+  },
+  "flags": {
+    "admissibility_allowed": true,
+    "governance_revalidated": true,
+    "provider_reinvocation": false,
+    "registry_rediscovery": false,
+    "reuse": true
+  },
+  "identity": {
+    "event_kind": "termination",
+    "event_reference": "error-termination:trace:M6Fixture:stage_Invoke:0:termination:5",
+    "event_sequence": 5,
+    "execution_id": "trace:M6Fixture",
+    "invocation_index": 0,
+    "record_version": 1,
+    "stage_id": "stage_Invoke"
+  },
+  "integrity": {
+    "record_digest": "131f2d526242bc4877173e3f6058eb396bff255408cc2924db5fe4bcedc5a6ad"
+  }
+}

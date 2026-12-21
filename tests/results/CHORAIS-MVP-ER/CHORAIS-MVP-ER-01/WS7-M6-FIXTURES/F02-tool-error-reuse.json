@@ -1,0 +1,31 @@
+{
+  "evidence": {
+    "canonical_error_code": "runtime.tool.execution_failed",
+    "causal_chain_reference": "error-origin:tool:runtime.tool.execution_failed:stage_Invoke",
+    "governance_disposition": "unavailable",
+    "handling_disposition": "unavailable",
+    "origin_execution_scope": "tool",
+    "origin_subsystem": "tool",
+    "original_error_code": "TOOL-E-42",
+    "severity": "error"
+  },
+  "flags": {
+    "admissibility_allowed": true,
+    "governance_revalidated": true,
+    "provider_reinvocation": false,
+    "registry_rediscovery": false,
+    "reuse": true
+  },
+  "identity": {
+    "event_kind": "error_raised",
+    "event_reference": "error-termination:trace:M6Fixture:stage_Invoke:0:error_raised:0",
+    "event_sequence": 0,
+    "execution_id": "trace:M6Fixture",
+    "invocation_index": 0,
+    "record_version": 1,
+    "stage_id": "stage_Invoke"
+  },
+  "integrity": {
+    "record_digest": "14e97b9174c68bef44c24a02a75a0f773a748942ad03c305a7cd0f14f467313c"
+  }
+}

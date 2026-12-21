@@ -1,0 +1,1453 @@
+{
+  "commission": "AUTHORITY-CHORAIS-MVP-ER-01-WS7-M6-EVIDENCE-INTEGRITY-AND-REPLAY-IMPLEMENTATION-COMMISSION-01",
+  "fixtures": [
+    {
+      "error_classification": null,
+      "evidence_class": "observed (replay-harness consumption of journalled ws7-error-termination:1.0 record)",
+      "evidence_files": [
+        "F01-provider-error-reuse.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "Reuse payload carries the recorded canonical_error_code and original_error_code verbatim; record digest matches",
+      "expected_actual": {
+        "actual": "canonical='runtime.provider.execution_failed', digest_match=True",
+        "expected": "canonical_error_code=runtime.provider.execution_failed verbatim; digest equal"
+      },
+      "fixture": "F01",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": "a2bf2e9e2bde36c524769a1330ca2936b5a64165f39dbf8f6ba4d85fad983a2e",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (replay-harness reuse path)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Recorded provider error \u2014 same canonical identity",
+      "test_function": "f01_provider_error_canonical_identity",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (replay-harness consumption of journalled ws7-error-termination:1.0 record)",
+      "evidence_files": [
+        "F02-tool-error-reuse.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "Reuse payload preserves the recorded original tool diagnostic identity verbatim",
+      "expected_actual": {
+        "actual": "original_error_code='TOOL-E-42'",
+        "expected": "original_error_code=TOOL-E-42 preserved verbatim"
+      },
+      "fixture": "F02",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": "14e97b9174c68bef44c24a02a75a0f773a748942ad03c305a7cd0f14f467313c",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (replay-harness reuse path)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Recorded tool error \u2014 same original diagnostic identity",
+      "test_function": "f02_tool_error_original_identity",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (replay-harness consumption of journalled ws7-error-termination:1.0 record)",
+      "evidence_files": [
+        "F03-stage-attribution-reuse.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 2,
+        "stage_id": "stage_Classify"
+      },
+      "exit_status": "0",
+      "expected": "Reuse identity block attributes the exact recorded (stage, invocation, sequence)",
+      "expected_actual": {
+        "actual": "stage_id='stage_Classify', invocation=2, sequence=3",
+        "expected": "identity (stage_Classify, invocation 2, sequence 3)"
+      },
+      "fixture": "F03",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": "dde5b27128add9e772861a17cc925d1dab08fd3bfae3c8bf8e44dcf3180dfeb0",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (replay-harness reuse path)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Recorded stage error \u2014 correct stage attribution",
+      "test_function": "f03_stage_error_attribution",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (causal-chain reconstruction from journalled records)",
+      "evidence_files": [
+        "F04-causal-chain-reuse.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "Reused error_classified evidence references the originating error_raised record identity exactly",
+      "expected_actual": {
+        "actual": "causal_chain_reference='error-termination:trace:M6Fixture:stage_Invoke:0:error_raised:0'",
+        "expected": "causal_chain_reference='error-termination:trace:M6Fixture:stage_Invoke:0:error_raised:0'"
+      },
+      "fixture": "F04",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": "9b1f7143935cae367dedb200442f7a5b78c6b1d42ca0525947d3dbfb360418ef",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (replay-harness reuse path)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Nested causal chain \u2014 exact causal references",
+      "test_function": "f04_nested_causal_chain",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (replay-harness consumption of journalled ws7-error-termination:1.0 record)",
+      "evidence_files": [
+        "F05-handled-reuse.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "Reuse payload carries handling_disposition=handled verbatim",
+      "expected_actual": {
+        "actual": "handling_disposition='handled'",
+        "expected": "handling_disposition=handled"
+      },
+      "fixture": "F05",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": "e1ef2d103aa7af6ec100c41cd26d2d9b950e4b4203b871bd61d8106e3d7dd861",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (replay-harness reuse path)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Handled error \u2014 handling evidence preserved",
+      "test_function": "f05_handled_error",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (replay-harness consumption of journalled ws7-error-termination:1.0 record)",
+      "evidence_files": [
+        "F06-unhandled-reuse.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "Reuse payload carries handling_disposition=unhandled verbatim",
+      "expected_actual": {
+        "actual": "handling_disposition='unhandled'",
+        "expected": "handling_disposition=unhandled"
+      },
+      "fixture": "F06",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": "48b8d37aa06af9953461107601aaa66fd82c03d62c499410fb319e6bdc0474cb",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (replay-harness reuse path)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Unhandled error \u2014 unhandled disposition preserved",
+      "test_function": "f06_unhandled_error",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (historical/current governance separation)",
+      "evidence_files": [
+        "F07-governance-refusal-reuse.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "Historical governance_disposition=refused preserved verbatim while current replay revalidation independently allows",
+      "expected_actual": {
+        "actual": "governance_disposition='refused', flags={'reuse': True, 'governance_revalidated': True}",
+        "expected": "historical governance_disposition=refused; flags reuse=true, governance_revalidated=true"
+      },
+      "fixture": "F07",
+      "governance": "historical REFUSED preserved verbatim; current revalidation allowed",
+      "journal_digest": "2473aa99d0bc48c70bb35419a7a5d4c5e2c9ee92607ea74fe12deba9245177e8",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (replay-harness reuse path)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Governance refusal \u2014 historical refusal preserved",
+      "test_function": "f07_governance_refusal_historical",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": "replay.journal.governance_refused",
+      "evidence_class": "observed (ADR-0113 C-4 current-revalidation enforcement on the error-termination path)",
+      "evidence_files": [
+        "F08-current-refusal.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "Current governance refusal blocks consumption; reuse=false; admissibility_decision=False; no evidence published",
+      "expected_actual": {
+        "actual": "codes=['RESTART_AUTHORIZATION_LEVEL_CHANGED', 'replay.journal.governance_refused'], outcome=failed, admissibility=False",
+        "expected": "replay.journal.governance_refused; no error_termination_reuse; outcome FAILED"
+      },
+      "fixture": "F08",
+      "governance": "current governance REFUSED; recorded evidence not consumed",
+      "journal_digest": "a2bf2e9e2bde36c524769a1330ca2936b5a64165f39dbf8f6ba4d85fad983a2e",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (fail-closed replay refusal)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Current replay refusal \u2014 reuse blocked",
+      "test_function": "f08_current_refusal_blocks_reuse",
+      "typed_result": "final_outcome=failed"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (transition-selection evidence reconstruction)",
+      "evidence_files": [
+        "F09-transition-reuse.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "Reuse payload carries the recorded transition_reference and selection_reason verbatim; no termination kind invented",
+      "expected_actual": {
+        "actual": "transition_reference='transition:stage_Invoke:0:error_classified:1:next_stage', selection_reason='authored order precedence', termination_kind=None",
+        "expected": "transition_reference='transition:stage_Invoke:0:error_classified:1:next_stage'; selection_reason='authored order precedence'"
+      },
+      "fixture": "F09",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": "182cf8c550dca4969da3106c1c70757b94fd1a1f4ea05f7b309767e789932edf",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (replay-harness reuse path)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Stage transition selected \u2014 same transition identity",
+      "test_function": "f09_transition_selected",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (recorded termination-semantics reconstruction)",
+      "evidence_files": [
+        "F10-termination-reuse.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "Recorded terminate_error reconstructs the same terminal outcome (FAILED) with verbatim reason",
+      "expected_actual": {
+        "actual": "termination_kind='terminate_error', final_outcome=failed",
+        "expected": "termination_kind=terminate_error; final_outcome=FAILED"
+      },
+      "fixture": "F10",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": "58d63ec93279684e5067827cef1fd046c2a79ed22e8978edcd2fbd5e77cc1009",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (replay-harness reuse path)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Unmatched error \u2014 same termination",
+      "test_function": "f10_unmatched_error_termination",
+      "typed_result": "final_outcome=failed"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (recorded termination-semantics reconstruction)",
+      "evidence_files": [
+        "F11-critical-reuse.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "Recorded critical severity and canonical governance identity preserved verbatim; terminal outcome reconstructed",
+      "expected_actual": {
+        "actual": "severity='critical', canonical='runtime.governance.refusal', final_outcome=failed",
+        "expected": "severity=critical, canonical=runtime.governance.refusal, outcome FAILED"
+      },
+      "fixture": "F11",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": "131f2d526242bc4877173e3f6058eb396bff255408cc2924db5fe4bcedc5a6ad",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (replay-harness reuse path)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Critical governance error \u2014 terminal classification preserved",
+      "test_function": "f11_critical_governance_error",
+      "typed_result": "final_outcome=failed"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (WS6-D D6 collective replay path; error-termination namespace empty)",
+      "evidence_files": [
+        "F12-deadlock-not-error.json"
+      ],
+      "execution_refs": {
+        "decision_mode": "both",
+        "execution_id": "trace:M6Fixture",
+        "stage_id": "stage_Deliberate"
+      },
+      "exit_status": "0",
+      "expected": "DEADLOCK collective outcome is not journalled as an error-termination record and replays as the same typed unresolved outcome (no FAILED conversion)",
+      "expected_actual": {
+        "actual": "et_records=0, decision_status='DEADLOCK', final_outcome=success",
+        "expected": "0 error-termination records; decision_status DEADLOCK; final_outcome SUCCESS"
+      },
+      "fixture": "F12",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": null,
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "Collective non-convergence is valid recorded evidence, never an error-termination record.",
+      "production_conformance": "production-reachable (WS6-D collective replay path)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Valid collective deadlock \u2014 not converted into execution error",
+      "test_function": "f12_collective_deadlock_not_execution_error",
+      "typed_result": "final_outcome=success; decision_status=DEADLOCK (unresolved, valid)"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (schema-version verification on the reuse path)",
+      "evidence_files": [
+        "F13-versioned-schema.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "record_version=1 accepted; ws7-error-termination:1.0 schema verified by both journal and harness",
+      "expected_actual": {
+        "actual": "record_version=1, schema='ws7-error-termination:1.0', integrity=True",
+        "expected": "record_version=1; schema ws7-error-termination:1.0; integrity verified"
+      },
+      "fixture": "F13",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": "a2bf2e9e2bde36c524769a1330ca2936b5a64165f39dbf8f6ba4d85fad983a2e",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (replay-harness reuse path)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Versioned ErrorTerminationRecord \u2014 valid schema",
+      "test_function": "f13_versioned_record_valid_schema",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (same-record replay idempotency)",
+      "evidence_files": [
+        "F14-idempotency.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "Two replays of the same carriage produce byte-identical reuse payloads and equal outcomes",
+      "expected_actual": {
+        "actual": "identical=True, outcomes=success/success",
+        "expected": "payload_a == payload_b (canonical JSON); outcomes equal"
+      },
+      "fixture": "F14",
+      "governance": "historical preserved verbatim; current governance revalidated identically twice",
+      "journal_digest": "a2bf2e9e2bde36c524769a1330ca2936b5a64165f39dbf8f6ba4d85fad983a2e",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (replay-harness reuse path)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Same record replayed twice \u2014 idempotent",
+      "test_function": "f14_idempotent_double_replay",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": "JournalConflictError (write-time digest conflict)",
+      "evidence_class": "observed (journal write-time conflict contract)",
+      "evidence_files": [
+        "F15-conflict.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "exception (typed)",
+      "expected": "Second record_error_termination for the same identity tuple with a different payload raises JournalConflictError (no silent overwrite)",
+      "expected_actual": {
+        "actual": "raised=True, message_cites_existing_digest=True",
+        "expected": "JournalConflictError raised; conflicting record rejected"
+      },
+      "fixture": "F15",
+      "governance": "journal-level evidence-integrity contract; no execution involved",
+      "journal_digest": "a2bf2e9e2bde36c524769a1330ca2936b5a64165f39dbf8f6ba4d85fad983a2e",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (journal write boundary)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Same identity, changed payload \u2014 conflict",
+      "test_function": "f15_conflicting_payload_rejected",
+      "typed_result": "JournalConflictError"
+    },
+    {
+      "error_classification": "replay.journal.error_termination_integrity_mismatch",
+      "evidence_class": "observed (EMJ-S06 recomputed-digest integrity verification on the reuse path)",
+      "evidence_files": [
+        "F16-tampered-payload.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "Stored payload tampering with unchanged digest fails integrity verification; replay fails explicitly without publishing evidence",
+      "expected_actual": {
+        "actual": "code='replay.journal.error_termination_integrity_mismatch', final_outcome=failed",
+        "expected": "replay.journal.error_termination_integrity_mismatch; outcome FAILED"
+      },
+      "fixture": "F16",
+      "governance": "current governance allowed; evidence integrity failed closed",
+      "journal_digest": "a2bf2e9e2bde36c524769a1330ca2936b5a64165f39dbf8f6ba4d85fad983a2e",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (fail-closed integrity verification)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Tampered payload \u2014 integrity failure",
+      "test_function": "f16_tampered_payload_integrity_failure",
+      "typed_result": "final_outcome=failed"
+    },
+    {
+      "error_classification": "replay.journal.error_termination_missing_record",
+      "evidence_class": "observed (explicit absence classification)",
+      "evidence_files": [
+        "F17-missing-record.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "Empty journal yields classified absence (missing_record); replay fails explicitly, never substituted",
+      "expected_actual": {
+        "actual": "code='replay.journal.error_termination_missing_record', final_outcome=failed",
+        "expected": "replay.journal.error_termination_missing_record; outcome FAILED"
+      },
+      "fixture": "F17",
+      "governance": "current governance allowed; absence classified explicitly",
+      "journal_digest": null,
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (fail-closed absence handling)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Missing record \u2014 explicit failure",
+      "test_function": "f17_missing_record_explicit_failure",
+      "typed_result": "final_outcome=failed"
+    },
+    {
+      "error_classification": "replay.journal.execution_isolation_mismatch",
+      "evidence_class": "observed (EMJ-S01 execution-scope isolation, defence in depth)",
+      "evidence_files": [
+        "F18-isolation.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "foreign_execution_id": "trace:OTHER-EXEC"
+      },
+      "exit_status": "0",
+      "expected": "A stored record whose execution identity belongs to another execution is rejected by defence-in-depth isolation verification",
+      "expected_actual": {
+        "actual": "code='replay.journal.execution_isolation_mismatch', final_outcome=failed",
+        "expected": "replay.journal.execution_isolation_mismatch; outcome FAILED"
+      },
+      "fixture": "F18",
+      "governance": "current governance allowed; isolation failed closed",
+      "journal_digest": null,
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (fail-closed isolation verification)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Cross-execution record \u2014 isolation failure",
+      "test_function": "f18_cross_execution_isolation",
+      "typed_result": "final_outcome=failed"
+    },
+    {
+      "error_classification": "ValueError (non-empty-string guard)",
+      "evidence_class": "observed (W7-M3 non-fabrication guard, unchanged by W7-M6)",
+      "evidence_files": [
+        "F19-missing-stage-identity.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture"
+      },
+      "exit_status": "exception (typed)",
+      "expected": "Builder rejects an empty stage identity with a typed ValueError; no identity is fabricated",
+      "expected_actual": {
+        "actual": "raised=True, message=\"error-termination record field 'stage_id' must be a non-empty string, got ''\"",
+        "expected": "ValueError naming stage_id"
+      },
+      "fixture": "F19",
+      "governance": "builder-construction contract; no execution involved",
+      "journal_digest": null,
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (fail-closed construction guard)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Missing stage identity \u2014 fail-closed",
+      "test_function": "f19_missing_stage_identity_fails_closed",
+      "typed_result": "ValueError"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (mandatory-absence carriage; hand-built contract probe)",
+      "evidence_files": [
+        "F20-causal-absence.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "A record payload without a causal reference is carried as explicit absence (null) on the reuse path; nothing fabricated",
+      "expected_actual": {
+        "actual": "causal_chain_reference=None, reuse=True",
+        "expected": "evidence.causal_chain_reference is None; reuse still succeeds"
+      },
+      "fixture": "F20",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": "78380fdcee53fd7146988881dcb2b82d2b0e0f58fd90f12381f512adfff58853",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "Probe payload is fixture-side (the production builder mandates causal_chain_reference); the harness must still carry absence explicitly.",
+      "production_conformance": "production-reachable (replay-harness reuse path)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Missing causal reference \u2014 accepted absence semantics",
+      "test_function": "f20_missing_causal_reference_absence_semantics",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (spy-enforced zero provider/tool/Registry/CSP invocation)",
+      "evidence_files": [
+        "F21-zero-calls.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "invoke_provider patched with an AssertionError is never reached; provider simulation plan never consumed",
+      "expected_actual": {
+        "actual": "flags={'admissibility_allowed': True, 'governance_revalidated': True, 'provider_reinvocation': False, 'registry_rediscovery': False, 'reuse': True}, provider_simulated_codes=[], registry_resolutions={'effective_ir': 1, 'rge': 1}, provider_chain_events=1",
+        "expected": "reuse success; provider_reinvocation=false; registry_rediscovery=false; no provider.simulated.* codes; artifact registry resolutions exactly 1 effective_ir + 1 rge (lookup only)"
+      },
+      "fixture": "F21",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": "a2bf2e9e2bde36c524769a1330ca2936b5a64165f39dbf8f6ba4d85fad983a2e",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "Spy: chorais.runtime.provider_runtime.invoke_provider + DefaultProviderAdapter.invoke; context carries a configured ProviderSimulationPlan that is never consumed.",
+      "production_conformance": "production-reachable (evidence-only replay, zero external calls)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Provider spy \u2014 zero calls",
+      "test_function": "f21_zero_calls",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (spy-enforced zero provider/tool/Registry/CSP invocation)",
+      "evidence_files": [
+        "F22-zero-calls.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "No tool invocation occurs during error-termination evidence replay",
+      "expected_actual": {
+        "actual": "flags={'admissibility_allowed': True, 'governance_revalidated': True, 'provider_reinvocation': False, 'registry_rediscovery': False, 'reuse': True}, provider_simulated_codes=[], registry_resolutions={'effective_ir': 1, 'rge': 1}, provider_chain_events=1",
+        "expected": "reuse success; provider_reinvocation=false; registry_rediscovery=false; no provider.simulated.* codes; artifact registry resolutions exactly 1 effective_ir + 1 rge (lookup only)"
+      },
+      "fixture": "F22",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": "a2bf2e9e2bde36c524769a1330ca2936b5a64165f39dbf8f6ba4d85fad983a2e",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "Spy: DefaultStageExecutor._invoke_tool (patched with AssertionError).",
+      "production_conformance": "production-reachable (evidence-only replay, zero external calls)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Tool spy \u2014 zero calls",
+      "test_function": "f22_zero_calls",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (spy-enforced zero provider/tool/Registry/CSP invocation)",
+      "evidence_files": [
+        "F23-zero-calls.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "resolve_capabilities is never reached; artifact registry performs lookup-only resolution (1+1)",
+      "expected_actual": {
+        "actual": "flags={'admissibility_allowed': True, 'governance_revalidated': True, 'provider_reinvocation': False, 'registry_rediscovery': False, 'reuse': True}, provider_simulated_codes=[], registry_resolutions={'effective_ir': 1, 'rge': 1}, provider_chain_events=1",
+        "expected": "reuse success; provider_reinvocation=false; registry_rediscovery=false; no provider.simulated.* codes; artifact registry resolutions exactly 1 effective_ir + 1 rge (lookup only)"
+      },
+      "fixture": "F23",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": "a2bf2e9e2bde36c524769a1330ca2936b5a64165f39dbf8f6ba4d85fad983a2e",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "Spy: DefaultProviderAdapter.resolve_capabilities + counting wrappers on ReplayArtifactRegistry.resolve_effective_ir/resolve_rge.",
+      "production_conformance": "production-reachable (evidence-only replay, zero external calls)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Registry spy \u2014 zero rediscovery",
+      "test_function": "f23_zero_calls",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (spy-enforced zero provider/tool/Registry/CSP invocation)",
+      "evidence_files": [
+        "F24-zero-calls.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "No CSP capability reselection occurs; recorded provider chain preserved verbatim",
+      "expected_actual": {
+        "actual": "flags={'admissibility_allowed': True, 'governance_revalidated': True, 'provider_reinvocation': False, 'registry_rediscovery': False, 'reuse': True}, provider_simulated_codes=[], registry_resolutions={'effective_ir': 1, 'rge': 1}, provider_chain_events=1",
+        "expected": "reuse success; provider_reinvocation=false; registry_rediscovery=false; no provider.simulated.* codes; artifact registry resolutions exactly 1 effective_ir + 1 rge (lookup only)"
+      },
+      "fixture": "F24",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": "a2bf2e9e2bde36c524769a1330ca2936b5a64165f39dbf8f6ba4d85fad983a2e",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "Spy: DefaultProviderAdapter.invoke + resolve_capabilities; provider chain event count unchanged.",
+      "production_conformance": "production-reachable (evidence-only replay, zero external calls)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "CSP spy \u2014 zero reselection",
+      "test_function": "f24_zero_calls",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (W7-M4 transition evidence carriage)",
+      "evidence_files": [
+        "F25-selection-reason.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "Recorded selection reason reconstructed verbatim on the reuse path",
+      "expected_actual": {
+        "actual": "selection_reason='authored order precedence'",
+        "expected": "selection_reason='authored order precedence' verbatim"
+      },
+      "fixture": "F25",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": "f9652c81dd4be10b14a71a3693ca355fed132684b3b43d7d92d49681fcc1d26f",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (replay-harness reuse path)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Recorded transition evidence \u2014 same selection reason",
+      "test_function": "f25_transition_selection_reason",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (W7-M4 priority evidence carriage)",
+      "evidence_files": [
+        "F26-effective-priority.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "Recorded effective_priority reconstructed verbatim (no re-derivation)",
+      "expected_actual": {
+        "actual": "effective_priority=3",
+        "expected": "effective_priority=3 verbatim"
+      },
+      "fixture": "F26",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": "cba6e9ac8b91574f089fcf1230479e34cf1eb7782ef076624b9e67e316d9352c",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (replay-harness reuse path)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "M4 priority evidence \u2014 same effective priority",
+      "test_function": "f26_effective_priority_preserved",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (W7-M5 attribution evidence carriage through the error-termination replay path)",
+      "evidence_files": [
+        "F27-model-attribution.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "Recorded provider/model attribution in the provenance chain is carried through replay verbatim; zero provider resolution",
+      "expected_actual": {
+        "actual": "events_equal=True, model_names=['gpt-5.3']",
+        "expected": "provider chain events identical (model_name gpt-5.3 preserved); provider_reinvocation=false"
+      },
+      "fixture": "F27",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": "a2bf2e9e2bde36c524769a1330ca2936b5a64165f39dbf8f6ba4d85fad983a2e",
+      "model_identities": {
+        "recorded_model_name": "gpt-5.3",
+        "source": "recorded provenance chain (carried verbatim)"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (replay-harness reuse path)",
+      "provider_call_count": 0,
+      "provider_identity": "provider.alpha (recorded, not re-resolved)",
+      "result": "PASS",
+      "scenario": "M5 model attribution \u2014 preserved without new resolution",
+      "test_function": "f27_model_attribution_preserved_without_resolution",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (W7-M1 governance-evidence separation on the error-termination reuse path)",
+      "evidence_files": [
+        "F28-governance-separation.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "invocation_index": 0,
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "Historical refused disposition preserved verbatim in evidence while the CURRENT governance chain independently revalidates (allow decisions present)",
+      "expected_actual": {
+        "actual": "historical='refused', current=['allow', 'allow', 'allow', 'allow'], revalidated=True",
+        "expected": "historical governance_disposition=refused AND current chain contains allow decisions AND governance_revalidated=true"
+      },
+      "fixture": "F28",
+      "governance": "historical REFUSED preserved; current revalidation ALLOWED \u2014 never merged",
+      "journal_digest": "2473aa99d0bc48c70bb35419a7a5d4c5e2c9ee92607ea74fe12deba9245177e8",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (replay-harness reuse path)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "M1 governance evidence \u2014 historical/current separation",
+      "test_function": "f28_governance_separation",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (EMR-II-A legacy path regression through the extended carriage contract)",
+      "evidence_files": [
+        "F29-accepted-output-compat.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:ComponentExec",
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "The EMR-II-A accepted-output reuse path is unchanged by the W7-M6 additive carriage extension",
+      "expected_actual": {
+        "actual": "codes=['replay.journal.accepted_output_reuse'], final_outcome=success",
+        "expected": "replay.journal.accepted_output_reuse present; outcome SUCCESS"
+      },
+      "fixture": "F29",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": "1e933f6dfc8959460c411c8040c3752a6b50e998a576130a75ee0a677f51764c",
+      "model_identities": {
+        "note": "EMR-I qualification Q2 (attribution None)",
+        "recorded_model": null
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (EMR-II-A accepted-output reuse path)",
+      "provider_call_count": 0,
+      "provider_identity": "mock-llm (recorded)",
+      "result": "PASS",
+      "scenario": "Legacy accepted-output replay \u2014 compatible",
+      "test_function": "f29_legacy_accepted_output_replay_compatible",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (WS6-D D6 legacy path regression through the extended carriage contract)",
+      "evidence_files": [
+        "F30-collective-compat.json"
+      ],
+      "execution_refs": {
+        "decision_mode": "both",
+        "execution_id": "trace:M6Fixture",
+        "stage_id": "stage_Deliberate"
+      },
+      "exit_status": "0",
+      "expected": "The D6-09 collective-outcome replay path is unchanged by the W7-M6 additive carriage extension",
+      "expected_actual": {
+        "actual": "codes=['replay.journal.collective_outcome_reuse'], decision_mode='both', final_outcome=success",
+        "expected": "replay.journal.collective_outcome_reuse present; decision_mode both; outcome SUCCESS"
+      },
+      "fixture": "F30",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": "61838c5b2614a285b57424d102c0d409fd33b21570eb3640ba22835df4f9d541",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (WS6-D collective replay path)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "WS6-D collective-outcome replay \u2014 compatible",
+      "test_function": "f30_ws6d_collective_outcome_replay_compatible",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (journal round-trip) + documented consumer inventory",
+      "evidence_files": [
+        "F31-rq5-verdict.json"
+      ],
+      "execution_refs": {
+        "decision_procedure": "unanimous",
+        "execution_id": "trace:M6Fixture",
+        "stage_id": "stage_Vote"
+      },
+      "exit_status": "0",
+      "expected": "RQ-5 verdict: RETAIN AS LEGACY CONTRACT \u2014 accepted WS6-C replay promises remain active and untouched by W7-M6; retirement is not authorised and not proposed",
+      "expected_actual": {
+        "actual": "verdict=RETAIN AS LEGACY CONTRACT; integrity=True; roundtrip_decision='ship'",
+        "expected": "CollectiveResultRecord round-trips with verified integrity; verdict is one of the four commissioned options"
+      },
+      "fixture": "F31",
+      "governance": "WS6-C contract unchanged; no legacy capability retired",
+      "journal_digest": "18efcc815a43639538181d09c10faf74f42dac79de3271f41b57c07a52a02cfc",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "Assessment basis: WS6-C replay population passes in targeted regression; W7-M6 modified no CollectiveResultRecord surface. RETAIN AND IMPLEMENT was not selected because W7-M6 commissioned assessment, not implementation.",
+      "production_conformance": "legacy contract retained (WS6-C replay promises remain binding)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "RQ-5 collective-result compatibility \u2014 explicit assessment result",
+      "test_function": "f31_rq5_collective_result_compatibility",
+      "typed_result": "RETAIN AS LEGACY CONTRACT"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (fresh-process production CLI, MVP-R1 envelope replay)",
+      "evidence_files": [
+        "F32-cli-run.json",
+        "F32-cli-replay.json",
+        "F32-cli-run.err",
+        "F32-cli-replay.err",
+        "F32-cli-summary.json"
+      ],
+      "execution_refs": {
+        "envelope": "/Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/WS7-M6-FIXTURES/work/f32_env.json",
+        "fixture": "tests/fixtures/cluster/ws6b_cluster_three_member.chord"
+      },
+      "exit_status": "0/0",
+      "expected": "Fresh-process CLI run + recorded replay exit 0 with identical execution_result digests",
+      "expected_actual": {
+        "actual": "exits 0/0, digests_equal=True",
+        "expected": "run exit 0; replay exit 0; runtime_result digest == execution_result digest"
+      },
+      "fixture": "F32",
+      "governance": "replay revalidated against current governance; historical governance preserved",
+      "journal_digest": "33b184ff6c85814b12bb2efce28ef09f6a4eca8ce168e1e9e9082ca417fd9f9e",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "production-reachable (production CLI end-to-end)",
+      "provider_call_count": 0,
+      "provider_identity": "mock-llm (recorded)",
+      "result": "PASS",
+      "scenario": "Production CLI recorded replay \u2014 no regression",
+      "test_function": "f32_production_cli_recorded_replay",
+      "typed_result": "identical execution_result digest"
+    },
+    {
+      "error_classification": "replay.journal.error_termination_schema_mismatch",
+      "evidence_class": "observed (schema-version fail-closed)",
+      "evidence_files": [
+        "NEG01-schema.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "A record claiming schema ws7-error-termination:2.0 is rejected by the harness schema check",
+      "expected_actual": {
+        "actual": "code='replay.journal.error_termination_schema_mismatch'",
+        "expected": "replay.journal.error_termination_schema_mismatch"
+      },
+      "fixture": "NEG01",
+      "governance": "current governance allowed; schema verification failed closed",
+      "journal_digest": null,
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "negative-path conformance (fail-closed)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Unsupported record version \u2014 schema mismatch",
+      "test_function": "neg01_unsupported_record_version",
+      "typed_result": "final_outcome=failed"
+    },
+    {
+      "error_classification": "replay.journal.error_termination_integrity_mismatch",
+      "evidence_class": "observed (integrity fail-closed)",
+      "evidence_files": [
+        "NEG02-digest.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "A stored record whose recorded digest no longer matches its payload fails integrity verification",
+      "expected_actual": {
+        "actual": "code='replay.journal.error_termination_integrity_mismatch'",
+        "expected": "replay.journal.error_termination_integrity_mismatch"
+      },
+      "fixture": "NEG02",
+      "governance": "current governance allowed; integrity verification failed closed",
+      "journal_digest": null,
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "negative-path conformance (fail-closed)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Tampered digest \u2014 integrity failure",
+      "test_function": "neg02_tampered_digest",
+      "typed_result": "final_outcome=failed"
+    },
+    {
+      "error_classification": "JournalConflictError",
+      "evidence_class": "observed (write-time conflict contract)",
+      "evidence_files": [
+        "NEG03-conflict.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "exception (typed)",
+      "expected": "Duplicate identity with differing payload raises the loud typed conflict, never a silent overwrite",
+      "expected_actual": {
+        "actual": "raised=True, message=\"conflicting error-termination record for identity tuple ('stage_Invoke', 0, 'error_raised', 0): existing digest a2bf2e9e2bde36c524769a1330ca2936b5a64165f39dbf8f6ba4d85fad983a2e != incoming digest 495c33b5fa16ebe10e133f346870e09ee6895901fa805d56c234c193d58b9911\"",
+        "expected": "JournalConflictError with 'conflicting error-termination record'"
+      },
+      "fixture": "NEG03",
+      "governance": "journal write boundary; no execution involved",
+      "journal_digest": null,
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "negative-path conformance (fail-closed write boundary)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Conflicting record identity \u2014 JournalConflictError",
+      "test_function": "neg03_conflicting_record_identity",
+      "typed_result": "JournalConflictError"
+    },
+    {
+      "error_classification": "replay.journal.error_termination_missing_record",
+      "evidence_class": "observed (explicit absence classification)",
+      "evidence_files": [
+        "NEG04-missing.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "Lookup absence is classified explicitly with the missing_record code (never substituted)",
+      "expected_actual": {
+        "actual": "code='replay.journal.error_termination_missing_record'",
+        "expected": "replay.journal.error_termination_missing_record"
+      },
+      "fixture": "NEG04",
+      "governance": "current governance allowed; absence classified explicitly",
+      "journal_digest": null,
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "negative-path conformance (fail-closed)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Missing record \u2014 typed absence classification",
+      "test_function": "neg04_missing_record",
+      "typed_result": "final_outcome=failed"
+    },
+    {
+      "error_classification": "replay.journal.execution_isolation_mismatch",
+      "evidence_class": "observed (execution-scope isolation)",
+      "evidence_files": [
+        "NEG05-isolation.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "foreign_execution_id": "trace:FOREIGN"
+      },
+      "exit_status": "0",
+      "expected": "Foreign-execution record rejected with the execution_isolation_mismatch code",
+      "expected_actual": {
+        "actual": "code='replay.journal.execution_isolation_mismatch'",
+        "expected": "replay.journal.execution_isolation_mismatch"
+      },
+      "fixture": "NEG05",
+      "governance": "current governance allowed; isolation failed closed",
+      "journal_digest": null,
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "negative-path conformance (fail-closed)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Cross-execution mismatch \u2014 isolation failure",
+      "test_function": "neg05_cross_execution_mismatch",
+      "typed_result": "final_outcome=failed"
+    },
+    {
+      "error_classification": "ValueError (non-empty-string guard)",
+      "evidence_class": "observed (non-fabrication guard)",
+      "evidence_files": [
+        "NEG06-stage-identity.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture"
+      },
+      "exit_status": "exception (typed)",
+      "expected": "Whitespace-only stage identity is rejected by the non-empty-string guard",
+      "expected_actual": {
+        "actual": "raised=True, message=\"error-termination record field 'stage_id' must be a non-empty string, got '   '\"",
+        "expected": "ValueError naming stage_id"
+      },
+      "fixture": "NEG06",
+      "governance": "builder-construction contract",
+      "journal_digest": null,
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "negative-path conformance (fail-closed)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Missing mandatory stage identity \u2014 builder ValueError",
+      "test_function": "neg06_missing_mandatory_stage_identity",
+      "typed_result": "ValueError"
+    },
+    {
+      "error_classification": "ValueError (canonical vocabulary guard)",
+      "evidence_class": "observed (W7-M2 canonical-vocabulary guard)",
+      "evidence_files": [
+        "NEG07-canonical-identity.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "exception (typed)",
+      "expected": "A non-runtime.* diagnostic identity cannot masquerade as canonical evidence",
+      "expected_actual": {
+        "actual": "raised=True, message=\"error-termination canonical_error_code must use the runtime.* canonical vocabulary, got 'binding.provider_not_found'\"",
+        "expected": "ValueError requiring runtime.* canonical vocabulary"
+      },
+      "fixture": "NEG07",
+      "governance": "W7-M2 taxonomy vocabulary guard",
+      "journal_digest": null,
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "negative-path conformance (fail-closed)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Invalid canonical error identity \u2014 builder ValueError",
+      "test_function": "neg07_invalid_canonical_error_identity",
+      "typed_result": "ValueError"
+    },
+    {
+      "error_classification": "ValueError (termination-kind vocabulary)",
+      "evidence_class": "observed (closed termination-kind vocabulary guard)",
+      "evidence_files": [
+        "NEG08-termination-classification.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "exception (typed)",
+      "expected": "A termination kind outside the closed NextStepKind vocabulary is rejected",
+      "expected_actual": {
+        "actual": "raised=True, message=\"error-termination termination_kind must be one of ('next_stage', 'terminate_success', 'terminate_error'), got 'restart'\"",
+        "expected": "ValueError naming termination_kind"
+      },
+      "fixture": "NEG08",
+      "governance": "closed-vocabulary guard (runtime_classes NextStepKind)",
+      "journal_digest": null,
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "negative-path conformance (fail-closed)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Invalid termination classification \u2014 builder ValueError",
+      "test_function": "neg08_invalid_termination_classification",
+      "typed_result": "ValueError"
+    },
+    {
+      "error_classification": "replay.journal.governance_refused",
+      "evidence_class": "observed (ADR-0113 C-4 enforcement)",
+      "evidence_files": [
+        "NEG09-refusal-bypass.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "The error-termination path cannot bypass current governance revalidation; evidence is not consumed",
+      "expected_actual": {
+        "actual": "codes=['RESTART_AUTHORIZATION_LEVEL_CHANGED', 'replay.journal.governance_refused'], admissibility=False",
+        "expected": "replay.journal.governance_refused; no reuse; admissibility False"
+      },
+      "fixture": "NEG09",
+      "governance": "current governance REFUSED; bypass attempt blocked",
+      "journal_digest": null,
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "negative-path conformance (fail-closed)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Governance refusal bypass attempt \u2014 reuse blocked",
+      "test_function": "neg09_governance_refusal_bypass_attempt",
+      "typed_result": "final_outcome=failed"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (spy-enforced zero-call contract)",
+      "evidence_files": [
+        "NEG10-provider-reinvocation.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "The reuse path makes no provider call (spy patched with AssertionError never triggered); flag evidences provider_reinvocation=false",
+      "expected_actual": {
+        "actual": "flags={'admissibility_allowed': True, 'governance_revalidated': True, 'provider_reinvocation': False, 'registry_rediscovery': False, 'reuse': True}",
+        "expected": "reuse succeeds with provider_reinvocation=false; no AssertionError raised"
+      },
+      "fixture": "NEG10",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": null,
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "negative-path conformance (zero-call contract)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Provider reinvocation attempt \u2014 blocked by design",
+      "test_function": "neg10_provider_reinvocation_attempt",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (spy-enforced zero-rediscovery contract)",
+      "evidence_files": [
+        "NEG11-registry-rediscovery.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "resolve_capabilities spy is never reached; flag evidences registry_rediscovery=false",
+      "expected_actual": {
+        "actual": "flags={'admissibility_allowed': True, 'governance_revalidated': True, 'provider_reinvocation': False, 'registry_rediscovery': False, 'reuse': True}",
+        "expected": "reuse succeeds with registry_rediscovery=false; no AssertionError raised"
+      },
+      "fixture": "NEG11",
+      "governance": "historical preserved verbatim; current governance revalidated (flags)",
+      "journal_digest": null,
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "negative-path conformance (zero-rediscovery contract)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Registry rediscovery attempt \u2014 blocked by design",
+      "test_function": "neg11_registry_rediscovery_attempt",
+      "typed_result": "final_outcome=success"
+    },
+    {
+      "error_classification": null,
+      "evidence_class": "observed (EMJ-S05 deep-copy isolation + replay idempotency)",
+      "evidence_files": [
+        "NEG12-substitution.json"
+      ],
+      "execution_refs": {
+        "execution_id": "trace:M6Fixture",
+        "stage_id": "stage_Invoke"
+      },
+      "exit_status": "0",
+      "expected": "Caller-side mutation of parsed payloads or lookup-returned records never touches stored evidence; the second replay is identical to the first",
+      "expected_actual": {
+        "actual": "stored='runtime.provider.execution_failed', second_replay='runtime.provider.execution_failed'",
+        "expected": "stored payload unchanged; second replay carries the recorded canonical identity verbatim"
+      },
+      "fixture": "NEG12",
+      "governance": "historical evidence immutable; no substitution possible",
+      "journal_digest": "a2bf2e9e2bde36c524769a1330ca2936b5a64165f39dbf8f6ba4d85fad983a2e",
+      "model_identities": {
+        "note": "error-termination evidence carries no model identity by contract"
+      },
+      "notes": "",
+      "production_conformance": "negative-path conformance (evidence immutability)",
+      "provider_call_count": 0,
+      "provider_identity": "not-invoked (evidence-only reuse; zero provider calls)",
+      "result": "PASS",
+      "scenario": "Historical evidence substitution \u2014 impossible",
+      "test_function": "neg12_historical_evidence_substitution",
+      "typed_result": "final_outcome=success"
+    }
+  ],
+  "fixtures_run": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "F32",
+    "NEG01",
+    "NEG02",
+    "NEG03",
+    "NEG04",
+    "NEG05",
+    "NEG06",
+    "NEG07",
+    "NEG08",
+    "NEG09",
+    "NEG10",
+    "NEG11",
+    "NEG12"
+  ],
+  "runner": "WS7-M6-FIXTURE-RUNNER-01.py",
+  "summary": {
+    "failed": 0,
+    "passed": 44,
+    "total": 44
+  }
+}

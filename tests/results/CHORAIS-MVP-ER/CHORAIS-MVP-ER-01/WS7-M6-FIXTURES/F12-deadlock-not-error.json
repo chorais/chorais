@@ -1,0 +1,39 @@
+{
+  "codes": [
+    "replay.journal.collective_outcome_reuse"
+  ],
+  "error_termination_records": 0,
+  "final_outcome": "success",
+  "payload": {
+    "evidence": {
+      "evaluated": {
+        "cce": false,
+        "equal_voice": false
+      },
+      "round_count": null
+    },
+    "flags": {
+      "admissibility_allowed": true,
+      "governance_revalidated": true,
+      "provider_reinvocation": false,
+      "registry_rediscovery": false,
+      "reuse": true
+    },
+    "identity": {
+      "decision_mode": "both",
+      "execution_id": "trace:M6Fixture",
+      "record_version": 1,
+      "stage_id": "stage_Deliberate"
+    },
+    "integrity": {
+      "decision_status": "DEADLOCK",
+      "outcome_digest": "d2b47ff13bedb20d0e2ff24042f96eefb85b2af6588d1b24e8e9e60f923dc3f8",
+      "provenance_digest": "11480f30fe91e93e25eda9e5ccf915af78cbc08fc3145a4c059027c5ba25950e"
+    },
+    "provenance": {
+      "chain_digest": "11480f30fe91e93e25eda9e5ccf915af78cbc08fc3145a4c059027c5ba25950e",
+      "edge_count": 3,
+      "node_count": 6
+    }
+  }
+}

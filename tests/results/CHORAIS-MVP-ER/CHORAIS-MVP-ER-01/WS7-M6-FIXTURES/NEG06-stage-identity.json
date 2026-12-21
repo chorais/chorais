@@ -1,0 +1,3 @@
+{
+  "error": "error-termination record field 'stage_id' must be a non-empty string, got '   '"
+}

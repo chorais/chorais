@@ -1,0 +1,3 @@
+{
+  "error": "error-termination canonical_error_code must use the runtime.* canonical vocabulary, got 'binding.provider_not_found'"
+}

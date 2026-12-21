@@ -1,8 +1,8 @@
 {
   "envelope_type": "runtime.error",
   "envelope_version": 1,
-  "execution_id": "1e2ebbd1-775c-446c-a6df-7abfd4908f6a",
-  "namespace": "exec/1e2ebbd1-775c-446c-a6df-7abfd4908f6a",
+  "execution_id": "753087f6-72f2-4a89-a61e-8f3bc07d4402",
+  "namespace": "exec/753087f6-72f2-4a89-a61e-8f3bc07d4402",
   "runtime_result": {
     "accumulated_outputs": {
       "__last_error__": {
@@ -284,5 +284,5 @@
     ]
   },
   "source_file": "ensemble/onboarding/examples/example1_basic/input.chord",
-  "trace_id": "94d9d19b-432f-4d83-887f-190f88108cfc"
+  "trace_id": "6a496869-bfd7-437a-9d4b-95e7cd5915c0"
 }

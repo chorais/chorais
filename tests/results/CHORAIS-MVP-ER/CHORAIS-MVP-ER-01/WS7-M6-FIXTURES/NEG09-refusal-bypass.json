@@ -1,0 +1,7 @@
+{
+  "admissibility": false,
+  "codes": [
+    "RESTART_AUTHORIZATION_LEVEL_CHANGED",
+    "replay.journal.governance_refused"
+  ]
+}

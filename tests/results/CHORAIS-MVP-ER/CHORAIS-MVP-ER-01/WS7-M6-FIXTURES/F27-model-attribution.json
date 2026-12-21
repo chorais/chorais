@@ -1,0 +1,15 @@
+{
+  "provider_events_original": [
+    "gpt-5.3"
+  ],
+  "provider_events_replay": [
+    "gpt-5.3"
+  ],
+  "reuse_flags": {
+    "admissibility_allowed": true,
+    "governance_revalidated": true,
+    "provider_reinvocation": false,
+    "registry_rediscovery": false,
+    "reuse": true
+  }
+}
