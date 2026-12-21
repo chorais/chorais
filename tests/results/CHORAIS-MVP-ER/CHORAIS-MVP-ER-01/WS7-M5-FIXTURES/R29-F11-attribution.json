@@ -1,0 +1,21 @@
+{
+  "attribution": {
+    "authored_model": "unauthorised-model-x",
+    "authored_provider": "mock-llm",
+    "effective_wire_model": "unauthorised-model-x",
+    "evidence": {
+      "authored_model": "observed",
+      "authored_provider": "observed",
+      "effective_wire_model": "observed",
+      "persona_field_model": "unavailable",
+      "persona_field_provider": "unavailable",
+      "provider_reported_model": "observed",
+      "request_resolved_model": "observed",
+      "request_resolved_provider": "observed"
+    },
+    "provider_reported_model": "unauthorised-model-x",
+    "request_resolved_model": "unauthorised-model-x",
+    "request_resolved_provider": "mock-llm"
+  },
+  "status": "success"
+}

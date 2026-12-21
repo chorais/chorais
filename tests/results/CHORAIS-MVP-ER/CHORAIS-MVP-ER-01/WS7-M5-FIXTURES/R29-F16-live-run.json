@@ -1,0 +1,684 @@
+{
+  "envelope_type": "runtime.success",
+  "envelope_version": 1,
+  "execution_id": "da45a2c6-a605-407a-ba0e-1b33dc191032",
+  "namespace": "exec/da45a2c6-a605-407a-ba0e-1b33dc191032",
+  "runtime_result": {
+    "accumulated_outputs": {
+      "stage_End": {
+        "_sky_answer_memory_write": {
+          "acknowledged": true,
+          "key": "sky_answer",
+          "metadata": {},
+          "scope": "session"
+        },
+        "sky_answer": "The short answer is: **The sky is blue because of a phenomenon called Rayleigh scattering.**\n\nHere is the step-by-step breakdown of how it works:\n\n### 1. Sunlight is a Rainbow\nAlthough sunlight looks white to us, it is actually made up of all the colors of the visible spectrum (red, orange, yellow, green, blue, indigo, and violet). Light travels as waves, and each color has a different wavelength:\n*   **Red light** travels in long, lazy waves.\n*   **Blue and violet light** travel in much shorter, choppier waves.\n\n### 2. The Atmosphere is an Obstacle Course\nEarth\u2019s atmosphere is filled with gases (mostly nitrogen and oxygen) and tiny particles. When sunlight hits these gas molecules, the light is scattered in different directions.\n\n### 3. Short Waves Scatter More\nBecause blue light travels in shorter, smaller waves, it strikes the gas molecules and gets scattered much more easily than red light. \n\nImagine throwing large beach balls and tiny marbles into a forest of poles. The beach balls (red light) might pass through mostly straight, but the marbles (blue light) will hit the poles and bounce everywhere. Because blue light is bouncing around in every direction, when you look up, your eyes are catching that scattered blue light coming from every part of the sky.\n\n### 4. Why isn't the sky Violet?\nViolet light has an even shorter wavelength than blue light, so technically, it scatters even more. You might wonder: *If violet scatters more than blue, why isn't the sky purple?*\n\nThere are two main reasons:\n1.  **The Sun's Output:** The Sun emits much more blue light than violet light.\n2.  **Human Biology:** Human eyes are much more sensitive to blue than violet. Our eyes perceive the mix of scattered colors as pale blue rather than purple.\n\n---\n\n### Bonus: Why is the sunset red?\nWhen the sun is setting, the light has to travel through much more of the atmosphere to reach your eyes because it is at an angle. By the time the light gets to you, the blue light has been scattered away completely, leaving only the long-wavelength colors\u2014**reds, oranges, and yellows**\u2014to pass through."
+      },
+      "stage_ask_ollama": {
+        "execution_status": "success",
+        "output_metadata": {
+          "execution_status": "success",
+          "input_schema_version": "1.0",
+          "invocation_id": "96664867-c072-5510-b589-2bbefa822654",
+          "invocation_timestamp": "1970-01-01T00:00:00Z",
+          "output_schema_version": "1.0",
+          "replay_metadata_version": "1.0",
+          "tool_name": "gemma4:12b",
+          "tool_version": "1.0"
+        },
+        "output_payload": {
+          "completion_metadata": {
+            "backend_kind": "llm",
+            "completion_budget": 1024,
+            "completion_status": "complete",
+            "completion_tokens": 482,
+            "container_type": "markdown-labelled",
+            "done_reason": "stop",
+            "prompt_eval_count": 19,
+            "truncated": false,
+            "vendor": "ollama"
+          },
+          "endpoint": "http://192.168.68.86:11434",
+          "model": "gemma4:12b",
+          "text": "The short answer is: **The sky is blue because of a phenomenon called Rayleigh scattering.**\n\nHere is the step-by-step breakdown of how it works:\n\n### 1. Sunlight is a Rainbow\nAlthough sunlight looks white to us, it is actually made up of all the colors of the visible spectrum (red, orange, yellow, green, blue, indigo, and violet). Light travels as waves, and each color has a different wavelength:\n*   **Red light** travels in long, lazy waves.\n*   **Blue and violet light** travel in much shorter, choppier waves.\n\n### 2. The Atmosphere is an Obstacle Course\nEarth\u2019s atmosphere is filled with gases (mostly nitrogen and oxygen) and tiny particles. When sunlight hits these gas molecules, the light is scattered in different directions.\n\n### 3. Short Waves Scatter More\nBecause blue light travels in shorter, smaller waves, it strikes the gas molecules and gets scattered much more easily than red light. \n\nImagine throwing large beach balls and tiny marbles into a forest of poles. The beach balls (red light) might pass through mostly straight, but the marbles (blue light) will hit the poles and bounce everywhere. Because blue light is bouncing around in every direction, when you look up, your eyes are catching that scattered blue light coming from every part of the sky.\n\n### 4. Why isn't the sky Violet?\nViolet light has an even shorter wavelength than blue light, so technically, it scatters even more. You might wonder: *If violet scatters more than blue, why isn't the sky purple?*\n\nThere are two main reasons:\n1.  **The Sun's Output:** The Sun emits much more blue light than violet light.\n2.  **Human Biology:** Human eyes are much more sensitive to blue than violet. Our eyes perceive the mix of scattered colors as pale blue rather than purple.\n\n---\n\n### Bonus: Why is the sunset red?\nWhen the sun is setting, the light has to travel through much more of the atmosphere to reach your eyes because it is at an angle. By the time the light gets to you, the blue light has been scattered away completely, leaving only the long-wavelength colors\u2014**reds, oranges, and yellows**\u2014to pass through."
+        },
+        "provider_binding": {
+          "capability": "llm.generate",
+          "endpoint": "http://192.168.68.86:11434",
+          "provider_name": "ollama",
+          "provider_version": "1.0.0"
+        },
+        "provider_metadata": {
+          "model_attribution": {
+            "authored_model": "gemma4:12b",
+            "authored_provider": "ollama",
+            "evidence": {
+              "authored_model": "observed",
+              "authored_provider": "observed",
+              "effective_wire_model": "unavailable",
+              "provider_reported_model": "observed",
+              "request_resolved_model": "unavailable",
+              "request_resolved_provider": "observed"
+            },
+            "provider_reported_model": "gemma4:12b",
+            "request_resolved_provider": "ollama",
+            "unavailable_reasons": {
+              "effective_wire_model": "effective wire-model binding occurs inside the provider transport layer, which is outside the W7-M5 certified-surface grant and not observable here",
+              "request_resolved_model": "prompt-stage model binding is resolved inside the provider adapter downstream of this stage seam"
+            }
+          }
+        },
+        "provider_raw": {
+          "execution_status": "success",
+          "output_metadata": {
+            "execution_status": "success",
+            "input_schema_version": "1.0",
+            "invocation_id": "ollama-production:gemma4:12b",
+            "invocation_timestamp": "deterministic",
+            "output_schema_version": "1.0",
+            "replay_metadata_version": "1.0",
+            "tool_name": "gemma4:12b",
+            "tool_version": "1.0"
+          },
+          "output_payload": {
+            "completion_metadata": {
+              "backend_kind": "llm",
+              "completion_budget": 1024,
+              "completion_status": "complete",
+              "completion_tokens": 482,
+              "container_type": "markdown-labelled",
+              "done_reason": "stop",
+              "prompt_eval_count": 19,
+              "truncated": false,
+              "vendor": "ollama"
+            },
+            "endpoint": "http://192.168.68.86:11434",
+            "model": "gemma4:12b",
+            "text": "The short answer is: **The sky is blue because of a phenomenon called Rayleigh scattering.**\n\nHere is the step-by-step breakdown of how it works:\n\n### 1. Sunlight is a Rainbow\nAlthough sunlight looks white to us, it is actually made up of all the colors of the visible spectrum (red, orange, yellow, green, blue, indigo, and violet). Light travels as waves, and each color has a different wavelength:\n*   **Red light** travels in long, lazy waves.\n*   **Blue and violet light** travel in much shorter, choppier waves.\n\n### 2. The Atmosphere is an Obstacle Course\nEarth\u2019s atmosphere is filled with gases (mostly nitrogen and oxygen) and tiny particles. When sunlight hits these gas molecules, the light is scattered in different directions.\n\n### 3. Short Waves Scatter More\nBecause blue light travels in shorter, smaller waves, it strikes the gas molecules and gets scattered much more easily than red light. \n\nImagine throwing large beach balls and tiny marbles into a forest of poles. The beach balls (red light) might pass through mostly straight, but the marbles (blue light) will hit the poles and bounce everywhere. Because blue light is bouncing around in every direction, when you look up, your eyes are catching that scattered blue light coming from every part of the sky.\n\n### 4. Why isn't the sky Violet?\nViolet light has an even shorter wavelength than blue light, so technically, it scatters even more. You might wonder: *If violet scatters more than blue, why isn't the sky purple?*\n\nThere are two main reasons:\n1.  **The Sun's Output:** The Sun emits much more blue light than violet light.\n2.  **Human Biology:** Human eyes are much more sensitive to blue than violet. Our eyes perceive the mix of scattered colors as pale blue rather than purple.\n\n---\n\n### Bonus: Why is the sunset red?\nWhen the sun is setting, the light has to travel through much more of the atmosphere to reach your eyes because it is at an angle. By the time the light gets to you, the blue light has been scattered away completely, leaving only the long-wavelength colors\u2014**reds, oranges, and yellows**\u2014to pass through."
+          },
+          "provider_binding": {
+            "capability": "llm.generate",
+            "endpoint": "http://192.168.68.86:11434",
+            "provider_name": "ollama",
+            "provider_version": "1.0.0"
+          },
+          "replay_metadata": {
+            "provider_name": "ollama",
+            "provider_version": "1.0.0",
+            "tool_error": null,
+            "tool_input": {
+              "prompt": "Why is the sky blue?",
+              "structured_output_schema": {}
+            },
+            "tool_name": "gemma4:12b",
+            "tool_output": {
+              "completion_metadata": {
+                "backend_kind": "llm",
+                "completion_budget": 1024,
+                "completion_status": "complete",
+                "completion_tokens": 482,
+                "container_type": "markdown-labelled",
+                "done_reason": "stop",
+                "prompt_eval_count": 19,
+                "truncated": false,
+                "vendor": "ollama"
+              },
+              "endpoint": "http://192.168.68.86:11434",
+              "model": "gemma4:12b",
+              "text": "The short answer is: **The sky is blue because of a phenomenon called Rayleigh scattering.**\n\nHere is the step-by-step breakdown of how it works:\n\n### 1. Sunlight is a Rainbow\nAlthough sunlight looks white to us, it is actually made up of all the colors of the visible spectrum (red, orange, yellow, green, blue, indigo, and violet). Light travels as waves, and each color has a different wavelength:\n*   **Red light** travels in long, lazy waves.\n*   **Blue and violet light** travel in much shorter, choppier waves.\n\n### 2. The Atmosphere is an Obstacle Course\nEarth\u2019s atmosphere is filled with gases (mostly nitrogen and oxygen) and tiny particles. When sunlight hits these gas molecules, the light is scattered in different directions.\n\n### 3. Short Waves Scatter More\nBecause blue light travels in shorter, smaller waves, it strikes the gas molecules and gets scattered much more easily than red light. \n\nImagine throwing large beach balls and tiny marbles into a forest of poles. The beach balls (red light) might pass through mostly straight, but the marbles (blue light) will hit the poles and bounce everywhere. Because blue light is bouncing around in every direction, when you look up, your eyes are catching that scattered blue light coming from every part of the sky.\n\n### 4. Why isn't the sky Violet?\nViolet light has an even shorter wavelength than blue light, so technically, it scatters even more. You might wonder: *If violet scatters more than blue, why isn't the sky purple?*\n\nThere are two main reasons:\n1.  **The Sun's Output:** The Sun emits much more blue light than violet light.\n2.  **Human Biology:** Human eyes are much more sensitive to blue than violet. Our eyes perceive the mix of scattered colors as pale blue rather than purple.\n\n---\n\n### Bonus: Why is the sunset red?\nWhen the sun is setting, the light has to travel through much more of the atmosphere to reach your eyes because it is at an angle. By the time the light gets to you, the blue light has been scattered away completely, leaving only the long-wavelength colors\u2014**reds, oranges, and yellows**\u2014to pass through."
+            }
+          },
+          "replay_sealing_contract": {
+            "provider_name": "ollama",
+            "provider_version": "1.0.0",
+            "tool_error": null,
+            "tool_input": {
+              "prompt": "Why is the sky blue?",
+              "structured_output_schema": {}
+            },
+            "tool_name": "gemma4:12b",
+            "tool_output": {
+              "completion_metadata": {
+                "backend_kind": "llm",
+                "completion_budget": 1024,
+                "completion_status": "complete",
+                "completion_tokens": 482,
+                "container_type": "markdown-labelled",
+                "done_reason": "stop",
+                "prompt_eval_count": 19,
+                "truncated": false,
+                "vendor": "ollama"
+              },
+              "endpoint": "http://192.168.68.86:11434",
+              "model": "gemma4:12b",
+              "text": "The short answer is: **The sky is blue because of a phenomenon called Rayleigh scattering.**\n\nHere is the step-by-step breakdown of how it works:\n\n### 1. Sunlight is a Rainbow\nAlthough sunlight looks white to us, it is actually made up of all the colors of the visible spectrum (red, orange, yellow, green, blue, indigo, and violet). Light travels as waves, and each color has a different wavelength:\n*   **Red light** travels in long, lazy waves.\n*   **Blue and violet light** travel in much shorter, choppier waves.\n\n### 2. The Atmosphere is an Obstacle Course\nEarth\u2019s atmosphere is filled with gases (mostly nitrogen and oxygen) and tiny particles. When sunlight hits these gas molecules, the light is scattered in different directions.\n\n### 3. Short Waves Scatter More\nBecause blue light travels in shorter, smaller waves, it strikes the gas molecules and gets scattered much more easily than red light. \n\nImagine throwing large beach balls and tiny marbles into a forest of poles. The beach balls (red light) might pass through mostly straight, but the marbles (blue light) will hit the poles and bounce everywhere. Because blue light is bouncing around in every direction, when you look up, your eyes are catching that scattered blue light coming from every part of the sky.\n\n### 4. Why isn't the sky Violet?\nViolet light has an even shorter wavelength than blue light, so technically, it scatters even more. You might wonder: *If violet scatters more than blue, why isn't the sky purple?*\n\nThere are two main reasons:\n1.  **The Sun's Output:** The Sun emits much more blue light than violet light.\n2.  **Human Biology:** Human eyes are much more sensitive to blue than violet. Our eyes perceive the mix of scattered colors as pale blue rather than purple.\n\n---\n\n### Bonus: Why is the sunset red?\nWhen the sun is setting, the light has to travel through much more of the atmosphere to reach your eyes because it is at an angle. By the time the light gets to you, the blue light has been scattered away completely, leaving only the long-wavelength colors\u2014**reds, oranges, and yellows**\u2014to pass through."
+            }
+          },
+          "tool_invocation": {
+            "capability": "llm.generate",
+            "contract_version": "1.0",
+            "provider_id": "ollama",
+            "tool_name": "gemma4:12b"
+          },
+          "tool_name": "gemma4:12b"
+        },
+        "rendered_prompt": "Why is the sky blue?",
+        "replay_metadata": {
+          "provider_name": "ollama",
+          "provider_version": "1.0.0",
+          "tool_error": null,
+          "tool_input": {
+            "prompt": "Why is the sky blue?",
+            "structured_output_schema": {}
+          },
+          "tool_name": "gemma4:12b",
+          "tool_output": {
+            "completion_metadata": {
+              "backend_kind": "llm",
+              "completion_budget": 1024,
+              "completion_status": "complete",
+              "completion_tokens": 482,
+              "container_type": "markdown-labelled",
+              "done_reason": "stop",
+              "prompt_eval_count": 19,
+              "truncated": false,
+              "vendor": "ollama"
+            },
+            "endpoint": "http://192.168.68.86:11434",
+            "model": "gemma4:12b",
+            "text": "The short answer is: **The sky is blue because of a phenomenon called Rayleigh scattering.**\n\nHere is the step-by-step breakdown of how it works:\n\n### 1. Sunlight is a Rainbow\nAlthough sunlight looks white to us, it is actually made up of all the colors of the visible spectrum (red, orange, yellow, green, blue, indigo, and violet). Light travels as waves, and each color has a different wavelength:\n*   **Red light** travels in long, lazy waves.\n*   **Blue and violet light** travel in much shorter, choppier waves.\n\n### 2. The Atmosphere is an Obstacle Course\nEarth\u2019s atmosphere is filled with gases (mostly nitrogen and oxygen) and tiny particles. When sunlight hits these gas molecules, the light is scattered in different directions.\n\n### 3. Short Waves Scatter More\nBecause blue light travels in shorter, smaller waves, it strikes the gas molecules and gets scattered much more easily than red light. \n\nImagine throwing large beach balls and tiny marbles into a forest of poles. The beach balls (red light) might pass through mostly straight, but the marbles (blue light) will hit the poles and bounce everywhere. Because blue light is bouncing around in every direction, when you look up, your eyes are catching that scattered blue light coming from every part of the sky.\n\n### 4. Why isn't the sky Violet?\nViolet light has an even shorter wavelength than blue light, so technically, it scatters even more. You might wonder: *If violet scatters more than blue, why isn't the sky purple?*\n\nThere are two main reasons:\n1.  **The Sun's Output:** The Sun emits much more blue light than violet light.\n2.  **Human Biology:** Human eyes are much more sensitive to blue than violet. Our eyes perceive the mix of scattered colors as pale blue rather than purple.\n\n---\n\n### Bonus: Why is the sunset red?\nWhen the sun is setting, the light has to travel through much more of the atmosphere to reach your eyes because it is at an angle. By the time the light gets to you, the blue light has been scattered away completely, leaving only the long-wavelength colors\u2014**reds, oranges, and yellows**\u2014to pass through."
+          }
+        },
+        "replay_sealing_contract": {
+          "provider_name": "ollama",
+          "provider_version": "1.0.0",
+          "tool_error": null,
+          "tool_input": {
+            "prompt": "Why is the sky blue?",
+            "structured_output_schema": {}
+          },
+          "tool_name": "gemma4:12b",
+          "tool_output": {
+            "completion_metadata": {
+              "backend_kind": "llm",
+              "completion_budget": 1024,
+              "completion_status": "complete",
+              "completion_tokens": 482,
+              "container_type": "markdown-labelled",
+              "done_reason": "stop",
+              "prompt_eval_count": 19,
+              "truncated": false,
+              "vendor": "ollama"
+            },
+            "endpoint": "http://192.168.68.86:11434",
+            "model": "gemma4:12b",
+            "text": "The short answer is: **The sky is blue because of a phenomenon called Rayleigh scattering.**\n\nHere is the step-by-step breakdown of how it works:\n\n### 1. Sunlight is a Rainbow\nAlthough sunlight looks white to us, it is actually made up of all the colors of the visible spectrum (red, orange, yellow, green, blue, indigo, and violet). Light travels as waves, and each color has a different wavelength:\n*   **Red light** travels in long, lazy waves.\n*   **Blue and violet light** travel in much shorter, choppier waves.\n\n### 2. The Atmosphere is an Obstacle Course\nEarth\u2019s atmosphere is filled with gases (mostly nitrogen and oxygen) and tiny particles. When sunlight hits these gas molecules, the light is scattered in different directions.\n\n### 3. Short Waves Scatter More\nBecause blue light travels in shorter, smaller waves, it strikes the gas molecules and gets scattered much more easily than red light. \n\nImagine throwing large beach balls and tiny marbles into a forest of poles. The beach balls (red light) might pass through mostly straight, but the marbles (blue light) will hit the poles and bounce everywhere. Because blue light is bouncing around in every direction, when you look up, your eyes are catching that scattered blue light coming from every part of the sky.\n\n### 4. Why isn't the sky Violet?\nViolet light has an even shorter wavelength than blue light, so technically, it scatters even more. You might wonder: *If violet scatters more than blue, why isn't the sky purple?*\n\nThere are two main reasons:\n1.  **The Sun's Output:** The Sun emits much more blue light than violet light.\n2.  **Human Biology:** Human eyes are much more sensitive to blue than violet. Our eyes perceive the mix of scattered colors as pale blue rather than purple.\n\n---\n\n### Bonus: Why is the sunset red?\nWhen the sun is setting, the light has to travel through much more of the atmosphere to reach your eyes because it is at an angle. By the time the light gets to you, the blue light has been scattered away completely, leaving only the long-wavelength colors\u2014**reds, oranges, and yellows**\u2014to pass through."
+          }
+        },
+        "tool_invocation": {
+          "capability": "llm.generate",
+          "contract_version": "1.0",
+          "provider_id": "ollama",
+          "tool_name": "gemma4:12b"
+        },
+        "tool_name": "gemma4:12b"
+      }
+    },
+    "canonical_errors": [],
+    "debug_snapshots": [],
+    "final_stage_id": "stage_End",
+    "memory_deltas": {
+      "stage_End": [
+        {
+          "kind": "write",
+          "request": {
+            "key": "sky_answer",
+            "value": {
+              "value": "The short answer is: **The sky is blue because of a phenomenon called Rayleigh scattering.**\n\nHere is the step-by-step breakdown of how it works:\n\n### 1. Sunlight is a Rainbow\nAlthough sunlight looks white to us, it is actually made up of all the colors of the visible spectrum (red, orange, yellow, green, blue, indigo, and violet). Light travels as waves, and each color has a different wavelength:\n*   **Red light** travels in long, lazy waves.\n*   **Blue and violet light** travel in much shorter, choppier waves.\n\n### 2. The Atmosphere is an Obstacle Course\nEarth\u2019s atmosphere is filled with gases (mostly nitrogen and oxygen) and tiny particles. When sunlight hits these gas molecules, the light is scattered in different directions.\n\n### 3. Short Waves Scatter More\nBecause blue light travels in shorter, smaller waves, it strikes the gas molecules and gets scattered much more easily than red light. \n\nImagine throwing large beach balls and tiny marbles into a forest of poles. The beach balls (red light) might pass through mostly straight, but the marbles (blue light) will hit the poles and bounce everywhere. Because blue light is bouncing around in every direction, when you look up, your eyes are catching that scattered blue light coming from every part of the sky.\n\n### 4. Why isn't the sky Violet?\nViolet light has an even shorter wavelength than blue light, so technically, it scatters even more. You might wonder: *If violet scatters more than blue, why isn't the sky purple?*\n\nThere are two main reasons:\n1.  **The Sun's Output:** The Sun emits much more blue light than violet light.\n2.  **Human Biology:** Human eyes are much more sensitive to blue than violet. Our eyes perceive the mix of scattered colors as pale blue rather than purple.\n\n---\n\n### Bonus: Why is the sunset red?\nWhen the sun is setting, the light has to travel through much more of the atmosphere to reach your eyes because it is at an angle. By the time the light gets to you, the blue light has been scattered away completely, leaving only the long-wavelength colors\u2014**reds, oranges, and yellows**\u2014to pass through."
+            }
+          },
+          "result": {
+            "acknowledged": true,
+            "key": "sky_answer",
+            "metadata": {},
+            "scope": "session"
+          },
+          "scope": "session"
+        }
+      ],
+      "stage_Start": [],
+      "stage_ask_ollama": []
+    },
+    "observability_report": {
+      "diagnostics": {
+        "entry_stage_id": "stage_Start",
+        "initial_logical_time": 1,
+        "stage_metrics": {
+          "stage_End": {
+            "memory_operations": 1,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 0
+          },
+          "stage_Start": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 0
+          },
+          "stage_ask_ollama": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 2
+          }
+        },
+        "stage_status_counts": {
+          "success": 3
+        },
+        "tool_invocation_metric": {
+          "counter_derived": 2,
+          "note": "Ratified per-attempt ordinal counter (HITL-3 Batch M S4/S6) increments at stage-executor and tool-invoker layers; this metric counts actual tool_invocation trace events.",
+          "source": "trace_events:tool_invocation",
+          "value": 1
+        }
+      },
+      "logical_time_end": 38,
+      "policy_violations": 0,
+      "routing_decisions": 3,
+      "termination_reason": "normal_no_transitions",
+      "total_memory_operations": 1,
+      "total_stages_executed": 3,
+      "total_tool_invocations": 1
+    },
+    "state_transition_snapshot": {
+      "records": [
+        {
+          "from_stage_id": "stage_Start",
+          "predicate_expression": null,
+          "predicate_kind": "always",
+          "predicate_raw": null,
+          "priority": 0,
+          "state_digest": "71d2a9762500af2854d3c258e2bdec9a01b3ccb37db59bb7d0cf30f7c95c0a0f",
+          "to_stage_id": "stage_ask_ollama",
+          "transition_id": "stage_Start:stage_ask_ollama:0"
+        },
+        {
+          "from_stage_id": "stage_ask_ollama",
+          "predicate_expression": null,
+          "predicate_kind": "always",
+          "predicate_raw": null,
+          "priority": 1,
+          "state_digest": "6bc60bb78ac02aaecca59e03b9a3e6ec141e324bc5239e4bf904ab8f014aa1f6",
+          "to_stage_id": "stage_End",
+          "transition_id": "stage_ask_ollama:stage_End:1"
+        }
+      ],
+      "state": {
+        "accumulated_outputs": {},
+        "current_stage_id": "stage_End",
+        "logical_time": 0,
+        "memory_deltas": {},
+        "recursion_depth": 0,
+        "stage_counter": 2,
+        "stage_locals": {},
+        "terminated": false,
+        "tool_invocation_counter": 0
+      },
+      "transition_digests": [
+        "71d2a9762500af2854d3c258e2bdec9a01b3ccb37db59bb7d0cf30f7c95c0a0f",
+        "6bc60bb78ac02aaecca59e03b9a3e6ec141e324bc5239e4bf904ab8f014aa1f6"
+      ]
+    },
+    "status": "terminated",
+    "termination_reason": "normal_no_transitions",
+    "trace": [
+      {
+        "event_id": "runtime_loop:00000001:runtime_loop_start",
+        "event_kind": "runtime_loop_start",
+        "logical_time": 1,
+        "metadata": {
+          "canonical_runtime_step_ids": [
+            "plan:stage_End",
+            "plan:stage_Start",
+            "plan:stage_ask_ollama"
+          ],
+          "entry_stage_id": "stage_Start",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "runtime_loop:00000002:runtime_loop_observability_start",
+        "event_kind": "runtime_loop_observability_start",
+        "logical_time": 2,
+        "metadata": {
+          "entry_stage_id": "stage_Start",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000003:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 3,
+        "metadata": {
+          "stage_id": "stage_Start"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000004:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 4,
+        "metadata": {
+          "stage_id": "stage_Start"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000005:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 5,
+        "metadata": {
+          "stage_id": "stage_Start",
+          "stage_type": "composite"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Start:00000006:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 6,
+        "metadata": {
+          "stage_id": "stage_Start",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Start:00000007:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 7,
+        "metadata": {
+          "stage_id": "stage_Start",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000008:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 8,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_Start",
+          "status": "success",
+          "tool_invocations": 0
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000009:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 9,
+        "metadata": {
+          "next_stage_id": "stage_ask_ollama",
+          "next_step_kind": "next_stage",
+          "stage_id": "stage_Start",
+          "termination_reason": ""
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ask_ollama:00000010:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 10,
+        "metadata": {
+          "stage_id": "stage_ask_ollama"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ask_ollama:00000011:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 11,
+        "metadata": {
+          "stage_id": "stage_ask_ollama"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ask_ollama:00000012:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 12,
+        "metadata": {
+          "stage_id": "stage_ask_ollama",
+          "stage_type": "prompt"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_ask_ollama:00000013:tool_invocation",
+        "event_kind": "tool_invocation",
+        "logical_time": 13,
+        "metadata": {
+          "provider_id": "ollama",
+          "stage_id": "stage_ask_ollama",
+          "tool_id": "gemma4:12b"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_ask_ollama:00000020:tool_result",
+        "event_kind": "tool_result",
+        "logical_time": 20,
+        "metadata": {
+          "stage_id": "stage_ask_ollama",
+          "status": "success",
+          "tool_id": "gemma4:12b"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_ask_ollama:00000021:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 21,
+        "metadata": {
+          "stage_id": "stage_ask_ollama",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_ask_ollama:00000022:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 22,
+        "metadata": {
+          "stage_id": "stage_ask_ollama",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ask_ollama:00000023:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 23,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_ask_ollama",
+          "status": "success",
+          "tool_invocations": 1
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_ask_ollama:00000024:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 24,
+        "metadata": {
+          "next_stage_id": "stage_End",
+          "next_step_kind": "next_stage",
+          "stage_id": "stage_ask_ollama",
+          "termination_reason": ""
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000025:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 25,
+        "metadata": {
+          "stage_id": "stage_End"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000026:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 26,
+        "metadata": {
+          "stage_id": "stage_End"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000027:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 27,
+        "metadata": {
+          "stage_id": "stage_End",
+          "stage_type": "terminal"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_End:00000028:memory_operation_start",
+        "event_kind": "memory_operation_start",
+        "logical_time": 28,
+        "metadata": {
+          "operation": "write",
+          "scope": "session",
+          "stage_id": "stage_End"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_End:00000029:memory_governance_preflight",
+        "event_kind": "memory_governance_preflight",
+        "logical_time": 29,
+        "metadata": {
+          "allowed": true,
+          "operation": "write",
+          "scope": "session",
+          "stage_id": "stage_End"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_End:00000030:memory_adapter_call",
+        "event_kind": "memory_adapter_call",
+        "logical_time": 30,
+        "metadata": {
+          "operation": "write",
+          "scope": "session",
+          "stage_id": "stage_End"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_End:00000031:memory_governance_postflight",
+        "event_kind": "memory_governance_postflight",
+        "logical_time": 31,
+        "metadata": {
+          "operation": "write",
+          "scope": "session",
+          "stage_id": "stage_End"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_End:00000032:memory_operation_end",
+        "event_kind": "memory_operation_end",
+        "logical_time": 32,
+        "metadata": {
+          "operation": "write",
+          "scope": "session",
+          "stage_id": "stage_End",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_End:00000033:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 33,
+        "metadata": {
+          "stage_id": "stage_End",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_End:00000034:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 34,
+        "metadata": {
+          "stage_id": "stage_End",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000035:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 35,
+        "metadata": {
+          "memory_operations": 1,
+          "policy_violations": 0,
+          "stage_id": "stage_End",
+          "status": "success",
+          "tool_invocations": 0
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000036:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 36,
+        "metadata": {
+          "next_stage_id": "",
+          "next_step_kind": "terminate_success",
+          "stage_id": "stage_End",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000037:runtime_loop_observability_end",
+        "event_kind": "runtime_loop_observability_end",
+        "logical_time": 37,
+        "metadata": {
+          "stage_id": "stage_End",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000038:runtime_loop_terminated",
+        "event_kind": "runtime_loop_terminated",
+        "logical_time": 38,
+        "metadata": {
+          "stage_id": "stage_End",
+          "status": "terminated",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      }
+    ]
+  },
+  "source_file": "/Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/WS7-M5-FIXTURES/work/sky.chord",
+  "trace_id": "72484d98-b8ae-4c54-84e6-1f5ff8bbc5c6"
+}

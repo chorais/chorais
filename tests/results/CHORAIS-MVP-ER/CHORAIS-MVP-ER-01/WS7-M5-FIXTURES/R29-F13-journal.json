@@ -1,0 +1,20 @@
+{
+  "input_hash": "573c68a405e781e2fa435b98227e14943d67d5f88acbdfe3edf9f22c3ecdf6b0",
+  "integrity": true,
+  "model_attribution": {
+    "authored_model": "mock-model",
+    "effective_wire_model": "mock-model",
+    "evidence": {
+      "authored_model": "observed",
+      "effective_wire_model": "observed",
+      "provider_reported_model": "observed",
+      "request_resolved_model": "observed",
+      "request_resolved_provider": "observed"
+    },
+    "provider_reported_model": "mock-model",
+    "request_resolved_model": "mock-model",
+    "request_resolved_provider": "mock-llm"
+  },
+  "output_digest": "acec7553db37ffe5b57bf56818bb0feced1491978b8dff6e87e753de7216506c",
+  "record_version": 1
+}

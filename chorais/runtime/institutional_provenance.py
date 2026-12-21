@@ -30,6 +30,7 @@ replay reconstructs the recorded chain without provider calls.
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 from typing import Any, Iterable, Mapping
@@ -229,6 +230,10 @@ def build_institutional_provenance_chain(
         )
         provider = getattr(record, "provider", None)
         model = getattr(record, "model", None)
+        # W7-M5: additive model-attribution carriage. The provenance
+        # distinction is preserved — the provider_response node establishes
+        # where text was GENERATED, never the factual origin of its claims.
+        model_attribution = getattr(record, "model_attribution", None)
         output_digest = getattr(record, "output_digest", None)
         persona_name = getattr(record, "persona_name", None)
         persona_version = getattr(record, "persona_version", None)
@@ -271,6 +276,11 @@ def build_institutional_provenance_chain(
                 invocation_index=invocation_index,
                 output_index=output_index,
                 output_digest=output_digest,
+                model_attribution=(
+                    copy.deepcopy(dict(model_attribution))
+                    if isinstance(model_attribution, Mapping)
+                    else None
+                ),
             )
             _edge(provider_id, contribution_id, "produced")
         # Registry-object origin: the persona identity resolved through the

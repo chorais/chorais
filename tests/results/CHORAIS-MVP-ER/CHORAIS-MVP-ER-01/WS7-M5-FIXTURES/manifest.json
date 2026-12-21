@@ -1,0 +1,730 @@
+{
+  "commission": "AUTHORITY-CHORAIS-MVP-ER-01-WS7-M5-PROVIDER-MODEL-AND-SOURCE-PROVENANCE-IMPLEMENTATION-COMMISSION-01",
+  "population": "R29-F01..F16",
+  "results": [
+    {
+      "evidence_class": "observed",
+      "evidence_files": [
+        "R29-F01-attribution.json"
+      ],
+      "execution_refs": {
+        "invocation": "invocation_index=0",
+        "stage_id": "stage_persona"
+      },
+      "expected": "Authored model declaration preserved distinctly from resolved/reported identities",
+      "expected_vs_actual": {
+        "actual": "'mock-model'",
+        "expected": "authored_model == 'mock-model' observed"
+      },
+      "fixture": "R29-F01",
+      "governance_disposition": "governed (default schema, no refusal)",
+      "journal_digest": null,
+      "model_identities": {
+        "attribution": {
+          "authored_model": "mock-model",
+          "authored_provider": "mock-llm",
+          "effective_wire_model": "mock-model",
+          "provider_reported_model": "mock-model",
+          "request_resolved_model": "mock-model",
+          "request_resolved_provider": "mock-llm"
+        },
+        "evidence_classes": {
+          "authored_model": "observed",
+          "authored_provider": "observed",
+          "effective_wire_model": "observed",
+          "persona_field_model": "unavailable",
+          "persona_field_provider": "unavailable",
+          "provider_reported_model": "observed",
+          "request_resolved_model": "observed",
+          "request_resolved_provider": "observed"
+        }
+      },
+      "notes": "",
+      "provider_call_count": 1,
+      "provider_identity": "mock-llm",
+      "result": "PASS",
+      "scenario": "Explicit authored model declaration preserved",
+      "test_function": "f01_explicit_authored_model"
+    },
+    {
+      "evidence_class": "observed + explicitly classified absence",
+      "evidence_files": [
+        "R29-F02-attribution.json"
+      ],
+      "execution_refs": {
+        "invocation": "invocation_index=0",
+        "stage_id": "stage_persona"
+      },
+      "expected": "authored_model explicitly unavailable; resolved/reported recorded separately as 'default'",
+      "expected_vs_actual": {
+        "actual": "authored_model evidence='unavailable', request_resolved='default', provider_reported='default'",
+        "expected": "authored_model unavailable; request_resolved_model == provider_reported_model == 'default'"
+      },
+      "fixture": "R29-F02",
+      "governance_disposition": "governed (default schema, no refusal)",
+      "journal_digest": null,
+      "model_identities": {
+        "attribution": {
+          "authored_provider": "mock-llm",
+          "effective_wire_model": "default",
+          "provider_reported_model": "default",
+          "request_resolved_model": "default",
+          "request_resolved_provider": "mock-llm"
+        },
+        "evidence_classes": {
+          "authored_model": "unavailable",
+          "authored_provider": "observed",
+          "effective_wire_model": "observed",
+          "persona_field_model": "unavailable",
+          "persona_field_provider": "unavailable",
+          "provider_reported_model": "observed",
+          "request_resolved_model": "observed",
+          "request_resolved_provider": "observed"
+        }
+      },
+      "notes": "The mock provider echoes the resolved name 'default'; 'default' is never claimed as an authored declaration.",
+      "provider_call_count": 1,
+      "provider_identity": "mock-llm",
+      "result": "PASS",
+      "scenario": "Authored 'default' not misrepresented as the actual model",
+      "test_function": "f02_authored_default"
+    },
+    {
+      "evidence_class": "observed",
+      "evidence_files": [
+        "R29-F03-attribution.json"
+      ],
+      "execution_refs": {
+        "invocation": "invocation_index=0",
+        "stage_id": "stage_persona"
+      },
+      "expected": "request_resolved_model == 'persona-model-x' with persona_field_model observed",
+      "expected_vs_actual": {
+        "actual": "request_resolved='persona-model-x', persona_field evidence='observed'",
+        "expected": "request_resolved_model == 'persona-model-x', persona_field_model observed"
+      },
+      "fixture": "R29-F03",
+      "governance_disposition": "governed (default schema, no refusal)",
+      "journal_digest": null,
+      "model_identities": {
+        "attribution": {
+          "authored_provider": "mock-llm",
+          "effective_wire_model": "persona-model-x",
+          "persona_field_model": "persona-model-x",
+          "provider_reported_model": "persona-model-x",
+          "request_resolved_model": "persona-model-x",
+          "request_resolved_provider": "mock-llm"
+        },
+        "evidence_classes": {
+          "authored_model": "unavailable",
+          "authored_provider": "observed",
+          "effective_wire_model": "observed",
+          "persona_field_model": "observed",
+          "persona_field_provider": "unavailable",
+          "provider_reported_model": "observed",
+          "request_resolved_model": "observed",
+          "request_resolved_provider": "observed"
+        }
+      },
+      "notes": "",
+      "provider_call_count": 1,
+      "provider_identity": "mock-llm",
+      "result": "PASS",
+      "scenario": "Runtime model resolution (persona-field declaration) resolved correctly",
+      "test_function": "f03_persona_field_model"
+    },
+    {
+      "evidence_class": "observed (no mutation between resolution and ProviderRequest construction)",
+      "evidence_files": [
+        "R29-F04-attribution.json",
+        "R29-F04-wire-calls.json"
+      ],
+      "execution_refs": {
+        "invocation": "invocation_index=0",
+        "stage_id": "stage_persona"
+      },
+      "expected": "effective_wire_model == 'mock-model' == ProviderRequest.model_name",
+      "expected_vs_actual": {
+        "actual": "effective_wire_model='mock-model', wire='mock-model'",
+        "expected": "effective_wire_model == wire model == 'mock-model'"
+      },
+      "fixture": "R29-F04",
+      "governance_disposition": "governed (default schema, no refusal)",
+      "journal_digest": null,
+      "model_identities": {
+        "attribution": {
+          "authored_model": "mock-model",
+          "authored_provider": "mock-llm",
+          "effective_wire_model": "mock-model",
+          "provider_reported_model": "mock-model",
+          "request_resolved_model": "mock-model",
+          "request_resolved_provider": "mock-llm"
+        },
+        "evidence_classes": {
+          "authored_model": "observed",
+          "authored_provider": "observed",
+          "effective_wire_model": "observed",
+          "persona_field_model": "unavailable",
+          "persona_field_provider": "unavailable",
+          "provider_reported_model": "observed",
+          "request_resolved_model": "observed",
+          "request_resolved_provider": "observed"
+        }
+      },
+      "notes": "",
+      "provider_call_count": 1,
+      "provider_identity": "mock-llm",
+      "result": "PASS",
+      "scenario": "Effective wire model matches the actual dispatched provider request",
+      "test_function": "f04_effective_wire_model"
+    },
+    {
+      "evidence_class": "observed (provider self-report; completion-metadata carriage carries no model field)",
+      "evidence_files": [
+        "R29-F05-attribution.json"
+      ],
+      "execution_refs": {
+        "invocation": "invocation_index=0",
+        "stage_id": "stage_persona"
+      },
+      "expected": "provider_reported_model observed from the provider raw response echo",
+      "expected_vs_actual": {
+        "actual": "'mock-model'",
+        "expected": "provider_reported_model observed == raw_output['model']"
+      },
+      "fixture": "R29-F05",
+      "governance_disposition": "governed (default schema, no refusal)",
+      "journal_digest": null,
+      "model_identities": {
+        "attribution": {
+          "authored_model": "mock-model",
+          "authored_provider": "mock-llm",
+          "effective_wire_model": "mock-model",
+          "provider_reported_model": "mock-model",
+          "request_resolved_model": "mock-model",
+          "request_resolved_provider": "mock-llm"
+        },
+        "evidence_classes": {
+          "authored_model": "observed",
+          "authored_provider": "observed",
+          "effective_wire_model": "observed",
+          "persona_field_model": "unavailable",
+          "persona_field_provider": "unavailable",
+          "provider_reported_model": "observed",
+          "request_resolved_model": "observed",
+          "request_resolved_provider": "observed"
+        }
+      },
+      "notes": "",
+      "provider_call_count": 1,
+      "provider_identity": "mock-llm",
+      "result": "PASS",
+      "scenario": "Provider-reported model identity independently preserved",
+      "test_function": "f05_provider_reports_model"
+    },
+    {
+      "evidence_class": "explicitly classified absence",
+      "evidence_files": [
+        "R29-F06-attribution.json"
+      ],
+      "execution_refs": {
+        "invocation": "invocation_index=0",
+        "stage_id": "stage_persona"
+      },
+      "expected": "provider_reported_model explicitly unavailable; no fabricated identity",
+      "expected_vs_actual": {
+        "actual": "value=None, evidence='unavailable'",
+        "expected": "provider_reported_model unavailable (explicit absence)"
+      },
+      "fixture": "R29-F06",
+      "governance_disposition": "governed (default schema, no refusal)",
+      "journal_digest": null,
+      "model_identities": {
+        "attribution": {
+          "authored_model": "mock-model",
+          "authored_provider": "mock-llm",
+          "effective_wire_model": "mock-model",
+          "request_resolved_model": "mock-model",
+          "request_resolved_provider": "mock-llm"
+        },
+        "evidence_classes": {
+          "authored_model": "observed",
+          "authored_provider": "observed",
+          "effective_wire_model": "observed",
+          "persona_field_model": "unavailable",
+          "persona_field_provider": "unavailable",
+          "provider_reported_model": "unavailable",
+          "request_resolved_model": "observed",
+          "request_resolved_provider": "observed"
+        }
+      },
+      "notes": "",
+      "provider_call_count": 1,
+      "provider_identity": "mock-llm",
+      "result": "PASS",
+      "scenario": "Provider omits the model \u2014 explicit absence classification",
+      "test_function": "f06_provider_omits_model"
+    },
+    {
+      "evidence_class": "observed (independent capture of both identities)",
+      "evidence_files": [
+        "R29-F07-attribution.json"
+      ],
+      "execution_refs": {
+        "invocation": "invocation_index=0",
+        "stage_id": "stage_persona"
+      },
+      "expected": "request-resolved and provider-reported identities both preserved and distinguishable",
+      "expected_vs_actual": {
+        "actual": "request_resolved='mock-model', provider_reported='shadow-model'",
+        "expected": "request_resolved='mock-model' != provider_reported='shadow-model', both observed"
+      },
+      "fixture": "R29-F07",
+      "governance_disposition": "governed (default schema, no refusal)",
+      "journal_digest": null,
+      "model_identities": {
+        "attribution": {
+          "authored_model": "mock-model",
+          "authored_provider": "mock-llm",
+          "effective_wire_model": "mock-model",
+          "provider_reported_model": "shadow-model",
+          "request_resolved_model": "mock-model",
+          "request_resolved_provider": "mock-llm"
+        },
+        "evidence_classes": {
+          "authored_model": "observed",
+          "authored_provider": "observed",
+          "effective_wire_model": "observed",
+          "persona_field_model": "unavailable",
+          "persona_field_provider": "unavailable",
+          "provider_reported_model": "observed",
+          "request_resolved_model": "observed",
+          "request_resolved_provider": "observed"
+        }
+      },
+      "notes": "The attribution records the mismatch without mutating either identity.",
+      "provider_call_count": 1,
+      "provider_identity": "mock-llm",
+      "result": "PASS",
+      "scenario": "Provider reports an unexpected model \u2014 mismatch independently attributable",
+      "test_function": "f07_provider_reports_unexpected_model"
+    },
+    {
+      "evidence_class": "observed",
+      "evidence_files": [
+        "R29-F08-attributions.json"
+      ],
+      "execution_refs": {
+        "invocation": "invocation_index=0 per stage",
+        "stage_id": "stage_A, stage_B"
+      },
+      "expected": "Each stage's attribution carries only its own model identity",
+      "expected_vs_actual": {
+        "actual": "stage_A='model-alpha', stage_B='model-beta'",
+        "expected": "stage_A -> model-alpha; stage_B -> model-beta; no cross-identity leakage"
+      },
+      "fixture": "R29-F08",
+      "governance_disposition": "governed (default schema, no refusal)",
+      "journal_digest": null,
+      "model_identities": {
+        "attribution": {
+          "stage_A": {
+            "authored_model": "model-alpha",
+            "authored_provider": "mock-llm",
+            "effective_wire_model": "model-alpha",
+            "evidence": {
+              "authored_model": "observed",
+              "authored_provider": "observed",
+              "effective_wire_model": "observed",
+              "persona_field_model": "unavailable",
+              "persona_field_provider": "unavailable",
+              "provider_reported_model": "observed",
+              "request_resolved_model": "observed",
+              "request_resolved_provider": "observed"
+            },
+            "provider_reported_model": "model-alpha",
+            "request_resolved_model": "model-alpha",
+            "request_resolved_provider": "mock-llm"
+          },
+          "stage_B": {
+            "authored_model": "model-beta",
+            "authored_provider": "mock-llm",
+            "effective_wire_model": "model-beta",
+            "evidence": {
+              "authored_model": "observed",
+              "authored_provider": "observed",
+              "effective_wire_model": "observed",
+              "persona_field_model": "unavailable",
+              "persona_field_provider": "unavailable",
+              "provider_reported_model": "observed",
+              "request_resolved_model": "observed",
+              "request_resolved_provider": "observed"
+            },
+            "provider_reported_model": "model-beta",
+            "request_resolved_model": "model-beta",
+            "request_resolved_provider": "mock-llm"
+          }
+        },
+        "evidence_classes": {}
+      },
+      "notes": "",
+      "provider_call_count": 2,
+      "provider_identity": "mock-llm",
+      "result": "PASS",
+      "scenario": "Multiple stage invocations \u2014 no identity cross-contamination",
+      "test_function": "f08_multiple_invocations_no_cross_contamination"
+    },
+    {
+      "evidence_class": "observed",
+      "evidence_files": [
+        "R29-F09-member-provenance.json"
+      ],
+      "execution_refs": {
+        "invocation": "invocation_index=0 per member",
+        "stage_id": "stage_A, stage_B (member carriage)"
+      },
+      "expected": "Each member's provenance carries its own member identity and model attribution",
+      "expected_vs_actual": {
+        "actual": "member-alpha provenance member_id='member-alpha' model='model-alpha'; member-beta provenance member_id='member-beta' model='model-beta'",
+        "expected": "member-alpha -> model-alpha; member-beta -> model-beta; no cross-member leakage"
+      },
+      "fixture": "R29-F09",
+      "governance_disposition": "governed (default schema, no refusal)",
+      "journal_digest": null,
+      "model_identities": {
+        "attribution": {
+          "member-alpha": {
+            "authored_alias": "alpha-member",
+            "governance": "governed",
+            "governance_schema_version": "chorais-governance:1.0.0",
+            "materialisation": "opaque_text",
+            "member_id": "member-alpha",
+            "model": "model-alpha",
+            "model_attribution": {
+              "authored_model": "model-alpha",
+              "authored_provider": "mock-llm",
+              "effective_wire_model": "model-alpha",
+              "evidence": {
+                "authored_model": "observed",
+                "authored_provider": "observed",
+                "effective_wire_model": "observed",
+                "persona_field_model": "unavailable",
+                "persona_field_provider": "unavailable",
+                "provider_reported_model": "observed",
+                "request_resolved_model": "observed",
+                "request_resolved_provider": "observed"
+              },
+              "provider_reported_model": "model-alpha",
+              "request_resolved_model": "model-alpha",
+              "request_resolved_provider": "mock-llm"
+            },
+            "persona": {
+              "name": "Alpha",
+              "version": "1.0.0"
+            },
+            "provider": "mock-llm",
+            "source": "authored_chord_persona",
+            "status": "executed"
+          },
+          "member-beta": {
+            "authored_alias": "beta-member",
+            "governance": "governed",
+            "governance_schema_version": "chorais-governance:1.0.0",
+            "materialisation": "opaque_text",
+            "member_id": "member-beta",
+            "model": "model-beta",
+            "model_attribution": {
+              "authored_model": "model-beta",
+              "authored_provider": "mock-llm",
+              "effective_wire_model": "model-beta",
+              "evidence": {
+                "authored_model": "observed",
+                "authored_provider": "observed",
+                "effective_wire_model": "observed",
+                "persona_field_model": "unavailable",
+                "persona_field_provider": "unavailable",
+                "provider_reported_model": "observed",
+                "request_resolved_model": "observed",
+                "request_resolved_provider": "observed"
+              },
+              "provider_reported_model": "model-beta",
+              "request_resolved_model": "model-beta",
+              "request_resolved_provider": "mock-llm"
+            },
+            "persona": {
+              "name": "Beta",
+              "version": "1.0.0"
+            },
+            "provider": "mock-llm",
+            "source": "authored_chord_persona",
+            "status": "executed"
+          }
+        },
+        "evidence_classes": {}
+      },
+      "notes": "Deterministic two-member form; parallel multi-member attribution is additionally exercised by the WS6-C cluster regression suite (passed).",
+      "provider_call_count": 2,
+      "provider_identity": "mock-llm",
+      "result": "PASS",
+      "scenario": "Member-carried invocations \u2014 correct per-member attribution",
+      "test_function": "f09_parallel_members_per_member_attribution"
+    },
+    {
+      "evidence_class": "observed (fail-closed)",
+      "evidence_files": [
+        "R29-F10-refusal.json"
+      ],
+      "execution_refs": {
+        "invocation": "invocation_index=0 (refused)",
+        "stage_id": "stage_persona"
+      },
+      "expected": "Refusal before dispatch; zero provider calls; no success-path attribution",
+      "expected_vs_actual": {
+        "actual": "status='error', provider_calls=0, provenance_status='refused'",
+        "expected": "status=error, provider calls=0, no model_attribution on refusal path"
+      },
+      "fixture": "R29-F10",
+      "governance_disposition": "REFUSED by provider allowlist (fail-closed)",
+      "journal_digest": null,
+      "model_identities": {
+        "attribution": {},
+        "evidence_classes": {}
+      },
+      "notes": "",
+      "provider_call_count": 0,
+      "provider_identity": "mock-llm",
+      "result": "PASS",
+      "scenario": "Governance-refused invocation performs zero provider calls",
+      "test_function": "f10_governance_refusal_zero_calls"
+    },
+    {
+      "evidence_class": "observed + recorded contract limitation",
+      "evidence_files": [
+        "R29-F11-attribution.json"
+      ],
+      "execution_refs": {
+        "invocation": "invocation_index=0",
+        "stage_id": "stage_persona"
+      },
+      "expected": "CONTRACT LIMITATION: provider-level authorisation exists (F10); model-level authorisation is NOT part of the accepted admission contract",
+      "expected_vs_actual": {
+        "actual": "provider allowlist refusal verified in F10; model identity 'unauthorised-model-x' is recorded observably in attribution (authored='unauthorised-model-x', provider_reported='unauthorised-model-x') but is not admission-gated",
+        "expected": "genuine contract limitation recorded (not silently claimed as implemented)"
+      },
+      "fixture": "R29-F11",
+      "governance_disposition": "provider-level authorisation only (provider allowlist); NO model-level admission gate",
+      "journal_digest": null,
+      "model_identities": {
+        "attribution": {
+          "authored_model": "unauthorised-model-x",
+          "authored_provider": "mock-llm",
+          "effective_wire_model": "unauthorised-model-x",
+          "provider_reported_model": "unauthorised-model-x",
+          "request_resolved_model": "unauthorised-model-x",
+          "request_resolved_provider": "mock-llm"
+        },
+        "evidence_classes": {
+          "authored_model": "observed",
+          "authored_provider": "observed",
+          "effective_wire_model": "observed",
+          "persona_field_model": "unavailable",
+          "persona_field_provider": "unavailable",
+          "provider_reported_model": "observed",
+          "request_resolved_model": "observed",
+          "request_resolved_provider": "observed"
+        }
+      },
+      "notes": "Recorded for Authority disposition: model-level authorisation would be a new governance capability, out of W7-M5 scope (no governance admission change is authorised).",
+      "provider_call_count": 1,
+      "provider_identity": "mock-llm",
+      "result": "PASS",
+      "scenario": "Unauthorised model \u2014 explicit rejection determination",
+      "test_function": "f11_unauthorised_model"
+    },
+    {
+      "evidence_class": "observed (failure-path identity carriage)",
+      "evidence_files": [
+        "R29-F12-failure.json"
+      ],
+      "execution_refs": {
+        "invocation": "invocation_index=0 (failed)",
+        "stage_id": "stage_persona"
+      },
+      "expected": "error metadata retains provider='mock-llm' and model='mock-model'",
+      "expected_vs_actual": {
+        "actual": "provider='mock-llm', model='mock-model'",
+        "expected": "provider='mock-llm', model='mock-model' on error metadata"
+      },
+      "fixture": "R29-F12",
+      "governance_disposition": "governed (default schema); execution failure classified",
+      "journal_digest": null,
+      "model_identities": {
+        "attribution": {},
+        "evidence_classes": {}
+      },
+      "notes": "",
+      "provider_call_count": 1,
+      "provider_identity": "mock-llm",
+      "result": "PASS",
+      "scenario": "Transport failure \u2014 requested identity retained on the error evidence",
+      "test_function": "f12_transport_failure_identity_retained"
+    },
+    {
+      "evidence_class": "observed (integrity-protected journal carriage)",
+      "evidence_files": [
+        "R29-F13-journal.json"
+      ],
+      "execution_refs": {
+        "invocation": "invocation_index=0 (journalled)",
+        "stage_id": "stage_persona"
+      },
+      "expected": "Record integrity verified; model_attribution deep-copied at the boundary and preserved",
+      "expected_vs_actual": {
+        "actual": "integrity=True, authored_model='mock-model'",
+        "expected": "verify_integrity True; attribution preserved through record + isolation"
+      },
+      "fixture": "R29-F13",
+      "governance_disposition": "governed",
+      "journal_digest": "acec7553db37ffe5b57bf56818bb0feced1491978b8dff6e87e753de7216506c",
+      "model_identities": {
+        "attribution": {
+          "authored_model": "mock-model",
+          "effective_wire_model": "mock-model",
+          "provider_reported_model": "mock-model",
+          "request_resolved_model": "mock-model",
+          "request_resolved_provider": "mock-llm"
+        },
+        "evidence_classes": {
+          "authored_model": "observed",
+          "effective_wire_model": "observed",
+          "provider_reported_model": "observed",
+          "request_resolved_model": "observed",
+          "request_resolved_provider": "observed"
+        }
+      },
+      "notes": "",
+      "provider_call_count": null,
+      "provider_identity": "mock-llm",
+      "result": "PASS",
+      "scenario": "Journalled invocation \u2014 digest-valid model evidence",
+      "test_function": "f13_journalled_invocation_digest"
+    },
+    {
+      "evidence_class": "observed (fresh-process CLI replay over recorded evidence)",
+      "evidence_files": [
+        "R29-F14-run.json",
+        "R29-F14-replay.json",
+        "R29-F14-run.err",
+        "R29-F14-replay.err"
+      ],
+      "execution_refs": {
+        "envelope": "/Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/WS7-M5-FIXTURES/work/f14_env.json"
+      },
+      "expected": "Fresh-process CLI replay exit 0; exact execution_result digest equality; attribution sites preserved; no reinvocation",
+      "expected_vs_actual": {
+        "actual": "run_digest=a946a13708438e0c\u2026, replay_digest=a946a13708438e0c\u2026, equal=True, sites run=6, replay=6, exits 0/0",
+        "expected": "run digest == replay digest; attribution sites equal; exit 0 both"
+      },
+      "fixture": "R29-F14",
+      "governance_disposition": "replay revalidated against current governance; historical governance preserved",
+      "journal_digest": "a946a13708438e0ce1ea4be689625cc3d280e5210aa26364c2a4fd69cbad4ea5",
+      "model_identities": {
+        "note": "deterministic mock cluster fixture; attribution preserved verbatim through replay"
+      },
+      "notes": "Replay is recorded-envelope replay only; no durable restart/recovery machinery involved.",
+      "provider_call_count": 0,
+      "provider_identity": "mock-llm (recorded)",
+      "result": "PASS",
+      "scenario": "Recorded replay \u2014 identical evidence reconstruction, zero provider calls",
+      "test_function": "f14_recorded_replay_zero_calls"
+    },
+    {
+      "evidence_class": "observed (byte-identical legacy shape)",
+      "evidence_files": [
+        "R29-F15-legacy.json"
+      ],
+      "execution_refs": {
+        "execution_id": "exec-r29-f15",
+        "stage_id": "stage_persona"
+      },
+      "expected": "Legacy-shaped record (model_attribution None) journals, isolates and verifies identically; no invented fields",
+      "expected_vs_actual": {
+        "actual": "legacy_none=True, isolated_none=True, canonical_equal=True",
+        "expected": "model_attribution None preserved through record+isolation; canonical forms identical"
+      },
+      "fixture": "R29-F15",
+      "governance_disposition": "governed",
+      "journal_digest": "79981390de42811ef9e471113339411d8cccaac4e084ff76a05424b6c15adb54",
+      "model_identities": {
+        "model_attribution": null,
+        "model_field": "mock-model"
+      },
+      "notes": "",
+      "provider_call_count": null,
+      "provider_identity": "mock-llm",
+      "result": "PASS",
+      "scenario": "Legacy record without model metadata \u2014 compatible absence handling",
+      "test_function": "f15_legacy_record_absence"
+    },
+    {
+      "evidence_class": "observed (authorised live provider invocation; LIVE-G0 applied)",
+      "evidence_files": [
+        "R29-F16-live-run.json",
+        "R29-F16-live-replay.json",
+        "R29-F16-live-run.err",
+        "R29-F16-live-replay.err"
+      ],
+      "execution_refs": {
+        "envelope": "/Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/WS7-M5-FIXTURES/work/f16_env.json",
+        "source": "sky_blue.chord (assembly-lowered prompt stage)"
+      },
+      "expected": "Live gemma4:12b through the production CLI; provider-reported model observed; recorded replay reconstructs identically with zero provider calls",
+      "expected_vs_actual": {
+        "actual": "authored_model='gemma4:12b', provider_reported_model='gemma4:12b', digest_equal=True, run_exit=0, replay_exit=0, answer_present=True",
+        "expected": "authored_model == provider_reported_model == 'gemma4:12b'; replay digest equal; exit 0"
+      },
+      "fixture": "R29-F16",
+      "governance_disposition": "governed production CLI run; replay revalidated against current governance",
+      "journal_digest": "064f3e29d3df1251522bff8de7ea1ff12bf36564e462d6a6cc7a9d9270cd741e",
+      "model_identities": {
+        "attribution": {
+          "authored_model": "gemma4:12b",
+          "authored_provider": "ollama",
+          "provider_reported_model": "gemma4:12b",
+          "request_resolved_provider": "ollama"
+        },
+        "evidence_classes": {
+          "authored_model": "observed",
+          "authored_provider": "observed",
+          "effective_wire_model": "unavailable",
+          "provider_reported_model": "observed",
+          "request_resolved_model": "unavailable",
+          "request_resolved_provider": "observed"
+        }
+      },
+      "notes": "LIVE-G0: synthetic input ('Why is the sky blue?'), single invocation, no retry/repair/mock fallback. Prompt-stage seam limitation recorded: request_resolved_model/effective_wire_model are resolved inside the provider adapter downstream of the stage seam and are classified unavailable with reasons; the provider-reported echo is the wire-corroborating evidence (M5-D02 amendment).",
+      "provider_call_count": 1,
+      "provider_identity": {
+        "endpoint": "http://192.168.68.86:11434",
+        "model": "gemma4:12b",
+        "provider": "ollama"
+      },
+      "result": "PASS",
+      "scenario": "Governed live production invocation \u2014 actual wire-model evidence",
+      "test_function": "f16_live_production_invocation"
+    }
+  ],
+  "runner": "R29-FIXTURE-RUNNER-01.py",
+  "summary": {
+    "failed": 0,
+    "passed": 16,
+    "total": 16
+  },
+  "xm8": {
+    "manifest": "tests/fixtures/mvp/lockdown_manifest.json",
+    "membership": 405,
+    "sha256": "43060214c39924d6334d220b506eba4db6db2ffcbcfc95a60b4f770c521daa1b",
+    "status": "LOCKED",
+    "version": "X.M.8"
+  }
+}

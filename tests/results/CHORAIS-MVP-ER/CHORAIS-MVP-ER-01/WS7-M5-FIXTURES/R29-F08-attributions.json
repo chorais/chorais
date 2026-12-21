@@ -1,0 +1,38 @@
+{
+  "stage_A": {
+    "authored_model": "model-alpha",
+    "authored_provider": "mock-llm",
+    "effective_wire_model": "model-alpha",
+    "evidence": {
+      "authored_model": "observed",
+      "authored_provider": "observed",
+      "effective_wire_model": "observed",
+      "persona_field_model": "unavailable",
+      "persona_field_provider": "unavailable",
+      "provider_reported_model": "observed",
+      "request_resolved_model": "observed",
+      "request_resolved_provider": "observed"
+    },
+    "provider_reported_model": "model-alpha",
+    "request_resolved_model": "model-alpha",
+    "request_resolved_provider": "mock-llm"
+  },
+  "stage_B": {
+    "authored_model": "model-beta",
+    "authored_provider": "mock-llm",
+    "effective_wire_model": "model-beta",
+    "evidence": {
+      "authored_model": "observed",
+      "authored_provider": "observed",
+      "effective_wire_model": "observed",
+      "persona_field_model": "unavailable",
+      "persona_field_provider": "unavailable",
+      "provider_reported_model": "observed",
+      "request_resolved_model": "observed",
+      "request_resolved_provider": "observed"
+    },
+    "provider_reported_model": "model-beta",
+    "request_resolved_model": "model-beta",
+    "request_resolved_provider": "mock-llm"
+  }
+}

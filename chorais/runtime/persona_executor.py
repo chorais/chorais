@@ -173,10 +173,69 @@ class PersonaExecutor:
             provider_name, model_name, request_payload, context, persona_ir=persona_ir
         )
         output_text = response.output
+        # WS-7 M5 (R29-AC02/AC03/AC04/AC05/AC07): effective model attribution.
+        # Three canonical identities are preserved separately and only where
+        # EVIDENCED (honest absence — a missing declaration is classified,
+        # never fabricated):
+        #
+        # * authored declaration — the stage/chord-layer values dispatched via
+        #   the context override and the persona-definition fields; recorded
+        #   as declarations only, never reinterpreted as the executed model
+        #   (an authored "default" is not proof of the actual model).
+        # * request-resolved — provider/model as bound by the accepted runtime
+        #   resolution (the PRIMARY execution identity; the existing
+        #   "provider"/"model" keys below are unchanged).
+        # * effective wire — the model identity bound into the dispatched
+        #   ProviderRequest (no mutation occurs between resolution and
+        #   request construction, so it is observable at this seam without
+        #   touching any provider-transport surface).
+        # * provider-reported — the model identity the provider itself
+        #   echoed, read from the response raw payload when present
+        #   (completion-metadata carriage does not include a model field).
+        # ProviderResponse.raw_output is normalised to a MappingProxyType, not
+        # a dict — read it through the Mapping protocol (never fabricate from
+        # a non-mapping payload).
+        _raw_output = dict(response.raw_output) if isinstance(response.raw_output, Mapping) else {}
+        _raw_model = _raw_output.get("model")
+        _provider_reported = _raw_model if isinstance(_raw_model, str) and _raw_model.strip() else None
+        _authored_provider = self._context_override(context, "provider")
+        _authored_model = self._context_override(context, "model")
+        _persona_fields = self._persona_fields(persona_ir)
+        _persona_provider = self._extract_named_string(_persona_fields, "provider")
+        _persona_model = self._extract_named_string(_persona_fields, "model")
+        _model_attribution: dict[str, Any] = {
+            "request_resolved_provider": provider_name,
+            "request_resolved_model": model_name,
+            "effective_wire_model": model_name,
+            "evidence": {
+                "authored_provider": "observed" if _authored_provider else "unavailable",
+                "authored_model": "observed" if _authored_model else "unavailable",
+                "persona_field_provider": "observed" if _persona_provider else "unavailable",
+                "persona_field_model": "observed" if _persona_model else "unavailable",
+                "request_resolved_provider": "observed",
+                "request_resolved_model": "observed",
+                "effective_wire_model": "observed",
+                "provider_reported_model": "observed" if _provider_reported else "unavailable",
+            },
+        }
+        if _authored_provider:
+            _model_attribution["authored_provider"] = _authored_provider
+        if _authored_model:
+            _model_attribution["authored_model"] = _authored_model
+        if _persona_provider:
+            _model_attribution["persona_field_provider"] = _persona_provider
+        if _persona_model:
+            _model_attribution["persona_field_model"] = _persona_model
+        if _provider_reported:
+            _model_attribution["provider_reported_model"] = _provider_reported
         provider_metadata = {
             "provider": provider_name,
             "model": model_name,
             **dict(response.metadata),
+            # Executor-assigned identity wins on collision (N6 attachment
+            # convention); attribution rides provider_metadata into stage
+            # outputs, the CLI envelope and provider_resolution_hash.
+            "model_attribution": _model_attribution,
         }
         if provider_metadata.get("delegated"):
             self._emit_log(

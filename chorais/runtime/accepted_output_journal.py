@@ -667,6 +667,13 @@ class AcceptedOutputRecord:
     output_index: int | None = None
     authored_alias: str | None = None
     record_version: int = 1
+    # WS-7 W7-M5 additive model-attribution carriage (defaulted so legacy
+    # constructions remain valid and byte-identical in shape). Provenance
+    # only: never part of identity, never a binding key. Carries the
+    # authored/request-resolved/effective-wire/provider-reported model
+    # identities recorded by the persona executor at the acceptance
+    # boundary; absent (None) on legacy records.
+    model_attribution: Mapping[str, Any] | None = None
 
 
 def _identity_tuple(record: AcceptedOutputRecord) -> tuple:
@@ -866,6 +873,11 @@ class AcceptedOutputJournal:
             output_index=record.output_index,
             authored_alias=record.authored_alias,
             record_version=record.record_version,
+            model_attribution=(
+                copy.deepcopy(dict(record.model_attribution))
+                if record.model_attribution is not None
+                else None
+            ),
         )
 
     # ------------------------------------------------------------------
@@ -1562,6 +1574,7 @@ def build_accepted_output_record(
     member_id: str | None = None,
     output_index: int | None = None,
     authored_alias: str | None = None,
+    model_attribution: Mapping[str, Any] | None = None,
 ) -> AcceptedOutputRecord:
     """Compose an accepted-output record at the acceptance boundary.
 
@@ -1617,6 +1630,12 @@ def build_accepted_output_record(
         output_index=output_index,
         authored_alias=authored_alias,
         record_version=2 if (member_id is not None or output_index is not None) else 1,
+        # W7-M5: deep-copied at the boundary, mirroring the value contract.
+        model_attribution=(
+            copy.deepcopy(dict(model_attribution))
+            if model_attribution is not None
+            else None
+        ),
     )
 
 

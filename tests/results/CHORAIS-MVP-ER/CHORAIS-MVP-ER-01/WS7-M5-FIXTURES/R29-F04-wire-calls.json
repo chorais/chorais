@@ -1,0 +1,43 @@
+{
+  "attribution": {
+    "authored_model": "mock-model",
+    "authored_provider": "mock-llm",
+    "effective_wire_model": "mock-model",
+    "evidence": {
+      "authored_model": "observed",
+      "authored_provider": "observed",
+      "effective_wire_model": "observed",
+      "persona_field_model": "unavailable",
+      "persona_field_provider": "unavailable",
+      "provider_reported_model": "observed",
+      "request_resolved_model": "observed",
+      "request_resolved_provider": "observed"
+    },
+    "provider_reported_model": "mock-model",
+    "request_resolved_model": "mock-model",
+    "request_resolved_provider": "mock-llm"
+  },
+  "calls": [
+    {
+      "max_tokens": 1024,
+      "metadata": {
+        "context": {
+          "execution_id": null,
+          "trace_id": "trace-r29"
+        },
+        "input": {},
+        "memory": [],
+        "persona": {
+          "name": "Analyst",
+          "profile": null,
+          "version": "1.0.0"
+        }
+      },
+      "model": "mock-model",
+      "prompt": "{}",
+      "provider_name": "mock-llm",
+      "request_id": null,
+      "temperature": 0.0
+    }
+  ]
+}

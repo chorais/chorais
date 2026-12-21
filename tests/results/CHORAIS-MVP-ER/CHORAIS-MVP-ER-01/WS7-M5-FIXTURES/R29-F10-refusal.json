@@ -1,0 +1,17 @@
+{
+  "calls": [],
+  "error_code": "runtime.stage.persona_execution_failed",
+  "provenance": {
+    "governance": "governed",
+    "governance_schema_version": "chorais-governance:1.0.0",
+    "model": "mock-model",
+    "persona": {
+      "name": "Analyst",
+      "version": "1.0.0"
+    },
+    "provider": "mock-llm",
+    "source": "authored_chord_persona",
+    "status": "refused"
+  },
+  "status": "error"
+}

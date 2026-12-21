@@ -1295,6 +1295,15 @@ class DefaultStageExecutor:
             return self._result_from_error(state, stage.stage_id, error)
 
         provenance["status"] = "executed"
+        # WS-7 M5 (R29-AC02/AC03/AC05): request-resolved and provider-reported
+        # model attribution ride the persona provenance additively — the
+        # stage-declared "model" key above remains the AUTHORED declaration
+        # and is never reinterpreted as the executed identity. Absent on
+        # refused/failed dispatches (no provider execution occurred); the
+        # authored provider/model keys above keep those paths attributable.
+        result_attribution = result.provider_metadata.get("model_attribution")
+        if isinstance(result_attribution, dict):
+            provenance["model_attribution"] = dict(result_attribution)
         if io_schema_plan is None:
             # PM-18: no authored io_schema — the D2 opaque-text output shape is
             # byte-identical (no ``structured`` key).
@@ -1464,6 +1473,15 @@ class DefaultStageExecutor:
         governance_schema_version = provenance.get("governance_schema_version")
         authored_alias = provenance.get("authored_alias")
         member_id = provenance.get("member_id")
+        # WS-7 M5 (R29-AC10): effective model attribution rides the accepted-
+        # output record as an additive defaulted field (CollectiveOutcomeRecord
+        # provenance precedent) — legacy record shapes stay byte-identical.
+        provenance_attribution = provenance.get("model_attribution")
+        model_attribution = (
+            dict(provenance_attribution)
+            if isinstance(provenance_attribution, dict)
+            else None
+        )
         journal = journal_for_execution(execution_id, self)
         if multiplicity_mode == "multiple":
             if not isinstance(value, list):
@@ -1498,6 +1516,7 @@ class DefaultStageExecutor:
                     authored_alias=(
                         str(authored_alias) if authored_alias is not None else None
                     ),
+                    model_attribution=model_attribution,
                 )
                 journal.record(record)
             return
@@ -1524,6 +1543,7 @@ class DefaultStageExecutor:
             authored_alias=(
                 str(authored_alias) if authored_alias is not None else None
             ),
+            model_attribution=model_attribution,
         )
         journal.record(record)
 
@@ -3047,6 +3067,74 @@ class DefaultStageExecutor:
             outputs = {"rendered_prompt": rendered_prompt}
         else:
             outputs.setdefault("rendered_prompt", rendered_prompt)
+        # WS-7 W7-M5 (additive M5-D02 amendment): prompt-path model
+        # attribution. The assembly-lowered prompt stage executes through the
+        # ToolInvoker/adapter seam, where the effective wire-model binding is
+        # resolved inside the provider layer and is NOT observable at this
+        # stage seam (provider-transport surfaces sit outside the W7-M5
+        # certified-surface grant). Attribution therefore records only what
+        # this seam honestly observes; nothing is fabricated:
+        #   * authored provider/model — the stage-config declarations that
+        #     constructed the request (model_id may be absent);
+        #   * request_resolved_provider — the provider identity carried by
+        #     the request (fail-closed non-empty above);
+        #   * provider-reported — the model the provider itself echoed in
+        #     the raw response, when present;
+        #   * request-resolved model / effective wire model — explicitly
+        #     classified unavailable, with reasons (both are resolved inside
+        #     the provider adapter downstream of this seam).
+        _raw_response = tool_result.raw_response if tool_result is not None else None
+        # _normalize_raw returns the canonicalised raw mapping itself for a
+        # Mapping input; a non-Mapping raw is wrapped under "value".
+        if isinstance(_raw_response, Mapping):
+            _raw_value: Mapping[str, Any] = _raw_response
+        elif isinstance(_raw_response, dict):
+            _raw_candidate = _raw_response.get("value")
+            _raw_value = _raw_candidate if isinstance(_raw_candidate, Mapping) else {}
+        else:
+            _raw_value = {}
+        # Provider-reported model echo: the workspace adapter reports the
+        # model inside output_payload (e.g. Ollama), while persona-adapter
+        # style responses echo it at the top level. Both are provider
+        # self-reports of the model it actually used; neither is fabricated.
+        _raw_model = _raw_value.get("model")
+        if not (isinstance(_raw_model, str) and _raw_model.strip()):
+            _raw_payload = _raw_value.get("output_payload")
+            _raw_model = _raw_payload.get("model") if isinstance(_raw_payload, Mapping) else None
+        _provider_reported = _raw_model if isinstance(_raw_model, str) and _raw_model.strip() else None
+        _model_attribution: dict[str, Any] = {
+            "authored_provider": provider_id,
+            "request_resolved_provider": provider_id,
+            "evidence": {
+                "authored_provider": "observed",
+                "authored_model": "observed" if model_id else "unavailable",
+                "request_resolved_provider": "observed",
+                "request_resolved_model": "unavailable",
+                "effective_wire_model": "unavailable",
+                "provider_reported_model": "observed" if _provider_reported else "unavailable",
+            },
+            "unavailable_reasons": {
+                "request_resolved_model": (
+                    "prompt-stage model binding is resolved inside the provider "
+                    "adapter downstream of this stage seam"
+                ),
+                "effective_wire_model": (
+                    "effective wire-model binding occurs inside the provider "
+                    "transport layer, which is outside the W7-M5 certified-surface "
+                    "grant and not observable here"
+                ),
+            },
+        }
+        if model_id:
+            _model_attribution["authored_model"] = model_id
+        if _provider_reported:
+            _model_attribution["provider_reported_model"] = _provider_reported
+        _existing_metadata = outputs.get("provider_metadata")
+        _provider_metadata = dict(_existing_metadata) if isinstance(_existing_metadata, Mapping) else {}
+        # Executor-assigned identity wins on collision (N6 attachment
+        # convention, matching the persona path); other keys are additive.
+        _provider_metadata["model_attribution"] = _model_attribution
+        outputs["provider_metadata"] = _provider_metadata
         return StageResult(status="success", outputs=outputs, tool_results=[tool_result], events=events)
 
     def _execute_tool_stage(

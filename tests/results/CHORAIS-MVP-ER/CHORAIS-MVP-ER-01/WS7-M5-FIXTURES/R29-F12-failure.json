@@ -1,0 +1,24 @@
+{
+  "error_code": "runtime.stage.persona_execution_failed",
+  "error_metadata": {
+    "error_type": "PersonaProviderError",
+    "model": "mock-model",
+    "persona": "Analyst@1.0.0",
+    "provider": "mock-llm",
+    "reason": "Persona provider error (mock-llm/mock-model): Provider invocation failed for 'mock': simulated transport failure (provider=None, scena=None, metadata={})",
+    "stage_id": "stage_persona"
+  },
+  "provenance": {
+    "governance": "governed",
+    "governance_schema_version": "chorais-governance:1.0.0",
+    "model": "mock-model",
+    "persona": {
+      "name": "Analyst",
+      "version": "1.0.0"
+    },
+    "provider": "mock-llm",
+    "source": "authored_chord_persona",
+    "status": "failed"
+  },
+  "status": "error"
+}
