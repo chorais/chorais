@@ -36,6 +36,10 @@
 
 **WS6-D D2 language-evolution update (2026-12-18).** The WS6-D D2 consolidated language-design package (AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-EXPANDED-LANGUAGE-SCOPE-AND-ARCHITECTURAL-DESIGN-COMMISSION-01 + Addenda 01/02; LANG-AP01..AP44 PASS) and COMMISSION-02 (AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-LANGUAGE-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02) added DOC-TUT-012 as an EVIDENCE-PENDING designator covering the ratified D2 language subset: `strategy` map-key correction, predicate-filtered `uses`, versioned selection-policy references, immutable `let` lexical bindings, typed scalar expressions and comparisons, `if` / `else` conditional execution and literal bracket ordinal indexing. The D2-L1 checkpoint has NOT been accepted; runtime contracts for L2–L5 remain pending and the D2-L4 F-C01..F-C32 fixture package is not yet executed. Sibling designators: DOC-EX-056–062 (`docs/examples-matrix.md`), DOC-WT-012/013 (`docs/walkthrough-matrix.md`). WS-LE deferred constructs (`define`, `for each`, `on error`, computed indexing, general arithmetic) are scheduled post-WS-7 and must not be presented as authorable. No tutorial generation is authorised.
 
+**WS-LE language-evolution reconciliation update (2026-12-21).** This matrix was reconciled against accepted WS-LE capability under AUTHORITY-CHORAIS-MVP-ER-01-WSLE-PRE-M4-DOCUMENTATION-MATRIX-RECONCILIATION-COMMISSION-01 (recorded verbatim at `tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/AUTHORITY-CHORAIS-MVP-ER-01-WSLE-PRE-M4-DOCUMENTATION-MATRIX-RECONCILIATION-COMMISSION-01.md`; reconciliation report `WSLE-PRE-M4-DOCUMENTATION-MATRIX-RECONCILIATION-REPORT-01.md`). **Historical attribution:** the last substantive capability update to this matrix was commit `6489fb99` (WS6-D D2-L1, 2026-12-18) — identical for all three sibling matrices; the preceding `1919440b` edit (2026-12-17) was note-only. The reconciliation window is `6489fb99` → HEAD `f006f22b`. **Intervening accepted work inventoried:** WS6-D D2-L2..L5 and D3..D7 with WS6-D/WS-6 formal closure (`2d243862`, 2026-12-19); WS-7 D0..M7 (including MVP-R1 CLI recorded-replay remediation and final closure `defcf06c`); RC-WS5A Option C provider-identity binding (`deb80d8d`); WS-LE LE-M0..M3 (LE-M1 computed indexing; LE-M2 immutable `define`; LE-M3 bounded `for each` plus persona-scoped `with`). **T1–T10 progression reconciliation (commission §7):** T1 basic execution/stage outputs — COVERED (DOC-TUT-001/002); T2 WS-3 references and typed values — COVERED at R4-labelled depth (DOC-TUT-005/007, DOC-WT-003/007); T3 immutable `let` — previously EVIDENCE-PENDING via DOC-TUT-012, now runtime-realised through WS6-D D2-L3 acceptance (superseded additively — see sibling-matrix notes); T4 conditional execution — previously EVIDENCE-PENDING via DOC-TUT-012, now runtime-realised through D2-L4 acceptance; T5 computed indexing — MISSING (added as DOC-TUT-013); T6 immutable `define` publication — MISSING (DOC-TUT-013); T7 bounded `for each` — MISSING (DOC-TUT-013); T8 persona-scoped `with` — MISSING (DOC-TUT-013); T9 governance, errors and evidence — PARTIAL (DOC-TUT-007 covers governed execution at R4 depth; the WS-7 canonical error taxonomy and evidence surfaces are covered by the DOC-WT-018/019 walkthrough requirements, not by a tutorial — recorded as an outstanding gap with DOC-TUT-014); T10 production CLI execution and replay boundaries — PARTIAL (CLI basics covered by DOC-TUT-001/004-class content; MVP-R1 recorded replay is covered by DOC-WT-019, not by a tutorial — DOC-TUT-014). **Additive supersession:** the "L2–L5 runtime contracts pending" statement in DOC-TUT-012 is superseded — D2-L2..L5 were accepted and the D2-L4 F-C01..F-C32-style conditional/indexing evidence exists in the accepted WS6-D suites; the original designator row is preserved verbatim. **New designators added:** DOC-TUT-013 (WS-LE language progression, T5–T8) and DOC-TUT-014 (governance, evidence and production execution, T9–T10), both EVIDENCE-PENDING: **no tutorial generation is authorised (§9/D-9); these matrices are planning instruments, not implementation evidence (§10).** Deferred WS-LE constructs (`on error` Model A′ — LE-M4, final integration — LE-M5) and permanent exclusions (mutable variables, unbounded loops) remain NOT IMPLEMENTED.
+
+---
+
 ---
 
 ## Designator index
@@ -54,6 +58,8 @@
 | DOC-TUT-010 | Knowledge-enriched orchestration (FUTURE PLACEHOLDER — WS-6/Lattice) | NOT REALISED | EVIDENCE-PENDING |
 | DOC-TUT-011 | Memory, persistence and composition output developer journey | R4 | READY-FOR-GENERATION |
 | DOC-TUT-012 | Chord language evolution journey (FUTURE PLACEHOLDER — WS6-D D2 language subset) | NOT REALISED (parse-level partial) | EVIDENCE-PENDING |
+| DOC-TUT-013 | WS-LE language progression: computed indexing, define publication, for each, with (FUTURE PLACEHOLDER — WS-LE) | NOT REALISED (runtime-realised planning record) | EVIDENCE-PENDING |
+| DOC-TUT-014 | Governance, evidence and production execution journey (FUTURE PLACEHOLDER — WS-7/WS-LE) | NOT REALISED (runtime-realised planning record) | EVIDENCE-PENDING |
 
 ---
 
@@ -396,6 +402,62 @@
 - **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
 - **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-EXPANDED-LANGUAGE-SCOPE-AND-ARCHITECTURAL-DESIGN-COMMISSION-01 + ORDINAL-INDEX ADDENDUM-01 + NUMERIC-LITERALS ADDENDUM-02; AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-LANGUAGE-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02; WS6D-WSLE-SCHEDULING-NOTE-01.
 
+### DOC-TUT-013 — WS-LE language progression: computed indexing, define publication, for each, with (FUTURE PLACEHOLDER — WS-LE)
+- **ID:** DOC-TUT-013
+- **Title:** WS-LE language progression: computed indexing, define publication, for each, with (FUTURE PLACEHOLDER — WS-LE)
+- **Type:** Tutorial
+- **Scenario:** A progressive learning journey through the accepted WS-LE language constructs: addressing collections with literal and computed bracket indexing (T5), publishing immutable execution-scoped values with `define` and consuming them through `${definitions.name}` (T6), iterating finite collections with bounded `for each` and immutable current-item binding (T7), and fanning out invocations with persona-scoped `with` (T8) — each step building on the previous with typed values, governance admission and evidence throughout.
+- **Audience:** Developers who have completed the D2 language journey (DOC-TUT-012) and want the WS-LE constructs end to end.
+- **Learning objective:** Master the accepted WS-LE surface: typed index requirements (non-negative Integer; Boolean rejection independent of Python int-subtype behaviour); let-versus-define scoping with single assignment and duplicate-publication rejection; bounded deterministic iteration with lexical-first `${item.field}` resolution and the iteration ceiling; persona-target validation, `with all` normalisation and per-target evidence; immutable lexical binding and immutable publication remain binding throughout; no mutable variables, no unbounded loops (permanent exclusions).
+- **Capabilities:** LE-M1 computed indexing (authorised evaluated operand positions: binding values, conditional expressions, `where` predicates, supported runtime marker resolution); LE-M2 immutable publication (`__definitions__` namespace, `wsle-publication:1.0` records, provenance, replay-safe identity); LE-M3 bounded `for each` (BOUND01..BOUND12 contract) and persona-scoped `with`. Explicitly NOT covered and not authorable: `on error` Model A′ (LE-M4, NOT RELEASED), final integration (LE-M5, NOT RELEASED), general arithmetic, block-scoped handlers, try/catch/finally, mutable variables, unbounded loops.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS-LE LE-M1..M3.
+- **Realisation:** UNRECORDED (runtime-realised planning record: LE-M1/M2/M3 are ACCEPTED GREEN with production CLI evidence, but no tutorial content exists or is authorised).
+- **Prior knowledge:** UNRECORDED (expected: DOC-TUT-006/011 or equivalent; DOC-TUT-012 once realised).
+- **Learning objectives:** UNRECORDED.
+- **Concept progression:** UNRECORDED (expected: literal → computed indexing → define publication → bounded iteration → persona fan-out → evidence inspection).
+- **Required examples:** DOC-EX-063–070. Required walkthroughs: DOC-WT-014–017.
+- **Fixture references:** UNRECORDED (LE-M1/M2/M3 fixture sources are unit-test fixtures, not end-user tutorials).
+- **Runtime evidence:** `tests/unit/test_wsle_m1_computed_indexing.py`; `tests/unit/test_wsle_m2_define_publication.py`; `tests/unit/test_wsle_m3_iteration_and_with.py` (LE-M1..M3 acceptance populations).
+- **Exercises:** UNRECORDED.
+- **Verification questions:** UNRECORDED.
+- **Common mistakes:** UNRECORDED (expected: treating parser acceptance as end-user authorisation; assuming `define` mutates global state; assuming iteration order or parallel publication winners are nondeterministic; assuming Boolean indices coerce to integers).
+- **Completion criteria:** UNRECORDED.
+- **Suggested next tutorial:** UNRECORDED (expected: DOC-TUT-014).
+- **Expected outcome:** UNRECORDED (contingent on tutorial generation authorisation, NOT granted).
+- **Negative cases:** UNRECORDED (expected: invalid index forms; duplicate publication; forward references; ceiling exceeded; non-iterable inputs; unknown persona targets).
+- **Generation status:** EVIDENCE-PENDING.
+- **Destination:** `docs/examples/tutorials/chord-tutorial-wsle-language-progression.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WSLE-PRE-M4-DOCUMENTATION-MATRIX-RECONCILIATION-COMMISSION-01 (§7); AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M1-FINAL-ACCEPTANCE-AND-M2-PROGRESSION-DISPOSITION-01; AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M2-FINAL-ACCEPTANCE-AND-M3-PROGRESSION-DISPOSITION-01; AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M3-BOUNDED-ITERATION-AND-WITH-REALISATION-IMPLEMENTATION-COMMISSION-01.
+
+### DOC-TUT-014 — Governance, evidence and production execution journey (FUTURE PLACEHOLDER — WS-7/WS-LE)
+- **ID:** DOC-TUT-014
+- **Title:** Governance, evidence and production execution journey (FUTURE PLACEHOLDER — WS-7/WS-LE)
+- **Type:** Tutorial
+- **Scenario:** A progressive journey through governance admission, the canonical error taxonomy, journal evidence inspection and production CLI execution with recorded replay (T9–T10): from a governed tool invocation through canonical refusal and typed-failure observation to evidence audit and zero-reinvocation replay via the CLI.
+- **Audience:** Developers validating that their compositions behave correctly under governance and can be audited.
+- **Learning objective:** Understand governance admission before execution, the WS-7 canonical error taxonomy, journal evidence integrity, the MVP-R1 CLI recorded-replay pathway and its boundaries (zero provider/tool reinvocation, zero Registry/CSP rediscovery), and the FM-M9 production-conformance distinction between test-only and production-executable behaviour.
+- **Capabilities:** WS-7 canonical governance/evidence; WS-7 canonical error taxonomy; journal integrity; MVP-R1 CLI replay; WS-LE evidence surfaces (publication, iteration, fan-out records). NOT covered: general provider/model defaults, GOV profile/posture enforcement, model-level authorisation, general tool-stage journalling/replay completion (deferred architecture, NOT IMPLEMENTED).
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS-7 D0..M7 + WS-LE LE-M2/M3.
+- **Realisation:** UNRECORDED (runtime-realised planning record: WS-7 CLOSED `defcf06c`, MVP-R1 accepted; no tutorial content exists or is authorised).
+- **Prior knowledge:** UNRECORDED (expected: DOC-TUT-007 or equivalent; DOC-TUT-013 once realised).
+- **Learning objectives:** UNRECORDED.
+- **Concept progression:** UNRECORDED (expected: governed invocation → canonical errors → evidence inspection → CLI replay → boundaries).
+- **Required examples:** DOC-EX-005, DOC-EX-006, DOC-EX-014, DOC-EX-065, DOC-EX-067, DOC-EX-069. Required walkthroughs: DOC-WT-018, DOC-WT-019.
+- **Fixture references:** UNRECORDED.
+- **Runtime evidence:** WS-7 MVP-R1/W7-M6 suites; `tests/unit/test_wsle_m2_define_publication.py`, `test_wsle_m3_iteration_and_with.py` EVID populations.
+- **Exercises:** UNRECORDED.
+- **Verification questions:** UNRECORDED.
+- **Common mistakes:** UNRECORDED (expected: assuming exit 0 proves every declared output resolved; assuming replay re-executes tools; conflating test-harness evidence with production conformance).
+- **Completion criteria:** UNRECORDED.
+- **Suggested next tutorial:** UNRECORDED.
+- **Expected outcome:** UNRECORDED (contingent on tutorial generation authorisation, NOT granted).
+- **Negative cases:** UNRECORDED (expected: governance refusals; tampered journal records; conflicting replay records).
+- **Generation status:** EVIDENCE-PENDING.
+- **Destination:** `docs/examples/tutorials/chord-tutorial-governance-evidence-production.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WSLE-PRE-M4-DOCUMENTATION-MATRIX-RECONCILIATION-COMMISSION-01 (§7, §9); WS-7 final closure `defcf06c`; MVP-R1 acceptance.
+
 ---
 
 ## Cross-references (addendum §11, DM-AC-10)
@@ -413,6 +475,8 @@
 | DOC-TUT-006 | requires DOC-TUT-002 (or equivalent), DOC-WT-005, DOC-WT-009, DOC-EX-041–045; next: DOC-TUT-011 |
 | DOC-TUT-011 | requires DOC-TUT-006 (or equivalent), DOC-WT-008, DOC-WT-009, DOC-WT-010, DOC-EX-041–049 |
 | DOC-TUT-012 | EVIDENCE-PENDING placeholder (WS6-D D2 language subset); requires (once realised) DOC-EX-056–062, DOC-WT-012, DOC-WT-013 and prior completion of DOC-TUT-006/011-class content; blocked on D2-L2..L5 acceptance and F-C01..F-C32 execution |
+| DOC-TUT-013 | EVIDENCE-PENDING placeholder (WS-LE language progression); requires (once realised) DOC-EX-063–070, DOC-WT-014–017 and prior completion of DOC-TUT-012-class content; runtime-realised at WS-LE LE-M1..M3, tutorial generation NOT authorised |
+| DOC-TUT-014 | EVIDENCE-PENDING placeholder (governance/evidence/production journey); requires (once realised) DOC-WT-018, DOC-WT-019, DOC-EX-005/006/014 and prior completion of DOC-TUT-007-class content; runtime-realised at WS-7 closure + MVP-R1, tutorial generation NOT authorised |
 | Placeholder coverage (DM-D6) | WS3-C → DOC-TUT-005 · WS3-D → DOC-WT-005 + DOC-WT-008 + DOC-WT-009 + DOC-WT-010 + DOC-TUT-006 + DOC-TUT-011 (realised R4 at WS3-D; DOC-WT-010 added at the WS3-D Completion Hardening gate; placeholders promoted additively) · WS-5 → DOC-WT-006 + DOC-TUT-009 · WS-6/Lattice → DOC-TUT-010 · WS6-D D2 language subset → DOC-EX-056–062 + DOC-WT-012 + DOC-WT-013 + DOC-TUT-012 · MCP → DOC-EX-034 (`docs/examples-matrix.md`) |
 
 ---
@@ -422,13 +486,15 @@
 | Generation status | Count |
 |---|---|
 | READY-FOR-GENERATION | 9 |
-| EVIDENCE-PENDING | 3 |
+| EVIDENCE-PENDING | 5 |
 | DESIGNATED | 0 |
 | GENERATED | 0 |
 | VALIDATED | 0 |
 | PUBLISHED | 0 |
-| **Total designators** | **12** |
+| **Total designators** | **14 |
 
 Corpus status at record date: `chord-sanity-all` 138/138 (2026-12-15, WS3-D gate; 124 + 14 WS3-D fd fixtures); full unit suite 10,499 passed / 12 skipped / 0 failed (WS3-D gate).
+
+Attributable count reconciliation (2026-12-21, WS-LE pre-LE-M4 documentation-matrix reconciliation gate): with DOC-TUT-013 and DOC-TUT-014 added the reconciled counts are 9 READY-FOR-GENERATION / 5 EVIDENCE-PENDING (DOC-TUT-009 WS-5 placeholder, DOC-TUT-010 WS-6/Lattice placeholder, DOC-TUT-012 WS6-D language journey, DOC-TUT-013 WS-LE language progression, DOC-TUT-014 governance/evidence/production journey) / 14 total. The two new rows are runtime-realised planning records (WS-LE LE-M1..M3 and WS-7/MVP-R1 are accepted); their Generation status remains EVIDENCE-PENDING because no tutorial generation is authorised. No designator identifier changed; no tutorial generation is authorised.
 
 End of tutorials-matrix.

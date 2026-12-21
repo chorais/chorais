@@ -30,6 +30,8 @@
 
 **WS6-D language-evolution and collective-decision update (2026-12-18).** The WS6-D phase (AUTHORITY-CHORAIS-MVP-ER-01-WS6D-CERTIFIED-IMPLEMENTATION-AND-MILESTONE-EXECUTION-COMMISSION-01 through the expanded language-scope design commission and its ordinal-index and numeric-literals addenda, with implementation authorised by AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-LANGUAGE-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02) added DOC-WT-012 (acting on collective outcomes with `let`, typed expressions and `if`/`else`) and DOC-WT-013 (authoring governed collective decisions under the three-mode institutional contract). Realisation status is **parse-level only**: the D2-L1 milestone has NOT yet passed its Authority checkpoint; the runtime contracts for the new constructs are delivered by later D2 milestones (L2 predicate filtering, L3 expressions/`let`, L4 conditionals, L5 indexing) under COMMISSION-02 §6.3 fail-closed staged implementation, and collective-decision behavioural dispatch is deferred to D4b behind the `runtime.stage.collective_decision_not_active` interim gate. Both walkthrough designators are therefore EVIDENCE-PENDING with additive realisation at their respective D2/D4b milestone acceptances; the D2-L4 F-C01..F-C32 fixture package (COMMISSION-02 §10) will supply the runtime evidence for DOC-WT-012. Deferred constructs (`define`, `for each`, `on error`, computed indexing, general arithmetic) are scheduled to WS-LE (WS6D-WSLE-SCHEDULING-NOTE-01) and must not be presented as authorable. No walkthrough generation is authorised.
 
+**WS-LE language-evolution reconciliation update (2026-12-21).** This matrix was reconciled against accepted WS-LE capability under AUTHORITY-CHORAIS-MVP-ER-01-WSLE-PRE-M4-DOCUMENTATION-MATRIX-RECONCILIATION-COMMISSION-01 (recorded verbatim at `tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/AUTHORITY-CHORAIS-MVP-ER-01-WSLE-PRE-M4-DOCUMENTATION-MATRIX-RECONCILIATION-COMMISSION-01.md`; reconciliation report `WSLE-PRE-M4-DOCUMENTATION-MATRIX-RECONCILIATION-REPORT-01.md`). **Historical attribution:** the last substantive capability update to this matrix was commit `6489fb99` (WS6-D D2-L1, 2026-12-18) — identical for all three sibling matrices; the preceding `1919440b` edit (2026-12-17) was note-only and added no designators. The reconciliation window is `6489fb99` → HEAD `f006f22b`. **Intervening accepted work inventoried:** WS6-D D2-L2..L5 and D3..D7 with WS6-D/WS-6 formal closure (`2d243862`, 2026-12-19); WS-7 D0..M7 (canonical governance/evidence, error taxonomy, error propagation/journal integrity, MVP-PROD audit, PB-2/FM-M9, MVP-R1 CLI recorded-replay remediation, MVP-R2 correction of ten existing example documents — content repair only, matrix rows not updated — and final closure `defcf06c`); RC-WS5A Option C provider-identity binding (`deb80d8d`); WS-LE LE-M0..M3 (pre-M1 preservation anchor `46c7172a`; LE-M1 computed indexing; LE-M2 immutable `define`; LE-M3 bounded `for each` plus persona-scoped `with`, `98595d68`/`f006f22b`). **Additive supersession:** the "runtime D2-L3/L4 pending" and "D4b dispatch pending" realisation statements in DOC-WT-012/013 (and their index cells) are superseded — D2-L3/L4/L5 were accepted and D4b retired the interim `runtime.stage.collective_decision_not_active` gate with three-mode dispatch live; WS6-D is formally closed. Original rows and cells preserved verbatim per the additive recording rule. **New family added:** DOC-WT-014–019, mapping the reconciliation commission's WALK-01..06 candidate journeys (typed collection processing; immutable publication; bounded collection iteration; persona-scoped fan-out; governance and failure handling; recorded evidence and replay), all EVIDENCE-PENDING: **no walkthrough generation is authorised (§9/D-9); these matrices are planning instruments, not implementation evidence (§10).** Deferred WS-LE constructs (`on error` Model A′ — LE-M4, final integration — LE-M5) and permanent exclusions (mutable variables, unbounded loops) remain NOT IMPLEMENTED.
+
 ---
 
 ## Designator index
@@ -49,6 +51,12 @@
 | DOC-WT-011 | Single-persona execution journey | R4 | READY-FOR-GENERATION |
 | DOC-WT-012 | Acting on collective outcomes: `let`, expressions and `if`/`else` | Grammar-realised (D2-L1); runtime D2-L3/L4 pending | EVIDENCE-PENDING |
 | DOC-WT-013 | Authoring governed collective decisions (three-mode institutional contract) | Validated (D1); dispatch D4b pending | EVIDENCE-PENDING |
+| DOC-WT-014 | Typed collection processing journey | Runtime-realised (LE-M1/LE-M3); documentation not generated | EVIDENCE-PENDING |
+| DOC-WT-015 | Immutable publication journey | Runtime-realised (LE-M2); documentation not generated | EVIDENCE-PENDING |
+| DOC-WT-016 | Bounded collection iteration journey | Runtime-realised (LE-M3); documentation not generated | EVIDENCE-PENDING |
+| DOC-WT-017 | Persona-scoped fan-out journey | Runtime-realised (LE-M3); documentation not generated | EVIDENCE-PENDING |
+| DOC-WT-018 | Governance and failure handling journey | Runtime-realised (WS-7/WS-LE); documentation not generated | EVIDENCE-PENDING |
+| DOC-WT-019 | Recorded evidence and replay journey | Runtime-realised (WS-7 MVP-R1/LE-M2/LE-M3); documentation not generated | EVIDENCE-PENDING |
 
 ---
 
@@ -422,6 +430,140 @@
 
 ---
 
+## WS-LE language-evolution walkthroughs (runtime-realised planning records)
+
+Added at the WS-LE pre-LE-M4 documentation-matrix reconciliation gate (2026-12-21), mapping the reconciliation commission's WALK-01..06 candidate journeys (§6). Each designator is a documentation requirement, not an authorisation to implement new runtime capability. **No walkthrough content has been generated** and none is authorised by the reconciliation commission.
+
+### DOC-WT-014 — Typed collection processing journey
+- **ID:** DOC-WT-014
+- **Title:** Typed collection processing journey (WALK-01)
+- **Type:** Walkthrough
+- **Scenario:** Stage output → computed index → typed downstream result: obtain a collection from an earlier stage, address elements by literal and computed bracket indexing, and consume typed selections downstream.
+- **Audience:** Developers processing typed collections end to end.
+- **Learning objective:** Combine the WS-3 stage-output root with LE-M1 computed indexing in the authorised evaluated operand positions, preserving typed values and deterministic evaluation.
+- **Capabilities:** `stages.*` consumption; literal versus computed indexing; nested indexing; typed downstream binding.
+- **Origin:** WS-LE LE-M1 (reconciliation commission §6 WALK-01).
+- **Realisation:** Runtime-realised (LE-M1 ACCEPTED GREEN). Documentation NOT generated.
+- **Initial state:** A composition producing a collection output. **Desired final state:** a typed downstream result addressed through computed indexing.
+- **Dependencies:** DOC-WT-003 (passing tool outputs between stages).
+- **Required examples:** DOC-EX-010, DOC-EX-063, DOC-EX-064.
+- **Runtime evidence:** `tests/unit/test_wsle_m1_computed_indexing.py`.
+- **Ordered implementation stages:** (1) emit a collection; (2) address elements by literal index; (3) bind a `let` ordinal; (4) address by computed index; (5) consume the typed result downstream; (6) observe typed failure for an invalid index (DOC-EX-064).
+- **Troubleshooting scenarios:** Float/String/nil/Boolean/negative index rejections; missing collection element.
+- **Expected outcome:** Reader completes a typed collection-processing composition and can explain every rejection form.
+- **Negative cases:** See DOC-EX-064.
+- **Generation status:** EVIDENCE-PENDING.
+- **Destination:** `docs/examples/walkthroughs/chord-walkthrough-typed-collection-processing.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WSLE-PRE-M4-DOCUMENTATION-MATRIX-RECONCILIATION-COMMISSION-01 (§6); AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M1-FINAL-ACCEPTANCE-AND-M2-PROGRESSION-DISPOSITION-01.
+
+### DOC-WT-015 — Immutable publication journey
+- **ID:** DOC-WT-015
+- **Title:** Immutable publication journey (WALK-02)
+- **Type:** Walkthrough
+- **Scenario:** Stage output → `define` → downstream `${definitions.name}` consumption: publish a computed value once and consume it in a later stage.
+- **Audience:** Developers who need values to survive their originating lexical scope.
+- **Learning objective:** Distinguish immutable lexical `let` from immutable execution-scoped `define`; understand single assignment, provenance, journal carriage (`wsle-publication:1.0`) and replay-safe identity.
+- **Capabilities:** LE-M2 publication; `${definitions.name}` consumption; duplicate-publication rejection; no mutable global state.
+- **Origin:** WS-LE LE-M2 (reconciliation commission §6 WALK-02).
+- **Realisation:** Runtime-realised (LE-M2 ACCEPTED GREEN). Documentation NOT generated.
+- **Dependencies:** DOC-WT-003.
+- **Required examples:** DOC-EX-010, DOC-EX-065, DOC-EX-066.
+- **Runtime evidence:** `tests/unit/test_wsle_m2_define_publication.py`.
+- **Ordered implementation stages:** (1) compute a stage result; (2) `define` it; (3) consume `${definitions.*}` downstream; (4) attempt a duplicate publication and observe the typed failure; (5) attempt a forward reference and observe the typed failure.
+- **Troubleshooting scenarios:** duplicate publication; overwrite attempt; reserved names; forward reference.
+- **Expected outcome:** Reader completes a publication-and-consumption composition and can explain why it is not a mutable global.
+- **Generation status:** EVIDENCE-PENDING.
+- **Destination:** `docs/examples/walkthroughs/chord-walkthrough-immutable-publication.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WSLE-PRE-M4-DOCUMENTATION-MATRIX-RECONCILIATION-COMMISSION-01 (§6); AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M2-IMMUTABLE-DEFINE-PUBLICATION-IMPLEMENTATION-AND-ACCEPTANCE-COMMISSION-01.
+
+### DOC-WT-016 — Bounded collection iteration journey
+- **ID:** DOC-WT-016
+- **Title:** Bounded collection iteration journey (WALK-03)
+- **Type:** Walkthrough
+- **Scenario:** Returned collection → `for each` → immutable current-item binding → governed tool invocation → evidence.
+- **Audience:** Developers iterating collections under governance.
+- **Learning objective:** Author bounded deterministic iteration with lexical-first `${item.field}` resolution, per-invocation governance admission, per-iteration evidence and per-item failure attribution; understand the ceiling and the absence of mutable loop-carried state.
+- **Capabilities:** LE-M3 `for each` (BOUND01..BOUND12); immutable item binding; optional ordinal; nested scope isolation.
+- **Origin:** WS-LE LE-M3 (reconciliation commission §6 WALK-03).
+- **Realisation:** Runtime-realised (LE-M3 ACCEPTED). Documentation NOT generated.
+- **Dependencies:** DOC-WT-003, DOC-WT-014.
+- **Required examples:** DOC-EX-067, DOC-EX-068.
+- **Runtime evidence:** `tests/unit/test_wsle_m3_iteration_and_with.py` (BOUND/GOLD/DARK populations).
+- **Ordered implementation stages:** (1) emit a collection; (2) iterate single-item; (3) iterate multi-item with `${item.*}` consumption; (4) invoke a governed tool per iteration; (5) inspect per-iteration evidence; (6) exceed the ceiling / iterate a non-iterable input and observe the typed failures.
+- **Troubleshooting scenarios:** non-iterable/missing collection; ceiling exceeded; duplicate publication from iterations (DOC-EX-066/068 interplay).
+- **Expected outcome:** Reader completes a governed bounded iteration with evidence inspection.
+- **Generation status:** EVIDENCE-PENDING.
+- **Destination:** `docs/examples/walkthroughs/chord-walkthrough-bounded-iteration.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WSLE-PRE-M4-DOCUMENTATION-MATRIX-RECONCILIATION-COMMISSION-01 (§6); AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M3-ACCEPTANCE-FIXTURE-AND-MILESTONE-CHECKLIST-01.
+
+### DOC-WT-017 — Persona-scoped fan-out journey
+- **ID:** DOC-WT-017
+- **Title:** Persona-scoped fan-out journey (WALK-04)
+- **Type:** Walkthrough
+- **Scenario:** Declared persona roster → `with` → deterministic invocation ordering → typed outputs.
+- **Audience:** Developers orchestrating persona-scoped invocations.
+- **Learning objective:** Resolve explicit persona targets and `with all` consistently; preserve persona identity and authored ordering; apply governance per invocation; attribute errors per target; journal per-target evidence.
+- **Capabilities:** LE-M3 persona-scoped `with`; `with all` normalisation; persona identity preservation; typed output materialisation.
+- **Origin:** WS-LE LE-M3 (reconciliation commission §6 WALK-04).
+- **Realisation:** Runtime-realised (LE-M3 ACCEPTED). Documentation NOT generated.
+- **Dependencies:** DOC-WT-011 (single-persona journey).
+- **Required examples:** DOC-EX-051–055, DOC-EX-069, DOC-EX-070.
+- **Runtime evidence:** `tests/unit/test_wsle_m3_iteration_and_with.py` GOLD13–GOLD18/DARK populations.
+- **Ordered implementation stages:** (1) declare a persona roster; (2) `with` an explicit target; (3) `with all`; (4) inspect per-target evidence and ordering; (5) attempt an unknown persona target and observe the refusal.
+- **Troubleshooting scenarios:** unknown/unauthorised/empty persona targets; unsupported `with` forms (REJECTED-LOUD).
+- **Expected outcome:** Reader completes a deterministic persona fan-out and can enumerate its refusal forms.
+- **Generation status:** EVIDENCE-PENDING.
+- **Destination:** `docs/examples/walkthroughs/chord-walkthrough-persona-fan-out.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WSLE-PRE-M4-DOCUMENTATION-MATRIX-RECONCILIATION-COMMISSION-01 (§6); AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M3-BOUNDED-ITERATION-AND-WITH-REALISATION-IMPLEMENTATION-COMMISSION-01.
+
+### DOC-WT-018 — Governance and failure handling journey
+- **ID:** DOC-WT-018
+- **Title:** Governance and failure handling journey (WALK-05)
+- **Type:** Walkthrough
+- **Scenario:** Invalid binding or unauthorised invocation → canonical error/refusal → observable production result: a tour of the accepted canonical error taxonomy and governance admission across the language surface.
+- **Audience:** Developers building reliable compositions.
+- **Learning objective:** Recognise canonical error codes and refusal classes across binding, indexing, publication, iteration and persona targeting; understand that every rejection is fail-closed and observable, with zero silent result loss.
+- **Capabilities:** WS-7 canonical error taxonomy; governance admission; WS-LE dark-mode rejection families (DOC-EX-064/066/068/070).
+- **Origin:** WS-7 + WS-LE (reconciliation commission §6 WALK-05).
+- **Realisation:** Runtime-realised (WS-7 closed `defcf06c`; WS-LE LE-M1..M3 accepted). Documentation NOT generated.
+- **Dependencies:** DOC-WT-001 (governed System Probe composition), DOC-WT-014..017.
+- **Required examples:** DOC-EX-006, DOC-EX-014, DOC-EX-016, DOC-EX-049, DOC-EX-064, DOC-EX-066, DOC-EX-068, DOC-EX-070.
+- **Runtime evidence:** WS-7 error-taxonomy suites; `tests/unit/test_wsle_m1_computed_indexing.py`, `test_wsle_m2_define_publication.py`, `test_wsle_m3_iteration_and_with.py` DARK populations.
+- **Ordered implementation stages:** (1) trigger a governance refusal; (2) trigger a binding failure; (3) trigger an indexing/publication/iteration/persona failure each; (4) observe canonical error codes and journal dispositions throughout.
+- **Troubleshooting scenarios:** distinguishing governance refusals from typed evaluation failures.
+- **Expected outcome:** Reader can classify any observed failure into the canonical taxonomy.
+- **Generation status:** EVIDENCE-PENDING.
+- **Destination:** `docs/examples/walkthroughs/chord-walkthrough-governance-and-failures.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WSLE-PRE-M4-DOCUMENTATION-MATRIX-RECONCILIATION-COMMISSION-01 (§6); WS-7 final closure `defcf06c` successor obligations.
+
+### DOC-WT-019 — Recorded evidence and replay journey
+- **ID:** DOC-WT-019
+- **Title:** Recorded evidence and replay journey (WALK-06)
+- **Type:** Walkthrough
+- **Scenario:** Execution → journal evidence → supported recorded replay, with limitations identified.
+- **Audience:** Developers validating determinism and auditability.
+- **Learning objective:** Locate accepted publication/iteration/fan-out evidence records, verify journal integrity, and replay recorded executions with zero provider/tool reinvocation and zero Registry/CSP rediscovery; understand the accepted replay limitations (WS-7 MVP-R1 CLI remediation scope and replay boundaries).
+- **Capabilities:** Journal integrity; recorded replay; `wsle-publication:1.0` publication records; per-iteration/per-target evidence; CLI replay pathway (MVP-R1).
+- **Origin:** WS-7 (MVP-R1, W7-M6) + WS-LE LE-M2/LE-M3 (reconciliation commission §6 WALK-06).
+- **Realisation:** Runtime-realised (WS-7 closed; LE-M2/LE-M3 replay populations EVID01..EVID12 passed). Documentation NOT generated.
+- **Dependencies:** DOC-WT-015, DOC-WT-016, DOC-WT-017.
+- **Required examples:** DOC-EX-005, DOC-EX-065, DOC-EX-067, DOC-EX-069.
+- **Runtime evidence:** WS-7 MVP-R1/W7-M6 suites; `tests/unit/test_wsle_m2_define_publication.py`, `test_wsle_m3_iteration_and_with.py` EVID populations.
+- **Ordered implementation stages:** (1) execute a composition recording evidence; (2) inspect journal records; (3) replay via the CLI recorded-replay pathway; (4) verify zero reinvocation; (5) attempt tamper/conflict replay records and observe rejection (DARK13/14-class).
+- **Troubleshooting scenarios:** tampered records; conflicting records; cross-execution substitution.
+- **Expected outcome:** Reader can audit and replay an execution end to end and state its boundaries.
+- **Generation status:** EVIDENCE-PENDING.
+- **Destination:** `docs/examples/walkthroughs/chord-walkthrough-recorded-evidence-replay.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WSLE-PRE-M4-DOCUMENTATION-MATRIX-RECONCILIATION-COMMISSION-01 (§6); WS-7 MVP-R1 acceptance; WS-LE LE-M2/LE-M3 acceptances.
+
+---
+
 ## Cross-references (addendum §11, DM-AC-10)
 
 | Walkthrough | Depends on / relates to |
@@ -437,6 +579,12 @@
 | DOC-WT-011 | consumes DOC-EX-051–055 (the WS5-A single-persona family); relates to DOC-WT-003 (stage-output consumption shape) and DOC-WT-006 (the EVIDENCE-PENDING multi-persona placeholder, explicitly unchanged); no tutorial consumes it yet (DOC-TUT-009 remains EVIDENCE-PENDING)
 | DOC-WT-012 | EVIDENCE-PENDING (WS6-D D2-L3/L4): requires DOC-WT-004, consumes DOC-EX-058–061; consumed by DOC-TUT-012 (see `docs/tutorials-matrix.md`); runtime evidence awaits the D2-L4 F-C01..F-C32 fixture package
 | DOC-WT-013 | EVIDENCE-PENDING (WS6-D D1 validation realised / D4b dispatch pending): requires DOC-WT-002, consumes DOC-EX-062, DOC-EX-056, DOC-EX-057; consumed by DOC-TUT-012 (see `docs/tutorials-matrix.md`)
+| DOC-WT-014 | requires DOC-WT-003; consumes DOC-EX-010, DOC-EX-063, DOC-EX-064
+| DOC-WT-015 | requires DOC-WT-003; consumes DOC-EX-010, DOC-EX-065, DOC-EX-066
+| DOC-WT-016 | requires DOC-WT-003, DOC-WT-014; consumes DOC-EX-067, DOC-EX-068
+| DOC-WT-017 | requires DOC-WT-011; consumes DOC-EX-051–055, DOC-EX-069, DOC-EX-070
+| DOC-WT-018 | requires DOC-WT-001, DOC-WT-014–017; consumes DOC-EX-006, DOC-EX-014, DOC-EX-016, DOC-EX-049, DOC-EX-064, DOC-EX-066, DOC-EX-068, DOC-EX-070
+| DOC-WT-019 | requires DOC-WT-015, DOC-WT-016, DOC-WT-017; consumes DOC-EX-005, DOC-EX-065, DOC-EX-067, DOC-EX-069
 | DOC-WT-006 | EVIDENCE-PENDING placeholder (WS-5); no realised cross-references yet |
 | Tutorials consuming walkthroughs | TUT-001 (WT-001, WT-002), TUT-002 (WT-001), TUT-003 (WT-002, WT-004), TUT-004 (WT-004), TUT-006 (WT-005, WT-009), TUT-011 (WT-008, WT-009) — see `docs/tutorials-matrix.md` |
 
@@ -447,15 +595,17 @@
 | Generation status | Count |
 |---|---|
 | READY-FOR-GENERATION | 10 |
-| EVIDENCE-PENDING | 3 |
+| EVIDENCE-PENDING | 9 |
 | DESIGNATED | 0 |
 | GENERATED | 0 |
 | VALIDATED | 0 |
 | PUBLISHED | 0 |
-| **Total designators** | **13** |
+| **Total designators** | **19 |
 
 Attributable count reconciliation (2026-12-15, WS5-A SF-3(b) corrective documentation gate): the previous summary (7 READY-FOR-GENERATION / 9 total) was stale against the index — the DOC-WT-009 and DOC-WT-010 additions had not been reflected. With DOC-WT-011 added the reconciled counts are 10 READY-FOR-GENERATION / 1 EVIDENCE-PENDING (DOC-WT-006, unchanged) / 11 total. No designator identifier changed.
 
 Corpus status at WS5-A SF-3(b) corrective gate: `chord-sanity tests` 149/149 (2026-12-15; the two additive `ws5a_persona_cli_*.chord` fixtures included); full unit suite 10,590 passed / 12 skipped / 0 failed (corrective gate, 2026-12-15). DOC-WT-006 and DOC-TUT-009 remain EVIDENCE-PENDING; the WS5-A single-persona family (DOC-EX-051–055, DOC-WT-011) is R4-labelled runtime-realised content, NOT R5 end-user content.
+
+Attributable count reconciliation (2026-12-21, WS-LE pre-LE-M4 documentation-matrix reconciliation gate): with DOC-WT-014–019 added the reconciled counts are 10 READY-FOR-GENERATION / 9 EVIDENCE-PENDING (DOC-WT-006 WS-5 placeholder, DOC-WT-012/013 WS6-D family, DOC-WT-014–019 WS-LE family) / 19 total. The WS-LE walkthrough rows are runtime-realised planning records whose realisation is established by the accepted WS-7/WS-LE evidence; their Generation status remains EVIDENCE-PENDING because no documentation generation is authorised. No designator identifier changed; no walkthrough generation is authorised.
 
 End of walkthrough-matrix.

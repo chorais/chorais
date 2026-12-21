@@ -28,6 +28,8 @@
 
 **WS6-D language-evolution and collective-decision update (2026-12-18).** The WS6-D phase (AUTHORITY-CHORAIS-MVP-ER-01-WS6D-CERTIFIED-IMPLEMENTATION-AND-MILESTONE-EXECUTION-COMMISSION-01 through the expanded language-scope design commission and its ordinal-index and numeric-literals addenda, with implementation authorised by AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D2-CONSOLIDATED-LANGUAGE-IMPLEMENTATION-AND-PARSER-REGENERATION-COMMISSION-02) added the DOC-EX-056–062 family: the D2-L1 consolidated grammar (strategy map key, predicate-filtered uses, selection-policy references, `let`, typed expressions, `if`/`else`, literal bracket indexing) and the D1 authored collective-decision configuration. Realisation status is **parse-level only**: the D2-L1 milestone has NOT yet passed its Authority checkpoint, and the runtime contracts for the new constructs are delivered by later D2 milestones (L2 predicate filtering, L3 expressions/`let`, L4 conditionals, L5 indexing) under COMMISSION-02 §6.3 fail-closed staged implementation — a successful parse does NOT imply execution authorisation. D1 collective-decision validation is checkpoint-accepted but behavioural dispatch is deferred to D4b behind the `runtime.stage.collective_decision_not_active` interim gate. All seven designators are therefore EVIDENCE-PENDING with additive realisation at their respective D2/D4b milestone acceptances. Deferred language constructs (`define`, `for each`, `on error`, computed indexing, general arithmetic) are scheduled to WS-LE (WS6D-WSLE-SCHEDULING-NOTE-01) and must not be presented as authorable. No example generation is authorised.
 
+**WS-LE language-evolution reconciliation update (2026-12-21).** This matrix was reconciled against accepted WS-LE capability under AUTHORITY-CHORAIS-MVP-ER-01-WSLE-PRE-M4-DOCUMENTATION-MATRIX-RECONCILIATION-COMMISSION-01 (recorded verbatim at `tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/AUTHORITY-CHORAIS-MVP-ER-01-WSLE-PRE-M4-DOCUMENTATION-MATRIX-RECONCILIATION-COMMISSION-01.md`; reconciliation report `WSLE-PRE-M4-DOCUMENTATION-MATRIX-RECONCILIATION-REPORT-01.md`). **Historical attribution:** the last substantive capability update to this matrix was commit `6489fb99` (WS6-D D2-L1, 2026-12-18) — identical for all three sibling matrices, which have been updated together throughout their history; the preceding `1919440b` edit (2026-12-17) was note-only and added no designators. The reconciliation window is therefore `6489fb99` → HEAD `f006f22b`. **Intervening accepted work inventoried:** WS6-D D2-L2..L5 and D3..D7 with WS6-D/WS-6 formal closure (`2d243862`, 2026-12-19); WS-7 D0..M7 — canonical governance/evidence, canonical error taxonomy, error propagation/termination/journal integrity, ON_ERROR transition reconciliation, AD-5 architecture investigations, MVP-PROD audit, PB-2/FM-M9 production conformance, MVP-R1 CLI recorded-replay remediation, MVP-R2 correction of ten existing example documents (content repair under WS-7 only — the matrix rows were not updated at that time; recorded here as historical coverage evidence), W7-M6 evidence-integrity/error-and-termination replay, W7-M7 final regression, and WS-7 final closure `defcf06c` (CLOSED WITH SUCCESSOR OBLIGATIONS); RC-WS5A Option C provider-identity binding (`deb80d8d`); WS-LE LE-M0 acceptance, pre-M1 preservation anchor (`46c7172a`), LE-M1 computed indexing, LE-M2 immutable `define` publication and LE-M3 bounded `for each` plus persona-scoped `with` (`98595d68` implementation / `f006f22b` recording). **Additive supersession:** the "runtime D2-L3/L4/L5 pending" and "D4b dispatch pending" realisation statements in DOC-EX-056–062 (and their index-table cells) are superseded by this note — D2-L3/L4/L5 were accepted under COMMISSION-02, D4b retired the interim `runtime.stage.collective_decision_not_active` gate and three-mode collective-decision dispatch is live (`cce_only`/`equal_voice`/`both`), with WS6-D formally closed. Original designator rows and index cells are preserved verbatim per the additive recording rule; this note is the authoritative realisation record for the WS6-D family. **New family added:** DOC-EX-063–070 (WS-LE language evolution — computed indexing, immutable publication, bounded iteration, persona-scoped `with`, with negative-mode designators), all EVIDENCE-PENDING: **no example generation is authorised by the reconciliation commission (§9/D-9); these matrices are planning and coverage instruments, not implementation evidence (§10).** Deferred WS-LE constructs (`on error` Model A′ — LE-M4, final integration — LE-M5, general arithmetic) and permanent language exclusions (mutable variables, unbounded loops) remain NOT IMPLEMENTED and must not be presented as authorable.
+
 ---
 
 ## Designator index
@@ -96,6 +98,14 @@
 | DOC-EX-060 | `if` / `else` conditional execution | Grammar-realised (D2-L1); runtime D2-L4 pending | EVIDENCE-PENDING |
 | DOC-EX-061 | Literal bracket ordinal indexing | Grammar-realised (D2-L1); runtime D2-L5 pending | EVIDENCE-PENDING |
 | DOC-EX-062 | Authored collective-decision configuration (three-mode) | Validated (D1); dispatch D4b pending | EVIDENCE-PENDING |
+| DOC-EX-063 | Computed bracket indexing (literal versus computed) | Runtime-realised (LE-M1); documentation not generated | EVIDENCE-PENDING |
+| DOC-EX-064 | Computed-index typed failures (negative) | Runtime-realised (LE-M1); documentation not generated | EVIDENCE-PENDING |
+| DOC-EX-065 | Immutable `define` publication and `${definitions.name}` consumption | Runtime-realised (LE-M2); documentation not generated | EVIDENCE-PENDING |
+| DOC-EX-066 | Publication failure modes (negative) | Runtime-realised (LE-M2); documentation not generated | EVIDENCE-PENDING |
+| DOC-EX-067 | Bounded `for each` iteration | Runtime-realised (LE-M3); documentation not generated | EVIDENCE-PENDING |
+| DOC-EX-068 | Iteration failure modes (negative) | Runtime-realised (LE-M3); documentation not generated | EVIDENCE-PENDING |
+| DOC-EX-069 | Persona-scoped `with` execution | Runtime-realised (LE-M3); documentation not generated | EVIDENCE-PENDING |
+| DOC-EX-070 | `with` failure modes (negative) | Runtime-realised (LE-M3); documentation not generated | EVIDENCE-PENDING |
 
 ---
 
@@ -1369,6 +1379,161 @@ Attributable correction (2026-12-15, WS5-A SF-3(b) corrective documentation gate
 
 ---
 
+## WS-LE language-evolution examples (runtime-realised planning records)
+
+Added at the WS-LE pre-LE-M4 documentation-matrix reconciliation gate (2026-12-21). Realisation is recorded against accepted WS-LE milestones only; **no example content has been generated** and none is authorised by the reconciliation commission.
+
+### DOC-EX-063 — Computed bracket indexing (literal versus computed)
+- **ID:** DOC-EX-063
+- **Title:** Computed bracket indexing (literal versus computed)
+- **Type:** Example
+- **Scenario:** Retrieve typed elements from stage-output collections using zero-based literal bracket indexing alongside computed index expressions — `let`-bound ordinals, `${stages.*.output.*}`-sourced index values — in tool arguments and `if` conditions, distinguishing existing literal ordinal indexing from LE-M1 computed indexing.
+- **Audience:** Developers addressing collection elements when the ordinal is not a literal.
+- **Learning objective:** Understand that evaluated indices must be non-negative integers, that Boolean indices are rejected independently of Python's integer-subtype behaviour, that index expressions evaluate deterministically through the existing expression evaluator, and that canonical ordinal segments continue to resolve through the existing WS-3 resolver — with literal ordinal indexing unchanged.
+- **Capabilities:** LE-M1 computed indexing in the authorised evaluated operand positions (binding values, conditional expressions, `where` predicates, supported runtime marker resolution); nested computed indexing; typed Integer index requirement; immutable lexical binding compatibility.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS-LE LE-M1 (computed indexing).
+- **Realisation:** Runtime-realised (LE-M1 ACCEPTED GREEN — commissioned IDX/GEN/GOLD/DARK/INT populations passed, including production CLI INT14). Documentation NOT generated.
+- **Dependencies:** DOC-EX-061 (literal bracket indexing), DOC-EX-058 (`let`), DOC-EX-010 (stage-output consumption).
+- **Fixture references:** Authorable forms per the accepted grammar epoch; LE-M1 fixture sources in the LE-M1 implementation report.
+- **Runtime evidence:** `tests/unit/test_wsle_m1_computed_indexing.py` (83-test family incl. GOLD/DARK/INT; production CLI evidence INT14); regenerated parser digest `fc2221cf…`.
+- **Expected outcome:** Reader can author computed index expressions that evaluate to typed, deterministic element selection.
+- **Negative cases:** See DOC-EX-064 (owned by the negative-mode designator).
+- **Generation status:** EVIDENCE-PENDING.
+- **Destination:** `docs/examples/chord-example-computed-indexing.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M2-IMMUTABLE-DEFINE-PUBLICATION-IMPLEMENTATION-AND-ACCEPTANCE-COMMISSION-01 context; AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M1-FINAL-ACCEPTANCE-AND-M2-PROGRESSION-DISPOSITION-01; AUTHORITY-CHORAIS-MVP-ER-01-WSLE-PRE-M4-DOCUMENTATION-MATRIX-RECONCILIATION-COMMISSION-01.
+
+### DOC-EX-064 — Computed-index typed failures (negative)
+- **ID:** DOC-EX-064
+- **Title:** Computed-index typed failures (negative)
+- **Type:** Example (negative)
+- **Scenario:** Attempt indexing with float, string, nil, negative and Boolean index values and observe explicit canonical typed failures rather than silent coercion.
+- **Audience:** Developers learning the fail-closed index contract.
+- **Learning objective:** Every unsupported index form fails explicitly with a canonical typed error; malformed bracket operands (including negative literals inside computed brackets) are never silently transformed into positive ordinals (capturing-group defect DARK05/DARK11 evidence).
+- **Capabilities:** Typed index rejection (Float/String/nil/negative/Boolean); explicit failure over Python implicit int coercion; bracket-scanner correctness.
+- **Origin:** WS-LE LE-M1 (incl. found-and-fixed capturing-group defect disposition).
+- **Realisation:** Runtime-realised (LE-M1 ACCEPTED GREEN; DARK05/DARK11 accepted as negative evidence). Documentation NOT generated.
+- **Dependencies:** DOC-EX-063.
+- **Runtime evidence:** `tests/unit/test_wsle_m1_computed_indexing.py` DARK population.
+- **Expected outcome:** Reader can enumerate the rejected index forms and their canonical error class.
+- **Generation status:** EVIDENCE-PENDING.
+- **Destination:** `docs/examples/chord-example-computed-index-failures.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M1-FINAL-ACCEPTANCE-AND-M2-PROGRESSION-DISPOSITION-01 (D-7 found-and-fixed disposition); reconciliation commission.
+
+### DOC-EX-065 — Immutable `define` publication and `${definitions.name}` consumption
+- **ID:** DOC-EX-065
+- **Title:** Immutable `define` publication and `${definitions.name}` consumption
+- **Type:** Example
+- **Scenario:** Publish a stage-computed value once with `define answer = ${stages.Generate.output.response}` and consume it downstream through `${definitions.answer}` — the let-versus-define distinction in one composition.
+- **Audience:** Developers needing values that survive their originating lexical scope.
+- **Learning objective:** `let` remains stage/branch-local and immutable; `define` publishes once into the execution-scoped publication namespace (runtime namespace `__definitions__`, consumed through the `${definitions.name}` reference root); typed values and source provenance are preserved; publication is journalled (`wsle-publication:1.0`) and replay-safe; no mutable global state is introduced.
+- **Capabilities:** LE-M2 immutable publication; single assignment; deterministic publication identity (execution ID, stage ID, name, source-order position, typed value identity, provenance); downstream WS-3 consumption of the publication root.
+- **Origin:** WS-LE LE-M2 (immutable define publication).
+- **Realisation:** Runtime-realised (LE-M2 ACCEPTED GREEN — GOLD/DARK/INT/PUB populations passed, incl. production CLI INT16 three-stage publication/consumption composition). Documentation NOT generated.
+- **Dependencies:** DOC-EX-058 (`let`), DOC-EX-010 (stage-output consumption).
+- **Runtime evidence:** `tests/unit/test_wsle_m2_define_publication.py`; publication record schema `wsle-publication:1.0`.
+- **Expected outcome:** Reader can author a publication and its downstream consumption and explain why it is not a mutable global.
+- **Negative cases:** See DOC-EX-066.
+- **Generation status:** EVIDENCE-PENDING.
+- **Destination:** `docs/examples/chord-example-define-publication.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M2-IMMUTABLE-DEFINE-PUBLICATION-IMPLEMENTATION-AND-ACCEPTANCE-COMMISSION-01; AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M2-FINAL-ACCEPTANCE-AND-M3-PROGRESSION-DISPOSITION-01; reconciliation commission.
+
+### DOC-EX-066 — Publication failure modes (negative)
+- **ID:** DOC-EX-066
+- **Title:** Publication failure modes (negative)
+- **Type:** Example (negative)
+- **Scenario:** Attempt duplicate publication, overwrite, forward reference before publication, reserved publication names, and observe typed canonical failures with zero partial publication.
+- **Audience:** Developers learning the single-assignment boundary.
+- **Learning objective:** A second publication of the same execution-scoped identity fails closed (no last-write-wins); parallel publication conflicts fail closed (no nondeterministic winner); forward references fail explicitly; reserved names are rejected; a failed evaluation never creates a partially published value; no cross-execution leakage occurs.
+- **Capabilities:** Duplicate-publication rejection; forward-reference rejection; reserved-name rejection; atomic publication boundary.
+- **Origin:** WS-LE LE-M2.
+- **Realisation:** Runtime-realised (LE-M2 ACCEPTED GREEN; DARK population). Documentation NOT generated.
+- **Dependencies:** DOC-EX-065.
+- **Runtime evidence:** `tests/unit/test_wsle_m2_define_publication.py` DARK population.
+- **Expected outcome:** Reader can enumerate every rejected publication form and its canonical error.
+- **Generation status:** EVIDENCE-PENDING.
+- **Destination:** `docs/examples/chord-example-publication-failures.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M2-IMMUTABLE-DEFINE-PUBLICATION-IMPLEMENTATION-AND-ACCEPTANCE-COMMISSION-01; reconciliation commission.
+
+### DOC-EX-067 — Bounded `for each` iteration
+- **ID:** DOC-EX-067
+- **Title:** Bounded `for each` iteration
+- **Type:** Example
+- **Scenario:** Iterate a finite stage-output collection — `for each item in ${stages.Search.results} { let title = ${item.title} ... }` — with immutable current-item binding and deterministic ordering.
+- **Audience:** Developers processing collections under governance.
+- **Learning objective:** The input collection must be finite and iterable; iteration order is deterministic; the current item binds into an immutable child lexical scope resolved lexical-first (`${item.field}`); the optional ordinal binds where supported; governance admission applies per invocation; per-iteration evidence is recorded; failures attribute per item.
+- **Capabilities:** LE-M3 bounded `for each` (BOUND01..BOUND12 contract): single/multi/empty collections, nested iteration scope isolation, iteration ceiling enforcement, immutable current-item binding, no mutable loop-carried state, no implicit parallelism.
+- **Origin:** WS-LE LE-M3 (bounded iteration).
+- **Realisation:** Runtime-realised (LE-M3 — BOUND/GOLD/DARK/INT/EVID populations passed, incl. production CLI INT18 per construct). Documentation NOT generated.
+- **Dependencies:** DOC-EX-010, DOC-EX-058, DOC-EX-063 (computed indexing within iteration).
+- **Runtime evidence:** `tests/unit/test_wsle_m3_iteration_and_with.py` (83 tests: BOUND/GOLD/DARK/INT/EVID).
+- **Expected outcome:** Reader can author a bounded deterministic iteration with item-field consumption.
+- **Negative cases:** See DOC-EX-068.
+- **Generation status:** EVIDENCE-PENDING.
+- **Destination:** `docs/examples/chord-example-foreach-iteration.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M3-BOUNDED-ITERATION-AND-WITH-REALISATION-IMPLEMENTATION-COMMISSION-01; AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M3-ACCEPTANCE-FIXTURE-AND-MILESTONE-CHECKLIST-01; reconciliation commission.
+
+### DOC-EX-068 — Iteration failure modes (negative)
+- **ID:** DOC-EX-068
+- **Title:** Iteration failure modes (negative)
+- **Type:** Example (negative)
+- **Scenario:** Attempt iteration over non-iterable or missing collections, exceed the iteration ceiling, duplicate a `define` publication from multiple iterations, and observe per-item attributed canonical failures.
+- **Audience:** Developers learning the bounded-iteration boundary.
+- **Learning objective:** Non-iterable and missing inputs fail explicitly; the ceiling is enforced; published names cannot be overwritten by later iterations (duplicate publication from multiple iterations fails closed); mutable loop-carried assignment is rejected; termination is deterministic.
+- **Capabilities:** DARK01–DARK09-class rejection forms of the LE-M3 population; per-item error attribution.
+- **Origin:** WS-LE LE-M3.
+- **Realisation:** Runtime-realised (LE-M3 DARK population). Documentation NOT generated.
+- **Dependencies:** DOC-EX-067, DOC-EX-066 (publication conflicts).
+- **Runtime evidence:** `tests/unit/test_wsle_m3_iteration_and_with.py` DARK population.
+- **Expected outcome:** Reader can enumerate rejected iteration forms and their canonical errors.
+- **Generation status:** EVIDENCE-PENDING.
+- **Destination:** `docs/examples/chord-example-iteration-failures.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M3-ACCEPTANCE-FIXTURE-AND-MILESTONE-CHECKLIST-01; reconciliation commission.
+
+### DOC-EX-069 — Persona-scoped `with` execution
+- **ID:** DOC-EX-069
+- **Title:** Persona-scoped `with` execution
+- **Type:** Example
+- **Scenario:** Fan out authored invocation statements across an authorised persona target set — an explicit persona target and `with all` — with deterministic target ordering and per-target evidence.
+- **Audience:** Developers authoring persona-scoped invocations.
+- **Learning objective:** `with` resolves a persona target or authorised persona set (all/_all normalised consistently), validates targets against the authorised persona context, executes the invocation body per applicable target in deterministic order, preserves persona identity and authored ordering, applies governance admission per invocation, and journals per-target evidence.
+- **Capabilities:** LE-M3 persona-scoped `with`; explicit target; `with all`; persona identity preservation; authored invocation ordering; typed output materialisation.
+- **Origin:** WS-LE LE-M3 (persona-scoped with realisation).
+- **Realisation:** Runtime-realised (LE-M3 ACCEPTED — GOLD13–GOLD18, per-target evidence EVID02/EVID06, production CLI INT18). Documentation NOT generated.
+- **Dependencies:** DOC-EX-051–055 (WS5-A persona family).
+- **Runtime evidence:** `tests/unit/test_wsle_m3_iteration_and_with.py` GOLD/DARK/INT populations.
+- **Expected outcome:** Reader can author a deterministic persona fan-out with per-target results.
+- **Negative cases:** See DOC-EX-070.
+- **Generation status:** EVIDENCE-PENDING.
+- **Destination:** `docs/examples/chord-example-with-persona-scoping.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M3-BOUNDED-ITERATION-AND-WITH-REALISATION-IMPLEMENTATION-COMMISSION-01; reconciliation commission.
+
+### DOC-EX-070 — `with` failure modes (negative)
+- **ID:** DOC-EX-070
+- **Title:** `with` failure modes (negative)
+- **Type:** Example (negative)
+- **Scenario:** Attempt `with` against unknown, unauthorised or empty persona targets and unsupported `with` forms; observe per-target attributed canonical refusals.
+- **Audience:** Developers learning the persona-target boundary.
+- **Learning objective:** Unknown and unauthorised persona targets fail explicitly; unsupported `with` forms continue to fail REJECTED-LOUD (`scena.materialisation.unsupported_with_blocks` remains live at `chorais/scena/ast.py` for non-tool/roster-less forms); no invocation is silently dropped; per-target error attribution is observable.
+- **Capabilities:** DARK10–DARK12-class rejections; supported-versus-unsupported stage-kind distinction.
+- **Origin:** WS-LE LE-M3 (with graduation per commission §16).
+- **Realisation:** Runtime-realised (LE-M3 DARK population; graduation of `stage_ir.with_blocks` recorded as a structural disposition with historical REJECTED-LOUD evidence preserved). Documentation NOT generated.
+- **Dependencies:** DOC-EX-069, DOC-EX-054 (governance refusal contrast).
+- **Runtime evidence:** `tests/unit/test_wsle_m3_iteration_and_with.py` DARK population; preserved REJECTED-LOUD fixtures.
+- **Expected outcome:** Reader can distinguish supported `with` forms from permanently rejected forms.
+- **Generation status:** EVIDENCE-PENDING.
+- **Destination:** `docs/examples/chord-example-with-failures.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M3-BOUNDED-ITERATION-AND-WITH-REALISATION-IMPLEMENTATION-COMMISSION-01 (§16 graduation requirements); reconciliation commission.
+
+---
+
 ## Cross-references (addendum §11, DM-AC-10)
 
 | Example | Depends on / relates to |
@@ -1383,7 +1548,8 @@ Attributable correction (2026-12-15, WS5-A SF-3(b) corrective documentation gate
 | DOC-EX-041–DOC-EX-050 | WS3-D family; 041 pairs with 046; 042 on 041 + 035; 043 contrasts 044 and pairs with 016; 044 on 042 + 035; 045 on 042 + 044; 046 on 001; 047 on 046 + 028 + 039; 048 on 046; 049 contrasts 014 and pairs with 043 + 048; 050 integrates 041–049 |
 | DOC-EX-051–DOC-EX-055 | WS5-A single-persona family (SF-3(b) corrective gate): 052–055 build on 051; 053 and 054 build on 051's provider/governance surfaces; 054 contrasts DOC-EX-014 (tool-stage refusal); 055 builds on 051 + 010; the legacy persona-compatibility example is NOT WS5-A evidence and is consumed by none of these designators |
 | DOC-EX-056–DOC-EX-062 | WS6-D language-evolution and collective-decision family (all EVIDENCE-PENDING): 056 is the authored key of the D1 `conflict_resolution` contract carried by 062; 057 is the D2-L2 discovery surface; 058–061 form the D2 language chain (059 on 058; 060 on 058 + 059; 061 on 010); 062 requires 001; walkthrough consumers DOC-WT-012 (058–061) and DOC-WT-013 (056, 057, 062) — see `docs/walkthrough-matrix.md` |
-| Walkthroughs consuming examples | WT-001 (001–007), WT-002 (002, 021), WT-003 (010, 011), WT-004 (020, 021, 027–029), WT-008 (041, 042, 044, 046), WT-009 (041–043, 046–048), WT-010 (041–049), WT-011 (051–055) — see `docs/walkthrough-matrix.md` |
+| DOC-EX-063–DOC-EX-070 | WS-LE language-evolution family (all EVIDENCE-PENDING, runtime-realised planning records): 064 is the negative of 063; 066 the negative of 065; 068 the negative of 067; 070 the negative of 069; 067 builds on 010 + 058 + 063; 069 builds on the WS5-A persona family 051–055; walkthrough consumers DOC-WT-014–019 — see `docs/walkthrough-matrix.md` |
+| Walkthroughs consuming examples | WT-001 (001–007), WT-002 (002, 021), WT-003 (010, 011), WT-004 (020, 021, 027–029), WT-008 (041, 042, 044, 046), WT-009 (041–043, 046–048), WT-010 (041–049), WT-011 (051–055), WT-014 (010, 063, 064), WT-015 (010, 065, 066), WT-016 (067, 068), WT-017 (051–055, 069, 070), WT-018 (006, 014, 049, 064, 066, 068, 070), WT-019 (005, 065, 067, 069) — see `docs/walkthrough-matrix.md` |
 | Tutorials consuming examples | TUT-001 (002, 018, 021, WT-001, WT-002), TUT-002 (002–004), TUT-003 (018, 021, 027, 028), TUT-004 (008, 010, 023, 027–030), TUT-007 (006, 014, 030), TUT-008 (001, 003), TUT-011 (041–049, WT-008, WT-009) — see `docs/tutorials-matrix.md` |
 
 ---
@@ -1393,14 +1559,16 @@ Attributable correction (2026-12-15, WS5-A SF-3(b) corrective documentation gate
 | Generation status | Count |
 |---|---|
 | READY-FOR-GENERATION | 54 |
-| EVIDENCE-PENDING | 8 |
+| EVIDENCE-PENDING | 16 |
 | DESIGNATED | 0 |
 | GENERATED | 0 |
 | VALIDATED | 0 |
 | PUBLISHED | 0 |
-| **Total designators** | **62** |
+| **Total designators** | **70 |
 
 Attributable count reconciliation (2026-12-18, WS6-D language-evolution directive gate): the previous summary (54 READY-FOR-GENERATION / 1 EVIDENCE-PENDING) had no total row and did not reflect the DOC-EX-051–055 WS5-A additions in its header-era totals. With DOC-EX-056–062 added the reconciled counts are 54 READY-FOR-GENERATION / 8 EVIDENCE-PENDING (DOC-EX-034 MCP placeholder and the seven WS6-D designators) / 62 total. No designator identifier changed; no example generation is authorised.
+
+Attributable count reconciliation (2026-12-21, WS-LE pre-LE-M4 documentation-matrix reconciliation gate): with DOC-EX-063–070 added the reconciled counts are 54 READY-FOR-GENERATION / 16 EVIDENCE-PENDING (DOC-EX-034 MCP placeholder, the seven WS6-D designators and the eight WS-LE designators) / 70 total. The WS-LE family rows are runtime-realised planning records whose realisation is established by the accepted LE-M1/M2/M3 evidence; their Generation status remains EVIDENCE-PENDING because no documentation generation is authorised. No designator identifier changed; no example generation is authorised.
 
 Corpus status at record date: `chord-sanity-all` 138/138 (2026-12-15, WS3-D gate; 124 + 14 WS3-D fd fixtures); full unit suite 10,499 passed / 12 skipped / 0 failed (WS3-D gate).
 
