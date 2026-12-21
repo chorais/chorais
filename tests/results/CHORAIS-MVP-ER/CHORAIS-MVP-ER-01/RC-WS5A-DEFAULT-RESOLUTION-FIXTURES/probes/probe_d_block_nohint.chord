@@ -1,0 +1,27 @@
+assembly Main@1.0 {}
+
+chorus > ProbeD@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > ProbeD@1.0.0 {
+  providers {
+    default_provider: {
+      provider_id: "provider.default"
+      capability_primary: "llm.generate"
+    }
+  }
+
+  stage Start: tool {
+    tool llm_generate(prompt: "probe D")
+    goto Done
+  }
+
+  stage Done {}
+
+  run {
+    chorus: ProbeD@1.0
+  }
+}

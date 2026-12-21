@@ -1,0 +1,20 @@
+assembly Main@1.0 {}
+
+chorus > ProbeA@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > ProbeA@1.0.0 {
+  stage Start: tool {
+    tool llm_generate(provider_id: "default_provider", prompt: "probe A")
+    goto Done
+  }
+
+  stage Done {}
+
+  run {
+    chorus: ProbeA@1.0
+  }
+}

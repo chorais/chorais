@@ -1,0 +1,284 @@
+{
+  "envelope_type": "runtime.error",
+  "envelope_version": 1,
+  "execution_id": "884ed0b6-3672-4fb2-af5c-16cbaa06fe27",
+  "namespace": "exec/884ed0b6-3672-4fb2-af5c-16cbaa06fe27",
+  "runtime_result": {
+    "accumulated_outputs": {
+      "__last_error__": {
+        "code": "runtime.tool.unknown_provider",
+        "message": "\"unknown provider 'provider.default'\"",
+        "metadata": {
+          "error": {
+            "code": "runtime.tool.unknown_provider",
+            "error_code": "runtime.tool.unknown_provider",
+            "error_message": "\"unknown provider 'provider.default'\"",
+            "error_type": "provider_error",
+            "message": "\"unknown provider 'provider.default'\"",
+            "metadata": {
+              "error_code": "runtime.tool.unknown_provider",
+              "error_message": "\"unknown provider 'provider.default'\"",
+              "error_type": "provider_error",
+              "provider_id": "provider.default",
+              "stage_id": "stage_Start"
+            },
+            "origin": "provider_adapter",
+            "severity": "error"
+          },
+          "provider_id": "provider.default",
+          "recoverability_class": "FAIL_STOP",
+          "tool_id": "llm_generate",
+          "upstream_metadata": {
+            "error_code": "runtime.tool.unknown_provider",
+            "error_message": "\"unknown provider 'provider.default'\"",
+            "error_type": "provider_error",
+            "provider_id": "provider.default",
+            "stage_id": "stage_Start"
+          }
+        },
+        "origin": "provider_adapter",
+        "severity": "error"
+      },
+      "stage_Start": {
+        "llm_generate": {}
+      }
+    },
+    "canonical_errors": [
+      {
+        "code": "runtime.tool.unknown_provider",
+        "message": "\"unknown provider 'provider.default'\"",
+        "metadata": {
+          "error": {
+            "code": "runtime.tool.unknown_provider",
+            "error_code": "runtime.tool.unknown_provider",
+            "error_message": "\"unknown provider 'provider.default'\"",
+            "error_type": "provider_error",
+            "message": "\"unknown provider 'provider.default'\"",
+            "metadata": {
+              "error_code": "runtime.tool.unknown_provider",
+              "error_message": "\"unknown provider 'provider.default'\"",
+              "error_type": "provider_error",
+              "provider_id": "provider.default",
+              "stage_id": "stage_Start"
+            },
+            "origin": "provider_adapter",
+            "severity": "error"
+          },
+          "provider_id": "provider.default",
+          "recoverability_class": "FAIL_STOP",
+          "tool_id": "llm_generate",
+          "upstream_metadata": {
+            "error_code": "runtime.tool.unknown_provider",
+            "error_message": "\"unknown provider 'provider.default'\"",
+            "error_type": "provider_error",
+            "provider_id": "provider.default",
+            "stage_id": "stage_Start"
+          }
+        },
+        "origin": "provider_adapter",
+        "severity": "error"
+      }
+    ],
+    "debug_snapshots": [],
+    "final_stage_id": "stage_Start",
+    "memory_deltas": {
+      "stage_Start": []
+    },
+    "observability_report": {
+      "diagnostics": {
+        "entry_stage_id": "stage_Start",
+        "initial_logical_time": 1,
+        "stage_metrics": {
+          "stage_Start": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "error",
+            "tool_invocations": 1
+          }
+        },
+        "stage_status_counts": {
+          "error": 1
+        }
+      },
+      "logical_time_end": 18,
+      "policy_violations": 0,
+      "routing_decisions": 1,
+      "termination_reason": "unhandled_error",
+      "total_memory_operations": 0,
+      "total_stages_executed": 1,
+      "total_tool_invocations": 1
+    },
+    "state_transition_snapshot": {
+      "records": [],
+      "state": {
+        "accumulated_outputs": {},
+        "current_stage_id": "stage_Start",
+        "logical_time": 0,
+        "memory_deltas": {},
+        "recursion_depth": 0,
+        "stage_counter": 0,
+        "stage_locals": {},
+        "terminated": false,
+        "tool_invocation_counter": 0
+      },
+      "transition_digests": []
+    },
+    "status": "error",
+    "termination_reason": "unhandled_error",
+    "trace": [
+      {
+        "event_id": "runtime_loop:00000001:runtime_loop_start",
+        "event_kind": "runtime_loop_start",
+        "logical_time": 1,
+        "metadata": {
+          "canonical_runtime_step_ids": [
+            "plan:stage_Done",
+            "plan:stage_Start"
+          ],
+          "entry_stage_id": "stage_Start",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "runtime_loop:00000002:runtime_loop_observability_start",
+        "event_kind": "runtime_loop_observability_start",
+        "logical_time": 2,
+        "metadata": {
+          "entry_stage_id": "stage_Start",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000003:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 3,
+        "metadata": {
+          "stage_id": "stage_Start"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000004:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 4,
+        "metadata": {
+          "stage_id": "stage_Start"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000005:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 5,
+        "metadata": {
+          "stage_id": "stage_Start",
+          "stage_type": "tool"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Start:00000006:tool_invocation",
+        "event_kind": "tool_invocation",
+        "logical_time": 6,
+        "metadata": {
+          "provider_id": "provider.default",
+          "stage_id": "stage_Start",
+          "tool_id": "llm_generate"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_Start:00000011:tool_result",
+        "event_kind": "tool_result",
+        "logical_time": 11,
+        "metadata": {
+          "stage_id": "stage_Start",
+          "status": "error",
+          "tool_id": "llm_generate"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_Start:00000012:error_raised",
+        "event_kind": "error_raised",
+        "logical_time": 12,
+        "metadata": {
+          "code": "runtime.tool.unknown_provider",
+          "origin": "provider_adapter",
+          "stage_id": "stage_Start"
+        },
+        "source": "provider_adapter"
+      },
+      {
+        "event_id": "stage_Start:00000013:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 13,
+        "metadata": {
+          "stage_id": "stage_Start",
+          "status": "error"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Start:00000014:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 14,
+        "metadata": {
+          "stage_id": "stage_Start",
+          "status": "error"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000015:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 15,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_Start",
+          "status": "error",
+          "tool_invocations": 1
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000016:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 16,
+        "metadata": {
+          "next_stage_id": "",
+          "next_step_kind": "terminate_error",
+          "stage_id": "stage_Start",
+          "termination_reason": "unhandled_error"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000017:runtime_loop_observability_end",
+        "event_kind": "runtime_loop_observability_end",
+        "logical_time": 17,
+        "metadata": {
+          "stage_id": "stage_Start",
+          "termination_reason": "unhandled_error"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Start:00000018:runtime_loop_terminated",
+        "event_kind": "runtime_loop_terminated",
+        "logical_time": 18,
+        "metadata": {
+          "stage_id": "stage_Start",
+          "status": "error",
+          "termination_reason": "unhandled_error"
+        },
+        "source": "runtime_loop"
+      }
+    ]
+  },
+  "source_file": "/tmp/rcws5a/probes/probe_e_block_valuehint.chord",
+  "trace_id": "91948258-5c2c-4edf-ae7c-dfee4cdaca6c"
+}

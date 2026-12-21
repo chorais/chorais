@@ -1,0 +1,20 @@
+assembly Main@1.0 {}
+
+chorus > ProbeC@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > ProbeC@1.0.0 {
+  stage Start: tool {
+    tool llm_generate(prompt: "probe C")
+    goto Done
+  }
+
+  stage Done {}
+
+  run {
+    chorus: ProbeC@1.0
+  }
+}
