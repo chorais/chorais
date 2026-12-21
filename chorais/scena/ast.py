@@ -12,6 +12,7 @@ from chord.ir.types import (
     BindingDeclIR,
     BooleanIR,
     ConditionalIR,
+    ForEachIR,
     HeredocIR,
     InterpolatedStringIR,
     InvocationIR,
@@ -281,6 +282,100 @@ def _scena_binding_decl_payload(decl: Any) -> dict[str, Any]:
     if getattr(decl, "kind", "let") == "define":
         payload["kind"] = "define"
     return payload
+
+
+def _foreach_statement_payload(statement: Any) -> dict[str, Any]:
+    """WS-LE LE-M3 (COMMISSION §11): materialise one ``for each`` loop-body
+    statement into its tagged runtime-consumable payload (binding_decl /
+    invocation / nested foreach_block), preserving in-source-order carriage.
+    """
+    if isinstance(statement, BindingDeclIR):
+        return _scena_binding_decl_payload(statement)
+    if isinstance(statement, InvocationIR):
+        return _branch_invocation_payload(statement)
+    if isinstance(statement, ForEachIR):
+        return _foreach_block_payload(statement)
+    raise ValueError(
+        "scena.materialisation.unsupported_foreach_statement: loop-body "
+        f"statement {type(statement).__name__} has no LE-M3 materialisation "
+        "contract (EBC-1: no silent executable-construct disappearance)."
+    )
+
+
+def _foreach_block_payload(block: ForEachIR) -> dict[str, Any]:
+    """WS-LE LE-M3 (COMMISSION §11): materialise one ``ForEachIR`` into the
+    tagged ``foreach_block`` payload the runtime bounded-iteration pre-pass
+    consumes. The validated typed collection operand dict is deep-copied
+    unchanged; ``ordinal_name`` is emitted only when authored (add-only
+    discipline).
+    """
+    payload: dict[str, Any] = {
+        "type": "foreach_block",
+        "item_name": block.item_name,
+        "collection": copy.deepcopy(block.collection),
+        "body": [
+            _foreach_statement_payload(statement) for statement in block.body
+        ],
+        "source_order": block.source_order,
+    }
+    if block.ordinal_name:
+        payload["ordinal_name"] = block.ordinal_name
+    return payload
+
+
+def _with_block_payload(block: Any) -> dict[str, Any]:
+    """WS-LE LE-M3 (COMMISSION §12): materialise one roster-bearing
+    ``WithBlockIR`` into the tagged ``with_block`` payload the runtime
+    persona fan-out pre-pass consumes. The lowering-resolved persona roster
+    is deep-copied unchanged; block invocations keep their authored order.
+    """
+    return {
+        "type": "with_block",
+        "target": block.target,
+        "persona_roster": copy.deepcopy(block.persona_roster),
+        "invocations": [
+            _branch_invocation_payload(invocation)
+            for invocation in block.invocations
+        ],
+        "source_order": block.source_order,
+    }
+
+
+def _walk_foreach_tool_targets(foreach_payloads: list[dict[str, Any]]) -> list[str]:
+    """WS-LE LE-M3: collect loop-body tool-invocation targets in walk order
+    (depth-first through nested foreach blocks) so the stage-level
+    ``tool_ids`` admission carriage covers per-iteration executions too.
+    """
+    targets: list[str] = []
+
+    def _walk_statements(statements: list[dict[str, Any]]) -> None:
+        for statement in statements:
+            if statement.get("type") == "invocation":
+                if statement.get("kind") == "tool":
+                    target = statement.get("target")
+                    if target and target not in targets:
+                        targets.append(target)
+            elif statement.get("type") == "foreach_block":
+                _walk_statements(statement.get("body") or [])
+
+    for payload in foreach_payloads:
+        _walk_statements(payload.get("body") or [])
+    return targets
+
+
+def _walk_with_tool_targets(with_payloads: list[dict[str, Any]]) -> list[str]:
+    """WS-LE LE-M3: collect with-block tool-invocation targets in block-then
+    authored order so the stage-level ``tool_ids`` admission carriage covers
+    per-target fan-out executions too.
+    """
+    targets: list[str] = []
+    for payload in with_payloads:
+        for statement in payload.get("invocations") or []:
+            if statement.get("kind") == "tool":
+                target = statement.get("target")
+                if target and target not in targets:
+                    targets.append(target)
+    return targets
 
 
 @dataclass(frozen=True)
@@ -644,7 +739,26 @@ class ScenaAST:
             # scoped targets. ``as``-blocks need no check: the IR builder
             # flattens them into the stage invocation list (builder.py:1085–1102)
             # and they are consumed by the normal invocation carriage.
+            # EBC-1A/1F (WS-1, D6 Area 6b companion): aggregate with-blocks
+            # (`with Persona { ... }`) scope their invocations to specific
+            # personas. The materialisation hop reads only ``stage.invocations``,
+            # so with-block invocations would silently vanish; the hop reads no
+            # qualifier that the scheduling check above would catch (with-blocks
+            # are legal in any stage body).
+            #
+            # WS-LE LE-M3 (COMMISSION §16, with-materialisation graduation):
+            # the blanket rejection is retired for TOOL-kind stages carrying
+            # roster-bearing with-blocks — the supported with-form whose
+            # persona roster was resolved fail-closed at Effective-IR lowering
+            # and whose block invocations now materialise into the runtime
+            # fan-out pre-pass carriage. Non-tool stage kinds keep the loud
+            # same-code rejection (persona-scoped execution has no consumer
+            # there), and a with-block without a lowering-resolved roster
+            # (pre-M3 shape) keeps the loud same-code rejection: materialising
+            # it without the roster would silently lose the fan-out semantics
+            # (EBC-1: no silent executable-construct disappearance).
             with_blocks = getattr(stage, "with_blocks", None) or []
+            with_block_payloads: list[dict[str, Any]] = []
             if with_blocks:
                 scoped_targets = sorted(
                     {
@@ -653,16 +767,36 @@ class ScenaAST:
                         if getattr(block, "target", None)
                     }
                 )
-                raise ValueError(
-                    "scena.materialisation.unsupported_with_blocks: "
-                    f"stage '{stage.name}' declares "
-                    f"{len(with_blocks)} with-block(s) scoping invocations to "
-                    f"{', '.join(scoped_targets)}; persona-scoped invocation "
-                    "execution is not realised in WS-1 and the block invocations "
-                    "would silently vanish at materialisation, so materialisation "
-                    "fails explicitly (EBC-1: no silent executable-construct "
-                    "disappearance)."
-                )
+                if stage_kind != "tool":
+                    raise ValueError(
+                        "scena.materialisation.unsupported_with_blocks: "
+                        f"stage '{stage.name}' (kind '{stage_kind}') declares "
+                        f"{len(with_blocks)} with-block(s) scoping invocations to "
+                        f"{', '.join(scoped_targets)}; persona-scoped invocation "
+                        "execution has no runtime consumer for this stage kind, "
+                        "and the block invocations would silently vanish at "
+                        "materialisation, so materialisation fails explicitly "
+                        "(EBC-1: no silent executable-construct disappearance)."
+                    )
+                for block in with_blocks:
+                    if not (getattr(block, "persona_roster", None) or []):
+                        raise ValueError(
+                            "scena.materialisation.unsupported_with_blocks: "
+                            f"stage '{stage.name}' declares a with-block scoping "
+                            f"invocations to '{block.target}' that carries no "
+                            "lowering-resolved persona roster; without the roster "
+                            "the persona fan-out semantics would silently vanish "
+                            "at materialisation, so materialisation fails "
+                            "explicitly (EBC-1: no silent executable-construct "
+                            "disappearance)."
+                        )
+                with_block_payloads = [
+                    _with_block_payload(block)
+                    for block in sorted(
+                        with_blocks,
+                        key=lambda block: block.source_order,
+                    )
+                ]
 
             stage_metadata_values: dict[str, Any] = {}
             if stage.governance is not None:
@@ -698,7 +832,27 @@ class ScenaAST:
                         key=lambda decl: (decl.source_order, decl.name),
                     )
                 ]
-            
+
+            # WS-LE LE-M3 (COMMISSION §11, IMP): bounded ``for each`` iteration
+            # carriage into the runtime-consumed stage config. Emitted only
+            # when authored (add-only discipline): foreach-free stages keep
+            # their exact prior config shape. Loop bodies execute after the
+            # direct invocation rows and branch rows, in per-block source
+            # order, so per-iteration binding evaluation is deterministic.
+            stage_foreach_blocks = getattr(stage, "foreach_blocks", None) or []
+            if stage_foreach_blocks:
+                stage_config["foreach_blocks"] = [
+                    _foreach_block_payload(block)
+                    for block in sorted(
+                        stage_foreach_blocks,
+                        key=lambda block: block.source_order,
+                    )
+                ]
+
+            # WS-LE LE-M3 (COMMISSION §12, IMP): with-block fan-out carriage.
+            # Emitted only when authored (add-only discipline).
+            if with_block_payloads:
+                stage_config["with_blocks"] = with_block_payloads
             # EBC-1B (WS-1, D6 Area 4a): extract authored provider selection
             # from tool-invocation arguments into the invocation payload and
             # the stage-level provider_id. Precedence (recorded): the first
@@ -771,11 +925,24 @@ class ScenaAST:
                     if isinstance(inv, dict) and inv.get("kind") == "tool"
                 ]
                 branch_tool_targets = _walk_conditional_tool_targets(conditional_payloads)
+                # WS-LE LE-M3: loop-body and with-block tool rows join the
+                # stage-level admission carriage in walk order (branch rows,
+                # then per-iteration loop rows, then per-target fan-out rows)
+                # so governance admission covers every executable invocation.
+                foreach_tool_targets = _walk_foreach_tool_targets(
+                    stage_config.get("foreach_blocks") or []
+                )
+                with_tool_targets = _walk_with_tool_targets(with_block_payloads)
                 tool_ids = [inv["target"] for inv in invocations if inv.get("kind") == "tool"] or parallel_tool_targets
+                admission_targets = (
+                    branch_tool_targets
+                    + foreach_tool_targets
+                    + with_tool_targets
+                )
                 if tool_ids:
-                    tool_ids = tool_ids + [target for target in branch_tool_targets if target not in tool_ids]
-                elif branch_tool_targets:
-                    tool_ids = branch_tool_targets
+                    tool_ids = tool_ids + [target for target in admission_targets if target not in tool_ids]
+                elif admission_targets:
+                    tool_ids = admission_targets
                 if tool_ids:
                     stage_config["tool_ids"] = tool_ids
                     # Set defaults for tool stage configuration

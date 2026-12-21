@@ -561,6 +561,7 @@ scenaStageItem
     | scenaAsBlock
     | scenaBindingStmt
     | scenaConditionalStmt
+    | scenaForEachStmt
     ;
 
 // ---------- WS6-D D2: statement-level constructs ----------
@@ -587,6 +588,29 @@ scenaBranchStmt
     : scenaInvocationStmt
     | scenaBindingStmt
     | scenaConditionalStmt
+    ;
+
+// WS-LE LE-M3: bounded for-each iteration over a finite data collection.
+// The collection expression is resolved and verified finite/iterable before
+// the loop runs; iteration is deterministic (collection order), bounded by
+// the runtime iteration ceiling, and executes the body in authored order
+// inside an immutable child lexical scope binding the current item (and the
+// optional ordinal). for each is NOT admitted inside branch, with, or as
+// bodies (determinism, fail-closed posture). Nested for each statements are
+// admitted; loop bodies admit invocations, bindings and nested for each
+// only — transitions, with, as and conditionals are not loop-admissible.
+scenaForEachStmt
+    : FOR EACH IDENTIFIER (COMMA IDENTIFIER)? IN expression scenaForEachBody
+    ;
+
+scenaForEachBody
+    : LBRACE (scenaForEachItem)* RBRACE
+    ;
+
+scenaForEachItem
+    : scenaInvocationStmt
+    | scenaBindingStmt
+    | scenaForEachStmt
     ;
 
 scenaAsBlock
@@ -1184,6 +1208,12 @@ mapKey
     | LET
     | IF
     | ELSE
+    // WS-LE LE-M3 (LANG-D14 item-4 parity): FOR/EACH/IN join mapKey with
+    // the other statement keywords so keyword-surface authoring does not
+    // regress when for each becomes a reserved statement form.
+    | FOR
+    | EACH
+    | IN
     ;
 
 mapEntry
@@ -1347,10 +1377,11 @@ IO_SCHEMA               : 'io_schema' ;
 IO_MULTIPLICITY         : 'io_multiplicity' ;
 
 // WS6-D D2 new keyword tokens (LANG-D02 token-delta table). Placed before
-// IDENTIFIER so keywords win longest-match/priority. FOR/EACH/ON/ERROR
-// are deliberately absent (fail-closed posture, COMMISSION-02 6.2).
-// DEFINE is admitted by WS-LE LE-M2 (immutable define publication);
-// for each and on_error remain unauthored (LE-M3/LE-M4 reserved).
+// IDENTIFIER so keywords win longest-match/priority. ON/ERROR are
+// deliberately absent (fail-closed posture, COMMISSION-02 6.2).
+// DEFINE is admitted by WS-LE LE-M2 (immutable define publication).
+// FOR/EACH/IN are admitted by WS-LE LE-M3 (bounded for-each iteration);
+// on_error remains unauthored (LE-M4 reserved).
 WHERE               : 'where' ;
 SELECT              : 'select' ;
 POLICY              : 'policy' ;
@@ -1358,6 +1389,9 @@ DEFINE              : 'define' ;
 LET                 : 'let' ;
 IF                  : 'if' ;
 ELSE                : 'else' ;
+FOR                 : 'for' ;
+EACH                : 'each' ;
+IN                  : 'in' ;
 // Boolean operator word-tokens must precede IDENTIFIER (equal-length lexing
 // resolves by rule order); they deliberately do not join mapKey (LANG-D02
 // documented exclusion).

@@ -752,6 +752,207 @@ class PublicationRecord:
     record_version: int = 1
 
 
+# ---------------------------------------------------------------------------
+# WS-LE LE-M3: bounded-iteration and with fan-out invocation evidence
+# (ADDITIVE schema, commission §17).
+#
+# This section adds ONE further explicitly documented additive record
+# namespace — ``wsle-iteration:1.0`` with the closed event kinds
+# ``foreach_invocation`` / ``with_invocation`` — mirroring the LE-M2
+# publication record contract exactly (identity tuple, write-time digest
+# verification, idempotent identical duplicates, loud conflict on digest
+# mismatch, deep-copy isolation). One record is journalled per governed
+# invocation executed under a for-each iteration or a persona-scoped with
+# fan-out, at the tool-invocation seam in stage_executor.py. No pre-existing
+# record kind, identity tuple, digest algorithm or schema is changed.
+# ---------------------------------------------------------------------------
+
+WSLE_ITERATION_SCHEMA_VERSION = "wsle-iteration:1.0"
+
+# Closed event-kind vocabulary for iteration/fan-out invocation records
+# (additive extension, documented per LE-M3 commission §17). New kinds
+# require separate Authority direction; unknown values fail typed validation.
+WSLE_ITERATION_EVENT_KINDS: tuple[str, ...] = (
+    "foreach_invocation",
+    "with_invocation",
+)
+
+# Closed construct vocabulary; each construct maps deterministically to one
+# event kind ("foreach" → "foreach_invocation", "with" → "with_invocation").
+WSLE_ITERATION_CONSTRUCTS: tuple[str, ...] = (
+    "foreach",
+    "with",
+)
+
+# Closed invocation disposition vocabulary. ``executed`` records carry the
+# typed result identity (result_type + result_digest); ``refused``
+# (governance refusal, canonical code in the runtime.policy.* vocabulary)
+# and ``failed`` (invocation error) records carry the canonical error code
+# and NO result identity — absent evidence is never fabricated.
+WSLE_ITERATION_DISPOSITIONS: tuple[str, ...] = (
+    "executed",
+    "refused",
+    "failed",
+)
+
+
+def _require_iteration_string(field_name: str, value: Any) -> str:
+    """Require a non-empty string field; fail typed, never fabricate."""
+
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(
+            f"iteration record field {field_name!r} must be a "
+            f"non-empty string, got {value!r}"
+        )
+    return value.strip()
+
+
+def iteration_record(
+    *,
+    execution_id: str,
+    stage_id: str,
+    construct: str,
+    path: str,
+    ordinal: int,
+    invocation_index: int,
+    tool_id: str,
+    target_identity: str,
+    disposition: str,
+    result_type: str | None = None,
+    result_digest: str | None = None,
+    error_code: str | None = None,
+) -> dict[str, Any]:
+    """Authoritative iteration/fan-out invocation evidence builder (LE-M3).
+
+    Keyword-only, additive evidence-only builder mirroring the LE-M2
+    ``publication_record`` style. Enforces the closed construct, event-kind
+    and disposition vocabularies at construction time and applies mandatory
+    absence semantics: an ``executed`` invocation carries result_type and
+    result_digest and NO error code; a ``refused`` or ``failed`` invocation
+    carries the canonical error code and NO result identity.
+
+    Evidence-only: the returned mapping records evidence about one governed
+    invocation; it invokes nothing, retries nothing and alters no pre-existing
+    record's identity or digest.
+    """
+
+    execution_id = _require_iteration_string("execution_id", execution_id)
+    stage_id = _require_iteration_string("stage_id", stage_id)
+    construct = _require_iteration_string("construct", construct)
+    path = _require_iteration_string("path", path)
+    tool_id = _require_iteration_string("tool_id", tool_id)
+    target_identity = _require_iteration_string("target_identity", target_identity)
+    if construct not in WSLE_ITERATION_CONSTRUCTS:
+        raise ValueError(
+            "iteration construct must be one of "
+            f"{WSLE_ITERATION_CONSTRUCTS}, got {construct!r}"
+        )
+    if not isinstance(ordinal, int) or isinstance(ordinal, bool):
+        raise TypeError("ordinal must be an int")
+    if not isinstance(invocation_index, int) or isinstance(invocation_index, bool):
+        raise TypeError("invocation_index must be an int")
+    if ordinal < 0 or invocation_index < 0:
+        raise ValueError(
+            "ordinal and invocation_index must be non-negative, got "
+            f"ordinal={ordinal!r}, invocation_index={invocation_index!r}"
+        )
+    if disposition not in WSLE_ITERATION_DISPOSITIONS:
+        raise ValueError(
+            "iteration disposition must be one of "
+            f"{WSLE_ITERATION_DISPOSITIONS}, got {disposition!r}"
+        )
+    event_kind = (
+        "foreach_invocation" if construct == "foreach" else "with_invocation"
+    )
+    has_result = result_type is not None or result_digest is not None
+    has_error = bool(error_code and str(error_code).strip())
+    if disposition == "executed":
+        if result_type is None or result_digest is None:
+            raise ValueError(
+                "executed iteration record requires result_type and "
+                "result_digest (missing result identity is never silently "
+                "accepted)"
+            )
+        if has_error:
+            raise ValueError(
+                "executed iteration record must not carry error_code"
+            )
+    else:
+        if has_result:
+            raise ValueError(
+                f"{disposition} iteration record must not carry a result "
+                "identity"
+            )
+        if not has_error:
+            raise ValueError(
+                f"{disposition} iteration record requires error_code"
+            )
+
+    record: dict[str, Any] = {
+        "schema_version": WSLE_ITERATION_SCHEMA_VERSION,
+        "event_reference": (
+            f"iteration:{execution_id}:{stage_id}:"
+            f"{construct}:{path}:{ordinal}:{invocation_index}"
+        ),
+        "execution_id": execution_id,
+        "stage_id": stage_id,
+        "construct": construct,
+        "path": path,
+        "ordinal": ordinal,
+        "invocation_index": invocation_index,
+        "event_kind": event_kind,
+        "tool_id": tool_id,
+        "target_identity": target_identity,
+        "disposition": disposition,
+    }
+    if disposition == "executed":
+        record["result_type"] = _require_iteration_string(
+            "result_type", result_type
+        )
+        record["result_digest"] = _require_iteration_string(
+            "result_digest", result_digest
+        )
+    else:
+        record["error_code"] = str(error_code).strip()
+    return record
+
+
+@dataclass(frozen=True, slots=True)
+class IterationRecord:
+    """One governed iteration/fan-out invocation evidence record (LE-M3).
+
+    Identity: ``(execution_id, stage_id, construct, path, ordinal,
+    invocation_index)`` — the per-invocation identity dimensions per LE-M3
+    commission §17 (execution identity, originating stage, construct,
+    iteration/persona path, iteration or target ordinal, invocation index).
+    The current-item or persona identity rides the payload
+    (``target_identity``), not the identity tuple.
+
+    Integrity: ``record_digest`` — canonical-JSON SHA-256 digest of
+    ``payload`` (same convention as every record in this journal), verified
+    at write time and recomputable for tamper detection.
+
+    Payload: the iteration evidence mapping (schema ``wsle-iteration:1.0``;
+    built by ``iteration_record`` above). Deep-copied on store and on
+    retrieval (EMJ-S05 isolation).
+
+    ``record_version`` is ``1`` for the initial LE-M3 record shape.
+    """
+
+    # Identity
+    execution_id: str
+    stage_id: str
+    construct: str
+    path: str
+    ordinal: int
+    invocation_index: int
+    # Integrity
+    record_digest: str
+    # Payload (deep-copied by the journal on store and on retrieval)
+    payload: Mapping[str, Any]
+    record_version: int = 1
+
+
 @dataclass(frozen=True, slots=True)
 class AcceptedOutputRecord:
     """One accepted persona output, recorded at the acceptance boundary.
@@ -891,6 +1092,12 @@ class AcceptedOutputJournal:
         # pre-existing identity tuple, digest algorithm or record shape is
         # changed.
         self._publications: dict[tuple, PublicationRecord] = {}
+        # WS-LE LE-M3: iteration/fan-out invocation evidence records keyed by
+        # (execution_id, stage_id, construct, path, ordinal, invocation_index),
+        # same scope/integrity contract as publication records. Separate
+        # namespace: no pre-existing identity tuple, digest algorithm or
+        # record shape is changed.
+        self._iterations: dict[tuple, IterationRecord] = {}
 
     @property
     def execution_id(self) -> str:
@@ -1803,6 +2010,211 @@ class AcceptedOutputJournal:
             stage_id=record.stage_id,
             name=record.name,
             source_order=record.source_order,
+            record_digest=record.record_digest,
+            payload=copy.deepcopy(record.payload),
+            record_version=record.record_version,
+        )
+
+    # ------------------------------------------------------------------
+    # WS-LE LE-M3: iteration/fan-out invocation journalling (additive).
+
+    def record_iteration(self, record: IterationRecord) -> IterationRecord:
+        """Record one iteration/fan-out invocation record; explicit duplicates.
+
+        Mirrors the publication ``record_publication`` contract exactly:
+        execution scope guard, schema-version validation, write-time digest
+        verification, idempotent identical duplicates and loud
+        ``JournalConflictError`` on digest conflict (no silent overwrite,
+        ever).
+
+        Evidence-only: recording evidence invokes nothing, retries nothing
+        and alters no pre-existing record's identity or digest.
+        """
+
+        frozen = self._frozen_iteration(record)
+        if frozen.execution_id != self._execution_id:
+            raise ValueError(
+                "iteration record execution identity mismatch: record "
+                f"execution_id {frozen.execution_id!r} does not match this "
+                f"journal's execution scope {self._execution_id!r}"
+            )
+        payload_schema = frozen.payload.get("schema_version")
+        if payload_schema != WSLE_ITERATION_SCHEMA_VERSION:
+            raise ValueError(
+                "iteration record schema_version mismatch: expected "
+                f"{WSLE_ITERATION_SCHEMA_VERSION!r}, got {payload_schema!r}"
+            )
+        if _digest(frozen.payload) != frozen.record_digest:
+            raise ValueError(
+                "iteration record integrity mismatch: recorded "
+                "record_digest does not match the record's payload"
+            )
+        key = (
+            frozen.execution_id,
+            frozen.stage_id,
+            frozen.construct,
+            frozen.path,
+            int(frozen.ordinal),
+            int(frozen.invocation_index),
+        )
+        with self._lock:
+            existing = self._iterations.get(key)
+            if existing is not None:
+                if existing.record_digest != frozen.record_digest:
+                    raise JournalConflictError(
+                        "conflicting iteration record for identity tuple "
+                        f"{key[1:]}: existing digest "
+                        f"{existing.record_digest} != incoming digest "
+                        f"{frozen.record_digest}"
+                    )
+                return self._isolated_iteration(existing)
+            self._iterations[key] = frozen
+        # EMJ-S05 deep-copy isolation: the write boundary hands out a
+        # mutation-isolated copy, never the stored record itself.
+        return self._isolated_iteration(frozen)
+
+    def lookup_iteration(
+        self,
+        stage_id: str,
+        construct: str,
+        path: str,
+        ordinal: int,
+        invocation_index: int,
+    ) -> IterationRecord | None:
+        """Locate one stored iteration record by identity (isolated copy)."""
+
+        key = (
+            self._execution_id,
+            stage_id,
+            construct,
+            path,
+            int(ordinal),
+            int(invocation_index),
+        )
+        with self._lock:
+            found = self._iterations.get(key)
+        if found is None:
+            return None
+        return self._isolated_iteration(found)
+
+    def iteration_records(self) -> list[IterationRecord]:
+        """All stored iteration records (evidence helper; isolated)."""
+
+        with self._lock:
+            found = list(self._iterations.values())
+        return [self._isolated_iteration(record) for record in found]
+
+    def verify_iteration_integrity(self, record: IterationRecord) -> bool:
+        """Recompute the stored payload digest and compare (EMJ-S06 convention).
+
+        Mirrors ``verify_publication_integrity``: the record's identity tuple
+        locates the AUTHORITATIVE stored record; missing records fail
+        (``False``), never fabricate an acceptance.
+        """
+
+        with self._lock:
+            found = self._iterations.get(
+                (
+                    record.execution_id,
+                    record.stage_id,
+                    record.construct,
+                    record.path,
+                    int(record.ordinal),
+                    int(record.invocation_index),
+                )
+            )
+        if found is None:
+            return False
+        return _digest(found.payload) == found.record_digest
+
+    def reconstruct_iteration(self, record: IterationRecord) -> Mapping[str, Any]:
+        """Journal-backed reconstruction of one recorded invocation (LE-M3).
+
+        Verifies the record's schema version and digest, verifies its
+        execution identity against this journal's scope, locates the
+        AUTHORITATIVE stored record by identity and hands out an isolated
+        deep copy of its payload. Zero provider, tool or Registry/CSP calls
+        are involved — this is a pure in-memory journal operation.
+
+        Fail-explicit:
+        * execution-identity mismatch → ``ValueError`` (cross-execution
+          isolation);
+        * schema-version mismatch → ``ValueError``;
+        * identity not found in this journal → ``ValueError`` (missing
+          recorded evidence);
+        * incoming record digest differing from the stored record →
+          ``JournalConflictError`` (conflicting recorded evidence);
+        * stored payload no longer hashing to its recorded digest →
+          ``ValueError`` (tampered evidence).
+        """
+
+        if record.execution_id != self._execution_id:
+            raise ValueError(
+                "iteration reconstruction execution identity mismatch: "
+                f"record execution_id {record.execution_id!r} does not match "
+                f"this journal's execution scope {self._execution_id!r}"
+            )
+        key = (
+            record.execution_id,
+            record.stage_id,
+            record.construct,
+            record.path,
+            int(record.ordinal),
+            int(record.invocation_index),
+        )
+        with self._lock:
+            found = self._iterations.get(key)
+        if found is None:
+            raise ValueError(
+                "iteration reconstruction missing recorded evidence: "
+                f"no stored record for identity tuple {key[1:]}"
+            )
+        if record.record_digest != found.record_digest:
+            raise JournalConflictError(
+                "conflicting iteration record for identity tuple "
+                f"{key[1:]}: existing digest {found.record_digest} != incoming "
+                f"digest {record.record_digest}"
+            )
+        payload_schema = found.payload.get("schema_version")
+        if payload_schema != WSLE_ITERATION_SCHEMA_VERSION:
+            raise ValueError(
+                "iteration reconstruction schema_version mismatch: "
+                f"expected {WSLE_ITERATION_SCHEMA_VERSION!r}, got "
+                f"{payload_schema!r}"
+            )
+        if _digest(found.payload) != found.record_digest:
+            raise ValueError(
+                "iteration reconstruction integrity failure: stored "
+                "payload digest does not match the recorded record_digest "
+                "(tampered evidence)"
+            )
+        return copy.deepcopy(dict(found.payload))
+
+    def _frozen_iteration(self, record: IterationRecord) -> IterationRecord:
+        """Deep-copy the iteration payload away from the caller's graph."""
+
+        return IterationRecord(
+            execution_id=record.execution_id,
+            stage_id=record.stage_id,
+            construct=record.construct,
+            path=record.path,
+            ordinal=record.ordinal,
+            invocation_index=record.invocation_index,
+            record_digest=record.record_digest,
+            payload=copy.deepcopy(dict(record.payload)),
+            record_version=record.record_version,
+        )
+
+    def _isolated_iteration(self, record: IterationRecord) -> IterationRecord:
+        """Hand out a mutation-isolated copy of a stored iteration record."""
+
+        return IterationRecord(
+            execution_id=record.execution_id,
+            stage_id=record.stage_id,
+            construct=record.construct,
+            path=record.path,
+            ordinal=record.ordinal,
+            invocation_index=record.invocation_index,
             record_digest=record.record_digest,
             payload=copy.deepcopy(record.payload),
             record_version=record.record_version,

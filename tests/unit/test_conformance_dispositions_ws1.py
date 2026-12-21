@@ -222,11 +222,18 @@ def test_ws4_admitted_scheduling_qualifiers_are_consumed() -> None:
 
 def test_ws4_excluded_scheduling_qualifiers_remain_rejected_loud() -> None:
     """WS-4 L-ADMIT: barrier synchronisation has no runtime consumer in the
-    admitted scope and with-blocks remain persona-execution scope; both stay
-    REJECTED-LOUD (no silent executable-construct disappearance)."""
+    admitted scope and stays REJECTED-LOUD (no silent executable-construct
+    disappearance).  with-blocks were graduated under WS-LE LE-M3 (commission
+    §16): the register entry is now CONSUMED for tool-kind stages with
+    roster-bearing targets, while the same-code loud gate remains in force
+    for unsupported forms (non-tool kinds, roster-less/unresolvable targets)."""
     barrier_entry = DISPOSITIONS["stage_ir.barrier_stages"]
     assert barrier_entry.fate == "REJECTED-LOUD"
     assert barrier_entry.diagnostic_token == "scena.materialisation.unsupported_barrier_qualifier"
     with_blocks_entry = DISPOSITIONS["stage_ir.with_blocks"]
-    assert with_blocks_entry.fate == "REJECTED-LOUD"
+    assert with_blocks_entry.fate == "CONSUMED"
     assert with_blocks_entry.diagnostic_token == "scena.materialisation.unsupported_with_blocks"
+    assert "LE-M3" in with_blocks_entry.ws1_change
+    foreach_entry = DISPOSITIONS["stage_ir.foreach_blocks"]
+    assert foreach_entry.fate == "CONSUMED"
+    assert foreach_entry.diagnostic_token is None

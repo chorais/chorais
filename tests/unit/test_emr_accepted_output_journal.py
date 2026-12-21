@@ -538,8 +538,14 @@ class EMJWriteSideConformance(_JournalCleanupMixin, unittest.TestCase):
         }
         self.assertEqual(sorted(set(journal_imports)), sorted(allowed))
         stage_lines = inspect.getsource(stage_executor).splitlines()
+        # Window graduated 4 → 12 lines under WS-LE LE-M3 (commission §17):
+        # the additive iteration_record import (per-iteration evidence) grew
+        # the multi-line ``accepted_output_journal`` import block beyond the
+        # original 4-line window. The bounded invariant itself is unchanged:
+        # stage_executor.py consumes exactly the journal write API imported
+        # from ``.accepted_output_journal`` (plus stdlib).
         stage_import_block = "\n".join(
-            "\n".join(stage_lines[index : index + 4])
+            "\n".join(stage_lines[index : index + 12])
             for index, line in enumerate(stage_lines)
             if "accepted_output_journal" in line
         )

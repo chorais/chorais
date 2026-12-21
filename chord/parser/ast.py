@@ -910,6 +910,39 @@ class WithBlockAST(ASTNode):
 
 
 @dataclass(slots=True)
+class ForEachAST(ASTNode):
+    """WS-LE LE-M3: bounded ``for each <item> [, <ordinal>] in <expr> { ... }``.
+
+    The collection is carried as a typed expression operand dict (the same
+    carriage the D2 binding/conditional expressions use) so the IR builder
+    resolves it through the single WS-3-rooted reference architecture. The
+    body admits invocations, bindings and nested for-each statements only
+    (grammar-fail-closed: transitions, with, as and conditionals are not
+    loop-admissible). ``ordinal_name`` is present in the serialised dict only
+    when the authored form carries the optional second identifier
+    (add-only carriage, LE-M2 kind-key precedent).
+    """
+
+    item_name: str
+    collection: Any
+    body: List[Union[InvocationAST, BindingDeclAST, 'ForEachAST']] = field(default_factory=list)
+    ordinal_name: str | None = None
+    source_order: int = 0
+
+    def to_dict(self) -> Dict[str, Any]:
+        d = {
+            'type': 'foreach_block',
+            'item_name': self.item_name,
+            'collection': _ast_to_data(self.collection),
+            'body': [_ast_to_data(item) for item in self.body],
+            'source_order': self.source_order,
+        }
+        if self.ordinal_name is not None:
+            d['ordinal_name'] = self.ordinal_name
+        return d
+
+
+@dataclass(slots=True)
 class AsBlockAST(ASTNode):
     """J.3 (4A/4B): block-level typing anchor `as tool { ... }`.
 
@@ -1006,7 +1039,7 @@ class StageAST(ASTNode):
     name: str
     governance: StageGovernanceAST | None = None
     qualifier: Union[ParallelQualifierAST, WaitQualifierAST, AggregateQualifierAST, BarrierQualifierAST, DeterministicQualifierAST, None] = None
-    body: List[Union[InvocationAST, TransitionAST, WithBlockAST, AsBlockAST, BindingDeclAST, ConditionalAST]] = field(default_factory=list)
+    body: List[Union[InvocationAST, TransitionAST, WithBlockAST, AsBlockAST, BindingDeclAST, ConditionalAST, ForEachAST]] = field(default_factory=list)
     source_order: int = 0
     stage_type: str | None = None  # J.3 (4A/4B): explicit stage-level typing anchor `stage Name : tool`
 
@@ -1017,6 +1050,7 @@ class StageAST(ASTNode):
         as_blocks: List[Dict[str, Any]] = []
         binding_decls: List[Dict[str, Any]] = []
         if_statements: List[Dict[str, Any]] = []
+        foreach_blocks: List[Dict[str, Any]] = []
         for item in self.body:
             if isinstance(item, InvocationAST):
                 invocations.append(item.to_dict())
@@ -1030,6 +1064,8 @@ class StageAST(ASTNode):
                 binding_decls.append(item.to_dict())
             elif isinstance(item, ConditionalAST):
                 if_statements.append(item.to_dict())
+            elif isinstance(item, ForEachAST):
+                foreach_blocks.append(item.to_dict())
 
         result = {
             'name': self.name,
@@ -1040,6 +1076,7 @@ class StageAST(ASTNode):
             'as_blocks': as_blocks,
             'binding_decls': binding_decls,
             'if_statements': if_statements,
+            'foreach_blocks': foreach_blocks,
             'governance': self.governance.to_dict() if self.governance is not None else None,
         }
         if self.stage_type is not None:
@@ -1837,7 +1874,7 @@ class ASTBuilder(ChordVisitor):
         )
 
     def visitScenaStageBody(self, ctx: ChordParser.ScenaStageBodyContext):
-        items: List[Union[InvocationAST, TransitionAST, WithBlockAST, AsBlockAST, BindingDeclAST, ConditionalAST]] = []
+        items: List[Union[InvocationAST, TransitionAST, WithBlockAST, AsBlockAST, BindingDeclAST, ConditionalAST, ForEachAST]] = []
         for item_ctx in ctx.scenaStageItem():
             item = self.visit(item_ctx)
             if item is not None:
@@ -1847,6 +1884,7 @@ class ASTBuilder(ChordVisitor):
         transition_order = 0
         binding_order = 0
         conditional_order = 0
+        foreach_order = 0
         for item in items:
             if isinstance(item, InvocationAST):
                 item.source_order = invocation_order
@@ -1860,6 +1898,9 @@ class ASTBuilder(ChordVisitor):
             elif isinstance(item, ConditionalAST):
                 item.source_order = conditional_order
                 conditional_order += 1
+            elif isinstance(item, ForEachAST):
+                item.source_order = foreach_order
+                foreach_order += 1
         return items
 
     def visitScenaStageItem(self, ctx: ChordParser.ScenaStageItemContext):
@@ -1875,6 +1916,8 @@ class ASTBuilder(ChordVisitor):
             return self.visit(ctx.scenaBindingStmt())
         if ctx.scenaConditionalStmt() is not None:
             return self.visit(ctx.scenaConditionalStmt())
+        if ctx.scenaForEachStmt() is not None:
+            return self.visit(ctx.scenaForEachStmt())
         return None
 
     def visitScenaBindingStmt(self, ctx: ChordParser.ScenaBindingStmtContext):
@@ -1900,6 +1943,55 @@ class ASTBuilder(ChordVisitor):
             then_branch=then_branch,
             else_branch=else_branch,
         )
+
+    def visitScenaForEachStmt(self, ctx: ChordParser.ScenaForEachStmtContext):
+        # Grammar row (WS-LE LE-M3):
+        #   FOR EACH IDENTIFIER (COMMA IDENTIFIER)? IN expression scenaForEachBody
+        # — IDENTIFIER repeats (item, optional ordinal); ANTLR returns a list
+        # when a token type repeats, so use indexed access (invocation-row
+        # indexed-access precedent).
+        identifiers = ctx.IDENTIFIER()
+        item_name = identifiers[0].getText()
+        ordinal_name = identifiers[1].getText() if len(identifiers) > 1 else None
+        return ForEachAST(
+            item_name=item_name,
+            collection=self.visit(ctx.expression()),
+            body=self.visit(ctx.scenaForEachBody()),
+            ordinal_name=ordinal_name,
+        )
+
+    def visitScenaForEachBody(self, ctx: ChordParser.ScenaForEachBodyContext):
+        # Per-kind source-order counters mirror visitScenaStageBody (each
+        # loop-body statement kind is ordered within its own kind).
+        items: List[Union[InvocationAST, BindingDeclAST, ForEachAST]] = []
+        for item_ctx in ctx.scenaForEachItem():
+            item = self.visit(item_ctx)
+            if item is not None:
+                items.append(item)
+
+        invocation_order = 0
+        binding_order = 0
+        foreach_order = 0
+        for item in items:
+            if isinstance(item, InvocationAST):
+                item.source_order = invocation_order
+                invocation_order += 1
+            elif isinstance(item, BindingDeclAST):
+                item.source_order = binding_order
+                binding_order += 1
+            elif isinstance(item, ForEachAST):
+                item.source_order = foreach_order
+                foreach_order += 1
+        return items
+
+    def visitScenaForEachItem(self, ctx: ChordParser.ScenaForEachItemContext):
+        if ctx.scenaInvocationStmt() is not None:
+            return self.visit(ctx.scenaInvocationStmt())
+        if ctx.scenaBindingStmt() is not None:
+            return self.visit(ctx.scenaBindingStmt())
+        if ctx.scenaForEachStmt() is not None:
+            return self.visit(ctx.scenaForEachStmt())
+        return None
 
     def visitScenaBranchBlock(self, ctx: ChordParser.ScenaBranchBlockContext):
         statements: List[Union[InvocationAST, BindingDeclAST, ConditionalAST]] = []

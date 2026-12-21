@@ -26,6 +26,7 @@ from chord.ir.types import (
     DependencyIR,
     DenyIR,
     EdgeIR,
+    ForEachIR,
     ExecutionFlagsIR,
     ExpansionDependencyIR,
     ExpansionIR,
@@ -2046,6 +2047,7 @@ class IRValidator:
         self._validate_stage_member_aliases(issues, scena_ir)
         self._validate_stage_binding_decls(issues, scena_ir)
         self._validate_stage_if_statements(issues, scena_ir)
+        self._validate_stage_foreach_blocks(issues, scena_ir)
 
         if issues:
             error_cls = self._error_type_for_issues(issues)
@@ -2493,6 +2495,325 @@ class IRValidator:
                     path=f"{base}.value",
                 )
             )
+
+    # ------------------------------------------------------------------
+    # WS-LE LE-M3 (COMMISSION §10-13): static for-each validation.
+    # Validates the constructed StageIR.foreach_blocks carriage with the
+    # SAME semantics as the builder's fail-closed static contract — single
+    # source of truth via the chord.ir.builder LE-M3 helpers. Re-validates
+    # every collection operand dict (closed typed shapes including non-finite
+    # numeric rejection, IMP-09), re-classifies collection references against
+    # the bindings visible at each loop's evaluation point (the current item
+    # is NOT visible to its own collection), checks the item/ordinal binding
+    # names against the loop-binding rules and walks body statements
+    # recursively: binding declarations under loop-scope rules via the shared
+    # branch binding validator (define publication inside a loop body is
+    # rejected — the builder raises definition.loop_publication_rejected;
+    # this surface reports it as foreach.publication_rejected), invocation
+    # rows admitted as-is, nested for-each statements validated with
+    # body-declared bindings added to the visible set. The builder is the
+    # fail-closed path in the main pipeline; this validator is the
+    # chord_sanity / minor-to-major surface.
+    # ------------------------------------------------------------------
+
+    def _validate_stage_foreach_blocks(
+        self,
+        issues: list[IRValidationIssue],
+        scena_ir: ScenaIR,
+    ):
+        """WS-LE LE-M3 (COMMISSION §10-13): static for-each validation."""
+        if not isinstance(scena_ir.stages, dict):
+            return
+        for stage_key, stage in scena_ir.stages.items():
+            foreach_blocks = list(getattr(stage, "foreach_blocks", None) or [])
+            if not foreach_blocks:
+                continue
+            stage_name = str(getattr(stage, "name", "") or stage_key)
+            stage_bindings = frozenset(
+                str(decl.name)
+                for decl in (getattr(stage, "binding_decls", None) or [])
+                if isinstance(decl, BindingDeclIR) and str(decl.name or "").strip()
+            )
+            for idx, foreach in enumerate(foreach_blocks):
+                self._validate_foreach_statement(
+                    issues,
+                    foreach,
+                    stage_name=stage_name,
+                    stage_key=stage_key,
+                    foreach_path=f"foreach[{idx}]",
+                    visible_bindings=stage_bindings,
+                )
+
+    def _validate_foreach_statement(
+        self,
+        issues: list[IRValidationIssue],
+        foreach: Any,
+        *,
+        stage_name: str,
+        stage_key: Any,
+        foreach_path: str,
+        visible_bindings: frozenset[str],
+    ):
+        """Validate one for-each statement, its collection operand and body."""
+        base = f"scena.stages[{stage_key}].{foreach_path}"
+        if not isinstance(foreach, ForEachIR):
+            issues.append(
+                IRValidationIssue(
+                    code="foreach.decl_invalid",
+                    message=(
+                        f"Stage '{stage_name}' for-each '{foreach_path}' must "
+                        f"be a ForEachIR, got {type(foreach).__name__}"
+                    ),
+                    path=base,
+                )
+            )
+            return
+        item_name = str(getattr(foreach, "item_name", "") or "").strip()
+        if not item_name:
+            issues.append(
+                IRValidationIssue(
+                    code="foreach.binding_invalid",
+                    message=(
+                        f"Stage '{stage_name}' for-each '{foreach_path}' "
+                        "carries a current-item binding with an empty name"
+                    ),
+                    path=f"{base}.item_name",
+                )
+            )
+        else:
+            self._validate_loop_binding_name_issue(
+                issues,
+                item_name,
+                stage_name=stage_name,
+                foreach_path=foreach_path,
+                what="current-item",
+                path=f"{base}.item_name",
+            )
+        ordinal_name = getattr(foreach, "ordinal_name", None)
+        if ordinal_name is not None:
+            ordinal_str = str(ordinal_name or "").strip()
+            if not ordinal_str:
+                issues.append(
+                    IRValidationIssue(
+                        code="foreach.binding_invalid",
+                        message=(
+                            f"Stage '{stage_name}' for-each '{foreach_path}' "
+                            "carries an ordinal binding with an empty name"
+                        ),
+                        path=f"{base}.ordinal_name",
+                    )
+                )
+            else:
+                self._validate_loop_binding_name_issue(
+                    issues,
+                    ordinal_str,
+                    stage_name=stage_name,
+                    foreach_path=foreach_path,
+                    what="ordinal",
+                    path=f"{base}.ordinal_name",
+                )
+                if item_name and ordinal_str == item_name:
+                    issues.append(
+                        IRValidationIssue(
+                            code="foreach.binding_invalid",
+                            message=(
+                                f"Stage '{stage_name}' for-each '{foreach_path}' "
+                                f"binds the current item and the ordinal to the "
+                                f"same name '{item_name}'; the two loop bindings "
+                                "must be distinct"
+                            ),
+                            path=f"{base}.ordinal_name",
+                        )
+                    )
+        collection = getattr(foreach, "collection", None)
+        if not isinstance(collection, dict):
+            issues.append(
+                IRValidationIssue(
+                    code="foreach.collection_invalid",
+                    message=(
+                        f"Stage '{stage_name}' for-each '{foreach_path}' must "
+                        "carry a typed collection operand, got "
+                        f"{type(collection).__name__}"
+                    ),
+                    path=f"{base}.collection",
+                )
+            )
+        else:
+            try:
+                _validate_condition_operand_dict(
+                    collection,
+                    stage_name=stage_name,
+                    conditional_path=f"{foreach_path}.collection",
+                )
+            except ValueError as exc:
+                issues.append(
+                    IRValidationIssue(
+                        code="foreach.collection_invalid",
+                        message=str(exc),
+                        path=f"{base}.collection",
+                    )
+                )
+            try:
+                _classify_conditional_references(
+                    collection,
+                    stage_name=stage_name,
+                    conditional_path=f"{foreach_path}.collection",
+                    what="collection",
+                    visible_bindings=visible_bindings,
+                )
+            except ValueError as exc:
+                issues.append(
+                    IRValidationIssue(
+                        code="foreach.collection_reference_unresolved",
+                        message=str(exc),
+                        path=f"{base}.collection",
+                    )
+                )
+        # Loop-body scope: the enclosing scope plus the immutable
+        # per-iteration item (and ordinal) bindings. Empty names contribute
+        # nothing (they are already reported above).
+        loop_bindings = frozenset(
+            {
+                *visible_bindings,
+                *( (item_name,) if item_name else () ),
+                *( (ordinal_name,) if ordinal_name else () ),
+            }
+        )
+        self._validate_foreach_body_statements(
+            issues,
+            list(getattr(foreach, "body", None) or []),
+            stage_name=stage_name,
+            stage_key=stage_key,
+            foreach_path=foreach_path,
+            visible_bindings=loop_bindings,
+        )
+
+    def _validate_loop_binding_name_issue(
+        self,
+        issues: list[IRValidationIssue],
+        binding_name: str,
+        *,
+        stage_name: str,
+        foreach_path: str,
+        what: str,
+        path: str,
+    ):
+        """Mirror the builder's loop-binding name rules as validator issues."""
+        if binding_name in WS3_BINDING_ROOT_NAMES:
+            issues.append(
+                IRValidationIssue(
+                    code="foreach.binding_invalid",
+                    message=(
+                        f"Stage '{stage_name}' for-each '{foreach_path}' binds "
+                        f"the {what} to '{binding_name}', which collides with a "
+                        "reserved WS-3 reference root (namespace separation, "
+                        "COMMISSION-02 §5.4); loop bindings must not shadow"
+                    ),
+                    path=path,
+                )
+            )
+        if binding_name.startswith("__"):
+            issues.append(
+                IRValidationIssue(
+                    code="foreach.binding_invalid",
+                    message=(
+                        f"Stage '{stage_name}' for-each '{foreach_path}' binds "
+                        f"the {what} to '{binding_name}', which uses the reserved "
+                        "runtime '__' name prefix; reserved runtime channels are "
+                        "not author-addressable"
+                    ),
+                    path=path,
+                )
+            )
+
+    def _validate_foreach_body_statements(
+        self,
+        issues: list[IRValidationIssue],
+        statements: list[Any],
+        *,
+        stage_name: str,
+        stage_key: Any,
+        foreach_path: str,
+        visible_bindings: frozenset[str],
+    ):
+        """Walk one loop body's statement list under loop lexical-scope rules.
+
+        Mirrors the builder's loop-body admission: binding declarations under
+        branch-scope rules (define publication rejected first, then the shared
+        branch binding validator), invocation rows admitted as-is, nested
+        for-each statements validated with body-declared bindings added to
+        the visible set. Unsupported statement kinds are reported.
+        """
+        # Body-scope bindings declared so far (name -> statement index).
+        declared: dict[str, int] = {}
+        for idx, stmt in enumerate(statements):
+            if isinstance(stmt, BindingDeclIR):
+                if str(getattr(stmt, "kind", "let") or "let") == "define":
+                    issues.append(
+                        IRValidationIssue(
+                            code="foreach.publication_rejected",
+                            message=(
+                                f"'define' in stage '{stage_name}' for-each "
+                                f"'{foreach_path}' body is not authorised — "
+                                "publication is stage-level in the commissioned "
+                                "minimum (WS-LE LE-M2/LE-M3; the builder raises "
+                                "definition.loop_publication_rejected); use 'let' "
+                                "for loop-local bindings or hoist the define to "
+                                "the stage body"
+                            ),
+                            path=(
+                                f"scena.stages[{stage_key}].{foreach_path}"
+                                f".body.statements[{idx}]"
+                            ),
+                        )
+                    )
+                    continue
+                self._validate_branch_binding_decl(
+                    issues,
+                    stmt,
+                    index=idx,
+                    stage_name=stage_name,
+                    stage_key=stage_key,
+                    conditional_path=f"{foreach_path}.body",
+                    visible_bindings=visible_bindings,
+                    declared=declared,
+                )
+                name = str(getattr(stmt, "name", "") or "").strip()
+                if name:
+                    declared[name] = idx
+            elif isinstance(stmt, ForEachIR):
+                nested_index = sum(
+                    1 for prior in statements[:idx] if isinstance(prior, ForEachIR)
+                )
+                self._validate_foreach_statement(
+                    issues,
+                    stmt,
+                    stage_name=stage_name,
+                    stage_key=stage_key,
+                    foreach_path=f"{foreach_path}.body.foreach[{nested_index}]",
+                    visible_bindings=frozenset({*visible_bindings, *declared}),
+                )
+            elif isinstance(stmt, InvocationIR):
+                # Invocation rows are validated by the shared invocation
+                # machinery at build time; nothing additional here.
+                continue
+            else:
+                issues.append(
+                    IRValidationIssue(
+                        code="foreach.body_invalid",
+                        message=(
+                            f"Stage '{stage_name}' for-each '{foreach_path}' "
+                            "body carries an unsupported statement of type "
+                            f"{type(stmt).__name__}; loop bodies admit only "
+                            "bindings, invocations and nested for-each "
+                            "statements (WS-LE LE-M3)"
+                        ),
+                        path=(
+                            f"scena.stages[{stage_key}].{foreach_path}"
+                            f".body.statements[{idx}]"
+                        ),
+                    )
+                )
 
     def _validate_stage_member_aliases(
         self,

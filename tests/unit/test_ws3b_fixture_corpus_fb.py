@@ -490,14 +490,20 @@ class WS3BFixtureCorpusFBTest(unittest.TestCase):
         # spec/chord.ebnf → generator grammar_text → Chord.g4, strict pinned-
         # ANTLR regeneration via scripts/rebuild_chord_parser.sh; let
         # semantics preserved byte-identically).
+        # Baseline moved under AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M3-BOUNDED-
+        # ITERATION-AND-WITH-REALISATION-IMPLEMENTATION-COMMISSION-01 §19
+        # (LE-M3 authorised for-each/with grammar: 3-source reconciliation
+        # spec/chord.ebnf → generator grammar_text → Chord.g4, strict pinned-
+        # ANTLR regeneration via scripts/rebuild_chord_parser.sh; let and
+        # define semantics preserved byte-identically).
         import hashlib
 
         parser_path = _PROJECT_ROOT / "chord" / "parser" / "generated" / "ChordParser.py"
         digest = hashlib.sha256(parser_path.read_bytes()).hexdigest()
         self.assertEqual(
             digest,
-            "d362843f15717c82884f69aef60b34e119bf8e5bf37e5dbab39901882b3d5ed5",
-            "the pinned generated parser must remain unchanged since the WS-LE LE-M2 define-publication regeneration",
+            "ee39a7deb20c09334482ec31e3596437badfbe190774f50b9ed41df2c4f86977",
+            "the pinned generated parser must remain unchanged since the WS-LE LE-M3 bounded-iteration/with regeneration",
         )
 
 

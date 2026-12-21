@@ -36,8 +36,11 @@ NameWithVersion  ::= Name "@" Version ;
    Boolean operator words and/or/not are deliberately NOT KeyWord members
    (documented exclusion): they are expression operators, never
    reference-capable words, and are quoted only at the expression
-   productions. define/for each/on-error statement forms remain outside the
-   grammar (fail-closed posture, COMMISSION-02 6.2). */
+   productions. define is admitted by WS-LE LE-M2 (immutable define
+   publication); for each is admitted by WS-LE LE-M3 (bounded iteration,
+   for/each/in join KeyWord for map-key and reference authoring parity,
+   LANG-D14 item-4 precedent); on-error statement forms remain outside the
+   grammar (fail-closed posture, LE-M4 reserved). */
 KeyWord          ::= "persona" | "cluster" | "assembly" | "chorus"
                    | "scena" | "expansion" | "cognition" | "config"
                    | "safety" | "composition" | "general" | "node"
@@ -67,7 +70,8 @@ KeyWord          ::= "persona" | "cluster" | "assembly" | "chorus"
                    | "partial" | "freeze" | "inheritance" | "visibility"
                    | "imports" | "capabilities" | "override"
                    | "strategy" | "where" | "select" | "policy"
-                   | "define" | "let" | "if" | "else" ;
+                   | "define" | "let" | "if" | "else"
+                   | "for" | "each" | "in" ;
 ReferencePart    ::= Identifier
                    | KeyWord ;
 /* WS6-D D2 addendum-01 (LANG-D18): bracket suffixes normalise to dotted
@@ -568,7 +572,28 @@ ScenaStageItem   ::= ScenaInvocationStmt
                    | ScenaWithBlock
                    | ScenaAsBlock
                    | ScenaBindingStmt
-                   | ScenaConditionalStmt ;
+                   | ScenaConditionalStmt
+                   | ScenaForEachStmt ;
+
+/* WS-LE LE-M3: bounded for-each iteration over a finite data collection.
+   The collection expression is resolved and verified finite/iterable before
+   the loop runs; iteration is deterministic (collection order), bounded by
+   the runtime iteration ceiling, and executes the body in authored order
+   inside an immutable child lexical scope that binds the current item
+   (and the optional ordinal). for each is NOT admitted inside branch,
+   with, or as bodies (determinism, fail-closed posture). Nested for each
+   statements are admitted; loop bodies admit invocations, bindings and
+   nested for each only — transitions, with, as and conditionals are not
+   loop-admissible. */
+ScenaForEachStmt ::= "for" _ "each" _ Identifier
+                     [ _ "," _ Identifier ] _ "in" _ Expression
+                     _ ScenaForEachBody ;
+
+ScenaForEachBody ::= "{" _ { ScenaForEachItem _ } "}" ;
+
+ScenaForEachItem ::= ScenaInvocationStmt
+                   | ScenaBindingStmt
+                   | ScenaForEachStmt ;
 
 /* WS-LE LE-M2: define publishes an immutable execution-scoped value once
    (single-assignment publication). let remains the stage/branch-local

@@ -1,5 +1,5 @@
 {
-  "production_count": 126,
+  "production_count": 129,
   "productions": [
     {
       "ast_node": "ChordFileAstNode",
@@ -830,12 +830,24 @@
           {
             "kind": "literal",
             "value": "\"else\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"for\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"each\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"in\""
           }
         ]
       },
       "fields": [],
       "name": "KeyWord",
-      "rhs": "\"persona\" | \"cluster\" | \"assembly\" | \"chorus\" | \"scena\" | \"expansion\" | \"cognition\" | \"config\" | \"safety\" | \"composition\" | \"general\" | \"node\" | \"using\" | \"args\" | \"assemblies\" | \"routing\" | \"providers\" | \"models\" | \"execution\" | \"memory\" | \"phases\" | \"resources\" | \"ingress\" | \"allow\" | \"deny\" | \"registry\" | \"run\" | \"stage\" | \"tool\" | \"goto\" | \"when\" | \"on_error\" | \"output\" | \"outputs\" | \"return\" | \"inputs\" | \"uses\" | \"graph\" | \"nodes\" | \"overrides\" | \"as\" | \"description\" | \"profile\" | \"posture\" | \"use\" | \"identity\" | \"governance\" | \"behavioral\" | \"lifecycle\" | \"forensics\" | \"ethics\" | \"compatibility\" | \"requires\" | \"forbids\" | \"defaults\" | \"reasoning_modality\" | \"cognitive_priorities\" | \"weighting_preferences\" | \"temperament\" | \"signature_hierarchy\" | \"composability\" | \"weights\" | \"inheritance_rules\" | \"governance_boundaries\" | \"interaction_rights\" | \"epistemic_operations\" | \"consensus_behaviour\" | \"aggregation_modes\" | \"quantitative_capabilities\" | \"transformation_rules\" | \"authority_model\" | \"behaviour_modes\" | \"signals\" | \"hooks\" | \"metadata_requirements\" | \"metadata_propagation\" | \"metadata\" | \"io_schema\" | \"io_multiplicity\" | \"timeout\" | \"with\" | \"parallel\" | \"wait\" | \"aggregate\" | \"continue\" | \"partial\" | \"freeze\" | \"inheritance\" | \"visibility\" | \"imports\" | \"capabilities\" | \"override\" | \"strategy\" | \"where\" | \"select\" | \"policy\" | \"define\" | \"let\" | \"if\" | \"else\""
+      "rhs": "\"persona\" | \"cluster\" | \"assembly\" | \"chorus\" | \"scena\" | \"expansion\" | \"cognition\" | \"config\" | \"safety\" | \"composition\" | \"general\" | \"node\" | \"using\" | \"args\" | \"assemblies\" | \"routing\" | \"providers\" | \"models\" | \"execution\" | \"memory\" | \"phases\" | \"resources\" | \"ingress\" | \"allow\" | \"deny\" | \"registry\" | \"run\" | \"stage\" | \"tool\" | \"goto\" | \"when\" | \"on_error\" | \"output\" | \"outputs\" | \"return\" | \"inputs\" | \"uses\" | \"graph\" | \"nodes\" | \"overrides\" | \"as\" | \"description\" | \"profile\" | \"posture\" | \"use\" | \"identity\" | \"governance\" | \"behavioral\" | \"lifecycle\" | \"forensics\" | \"ethics\" | \"compatibility\" | \"requires\" | \"forbids\" | \"defaults\" | \"reasoning_modality\" | \"cognitive_priorities\" | \"weighting_preferences\" | \"temperament\" | \"signature_hierarchy\" | \"composability\" | \"weights\" | \"inheritance_rules\" | \"governance_boundaries\" | \"interaction_rights\" | \"epistemic_operations\" | \"consensus_behaviour\" | \"aggregation_modes\" | \"quantitative_capabilities\" | \"transformation_rules\" | \"authority_model\" | \"behaviour_modes\" | \"signals\" | \"hooks\" | \"metadata_requirements\" | \"metadata_propagation\" | \"metadata\" | \"io_schema\" | \"io_multiplicity\" | \"timeout\" | \"with\" | \"parallel\" | \"wait\" | \"aggregate\" | \"continue\" | \"partial\" | \"freeze\" | \"inheritance\" | \"visibility\" | \"imports\" | \"capabilities\" | \"override\" | \"strategy\" | \"where\" | \"select\" | \"policy\" | \"define\" | \"let\" | \"if\" | \"else\" | \"for\" | \"each\" | \"in\""
     },
     {
       "ast_node": "ReferencePartAstNode",
@@ -4739,6 +4751,10 @@
           {
             "kind": "ref",
             "name": "ScenaConditionalStmt"
+          },
+          {
+            "kind": "ref",
+            "name": "ScenaForEachStmt"
           }
         ]
       },
@@ -4778,10 +4794,232 @@
           "repeated": false,
           "required": false,
           "source": "ScenaConditionalStmt"
+        },
+        {
+          "name": "scena_for_each_stmt",
+          "repeated": false,
+          "required": false,
+          "source": "ScenaForEachStmt"
         }
       ],
       "name": "ScenaStageItem",
-      "rhs": "ScenaInvocationStmt | ScenaTransitionStmt | ScenaWithBlock | ScenaAsBlock | ScenaBindingStmt | ScenaConditionalStmt"
+      "rhs": "ScenaInvocationStmt | ScenaTransitionStmt | ScenaWithBlock | ScenaAsBlock | ScenaBindingStmt | ScenaConditionalStmt | ScenaForEachStmt"
+    },
+    {
+      "ast_node": "ScenaForEachStmtAstNode",
+      "expression": {
+        "items": [
+          {
+            "kind": "literal",
+            "value": "\"for\""
+          },
+          {
+            "kind": "ref",
+            "name": "_"
+          },
+          {
+            "kind": "literal",
+            "value": "\"each\""
+          },
+          {
+            "kind": "ref",
+            "name": "_"
+          },
+          {
+            "kind": "ref",
+            "name": "Identifier"
+          },
+          {
+            "kind": "optional",
+            "value": {
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "_"
+                },
+                {
+                  "kind": "literal",
+                  "value": "\",\""
+                },
+                {
+                  "kind": "ref",
+                  "name": "_"
+                },
+                {
+                  "kind": "ref",
+                  "name": "Identifier"
+                }
+              ],
+              "kind": "sequence"
+            }
+          },
+          {
+            "kind": "ref",
+            "name": "_"
+          },
+          {
+            "kind": "literal",
+            "value": "\"in\""
+          },
+          {
+            "kind": "ref",
+            "name": "_"
+          },
+          {
+            "kind": "ref",
+            "name": "Expression"
+          },
+          {
+            "kind": "ref",
+            "name": "_"
+          },
+          {
+            "kind": "ref",
+            "name": "ScenaForEachBody"
+          }
+        ],
+        "kind": "sequence"
+      },
+      "fields": [
+        {
+          "name": "_",
+          "repeated": false,
+          "required": true,
+          "source": "_"
+        },
+        {
+          "name": "identifier",
+          "repeated": false,
+          "required": true,
+          "source": "Identifier"
+        },
+        {
+          "name": "_",
+          "repeated": false,
+          "required": false,
+          "source": "_"
+        },
+        {
+          "name": "identifier",
+          "repeated": false,
+          "required": false,
+          "source": "Identifier"
+        },
+        {
+          "name": "expression",
+          "repeated": false,
+          "required": true,
+          "source": "Expression"
+        },
+        {
+          "name": "scena_for_each_body",
+          "repeated": false,
+          "required": true,
+          "source": "ScenaForEachBody"
+        }
+      ],
+      "name": "ScenaForEachStmt",
+      "rhs": "\"for\" _ \"each\" _ Identifier [ _ \",\" _ Identifier ] _ \"in\" _ Expression _ ScenaForEachBody"
+    },
+    {
+      "ast_node": "ScenaForEachBodyAstNode",
+      "expression": {
+        "items": [
+          {
+            "kind": "literal",
+            "value": "\"{\""
+          },
+          {
+            "kind": "ref",
+            "name": "_"
+          },
+          {
+            "kind": "repeat",
+            "value": {
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "ScenaForEachItem"
+                },
+                {
+                  "kind": "ref",
+                  "name": "_"
+                }
+              ],
+              "kind": "sequence"
+            }
+          },
+          {
+            "kind": "literal",
+            "value": "\"}\""
+          }
+        ],
+        "kind": "sequence"
+      },
+      "fields": [
+        {
+          "name": "_",
+          "repeated": false,
+          "required": true,
+          "source": "_"
+        },
+        {
+          "name": "scena_for_each_item",
+          "repeated": true,
+          "required": false,
+          "source": "ScenaForEachItem"
+        },
+        {
+          "name": "_",
+          "repeated": true,
+          "required": false,
+          "source": "_"
+        }
+      ],
+      "name": "ScenaForEachBody",
+      "rhs": "\"{\" _ { ScenaForEachItem _ } \"}\""
+    },
+    {
+      "ast_node": "ScenaForEachItemAstNode",
+      "expression": {
+        "kind": "choice",
+        "options": [
+          {
+            "kind": "ref",
+            "name": "ScenaInvocationStmt"
+          },
+          {
+            "kind": "ref",
+            "name": "ScenaBindingStmt"
+          },
+          {
+            "kind": "ref",
+            "name": "ScenaForEachStmt"
+          }
+        ]
+      },
+      "fields": [
+        {
+          "name": "scena_invocation_stmt",
+          "repeated": false,
+          "required": false,
+          "source": "ScenaInvocationStmt"
+        },
+        {
+          "name": "scena_binding_stmt",
+          "repeated": false,
+          "required": false,
+          "source": "ScenaBindingStmt"
+        },
+        {
+          "name": "scena_for_each_stmt",
+          "repeated": false,
+          "required": false,
+          "source": "ScenaForEachStmt"
+        }
+      ],
+      "name": "ScenaForEachItem",
+      "rhs": "ScenaInvocationStmt | ScenaBindingStmt | ScenaForEachStmt"
     },
     {
       "ast_node": "ScenaBindingStmtAstNode",
@@ -7772,5 +8010,5 @@
   ],
   "schema_version": "ast-model-v2/1.0",
   "source": "spec/chord.ebnf",
-  "spec_sha256": "da9b6e3a95a6abcb03d9abe57cfa3243516096d815fd62e0d9867f8c33f63f04"
+  "spec_sha256": "7319a8abc1d29194df39f8963f8a6c80519c581a7ce434dfab39ff503e02d8bf"
 }

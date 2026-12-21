@@ -105,6 +105,7 @@ from chord.ir.types import (
     StageGovernanceIR,
     StageIR,
     TransitionIR,
+    WithBlockIR,
     InvocationIR,
     SafetyEffectiveIR,
     StringIR,
@@ -148,6 +149,23 @@ class PersonaCarriageError(EffectiveIRBuilderError):
     key collides with an authored argument. Failure is loud by design
     (PA-08/PA-21 family): carriage absence must never fall through to a
     synthetic default persona.
+    """
+
+    pass
+
+
+class WithTargetError(EffectiveIRBuilderError):
+    """WS-LE LE-M3 (COMMISSION §12): a ``with``-block persona target could not
+    be resolved during lowering.
+
+    Raised fail-closed when an explicit ``with`` target matches zero authored
+    persona declarations (classification ``with.target.unknown``), matches
+    multiple authored versions of the same persona name, or when an ``_all``
+    target expands to an empty authored persona roster (classification
+    ``with.target.empty``). The authored persona declarations are the SAME
+    authoritative registry the accepted WS5-A persona-carriage contract
+    resolves against; ambiguity must fail at Effective-IR lowering rather
+    than resolve or fan out silently at runtime.
     """
 
     pass
@@ -3531,6 +3549,92 @@ class EffectiveIRBuilder:
             "symbols": symbols,
         }
 
+    def _resolve_with_block_persona_rosters(
+        self,
+        stage: StageIR,
+    ) -> list[WithBlockIR]:
+        """WS-LE LE-M3 (COMMISSION §12): resolve ``with``-block persona rosters.
+
+        Each stage ``with``-block's persona target is resolved against the
+        programme's authored persona declarations — the SAME authoritative
+        registry the accepted WS5-A persona-carriage contract resolves
+        name-only persona rows against — and the deterministic roster is
+        attached to ``WithBlockIR.persona_roster`` for carriage through scena
+        materialisation to the runtime fan-out pre-pass. Deep-copied like
+        every other StageIR payload so the resolution result can never alias
+        the construction-time structures.
+
+        Fail-closed rules (no silent result loss, no nondeterministic
+        winners): an explicit target matching zero authored personas raises
+        ``WithTargetError`` (classification ``with.target.unknown``); an
+        explicit target matching multiple authored versions of the same name
+        fails loudly listing the matches; an ``_all`` target expanding to an
+        empty authored roster raises ``WithTargetError`` (classification
+        ``with.target.empty``).
+        """
+        if not stage.with_blocks:
+            return []
+        resolved: list[WithBlockIR] = []
+        for block in stage.with_blocks:
+            roster = self._resolve_persona_roster(block, stage_name=stage.name)
+            resolved.append(
+                WithBlockIR(
+                    target=block.target,
+                    invocations=copy.deepcopy(block.invocations),
+                    source_order=block.source_order,
+                    persona_roster=roster,
+                )
+            )
+        return resolved
+
+    def _resolve_persona_roster(
+        self,
+        block: WithBlockIR,
+        *,
+        stage_name: str,
+    ) -> list[dict[str, str]]:
+        """Resolve one ``with``-block target to its deterministic persona roster."""
+        if block.target == "_all":
+            roster = [
+                {"name": persona.name, "version": persona.version}
+                for persona in sorted(
+                    self.file_ir.personas.values(),
+                    key=lambda persona: (persona.name, persona.version),
+                )
+            ]
+            if not roster:
+                raise WithTargetError(
+                    f"with-block in stage '{stage_name}' targets '_all' but the "
+                    "programme authors no persona declarations (classification "
+                    "with.target.empty; fail-closed, no silent fan-out)"
+                )
+            return roster
+
+        matches = [
+            persona
+            for persona in self.file_ir.personas.values()
+            if persona.name == block.target
+        ]
+        if not matches:
+            raise WithTargetError(
+                f"with-block in stage '{stage_name}' targets persona "
+                f"'{block.target}' which does not match any authored persona "
+                "declaration (classification with.target.unknown; fail-closed, "
+                "no silent fan-out)"
+            )
+        if len(matches) > 1:
+            versions = ", ".join(
+                sorted(f"{persona.name}@{persona.version}" for persona in matches)
+            )
+            raise WithTargetError(
+                f"with-block in stage '{stage_name}' targets persona "
+                f"'{block.target}' which matches multiple authored persona "
+                f"declarations ({versions}); with-block targets must resolve "
+                "to exactly one persona (fail-closed)"
+            )
+        persona = matches[0]
+        return [{"name": persona.name, "version": persona.version}]
+
     def _copy_scena_stages(
         self,
         stages: dict[str, StageIR],
@@ -3705,7 +3809,11 @@ class EffectiveIRBuilder:
                 parallel_actions=parallel_actions,
                 wait_for=list(stage.wait_for),
                 aggregate_mode=stage.aggregate_mode,
-                with_blocks=copy.deepcopy(stage.with_blocks),
+                # WS-LE LE-M3 (COMMISSION §12): with-block persona rosters are
+                # resolved against the authored persona declarations at
+                # lowering and deep-copied with the rest of the stage payload
+                # so runtime fan-out is deterministic and fail-closed.
+                with_blocks=self._resolve_with_block_persona_rosters(stage),
                 timeout_ms=stage.timeout_ms,
                 timeout_mode=stage.timeout_mode,
                 seq=stage.seq,
@@ -3729,6 +3837,14 @@ class EffectiveIRBuilder:
                 # preserved so branch evaluation and branch-row emission are
                 # deterministic.
                 if_statements=copy.deepcopy(getattr(stage, "if_statements", None) or []),
+                # WS-LE LE-M3 (COMMISSION §11): bounded ``for each`` iteration
+                # carriage. Deep-copied like every other StageIR payload;
+                # statement order (source_order) established at lowering is
+                # preserved so per-iteration binding and row emission are
+                # deterministic.
+                foreach_blocks=copy.deepcopy(
+                    getattr(stage, "foreach_blocks", None) or []
+                ),
             )
 
         return copied
@@ -3937,5 +4053,6 @@ __all__ = [
     "UnknownReferenceResolutionError",
     "UnknownNameVersionRefError",
     "UnknownOverrideTargetError",
+    "WithTargetError",
     "AUTHORED_CLUSTER_ARGUMENT_KEY",
 ]

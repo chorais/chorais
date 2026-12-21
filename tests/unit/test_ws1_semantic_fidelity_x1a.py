@@ -291,7 +291,15 @@ class TestWS4BarrierLoudnessX1A(unittest.TestCase):
 
 
 class TestWithBlockLoudnessX1A(unittest.TestCase):
-    """6b companion: persona-scoped with-blocks fail loudly at materialisation."""
+    """6b companion: persona-scoped with-blocks fail loudly, fail-closed.
+
+    Graduated under WS-LE LE-M3 (commission §16 with-materialisation
+    graduation): named unresolvable targets now fail loudly at lowering with
+    classification ``with.target.unknown`` (fail-closed, no silent fan-out,
+    target named). The historical REJECTED-LOUD evidence for the pre-LE-M3
+    materialisation gate is preserved in
+    WSLE-M3-BOUNDED-ITERATION-AND-WITH-REALISATION-IMPLEMENTATION-REPORT-01.
+    """
 
     def test_two_with_blocks_fail_loudly_naming_targets(self) -> None:
         source = _composition(
@@ -304,9 +312,9 @@ class TestWithBlockLoudnessX1A(unittest.TestCase):
         with self.assertRaises(ChordIRError) as caught:
             chord_to_scena(source, filename="with_blocks.chord")
         message = str(caught.exception)
-        self.assertIn("scena.materialisation.unsupported_with_blocks", message)
-        self.assertIn("2 with-block(s)", message)
-        self.assertIn("Alpha, Zeta", message)
+        self.assertIn("with.target.unknown", message)
+        self.assertIn("Zeta", message)
+        self.assertIn("fail-closed", message)
 
 
 class TestAsBlockFlatteningX1A(unittest.TestCase):

@@ -34,6 +34,7 @@ from .canonical import canonical_digest
 from .accepted_output_journal import (
     build_accepted_output_record,
     error_termination_record,
+    iteration_record,
     journal_for_execution,
     publication_record,
     CollectiveOutcomeRecord,
@@ -41,6 +42,7 @@ from .accepted_output_journal import (
     ErrorTerminationRecord as JournalledErrorTermination,
     GovernanceEvidenceRecord as JournalledGovernanceEvidence,
     output_digest,
+    IterationRecord,
     PublicationRecord,
 )
 # WS6-D D4b (commission AUTHORITY-CHORAIS-MVP-ER-01-WS6D-D4B-CCE-
@@ -422,6 +424,20 @@ CONDITIONAL_ROWS_KEY = "__conditional_rows__"
 # execution-scoped: it never escapes the originating execution and never
 # persists across executions (no hidden memory write, no mutable globals).
 DEFINITIONS_PUBLICATIONS_KEY = "__definitions__"
+# WS-LE LE-M3 (commission AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M3-BOUNDED-
+# ITERATION-AND-WITH-REALISATION-IMPLEMENTATION-COMMISSION-01): invocation
+# rows staged by the for-each pre-pass under this reserved stage-locals key,
+# consumed by the sequential tool-stage executor in the SAME execution
+# attempt. The key never escapes the stage (``stage_locals`` is cleared at
+# stage end).
+FOREACH_ROWS_KEY = "__foreach_rows__"
+# WS-LE LE-M3: persona-scoped with fan-out rows staged under this reserved
+# stage-locals key, consumed identically. The key never escapes the stage.
+WITH_ROWS_KEY = "__with_rows__"
+# WS-LE LE-M3 (BOUND06/DARK05): bounded-iteration ceiling. A for-each input
+# collection with more elements than this ceiling fails closed BEFORE any
+# iteration executes; no unbounded iteration is authorised.
+WSLE_FOREACH_MAX_ITERATIONS = 1000
 
 WS3A_RESERVED_KEYS = frozenset(
     {
@@ -444,6 +460,12 @@ WS3A_RESERVED_KEYS = frozenset(
         # reserved author-facing carriage (B-G-1); published values are
         # addressed by name through the ``definitions`` WS-3 root only.
         DEFINITIONS_PUBLICATIONS_KEY,
+        # WS-LE LE-M3: the for-each row and with fan-out row channels are
+        # equally reserved author-facing carriage (B-G-1); iteration and
+        # fan-out rows reach the tool executor only through these keys, never
+        # through author-facing paths.
+        FOREACH_ROWS_KEY,
+        WITH_ROWS_KEY,
     }
 )
 
@@ -791,51 +813,90 @@ class DefaultStageExecutor:
                         status="error", errors=[conditional_error], events=binding_events
                     )
                 else:
-                    try:
-                        result = self._execute_stage(context, plan, state, stage)
-                    except Exception as exc:
-                        error = canonical_error(
-                            code="runtime.stage.unexpected_exception",
-                            message=str(exc) or exc.__class__.__name__,
-                            origin="stage_executor",
-                            metadata={
-                                "exception_type": exc.__class__.__name__,
-                                "stage_id": stage_id,
-                                "retry_attempt": retry_attempt,
-                            },
+                    # WS-LE LE-M3 (commission §14/§17): the for-each and
+                    # with pre-passes evaluate their collections/persona
+                    # rosters, bind immutable per-iteration lexical scopes
+                    # and stage ALL governed invocation rows OUTSIDE the
+                    # generic exception guard (same rationale as bindings
+                    # and conditionals: a typed iteration failure keeps its
+                    # machine-readable classification) and BEFORE any row
+                    # executes. Re-evaluated per retry attempt because
+                    # ``stage_locals`` resets above.
+                    foreach_error = self._evaluate_stage_foreach(
+                        context=context,
+                        state=state,
+                        stage=stage,
+                        stage_scope=stage_scope,
+                        events=binding_events,
+                    )
+                    if foreach_error is not None:
+                        result = StageResult(
+                            status="error", errors=[foreach_error], events=binding_events
                         )
-                        retry_events: list[RuntimeTraceEvent] = []
-                        self._emit_error(retry_events, state, stage_id, error)
-                        result = StageResult(status="error", errors=[error], events=retry_events)
-                        # WS-7 W7-M3 evidence-only: the raised error is
-                        # attributed at its origin boundary. The exception
-                        # CLASS NAME is the deterministic original diagnostic
-                        # identity (no fabricated code); each retry attempt
-                        # raises a distinct event (event_sequence). No
-                        # retry/recovery behaviour changes.
-                        self._ws7_record_error_termination(
-                            context,
-                            stage_id=stage_id,
-                            invocation_index=0,
-                            event_kind="error_raised",
-                            canonical_error_code="runtime.stage.unexpected_exception",
-                            severity="error",
-                            origin_subsystem="stage",
-                            origin_execution_scope="stage",
-                            causal_chain_reference=(
-                                "error-origin:stage:runtime.stage.unexpected_exception:"
-                                f"{exc.__class__.__name__}"
-                            ),
-                            original_error_code=exc.__class__.__name__,
-                            governance_disposition="admitted",
+                    else:
+                        with_error = self._evaluate_stage_with_blocks(
+                            context=context,
+                            state=state,
+                            stage=stage,
+                            events=binding_events,
                         )
-                    # D2-L3 (L3-AC11): successful binding evaluation carries its
-                    # ``binding_resolved`` evidence ahead of the body events so
-                    # post-stage replay evidence is complete; the retry loop
-                    # re-emits per attempt because ``binding_events`` is local.
-                    # D2-L4: conditional-condition and branch-binding evidence
-                    # ride the same prepended event list.
-                    result.events = [*binding_events, *result.events]
+                        if with_error is not None:
+                            result = StageResult(
+                                status="error",
+                                errors=[with_error],
+                                events=binding_events,
+                            )
+                        else:
+                            try:
+                                result = self._execute_stage(context, plan, state, stage)
+                            except Exception as exc:
+                                error = canonical_error(
+                                    code="runtime.stage.unexpected_exception",
+                                    message=str(exc) or exc.__class__.__name__,
+                                    origin="stage_executor",
+                                    metadata={
+                                        "exception_type": exc.__class__.__name__,
+                                        "stage_id": stage_id,
+                                        "retry_attempt": retry_attempt,
+                                    },
+                                )
+                                retry_events: list[RuntimeTraceEvent] = []
+                                self._emit_error(retry_events, state, stage_id, error)
+                                result = StageResult(
+                                    status="error", errors=[error], events=retry_events
+                                )
+                                # WS-7 W7-M3 evidence-only: the raised error is
+                                # attributed at its origin boundary. The exception
+                                # CLASS NAME is the deterministic original diagnostic
+                                # identity (no fabricated code); each retry attempt
+                                # raises a distinct event (event_sequence). No
+                                # retry/recovery behaviour changes.
+                                self._ws7_record_error_termination(
+                                    context,
+                                    stage_id=stage_id,
+                                    invocation_index=0,
+                                    event_kind="error_raised",
+                                    canonical_error_code="runtime.stage.unexpected_exception",
+                                    severity="error",
+                                    origin_subsystem="stage",
+                                    origin_execution_scope="stage",
+                                    causal_chain_reference=(
+                                        "error-origin:stage:runtime.stage.unexpected_exception:"
+                                        f"{exc.__class__.__name__}"
+                                    ),
+                                    original_error_code=exc.__class__.__name__,
+                                    governance_disposition="admitted",
+                                )
+                            # D2-L3 (L3-AC11): successful binding evaluation carries
+                            # its ``binding_resolved`` evidence ahead of the body
+                            # events so post-stage replay evidence is complete; the
+                            # retry loop re-emits per attempt because
+                            # ``binding_events`` is local.
+                            # D2-L4: conditional-condition and branch-binding
+                            # evidence ride the same prepended event list.
+                            # WS-LE LE-M3: for-each collection/item and with roster
+                            # evidence rides the same prepended event list.
+                            result.events = [*binding_events, *result.events]
 
             body_events.extend(result.events)
             if self._should_retry(result, retry_attempt, max_retries):
@@ -921,6 +982,61 @@ class DefaultStageExecutor:
                             "execution rows but its stage type "
                             f"{stage.stage_type!r} does not execute them "
                             "sequentially; authored branch rows are not "
+                            "silently discarded"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage.stage_id,
+                            "stage_type": stage.stage_type,
+                        },
+                    )
+                ],
+            )
+        # WS-LE LE-M3 (commission §14): staged for-each and with fan-out rows
+        # execute ONLY on the sequential tool-stage path, exactly mirroring
+        # the D2-L4 conditional-row guard above. A non-tool stage (or a
+        # parallel-block stage) would silently drop the staged rows — a
+        # silent executable-construct disappearance (EBC-1) — so the
+        # carriage fails the stage closed here, before any dispatch. No
+        # implicit parallel fan-out is authorised.
+        if FOREACH_ROWS_KEY in state.stage_locals and (
+            stage.stage_type != "tool"
+            or (isinstance(parallel_invocations, (list, tuple)) and parallel_invocations)
+        ):
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.foreach_rows_unsupported_stage_type",
+                        message=(
+                            f"Stage {stage.stage_id!r} carries for-each "
+                            "iteration rows but its stage type "
+                            f"{stage.stage_type!r} does not execute them "
+                            "sequentially; authored iteration rows are not "
+                            "silently discarded"
+                        ),
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage.stage_id,
+                            "stage_type": stage.stage_type,
+                        },
+                    )
+                ],
+            )
+        if WITH_ROWS_KEY in state.stage_locals and (
+            stage.stage_type != "tool"
+            or (isinstance(parallel_invocations, (list, tuple)) and parallel_invocations)
+        ):
+            return StageResult(
+                status="error",
+                errors=[
+                    canonical_error(
+                        code="runtime.stage.with_rows_unsupported_stage_type",
+                        message=(
+                            f"Stage {stage.stage_id!r} carries with fan-out "
+                            "rows but its stage type "
+                            f"{stage.stage_type!r} does not execute them "
+                            "sequentially; authored fan-out rows are not "
                             "silently discarded"
                         ),
                         origin="stage_executor",
@@ -3223,6 +3339,21 @@ class DefaultStageExecutor:
             self._scan_conditional_branch_invocation_kinds(
                 stage_conditionals, stage.stage_id, unexecuted_kinds
             )
+        # WS-LE LE-M3 (COMMISSION §13): the same EBC-1A refusal covers non-tool
+        # invocation rows authored INSIDE for-each loop bodies and with-block
+        # invocations. Both constructs carry executable behaviour the tool
+        # executor must not silently drop, so the scans fail the stage loudly
+        # before any row executes (fail-closed, EBC-1A discipline).
+        stage_foreach_blocks = config.get("foreach_blocks")
+        if isinstance(stage_foreach_blocks, (list, tuple)):
+            self._scan_foreach_invocation_kinds(
+                stage_foreach_blocks, stage.stage_id, unexecuted_kinds
+            )
+        stage_with_blocks = config.get("with_blocks")
+        if isinstance(stage_with_blocks, (list, tuple)):
+            self._scan_with_invocation_kinds(
+                stage_with_blocks, stage.stage_id, unexecuted_kinds
+            )
         if unexecuted_kinds:
             return StageResult(
                 status="error",
@@ -3283,7 +3414,7 @@ class DefaultStageExecutor:
         # arguments and (when authored) its provider selection.  When the config
         # carries only synthetic ``tool_ids`` (no invocation payloads), the row
         # arguments are empty and behaviour matches the pre-carriage contract.
-        execution_rows: list[tuple[str, dict[str, Any], Any]] = []
+        execution_rows: list[tuple[str, dict[str, Any], Any, dict[str, Any] | None]] = []
         for invocation in config.get("invocations") or []:
             if not isinstance(invocation, Mapping) or str(invocation.get("kind") or "") != "tool":
                 continue
@@ -3293,6 +3424,7 @@ class DefaultStageExecutor:
                     str(invocation.get("target") or ""),
                     dict(authored) if isinstance(authored, Mapping) else {},
                     invocation.get("provider_id"),
+                    None,
                 )
             )
         # D2-L4 (COMMISSION-02 §9.3): selected-branch invocation rows staged
@@ -3304,13 +3436,27 @@ class DefaultStageExecutor:
         # when no branch was selected (conditional_rows empty) — synthesised
         # unconditional rows would execute unselected-branch tools (F-C02/
         # F-C23/F-C24 violation).
-        conditional_rows_carried = CONDITIONAL_ROWS_KEY in state.stage_locals
+        # WS-LE LE-M3 (COMMISSION §13): the pop-with-marker contract extends to
+        # the bounded-iteration and persona-fan-out row carriages. The marker
+        # distinguishes "stage carried foreach/with blocks" from "stage carried
+        # none": when the stage carries such blocks the synthetic tool_ids
+        # fallback must NOT fire even when the blocks staged zero rows (an
+        # empty collection is a deterministic zero-iteration outcome, BOUND02,
+        # not a missing-carriage condition).
+        rows_carried = any(
+            key in state.stage_locals
+            for key in (CONDITIONAL_ROWS_KEY, FOREACH_ROWS_KEY, WITH_ROWS_KEY)
+        )
         conditional_rows = state.stage_locals.pop(CONDITIONAL_ROWS_KEY, [])
-        if not execution_rows and not conditional_rows_carried:
-            execution_rows = [(tool_id, {}, None) for tool_id in tool_ids]
+        foreach_rows = state.stage_locals.pop(FOREACH_ROWS_KEY, [])
+        with_rows = state.stage_locals.pop(WITH_ROWS_KEY, [])
+        if not execution_rows and not rows_carried:
+            execution_rows = [(tool_id, {}, None, None) for tool_id in tool_ids]
         execution_rows.extend(conditional_rows)
+        execution_rows.extend(foreach_rows)
+        execution_rows.extend(with_rows)
 
-        for tool_id, authored_arguments, authored_provider in execution_rows:
+        for tool_id, authored_arguments, authored_provider, iteration_context in execution_rows:
             if not tool_id:
                 continue
             self._increment_stage_tool_counter(state)
@@ -3377,6 +3523,21 @@ class DefaultStageExecutor:
             )
             tool_result, invoke_events, error = self._invoke_tool(request, context, state, stage.stage_id)
             events.extend(invoke_events)
+            # WS-LE LE-M3 (COMMISSION §17): per-iteration / per-target evidence
+            # rides the additive wsle-iteration record contract for BOTH the
+            # success and the failure path. Refused marker/binding rows never
+            # reach this hook (they return before _invoke_tool), matching the
+            # commission's binding_error pre-invoke exclusion.
+            self._wsle_journal_iteration_record(
+                context=context,
+                state=state,
+                stage=stage,
+                invocation_index=invocation_index,
+                tool_id=tool_id,
+                iteration_context=iteration_context,
+                tool_result=tool_result,
+                error=error,
+            )
             if tool_result is not None:
                 tool_results.append(tool_result)
                 outputs[tool_id] = dict(tool_result.payload)
@@ -8910,6 +9071,88 @@ class DefaultStageExecutor:
         )
         return None
 
+    def _wsle_journal_iteration_record(
+        self,
+        *,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage: ExecutableStage,
+        invocation_index: int,
+        tool_id: str,
+        iteration_context: Mapping[str, Any] | None,
+        tool_result: ToolInvocationResult | None,
+        error: CanonicalError | None,
+    ) -> None:
+        """Journal one bounded-iteration invocation record (WS-LE LE-M3 §17).
+
+        Rides the additive ``wsle-iteration:1.0`` record contract: identity
+        tuple ``(execution_id, stage_id, construct, path, ordinal,
+        invocation_index)``, write-time digest verification, loud conflict
+        on divergence. Executes for BOTH the success path (disposition
+        ``executed`` with result type + digest) and the failure path
+        (``refused`` for policy-coded errors, ``failed`` otherwise, carrying
+        the canonical error code). Direct rows and conditional-branch rows
+        carry ``iteration_context = None`` and are skipped here — those
+        invocations keep their existing accepted evidence carriage, so no
+        historical record population changes.
+        """
+        if iteration_context is None:
+            return
+        execution_id = str(getattr(context, "trace_id", "") or "")
+        stage_id = stage.stage_id
+        construct = str(iteration_context.get("construct") or "")
+        path = str(iteration_context.get("path") or "")
+        ordinal = int(iteration_context.get("ordinal", 0))
+        target_identity = str(iteration_context.get("target_identity") or "")
+        if error is not None:
+            error_code = str(error.get("code") or "")
+            disposition = (
+                "refused" if error_code.startswith("runtime.policy.") else "failed"
+            )
+            payload = iteration_record(
+                execution_id=execution_id,
+                stage_id=stage_id,
+                construct=construct,
+                path=path,
+                ordinal=ordinal,
+                invocation_index=invocation_index,
+                tool_id=tool_id,
+                target_identity=target_identity,
+                disposition=disposition,
+                error_code=error_code,
+            )
+        else:
+            tool_payload = dict(tool_result.payload) if tool_result is not None else {}
+            # Typed-result digest convention mirrors the sibling wsle
+            # publication record (value_digest = canonical_digest): the
+            # canonicaliser deep-converts frozen mappings, so frozen tool
+            # payloads (payload-carriage MappingProxyType) digest safely.
+            payload = iteration_record(
+                execution_id=execution_id,
+                stage_id=stage_id,
+                construct=construct,
+                path=path,
+                ordinal=ordinal,
+                invocation_index=invocation_index,
+                tool_id=tool_id,
+                target_identity=target_identity,
+                disposition="executed",
+                result_type=_type_category(tool_payload),
+                result_digest=canonical_digest(tool_payload),
+            )
+        record = IterationRecord(
+            execution_id=execution_id,
+            stage_id=stage_id,
+            construct=construct,
+            path=path,
+            ordinal=ordinal,
+            invocation_index=invocation_index,
+            record_digest=output_digest(dict(payload)),
+            payload=payload,
+        )
+        journal = journal_for_execution(execution_id, self)
+        journal.record_iteration(record)
+
     def _evaluate_stage_conditionals(
         self,
         *,
@@ -8951,7 +9194,7 @@ class DefaultStageExecutor:
         resolve_reference = self._resolve_binding_reference_operand(
             context=context, state=state, stage_id=stage_id, events=events
         )
-        rows: list[tuple[str, dict[str, Any], Any]] = []
+        rows: list[tuple[str, dict[str, Any], Any, dict[str, Any] | None]] = []
         for index, payload in enumerate(raw):
             error = self._walk_conditional_statement(
                 payload,
@@ -8977,7 +9220,7 @@ class DefaultStageExecutor:
         conditional_index: int,
         conditional_path: str,
         scope: LexicalScope,
-        rows: list[tuple[str, dict[str, Any], Any]],
+        rows: list[tuple[str, dict[str, Any], Any, dict[str, Any] | None]],
         context: PersonaRuntimeContext,
         state: RuntimeState,
         stage_id: str,
@@ -9198,7 +9441,7 @@ class DefaultStageExecutor:
                 target = str(statement.get("target") or "")
                 arguments = statement.get("arguments")
                 arguments = dict(arguments) if isinstance(arguments, Mapping) else {}
-                rows.append((target, arguments, statement.get("provider_id")))
+                rows.append((target, arguments, statement.get("provider_id"), None))
             else:
                 return canonical_error(
                     code="runtime.stage.conditional_malformed",
@@ -9251,6 +9494,702 @@ class DefaultStageExecutor:
                 continue
             else:
                 unexecuted_kinds.append(stype or "untyped")
+
+    def _evaluate_stage_foreach(
+        self,
+        *,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage: ExecutableStage,
+        stage_scope: LexicalScope,
+        events: list[RuntimeTraceEvent],
+    ) -> CanonicalError | None:
+        """Evaluate stage for-each blocks and stage bounded-iteration rows.
+
+        WS-LE LE-M3 (COMMISSION §11): runs after the conditional pre-pass and
+        before any invocation row executes so a typed collection failure
+        stops the stage before any loop-body invocation runs. The block
+        collections are evaluated against the stage lexical scope through
+        the frozen typed evaluator; per-iteration rows are carried as
+        ``(target, arguments, provider_id, iteration_context)`` tuples under
+        the reserved ``__foreach_rows__`` stage-locals key, consumed by
+        :meth:`_execute_tool_stage` after the direct and conditional rows.
+
+        The staged rows list is ALWAYS written when ``foreach_blocks``
+        exists — including the empty-list case — so the carriage marker in
+        :meth:`_execute_tool_stage` can distinguish "stage carries for-each
+        blocks" (an empty collection is a deterministic zero-iteration
+        outcome, BOUND02) from "stage has no for-each carriage".
+        """
+        config = stage.config if isinstance(stage.config, Mapping) else {}
+        raw = config.get("foreach_blocks")
+        if raw is None:
+            return None
+        stage_id = stage.stage_id
+        if not isinstance(raw, (list, tuple)):
+            return canonical_error(
+                code="runtime.stage.foreach_malformed",
+                message="Stage for-each blocks must be a list of foreach blocks",
+                origin="stage_executor",
+                metadata={"stage_id": stage_id},
+            )
+        resolve_reference = self._resolve_binding_reference_operand(
+            context=context, state=state, stage_id=stage_id, events=events
+        )
+        rows: list[tuple[str, dict[str, Any], Any, dict[str, Any] | None]] = []
+        for index, payload in enumerate(raw):
+            error = self._walk_foreach_block(
+                payload,
+                foreach_index=index,
+                foreach_path=f"foreach[{index}]",
+                scope=stage_scope,
+                rows=rows,
+                context=context,
+                state=state,
+                stage_id=stage_id,
+                resolve_reference=resolve_reference,
+                events=events,
+            )
+            if error is not None:
+                return error
+        state.stage_locals[FOREACH_ROWS_KEY] = rows
+        return None
+
+    def _walk_foreach_block(
+        self,
+        payload: Any,
+        *,
+        foreach_index: int,
+        foreach_path: str,
+        scope: LexicalScope,
+        rows: list[tuple[str, dict[str, Any], Any, dict[str, Any] | None]],
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage_id: str,
+        resolve_reference: Any,
+        events: list[RuntimeTraceEvent],
+    ) -> CanonicalError | None:
+        """Walk one for-each block, staging per-iteration invocation rows.
+
+        Evaluates the collection operand against ``scope`` through the frozen
+        typed evaluator (deterministic, single evaluation per stage — INT06),
+        enforces finite-iterable admissibility (sequence or mapping only;
+        mapping values iterate in sorted-key order so ordering is
+        deterministic — BOUND07), enforces the iteration ceiling (BOUND06),
+        and walks the body once per item in collection order. Each iteration
+        binds the current item (and the authored ordinal when present) into a
+        fresh immutable child scope; no mutable loop-carried state exists
+        (BOUND08/BOUND09). ``define`` is rejected inside loop bodies
+        (``foreach.publication_rejected`` — LE-M2 branch-publication
+        restriction is NOT silently relaxed, COMMISSION §15). Loop-body
+        invocations append execution rows carrying the iteration context
+        (construct, path, ordinal, item identity, source order) as the row's
+        fourth element so per-iteration evidence can be journalled (§17).
+        """
+        if not isinstance(payload, Mapping) or payload.get("type") != "foreach_block":
+            return canonical_error(
+                code="runtime.stage.foreach_malformed",
+                message="For-each payload must be a foreach block",
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage_id,
+                    "foreach": foreach_index,
+                    "foreach_path": foreach_path,
+                    "payload_type": type(payload).__name__ if not isinstance(payload, Mapping) else str(payload.get("type") or "untyped"),
+                },
+            )
+        item_name = str(payload.get("item_name") or "")
+        ordinal_name = payload.get("ordinal_name")
+        ordinal_name = str(ordinal_name) if ordinal_name is not None else None
+        if not item_name:
+            return canonical_error(
+                code="foreach.binding_invalid",
+                message="For-each block is missing a current-item binding name",
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage_id,
+                    "foreach": foreach_index,
+                    "foreach_path": foreach_path,
+                },
+            )
+        if ordinal_name is not None and not ordinal_name:
+            return canonical_error(
+                code="foreach.binding_invalid",
+                message="For-each ordinal binding name must be a non-empty string when authored",
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage_id,
+                    "foreach": foreach_index,
+                    "foreach_path": foreach_path,
+                },
+            )
+        if ordinal_name == item_name:
+            return canonical_error(
+                code="foreach.binding_invalid",
+                message="For-each current-item and ordinal binding names must differ",
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage_id,
+                    "foreach": foreach_index,
+                    "foreach_path": foreach_path,
+                    "item_name": item_name,
+                },
+            )
+        collection = payload.get("collection")
+        if collection is None:
+            return canonical_error(
+                code="runtime.stage.foreach_malformed",
+                message="For-each block is missing a collection operand",
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage_id,
+                    "foreach": foreach_index,
+                    "foreach_path": foreach_path,
+                },
+            )
+        try:
+            value = evaluate_expression_operand(
+                collection, scope=scope, resolve_reference=resolve_reference
+            )
+        except ExpressionEvaluationError as exc:
+            error = canonical_error(
+                code=exc.code,
+                message=exc.message,
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage_id,
+                    "foreach": foreach_index,
+                    "foreach_path": foreach_path,
+                    **exc.details,
+                },
+            )
+            self._emit_event(
+                state,
+                events,
+                event_kind="binding_refused",
+                source="stage_executor",
+                stage_id=stage_id,
+                metadata={
+                    "foreach": foreach_index,
+                    "foreach_path": foreach_path,
+                    "provenance": "foreach_collection",
+                    "code": error["code"],
+                },
+            )
+            return error
+        # Accepted sequence types are (list, tuple): the immutable payload
+        # carriage deep-freezes list-shaped values into tuples
+        # (PersonaRuntimeContext.__post_init__/_freeze_mapping), so a
+        # caller-supplied inputs list (e.g. hosted query carriage) arrives as
+        # a tuple. Mapping values iterate in sorted-key order; sequences
+        # iterate in natural order — both deterministic (BOUND07).
+        if isinstance(value, (list, tuple)):
+            items = list(value)
+            identities = [str(index_) for index_ in range(len(items))]
+        elif isinstance(value, Mapping):
+            keys = sorted(str(key) for key in value.keys())
+            items = [value[key] for key in keys]
+            identities = keys
+        else:
+            error = canonical_error(
+                code="foreach.collection_not_iterable",
+                message="For-each collection must be a finite list or mapping",
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage_id,
+                    "foreach": foreach_index,
+                    "foreach_path": foreach_path,
+                    "collection_type": _type_category(value),
+                },
+            )
+            self._emit_event(
+                state,
+                events,
+                event_kind="binding_refused",
+                source="stage_executor",
+                stage_id=stage_id,
+                metadata={
+                    "foreach": foreach_index,
+                    "foreach_path": foreach_path,
+                    "provenance": "foreach_collection",
+                    "code": error["code"],
+                    "collection_type": _type_category(value),
+                },
+            )
+            return error
+        if len(items) > WSLE_FOREACH_MAX_ITERATIONS:
+            return canonical_error(
+                code="foreach.ceiling_exceeded",
+                message=(
+                    f"For-each iteration ceiling exceeded: {len(items)} items "
+                    f"> {WSLE_FOREACH_MAX_ITERATIONS}"
+                ),
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage_id,
+                    "foreach": foreach_index,
+                    "foreach_path": foreach_path,
+                    "item_count": len(items),
+                    "ceiling": WSLE_FOREACH_MAX_ITERATIONS,
+                },
+            )
+        body = payload.get("body")
+        if body is None:
+            body = ()
+        if not isinstance(body, (list, tuple)):
+            return canonical_error(
+                code="runtime.stage.foreach_malformed",
+                message="For-each body must be a list of statements",
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage_id,
+                    "foreach": foreach_index,
+                    "foreach_path": foreach_path,
+                },
+            )
+        for ordinal, (item, item_identity) in enumerate(zip(items, identities)):
+            child = scope.child(
+                scope_id=f"{stage_id}:{foreach_path}:{ordinal}",
+                scope_kind="foreach_loop",
+            )
+            try:
+                child.bind(item_name, item)
+                if ordinal_name is not None:
+                    child.bind(ordinal_name, ordinal)
+            except ExpressionEvaluationError as exc:
+                return canonical_error(
+                    code=exc.code,
+                    message=exc.message,
+                    origin="stage_executor",
+                    metadata={
+                        "stage_id": stage_id,
+                        "foreach": foreach_index,
+                        "foreach_path": foreach_path,
+                        "iteration_ordinal": ordinal,
+                        **exc.details,
+                    },
+                )
+            self._emit_event(
+                state,
+                events,
+                event_kind="binding_resolved",
+                source="stage_executor",
+                stage_id=stage_id,
+                metadata={
+                    "foreach": foreach_index,
+                    "foreach_path": foreach_path,
+                    "iteration_ordinal": ordinal,
+                    "item_name": item_name,
+                    "item_identity": item_identity,
+                    "type": _type_category(item),
+                    "value": item,
+                    "provenance": "foreach_item",
+                },
+            )
+            for statement_index, statement in enumerate(body):
+                if not isinstance(statement, Mapping):
+                    return canonical_error(
+                        code="runtime.stage.foreach_malformed",
+                        message="For-each body statement must be structured",
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage_id,
+                            "foreach": foreach_index,
+                            "foreach_path": foreach_path,
+                            "iteration_ordinal": ordinal,
+                            "statement_type": type(statement).__name__,
+                        },
+                    )
+                stype = str(statement.get("type") or "")
+                if stype == "binding_decl":
+                    kind = str(statement.get("kind") or "let")
+                    if kind == "define":
+                        return canonical_error(
+                            code="foreach.publication_rejected",
+                            message="define publication is rejected inside for-each loop bodies",
+                            origin="stage_executor",
+                            metadata={
+                                "stage_id": stage_id,
+                                "foreach": foreach_index,
+                                "foreach_path": foreach_path,
+                                "iteration_ordinal": ordinal,
+                                "publication": str(statement.get("name") or ""),
+                                "source_order": statement_index,
+                            },
+                        )
+                    name = str(statement.get("name") or "")
+                    try:
+                        bound_name, bound_value = evaluate_binding_declaration(
+                            statement, scope=child, resolve_reference=resolve_reference
+                        )
+                    except ExpressionEvaluationError as exc:
+                        error = canonical_error(
+                            code=exc.code,
+                            message=exc.message,
+                            origin="stage_executor",
+                            metadata={
+                                "stage_id": stage_id,
+                                "binding": name,
+                                "source_order": statement_index,
+                                "foreach_path": foreach_path,
+                                "iteration_ordinal": ordinal,
+                                **exc.details,
+                            },
+                        )
+                        self._emit_event(
+                            state,
+                            events,
+                            event_kind="binding_refused",
+                            source="stage_executor",
+                            stage_id=stage_id,
+                            metadata={
+                                "binding": name,
+                                "source_order": statement_index,
+                                "foreach_path": foreach_path,
+                                "iteration_ordinal": ordinal,
+                                "provenance": "foreach_binding",
+                                "code": error["code"],
+                            },
+                        )
+                        return error
+                    typed_category = _type_category(bound_value)
+                    self._emit_event(
+                        state,
+                        events,
+                        event_kind="binding_resolved",
+                        source="stage_executor",
+                        stage_id=stage_id,
+                        metadata={
+                            "binding": bound_name,
+                            "type": typed_category,
+                            "source_order": statement_index,
+                            "value": bound_value,
+                            "provenance": "foreach_binding",
+                            "scope": "foreach_loop",
+                            "iteration_ordinal": ordinal,
+                        },
+                    )
+                elif stype == "foreach_block":
+                    error = self._walk_foreach_block(
+                        statement,
+                        foreach_index=statement_index,
+                        foreach_path=f"{foreach_path}.foreach[{statement_index}]",
+                        scope=child,
+                        rows=rows,
+                        context=context,
+                        state=state,
+                        stage_id=stage_id,
+                        resolve_reference=resolve_reference,
+                        events=events,
+                    )
+                    if error is not None:
+                        return error
+                elif stype == "invocation":
+                    kind = str(statement.get("kind") or "")
+                    if kind != "tool":
+                        continue
+                    target = str(statement.get("target") or "")
+                    arguments = statement.get("arguments")
+                    arguments = dict(arguments) if isinstance(arguments, Mapping) else {}
+                    rows.append(
+                        (
+                            target,
+                            arguments,
+                            statement.get("provider_id"),
+                            {
+                                "construct": "foreach",
+                                "path": foreach_path,
+                                "ordinal": ordinal,
+                                "target_identity": item_identity,
+                                "item_name": item_name,
+                                "item_value": item,
+                                "source_order": statement_index,
+                            },
+                        )
+                    )
+                else:
+                    return canonical_error(
+                        code="runtime.stage.foreach_malformed",
+                        message="Unsupported statement type in for-each loop body",
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage_id,
+                            "foreach": foreach_index,
+                            "foreach_path": foreach_path,
+                            "statement_type": stype or "untyped",
+                        },
+                    )
+        return None
+
+    def _evaluate_stage_with_blocks(
+        self,
+        *,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage: ExecutableStage,
+        events: list[RuntimeTraceEvent],
+    ) -> CanonicalError | None:
+        """Evaluate stage with-blocks and stage persona fan-out rows.
+
+        WS-LE LE-M3 (COMMISSION §12): runs after the conditional and for-each
+        pre-passes and before any invocation row executes. The persona roster
+        was resolved at LOWERING time (explicit target → singleton roster,
+        ``all``/``_all`` → full authorised roster in deterministic sorted
+        order), so the runtime walker validates structure only — it must NOT
+        re-resolve personas from the runtime context or envelope (personas
+        ride the iteration context as identity, never as lexical scope). Fan-out
+        rows are carried under the reserved ``__with_rows__`` stage-locals key
+        with the same ``(target, arguments, provider_id, iteration_context)``
+        tuple shape, consumed by :meth:`_execute_tool_stage` after the direct,
+        conditional and for-each rows.
+
+        The staged rows list is ALWAYS written when ``with_blocks`` exists —
+        including the empty-list case — so the carriage marker in
+        :meth:`_execute_tool_stage` can distinguish "stage carries with
+        blocks" from "stage has no with carriage".
+        """
+        config = stage.config if isinstance(stage.config, Mapping) else {}
+        raw = config.get("with_blocks")
+        if raw is None:
+            return None
+        stage_id = stage.stage_id
+        if not isinstance(raw, (list, tuple)):
+            return canonical_error(
+                code="runtime.stage.with_malformed",
+                message="Stage with-blocks must be a list of with blocks",
+                origin="stage_executor",
+                metadata={"stage_id": stage_id},
+            )
+        rows: list[tuple[str, dict[str, Any], Any, dict[str, Any] | None]] = []
+        for index, payload in enumerate(raw):
+            error = self._walk_with_block(
+                payload,
+                with_index=index,
+                with_path=f"with[{index}]",
+                rows=rows,
+                state=state,
+                stage_id=stage_id,
+                events=events,
+            )
+            if error is not None:
+                return error
+        state.stage_locals[WITH_ROWS_KEY] = rows
+        return None
+
+    def _walk_with_block(
+        self,
+        payload: Any,
+        *,
+        with_index: int,
+        with_path: str,
+        rows: list[tuple[str, dict[str, Any], Any, dict[str, Any] | None]],
+        state: RuntimeState,
+        stage_id: str,
+        events: list[RuntimeTraceEvent],
+    ) -> CanonicalError | None:
+        """Walk one with-block, staging per-target fan-out rows.
+
+        Validates the lowering-resolved persona roster structurally
+        (non-empty, each entry a named+versioned persona) and walks the
+        invocation body once per roster target in deterministic roster order
+        (BOUND07-equivalent for persona fan-out). Authored invocation
+        ordering is preserved within each target. Invocation rows carry the
+        persona iteration context (construct, path, target ordinal, persona
+        identity ``name@version``, roster size, source order) as the row's
+        fourth element so per-target evidence can be journalled (§17).
+        """
+        if not isinstance(payload, Mapping) or payload.get("type") != "with_block":
+            return canonical_error(
+                code="runtime.stage.with_malformed",
+                message="With payload must be a with block",
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage_id,
+                    "with": with_index,
+                    "with_path": with_path,
+                    "payload_type": type(payload).__name__ if not isinstance(payload, Mapping) else str(payload.get("type") or "untyped"),
+                },
+            )
+        roster = payload.get("persona_roster")
+        if not isinstance(roster, (list, tuple)) or not roster:
+            return canonical_error(
+                code="with.target.empty",
+                message="With block carries no lowering-resolved persona roster",
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage_id,
+                    "with": with_index,
+                    "with_path": with_path,
+                    "target": str(payload.get("target") or ""),
+                },
+            )
+        normalised_roster: list[tuple[str, str]] = []
+        for entry in roster:
+            if (
+                not isinstance(entry, Mapping)
+                or not str(entry.get("name") or "")
+                or not str(entry.get("version") or "")
+            ):
+                return canonical_error(
+                    code="runtime.stage.with_malformed",
+                    message="With-block persona roster entries must carry name and version",
+                    origin="stage_executor",
+                    metadata={
+                        "stage_id": stage_id,
+                        "with": with_index,
+                        "with_path": with_path,
+                        "target": str(payload.get("target") or ""),
+                    },
+                )
+            normalised_roster.append(
+                (str(entry.get("name") or ""), str(entry.get("version") or ""))
+            )
+        invocations = payload.get("invocations")
+        if invocations is None:
+            invocations = ()
+        if not isinstance(invocations, (list, tuple)):
+            return canonical_error(
+                code="runtime.stage.with_malformed",
+                message="With-block invocations must be a list of invocations",
+                origin="stage_executor",
+                metadata={
+                    "stage_id": stage_id,
+                    "with": with_index,
+                    "with_path": with_path,
+                    "target": str(payload.get("target") or ""),
+                },
+            )
+        block_target = str(payload.get("target") or "")
+        roster_size = len(normalised_roster)
+        for target_ordinal, (name, version) in enumerate(normalised_roster):
+            target_identity = f"{name}@{version}"
+            for statement_index, statement in enumerate(invocations):
+                if not isinstance(statement, Mapping):
+                    return canonical_error(
+                        code="runtime.stage.with_malformed",
+                        message="With-block invocation statement must be structured",
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage_id,
+                            "with": with_index,
+                            "with_path": with_path,
+                            "target_ordinal": target_ordinal,
+                            "statement_type": type(statement).__name__,
+                        },
+                    )
+                stype = str(statement.get("type") or "")
+                if stype != "invocation":
+                    return canonical_error(
+                        code="runtime.stage.with_malformed",
+                        message="Unsupported statement type in with-block body",
+                        origin="stage_executor",
+                        metadata={
+                            "stage_id": stage_id,
+                            "with": with_index,
+                            "with_path": with_path,
+                            "statement_type": stype or "untyped",
+                        },
+                    )
+                kind = str(statement.get("kind") or "")
+                if kind != "tool":
+                    continue
+                target = str(statement.get("target") or "")
+                arguments = statement.get("arguments")
+                arguments = dict(arguments) if isinstance(arguments, Mapping) else {}
+                rows.append(
+                    (
+                        target,
+                        arguments,
+                        statement.get("provider_id"),
+                        {
+                            "construct": "with",
+                            "path": with_path,
+                            "ordinal": target_ordinal,
+                            "target_identity": target_identity,
+                            "persona": {"name": name, "version": version},
+                            "roster_size": roster_size,
+                            "block_target": block_target,
+                            "source_order": statement_index,
+                        },
+                    )
+                )
+        return None
+
+    def _scan_foreach_invocation_kinds(
+        self,
+        entries: Any,
+        stage_id: str,
+        unexecuted_kinds: list[str],
+    ) -> None:
+        """Strict scan of for-each loop-body invocation kinds (EBC-1A).
+
+        The for-each pre-pass intentionally skips non-tool invocation kinds
+        inside loop bodies; this scan guarantees such constructs still fail
+        the stage loudly BEFORE any row executes by rejecting every non-tool
+        invocation kind across the WHOLE loop body — including nested
+        for-each blocks (BOUND05 nested scope isolation preserves the same
+        fail-closed discipline). Binding declarations are inert carriage;
+        unknown statement types are rejected so an unimplemented executable
+        construct cannot vanish inside a loop body.
+        """
+        if not isinstance(entries, (list, tuple)):
+            return
+        for entry in entries:
+            if not isinstance(entry, Mapping):
+                unexecuted_kinds.append("unstructured")
+                continue
+            etype = str(entry.get("type") or "")
+            if etype == "foreach_block":
+                self._scan_foreach_invocation_kinds(
+                    entry.get("body") or (), stage_id, unexecuted_kinds
+                )
+            elif etype == "invocation":
+                kind = str(entry.get("kind") or "")
+                if kind != "tool":
+                    unexecuted_kinds.append(kind or "untyped")
+            elif etype == "binding_decl":
+                continue
+            else:
+                unexecuted_kinds.append(etype or "untyped")
+
+    def _scan_with_invocation_kinds(
+        self,
+        blocks: Any,
+        stage_id: str,
+        unexecuted_kinds: list[str],
+    ) -> None:
+        """Strict scan of with-block invocation kinds (EBC-1A).
+
+        The with pre-pass intentionally skips non-tool invocation kinds in
+        the fan-out body; this scan guarantees such constructs still fail
+        the stage loudly BEFORE any row executes. Unknown statement types
+        are rejected so an unimplemented executable construct cannot vanish
+        inside a with-block body.
+        """
+        if not isinstance(blocks, (list, tuple)):
+            return
+        for block in blocks:
+            if not isinstance(block, Mapping):
+                unexecuted_kinds.append("unstructured")
+                continue
+            if str(block.get("type") or "") != "with_block":
+                unexecuted_kinds.append(str(block.get("type") or "untyped"))
+                continue
+            invocations = block.get("invocations") or ()
+            if not isinstance(invocations, (list, tuple)):
+                unexecuted_kinds.append("unstructured")
+                continue
+            for statement in invocations:
+                if not isinstance(statement, Mapping):
+                    unexecuted_kinds.append("unstructured")
+                    continue
+                stype = str(statement.get("type") or "")
+                if stype == "invocation":
+                    kind = str(statement.get("kind") or "")
+                    if kind != "tool":
+                        unexecuted_kinds.append(kind or "untyped")
+                else:
+                    unexecuted_kinds.append(stype or "untyped")
 
     def _resolve_binding_reference_operand(
         self,

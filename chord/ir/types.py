@@ -782,6 +782,18 @@ class WithBlockIR:
     target: str  # Persona name (e.g., "PersonaA", "PersonaB") or "_all" for all personas
     invocations: list[InvocationIR] = field(default_factory=list)
     source_order: int = 0
+    # WS-LE LE-M3 (COMMISSION §12): the persona roster this with-block fans
+    # out over, resolved at effective-IR lowering against the programme's
+    # authored persona declarations (the SAME authoritative registry the
+    # accepted WS5-A persona-carriage contract resolves name-only rows
+    # against). Each entry is {"name": <str>, "version": <str>} in
+    # deterministic (name, version) order; an explicit target resolves to a
+    # singleton roster, "_all" to every authored persona. Zero matches for an
+    # explicit target, ambiguous multi-version matches and an empty "_all"
+    # roster fail loudly at lowering (no silent result loss). Carried
+    # additively: with-blocks lowered before LE-M3 keep an empty roster and
+    # remain runtime-rejected as unsupported (loud materialisation gate).
+    persona_roster: list[dict[str, str]] = field(default_factory=list)
 
 
 @dataclass(slots=True)
@@ -880,6 +892,18 @@ class StageIR:
     # Carried additively: stages without conditionals keep their exact prior
     # shape. Deep-copied with the stage at effective-IR construction.
     if_statements: list[ConditionalIR] = field(default_factory=list)
+    # WS-LE LE-M3 (COMMISSION §11): bounded for-each iteration statements
+    # declared in the stage body, in source order. Each statement carries its
+    # typed collection operand, the immutable current-item (and optional
+    # ordinal) binding names, and its validated in-source-order body list
+    # (invocations, bindings, nested for-each only). The runtime pre-pass
+    # resolves the collection, verifies finite iterability, enforces the
+    # iteration ceiling and executes the body per iteration through the same
+    # governed sequential invocation machinery (no second scheduler, no
+    # mutable loop-carried state). Carried additively: stages without
+    # for-each statements keep their exact prior shape. Deep-copied with the
+    # stage at effective-IR construction.
+    foreach_blocks: list[ForEachIR] = field(default_factory=list)
 
 
 @dataclass(slots=True)
@@ -916,6 +940,29 @@ class ConditionalIR:
     condition: dict[str, Any]
     then_branch: BranchIR
     else_branch: BranchIR | None = None
+    source_order: int = 0
+
+
+@dataclass(slots=True)
+class ForEachIR:
+    """WS-LE LE-M3 (COMMISSION §11): one bounded ``for each`` iteration
+    statement carried on its stage scope.
+
+    ``collection`` carries the validated typed operand dict
+    (literal/reference/expression) — the same canonical operand
+    representation used by BindingDeclIR.value and ConditionalIR.condition —
+    resolved at runtime through the single WS-3 resolver chain and verified
+    finite/iterable before the loop runs. ``item_name`` (and the optional
+    ``ordinal_name``) are bound immutably in a child lexical scope per
+    iteration; ``body`` is the loop body's validated in-source-order
+    statement list (invocations, bindings, nested for-each only — the
+    grammar makes other loop-body statement kinds impossible).
+    """
+
+    item_name: str
+    collection: dict[str, Any]
+    body: list["BindingDeclIR | InvocationIR | ForEachIR"] = field(default_factory=list)
+    ordinal_name: str | None = None
     source_order: int = 0
 
 

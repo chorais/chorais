@@ -354,15 +354,41 @@ _add(
 )
 _add(
     _ST + "with_blocks",
-    "Aggregate with-blocks scope invocations to personas; the materialisation "
-    "hop reads only stage.invocations so block invocations would silently "
-    "vanish. Persona-scoped execution is excluded from WS-1, so materialisation "
-    "fails loudly naming the scoped targets.",
-    "REJECTED-LOUD",
+    "Persona-scoped with-blocks are carried into stage config by the "
+    "materialisation hop and consumed by the LE-M3 runtime: tool-kind stages "
+    "with roster-bearing targets execute the invocation body per authorised "
+    "persona. The loud gate is graduated per LE-M3 commission §16 but remains "
+    "in force with the same code for unsupported forms: non-tool stage kinds "
+    "and roster-less/unresolvable targets still fail loudly "
+    "(scena.materialisation.unsupported_with_blocks).",
+    "CONSUMED",
     "SILENTLY-DISCARDED",
-    evidence=(_E_AUDIT, _E_AUDIT_L2, "G.4 aggregate with-blocks (builder.py:1627)", _E_READ_D6 + " area 6b companion (Locus B)"),
+    evidence=(
+        _E_AUDIT,
+        _E_AUDIT_L2,
+        "G.4 aggregate with-blocks (builder.py:1627)",
+        _E_READ_D6 + " area 6b companion (Locus B)",
+        "AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M3-BOUNDED-ITERATION-AND-WITH-REALISATION-IMPLEMENTATION-COMMISSION-01 §16 (with-materialisation graduation)",
+    ),
     diagnostic_token=_TOKEN_WITH_BLOCKS,
-    ws1_change="6b companion at Locus B (with-block loudness; as-blocks need no check — flattened into invocations at builder.py:1085–1102)",
+    ws1_change="6b companion at Locus B (with-block loudness; as-blocks need no check — flattened into invocations at builder.py:1085–1102); graduated to runtime consumption under WS-LE LE-M3, loud gate retained for unsupported forms",
+)
+_add(
+    _ST + "foreach_blocks",
+    "Bounded for-each iteration blocks are carried into stage config by the "
+    "materialisation hop and consumed by the LE-M3 runtime pre-pass: the "
+    "runtime resolves the finite input collection, binds the immutable "
+    "current item per ordinal, executes the body per iteration with "
+    "per-iteration governance admission and journaled evidence. Non-iterable "
+    "collections, missing bindings, ceiling overflow and publication conflicts "
+    "fail loudly with canonical foreach.* error codes.",
+    "CONSUMED",
+    "NOT-CLASSIFIED (structural finding)",
+    evidence=(
+        "AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M3-BOUNDED-ITERATION-AND-WITH-REALISATION-IMPLEMENTATION-COMMISSION-01 §11 (for each language contract), §13 (shared execution architecture)",
+        _E_WS4_LADMIT,
+    ),
+    ws1_change="Post-WS-1 additive register entry (WS-LE LE-M3 bounded iteration carriage; no WS-1-era audit classification existed)",
 )
 _add(_ST + "origin", "Stage origin provenance consumed by materialisation.", "CONSUMED", "CONSUMED", evidence=_ST_CONSUMED)
 _add(

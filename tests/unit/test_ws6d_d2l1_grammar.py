@@ -457,13 +457,18 @@ class TestAC09ParserRegenerationGuards:
         # IMMUTABLE-DEFINE-PUBLICATION-IMPLEMENTATION-AND-ACCEPTANCE-COMMISSION-
         # 01 §8: the reserved-word guard gains the authored ``define``
         # publication keyword (113 → 114 words; no existing word removed).
+        # Pin advanced again under AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M3-BOUNDED-
+        # ITERATION-AND-WITH-REALISATION-IMPLEMENTATION-COMMISSION-01 §19: the
+        # reserved-word guard gains the authored ``for``/``each``/``in``
+        # bounded-iteration keywords (114 → 117 words; no existing word
+        # removed).
         pin_bytes = (REPO_ROOT / "spec/grammar-guards-reserved-words.pin").read_bytes()
         assert hashlib.sha256(pin_bytes).hexdigest() == (
-            "80c78c3df89ac8904a14dc9e3cd6625f98ae5f1c8e28bd2f808d3ab76e5f89d7"
+            "c56c9d5a85207d0b98882958463bb563b06c2f7069574f05d55421b223763579"
         )
         pin = json.loads(pin_bytes)
         assert pin["guard"] == "G3-reserved-words"
-        assert len(pin["words"]) == 114
+        assert len(pin["words"]) == 117
 
     def test_generated_parser_present_and_versioned(self):
         from chord.parser.generated.ChordParser import ChordParser

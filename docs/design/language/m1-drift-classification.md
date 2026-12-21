@@ -602,3 +602,34 @@ unused-authoring surface; existing `let` semantics are unchanged).
 
 **Guard evidence:** `reconcile_grammar.py --check` G1–G7 green post-classification
 (LE-M2 implementation report D03).
+
+## 11. WS-LE LE-M3 reserved-word growth — `for`/`each`/`in` (2026-12-21)
+
+**Commission:** `AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M3-BOUNDED-ITERATION-AND-WITH-REALISATION-IMPLEMENTATION-COMMISSION-01`
+(Executor: Zed FM-M7 Fugue-Fast; Authority: figurativelycthulhu).
+
+**G3 finding:** reserved-word set grew 114 → 117 (`for`/`each`/`in` added;
+verified by live pin word count before and after the addition; no existing
+word removed). Classification required by the G3 guard before ratification.
+
+**Classification: Spec Wins** — an Authority-authorised spec extension in which
+the EBNF keyword list (`spec/chord.ebnf` `KeyWord`) and the generated G4 token
+set (`FOR`/`EACH`/`IN`, generator `grammar_text`) moved together through the
+single authoritative pipeline (LE-M3 commission §19: canonical EBNF →
+generator reconciliation → `reconcile_grammar.py --check` →
+`rebuild_chord_parser.sh`, ANTLR 4.13.2). Runtime reality follows the spec;
+no reservation drift exists and no previously-valid identifier reliance is
+broken (the words were previously unreserved only as unused-authoring
+surfaces; `let`/`define` semantics are unchanged).
+
+**Scope of the keywords:**
+- `FOR`/`EACH`/`IN` join `mapKey` per the LANG-D14 item-4 parity step (G4 guard).
+- `ForEachStmt` bounded-iteration grammar row (§11 of the LE-M3 commission):
+  `for each <item> [, <ordinal>] in <collection> { ... }` — iteration-local
+  immutable binding, deterministic collection order, ceiling enforced.
+- This entry supersedes the §10 posture note that `FOR`/`EACH` remain
+  deliberately absent: they were reserved for WS-LE LE-M3 and are now admitted
+  under the LE-M3 commission. `ON`/`ERROR` remain absent (LE-M4 reserved).
+
+**Guard evidence:** `reconcile_grammar.py --check` G1–G7 green post-classification
+(LE-M3 implementation report D07).

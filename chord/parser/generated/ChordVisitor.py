@@ -499,6 +499,21 @@ class ChordVisitor(ParseTreeVisitor):
         return self.visitChildren(ctx)
 
 
+    # Visit a parse tree produced by ChordParser#scenaForEachStmt.
+    def visitScenaForEachStmt(self, ctx:ChordParser.ScenaForEachStmtContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#scenaForEachBody.
+    def visitScenaForEachBody(self, ctx:ChordParser.ScenaForEachBodyContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#scenaForEachItem.
+    def visitScenaForEachItem(self, ctx:ChordParser.ScenaForEachItemContext):
+        return self.visitChildren(ctx)
+
+
     # Visit a parse tree produced by ChordParser#scenaAsBlock.
     def visitScenaAsBlock(self, ctx:ChordParser.ScenaAsBlockContext):
         return self.visitChildren(ctx)

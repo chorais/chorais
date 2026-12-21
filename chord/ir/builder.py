@@ -34,6 +34,7 @@ from chord.ir.types import (
     DenyIR,
     DependencyEdgeIR,
     EdgeIR,
+    ForEachIR,
     ExecutionFlagsIR,
     ExpansionDependencyIR,
     ExpansionIR,
@@ -1131,6 +1132,20 @@ class IRBuilder:
                 default_kind=explicit_stage_type,
             )
 
+            # WS-LE LE-M3: for-each statements are constructed after the
+            # stage lexical scope is known — every stage binding is visible
+            # to every top-level collection expression (the runtime pre-pass
+            # evaluates the full stage scope before any loop; foreach_blocks
+            # carry their own source_order counter so in-source interleaving
+            # is not reconstructible, mirroring the recorded D2-L4 contract).
+            name_for_foreach = str(data.get("name") or "").strip()
+            foreach_blocks = self._build_foreach_blocks(
+                data.get("foreach_blocks"),
+                stage_name=name_for_foreach,
+                visible_bindings=frozenset(binding.name for binding in binding_decls),
+                default_kind=explicit_stage_type,
+            )
+
             # J.3 (4A/4B): block-level typing anchors `as tool { ... }` are
             # flattened into the stage's invocation list. Invocations inside the
             # block inherit the block type unless they carry an explicit
@@ -1239,6 +1254,7 @@ class IRBuilder:
                 stage_type=stage_type,
                 binding_decls=binding_decls,
                 if_statements=if_statements,
+                foreach_blocks=foreach_blocks,
             )
 
         # J.3: Post-process determinism metadata (canonical order + dependency edges)
@@ -1444,6 +1460,278 @@ class IRBuilder:
             )
             for index, raw in enumerate(if_statements)
         ]
+
+    # ------------------------------------------------------------------
+    # WS-LE LE-M3 (COMMISSION §11): bounded for-each iteration statements.
+    # Constructed fail-closed on their typed collection operand, binding
+    # names and body statement shapes. The loop body is NOT a stage scope:
+    # it is an immutable child lexical scope created per iteration at
+    # runtime, so a define inside a loop body is rejected at IR construction
+    # (the recorded branch_publication_rejected precedent extended to loop
+    # bodies — publication is stage-level in the commissioned minimum).
+    # Loop bodies admit invocations, bindings and nested for-each statements
+    # only (grammar-fail-closed; other statement kinds are rejected here as
+    # malformed loop statements).
+    # ------------------------------------------------------------------
+
+    def _build_foreach_blocks(
+        self,
+        foreach_blocks: Any,
+        *,
+        stage_name: str,
+        visible_bindings: frozenset[str],
+        default_kind: str | None,
+    ) -> list[ForEachIR]:
+        """Construct a stage's for-each statements, fail-closed.
+
+        ``visible_bindings`` are the stage-scope lexical names visible to
+        every top-level collection expression (the runtime pre-pass
+        evaluates the collection against the stage scope before the loop
+        runs; the current item is NOT visible to its own collection).
+        Empty input yields an empty list so foreach-free stages keep their
+        exact prior shape.
+        """
+        if foreach_blocks is None:
+            return []
+        if not isinstance(foreach_blocks, list):
+            raise ValueError(
+                f"Stage '{stage_name}' foreach_blocks must be a list of "
+                f"for-each statements, got {type(foreach_blocks).__name__}"
+            )
+        return [
+            self._build_foreach_statement(
+                raw,
+                stage_name=stage_name,
+                foreach_path=f"foreach[{index}]",
+                visible_bindings=visible_bindings,
+                default_kind=default_kind,
+                source_default=index,
+            )
+            for index, raw in enumerate(foreach_blocks)
+        ]
+
+    def _build_foreach_statement(
+        self,
+        raw: Any,
+        *,
+        stage_name: str,
+        foreach_path: str,
+        visible_bindings: frozenset[str],
+        default_kind: str | None,
+        source_default: int,
+    ) -> ForEachIR:
+        """Construct one for-each statement, recursively validating its typed
+        collection operand and body statement list."""
+        if not isinstance(raw, dict) or raw.get("type") != "foreach_block":
+            declared_type = (
+                repr(raw.get("type"))
+                if isinstance(raw, dict)
+                else type(raw).__name__
+            )
+            raise ValueError(
+                f"Stage '{stage_name}' for-each '{foreach_path}' is a "
+                "malformed for-each statement (expected type "
+                f"'foreach_block', got {declared_type})"
+            )
+        item_name = raw.get("item_name")
+        self._validate_loop_binding_name(
+            item_name,
+            stage_name=stage_name,
+            foreach_path=foreach_path,
+            what="current-item",
+        )
+        ordinal_name = raw.get("ordinal_name")
+        if ordinal_name is not None:
+            self._validate_loop_binding_name(
+                ordinal_name,
+                stage_name=stage_name,
+                foreach_path=foreach_path,
+                what="ordinal",
+            )
+            if ordinal_name == item_name:
+                raise ValueError(
+                    f"Stage '{stage_name}' for-each '{foreach_path}' binds "
+                    f"the current item and the ordinal to the same name "
+                    f"'{item_name}'; the two loop bindings must be distinct"
+                )
+        collection = raw.get("collection")
+        if not isinstance(collection, dict):
+            raise ValueError(
+                f"Stage '{stage_name}' for-each '{foreach_path}' must carry "
+                "a typed collection operand, got "
+                f"{type(collection).__name__}"
+            )
+        _validate_condition_operand_dict(
+            collection,
+            stage_name=stage_name,
+            conditional_path=f"{foreach_path}.collection",
+        )
+        _classify_conditional_references(
+            collection,
+            stage_name=stage_name,
+            conditional_path=f"{foreach_path}.collection",
+            what="collection",
+            visible_bindings=visible_bindings,
+        )
+        # Loop-body scope: the stage bindings plus the immutable per-iteration
+        # item (and ordinal) bindings. Body bindings declared before a nested
+        # statement's walk point are visible to it (lazy evaluation mirrors
+        # the branch-scope visibility contract).
+        loop_bindings = frozenset(
+            {
+                *visible_bindings,
+                item_name,
+                *(
+                    (ordinal_name,)
+                    if ordinal_name
+                    else ()
+                ),
+            }
+        )
+        body = self._build_foreach_statements(
+            raw.get("body"),
+            stage_name=stage_name,
+            foreach_path=foreach_path,
+            visible_bindings=loop_bindings,
+            default_kind=default_kind,
+        )
+        source_order = self._coerce_non_negative_int(
+            raw.get("source_order"), default=source_default
+        )
+        return ForEachIR(
+            item_name=item_name,
+            collection=copy.deepcopy(collection),
+            body=body,
+            ordinal_name=ordinal_name,
+            source_order=source_order,
+        )
+
+    def _validate_loop_binding_name(
+        self,
+        name: Any,
+        *,
+        stage_name: str,
+        foreach_path: str,
+        what: str,
+    ) -> str:
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError(
+                f"Stage '{stage_name}' for-each '{foreach_path}' carries a "
+                f"{what} binding with an empty name"
+            )
+        binding_name = name.strip()
+        if binding_name in WS3_BINDING_ROOT_NAMES:
+            raise ValueError(
+                f"Stage '{stage_name}' for-each '{foreach_path}' binds the "
+                f"{what} to '{binding_name}', which collides with a reserved "
+                "WS-3 reference root (namespace separation, COMMISSION-02 "
+                "§5.4); loop bindings must not shadow: "
+                + ", ".join(sorted(WS3_BINDING_ROOT_NAMES))
+            )
+        if binding_name.startswith("__"):
+            raise ValueError(
+                f"Stage '{stage_name}' for-each '{foreach_path}' binds the "
+                f"{what} to '{binding_name}', which uses the reserved runtime "
+                "'__' name prefix; reserved runtime channels are not "
+                "author-addressable"
+            )
+        return binding_name
+
+    def _build_foreach_statements(
+        self,
+        statements: Any,
+        *,
+        stage_name: str,
+        foreach_path: str,
+        visible_bindings: frozenset[str],
+        default_kind: str | None,
+    ) -> list[BindingDeclIR | InvocationIR | ForEachIR]:
+        """Construct one loop body's in-source-order statement list.
+
+        Loop scope = enclosing scope ∪ the immutable per-iteration item (and
+        ordinal) bindings ∪ bindings declared so far in this body; nested
+        statements see the body bindings declared before their walk point.
+        Admitted statements: binding declarations, invocation rows and nested
+        for-each statements. Conditionals, transitions, with/as blocks and
+        goto/when/on_error are excluded at grammar level and rejected here as
+        malformed loop statements.
+        """
+        if not isinstance(statements, list):
+            raise ValueError(
+                f"Stage '{stage_name}' for-each '{foreach_path}' body must "
+                f"be a list of statements, got {type(statements).__name__}"
+            )
+        out: list[BindingDeclIR | InvocationIR | ForEachIR] = []
+        # Body-scope bindings declared so far (name -> source_order).
+        declared: dict[str, int] = {}
+        for raw in statements:
+            if not isinstance(raw, dict):
+                raise ValueError(
+                    f"Stage '{stage_name}' for-each '{foreach_path}' body "
+                    f"carries a non-dict statement ({type(raw).__name__})"
+                )
+            stmt_type = raw.get("type")
+            if stmt_type == "binding_decl":
+                # WS-LE LE-M3: publication is stage-level in the commissioned
+                # minimum. A define inside a loop body would publish into the
+                # execution namespace once per iteration without a
+                # deterministic single-assignment identity, so it is rejected
+                # at IR construction with a typed code (the recorded
+                # definition.branch_publication_rejected precedent extended
+                # to loop bodies). Loop/lexical-scoped publication remains a
+                # recorded successor dependency, not a silent degradation.
+                if raw.get("kind", "let") == "define":
+                    raise ValueError(
+                        f"definition.loop_publication_rejected: 'define' in "
+                        f"stage '{stage_name}' for-each '{foreach_path}' body "
+                        "is not authorised — publication is stage-level in "
+                        "the commissioned minimum (WS-LE LE-M2/LE-M3); use "
+                        "'let' for loop-local bindings or hoist the define "
+                        "to the stage body"
+                    )
+                decl = _build_branch_binding_decl(
+                    raw,
+                    stage_name=stage_name,
+                    conditional_path=f"{foreach_path}.body",
+                    visible_bindings=visible_bindings,
+                    declared=declared,
+                )
+                out.append(decl)
+                declared[decl.name] = decl.source_order
+            elif stmt_type == "foreach_block":
+                nested_index = sum(
+                    1 for stmt in out if isinstance(stmt, ForEachIR)
+                )
+                out.append(
+                    self._build_foreach_statement(
+                        raw,
+                        stage_name=stage_name,
+                        foreach_path=f"{foreach_path}.body.foreach[{nested_index}]",
+                        visible_bindings=frozenset({*visible_bindings, *declared}),
+                        default_kind=default_kind,
+                        source_default=nested_index,
+                    )
+                )
+            elif "target" in raw:
+                # Invocation row (implicit CapitalCase or explicitly prefixed
+                # kind). Built through the shared stage-invocation constructor
+                # so kind anchoring, DSL-name mapping and alias carriage are
+                # byte-identical with stage-level and branch rows.
+                out.extend(
+                    self._build_stage_invocations(
+                        [raw],
+                        stage_name=stage_name,
+                        default_kind=default_kind,
+                    )
+                )
+            else:
+                raise ValueError(
+                    f"Stage '{stage_name}' for-each '{foreach_path}' body "
+                    f"carries an unsupported statement (type {stmt_type!r}, "
+                    f"keys {sorted(raw)}); loop bodies admit only bindings, "
+                    "invocations and nested for-each statements (WS-LE LE-M3)"
+                )
+        return out
 
     def _build_conditional(
         self,

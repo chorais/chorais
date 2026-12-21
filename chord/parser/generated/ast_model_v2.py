@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-SPEC_SHA256 = "da9b6e3a95a6abcb03d9abe57cfa3243516096d815fd62e0d9867f8c33f63f04"
+SPEC_SHA256 = "7319a8abc1d29194df39f8963f8a6c80519c581a7ce434dfab39ff503e02d8bf"
 
 @dataclass(frozen=True, slots=True)
 class ProductionNode:
@@ -403,6 +403,21 @@ class ScenaStageItemAstNode(ProductionNode):
     value: Any = None
 
 @dataclass(frozen=True, slots=True)
+class ScenaForEachStmtAstNode(ProductionNode):
+    production: str = "ScenaForEachStmt"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class ScenaForEachBodyAstNode(ProductionNode):
+    production: str = "ScenaForEachBody"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class ScenaForEachItemAstNode(ProductionNode):
+    production: str = "ScenaForEachItem"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
 class ScenaBindingStmtAstNode(ProductionNode):
     production: str = "ScenaBindingStmt"
     value: Any = None
@@ -721,6 +736,9 @@ PRODUCTION_INDEX = {
     "TimeoutMode": TimeoutModeAstNode,
     "ScenaStageBody": ScenaStageBodyAstNode,
     "ScenaStageItem": ScenaStageItemAstNode,
+    "ScenaForEachStmt": ScenaForEachStmtAstNode,
+    "ScenaForEachBody": ScenaForEachBodyAstNode,
+    "ScenaForEachItem": ScenaForEachItemAstNode,
     "ScenaBindingStmt": ScenaBindingStmtAstNode,
     "ScenaBranchBlock": ScenaBranchBlockAstNode,
     "ScenaBranchStmt": ScenaBranchStmtAstNode,
