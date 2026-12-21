@@ -1,0 +1,694 @@
+{
+  "envelope_type": "runtime.success",
+  "envelope_version": 1,
+  "execution_id": "531089b3-9b30-404e-bb4b-c1265c5e61f9",
+  "namespace": "exec/531089b3-9b30-404e-bb4b-c1265c5e61f9",
+  "runtime_result": {
+    "accumulated_outputs": {
+      "stage_Ordered": {
+        "greet": {
+          "bridge": "chorais.runtime.plugin_invocation_bridge",
+          "invocation_id": "b7bbdbf8c881b0e0cd1b0d45a85115cda07b9ea33a594dc1e83fceeff9c9eef8",
+          "latency_ms": 7.131292004487477,
+          "metadata": {
+            "execution_model": "independent-shell-subprocess",
+            "invocation_id": "b7bbdbf8c881b0e0cd1b0d45a85115cda07b9ea33a594dc1e83fceeff9c9eef8",
+            "probe_provenance": {
+              "adapter": "chorais_probe.adapter:ProbeProviderAdapter",
+              "distribution": "chorais-probe",
+              "entry_point_group": "chorus.providers",
+              "entry_point_name": "probe@0.1.0",
+              "namespace": "plugins",
+              "operations": [
+                "system_name",
+                "greet",
+                "read_fixture",
+                "delayed_echo"
+              ],
+              "plugin_identity": "probe@0.1.0",
+              "plugin_name": "probe",
+              "plugin_version": "0.1.0",
+              "version_carrier": "A-1 three-source (D9): name-encoded + distribution cross-validation + manifest agreement"
+            }
+          },
+          "model_name": null,
+          "output_metadata": {
+            "invocation_id": "e7b39c43-6134-577b-ab01-80c6e56cfb2a",
+            "invocation_timestamp": "1970-01-01T00:00:02Z",
+            "tool_name": "greet",
+            "tool_version": "1.0"
+          },
+          "output_text": "Hello second",
+          "provider_name": "probe@0.1.0",
+          "provider_raw": {
+            "bridge": "chorais.runtime.plugin_invocation_bridge",
+            "invocation_id": "b7bbdbf8c881b0e0cd1b0d45a85115cda07b9ea33a594dc1e83fceeff9c9eef8",
+            "latency_ms": 7.131292004487477,
+            "metadata": {
+              "execution_model": "independent-shell-subprocess",
+              "invocation_id": "b7bbdbf8c881b0e0cd1b0d45a85115cda07b9ea33a594dc1e83fceeff9c9eef8",
+              "probe_provenance": {
+                "adapter": "chorais_probe.adapter:ProbeProviderAdapter",
+                "distribution": "chorais-probe",
+                "entry_point_group": "chorus.providers",
+                "entry_point_name": "probe@0.1.0",
+                "namespace": "plugins",
+                "operations": [
+                  "system_name",
+                  "greet",
+                  "read_fixture",
+                  "delayed_echo"
+                ],
+                "plugin_identity": "probe@0.1.0",
+                "plugin_name": "probe",
+                "plugin_version": "0.1.0",
+                "version_carrier": "A-1 three-source (D9): name-encoded + distribution cross-validation + manifest agreement"
+              }
+            },
+            "model_name": null,
+            "output_text": "Hello second",
+            "provider_name": "probe@0.1.0",
+            "raw_output": {
+              "exit_status": 0,
+              "invocation_id": "b7bbdbf8c881b0e0cd1b0d45a85115cda07b9ea33a594dc1e83fceeff9c9eef8",
+              "operation": "greet",
+              "plugin_identity": "probe@0.1.0"
+            }
+          },
+          "raw_output": {
+            "exit_status": 0,
+            "invocation_id": "b7bbdbf8c881b0e0cd1b0d45a85115cda07b9ea33a594dc1e83fceeff9c9eef8",
+            "operation": "greet",
+            "plugin_identity": "probe@0.1.0"
+          },
+          "replay_metadata": {
+            "provider_name": null,
+            "provider_version": null,
+            "tool_error": null,
+            "tool_input": {
+              "value": "second"
+            },
+            "tool_name": "greet",
+            "tool_output": {
+              "bridge": "chorais.runtime.plugin_invocation_bridge",
+              "invocation_id": "b7bbdbf8c881b0e0cd1b0d45a85115cda07b9ea33a594dc1e83fceeff9c9eef8",
+              "latency_ms": 7.131292004487477,
+              "metadata": {
+                "execution_model": "independent-shell-subprocess",
+                "invocation_id": "b7bbdbf8c881b0e0cd1b0d45a85115cda07b9ea33a594dc1e83fceeff9c9eef8",
+                "probe_provenance": {
+                  "adapter": "chorais_probe.adapter:ProbeProviderAdapter",
+                  "distribution": "chorais-probe",
+                  "entry_point_group": "chorus.providers",
+                  "entry_point_name": "probe@0.1.0",
+                  "namespace": "plugins",
+                  "operations": [
+                    "system_name",
+                    "greet",
+                    "read_fixture",
+                    "delayed_echo"
+                  ],
+                  "plugin_identity": "probe@0.1.0",
+                  "plugin_name": "probe",
+                  "plugin_version": "0.1.0",
+                  "version_carrier": "A-1 three-source (D9): name-encoded + distribution cross-validation + manifest agreement"
+                }
+              },
+              "model_name": null,
+              "output_metadata": {
+                "invocation_id": "e7b39c43-6134-577b-ab01-80c6e56cfb2a",
+                "invocation_timestamp": "1970-01-01T00:00:02Z",
+                "tool_name": "greet",
+                "tool_version": "1.0"
+              },
+              "output_text": "Hello second",
+              "provider_name": "probe@0.1.0",
+              "raw_output": {
+                "exit_status": 0,
+                "invocation_id": "b7bbdbf8c881b0e0cd1b0d45a85115cda07b9ea33a594dc1e83fceeff9c9eef8",
+                "operation": "greet",
+                "plugin_identity": "probe@0.1.0"
+              }
+            }
+          },
+          "replay_sealing_contract": {
+            "provider_name": null,
+            "provider_version": null,
+            "tool_error": null,
+            "tool_input": {
+              "value": "second"
+            },
+            "tool_name": "greet",
+            "tool_output": {
+              "bridge": "chorais.runtime.plugin_invocation_bridge",
+              "invocation_id": "b7bbdbf8c881b0e0cd1b0d45a85115cda07b9ea33a594dc1e83fceeff9c9eef8",
+              "latency_ms": 7.131292004487477,
+              "metadata": {
+                "execution_model": "independent-shell-subprocess",
+                "invocation_id": "b7bbdbf8c881b0e0cd1b0d45a85115cda07b9ea33a594dc1e83fceeff9c9eef8",
+                "probe_provenance": {
+                  "adapter": "chorais_probe.adapter:ProbeProviderAdapter",
+                  "distribution": "chorais-probe",
+                  "entry_point_group": "chorus.providers",
+                  "entry_point_name": "probe@0.1.0",
+                  "namespace": "plugins",
+                  "operations": [
+                    "system_name",
+                    "greet",
+                    "read_fixture",
+                    "delayed_echo"
+                  ],
+                  "plugin_identity": "probe@0.1.0",
+                  "plugin_name": "probe",
+                  "plugin_version": "0.1.0",
+                  "version_carrier": "A-1 three-source (D9): name-encoded + distribution cross-validation + manifest agreement"
+                }
+              },
+              "model_name": null,
+              "output_metadata": {
+                "invocation_id": "e7b39c43-6134-577b-ab01-80c6e56cfb2a",
+                "invocation_timestamp": "1970-01-01T00:00:02Z",
+                "tool_name": "greet",
+                "tool_version": "1.0"
+              },
+              "output_text": "Hello second",
+              "provider_name": "probe@0.1.0",
+              "raw_output": {
+                "exit_status": 0,
+                "invocation_id": "b7bbdbf8c881b0e0cd1b0d45a85115cda07b9ea33a594dc1e83fceeff9c9eef8",
+                "operation": "greet",
+                "plugin_identity": "probe@0.1.0"
+              }
+            }
+          }
+        },
+        "system_name": {
+          "bridge": "chorais.runtime.plugin_invocation_bridge",
+          "invocation_id": "ea6194af02a5e1e5b28555e4c34a4a6b3c66f17bf191c9da88f511232de37d7b",
+          "latency_ms": 8.587083997554146,
+          "metadata": {
+            "execution_model": "independent-shell-subprocess",
+            "invocation_id": "ea6194af02a5e1e5b28555e4c34a4a6b3c66f17bf191c9da88f511232de37d7b",
+            "probe_provenance": {
+              "adapter": "chorais_probe.adapter:ProbeProviderAdapter",
+              "distribution": "chorais-probe",
+              "entry_point_group": "chorus.providers",
+              "entry_point_name": "probe@0.1.0",
+              "namespace": "plugins",
+              "operations": [
+                "system_name",
+                "greet",
+                "read_fixture",
+                "delayed_echo"
+              ],
+              "plugin_identity": "probe@0.1.0",
+              "plugin_name": "probe",
+              "plugin_version": "0.1.0",
+              "version_carrier": "A-1 three-source (D9): name-encoded + distribution cross-validation + manifest agreement"
+            }
+          },
+          "model_name": null,
+          "output_metadata": {
+            "invocation_id": "ed2a19e7-3a22-549b-850b-5a400aaf63ec",
+            "invocation_timestamp": "1970-01-01T00:00:01Z",
+            "tool_name": "system_name",
+            "tool_version": "1.0"
+          },
+          "output_text": "Darwin",
+          "provider_name": "probe@0.1.0",
+          "provider_raw": {
+            "bridge": "chorais.runtime.plugin_invocation_bridge",
+            "invocation_id": "ea6194af02a5e1e5b28555e4c34a4a6b3c66f17bf191c9da88f511232de37d7b",
+            "latency_ms": 8.587083997554146,
+            "metadata": {
+              "execution_model": "independent-shell-subprocess",
+              "invocation_id": "ea6194af02a5e1e5b28555e4c34a4a6b3c66f17bf191c9da88f511232de37d7b",
+              "probe_provenance": {
+                "adapter": "chorais_probe.adapter:ProbeProviderAdapter",
+                "distribution": "chorais-probe",
+                "entry_point_group": "chorus.providers",
+                "entry_point_name": "probe@0.1.0",
+                "namespace": "plugins",
+                "operations": [
+                  "system_name",
+                  "greet",
+                  "read_fixture",
+                  "delayed_echo"
+                ],
+                "plugin_identity": "probe@0.1.0",
+                "plugin_name": "probe",
+                "plugin_version": "0.1.0",
+                "version_carrier": "A-1 three-source (D9): name-encoded + distribution cross-validation + manifest agreement"
+              }
+            },
+            "model_name": null,
+            "output_text": "Darwin",
+            "provider_name": "probe@0.1.0",
+            "raw_output": {
+              "exit_status": 0,
+              "invocation_id": "ea6194af02a5e1e5b28555e4c34a4a6b3c66f17bf191c9da88f511232de37d7b",
+              "operation": "system_name",
+              "plugin_identity": "probe@0.1.0"
+            }
+          },
+          "raw_output": {
+            "exit_status": 0,
+            "invocation_id": "ea6194af02a5e1e5b28555e4c34a4a6b3c66f17bf191c9da88f511232de37d7b",
+            "operation": "system_name",
+            "plugin_identity": "probe@0.1.0"
+          },
+          "replay_metadata": {
+            "provider_name": null,
+            "provider_version": null,
+            "tool_error": null,
+            "tool_input": {},
+            "tool_name": "system_name",
+            "tool_output": {
+              "bridge": "chorais.runtime.plugin_invocation_bridge",
+              "invocation_id": "ea6194af02a5e1e5b28555e4c34a4a6b3c66f17bf191c9da88f511232de37d7b",
+              "latency_ms": 8.587083997554146,
+              "metadata": {
+                "execution_model": "independent-shell-subprocess",
+                "invocation_id": "ea6194af02a5e1e5b28555e4c34a4a6b3c66f17bf191c9da88f511232de37d7b",
+                "probe_provenance": {
+                  "adapter": "chorais_probe.adapter:ProbeProviderAdapter",
+                  "distribution": "chorais-probe",
+                  "entry_point_group": "chorus.providers",
+                  "entry_point_name": "probe@0.1.0",
+                  "namespace": "plugins",
+                  "operations": [
+                    "system_name",
+                    "greet",
+                    "read_fixture",
+                    "delayed_echo"
+                  ],
+                  "plugin_identity": "probe@0.1.0",
+                  "plugin_name": "probe",
+                  "plugin_version": "0.1.0",
+                  "version_carrier": "A-1 three-source (D9): name-encoded + distribution cross-validation + manifest agreement"
+                }
+              },
+              "model_name": null,
+              "output_metadata": {
+                "invocation_id": "ed2a19e7-3a22-549b-850b-5a400aaf63ec",
+                "invocation_timestamp": "1970-01-01T00:00:01Z",
+                "tool_name": "system_name",
+                "tool_version": "1.0"
+              },
+              "output_text": "Darwin",
+              "provider_name": "probe@0.1.0",
+              "raw_output": {
+                "exit_status": 0,
+                "invocation_id": "ea6194af02a5e1e5b28555e4c34a4a6b3c66f17bf191c9da88f511232de37d7b",
+                "operation": "system_name",
+                "plugin_identity": "probe@0.1.0"
+              }
+            }
+          },
+          "replay_sealing_contract": {
+            "provider_name": null,
+            "provider_version": null,
+            "tool_error": null,
+            "tool_input": {},
+            "tool_name": "system_name",
+            "tool_output": {
+              "bridge": "chorais.runtime.plugin_invocation_bridge",
+              "invocation_id": "ea6194af02a5e1e5b28555e4c34a4a6b3c66f17bf191c9da88f511232de37d7b",
+              "latency_ms": 8.587083997554146,
+              "metadata": {
+                "execution_model": "independent-shell-subprocess",
+                "invocation_id": "ea6194af02a5e1e5b28555e4c34a4a6b3c66f17bf191c9da88f511232de37d7b",
+                "probe_provenance": {
+                  "adapter": "chorais_probe.adapter:ProbeProviderAdapter",
+                  "distribution": "chorais-probe",
+                  "entry_point_group": "chorus.providers",
+                  "entry_point_name": "probe@0.1.0",
+                  "namespace": "plugins",
+                  "operations": [
+                    "system_name",
+                    "greet",
+                    "read_fixture",
+                    "delayed_echo"
+                  ],
+                  "plugin_identity": "probe@0.1.0",
+                  "plugin_name": "probe",
+                  "plugin_version": "0.1.0",
+                  "version_carrier": "A-1 three-source (D9): name-encoded + distribution cross-validation + manifest agreement"
+                }
+              },
+              "model_name": null,
+              "output_metadata": {
+                "invocation_id": "ed2a19e7-3a22-549b-850b-5a400aaf63ec",
+                "invocation_timestamp": "1970-01-01T00:00:01Z",
+                "tool_name": "system_name",
+                "tool_version": "1.0"
+              },
+              "output_text": "Darwin",
+              "provider_name": "probe@0.1.0",
+              "raw_output": {
+                "exit_status": 0,
+                "invocation_id": "ea6194af02a5e1e5b28555e4c34a4a6b3c66f17bf191c9da88f511232de37d7b",
+                "operation": "system_name",
+                "plugin_identity": "probe@0.1.0"
+              }
+            }
+          }
+        }
+      }
+    },
+    "canonical_errors": [],
+    "debug_snapshots": [],
+    "final_stage_id": "stage_End",
+    "memory_deltas": {
+      "stage_End": [],
+      "stage_Ordered": []
+    },
+    "observability_report": {
+      "diagnostics": {
+        "entry_stage_id": "stage_Ordered",
+        "initial_logical_time": 1,
+        "stage_metrics": {
+          "stage_End": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 0
+          },
+          "stage_Ordered": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 6
+          }
+        },
+        "stage_status_counts": {
+          "success": 2
+        },
+        "tool_invocation_metric": {
+          "counter_derived": 6,
+          "note": "Ratified per-attempt ordinal counter (HITL-3 Batch M S4/S6) increments at stage-executor and tool-invoker layers; this metric counts actual tool_invocation trace events.",
+          "source": "trace_events:tool_invocation",
+          "value": 3
+        }
+      },
+      "logical_time_end": 42,
+      "policy_violations": 0,
+      "routing_decisions": 2,
+      "termination_reason": "normal_no_transitions",
+      "total_memory_operations": 0,
+      "total_stages_executed": 2,
+      "total_tool_invocations": 3
+    },
+    "state_transition_snapshot": {
+      "records": [
+        {
+          "from_stage_id": "stage_Ordered",
+          "predicate_expression": null,
+          "predicate_kind": "always",
+          "predicate_raw": null,
+          "priority": 0,
+          "state_digest": "f57e7c767890c66b3b640dd11579392b8a2c9722d6cb783ad511c02172d3e642",
+          "to_stage_id": "stage_End",
+          "transition_id": "stage_Ordered:stage_End:0"
+        }
+      ],
+      "state": {
+        "accumulated_outputs": {},
+        "current_stage_id": "stage_End",
+        "logical_time": 0,
+        "memory_deltas": {},
+        "recursion_depth": 0,
+        "stage_counter": 1,
+        "stage_locals": {},
+        "terminated": false,
+        "tool_invocation_counter": 0
+      },
+      "transition_digests": [
+        "f57e7c767890c66b3b640dd11579392b8a2c9722d6cb783ad511c02172d3e642"
+      ]
+    },
+    "status": "terminated",
+    "termination_reason": "normal_no_transitions",
+    "trace": [
+      {
+        "event_id": "runtime_loop:00000001:runtime_loop_start",
+        "event_kind": "runtime_loop_start",
+        "logical_time": 1,
+        "metadata": {
+          "canonical_runtime_step_ids": [
+            "plan:stage_End",
+            "plan:stage_Ordered"
+          ],
+          "entry_stage_id": "stage_Ordered",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "runtime_loop:00000002:runtime_loop_observability_start",
+        "event_kind": "runtime_loop_observability_start",
+        "logical_time": 2,
+        "metadata": {
+          "entry_stage_id": "stage_Ordered",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Ordered:00000003:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 3,
+        "metadata": {
+          "stage_id": "stage_Ordered"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Ordered:00000004:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 4,
+        "metadata": {
+          "stage_id": "stage_Ordered"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Ordered:00000005:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 5,
+        "metadata": {
+          "stage_id": "stage_Ordered",
+          "stage_type": "tool"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Ordered:00000006:tool_invocation",
+        "event_kind": "tool_invocation",
+        "logical_time": 6,
+        "metadata": {
+          "provider_id": "probe@0.1.0",
+          "stage_id": "stage_Ordered",
+          "tool_id": "greet"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_Ordered:00000013:tool_result",
+        "event_kind": "tool_result",
+        "logical_time": 13,
+        "metadata": {
+          "stage_id": "stage_Ordered",
+          "status": "success",
+          "tool_id": "greet"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_Ordered:00000014:tool_invocation",
+        "event_kind": "tool_invocation",
+        "logical_time": 14,
+        "metadata": {
+          "provider_id": "probe@0.1.0",
+          "stage_id": "stage_Ordered",
+          "tool_id": "system_name"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_Ordered:00000021:tool_result",
+        "event_kind": "tool_result",
+        "logical_time": 21,
+        "metadata": {
+          "stage_id": "stage_Ordered",
+          "status": "success",
+          "tool_id": "system_name"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_Ordered:00000022:tool_invocation",
+        "event_kind": "tool_invocation",
+        "logical_time": 22,
+        "metadata": {
+          "provider_id": "probe@0.1.0",
+          "stage_id": "stage_Ordered",
+          "tool_id": "greet"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_Ordered:00000029:tool_result",
+        "event_kind": "tool_result",
+        "logical_time": 29,
+        "metadata": {
+          "stage_id": "stage_Ordered",
+          "status": "success",
+          "tool_id": "greet"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_Ordered:00000030:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 30,
+        "metadata": {
+          "stage_id": "stage_Ordered",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Ordered:00000031:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 31,
+        "metadata": {
+          "stage_id": "stage_Ordered",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Ordered:00000032:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 32,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_Ordered",
+          "status": "success",
+          "tool_invocations": 3
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Ordered:00000033:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 33,
+        "metadata": {
+          "next_stage_id": "stage_End",
+          "next_step_kind": "next_stage",
+          "stage_id": "stage_Ordered",
+          "termination_reason": ""
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000034:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 34,
+        "metadata": {
+          "stage_id": "stage_End"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000035:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 35,
+        "metadata": {
+          "stage_id": "stage_End"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000036:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 36,
+        "metadata": {
+          "stage_id": "stage_End",
+          "stage_type": "custom"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_End:00000037:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 37,
+        "metadata": {
+          "stage_id": "stage_End",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_End:00000038:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 38,
+        "metadata": {
+          "stage_id": "stage_End",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000039:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 39,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_End",
+          "status": "success",
+          "tool_invocations": 0
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000040:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 40,
+        "metadata": {
+          "next_stage_id": "",
+          "next_step_kind": "terminate_success",
+          "stage_id": "stage_End",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000041:runtime_loop_observability_end",
+        "event_kind": "runtime_loop_observability_end",
+        "logical_time": 41,
+        "metadata": {
+          "stage_id": "stage_End",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_End:00000042:runtime_loop_terminated",
+        "event_kind": "runtime_loop_terminated",
+        "logical_time": 42,
+        "metadata": {
+          "stage_id": "stage_End",
+          "status": "terminated",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      }
+    ]
+  },
+  "source_file": "tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f06_ordering.chord",
+  "trace_id": "8061bcf5-aba9-43a2-9bc4-fc4a9897392c"
+}

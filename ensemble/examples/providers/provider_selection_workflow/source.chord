@@ -12,13 +12,13 @@ chorus > ProviderSuite@1.0 {
 }
 
 scena > ProviderSelection@1.0.0 {
-  stage ResolveProvider {
-    tool provider_select(model: "upper-v1", persona: "analyst-core")
+  stage ResolveProvider: tool {
+    tool llm_generate(provider_id: "provider.default", prompt: "capability constraint resolution")
     goto InvokeProvider
   }
 
-  stage InvokeProvider {
-    tool provider_invoke(adapter: "upper-ops")
+  stage InvokeProvider: tool {
+    tool llm_generate(provider_id: "provider.default", prompt: "provider invocation result")
   }
 
   run {

@@ -12,18 +12,18 @@ chorus > OnboardingProviders@1.0 {
 }
 
 scena > OnboardingProviderPersona@1.0.0 {
-  stage ResolveProvider {
-    tool provider_select(model: "upper-v1", persona: "analyst-core")
+  stage ResolveProvider: tool {
+    tool llm_generate(provider_id: "provider.default", prompt: "analyst briefing request")
     goto ResolvePersona
   }
 
-  stage ResolvePersona {
-    tool persona_select(style: "deliberative", provider: "upper-ops")
+  stage ResolvePersona: tool {
+    tool llm_generate(provider_id: "provider.default", prompt: "deliberative persona response")
     goto Execute
   }
 
-  stage Execute {
-    tool provider_invoke(adapter: "upper-ops")
+  stage Execute: tool {
+    tool llm_generate(provider_id: "provider.default", prompt: "persona-aligned answer")
   }
 
   run {

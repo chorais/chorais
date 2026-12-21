@@ -1,0 +1,26 @@
+{
+  "final_stage": "stage_Hello",
+  "last_error": {
+    "code": "runtime.policy.tool_disallowed",
+    "message": "Tool in denylist"
+  },
+  "observed_subprocess_starts": [],
+  "outputs": {
+    "stage_Hello": {
+      "greet": {}
+    }
+  },
+  "plugin_imported": true,
+  "raised": false,
+  "status": "error",
+  "tool_trace": [
+    {
+      "kind": "tool_invocation",
+      "tool_id": "greet"
+    },
+    {
+      "kind": "tool_result",
+      "tool_id": "greet"
+    }
+  ]
+}

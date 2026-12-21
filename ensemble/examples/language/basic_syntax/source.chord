@@ -12,8 +12,8 @@ chorus > Suite@1.0 {
 }
 
 scena > BasicSyntax@1.0.0 {
-  stage Start {
-    tool bootstrap(mode: "safe")
+  stage Start: tool {
+    tool llm_generate(provider_id: "provider.default", prompt: "basic syntax probe")
     goto Finish
   }
 

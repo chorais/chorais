@@ -1,0 +1,306 @@
+{
+  "envelope_type": "runtime.error",
+  "envelope_version": 1,
+  "execution_id": "b47fda7f-ff7d-4118-8b13-7f1cf227f50a",
+  "namespace": "exec/b47fda7f-ff7d-4118-8b13-7f1cf227f50a",
+  "runtime_result": {
+    "accumulated_outputs": {
+      "__last_error__": {
+        "code": "runtime.tool.invocation_failed",
+        "message": "greet requires exactly one string argument 'value'; got int 42 (typed fail-closed validation \u2014 \u00a78.2)",
+        "metadata": {
+          "error": {
+            "code": "runtime.tool.invocation_failed",
+            "error_code": "runtime.tool.invocation_failed",
+            "error_message": "greet requires exactly one string argument 'value'; got int 42 (typed fail-closed validation \u2014 \u00a78.2)",
+            "error_type": "execution_error",
+            "message": "greet requires exactly one string argument 'value'; got int 42 (typed fail-closed validation \u2014 \u00a78.2)",
+            "metadata": {
+              "backend_route": "probe@0.1.0:greet:tool",
+              "error_code": "runtime.tool.invocation_failed",
+              "error_message": "greet requires exactly one string argument 'value'; got int 42 (typed fail-closed validation \u2014 \u00a78.2)",
+              "error_type": "execution_error",
+              "provider_id": "probe@0.1.0",
+              "tool_id": "greet",
+              "ws7_causal_reference": "error-origin:provider:ProbeOperationError:greet",
+              "ws7_origin_subsystem": "provider",
+              "ws7_original_code": "ProbeOperationError"
+            },
+            "origin": "workspace_adapter",
+            "severity": "error"
+          },
+          "provider_id": "probe@0.1.0",
+          "recoverability_class": "FAIL_STOP",
+          "tool_id": "greet",
+          "upstream_metadata": {
+            "backend_route": "probe@0.1.0:greet:tool",
+            "error_code": "runtime.tool.invocation_failed",
+            "error_message": "greet requires exactly one string argument 'value'; got int 42 (typed fail-closed validation \u2014 \u00a78.2)",
+            "error_type": "execution_error",
+            "provider_id": "probe@0.1.0",
+            "tool_id": "greet",
+            "ws7_causal_reference": "error-origin:provider:ProbeOperationError:greet",
+            "ws7_origin_subsystem": "provider",
+            "ws7_original_code": "ProbeOperationError"
+          }
+        },
+        "origin": "workspace_adapter",
+        "severity": "error"
+      },
+      "stage_BadArgs": {
+        "greet": {}
+      }
+    },
+    "canonical_errors": [
+      {
+        "code": "runtime.tool.invocation_failed",
+        "message": "greet requires exactly one string argument 'value'; got int 42 (typed fail-closed validation \u2014 \u00a78.2)",
+        "metadata": {
+          "error": {
+            "code": "runtime.tool.invocation_failed",
+            "error_code": "runtime.tool.invocation_failed",
+            "error_message": "greet requires exactly one string argument 'value'; got int 42 (typed fail-closed validation \u2014 \u00a78.2)",
+            "error_type": "execution_error",
+            "message": "greet requires exactly one string argument 'value'; got int 42 (typed fail-closed validation \u2014 \u00a78.2)",
+            "metadata": {
+              "backend_route": "probe@0.1.0:greet:tool",
+              "error_code": "runtime.tool.invocation_failed",
+              "error_message": "greet requires exactly one string argument 'value'; got int 42 (typed fail-closed validation \u2014 \u00a78.2)",
+              "error_type": "execution_error",
+              "provider_id": "probe@0.1.0",
+              "tool_id": "greet",
+              "ws7_causal_reference": "error-origin:provider:ProbeOperationError:greet",
+              "ws7_origin_subsystem": "provider",
+              "ws7_original_code": "ProbeOperationError"
+            },
+            "origin": "workspace_adapter",
+            "severity": "error"
+          },
+          "provider_id": "probe@0.1.0",
+          "recoverability_class": "FAIL_STOP",
+          "tool_id": "greet",
+          "upstream_metadata": {
+            "backend_route": "probe@0.1.0:greet:tool",
+            "error_code": "runtime.tool.invocation_failed",
+            "error_message": "greet requires exactly one string argument 'value'; got int 42 (typed fail-closed validation \u2014 \u00a78.2)",
+            "error_type": "execution_error",
+            "provider_id": "probe@0.1.0",
+            "tool_id": "greet",
+            "ws7_causal_reference": "error-origin:provider:ProbeOperationError:greet",
+            "ws7_origin_subsystem": "provider",
+            "ws7_original_code": "ProbeOperationError"
+          }
+        },
+        "origin": "workspace_adapter",
+        "severity": "error"
+      }
+    ],
+    "debug_snapshots": [],
+    "final_stage_id": "stage_BadArgs",
+    "memory_deltas": {
+      "stage_BadArgs": []
+    },
+    "observability_report": {
+      "diagnostics": {
+        "entry_stage_id": "stage_BadArgs",
+        "initial_logical_time": 1,
+        "stage_metrics": {
+          "stage_BadArgs": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "error",
+            "tool_invocations": 2
+          }
+        },
+        "stage_status_counts": {
+          "error": 1
+        },
+        "tool_invocation_metric": {
+          "counter_derived": 2,
+          "note": "Ratified per-attempt ordinal counter (HITL-3 Batch M S4/S6) increments at stage-executor and tool-invoker layers; this metric counts actual tool_invocation trace events.",
+          "source": "trace_events:tool_invocation",
+          "value": 1
+        }
+      },
+      "logical_time_end": 20,
+      "policy_violations": 0,
+      "routing_decisions": 1,
+      "termination_reason": "unhandled_error",
+      "total_memory_operations": 0,
+      "total_stages_executed": 1,
+      "total_tool_invocations": 1
+    },
+    "state_transition_snapshot": {
+      "records": [],
+      "state": {
+        "accumulated_outputs": {},
+        "current_stage_id": "stage_BadArgs",
+        "logical_time": 0,
+        "memory_deltas": {},
+        "recursion_depth": 0,
+        "stage_counter": 0,
+        "stage_locals": {},
+        "terminated": false,
+        "tool_invocation_counter": 0
+      },
+      "transition_digests": []
+    },
+    "status": "error",
+    "termination_reason": "unhandled_error",
+    "trace": [
+      {
+        "event_id": "runtime_loop:00000001:runtime_loop_start",
+        "event_kind": "runtime_loop_start",
+        "logical_time": 1,
+        "metadata": {
+          "canonical_runtime_step_ids": [
+            "plan:stage_BadArgs",
+            "plan:stage_End"
+          ],
+          "entry_stage_id": "stage_BadArgs",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "runtime_loop:00000002:runtime_loop_observability_start",
+        "event_kind": "runtime_loop_observability_start",
+        "logical_time": 2,
+        "metadata": {
+          "entry_stage_id": "stage_BadArgs",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_BadArgs:00000003:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 3,
+        "metadata": {
+          "stage_id": "stage_BadArgs"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_BadArgs:00000004:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 4,
+        "metadata": {
+          "stage_id": "stage_BadArgs"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_BadArgs:00000005:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 5,
+        "metadata": {
+          "stage_id": "stage_BadArgs",
+          "stage_type": "tool"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_BadArgs:00000006:tool_invocation",
+        "event_kind": "tool_invocation",
+        "logical_time": 6,
+        "metadata": {
+          "provider_id": "probe@0.1.0",
+          "stage_id": "stage_BadArgs",
+          "tool_id": "greet"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_BadArgs:00000013:tool_result",
+        "event_kind": "tool_result",
+        "logical_time": 13,
+        "metadata": {
+          "stage_id": "stage_BadArgs",
+          "status": "error",
+          "tool_id": "greet"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_BadArgs:00000014:error_raised",
+        "event_kind": "error_raised",
+        "logical_time": 14,
+        "metadata": {
+          "code": "runtime.tool.invocation_failed",
+          "origin": "workspace_adapter",
+          "stage_id": "stage_BadArgs"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_BadArgs:00000015:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 15,
+        "metadata": {
+          "stage_id": "stage_BadArgs",
+          "status": "error"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_BadArgs:00000016:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 16,
+        "metadata": {
+          "stage_id": "stage_BadArgs",
+          "status": "error"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_BadArgs:00000017:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 17,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_BadArgs",
+          "status": "error",
+          "tool_invocations": 1
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_BadArgs:00000018:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 18,
+        "metadata": {
+          "next_stage_id": "",
+          "next_step_kind": "terminate_error",
+          "stage_id": "stage_BadArgs",
+          "termination_reason": "unhandled_error"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_BadArgs:00000019:runtime_loop_observability_end",
+        "event_kind": "runtime_loop_observability_end",
+        "logical_time": 19,
+        "metadata": {
+          "stage_id": "stage_BadArgs",
+          "termination_reason": "unhandled_error"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_BadArgs:00000020:runtime_loop_terminated",
+        "event_kind": "runtime_loop_terminated",
+        "logical_time": 20,
+        "metadata": {
+          "stage_id": "stage_BadArgs",
+          "status": "error",
+          "termination_reason": "unhandled_error"
+        },
+        "source": "runtime_loop"
+      }
+    ]
+  },
+  "source_file": "tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f09_invalid_args.chord",
+  "trace_id": "908aab35-b771-4ab5-893d-197aadf622ec"
+}

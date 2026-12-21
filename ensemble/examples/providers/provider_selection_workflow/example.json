@@ -3,7 +3,7 @@
   "domain": "providers",
   "order": 30,
   "title": "Provider Registry: Deterministic Selection",
-  "description": "Demonstrates deterministic provider loading, capability resolution, and stable lexical selection.",
+  "description": "Demonstrates deterministic provider loading, capability resolution, stable lexical selection, and anchored tool stages with explicit provider hints.",
   "tags": [
     "providers",
     "capability-resolution",

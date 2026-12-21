@@ -12,8 +12,8 @@ chorus > LibrarySuite@1.0 {
 }
 
 scena > TemplateTwoStage@1.0.0 {
-  stage Source {
-    tool transform(mode: "expand")
+  stage Source: tool {
+    tool chunk(provider_id: "provider.default", text: "template source body", max_chars: 64)
     goto Sink
   }
 

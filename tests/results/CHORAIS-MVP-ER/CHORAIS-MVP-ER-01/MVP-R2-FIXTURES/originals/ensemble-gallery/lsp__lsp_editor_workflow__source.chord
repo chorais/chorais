@@ -1,0 +1,27 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > LspSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > LspWorkflow@1.0.0 {
+  stage Start {
+    tool bootstrap(mode: "safe")
+    goto Review
+  }
+
+  stage Review {
+    tool check(mode: "strict")
+  }
+
+  run {
+    chorus: LspSuite@1.0
+  }
+}

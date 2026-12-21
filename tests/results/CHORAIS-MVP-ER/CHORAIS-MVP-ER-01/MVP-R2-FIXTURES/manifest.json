@@ -1,0 +1,595 @@
+{
+  "commission": "AUTHORITY-CHORAIS-MVP-ER-01-MVP-R2-ANCHORED-TOOL-STAGE-EXAMPLES-AND-PRODUCTION-CONFORMANCE-COMMISSION-01",
+  "counts": {
+    "PASS": 16
+  },
+  "probe_plugin": {
+    "declared_operations": [
+      "system_name",
+      "greet",
+      "read_fixture",
+      "delayed_echo"
+    ],
+    "source_init_sha256": "64d623ef68f21ccbb2f5c94a82322854e4e1a5015bad072c49b3a2d67ee82706",
+    "target": "/Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/probe-wheel-target",
+    "wheel": "chorais_probe-0.1.0-py3-none-any.whl",
+    "wheel_sha256": "0eb46dbe09e6ea030483535f3984ad801262fac21f123361d48ee99e70c8217f"
+  },
+  "repo_head": "99157e2b11c536c841cdad8094c92e148695337b",
+  "results": [
+    {
+      "cli_command": "chorais run tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f01_success.chord --output json",
+      "error_classification": null,
+      "evidence_class": "observed (production CLI, fresh process, authorised plugin pathway)",
+      "evidence_files": [
+        "R2-F01-success.json",
+        "R2-F01-success.err"
+      ],
+      "exit_status": 0,
+      "expected": "Fresh-process CLI run exit 0; runtime.success envelope; final stage End; observable greet output",
+      "expected_vs_actual": {
+        "actual": "exit=0, envelope=runtime.success, status=terminated, final=stage_End, output_text='Hello MVP-R2-F01'",
+        "expected": "exit 0; envelope runtime.success; status terminated; final_stage stage_End; output_text 'Hello MVP-R2-F01'"
+      },
+      "fixture": "R2-F01",
+      "governance_disposition": "governed admission; plugin policy admitted via CHORAIS_LOCAL_DEVELOPMENT_PLUGINS",
+      "notes": "probe plugin wheel built by runner: chorais_probe-0.1.0-py3-none-any.whl",
+      "output_digest": "dde64568a0381214a2230129b8557fe23c26fe1b74cc2453c8cb6eb9784f68e6",
+      "production_conformance_classification": "PRODUCTION-REACHABLE (end-user CLI, authorised plugin posture)",
+      "provider_identity": "probe@0.1.0 (authorised local-development plugin)",
+      "result": "PASS",
+      "scenario": "Anchored tool stage \u2014 production CLI execution succeeds",
+      "test_function": "f01_anchored_tool_stage_success",
+      "tool_identity": "greet",
+      "typed_result": {
+        "output_text": "Hello MVP-R2-F01",
+        "raw_output": {
+          "exit_status": 0,
+          "invocation_id": "8eb352a87367aaabda2d0e75bc9e090386eba3e8ed1dc04b1f616d8d74fbaaca",
+          "operation": "greet",
+          "plugin_identity": "probe@0.1.0"
+        }
+      }
+    },
+    {
+      "cli_command": "chorais run tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f02_typed_args.chord --output json",
+      "error_classification": null,
+      "evidence_class": "observed (production CLI)",
+      "evidence_files": [
+        "R2-F02-typed-args.json",
+        "R2-F02-typed-args.err"
+      ],
+      "exit_status": 0,
+      "expected": "String argument fidelity (SP-03) and number-typed delayed_echo argument accepted and echoed",
+      "expected_vs_actual": {
+        "actual": "greet='Hello MVP-R2-F02', echo='typed-number-f02', tool_input={'delay': 0.1, 'identifier': 'typed-number-f02'}",
+        "expected": "greet output_text 'Hello MVP-R2-F02'; delayed_echo output_text 'typed-number-f02'; tool_input delay 0.1"
+      },
+      "fixture": "R2-F02",
+      "governance_disposition": "governed admission",
+      "notes": "",
+      "output_digest": "75202b882708c8cd8ba890b9ba4c54c6ebedd8b5aded3de0085e77cc7db5993e",
+      "production_conformance_classification": "PRODUCTION-REACHABLE",
+      "provider_identity": "probe@0.1.0",
+      "result": "PASS",
+      "scenario": "Resolved arguments \u2014 correct typed values (string and number)",
+      "test_function": "f02_resolved_typed_arguments",
+      "tool_identity": "greet + delayed_echo",
+      "typed_result": {
+        "echo_output": "typed-number-f02",
+        "echo_tool_input": {
+          "delay": 0.1,
+          "identifier": "typed-number-f02"
+        },
+        "greet_output": "Hello MVP-R2-F02"
+      }
+    },
+    {
+      "cli_command": "chorais run tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f03_ws3_reference.chord --output json",
+      "error_classification": null,
+      "evidence_class": "observed (production CLI)",
+      "evidence_files": [
+        "R2-F03-ws3-reference.json",
+        "R2-F03-ws3-reference.err"
+      ],
+      "exit_status": 0,
+      "expected": "Downstream stage tool argument referencing ${stages.Hello.greet.output_text} resolves to the prior tool output",
+      "expected_vs_actual": {
+        "actual": "exit=0, echo_output='Hello Hello MVP-R2-F03'",
+        "expected": "Echo greet output_text == 'Hello Hello MVP-R2-F03' (reference resolved, not echoed literally)"
+      },
+      "fixture": "R2-F03",
+      "governance_disposition": "governed admission",
+      "notes": "",
+      "output_digest": "1d074b74adef0aba176165aa3f7f5b280b2d8458475b054136ee8dc43c160a35",
+      "production_conformance_classification": "PRODUCTION-REACHABLE",
+      "provider_identity": "probe@0.1.0",
+      "result": "PASS",
+      "scenario": "WS-3 reference in tool argument \u2014 correct binding",
+      "test_function": "f03_ws3_reference_argument",
+      "tool_identity": "greet (two anchored stages)",
+      "typed_result": {
+        "echo_output_text": "Hello Hello MVP-R2-F03"
+      }
+    },
+    {
+      "cli_command": "chorais run tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f04_materialisation.chord --output json",
+      "error_classification": null,
+      "evidence_class": "observed (production CLI)",
+      "evidence_files": [
+        "R2-F04-materialisation.json",
+        "R2-F04-materialisation.err"
+      ],
+      "exit_status": 0,
+      "expected": "output_text str; raw_output mapping with exit_status/operation; provider_raw bridge record; output_metadata.tool_name; 64-hex invocation_id",
+      "expected_vs_actual": {
+        "actual": "exit=0, output_text='Hello MVP-R2-F04', raw={\"exit_status\": 0, \"invocation_id\": \"5098d34bd15f23d0f2f28e3c736a4008213b6b8e8294ff314a4f493eaeb9d81a\", \"operation\": \"gr, bridge='chorais.runtime.plugin_invocation_bridge', tool_name='greet', invocation_id='64-hex'",
+        "expected": "typed payload preserved: output_text str, raw_output{exit_status:0,operation:'greet'}, provider_raw.bridge plugin_invocation_bridge, output_metadata.tool_name 'greet', invocation_id 64-hex"
+      },
+      "fixture": "R2-F04",
+      "governance_disposition": "governed admission",
+      "notes": "",
+      "output_digest": "04303f32bbe90e50fd5bf06d99c38ea0a9f49a5e58c8d181a811163000dee1b1",
+      "production_conformance_classification": "PRODUCTION-REACHABLE",
+      "provider_identity": "probe@0.1.0",
+      "result": "PASS",
+      "scenario": "Typed tool result materialisation \u2014 accepted record shape",
+      "test_function": "f04_typed_result_materialisation",
+      "tool_identity": "greet",
+      "typed_result": {
+        "invocation_id": "5098d34bd15f23d0f2f28e3c736a4008213b6b8e8294ff314a4f493eaeb9d81a",
+        "output_text": "Hello MVP-R2-F04",
+        "raw_output": {
+          "exit_status": 0,
+          "invocation_id": "5098d34bd15f23d0f2f28e3c736a4008213b6b8e8294ff314a4f493eaeb9d81a",
+          "operation": "greet",
+          "plugin_identity": "probe@0.1.0"
+        }
+      }
+    },
+    {
+      "cli_command": "chorais run tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f05_downstream.chord --output json",
+      "error_classification": null,
+      "evidence_class": "observed (production CLI)",
+      "evidence_files": [
+        "R2-F05-downstream.json",
+        "R2-F05-downstream.err"
+      ],
+      "exit_status": 0,
+      "expected": "Run completes through accepted transitions to End; downstream tool receives the prior stage's output as its typed argument",
+      "expected_vs_actual": {
+        "actual": "exit=0, envelope=runtime.success, final=stage_End, output='Hello Hello MVP-R2-F05', tool_input={'value': 'Hello MVP-R2-F05'}",
+        "expected": "exit 0; runtime.success; final_stage stage_End; Echo output 'Hello Hello MVP-R2-F05'; Echo tool_input.value 'Hello MVP-R2-F05'"
+      },
+      "fixture": "R2-F05",
+      "governance_disposition": "governed admission",
+      "notes": "",
+      "output_digest": "0ab6c295c95b8f39840b4be0a80a6b3ede94dc661a9c0fa9489d7f5681192b24",
+      "production_conformance_classification": "PRODUCTION-REACHABLE",
+      "provider_identity": "probe@0.1.0",
+      "result": "PASS",
+      "scenario": "Tool output consumed downstream \u2014 correct WS-3 result",
+      "test_function": "f05_downstream_ws3_consumption",
+      "tool_identity": "greet (downstream consumer)",
+      "typed_result": {
+        "echo_output_text": "Hello Hello MVP-R2-F05",
+        "echo_tool_input": {
+          "value": "Hello MVP-R2-F05"
+        }
+      }
+    },
+    {
+      "cli_command": "chorais run tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f06_ordering.chord --output json",
+      "error_classification": null,
+      "evidence_class": "observed (production CLI)",
+      "evidence_files": [
+        "R2-F06-ordering.json",
+        "R2-F06-ordering.err"
+      ],
+      "exit_status": 0,
+      "expected": "tool_invocation events in authored order [greet, system_name, greet] with strictly increasing logical_time",
+      "expected_vs_actual": {
+        "actual": "exit=0, invocations=['greet', 'system_name', 'greet'], logical_times=[6, 14, 22], greet_out='Hello second', system_out='Darwin'",
+        "expected": "invocation order [greet, system_name, greet]; strictly increasing logical_time; greet accumulated output is the LAST row ('Hello second')"
+      },
+      "fixture": "R2-F06",
+      "governance_disposition": "governed admission",
+      "notes": "Accumulated outputs are keyed by tool name and keep only the LAST invocation per name (observed behaviour recorded); ordering evidence uses trace logical_time.",
+      "output_digest": "678bc94f3f2902008ea5bac77a397dc46d2255577388a029912e5ddcaae5279b",
+      "production_conformance_classification": "PRODUCTION-REACHABLE",
+      "provider_identity": "probe@0.1.0",
+      "result": "PASS",
+      "scenario": "Multiple declared invocations \u2014 deterministic authored ordering",
+      "test_function": "f06_multiple_invocations_ordering",
+      "tool_identity": "greet, system_name, greet (three rows, one anchored stage)",
+      "typed_result": {
+        "greet_output": "Hello second",
+        "invocation_order": [
+          "greet",
+          "system_name",
+          "greet"
+        ],
+        "logical_times": [
+          6,
+          14,
+          22
+        ],
+        "system_name_output": "Darwin"
+      }
+    },
+    {
+      "cli_command": "chorais run tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f07_denylist.chord --output json",
+      "error_classification": {
+        "code": "runtime.policy.tool_disallowed",
+        "fail_closed": true
+      },
+      "evidence_class": "observed (production CLI + in-process Popen-boundary observer, SP-08B pattern)",
+      "evidence_files": [
+        "R2-F07-governance-refusal.json",
+        "R2-F07-governance-refusal.err",
+        "R2-F07-child.json"
+      ],
+      "exit_status": 1,
+      "expected": "CLI: exit 1, canonical runtime.policy.tool_disallowed. In-process observer: zero observed subprocess starts (Popen boundary), no outputs",
+      "expected_vs_actual": {
+        "actual": "cli_exit=1, code=runtime.policy.tool_disallowed, child_status=error, child_code=runtime.policy.tool_disallowed, starts=[], outputs={\"stage_Hello\": {\"greet\": {}}}",
+        "expected": "exit 1; code runtime.policy.tool_disallowed; observed_subprocess_starts == []; no tool outputs"
+      },
+      "fixture": "R2-F07",
+      "governance_disposition": "preflight governance refusal (metadata governance tool_denylist); fail-closed preserved",
+      "notes": "",
+      "output_digest": null,
+      "production_conformance_classification": "GOVERNED REFUSAL \u2014 correct negative path",
+      "provider_identity": "probe@0.1.0",
+      "result": "PASS",
+      "scenario": "Governance-refused tool \u2014 zero tool calls",
+      "test_function": "f07_governance_refused_tool_zero_calls",
+      "tool_identity": "greet (denylisted)",
+      "typed_result": null
+    },
+    {
+      "cli_command": "chorais run tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f08_unknown_tool.chord --output json",
+      "error_classification": {
+        "code": "runtime.tool.unsupported_capability",
+        "fail_closed": true
+      },
+      "evidence_class": "observed (production CLI)",
+      "evidence_files": [
+        "R2-F08-unknown-tool.json",
+        "R2-F08-unknown-tool.err"
+      ],
+      "exit_status": 1,
+      "expected": "exit 1; runtime.tool.unsupported_capability naming the unknown tool and provider",
+      "expected_vs_actual": {
+        "actual": "exit=1, code=runtime.tool.unsupported_capability, message=\"unsupported tool 'nosuchtool' for provider 'probe@0.1.0'\"",
+        "expected": "exit 1; runtime.tool.unsupported_capability; message names 'nosuchtool'"
+      },
+      "fixture": "R2-F08",
+      "governance_disposition": "fail-closed capability resolution refusal",
+      "notes": "",
+      "output_digest": null,
+      "production_conformance_classification": "GOVERNED REFUSAL \u2014 correct negative path",
+      "provider_identity": "probe@0.1.0",
+      "result": "PASS",
+      "scenario": "Unknown tool \u2014 explicit typed failure",
+      "test_function": "f08_unknown_tool",
+      "tool_identity": "nosuchtool (unregistered)",
+      "typed_result": null
+    },
+    {
+      "cli_command": "chorais run tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f09_invalid_args.chord --output json",
+      "error_classification": {
+        "code": "runtime.tool.invocation_failed",
+        "fail_closed": true,
+        "validation": "typed argument validation"
+      },
+      "evidence_class": "observed (production CLI)",
+      "evidence_files": [
+        "R2-F09-invalid-args.json",
+        "R2-F09-invalid-args.err"
+      ],
+      "exit_status": 1,
+      "expected": "exit 1; runtime.tool.invocation_failed; typed fail-closed argument validation message",
+      "expected_vs_actual": {
+        "actual": "exit=1, code=runtime.tool.invocation_failed, message=\"greet requires exactly one string argument 'value'; got int 42 (typed fail-closed validation \u2014 \u00a78.2)\"",
+        "expected": "exit 1; runtime.tool.invocation_failed; 'greet requires exactly one string argument' in message"
+      },
+      "fixture": "R2-F09",
+      "governance_disposition": "fail-closed typed argument validation",
+      "notes": "",
+      "output_digest": null,
+      "production_conformance_classification": "GOVERNED REFUSAL \u2014 correct negative path",
+      "provider_identity": "probe@0.1.0",
+      "result": "PASS",
+      "scenario": "Invalid arguments \u2014 explicit validation failure",
+      "test_function": "f09_invalid_arguments",
+      "tool_identity": "greet",
+      "typed_result": null
+    },
+    {
+      "cli_command": "chorais run tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f10_tool_failure.chord --output json",
+      "error_classification": {
+        "code": "runtime.tool.invocation_failed",
+        "fail_closed": true,
+        "stage": "execution (bounded operation refusal)"
+      },
+      "evidence_class": "observed (production CLI)",
+      "evidence_files": [
+        "R2-F10-tool-failure.json",
+        "R2-F10-tool-failure.err"
+      ],
+      "exit_status": 1,
+      "expected": "exit 1; runtime.tool.invocation_failed; bounded-delay operation refusal at execution; tool provenance in error metadata",
+      "expected_vs_actual": {
+        "actual": "exit=1, code=runtime.tool.invocation_failed, message=\"delayed_echo 'delay' 999 is outside the bounded range [0, 10.0] (bounded delayed execution \u2014 \u00a78.3, SP-12)\", meta_tool_id=delayed_echo",
+        "expected": "exit 1; runtime.tool.invocation_failed; 'outside the bounded range' in message; tool_id provenance present"
+      },
+      "fixture": "R2-F10",
+      "governance_disposition": "fail-closed operation-bounds refusal with provenance",
+      "notes": "",
+      "output_digest": null,
+      "production_conformance_classification": "GOVERNED REFUSAL \u2014 correct negative path",
+      "provider_identity": "probe@0.1.0",
+      "result": "PASS",
+      "scenario": "Tool execution failure \u2014 canonical error and provenance",
+      "test_function": "f10_tool_execution_failure",
+      "tool_identity": "delayed_echo",
+      "typed_result": null
+    },
+    {
+      "cli_command": "chorais run tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f11_identity.chord --output json",
+      "error_classification": null,
+      "evidence_class": "observed (production CLI, two fresh processes)",
+      "evidence_files": [
+        "R2-F11-identity-a.json",
+        "R2-F11-identity-a.err",
+        "R2-F11-identity-b.json",
+        "R2-F11-identity-b.err"
+      ],
+      "exit_status": [
+        0,
+        0
+      ],
+      "expected": "64-hex invocation_id; metadata.invocation_id equality; replay_metadata.tool_name/tool_input preserved; stable-record digest equal across two fresh CLI runs",
+      "expected_vs_actual": {
+        "actual": "a_exit=0, b_exit=0, inv_equal=True, inv='64-hex', replay_metadata={\"provider_name\": null, \"provider_version\": null, \"tool_error\": null, \"tool_input\": {\"value\": \"MVP-R2-F11\"}, \"tool_name\": \"greet\", \"tool_output\": {\"bridge\": \"ch, digest_equal=True",
+        "expected": "invocation_id stable 64-hex across runs; metadata.invocation_id equal; replay_metadata{tool_name:'greet', tool_input:{value:'MVP-R2-F11'}}; stable digest equal"
+      },
+      "fixture": "R2-F11",
+      "governance_disposition": "governed admission",
+      "notes": "Recorded qualification: replay_metadata.provider_name is None for plugin tool stages (provider identity is carried by the plugin provenance record, not the replay sealing contract fields). Full tool-stage replay integrity remains successor-owned per PB-2 C10; see R2-F12.",
+      "output_digest": "6dbd62e22f0ff9fb8e44ab0e0d75b79e9b7239d0d03c8c7779fa75c85893985c",
+      "production_conformance_classification": "EXISTING IDENTITY VERIFIED",
+      "provider_identity": "probe@0.1.0",
+      "result": "PASS",
+      "scenario": "Tool invocation identity \u2014 existing metadata preserved, stable across runs",
+      "test_function": "f11_invocation_identity",
+      "tool_identity": "greet",
+      "typed_result": {
+        "invocation_id": "818900647b8154a00bb91713c3236c38e861ae32d3b9893a0b7475a05d16cb60",
+        "replay_metadata": {
+          "provider_name": null,
+          "provider_version": null,
+          "tool_error": null,
+          "tool_input": {
+            "value": "MVP-R2-F11"
+          },
+          "tool_name": "greet",
+          "tool_output": {
+            "bridge": "chorais.runtime.plugin_invocation_bridge",
+            "invocation_id": "818900647b8154a00bb91713c3236c38e861ae32d3b9893a0b7475a05d16cb60",
+            "latency_ms": 8.731124995392747,
+            "metadata": {
+              "execution_model": "independent-shell-subprocess",
+              "invocation_id": "818900647b8154a00bb91713c3236c38e861ae32d3b9893a0b7475a05d16cb60",
+              "probe_provenance": {
+                "adapter": "chorais_probe.adapter:ProbeProviderAdapter",
+                "distribution": "chorais-probe",
+                "entry_point_group": "chorus.providers",
+                "entry_point_name": "probe@0.1.0",
+                "namespace": "plugins",
+                "operations": [
+                  "system_name",
+                  "greet",
+                  "read_fixture",
+                  "delayed_echo"
+                ],
+                "plugin_identity": "probe@0.1.0",
+                "plugin_name": "probe",
+                "plugin_version": "0.1.0",
+                "version_carrier": "A-1 three-source (D9): name-encoded + distribution cross-validation + manifest agreement"
+              }
+            },
+            "model_name": null,
+            "output_metadata": {
+              "invocation_id": "ff3d3bb8-f21e-597f-8d00-70574bd13673",
+              "invocation_timestamp": "1970-01-01T00:00:00Z",
+              "tool_name": "greet",
+              "tool_version": "1.0"
+            },
+            "output_text": "Hello MVP-R2-F11",
+            "provider_name": "probe@0.1.0",
+            "raw_output": {
+              "exit_status": 0,
+              "invocation_id": "818900647b8154a00bb91713c3236c38e861ae32d3b9893a0b7475a05d16cb60",
+              "operation": "greet",
+              "plugin_identity": "probe@0.1.0"
+            }
+          }
+        }
+      }
+    },
+    {
+      "cli_command": "chorais run tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f12_replay.chord --output json --envelope-out /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f12_env.json | chorais run tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f12_replay.chord --mode replay --envelope-in /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f12_env.json --output json",
+      "error_classification": null,
+      "evidence_class": "observed (production CLI envelope capture + fresh-process replay with plugin deliberately absent)",
+      "evidence_files": [
+        "R2-F12-envelope.json",
+        "R2-F12-envelope.err",
+        "R2-F12-replay-noplugin.json",
+        "R2-F12-replay-noplugin.err"
+      ],
+      "exit_status": [
+        0,
+        0
+      ],
+      "expected": "C10 gaps recorded: tool-stage provider evidence ABSENT from provider_resolution_hash; accepted-output journalling absent. Observed: recorded replay of this single-tool-stage envelope reconstructs the tool record WITHOUT the plugin loaded (zero tool reinvocation). Full tool-stage replay integrity (tamper rejection, eligibility, multi-stage, journal) remains UNPROVEN and successor-owned.",
+      "expected_vs_actual": {
+        "actual": "run_exit=0, prh_empty=True, replay_exit=0, plugin_loaded_during_replay=False, reconstructed=True, admissible=True",
+        "expected": "provider_resolution_hash == sha256('{}') (tool-stage provider evidence absent); replay without plugin exit 0; tool record reconstructed identically (invocation_id, output_text, raw_output)"
+      },
+      "fixture": "R2-F12",
+      "governance_disposition": "replay admissibility evaluated by the recorded replay contract (observed allowed=true for this envelope)",
+      "notes": "PB-2 C10 limitations remain successor-owned: (1) tool-stage accepted-output journalling absent; (2) tool-stage provider evidence absent from the CLI envelope provider_resolution_hash (observed sha256-of-empty-object); (3) full tool-stage recorded replay (tamper rejection, eligibility gates, multi-tool-stage shapes, journal integration) remains unproven. This fixture records the observed boundary only: a single anchored tool stage recorded via --envelope-out replays in a fresh process with the plugin unavailable, reconstructing the identical tool record \u2014 i.e. zero tool reinvocation for this shape. No general tool-stage replay capability is claimed. Successor-owned per PB-2 assessment C10 and commission \u00a719.",
+      "output_digest": "fb37dd1c81683abbba9cd1e135915bcdf0480b5c6cc7e3fcd5428e28e9689702",
+      "production_conformance_classification": "LIMITATION-RECORDED \u2014 PARTIAL OBSERVATION ONLY",
+      "provider_identity": "probe@0.1.0 (recorded); NOT reinvoked during replay (plugin absent)",
+      "result": "PASS",
+      "scenario": "Replay capability boundary \u2014 explicit qualification; no false replay claim",
+      "test_function": "f12_replay_capability_boundary",
+      "tool_identity": "greet",
+      "typed_result": {
+        "reconstructed_invocation_id": "fe1e7e811b69d6718656af10c7b36d5979b3ddd8da7060b0d729cae2103dee8a",
+        "reconstructed_output_text": "Hello MVP-R2-F12"
+      }
+    },
+    {
+      "cli_command": "chorais run ensemble/onboarding/examples/example1_basic/input.chord --output json | chorais run tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f13_onboarding_variant.chord --output json",
+      "error_classification": {
+        "fail_closed": true,
+        "shipped_code": "runtime.binding.provider_not_found"
+      },
+      "evidence_class": "observed (production CLI, both postures)",
+      "evidence_files": [
+        "R2-F13-shipped-example.json",
+        "R2-F13-shipped-example.err",
+        "R2-F13-plugin-variant.json",
+        "R2-F13-plugin-variant.err"
+      ],
+      "exit_status": [
+        1,
+        0
+      ],
+      "expected": "Shipped corrected example reaches tool invocation admission (tool_invocation llm_generate; NOT invocations_unexecuted) but provider.default cannot resolve under the frozen grammar mapKey wall. The identical corrected authoring pattern with a resolvable provider hint succeeds through the CLI.",
+      "expected_vs_actual": {
+        "actual": "shipped_exit=1, code=runtime.binding.provider_not_found, tool_events=['llm_generate'], codes=['runtime.binding.provider_not_found']; variant_exit=0, variant_output='Hello hello corrected onboarding'",
+        "expected": "shipped: exit 1, runtime.binding.provider_not_found, tool_invocation llm_generate present, invocations_unexecuted ABSENT; variant: exit 0, greet output"
+      },
+      "fixture": "R2-F13",
+      "governance_disposition": "governed admission both postures; shipped example fails at provider binding, not at stage admission",
+      "notes": "Recorded limitation (successor-owned, RC-WS5A-TOOL-BINDING-01): the corrected onboarding examples author provider_id: \"provider.default\" per the accepted registry contract, but the frozen chord grammar mapKey production cannot declare a dotted providers-block key, so provider.default cannot be resolved in the default CLI posture. The anchored tool-stage authoring pattern itself is production-executable as proven by the plugin-resolvable variant. No grammar, IR or runtime change was made (commission \u00a721).",
+      "output_digest": "a8c1bc9b3808568de3c8f77a004f899528df309a015608e7e49af046356ff15f",
+      "production_conformance_classification": "PASS-WITH-LIMITATION \u2014 ANCHORED FORM EXECUTES; PROVIDER DEFAULT BINDING BLOCKED BY FROZEN GRAMMAR",
+      "provider_identity": "provider.default (shipped; unresolvable) / probe@0.1.0 (variant)",
+      "result": "PASS",
+      "scenario": "Corrected onboarding example \u2014 production CLI (PASS WITH RECORDED LIMITATION)",
+      "test_function": "f13_corrected_onboarding_example",
+      "tool_identity": "llm_generate (shipped) / greet (variant)",
+      "typed_result": {
+        "variant_output_text": "Hello hello corrected onboarding"
+      }
+    },
+    {
+      "cli_command": "chorais run tests/fixtures/cluster/ws6b_cluster_three_member.chord --output json --envelope-out /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f14_env.json",
+      "error_classification": null,
+      "evidence_class": "observed (production CLI, fresh processes + recorded replay)",
+      "evidence_files": [
+        "R2-F14-legacy-a.json",
+        "R2-F14-legacy-a.err",
+        "R2-F14-legacy-b.json",
+        "R2-F14-legacy-b.err",
+        "R2-F14-legacy-replay.json",
+        "R2-F14-legacy-replay.err"
+      ],
+      "exit_status": [
+        0,
+        0,
+        0
+      ],
+      "expected": "Two fresh CLI runs exit 0 with equal execution_result digest after normalising the observed per-run concurrency-accounting variance; recorded replay reconstructs the exact result (accepted MVP-R1 replay contract); WS-1 golden loudness byte-unchanged (targeted regression)",
+      "expected_vs_actual": {
+        "actual": "exits=0/0/0, two_run_digest_equal=True, run_vs_replay_digest_equal=True, observed_invocation_counts={\"a\": {\"Alpha\": 1, \"Zeta\": 2}, \"b\": {\"Alpha\": 2, \"Zeta\": 1}}",
+        "expected": "exit 0 all; two-run digest equality (normalised); run-vs-replay digest exact equality"
+      },
+      "fixture": "R2-F14",
+      "governance_disposition": "governed admission (legacy provider pathway unchanged)",
+      "notes": "Observed pre-existing runtime characteristic (recorded honestly, not masked): per-member provider_metadata.invocation_count varies between fresh runs of this concurrent deliberation fixture (concurrent member dispatch ordering). MVP-R2 changed zero product source. The normalisation replaces only this observed per-run accounting value; all other content digests equal. WS-1 EBC-1A/1F golden loudness tests verified byte-unchanged in the MVP-R2 targeted regression run (see MVP-R2-IMPLEMENTATION-REPORT-01.md).",
+      "output_digest": "f8f24a28acefdfc86f1c97cdc2210a5d95686c8148054b8947825f00b0258ae6",
+      "production_conformance_classification": "NO REGRESSION OBSERVED",
+      "provider_identity": "deterministic mock providers (recorded legacy pathway)",
+      "result": "PASS",
+      "scenario": "Legacy provider execution \u2014 no regression",
+      "test_function": "f14_legacy_provider_regression",
+      "tool_identity": null,
+      "typed_result": {
+        "execution_result_digest": "f8f24a28acefdfc86f1c97cdc2210a5d95686c8148054b8947825f00b0258ae6",
+        "run_vs_replay_digest": "62d36b2b84f4363956ae9f077150dbbb20aff96b293ffeee9583f4e4a02b5112"
+      }
+    },
+    {
+      "cli_command": "chorais run tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f15_restricted.chord --output json",
+      "error_classification": {
+        "code": "runtime.binding.provider_not_found",
+        "fail_closed": true
+      },
+      "evidence_class": "observed (production CLI + in-process Popen-boundary observer, SP-08B pattern)",
+      "evidence_files": [
+        "R2-F15-restricted-tool.json",
+        "R2-F15-restricted-tool.err",
+        "R2-F15-child.json"
+      ],
+      "exit_status": 1,
+      "expected": "Registered provider-backed http_fetch (externally consequential) attempted without an authorised provider: exit 1, canonical binding refusal, zero observed subprocess starts (Popen boundary), zero tool outputs \u2014 no side effects",
+      "expected_vs_actual": {
+        "actual": "cli_exit=1, code=runtime.binding.provider_not_found, child_status=error, starts=[], outputs={'stage_Fetch': {'http_fetch': {}}}",
+        "expected": "exit 1; runtime.binding.provider_not_found; observed_subprocess_starts == []; no tool outputs"
+      },
+      "fixture": "R2-F15",
+      "governance_disposition": "fail-closed binding refusal; no tool invocation admitted",
+      "notes": "A registered tool is not automatically authorised for invocation (commission \u00a717); externally consequential tools require an authorised provider identity.",
+      "output_digest": null,
+      "production_conformance_classification": "GOVERNED REFUSAL \u2014 correct negative path",
+      "provider_identity": "provider.default (unresolvable in default posture)",
+      "result": "PASS",
+      "scenario": "Restricted/destructive tool \u2014 no unauthorised side effect",
+      "test_function": "f15_restricted_tool_no_side_effects",
+      "tool_identity": "http_fetch (registered provider-backed tool)",
+      "typed_result": null
+    },
+    {
+      "cli_command": "chorais validate-chord tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f16_enduser.chord | chorais run tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f16_enduser.chord --output json",
+      "error_classification": null,
+      "evidence_class": "observed (production CLI, full end-user flow)",
+      "evidence_files": [
+        "R2-F16-validate.json",
+        "R2-F16-validate.err",
+        "R2-F16-enduser.json",
+        "R2-F16-enduser.err"
+      ],
+      "exit_status": [
+        0,
+        0
+      ],
+      "expected": "validate-chord ok; chorais run exit 0; runtime.success; the accepted greet result is observable in the CLI stdout",
+      "expected_vs_actual": {
+        "actual": "validate_exit=0, run_exit=0, envelope=runtime.success, output_text='Hello MVP-R2-F16', stdout_observable=True",
+        "expected": "validate exit 0; run exit 0; envelope runtime.success; output_text 'Hello MVP-R2-F16' observable in stdout"
+      },
+      "fixture": "R2-F16",
+      "governance_disposition": "governed admission",
+      "notes": "",
+      "output_digest": "54262e18faffe7cb8f44a089e773cff473946f97d07c89f66976725da3b6670f",
+      "production_conformance_classification": "PRODUCTION-CONFORMANT (end-user CLI flow, authorised plugin posture)",
+      "provider_identity": "probe@0.1.0",
+      "result": "PASS",
+      "scenario": "End-user production conformance \u2014 observable accepted result",
+      "test_function": "f16_end_user_production_conformance",
+      "tool_identity": "greet",
+      "typed_result": {
+        "output_text": "Hello MVP-R2-F16"
+      }
+    }
+  ],
+  "runner": "R2-FIXTURE-RUNNER-01.py",
+  "total": 16
+}

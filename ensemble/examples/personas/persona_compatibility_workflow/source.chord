@@ -12,13 +12,13 @@ chorus > PersonaSuite@1.0 {
 }
 
 scena > PersonaCompatibility@1.0.0 {
-  stage ResolvePersona {
-    tool persona_select(style: "deliberative", provider: "upper-ops")
+  stage ResolvePersona: tool {
+    tool llm_generate(provider_id: "provider.default", prompt: "deliberative analyst selection")
     goto ExecutePersona
   }
 
-  stage ExecutePersona {
-    tool persona_invoke(id: "analyst-core")
+  stage ExecutePersona: tool {
+    tool llm_generate(provider_id: "provider.default", prompt: "persona-compatible output")
   }
 
   run {

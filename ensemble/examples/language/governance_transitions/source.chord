@@ -12,13 +12,13 @@ chorus > Suite@1.0 {
 }
 
 scena > GovernanceTransitions@1.0.0 {
-  stage Guarded @policy(strict) {
-    tool check(mode: "strict")
+  stage Guarded: tool @policy(strict) {
+    tool llm_generate(provider_id: "provider.default", prompt: "guarded determination")
     goto Review
   }
 
-  stage Review {
-    tool audit(mode: "deterministic")
+  stage Review: tool {
+    tool llm_generate(provider_id: "provider.default", prompt: "deterministic audit")
     when should_finish -> Done
   }
 

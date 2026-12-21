@@ -12,13 +12,13 @@ chorus > LspSuite@1.0 {
 }
 
 scena > LspWorkflow@1.0.0 {
-  stage Start {
-    tool bootstrap(mode: "safe")
+  stage Start: tool {
+    tool llm_generate(provider_id: "provider.default", prompt: "lsp workspace setup")
     goto Review
   }
 
-  stage Review {
-    tool check(mode: "strict")
+  stage Review: tool {
+    tool llm_generate(provider_id: "provider.default", prompt: "strict review pass")
   }
 
   run {

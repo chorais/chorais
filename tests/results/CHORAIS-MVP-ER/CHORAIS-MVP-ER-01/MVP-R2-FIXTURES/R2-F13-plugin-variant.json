@@ -1,0 +1,478 @@
+{
+  "envelope_type": "runtime.success",
+  "envelope_version": 1,
+  "execution_id": "8af96f02-6ef5-42f9-84fe-c05c0ad5c684",
+  "namespace": "exec/8af96f02-6ef5-42f9-84fe-c05c0ad5c684",
+  "runtime_result": {
+    "accumulated_outputs": {
+      "stage_Generate": {
+        "greet": {
+          "bridge": "chorais.runtime.plugin_invocation_bridge",
+          "invocation_id": "612ec276fe452855b694adb0a7021fc00f47bd539dc65e72f391fc395b689ca5",
+          "latency_ms": 8.501582997268997,
+          "metadata": {
+            "execution_model": "independent-shell-subprocess",
+            "invocation_id": "612ec276fe452855b694adb0a7021fc00f47bd539dc65e72f391fc395b689ca5",
+            "probe_provenance": {
+              "adapter": "chorais_probe.adapter:ProbeProviderAdapter",
+              "distribution": "chorais-probe",
+              "entry_point_group": "chorus.providers",
+              "entry_point_name": "probe@0.1.0",
+              "namespace": "plugins",
+              "operations": [
+                "system_name",
+                "greet",
+                "read_fixture",
+                "delayed_echo"
+              ],
+              "plugin_identity": "probe@0.1.0",
+              "plugin_name": "probe",
+              "plugin_version": "0.1.0",
+              "version_carrier": "A-1 three-source (D9): name-encoded + distribution cross-validation + manifest agreement"
+            }
+          },
+          "model_name": null,
+          "output_metadata": {
+            "invocation_id": "6de3b99c-98bc-5854-bbe3-6e92b92185b1",
+            "invocation_timestamp": "1970-01-01T00:00:00Z",
+            "tool_name": "greet",
+            "tool_version": "1.0"
+          },
+          "output_text": "Hello hello corrected onboarding",
+          "provider_name": "probe@0.1.0",
+          "provider_raw": {
+            "bridge": "chorais.runtime.plugin_invocation_bridge",
+            "invocation_id": "612ec276fe452855b694adb0a7021fc00f47bd539dc65e72f391fc395b689ca5",
+            "latency_ms": 8.501582997268997,
+            "metadata": {
+              "execution_model": "independent-shell-subprocess",
+              "invocation_id": "612ec276fe452855b694adb0a7021fc00f47bd539dc65e72f391fc395b689ca5",
+              "probe_provenance": {
+                "adapter": "chorais_probe.adapter:ProbeProviderAdapter",
+                "distribution": "chorais-probe",
+                "entry_point_group": "chorus.providers",
+                "entry_point_name": "probe@0.1.0",
+                "namespace": "plugins",
+                "operations": [
+                  "system_name",
+                  "greet",
+                  "read_fixture",
+                  "delayed_echo"
+                ],
+                "plugin_identity": "probe@0.1.0",
+                "plugin_name": "probe",
+                "plugin_version": "0.1.0",
+                "version_carrier": "A-1 three-source (D9): name-encoded + distribution cross-validation + manifest agreement"
+              }
+            },
+            "model_name": null,
+            "output_text": "Hello hello corrected onboarding",
+            "provider_name": "probe@0.1.0",
+            "raw_output": {
+              "exit_status": 0,
+              "invocation_id": "612ec276fe452855b694adb0a7021fc00f47bd539dc65e72f391fc395b689ca5",
+              "operation": "greet",
+              "plugin_identity": "probe@0.1.0"
+            }
+          },
+          "raw_output": {
+            "exit_status": 0,
+            "invocation_id": "612ec276fe452855b694adb0a7021fc00f47bd539dc65e72f391fc395b689ca5",
+            "operation": "greet",
+            "plugin_identity": "probe@0.1.0"
+          },
+          "replay_metadata": {
+            "provider_name": null,
+            "provider_version": null,
+            "tool_error": null,
+            "tool_input": {
+              "value": "hello corrected onboarding"
+            },
+            "tool_name": "greet",
+            "tool_output": {
+              "bridge": "chorais.runtime.plugin_invocation_bridge",
+              "invocation_id": "612ec276fe452855b694adb0a7021fc00f47bd539dc65e72f391fc395b689ca5",
+              "latency_ms": 8.501582997268997,
+              "metadata": {
+                "execution_model": "independent-shell-subprocess",
+                "invocation_id": "612ec276fe452855b694adb0a7021fc00f47bd539dc65e72f391fc395b689ca5",
+                "probe_provenance": {
+                  "adapter": "chorais_probe.adapter:ProbeProviderAdapter",
+                  "distribution": "chorais-probe",
+                  "entry_point_group": "chorus.providers",
+                  "entry_point_name": "probe@0.1.0",
+                  "namespace": "plugins",
+                  "operations": [
+                    "system_name",
+                    "greet",
+                    "read_fixture",
+                    "delayed_echo"
+                  ],
+                  "plugin_identity": "probe@0.1.0",
+                  "plugin_name": "probe",
+                  "plugin_version": "0.1.0",
+                  "version_carrier": "A-1 three-source (D9): name-encoded + distribution cross-validation + manifest agreement"
+                }
+              },
+              "model_name": null,
+              "output_metadata": {
+                "invocation_id": "6de3b99c-98bc-5854-bbe3-6e92b92185b1",
+                "invocation_timestamp": "1970-01-01T00:00:00Z",
+                "tool_name": "greet",
+                "tool_version": "1.0"
+              },
+              "output_text": "Hello hello corrected onboarding",
+              "provider_name": "probe@0.1.0",
+              "raw_output": {
+                "exit_status": 0,
+                "invocation_id": "612ec276fe452855b694adb0a7021fc00f47bd539dc65e72f391fc395b689ca5",
+                "operation": "greet",
+                "plugin_identity": "probe@0.1.0"
+              }
+            }
+          },
+          "replay_sealing_contract": {
+            "provider_name": null,
+            "provider_version": null,
+            "tool_error": null,
+            "tool_input": {
+              "value": "hello corrected onboarding"
+            },
+            "tool_name": "greet",
+            "tool_output": {
+              "bridge": "chorais.runtime.plugin_invocation_bridge",
+              "invocation_id": "612ec276fe452855b694adb0a7021fc00f47bd539dc65e72f391fc395b689ca5",
+              "latency_ms": 8.501582997268997,
+              "metadata": {
+                "execution_model": "independent-shell-subprocess",
+                "invocation_id": "612ec276fe452855b694adb0a7021fc00f47bd539dc65e72f391fc395b689ca5",
+                "probe_provenance": {
+                  "adapter": "chorais_probe.adapter:ProbeProviderAdapter",
+                  "distribution": "chorais-probe",
+                  "entry_point_group": "chorus.providers",
+                  "entry_point_name": "probe@0.1.0",
+                  "namespace": "plugins",
+                  "operations": [
+                    "system_name",
+                    "greet",
+                    "read_fixture",
+                    "delayed_echo"
+                  ],
+                  "plugin_identity": "probe@0.1.0",
+                  "plugin_name": "probe",
+                  "plugin_version": "0.1.0",
+                  "version_carrier": "A-1 three-source (D9): name-encoded + distribution cross-validation + manifest agreement"
+                }
+              },
+              "model_name": null,
+              "output_metadata": {
+                "invocation_id": "6de3b99c-98bc-5854-bbe3-6e92b92185b1",
+                "invocation_timestamp": "1970-01-01T00:00:00Z",
+                "tool_name": "greet",
+                "tool_version": "1.0"
+              },
+              "output_text": "Hello hello corrected onboarding",
+              "provider_name": "probe@0.1.0",
+              "raw_output": {
+                "exit_status": 0,
+                "invocation_id": "612ec276fe452855b694adb0a7021fc00f47bd539dc65e72f391fc395b689ca5",
+                "operation": "greet",
+                "plugin_identity": "probe@0.1.0"
+              }
+            }
+          }
+        }
+      }
+    },
+    "canonical_errors": [],
+    "debug_snapshots": [],
+    "final_stage_id": "stage_Done",
+    "memory_deltas": {
+      "stage_Done": [],
+      "stage_Generate": []
+    },
+    "observability_report": {
+      "diagnostics": {
+        "entry_stage_id": "stage_Generate",
+        "initial_logical_time": 1,
+        "stage_metrics": {
+          "stage_Done": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 0
+          },
+          "stage_Generate": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "success",
+            "tool_invocations": 2
+          }
+        },
+        "stage_status_counts": {
+          "success": 2
+        },
+        "tool_invocation_metric": {
+          "counter_derived": 2,
+          "note": "Ratified per-attempt ordinal counter (HITL-3 Batch M S4/S6) increments at stage-executor and tool-invoker layers; this metric counts actual tool_invocation trace events.",
+          "source": "trace_events:tool_invocation",
+          "value": 1
+        }
+      },
+      "logical_time_end": 26,
+      "policy_violations": 0,
+      "routing_decisions": 2,
+      "termination_reason": "normal_no_transitions",
+      "total_memory_operations": 0,
+      "total_stages_executed": 2,
+      "total_tool_invocations": 1
+    },
+    "state_transition_snapshot": {
+      "records": [
+        {
+          "from_stage_id": "stage_Generate",
+          "predicate_expression": null,
+          "predicate_kind": "always",
+          "predicate_raw": null,
+          "priority": 0,
+          "state_digest": "64ca38b138f5ecf4d10bd279fe1fead9396ac4048a82602dfbdddbc9aa61462e",
+          "to_stage_id": "stage_Done",
+          "transition_id": "stage_Generate:stage_Done:0"
+        }
+      ],
+      "state": {
+        "accumulated_outputs": {},
+        "current_stage_id": "stage_Done",
+        "logical_time": 0,
+        "memory_deltas": {},
+        "recursion_depth": 0,
+        "stage_counter": 1,
+        "stage_locals": {},
+        "terminated": false,
+        "tool_invocation_counter": 0
+      },
+      "transition_digests": [
+        "64ca38b138f5ecf4d10bd279fe1fead9396ac4048a82602dfbdddbc9aa61462e"
+      ]
+    },
+    "status": "terminated",
+    "termination_reason": "normal_no_transitions",
+    "trace": [
+      {
+        "event_id": "runtime_loop:00000001:runtime_loop_start",
+        "event_kind": "runtime_loop_start",
+        "logical_time": 1,
+        "metadata": {
+          "canonical_runtime_step_ids": [
+            "plan:stage_Done",
+            "plan:stage_Generate"
+          ],
+          "entry_stage_id": "stage_Generate",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "runtime_loop:00000002:runtime_loop_observability_start",
+        "event_kind": "runtime_loop_observability_start",
+        "logical_time": 2,
+        "metadata": {
+          "entry_stage_id": "stage_Generate",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Generate:00000003:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 3,
+        "metadata": {
+          "stage_id": "stage_Generate"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Generate:00000004:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 4,
+        "metadata": {
+          "stage_id": "stage_Generate"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Generate:00000005:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 5,
+        "metadata": {
+          "stage_id": "stage_Generate",
+          "stage_type": "tool"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Generate:00000006:tool_invocation",
+        "event_kind": "tool_invocation",
+        "logical_time": 6,
+        "metadata": {
+          "provider_id": "probe@0.1.0",
+          "stage_id": "stage_Generate",
+          "tool_id": "greet"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_Generate:00000013:tool_result",
+        "event_kind": "tool_result",
+        "logical_time": 13,
+        "metadata": {
+          "stage_id": "stage_Generate",
+          "status": "success",
+          "tool_id": "greet"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_Generate:00000014:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 14,
+        "metadata": {
+          "stage_id": "stage_Generate",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Generate:00000015:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 15,
+        "metadata": {
+          "stage_id": "stage_Generate",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Generate:00000016:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 16,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_Generate",
+          "status": "success",
+          "tool_invocations": 1
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Generate:00000017:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 17,
+        "metadata": {
+          "next_stage_id": "stage_Done",
+          "next_step_kind": "next_stage",
+          "stage_id": "stage_Generate",
+          "termination_reason": ""
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Done:00000018:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 18,
+        "metadata": {
+          "stage_id": "stage_Done"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Done:00000019:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 19,
+        "metadata": {
+          "stage_id": "stage_Done"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Done:00000020:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 20,
+        "metadata": {
+          "stage_id": "stage_Done",
+          "stage_type": "custom"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Done:00000021:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 21,
+        "metadata": {
+          "stage_id": "stage_Done",
+          "status": "success"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Done:00000022:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 22,
+        "metadata": {
+          "stage_id": "stage_Done",
+          "status": "success"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Done:00000023:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 23,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_Done",
+          "status": "success",
+          "tool_invocations": 0
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Done:00000024:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 24,
+        "metadata": {
+          "next_stage_id": "",
+          "next_step_kind": "terminate_success",
+          "stage_id": "stage_Done",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Done:00000025:runtime_loop_observability_end",
+        "event_kind": "runtime_loop_observability_end",
+        "logical_time": 25,
+        "metadata": {
+          "stage_id": "stage_Done",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Done:00000026:runtime_loop_terminated",
+        "event_kind": "runtime_loop_terminated",
+        "logical_time": 26,
+        "metadata": {
+          "stage_id": "stage_Done",
+          "status": "terminated",
+          "termination_reason": "normal_no_transitions"
+        },
+        "source": "runtime_loop"
+      }
+    ]
+  },
+  "source_file": "tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f13_onboarding_variant.chord",
+  "trace_id": "dd72e317-0812-49c0-988c-ccb32088092c"
+}

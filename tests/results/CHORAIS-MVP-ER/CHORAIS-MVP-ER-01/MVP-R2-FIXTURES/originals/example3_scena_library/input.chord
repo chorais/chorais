@@ -1,0 +1,25 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > OnboardingLibrary@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > OnboardingScenaLibrary@1.0.0 {
+  stage Source {
+    tool transform(mode: "expand")
+    goto Sink
+  }
+
+  stage Sink {}
+
+  run {
+    chorus: OnboardingLibrary@1.0
+  }
+}

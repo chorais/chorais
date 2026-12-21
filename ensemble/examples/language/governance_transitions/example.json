@@ -3,7 +3,7 @@
   "domain": "language",
   "order": 20,
   "title": "Language Governance & Transitions",
-  "description": "Shows governance policy annotations and deterministic transition lowering with goto/when edges.",
+  "description": "Shows governance policy annotations and deterministic transition lowering with goto/when edges over anchored tool stages.",
   "tags": [
     "language",
     "governance-blocks",

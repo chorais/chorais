@@ -3,7 +3,7 @@
   "domain": "personas",
   "order": 40,
   "title": "Persona Bundles: Compatibility-Driven Resolution",
-  "description": "Shows persona bundle usage, provider compatibility checks, and persona-driven deterministic stage flow.",
+  "description": "Shows persona bundle usage, provider compatibility checks, and deterministic anchored tool-stage flow across a persona workflow graph.",
   "tags": [
     "personas",
     "bundle-usage",

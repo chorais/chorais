@@ -1,0 +1,26 @@
+{
+  "final_stage": "stage_Fetch",
+  "last_error": {
+    "code": "runtime.binding.provider_not_found",
+    "message": "Provider hint not found: provider.default"
+  },
+  "observed_subprocess_starts": [],
+  "outputs": {
+    "stage_Fetch": {
+      "http_fetch": {}
+    }
+  },
+  "plugin_imported": false,
+  "raised": false,
+  "status": "error",
+  "tool_trace": [
+    {
+      "kind": "tool_invocation",
+      "tool_id": "http_fetch"
+    },
+    {
+      "kind": "tool_result",
+      "tool_id": "http_fetch"
+    }
+  ]
+}

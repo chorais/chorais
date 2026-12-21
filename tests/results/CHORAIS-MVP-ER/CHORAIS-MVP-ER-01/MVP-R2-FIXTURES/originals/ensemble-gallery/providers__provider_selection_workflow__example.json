@@ -1,0 +1,15 @@
+{
+  "example_id": "x107.providers.provider_selection_workflow",
+  "domain": "providers",
+  "order": 30,
+  "title": "Provider Registry: Deterministic Selection",
+  "description": "Demonstrates deterministic provider loading, capability resolution, and stable lexical selection.",
+  "tags": [
+    "providers",
+    "capability-resolution",
+    "deterministic-selection",
+    "x10.1"
+  ],
+  "source": "ensemble/examples/providers/provider_selection_workflow/source.chord",
+  "docs_page": "docs/examples/chord-example-provider-selection.md"
+}

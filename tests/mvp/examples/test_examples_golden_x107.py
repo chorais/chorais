@@ -57,15 +57,20 @@ class TestExamplesGoldenX107(unittest.TestCase):
                 self.assertEqual(digest(to_canonical_dict(first.canonical_scena)), digest(to_canonical_dict(second.canonical_scena)))
 
     # WS1-I13 step (f): the mandated 3b loudness rule (runtime.stage.invocations_unexecuted,
-    # authorised via WS1-SCOPE-CONSISTENCY-RECORD-01 / I-13) makes invocation-bearing
+    # authorised via WS1-SCOPE-CONSISTENCY-RECORD-01 / I-13) originally made invocation-bearing
     # tool+goto composite custom stages in these gallery examples fail loudly instead of
-    # silently no-op'ing. Seven of the eight examples contain such stages and now end in
-    # status 'error'/unhandled_error with canonical error codes exactly
-    # {runtime.stage.invocations_unexecuted}. macro_strict_guard takes the no-transitions
-    # router path (chord/bootstrap/run_chord.py terminates success before the error guard),
+    # silently no-op'ing, with canonical error codes exactly {runtime.stage.invocations_unexecuted}.
+    # MVP-R2 (AUTHORITY-CHORAIS-MVP-ER-01-MVP-R2-ANCHORED-TOOL-STAGE-EXAMPLES-AND-PRODUCTION-
+    # CONFORMANCE-COMMISSION-01, S2 adjudication) re-authored the seven affected examples to the
+    # accepted anchored form `stage X: tool { ... }` with registered production tools. They now
+    # execute the governed tool pathway and fail deterministically at provider binding
+    # ({runtime.binding.provider_not_found} — "Provider hint not found: provider.default"), the
+    # honest CLI-posture result while registry-tool provider binding is not authorable through the
+    # frozen grammar mapKey contract (successor obligation, RC-WS5A-TOOL-BINDING-01).
+    # macro_strict_guard (untouched by MVP-R2) takes the no-transitions router path
+    # (chord/bootstrap/run_chord.py terminates success before the error guard),
     # so its run-level status remains 'terminated' while the loud diagnostic is still
     # recorded — the same recorded limitation as the golden 'simple'/'governance' fixtures.
-    # No example source is re-authored here; docs semantics belong to docs governance.
     EXPECTED_EXEC_STATUS = {
         "x107.language.basic_syntax": "error",
         "x107.language.governance_transitions": "error",
@@ -97,8 +102,10 @@ class TestExamplesGoldenX107(unittest.TestCase):
                 self.assertEqual(first["status"], expected_status)
                 self.assertEqual(second["status"], expected_status)
                 if expected_status == "error":
-                    # Loud failure must be attributable to the mandated 3b diagnostic only.
-                    self.assertEqual(self._canonical_error_codes(first), {"runtime.stage.invocations_unexecuted"})
+                    # Loud failure must be attributable to the single governed refusal only:
+                    # MVP-R2 anchored tool stages fail at provider binding (deterministic,
+                    # fail-closed, zero provider calls) rather than the retired composite 3b diagnostic.
+                    self.assertEqual(self._canonical_error_codes(first), {"runtime.binding.provider_not_found"})
                 self.assertEqual(digest(first), digest(second))
 
     def test_cli_run_is_deterministic_for_all_examples(self) -> None:
@@ -107,12 +114,13 @@ class TestExamplesGoldenX107(unittest.TestCase):
         # convention in tests/test_golden_ingestion.py), so determinism is asserted modulo them.
         identity_fields = ("execution_id", "namespace", "trace_id")
 
-        # WS1-I13 step (f): as above, the seven invocation-bearing examples now fail
-        # loudly through the CLI. The CLI returns exit code 1 with a NATOS
-        # envelope_type 'runtime.error' whose nested runtime_result carries the mandated
-        # 3b diagnostic; 'runtime.success' envelopes still report status 'terminated'
-        # (recorded no-transitions router limitation). stderr remains empty and the
-        # payload stays deterministic modulo sanctioned identity fields.
+        # WS1-I13 step (f) as amended by MVP-R2: the seven anchored-tool examples now fail
+        # deterministically through the CLI at governed provider binding. The CLI returns
+        # exit code 1 with a NATOS envelope_type 'runtime.error' whose nested runtime_result
+        # carries the single typed refusal {runtime.binding.provider_not_found};
+        # 'runtime.success' envelopes still report status 'terminated'
+        # (recorded no-transitions router limitation, macro_strict_guard). stderr remains
+        # empty and the payload stays deterministic modulo sanctioned identity fields.
         for example in self.gallery.all_examples():
             with self.subTest(example=example.example_id):
                 source_path = self.root / example.source
@@ -134,7 +142,7 @@ class TestExamplesGoldenX107(unittest.TestCase):
                         self.assertEqual(runtime_result.get("status"), "error")
                         self.assertEqual(
                             self._canonical_error_codes(runtime_result),
-                            {"runtime.stage.invocations_unexecuted"},
+                            {"runtime.binding.provider_not_found"},
                         )
                     else:
                         self.assertEqual(runtime_result.get("status"), "terminated")

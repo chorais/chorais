@@ -1,0 +1,300 @@
+{
+  "envelope_type": "runtime.error",
+  "envelope_version": 1,
+  "execution_id": "1efea77e-0cb8-49da-b826-70c30cbc9ce6",
+  "namespace": "exec/1efea77e-0cb8-49da-b826-70c30cbc9ce6",
+  "runtime_result": {
+    "accumulated_outputs": {
+      "__last_error__": {
+        "code": "runtime.tool.unsupported_capability",
+        "message": "unsupported tool 'nosuchtool' for provider 'probe@0.1.0'",
+        "metadata": {
+          "error": {
+            "code": "runtime.tool.unsupported_capability",
+            "error_code": "runtime.tool.unsupported_capability",
+            "error_message": "unsupported tool 'nosuchtool' for provider 'probe@0.1.0'",
+            "error_type": "provider_error",
+            "message": "unsupported tool 'nosuchtool' for provider 'probe@0.1.0'",
+            "metadata": {
+              "error_code": "runtime.tool.unsupported_capability",
+              "error_message": "unsupported tool 'nosuchtool' for provider 'probe@0.1.0'",
+              "error_type": "provider_error",
+              "provider_id": "probe@0.1.0",
+              "stage_id": "stage_Unknown",
+              "tool_id": "nosuchtool",
+              "ws7_causal_reference": "error-origin:provider:ValueError:nosuchtool",
+              "ws7_origin_subsystem": "provider",
+              "ws7_original_code": "ValueError"
+            },
+            "origin": "provider_adapter",
+            "severity": "error"
+          },
+          "provider_id": "probe@0.1.0",
+          "recoverability_class": "FAIL_STOP",
+          "tool_id": "nosuchtool",
+          "upstream_metadata": {
+            "error_code": "runtime.tool.unsupported_capability",
+            "error_message": "unsupported tool 'nosuchtool' for provider 'probe@0.1.0'",
+            "error_type": "provider_error",
+            "provider_id": "probe@0.1.0",
+            "stage_id": "stage_Unknown",
+            "tool_id": "nosuchtool",
+            "ws7_causal_reference": "error-origin:provider:ValueError:nosuchtool",
+            "ws7_origin_subsystem": "provider",
+            "ws7_original_code": "ValueError"
+          }
+        },
+        "origin": "provider_adapter",
+        "severity": "error"
+      },
+      "stage_Unknown": {
+        "nosuchtool": {}
+      }
+    },
+    "canonical_errors": [
+      {
+        "code": "runtime.tool.unsupported_capability",
+        "message": "unsupported tool 'nosuchtool' for provider 'probe@0.1.0'",
+        "metadata": {
+          "error": {
+            "code": "runtime.tool.unsupported_capability",
+            "error_code": "runtime.tool.unsupported_capability",
+            "error_message": "unsupported tool 'nosuchtool' for provider 'probe@0.1.0'",
+            "error_type": "provider_error",
+            "message": "unsupported tool 'nosuchtool' for provider 'probe@0.1.0'",
+            "metadata": {
+              "error_code": "runtime.tool.unsupported_capability",
+              "error_message": "unsupported tool 'nosuchtool' for provider 'probe@0.1.0'",
+              "error_type": "provider_error",
+              "provider_id": "probe@0.1.0",
+              "stage_id": "stage_Unknown",
+              "tool_id": "nosuchtool",
+              "ws7_causal_reference": "error-origin:provider:ValueError:nosuchtool",
+              "ws7_origin_subsystem": "provider",
+              "ws7_original_code": "ValueError"
+            },
+            "origin": "provider_adapter",
+            "severity": "error"
+          },
+          "provider_id": "probe@0.1.0",
+          "recoverability_class": "FAIL_STOP",
+          "tool_id": "nosuchtool",
+          "upstream_metadata": {
+            "error_code": "runtime.tool.unsupported_capability",
+            "error_message": "unsupported tool 'nosuchtool' for provider 'probe@0.1.0'",
+            "error_type": "provider_error",
+            "provider_id": "probe@0.1.0",
+            "stage_id": "stage_Unknown",
+            "tool_id": "nosuchtool",
+            "ws7_causal_reference": "error-origin:provider:ValueError:nosuchtool",
+            "ws7_origin_subsystem": "provider",
+            "ws7_original_code": "ValueError"
+          }
+        },
+        "origin": "provider_adapter",
+        "severity": "error"
+      }
+    ],
+    "debug_snapshots": [],
+    "final_stage_id": "stage_Unknown",
+    "memory_deltas": {
+      "stage_Unknown": []
+    },
+    "observability_report": {
+      "diagnostics": {
+        "entry_stage_id": "stage_Unknown",
+        "initial_logical_time": 1,
+        "stage_metrics": {
+          "stage_Unknown": {
+            "memory_operations": 0,
+            "policy_violations": 0,
+            "status": "error",
+            "tool_invocations": 1
+          }
+        },
+        "stage_status_counts": {
+          "error": 1
+        }
+      },
+      "logical_time_end": 19,
+      "policy_violations": 0,
+      "routing_decisions": 1,
+      "termination_reason": "unhandled_error",
+      "total_memory_operations": 0,
+      "total_stages_executed": 1,
+      "total_tool_invocations": 1
+    },
+    "state_transition_snapshot": {
+      "records": [],
+      "state": {
+        "accumulated_outputs": {},
+        "current_stage_id": "stage_Unknown",
+        "logical_time": 0,
+        "memory_deltas": {},
+        "recursion_depth": 0,
+        "stage_counter": 0,
+        "stage_locals": {},
+        "terminated": false,
+        "tool_invocation_counter": 0
+      },
+      "transition_digests": []
+    },
+    "status": "error",
+    "termination_reason": "unhandled_error",
+    "trace": [
+      {
+        "event_id": "runtime_loop:00000001:runtime_loop_start",
+        "event_kind": "runtime_loop_start",
+        "logical_time": 1,
+        "metadata": {
+          "canonical_runtime_step_ids": [
+            "plan:stage_End",
+            "plan:stage_Unknown"
+          ],
+          "entry_stage_id": "stage_Unknown",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "runtime_loop:00000002:runtime_loop_observability_start",
+        "event_kind": "runtime_loop_observability_start",
+        "logical_time": 2,
+        "metadata": {
+          "entry_stage_id": "stage_Unknown",
+          "stage_id": "runtime_loop"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Unknown:00000003:stage_execution_start",
+        "event_kind": "stage_execution_start",
+        "logical_time": 3,
+        "metadata": {
+          "stage_id": "stage_Unknown"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Unknown:00000004:stage_observability_start",
+        "event_kind": "stage_observability_start",
+        "logical_time": 4,
+        "metadata": {
+          "stage_id": "stage_Unknown"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Unknown:00000005:stage_start",
+        "event_kind": "stage_start",
+        "logical_time": 5,
+        "metadata": {
+          "stage_id": "stage_Unknown",
+          "stage_type": "tool"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Unknown:00000006:tool_invocation",
+        "event_kind": "tool_invocation",
+        "logical_time": 6,
+        "metadata": {
+          "provider_id": "probe@0.1.0",
+          "stage_id": "stage_Unknown",
+          "tool_id": "nosuchtool"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_Unknown:00000012:tool_result",
+        "event_kind": "tool_result",
+        "logical_time": 12,
+        "metadata": {
+          "stage_id": "stage_Unknown",
+          "status": "error",
+          "tool_id": "nosuchtool"
+        },
+        "source": "tool_invoker"
+      },
+      {
+        "event_id": "stage_Unknown:00000013:error_raised",
+        "event_kind": "error_raised",
+        "logical_time": 13,
+        "metadata": {
+          "code": "runtime.tool.unsupported_capability",
+          "origin": "provider_adapter",
+          "stage_id": "stage_Unknown"
+        },
+        "source": "provider_adapter"
+      },
+      {
+        "event_id": "stage_Unknown:00000014:stage_end",
+        "event_kind": "stage_end",
+        "logical_time": 14,
+        "metadata": {
+          "stage_id": "stage_Unknown",
+          "status": "error"
+        },
+        "source": "stage_executor"
+      },
+      {
+        "event_id": "stage_Unknown:00000015:stage_execution_end",
+        "event_kind": "stage_execution_end",
+        "logical_time": 15,
+        "metadata": {
+          "stage_id": "stage_Unknown",
+          "status": "error"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Unknown:00000016:stage_observability_end",
+        "event_kind": "stage_observability_end",
+        "logical_time": 16,
+        "metadata": {
+          "memory_operations": 0,
+          "policy_violations": 0,
+          "stage_id": "stage_Unknown",
+          "status": "error",
+          "tool_invocations": 1
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Unknown:00000017:routing_observability",
+        "event_kind": "routing_observability",
+        "logical_time": 17,
+        "metadata": {
+          "next_stage_id": "",
+          "next_step_kind": "terminate_error",
+          "stage_id": "stage_Unknown",
+          "termination_reason": "unhandled_error"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Unknown:00000018:runtime_loop_observability_end",
+        "event_kind": "runtime_loop_observability_end",
+        "logical_time": 18,
+        "metadata": {
+          "stage_id": "stage_Unknown",
+          "termination_reason": "unhandled_error"
+        },
+        "source": "runtime_loop"
+      },
+      {
+        "event_id": "stage_Unknown:00000019:runtime_loop_terminated",
+        "event_kind": "runtime_loop_terminated",
+        "logical_time": 19,
+        "metadata": {
+          "stage_id": "stage_Unknown",
+          "status": "error",
+          "termination_reason": "unhandled_error"
+        },
+        "source": "runtime_loop"
+      }
+    ]
+  },
+  "source_file": "tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f08_unknown_tool.chord",
+  "trace_id": "af797530-4d49-4348-91f7-c01157c88c84"
+}
