@@ -1,8 +1,8 @@
 {
   "envelope_type": "runtime.error",
   "envelope_version": 1,
-  "execution_id": "38199273-afc0-4ec3-bcdd-4e9ea8617699",
-  "namespace": "exec/38199273-afc0-4ec3-bcdd-4e9ea8617699",
+  "execution_id": "18676537-1e30-42d9-97e4-9e3542e495f2",
+  "namespace": "exec/18676537-1e30-42d9-97e4-9e3542e495f2",
   "runtime_result": {
     "accumulated_outputs": {
       "__last_error__": {
@@ -295,5 +295,5 @@
     ]
   },
   "source_file": "/Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/RC-WS5A-OPTION-C-FIXTURES/probes/n04_governance_refusal.chord",
-  "trace_id": "cb4ccaf5-f67a-47fe-9459-4cbde8e7eba7"
+  "trace_id": "36e74bf2-06eb-43b2-9bb8-f75534e1416e"
 }

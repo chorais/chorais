@@ -1,0 +1,2 @@
+Python 3.12.13
+pytest 9.2.0

@@ -1,8 +1,8 @@
 {
   "envelope_type": "runtime.success",
   "envelope_version": 1,
-  "execution_id": "d1dc2149-7c7a-4b41-882b-4bdb084ff0af",
-  "namespace": "exec/d1dc2149-7c7a-4b41-882b-4bdb084ff0af",
+  "execution_id": "a0c42d05-cc84-4232-91d7-332ef2e60f54",
+  "namespace": "exec/a0c42d05-cc84-4232-91d7-332ef2e60f54",
   "runtime_result": {
     "accumulated_outputs": {
       "stage_InvokeProvider": {
@@ -674,5 +674,5 @@
     ]
   },
   "source_file": "/Users/calum.shaw-mackay/dev/chorais/ensemble/examples/providers/provider_selection_workflow/source.chord",
-  "trace_id": "7c97a44c-accc-495c-9294-4e69ac5bc6d2"
+  "trace_id": "d8fdfa0c-855a-4bb7-8136-291d72518d2a"
 }

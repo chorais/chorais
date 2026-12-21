@@ -13,9 +13,9 @@
     "source_init_sha256": "64d623ef68f21ccbb2f5c94a82322854e4e1a5015bad072c49b3a2d67ee82706",
     "target": "/Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/probe-wheel-target",
     "wheel": "chorais_probe-0.1.0-py3-none-any.whl",
-    "wheel_sha256": "35f352f3792e02be85614e8c64d0ee5258caa007575c1a147d7f2de377c01748"
+    "wheel_sha256": "f7e8473bcf1d2fdc4b3f93d2ddb7f4b7bfbaeaee693c15b0d361fd2a86aa367b"
   },
-  "repo_head": "55b42d02cbc288598ce85bd0ff315a6a003d5af0",
+  "repo_head": "e1700f6594a993f8aaaf2c6909deb6c93d38de61",
   "results": [
     {
       "cli_command": "chorais run tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f01_success.chord --output json",
@@ -34,7 +34,7 @@
       "fixture": "R2-F01",
       "governance_disposition": "governed admission; plugin policy admitted via CHORAIS_LOCAL_DEVELOPMENT_PLUGINS",
       "notes": "probe plugin wheel built by runner: chorais_probe-0.1.0-py3-none-any.whl",
-      "output_digest": "78c1312af38806207ce7ab796d3b71e4c083173d17429d919c15d99950015594",
+      "output_digest": "102dbdef72e76ca60894a15058583c68700bbb1ea331b0ddf94fb3d2ff3d4aa4",
       "production_conformance_classification": "PRODUCTION-REACHABLE (end-user CLI, authorised plugin posture)",
       "provider_identity": "probe@0.1.0 (authorised local-development plugin)",
       "result": "PASS",
@@ -68,7 +68,7 @@
       "fixture": "R2-F02",
       "governance_disposition": "governed admission",
       "notes": "",
-      "output_digest": "c3384e0ebc276830cde3da4c5609f4bc3c63fba2cadf42bec18c0cc856e25025",
+      "output_digest": "d36f9efc1b69c4c93337efd5aa455c0dad1c9407ad295e2cc3ea3f8b30d08bad",
       "production_conformance_classification": "PRODUCTION-REACHABLE",
       "provider_identity": "probe@0.1.0",
       "result": "PASS",
@@ -101,7 +101,7 @@
       "fixture": "R2-F03",
       "governance_disposition": "governed admission",
       "notes": "",
-      "output_digest": "65b7ceda5001842bd04ee6b4ced8d608ab55efcbe8e63f9d7574dcc98baa882c",
+      "output_digest": "c40c167143a7bfd475a0c42036d63813f9b977528cc64a0035ea020c1c654457",
       "production_conformance_classification": "PRODUCTION-REACHABLE",
       "provider_identity": "probe@0.1.0",
       "result": "PASS",
@@ -129,7 +129,7 @@
       "fixture": "R2-F04",
       "governance_disposition": "governed admission",
       "notes": "",
-      "output_digest": "14a3ea41a42d70be77b967330eb241896be95dfc0ceceb92f180e12d19f5974b",
+      "output_digest": "04ba26653d1c1d19b971899dc0269641536c297bc5c34e68fe441d73f0145386",
       "production_conformance_classification": "PRODUCTION-REACHABLE",
       "provider_identity": "probe@0.1.0",
       "result": "PASS",
@@ -164,7 +164,7 @@
       "fixture": "R2-F05",
       "governance_disposition": "governed admission",
       "notes": "",
-      "output_digest": "984dc2a5866b5c3f97a518f027448d107f6c4cf3b8998e7ac99cc685e963a47e",
+      "output_digest": "a6496a3d35cf56757470cdeffa1754df38ae3e42926f05b14dfa621329e804e7",
       "production_conformance_classification": "PRODUCTION-REACHABLE",
       "provider_identity": "probe@0.1.0",
       "result": "PASS",
@@ -195,7 +195,7 @@
       "fixture": "R2-F06",
       "governance_disposition": "governed admission",
       "notes": "Accumulated outputs are keyed by tool name and keep only the LAST invocation per name (observed behaviour recorded); ordering evidence uses trace logical_time.",
-      "output_digest": "395bd5566ca788fd86c0e2d1c858fa4d89ad17d42725ce0134d8f2838ba1743b",
+      "output_digest": "846ffcc4d46e09c8fed638a23085f5f6ec2762416ee0bd7c7a09f49d3aac55c2",
       "production_conformance_classification": "PRODUCTION-REACHABLE",
       "provider_identity": "probe@0.1.0",
       "result": "PASS",
@@ -378,7 +378,7 @@
           "tool_output": {
             "bridge": "chorais.runtime.plugin_invocation_bridge",
             "invocation_id": "818900647b8154a00bb91713c3236c38e861ae32d3b9893a0b7475a05d16cb60",
-            "latency_ms": 7.480125001166016,
+            "latency_ms": 7.388833997538313,
             "metadata": {
               "execution_model": "independent-shell-subprocess",
               "invocation_id": "818900647b8154a00bb91713c3236c38e861ae32d3b9893a0b7475a05d16cb60",
@@ -441,7 +441,7 @@
       "fixture": "R2-F12",
       "governance_disposition": "replay admissibility evaluated by the recorded replay contract (observed allowed=true for this envelope)",
       "notes": "PB-2 C10 limitations remain successor-owned: (1) tool-stage accepted-output journalling absent; (2) tool-stage provider evidence absent from the CLI envelope provider_resolution_hash (observed sha256-of-empty-object); (3) full tool-stage recorded replay (tamper rejection, eligibility gates, multi-tool-stage shapes, journal integration) remains unproven. This fixture records the observed boundary only: a single anchored tool stage recorded via --envelope-out replays in a fresh process with the plugin unavailable, reconstructing the identical tool record \u2014 i.e. zero tool reinvocation for this shape. No general tool-stage replay capability is claimed. Successor-owned per PB-2 assessment C10 and commission \u00a719.",
-      "output_digest": "f5e7e9b4b3fb3ec63b6abc5a2ae434e6b897b83c9cd2d00824e6ef001fec651c",
+      "output_digest": "e80874b2b043283a778591b004c7c886dd49a22d2baf6646636b4d245a245a97",
       "production_conformance_classification": "LIMITATION-RECORDED \u2014 PARTIAL OBSERVATION ONLY",
       "provider_identity": "probe@0.1.0 (recorded); NOT reinvoked during replay (plugin absent)",
       "result": "PASS",
@@ -478,7 +478,7 @@
       "fixture": "R2-F13",
       "governance_disposition": "governed admission both postures; shipped example fails at provider binding, not at stage admission",
       "notes": "HISTORICAL RECORD (pre-Option C, superseded 2026-12-21): this fixture previously asserted the recorded limitation (successor-owned, RC-WS5A-TOOL-BINDING-01) that provider_id: \"provider.default\" could not be resolved in the default CLI posture while the anchored authoring pattern executed via a plugin-resolvable variant. RC-WS5A-TOOL-BINDING-01 was closed by AUTHORITY-CHORAIS-MVP-ER-01-RC-WS5A-OPTION-C-PROVIDER-IDENTITY-BINDING-IMPLEMENTATION-COMMISSION-01 (declared inner provider_id values joined to runtime provider discovery at chord/bootstrap/run_chord.py::_to_persona_runtime_context; no grammar, IR or transport change). Per production-conformance fixture authority, the corrected example graduated to this ordinary positive conformance test; no permanent expected-failure classification is retained.",
-      "output_digest": "3f2b788b585bfb9cfb6695b5c3d285039c6ca20da6c0c12f91af1dc5b9633638",
+      "output_digest": "9384c07edd1e557f6645e83a41bffdcd3f1fb92df6a865083601e12f6e4fee17",
       "production_conformance_classification": "PASS \u2014 ANCHORED FORM EXECUTES; PROVIDER DEFAULT BOUND VIA RC-WS5A OPTION C (LIMITATION CLOSED)",
       "provider_identity": "provider.default (shipped; bound via Option C join) / probe@0.1.0 (variant)",
       "result": "PASS",
@@ -508,7 +508,7 @@
       ],
       "expected": "Two fresh CLI runs exit 0 with equal execution_result digest after normalising the observed per-run concurrency-accounting variance; recorded replay reconstructs the exact result (accepted MVP-R1 replay contract); WS-1 golden loudness byte-unchanged (targeted regression)",
       "expected_vs_actual": {
-        "actual": "exits=0/0/0, two_run_digest_equal=True, run_vs_replay_digest_equal=True, observed_invocation_counts={\"a\": {\"Alpha\": 2, \"Zeta\": 1}, \"b\": {\"Alpha\": 1, \"Zeta\": 3}}",
+        "actual": "exits=0/0/0, two_run_digest_equal=True, run_vs_replay_digest_equal=True, observed_invocation_counts={\"a\": {\"Alpha\": 1, \"Zeta\": 2}, \"b\": {\"Alpha\": 3, \"Zeta\": 2}}",
         "expected": "exit 0 all; two-run digest equality (normalised); run-vs-replay digest exact equality"
       },
       "fixture": "R2-F14",
@@ -523,7 +523,7 @@
       "tool_identity": null,
       "typed_result": {
         "execution_result_digest": "f8f24a28acefdfc86f1c97cdc2210a5d95686c8148054b8947825f00b0258ae6",
-        "run_vs_replay_digest": "a946a13708438e0ce1ea4be689625cc3d280e5210aa26364c2a4fd69cbad4ea5"
+        "run_vs_replay_digest": "62d36b2b84f4363956ae9f077150dbbb20aff96b293ffeee9583f4e4a02b5112"
       }
     },
     {
@@ -578,7 +578,7 @@
       "fixture": "R2-F16",
       "governance_disposition": "governed admission",
       "notes": "",
-      "output_digest": "633cb02a92c7c509f3fb8001f04fe1dba071f8fe1b1b1f2063025aeefd28e011",
+      "output_digest": "219fabc86db458bc8c47f1195fdbc86a113e0f7234770ede1274059062e57c28",
       "production_conformance_classification": "PRODUCTION-CONFORMANT (end-user CLI flow, authorised plugin posture)",
       "provider_identity": "probe@0.1.0",
       "result": "PASS",

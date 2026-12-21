@@ -1,15 +1,15 @@
 {
   "envelope_type": "runtime.success",
   "envelope_version": 1,
-  "execution_id": "a13bc8be-5b29-4029-b536-d2a4d1f09689",
-  "namespace": "exec/a13bc8be-5b29-4029-b536-d2a4d1f09689",
+  "execution_id": "cf955561-ccad-444d-aff4-4b4b5bfdcf8e",
+  "namespace": "exec/cf955561-ccad-444d-aff4-4b4b5bfdcf8e",
   "runtime_result": {
     "accumulated_outputs": {
       "stage_Echo": {
         "greet": {
           "bridge": "chorais.runtime.plugin_invocation_bridge",
           "invocation_id": "1ce4476397cbcf2b62cacd91faba6af0a48faac711a69f66b531ff102ac26e4e",
-          "latency_ms": 6.1339170060819015,
+          "latency_ms": 6.473708999692462,
           "metadata": {
             "execution_model": "independent-shell-subprocess",
             "invocation_id": "1ce4476397cbcf2b62cacd91faba6af0a48faac711a69f66b531ff102ac26e4e",
@@ -43,7 +43,7 @@
           "provider_raw": {
             "bridge": "chorais.runtime.plugin_invocation_bridge",
             "invocation_id": "1ce4476397cbcf2b62cacd91faba6af0a48faac711a69f66b531ff102ac26e4e",
-            "latency_ms": 6.1339170060819015,
+            "latency_ms": 6.473708999692462,
             "metadata": {
               "execution_model": "independent-shell-subprocess",
               "invocation_id": "1ce4476397cbcf2b62cacd91faba6af0a48faac711a69f66b531ff102ac26e4e",
@@ -92,7 +92,7 @@
             "tool_output": {
               "bridge": "chorais.runtime.plugin_invocation_bridge",
               "invocation_id": "1ce4476397cbcf2b62cacd91faba6af0a48faac711a69f66b531ff102ac26e4e",
-              "latency_ms": 6.1339170060819015,
+              "latency_ms": 6.473708999692462,
               "metadata": {
                 "execution_model": "independent-shell-subprocess",
                 "invocation_id": "1ce4476397cbcf2b62cacd91faba6af0a48faac711a69f66b531ff102ac26e4e",
@@ -142,7 +142,7 @@
             "tool_output": {
               "bridge": "chorais.runtime.plugin_invocation_bridge",
               "invocation_id": "1ce4476397cbcf2b62cacd91faba6af0a48faac711a69f66b531ff102ac26e4e",
-              "latency_ms": 6.1339170060819015,
+              "latency_ms": 6.473708999692462,
               "metadata": {
                 "execution_model": "independent-shell-subprocess",
                 "invocation_id": "1ce4476397cbcf2b62cacd91faba6af0a48faac711a69f66b531ff102ac26e4e",
@@ -187,7 +187,7 @@
         "greet": {
           "bridge": "chorais.runtime.plugin_invocation_bridge",
           "invocation_id": "e28504bac8de84e71b5005c18bcf627cabc2465c48f62a0a8f7a239d593dd12d",
-          "latency_ms": 5.56049999431707,
+          "latency_ms": 6.0756669990951195,
           "metadata": {
             "execution_model": "independent-shell-subprocess",
             "invocation_id": "e28504bac8de84e71b5005c18bcf627cabc2465c48f62a0a8f7a239d593dd12d",
@@ -221,7 +221,7 @@
           "provider_raw": {
             "bridge": "chorais.runtime.plugin_invocation_bridge",
             "invocation_id": "e28504bac8de84e71b5005c18bcf627cabc2465c48f62a0a8f7a239d593dd12d",
-            "latency_ms": 5.56049999431707,
+            "latency_ms": 6.0756669990951195,
             "metadata": {
               "execution_model": "independent-shell-subprocess",
               "invocation_id": "e28504bac8de84e71b5005c18bcf627cabc2465c48f62a0a8f7a239d593dd12d",
@@ -270,7 +270,7 @@
             "tool_output": {
               "bridge": "chorais.runtime.plugin_invocation_bridge",
               "invocation_id": "e28504bac8de84e71b5005c18bcf627cabc2465c48f62a0a8f7a239d593dd12d",
-              "latency_ms": 5.56049999431707,
+              "latency_ms": 6.0756669990951195,
               "metadata": {
                 "execution_model": "independent-shell-subprocess",
                 "invocation_id": "e28504bac8de84e71b5005c18bcf627cabc2465c48f62a0a8f7a239d593dd12d",
@@ -320,7 +320,7 @@
             "tool_output": {
               "bridge": "chorais.runtime.plugin_invocation_bridge",
               "invocation_id": "e28504bac8de84e71b5005c18bcf627cabc2465c48f62a0a8f7a239d593dd12d",
-              "latency_ms": 5.56049999431707,
+              "latency_ms": 6.0756669990951195,
               "metadata": {
                 "execution_model": "independent-shell-subprocess",
                 "invocation_id": "e28504bac8de84e71b5005c18bcf627cabc2465c48f62a0a8f7a239d593dd12d",
@@ -784,5 +784,5 @@
     ]
   },
   "source_file": "tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f05_downstream.chord",
-  "trace_id": "cd152340-bea8-4f16-be48-0a8e4677373e"
+  "trace_id": "c37837b3-f3ed-45c7-abf4-ee2354c55ecc"
 }

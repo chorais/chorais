@@ -1,8 +1,8 @@
 {
   "envelope_type": "runtime.success",
   "envelope_version": 1,
-  "execution_id": "476b4efc-ef87-4bf5-8f4f-b0c5c0f1856e",
-  "namespace": "exec/476b4efc-ef87-4bf5-8f4f-b0c5c0f1856e",
+  "execution_id": "e5ae1b9d-cfb0-4f7e-a237-4672b8131db4",
+  "namespace": "exec/e5ae1b9d-cfb0-4f7e-a237-4672b8131db4",
   "runtime_result": {
     "accumulated_outputs": {
       "__ws3b_join_results__": {
@@ -568,5 +568,5 @@
     ]
   },
   "source_file": "/Users/calum.shaw-mackay/dev/chorais/tests/fixtures/cluster/ws6b_cluster_typed.chord",
-  "trace_id": "24ff025f-1b14-456e-b3a9-54bdb607ff6e"
+  "trace_id": "de6dba8e-1d8d-410e-be06-4f06e14ae430"
 }

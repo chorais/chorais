@@ -18,7 +18,7 @@
         "f01_run.json",
         "f01_run.err"
       ],
-      "notes": "cmd=python -m chorais.cli.main run /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three.chord --envelope-out /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three_env.json pid=49009"
+      "notes": "cmd=python -m chorais.cli.main run /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three.chord --envelope-out /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three_env.json pid=54553"
     },
     {
       "fixture": "R1-F02",
@@ -41,7 +41,7 @@
         "f03_replay.json",
         "f03_replay.err"
       ],
-      "notes": "cmd=python -m chorais.cli.main run /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three.chord --mode replay --envelope-in /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three_env.json pid=49024"
+      "notes": "cmd=python -m chorais.cli.main run /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three.chord --mode replay --envelope-in /Users/calum.shaw-mackay/dev/chorais/tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R1-FIXTURES/work/three_env.json pid=54570"
     },
     {
       "fixture": "R1-F04",

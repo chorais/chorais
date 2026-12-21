@@ -1,8 +1,8 @@
 {
   "envelope_type": "runtime.error",
   "envelope_version": 1,
-  "execution_id": "4530f4ab-4bae-4ed2-960d-52fb9ee24596",
-  "namespace": "exec/4530f4ab-4bae-4ed2-960d-52fb9ee24596",
+  "execution_id": "e32105a9-4fa8-4d35-8611-61259829f3d3",
+  "namespace": "exec/e32105a9-4fa8-4d35-8611-61259829f3d3",
   "runtime_result": {
     "accumulated_outputs": {
       "__last_error__": {
@@ -302,5 +302,5 @@
     ]
   },
   "source_file": "tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-R2-FIXTURES/work/r2_f10_tool_failure.chord",
-  "trace_id": "79109741-bece-426b-9694-48e7d3a32b44"
+  "trace_id": "0307e70d-52e2-46c3-ad9b-13f507c837db"
 }

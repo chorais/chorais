@@ -1,8 +1,8 @@
 {
   "envelope_type": "runtime.success",
   "envelope_version": 1,
-  "execution_id": "2efdb51e-5f53-4eee-b570-ba7b1647e999",
-  "namespace": "exec/2efdb51e-5f53-4eee-b570-ba7b1647e999",
+  "execution_id": "5ca2a9c8-6e03-4ceb-a6ad-e949d4db202c",
+  "namespace": "exec/5ca2a9c8-6e03-4ceb-a6ad-e949d4db202c",
   "outputs": {
     "arbitration_strategy": "first_non_empty",
     "dissent_available": false,
@@ -79,7 +79,7 @@
                   "version": "1.0.0"
                 },
                 "provider_metadata": {
-                  "invocation_count": 2,
+                  "invocation_count": 1,
                   "model": "default",
                   "model_attribution": {
                     "authored_provider": "mock-llm",
@@ -110,7 +110,7 @@
                   "version": "1.0.0"
                 },
                 "provider_metadata": {
-                  "invocation_count": 1,
+                  "invocation_count": 2,
                   "model": "default",
                   "model_attribution": {
                     "authored_provider": "mock-llm",
@@ -207,7 +207,7 @@
                 "version": "1.0.0"
               },
               "provider_metadata": {
-                "invocation_count": 2,
+                "invocation_count": 1,
                 "model": "default",
                 "model_attribution": {
                   "authored_provider": "mock-llm",
@@ -240,7 +240,7 @@
                 "version": "1.0.0"
               },
               "provider_metadata": {
-                "invocation_count": 1,
+                "invocation_count": 2,
                 "model": "default",
                 "model_attribution": {
                   "authored_provider": "mock-llm",
@@ -967,5 +967,5 @@
     ]
   },
   "source_file": "/Users/calum.shaw-mackay/dev/chorais/tests/fixtures/cluster/ws6b_cluster_downstream.chord",
-  "trace_id": "b3d2bd3f-b2be-43f6-9d77-62d4cd7dca39"
+  "trace_id": "025814d0-38e1-4e28-a346-94e5dbfc512f"
 }

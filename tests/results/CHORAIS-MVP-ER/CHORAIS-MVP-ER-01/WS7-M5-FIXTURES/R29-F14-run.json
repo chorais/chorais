@@ -1,8 +1,8 @@
 {
   "envelope_type": "runtime.success",
   "envelope_version": 1,
-  "execution_id": "ab358fc9-dd2a-4414-9544-b74fa25d5962",
-  "namespace": "exec/ab358fc9-dd2a-4414-9544-b74fa25d5962",
+  "execution_id": "027a9847-6671-4b3d-b2be-ee1a835f97b6",
+  "namespace": "exec/027a9847-6671-4b3d-b2be-ee1a835f97b6",
   "outputs": {
     "non_selected": [
       "Mid",
@@ -89,7 +89,7 @@
                   "version": "1.0.0"
                 },
                 "provider_metadata": {
-                  "invocation_count": 3,
+                  "invocation_count": 2,
                   "model": "default",
                   "model_attribution": {
                     "authored_provider": "mock-llm",
@@ -120,7 +120,7 @@
                   "version": "1.0.0"
                 },
                 "provider_metadata": {
-                  "invocation_count": 2,
+                  "invocation_count": 3,
                   "model": "default",
                   "model_attribution": {
                     "authored_provider": "mock-llm",
@@ -221,7 +221,7 @@
                 "version": "1.0.0"
               },
               "provider_metadata": {
-                "invocation_count": 3,
+                "invocation_count": 2,
                 "model": "default",
                 "model_attribution": {
                   "authored_provider": "mock-llm",
@@ -254,7 +254,7 @@
                 "version": "1.0.0"
               },
               "provider_metadata": {
-                "invocation_count": 2,
+                "invocation_count": 3,
                 "model": "default",
                 "model_attribution": {
                   "authored_provider": "mock-llm",
@@ -851,5 +851,5 @@
     ]
   },
   "source_file": "tests/fixtures/cluster/ws6b_cluster_three_member.chord",
-  "trace_id": "5b275096-8908-4885-8ebb-de1414efab08"
+  "trace_id": "da2300f0-e7a2-4b27-b8b5-a5f778f3d18f"
 }
