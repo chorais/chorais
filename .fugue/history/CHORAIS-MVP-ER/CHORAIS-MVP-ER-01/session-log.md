@@ -1647,3 +1647,20 @@ Carried concerns remain owned under the FCQR process (`.fugue/future/fcqr/`, Str
 - **STOPPED before architectural ratification and before W7-M5 progression** — awaiting Authority adjudication of verdict B and the SYN-DR-1..12 register.
 
 - **ADDENDUM — AD-5 synthesis commits**: commission `8f32504c` (verbatim recording, 1 file +631); synthesis report `858a2c0f` (1 file +270); session-log/active-tranche appends committed additively (LOCAL ONLY, NO PUSH).
+
+## WS-7 MVP-PROD PRODUCTION-SURFACE CAPABILITY AUDIT — 2026-12-21
+
+- **Commission**: AUTHORITY-CHORAIS-MVP-ER-01-MVP-PRODUCTION-SURFACE-CAPABILITY-PROMOTION-AND-END-USER-CONFORMANCE-COMMISSION-01 recorded verbatim at `52862b9c`; executed evidence-only — ZERO behavioural source modification, zero digests changed, NO promotion, NO engine activation.
+- **Baseline verified opening**: XM8 43060214…/405 members/X.M.8/LOCKED; 14 attributed WS-7 discrepancies unchanged; predecessor digests byte-identical.
+- **Report delivered**: `tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/MVP-PRODUCTION-CONFORMANCE-AUDIT-REPORT-01.md` (MVP-PROD-D01..D12) committed `31c2b687` with evidence dir `MVP-PROD-E2E/` (68 files, all E2E fixture outputs incl. live-provider artifacts).
+- **Gates**: PROD01..PROD16 16/16 evidenced (passes-by-gap-identification PROD04/PROD13); E2E01..E2E12 all executed against real CLIs, NO simulation: PASS E2E01/03(live Ollama gemma4:12b via sky_blue)/05-chord/06/07/10(refusals, zero unauthorised provider calls)/12; PARTIAL E2E09; BLOCKED E2E02/E2E05-rawspec/E2E11; REFUSED E2E04; FAIL E2E08.
+- **Capability matrix**: CAP01..CAP16 + extras all P1/P2 only — no P3/P4 capability represented as delivered.
+- **Central discoveries**: (1) Chord-assembly IS production-executed via `chord/bootstrap/assembly_lowering.py` (`stage_{node_id}`) — corrects predecessor synthesis claim that Chord-assembly was P3 test-only (live sky_blue Ollama evidence); only dormant AssemblyExecutor (E-A) remains test-only. (2) `runtime_replay`/`replay_engine` have zero production imports — test-only. (3) `chord/ir/builder.py` and `normalizer.py` ARE XM8-locked. (4) `governance analyze` reports "violated" for a cleanly-executing chord — Priority-B consistency gap.
+- **Priority-A blockers**: PB-1 CLI recorded replay of journalled executions unreachable end-to-end (3 failure modes: map-form ProviderHydrationError traceback `hydration.py:947`; block-form ollama provider-not-available — replay hub registers only openai-gpt4/google `runtime_cli.py:145-170`; CLI-registered envelope rejected missing all 17 required replay metadata keys); PB-2 authored tool invocation not CLI-executable (refused fail-closed `runtime.stage.invocations_unexecuted`; decision-first MVP-scope vs WS-LE deferral; builder XM8-locked constraint).
+- **Priority-B register**: onboarding examples fail `invocations_unexecuted`; blueprint templates stale-grammar parse failures; WS6-C CLI fixture agreement_not_reached; governance-analyze violated-vs-clean; sutarti --provider unused; raw-spec scena posture Authority question.
+- **Stop conditions §12**: none triggered (production gaps discovered and recorded, permitted by commission).
+- **Verdict**: core production-conformant; two Priority-A blockers returned for adjudication with proposed remediation commissions (remediation NOT executed).
+- **Posture**: MVP-PROD AUDIT COMPLETE AWAITING AUTHORITY CHECKPOINT; **W7-M5 HELD** (Instrument 2 NOT issued — not recorded, not executed); all thirteen pauses binding; FCQR unchanged (R-17/R-27/R-29/R-30 OPEN, R-28 CLOSED); WS-LE unified, post-WS-7, UNOPENED; XM8 untouched 43060214…/405/locked, NO re-freeze/re-pin; no .fugue/work population; records additive; LOCAL commits only, NO remote push.
+- **STOPPED before behavioural promotion and before W7-M5** — awaiting Authority adjudication of PB-1/PB-2 and disposition.
+
+- **ADDENDUM — MVP-PROD audit commits**: commission `52862b9c` (verbatim recording, 1 file); audit report + evidence dir `31c2b687` (68 files +16621); session-log/active-tranche appends committed additively (LOCAL ONLY, NO PUSH).
