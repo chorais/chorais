@@ -477,7 +477,17 @@ scenaSection
     ;
 
 scenaStageDecl
-    : STAGE IDENTIFIER (COLON scenaTypeAnchor)? scenaStageGovernance? scenaStageQualifier? scenaStageBody
+    : STAGE IDENTIFIER (COLON scenaStageTypeAnchor)? scenaStageGovernance? scenaStageQualifier? scenaStageBody
+    ;
+
+// WS-LE LE-M4 (Model A'): stage-decl-only ERROR anchor admission. The narrow
+// scenaStageTypeAnchor rule is consumed ONLY by scenaStageDecl so the shared
+// scenaTypeAnchor rule (scenaAsBlock, scenaInvocationStmt prefixes) continues
+// to reject error anchoring at parse time. ERROR joins mapKey to preserve the
+// error.* diagnostic-root reference contract (LANG-D14 item-4 parity).
+scenaStageTypeAnchor
+    : scenaTypeAnchor
+    | ERROR
     ;
 
 scenaTypeAnchor
@@ -1214,6 +1224,11 @@ mapKey
     | FOR
     | EACH
     | IN
+    // WS-LE LE-M4 (LANG-D14 item-4 parity): ERROR joins mapKey so the
+    // error.* diagnostic-root reference contract and keyword-surface
+    // authoring are preserved when the authored ERROR stage anchor becomes
+    // reserved.
+    | ERROR
     ;
 
 mapEntry
@@ -1377,11 +1392,12 @@ IO_SCHEMA               : 'io_schema' ;
 IO_MULTIPLICITY         : 'io_multiplicity' ;
 
 // WS6-D D2 new keyword tokens (LANG-D02 token-delta table). Placed before
-// IDENTIFIER so keywords win longest-match/priority. ON/ERROR are
-// deliberately absent (fail-closed posture, COMMISSION-02 6.2).
+// IDENTIFIER so keywords win longest-match/priority. ON is deliberately
+// absent (fail-closed posture, COMMISSION-02 6.2).
 // DEFINE is admitted by WS-LE LE-M2 (immutable define publication).
-// FOR/EACH/IN are admitted by WS-LE LE-M3 (bounded for-each iteration);
-// on_error remains unauthored (LE-M4 reserved).
+// FOR/EACH/IN are admitted by WS-LE LE-M3 (bounded for-each iteration).
+// ERROR is admitted by WS-LE LE-M4 (authored ERROR-stage anchoring,
+// stage-decl-only rule); on_error remains the existing transition keyword.
 WHERE               : 'where' ;
 SELECT              : 'select' ;
 POLICY              : 'policy' ;
@@ -1392,6 +1408,11 @@ ELSE                : 'else' ;
 FOR                 : 'for' ;
 EACH                : 'each' ;
 IN                  : 'in' ;
+// WS-LE LE-M4 (Model A'): ERROR is admitted for authored ERROR-stage
+// anchoring via the stage-decl-only scenaStageTypeAnchor rule. ON remains
+// deliberately absent (on-error statement forms fail closed; stage error
+// transitions continue to use the existing ON_ERROR keyword).
+ERROR               : 'error' ;
 // Boolean operator word-tokens must precede IDENTIFIER (equal-length lexing
 // resolves by rule order); they deliberately do not join mapKey (LANG-D02
 // documented exclusion).

@@ -1748,7 +1748,12 @@ class ASTBuilder(ChordVisitor):
 
     def visitScenaStageDecl(self, ctx: ChordParser.ScenaStageDeclContext):
         stage_name = ctx.IDENTIFIER().getText()
-        stage_type = self.visit(ctx.scenaTypeAnchor()) if ctx.scenaTypeAnchor() is not None else None
+        # WS-LE LE-M4 (Model A'): the stage decl now anchors through the
+        # narrow scenaStageTypeAnchor rule, which delegates to the shared
+        # scenaTypeAnchor rule and additionally admits ERROR for authored
+        # ERROR-stage reachability. The shared rule itself is unchanged, so
+        # as-block and invocation anchors keep rejecting error at parse time.
+        stage_type = self.visit(ctx.scenaStageTypeAnchor()) if ctx.scenaStageTypeAnchor() is not None else None
         governance = self.visit(ctx.scenaStageGovernance()) if ctx.scenaStageGovernance() is not None else None
         qualifier = self.visit(ctx.scenaStageQualifier()) if ctx.scenaStageQualifier() is not None else None
         body = self.visit(ctx.scenaStageBody())
@@ -1775,6 +1780,16 @@ class ASTBuilder(ChordVisitor):
         if ctx.CUSTOM() is not None:
             return 'custom'
         return None
+
+    def visitScenaStageTypeAnchor(self, ctx: ChordParser.ScenaStageTypeAnchorContext):
+        # WS-LE LE-M4 (Model A'): the stage-decl anchor rule admits the
+        # ERROR token in addition to the shared ScenaTypeAnchor alternatives.
+        # The returned 'error' string flows through the existing stage_type
+        # carriage into the existing runtime ERROR-stage executor; no new
+        # stage-type machinery is introduced.
+        if ctx.ERROR() is not None:
+            return 'error'
+        return self.visit(ctx.scenaTypeAnchor())
 
     def visitScenaStageGovernance(self, ctx: ChordParser.ScenaStageGovernanceContext):
         # WS6-D D2: the rule now reads `AT governanceName LPAREN governanceName

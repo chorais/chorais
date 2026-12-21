@@ -8678,6 +8678,32 @@ class DefaultStageExecutor:
         strategy = str(config.get("recovery_strategy") or "terminate")
         outputs: dict[str, Any] = {"error": incoming_error, "recovery_strategy": strategy}
         binding_events: list[RuntimeTraceEvent] = []
+        if strategy not in ("terminate", "fallback"):
+            # WS-LE LE-M4 (commission DARK10/EH11, addendum §4/§12): the
+            # runtime recovery_strategy vocabulary is closed — "terminate"
+            # and "fallback" only. Any other value fails closed here rather
+            # than silently behaving as a handled error: no implicit
+            # restart, recovery or snapshot machinery exists (Pause #12),
+            # and an unknown strategy must never become handler-eligible.
+            # No error_classified record is written — this is a stage
+            # configuration failure, not a disposition of the incoming
+            # error, so fabricating an error-termination classification
+            # would fabricate evidence.
+            unsupported_strategy = canonical_error(
+                code="runtime.stage.recovery_strategy_unsupported",
+                message=(
+                    f"ErrorStage recovery_strategy '{strategy}' is not "
+                    "supported; the accepted vocabulary is terminate/fallback"
+                ),
+                origin="stage_executor",
+                metadata={"stage_id": stage.stage_id, "recovery_strategy": strategy},
+            )
+            return StageResult(
+                status="error",
+                outputs=outputs,
+                errors=[unsupported_strategy],
+                events=[*binding_events],
+            )
         if strategy == "fallback":
             fallback = self._resolve_bindings(
                 bindings=config.get("fallback_output_bindings", {}),
@@ -8690,6 +8716,31 @@ class DefaultStageExecutor:
             if binding_error is not None:
                 return StageResult(status="error", outputs=outputs, errors=[binding_error], events=binding_events)
             outputs["fallback"] = fallback
+        elif (
+            strategy == "terminate"
+            and "recovery_strategy" not in config
+            and isinstance(state.stage_locals.get(LEXICAL_BINDINGS_KEY), dict)
+            and state.stage_locals.get(LEXICAL_BINDINGS_KEY)
+        ):
+            # WS-LE LE-M4 (Model A', commission §14/§16, addendum §4): authored
+            # error-stage fallback-from-bindings. A Chord-authored error stage
+            # carries no recovery_strategy/fallback_output_bindings vocabulary
+            # (no authored syntax exists); the pre-dispatch binding evaluator
+            # has already resolved the stage's authored ``let`` declarations
+            # into the immutable lexical channel. When such bindings are
+            # present and no explicit strategy was authored, the resolved
+            # channel becomes the fallback outputs so the handler can either
+            # continue through its authored transitions (handled-and-continued)
+            # or terminate gracefully (handled-and-terminated). With no authored
+            # bindings the existing default terminate strategy applies unchanged
+            # (graceful failed-but-complete). No second error executor, no
+            # recovery machinery, no evidence fabrication: the returned
+            # StageResult status stays "handled_error" either way.
+            authored_channel = state.stage_locals[LEXICAL_BINDINGS_KEY]
+            outputs["fallback"] = {
+                str(name): entry.get("value") if isinstance(entry, Mapping) else entry
+                for name, entry in sorted(authored_channel.items(), key=lambda item: str(item[0]))
+            }
         elif strategy == "terminate":
             state.terminated = True
 

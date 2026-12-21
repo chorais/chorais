@@ -29,7 +29,12 @@ _RESERVED_STAGE_NAMES = {
     "default",
 }
 
-_ALLOWED_STAGE_CATEGORIES = {"provider", "memory", "persona", "cluster", "custom", "tool"}
+# "error" is admitted per the LE-M4 Model A′ narrow certified-surface addendum
+# (WSLE-M4 authored ERROR stage): an authored error stage materialises with
+# stage kind "error" and must pass stage-category validation. No other
+# validation behaviour in this pass is relaxed; unknown categories/types
+# remain SCENA_STAGE_UNKNOWN_TYPE REJECTED-LOUD.
+_ALLOWED_STAGE_CATEGORIES = {"provider", "memory", "persona", "cluster", "custom", "tool", "error"}
 
 _REFERENCE_KEY_TO_REGISTRY_CATEGORY = {
     "provider": "providers",

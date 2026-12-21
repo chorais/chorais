@@ -409,6 +409,11 @@ class ChordVisitor(ParseTreeVisitor):
         return self.visitChildren(ctx)
 
 
+    # Visit a parse tree produced by ChordParser#scenaStageTypeAnchor.
+    def visitScenaStageTypeAnchor(self, ctx:ChordParser.ScenaStageTypeAnchorContext):
+        return self.visitChildren(ctx)
+
+
     # Visit a parse tree produced by ChordParser#scenaTypeAnchor.
     def visitScenaTypeAnchor(self, ctx:ChordParser.ScenaTypeAnchorContext):
         return self.visitChildren(ctx)

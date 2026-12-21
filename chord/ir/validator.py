@@ -2048,6 +2048,7 @@ class IRValidator:
         self._validate_stage_binding_decls(issues, scena_ir)
         self._validate_stage_if_statements(issues, scena_ir)
         self._validate_stage_foreach_blocks(issues, scena_ir)
+        self._validate_stage_error_stage_structure(issues, scena_ir)
 
         if issues:
             error_cls = self._error_type_for_issues(issues)
@@ -2515,6 +2516,51 @@ class IRValidator:
     # fail-closed path in the main pipeline; this validator is the
     # chord_sanity / minor-to-major surface.
     # ------------------------------------------------------------------
+
+    def _validate_stage_error_stage_structure(
+        self,
+        issues: list[IRValidationIssue],
+        scena_ir: ScenaIR,
+    ):
+        """WS-LE LE-M4 (Model A' COMMISSION §14, DARK04): an error stage is
+        a governed error-disposition boundary, not an execution body. The
+        runtime error executor has no invocation loop, so executable
+        statements carried on an error stage would be silently ignored
+        (silent result loss). Belt-and-braces with the builder gate: the
+        main pipeline fails closed at IR construction, and this pass keeps
+        hand-constructed ScenaIR surfaces equally loud. Immutable 'let'
+        bindings and transitions remain the authorised body content."""
+        if not isinstance(scena_ir.stages, dict):
+            return
+        for stage_key, stage in scena_ir.stages.items():
+            if str(getattr(stage, "stage_type", "") or "") != "error":
+                continue
+            stage_name = str(getattr(stage, "name", "") or stage_key)
+            forbidden: list[tuple[str, str]] = []
+            if list(getattr(stage, "invocations", None) or []):
+                forbidden.append(("invocations", "invocations"))
+            if list(getattr(stage, "parallel_actions", None) or []):
+                forbidden.append(("parallel_actions", "> parallel invocation rows"))
+            if list(getattr(stage, "if_statements", None) or []):
+                forbidden.append(("if_statements", "conditional statements"))
+            if list(getattr(stage, "foreach_blocks", None) or []):
+                forbidden.append(("foreach_blocks", "for-each statements"))
+            if list(getattr(stage, "with_blocks", None) or []):
+                forbidden.append(("with_blocks", "with-blocks"))
+            for field_name, what in forbidden:
+                issues.append(
+                    IRValidationIssue(
+                        code="scena.stage.error_stage_body_disallowed",
+                        message=(
+                            f"Stage '{stage_name}' is anchored as an error "
+                            "stage (Model A', WS-LE LE-M4) and may not carry "
+                            f"{what}; an error stage body admits only "
+                            "immutable 'let' bindings, error-stage "
+                            "configuration and transitions"
+                        ),
+                        path=f"scena.stages[{stage_key}].{field_name}",
+                    )
+                )
 
     def _validate_stage_foreach_blocks(
         self,

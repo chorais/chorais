@@ -656,3 +656,36 @@ END OF ADDENDUM
   no manifest edit until that act issues); all thirteen standing pauses otherwise in force; no commits (HEAD `6217047b…`); no remote push.
 
 END OF ADDENDUM
+
+## ADDENDUM — Stream G entry RC-WSLE-BRANCH-GOTO-01 (2026-12-21)
+
+- **RC-WSLE-BRANCH-GOTO-01** (register **R-31**; Stream G row 19): conditional
+  stage-transition authorability — authored Chord cannot write `goto` (or
+  `when`/`on_error`) inside an `if`/`else` branch body (pre-existing accepted
+  WS6-D D2 LANG-D07 fail-closed grammar contract; spec/chord.ebnf :583-584,
+  :622-626; grammar pin `test_ws6d_d2l1_grammar.py` :331-335), so a stage's
+  outgoing routing cannot depend on evaluated data at statement level.
+  Surfaced during LE-M4 DARK04 fixture authoring (2026-12-21: fixture
+  conditional body carrying `goto End` failed at parse with
+  `ChordParseError: missing token near 'goto'`; fixtures corrected to
+  branch-legal bodies). **OPEN, DEFERRED — NO CHORD GRAMMAR, PARSER, AST/IR
+  OR RUNTIME CHANGE AUTHORISED**; the LANG-D07 fail-closed posture remains
+  binding accepted behaviour and is not a defect against any accepted
+  contract; destination Chord language evolution (WS-LE successor or future
+  language commission, NOT OPENED); reconsideration trigger: any Chord
+  conditional/control-flow commissioning or branch-body admissibility
+  proposal. Registered on Executor-recording basis under direct user
+  direction during LE-M4, pending Authority ratification at the next
+  acceptance instrument; catalogue position only — no implementation
+  authority conferred. Identifier allocation verified before use: "R-31"
+  did not exist in the MVP residual-concerns register namespace before this
+  addendum.
+
+**Untouched:** all prior Stream G rows (R-17/R-27/R-29/R-30 remain OPEN;
+R-28 remains CLOSED per the 2026-12-17 closure), Streams A–F and H, the
+priority queue, successor initiatives, all other registers and all prior
+addenda. WS-LE LE-M4 remains the active milestone; thirteen standing pauses
+in force; XM8 LOCKED (`43060214…`/405); no grammar, parser, AST/IR or
+runtime change; no remote push.
+
+END OF ADDENDUM

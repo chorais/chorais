@@ -1112,6 +1112,31 @@ class IRBuilder:
                 else "custom"
             )
 
+            # WS-LE LE-M4 (Model A' COMMISSION §14, DARK04): an authored error
+            # stage is a governed error-disposition boundary, not an execution
+            # body. The runtime error executor dispositions the incoming
+            # canonical error through the existing error.* binding and
+            # recovery strategy only; it has no invocation loop, so carrying
+            # executable statements here would be silently ignored (silent
+            # result loss). Fail closed on the raw stage body BEFORE any
+            # executable statement is constructed: invocation rows (bare,
+            # prefixed, as-block or > parallel), conditionals, for-each
+            # statements and with-blocks are all rejected with one typed
+            # code. Immutable 'let' bindings (the error.* handler-visible
+            # diagnostic surface) and transitions remain the authorised body
+            # content.
+            if stage_type == "error":
+                _disallowed_error_stage_body = self._describe_error_stage_body(data)
+                if _disallowed_error_stage_body:
+                    raise ValueError(
+                        "scena.stage.error_stage_body_disallowed: stage "
+                        f"'{name}' is anchored as an error stage (Model A', "
+                        "WS-LE LE-M4) and may not carry "
+                        f"{_disallowed_error_stage_body}; an error stage body "
+                        "admits only immutable 'let' bindings, error-stage "
+                        "configuration and transitions"
+                    )
+
             # D2-L4: conditionals are constructed after the stage lexical
             # scope is known — every stage binding is visible to every
             # conditional (the runtime pre-pass evaluates the full stage
@@ -2070,6 +2095,42 @@ class IRBuilder:
             if trans.target_stage == stage_name:
                 return True
         return False
+
+    def _describe_error_stage_body(self, stage_data: dict[str, Any]) -> str:
+        """WS-LE LE-M4 (Model A' COMMISSION §14, DARK04): describe which
+        executable statement kinds a raw error-stage body carries, for the
+        fail-closed ``scena.stage.error_stage_body_disallowed`` message.
+        Returns an empty string when the body admits only the authorised
+        content (let bindings, transitions, configuration)."""
+        disallowed: list[str] = []
+        raw_invocations = stage_data.get("invocations")
+        if isinstance(raw_invocations, list) and any(
+            isinstance(row, dict) for row in raw_invocations
+        ):
+            disallowed.append("invocation rows")
+        raw_as_blocks = stage_data.get("as_blocks")
+        if isinstance(raw_as_blocks, list) and any(
+            isinstance(block, dict) and (block.get("invocations") or [])
+            for block in raw_as_blocks
+        ):
+            disallowed.append("invocation rows")
+        raw_qualifier = stage_data.get("qualifier")
+        if (
+            isinstance(raw_qualifier, dict)
+            and raw_qualifier.get("type") == "parallel"
+            and (raw_qualifier.get("invocations") or [])
+        ):
+            disallowed.append("> parallel invocation rows")
+        raw_if_statements = stage_data.get("if_statements")
+        if isinstance(raw_if_statements, list) and raw_if_statements:
+            disallowed.append("conditional statements")
+        raw_foreach_blocks = stage_data.get("foreach_blocks")
+        if isinstance(raw_foreach_blocks, list) and raw_foreach_blocks:
+            disallowed.append("for-each statements")
+        raw_with_blocks = stage_data.get("with_blocks")
+        if isinstance(raw_with_blocks, list) and raw_with_blocks:
+            disallowed.append("with-blocks")
+        return ", ".join(disallowed)
 
     def _extract_parallel_qualifier(self, stage_data: dict[str, Any]) -> tuple[bool, list[InvocationIR], int | None, str | None, str | None]:
         """

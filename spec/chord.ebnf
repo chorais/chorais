@@ -39,8 +39,15 @@ NameWithVersion  ::= Name "@" Version ;
    productions. define is admitted by WS-LE LE-M2 (immutable define
    publication); for each is admitted by WS-LE LE-M3 (bounded iteration,
    for/each/in join KeyWord for map-key and reference authoring parity,
-   LANG-D14 item-4 precedent); on-error statement forms remain outside the
-   grammar (fail-closed posture, LE-M4 reserved). */
+   LANG-D14 item-4 precedent). error is admitted by WS-LE LE-M4 (authored
+   ERROR-stage anchoring): it joins KeyWord so the existing error.*
+   diagnostic-root references and keyword-surface authoring are preserved,
+   and the stage-decl-only ScenaStageTypeAnchor rule admits
+   `stage X: error`. The shared ScenaTypeAnchor rule is deliberately
+   unchanged so `as error` and invocation error anchors continue to fail
+   closed at parse time; on_error remains the sole transition keyword and
+   on-error statement forms remain outside the grammar (fail-closed
+   posture). */
 KeyWord          ::= "persona" | "cluster" | "assembly" | "chorus"
                    | "scena" | "expansion" | "cognition" | "config"
                    | "safety" | "composition" | "general" | "node"
@@ -71,7 +78,8 @@ KeyWord          ::= "persona" | "cluster" | "assembly" | "chorus"
                    | "imports" | "capabilities" | "override"
                    | "strategy" | "where" | "select" | "policy"
                    | "define" | "let" | "if" | "else"
-                   | "for" | "each" | "in" ;
+                   | "for" | "each" | "in"
+                   | "error" ;
 ReferencePart    ::= Identifier
                    | KeyWord ;
 /* WS6-D D2 addendum-01 (LANG-D18): bracket suffixes normalise to dotted
@@ -508,9 +516,16 @@ ScenaSection     ::= ScenaResourcesBlock
                    | ScenaCompatibilityBlock
                    | ScenaOutputsField ;
 
-ScenaStageDecl   ::= "stage" _ Identifier _ [ ":" _ ScenaTypeAnchor _ ] [ ScenaStageGovernance _ ] [ ScenaStageQualifier _ ] ScenaStageBody ;
+ScenaStageDecl   ::= "stage" _ Identifier _ [ ":" _ ScenaStageTypeAnchor _ ] [ ScenaStageGovernance _ ] [ ScenaStageQualifier _ ] ScenaStageBody ;
 
 ScenaTypeAnchor  ::= "tool" | "persona" | "cluster" | "memory" | "custom" ;
+
+/* WS-LE LE-M4 (Model A'): authored ERROR-stage anchoring. The narrow
+   ScenaStageTypeAnchor production is consumed ONLY by ScenaStageDecl so the
+   shared ScenaTypeAnchor production (ScenaAsBlock, ScenaInvocationStmt
+   prefixes) continues to reject error anchoring at parse time. error joins
+   KeyWord to preserve the error.* diagnostic-root reference contract. */
+ScenaStageTypeAnchor ::= ScenaTypeAnchor | "error" ;
 
 /* WS6-D D2 keyword-compatibility note: `policy` is a pre-existing stage
    governance vocabulary word (e.g. `stage S @policy(strict)`), so the POLICY

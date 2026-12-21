@@ -462,13 +462,20 @@ class TestAC09ParserRegenerationGuards:
         # reserved-word guard gains the authored ``for``/``each``/``in``
         # bounded-iteration keywords (114 → 117 words; no existing word
         # removed).
+        # Pin advanced again under AUTHORITY-CHORAIS-MVP-ER-01-WSLE-M4-AUTHORED-
+        # ERROR-STAGE-AND-ON-ERROR-INTEGRATION-COMMISSION-01 §21: the
+        # reserved-word guard gains the authored ``error`` stage-anchor
+        # keyword (117 → 118 words; no existing word removed; error joins
+        # KeyWord/mapKey so the error.* diagnostic-root reference contract
+        # and keyword-surface authoring are preserved).
         pin_bytes = (REPO_ROOT / "spec/grammar-guards-reserved-words.pin").read_bytes()
         assert hashlib.sha256(pin_bytes).hexdigest() == (
-            "c56c9d5a85207d0b98882958463bb563b06c2f7069574f05d55421b223763579"
+            "7b54775cde5f7543090f2622d17af786feedaa8d574388a98bc57a8e1dec546a"
         )
         pin = json.loads(pin_bytes)
         assert pin["guard"] == "G3-reserved-words"
-        assert len(pin["words"]) == 117
+        assert len(pin["words"]) == 118
+        assert "error" in pin["words"]
 
     def test_generated_parser_present_and_versioned(self):
         from chord.parser.generated.ChordParser import ChordParser

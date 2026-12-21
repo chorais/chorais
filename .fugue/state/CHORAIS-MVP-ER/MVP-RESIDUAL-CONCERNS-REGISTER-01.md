@@ -870,3 +870,29 @@ End of addendum.
 **Unchanged by this addendum:** R-01..R-27 and R-29/R-30 keep their recorded statuses; all prior addenda preserved unchanged; no concern other than R-28 closed, merged or reassigned; no new `.fugue/work/` population; no manifest or XM8 change (XM8 locked `7d4c4093…`/399 pending the separate preservation act; XM8/XM7 corrections remain SEPARATELY AUTHORISED per D-6 — **no manifest edit until that act issues**); pause #1's WS6-C exception remains active until formal closure; pause #2 retained; pause #5 and O-R10 binding; consensus engine unwired; WS6-D and WS-7 unopened; all thirteen standing pauses otherwise in force; HEAD `6217047b…` unchanged; no commits; no remote push. This addendum records an implementation acceptance and one authorised concern closure, **not a new implementation authorisation**; no existing Fugue future-concern identifier, owner or destination other than the closed R-28 position is superseded.
 
 End of addendum.
+
+## Register addendum — LE-M4 branch-body goto future language concern (additive, 2026-12-21)
+
+**Registration basis:** Executor-recording registration under direct user direction during LE-M4 execution (Authority figurativelycthulhu engagement, 2026-12-21) — recorded as a catalogue position pending Authority ratification at the next acceptance instrument; **catalogue-only, no implementation authority conferred**. Re-search executed before allocation: this register (R-01..R-30) contains no branch-body-transition or conditional-control-flow language concern; `.fugue/future/fcqr/INDEX.md` Stream G and FCQR-CURRENT-STATE.md contain no equivalent registration; **next free register number verified = R-31** (no "R-31" string existed in this register namespace before this addendum). Identifier allocated: **RC-WSLE-BRANCH-GOTO-01**.
+
+## R-31 · RC-WSLE-BRANCH-GOTO-01
+
+| Field | Record |
+|---|---|
+| Identifier | RC-WSLE-BRANCH-GOTO-01 |
+| Title | goto Authorability Inside Conditional (if/else) Branch Bodies |
+| Origin | LE-M4 execution observation (2026-12-21) — while authoring the DARK04 error-stage body-gate fixtures (`tests/unit/test_wsle_m4_error_stage.py`), a fixture conditional body carrying `goto End` failed at parse (`ChordParseError: missing token near 'goto' expected '[', '}'`), tracing to the pre-existing accepted WS6-D D2 LANG-D07 fail-closed grammar contract: branch bodies admit only invocations, bindings and nested conditionals; goto/when/on_error transitions are branch-inadmissible (spec/chord.ebnf :583-584, :622-626; grammar-level pin `test_ws6d_d2l1_grammar.py` :331-335, "goto/with/as are excluded from branch bodies at grammar level (LANG-D07)"). Recorded as an FCQR future language concern on direct user direction during LE-M4 |
+| Current status | OPEN, DEFERRED — NO CHORD GRAMMAR, PARSER, AST/IR OR RUNTIME CHANGE AUTHORISED |
+| Observed limitation | Authored Chord cannot perform a conditional stage transition: `goto` (and the other transition statements `when`/`on_error`) cannot be written inside an `if`/`else` branch body, so a stage's outgoing routing cannot depend on evaluated data at the statement level. The limitation is a deliberate accepted fail-closed posture (LANG-D07 determinism), not a defect against any accepted contract; whether and how branch-admissible transitions should be realised — including determinism, ordering, ambiguity and evidence requirements — is an open successor language-design question |
+| Effect on LE-M4 | None — DARK04 fixtures were corrected to use branch-legal bodies (invocations inside the conditional); no gate, acceptance population or milestone outcome depends on branch-body goto; bounds any future claim of unconditional author expressiveness in conditional control flow |
+| Owner | CHORAIS-MVP-ER-01 (current programme; Chord language governance adjacent to WS-LE) |
+| Destination | Chord language evolution — WS-LE successor or future language commission, **NOT OPENED** |
+| Reconsideration trigger | Any Chord conditional/control-flow language commissioning, any proposal touching branch-body admissibility (LANG-D07), or WS-LE final-closure successor planning |
+| Closure requirement | Author-reachable conditional transition semantics through an authorised language commission, preserving LANG-D07 determinism intent, canonical evidence, and replay compatibility |
+| Priority | LOW (deferred; deliberate accepted posture; affects no gate) |
+| Fugue reference | spec/chord.ebnf :579-584, :622-626; `tests/unit/test_ws6d_d2l1_grammar.py` :331-335 (LANG-D07 grammar pin); LE-M4 DARK04 fixture observation 2026-12-21; this register entry (R-31); `.fugue/future/fcqr/INDEX.md` Stream G row 19 (RC-WSLE-BRANCH-GOTO-01) |
+| Last determination | Executor-recording registration under direct user direction (2026-12-21) — catalogue position only, subject to Authority ratification |
+
+**Unchanged by this addendum:** R-01..R-30 keep their recorded statuses; all prior addenda preserved unchanged; no concern closed, merged or reassigned (R-31 is a NEW registration); no grammar, parser, AST/IR or runtime change; no new `.fugue/work/` population; XM8 LOCKED (`43060214…`/405); all thirteen standing pauses in force. This addendum records one future-concern catalogue registration, **not an implementation authorisation**; the LANG-D07 fail-closed posture remains binding grammar-level accepted behaviour.
+
+End of addendum.
