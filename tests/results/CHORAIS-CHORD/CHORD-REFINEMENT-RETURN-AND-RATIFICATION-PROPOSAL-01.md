@@ -33,6 +33,10 @@ Date: 2026-12-22
 
 ## 3. Unresolved matters for Authority decision
 
+> **[STATUS UPDATE 2026-12-22 — post-review]** The Authority review (`AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-REFINEMENT-REVIEW-ACCEPTANCE-01.md`) has accepted the refinement execution GREEN and item 5 below is **RESOLVED**: the review adopted the "designed for deterministic durable execution" wording (now incorporated into D1 §1 by dated amendment). Items 1–4 remain reserved, pending specific Authority acts. Item 4 (`.fugue/` placement, deferred per review item H) has since been addressed by the separate direction **AUTHORITY-CLE-FUGUE-TRANCHE-OPENING-ADDENDUM-01**, which commissions the official Fugue tranche `CHORD-LANGUAGE-EXTERNSIONS` (key `CLE`) — its execution is recorded in the CLE opening artefacts; placement decisions via that addendum do not modify this return's substance.
+
+The matters below were unresolved as of the original return:
+
 1. **Ratification of the direction + charter + revised roadmap** (ND-10) — the single decision this return requests.
 2. **Individual AD-01..AD-12 and ND-1..ND-9 dispositions** (as amended by the refinement block) — each a separate act if taken individually.
 3. **Scheduling/start** of any slice — retained open by design (charter §3.1).
@@ -40,6 +44,8 @@ Date: 2026-12-22
 5. **The durable-execution wording qualification** (review §2: "designed for durable execution" vs "durable") — surfaced in the acceptance matrix §3; adopt or decline at ratification.
 
 ## 4. PROPOSED Authority ratification instrument (for the Authority to issue, amend or discard)
+
+> **[STATUS UPDATE 2026-12-22 — post-review]** This draft instrument has been **reviewed and accepted by the Authority subject to the wording adjustment** (the review's final recommendation: "I would use Zed's existing draft in `CHORD-REFINEMENT-RETURN-AND-RATIFICATION-PROPOSAL-01.md` rather than create a competing instrument"). The wording adjustment is incorporated into D1 §1 by dated amendment. Status of this draft: **READY-FOR-ISSUANCE / PENDING FORMAL AUTHORITY ISSUANCE**. The draft items below are unchanged in substance; the instrument carries no authority until formally signed and issued by the Authority. Per the review, the next formal action is issuance of `AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-RATIFICATION-01` from this draft.
 
 > **AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-RATIFICATION-01**
 > Authority: figurativelycthulhu — Executor: Zed
