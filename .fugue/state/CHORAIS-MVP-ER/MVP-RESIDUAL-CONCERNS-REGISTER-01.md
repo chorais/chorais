@@ -491,6 +491,8 @@ End of addendum.
 | Fugue reference | NONE FOUND (maintenance obligation; rides existing authoritative identifiers RC-I11-1/RC-P4-1 where the routing matrix points to ECOS-J concerns — no new identifier invented where an authoritative one exists) |
 | Last determination | `WS3-C-ACCEPTANCE-AND-RESIDUAL-DISPOSITION-01` §5/§6/§12 (2026-12-14) |
 
+> **DATED SUPERSESSION — D-REG-1 (2026-12-22, Authority figurativelycthulhu):** the triage-matrix routing phrase above — "tool execution failures → WS-2 (genuine defects)" — is RETIRED **as a WS-2 ownership claim** by Authority determination D-REG-1 (recorded at `.fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/AUTHORITY-CHORAIS-MVP-ER-01-WS2-M1-COGNITIVE-ORCHESTRATION-IMPLEMENTATION-COMMISSION-01/D-REG-1-REMIT-DETERMINATION-RECORDED-01.md`, issued under `AUTHORITY-CHORAIS-MVP-ER-01-WS2-M1-COGNITIVE-ORCHESTRATION-IMPLEMENTATION-COMMISSION-01`). WS-2's governing remit is **Cognitive Orchestration Realisation** (MVP assessment §D3, rebased per WS2-D1..D7, commit `ebbde6d9`). WS3-C tool findings route to the applicable FCQR/ECOS-J/RC owners (RC-I11-1/RC-P4-1/RC-WS5A-TOOL-BINDING-01/RC-WS3C-3/ECOS-J as applicable), **not WS-2**. The original triage text above is preserved verbatim; this annotation changes no other register content and activates no successor destination.
+
 ### Acceptance determinations recorded by this addendum
 
 | Entry | Change | Determination |
