@@ -1,0 +1,131 @@
+// WS6-D LIVE demo fixture — three-mode "both" collective decision
+// (weighted Equal-Voice AND CCE evaluated independently).
+// Part of the WS-9 Presence visual-polish cycle (user-directed fixture pair):
+// like-for-like live demonstration of the accepted WS6-D D4a weighted
+// agreement (explicit member weights, governed veto) COMBINED WITH the D4b
+// CCE ranking. Compatible outcomes bind the Equal-Voice value; incompatible
+// outcomes produce MODEL_CONFLICT with no implicit arbitration (fail_explicit).
+//
+// Live-path facts:
+//   - Requires CHORAIS_OLLAMA_ENDPOINT (fail-closed refusal when unset; no
+//     provider substitution). The declared model is sent verbatim.
+//   - Member personas declare an authored io_schema (verdict string, score
+//     number, dissent list): CCE ranking reads document.score; the
+//     weighted Equal-Voice procedure weights the verdict by explicit member
+//     weights and applies the governed member-dissent-threshold veto.
+//   - Non-convergence (MODEL_CONFLICT, VETOED, NO_AGREEMENT, cce_ranking_tie)
+//     is a truthful non-DECIDED collective outcome, not a disguised failure.
+// Decision config is authored per the accepted WS6-D D1/D4a/D4b vocabularies
+// (closed sets enforced at dispatch; unsupported values fail closed).
+persona > cognition Analyst@1.0.0 {
+  description: "Analytical both-mode member persona (weight 2)."
+  reasoning_modality: "analytical"
+}
+
+persona > config Analyst@1.0.0 {
+  io_schema {
+    outputs {
+      fields {
+        verdict: "string"
+        score: "number"
+        dissent: "list"
+      }
+    }
+  }
+}
+
+persona > cognition Skeptic@1.0.0 {
+  description: "Skeptical both-mode member persona (weight 1)."
+  reasoning_modality: "evaluative"
+}
+
+persona > config Skeptic@1.0.0 {
+  io_schema {
+    outputs {
+      fields {
+        verdict: "string"
+        score: "number"
+        dissent: "list"
+      }
+    }
+  }
+}
+
+cluster > cognition BothCluster@1.0.0 {
+  description: "Two-member combined weighted-agreement and CCE cluster."
+  reasoning_modality: "adjudicative"
+}
+
+cluster > config BothCluster@1.0.0 {
+  consensus_behaviour {
+    collective_decision {
+      mode: "both"
+      equal_voice {
+        procedure: "weighted_majority"
+        decision_field: "verdict"
+        dissent_field: "dissent"
+        weighting {
+          policy: "explicit_member_weights"
+          members {
+            Analyst: 2
+            Skeptic: 1
+          }
+        }
+        veto {
+          enabled: true
+          policy: "member_dissent_threshold"
+          threshold: 0.5
+        }
+      }
+      cce {
+        ranking_policy: "highest_rank_to_typed_decision"
+      }
+      decision_projection {
+        field: "verdict"
+        comparison: "typed_exact"
+      }
+      conflict_resolution {
+        strategy: "fail_explicit"
+      }
+    }
+  }
+}
+
+scena > Demo@1.0.0 {
+  providers {
+    ollama: {
+      provider_id: "ollama"
+      model: "gemma4:12b"
+    }
+  }
+  stage Deliberate : cluster {
+    cluster BothCluster
+    persona Analyst(question: "${inputs.query}")
+    persona Skeptic(question: "${inputs.query}")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    decision_status: "${stages.Deliberate.collective_outcome.decision_status}"
+    decision_mode: "${stages.Deliberate.collective_outcome.decision_mode}"
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}

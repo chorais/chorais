@@ -208,6 +208,18 @@ DEMO_CHORD_FIXTURE_ALLOWLIST: tuple[tuple[str, str, str, str], ...] = (
         "Live-variant of ws6b_cluster_three_member.chord: declared 'ollama' provider and member questions carry the demo question (inputs.query). Requires CHORAIS_OLLAMA_ENDPOINT (fail-closed refusal when unset) and a non-empty demo question; sends the declared model verbatim.",
     ),
     (
+        "tests/fixtures/cluster/ws6d_cluster_cce_live.chord",
+        "ws6d_cluster_cce_live.chord (live)",
+        "cluster",
+        "Live-variant cluster exercising CCE ranking arbitration (WS6-D D4b): members emit typed verdict/score documents, ranking policy highest_rank_to_typed_decision, fail-explicit conflict resolution. Requires CHORAIS_OLLAMA_ENDPOINT (fail-closed refusal when unset) and a non-empty demo question; non-convergence is presented truthfully.",
+    ),
+    (
+        "tests/fixtures/cluster/ws6d_cluster_both_live.chord",
+        "ws6d_cluster_both_live.chord (live)",
+        "cluster",
+        "Live-variant cluster combining Equal-Voice weighted majority (Analyst weight 2, Skeptic weight 1, dissent veto) with CCE ranking arbitration (WS6-D both-mode). Requires CHORAIS_OLLAMA_ENDPOINT (fail-closed refusal when unset) and a non-empty demo question; non-convergence is presented truthfully.",
+    ),
+    (
         "tests/fixtures/wsle/language_features/dark/d01_duplicate_let.chord",
         "d01_duplicate_let.chord",
         "dark",

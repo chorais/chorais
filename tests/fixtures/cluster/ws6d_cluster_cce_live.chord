@@ -1,0 +1,111 @@
+// WS6-D LIVE demo fixture — CCE collective decision (cce_only mode).
+// Part of the WS-9 Presence visual-polish cycle (user-directed fixture pair):
+// like-for-like live demonstration of the accepted WS6-D D4b CCE machinery —
+// ranking over the digest-pinned consensus engine, translated to a typed
+// decision by the authorised policy highest_rank_to_typed_decision.
+//
+// Live-path facts:
+//   - Requires CHORAIS_OLLAMA_ENDPOINT (fail-closed refusal when unset; no
+//     provider substitution). The declared model is sent verbatim.
+//   - Member personas declare an authored io_schema (verdict string, score
+//     number): the runtime appends the single-JSON-object output instruction
+//     and carries the native structured-output format to Ollama, so member
+//     documents are typed and CCE ranking reads document.score directly
+//     (score_source: document.score — no engine fallback).
+//   - Non-convergence (e.g. cce_ranking_tie) is a truthful non-DECIDED
+//     collective outcome, not a disguised failure.
+// Decision config is authored per the accepted WS6-D D1/D4b vocabularies
+// (closed sets enforced at dispatch; unsupported values fail closed).
+persona > cognition Analyst@1.0.0 {
+  description: "Analytical CCE member persona."
+  reasoning_modality: "analytical"
+}
+
+persona > config Analyst@1.0.0 {
+  io_schema {
+    outputs {
+      fields {
+        verdict: "string"
+        score: "number"
+      }
+    }
+  }
+}
+
+persona > cognition Skeptic@1.0.0 {
+  description: "Skeptical CCE member persona."
+  reasoning_modality: "evaluative"
+}
+
+persona > config Skeptic@1.0.0 {
+  io_schema {
+    outputs {
+      fields {
+        verdict: "string"
+        score: "number"
+      }
+    }
+  }
+}
+
+cluster > cognition CCECluster@1.0.0 {
+  description: "Two-member CCE-ranked deliberation cluster."
+  reasoning_modality: "adjudicative"
+}
+
+cluster > config CCECluster@1.0.0 {
+  consensus_behaviour {
+    collective_decision {
+      mode: "cce_only"
+      cce {
+        ranking_policy: "highest_rank_to_typed_decision"
+      }
+      decision_projection {
+        field: "verdict"
+        comparison: "typed_exact"
+      }
+      conflict_resolution {
+        strategy: "fail_explicit"
+      }
+    }
+  }
+}
+
+scena > Demo@1.0.0 {
+  providers {
+    ollama: {
+      provider_id: "ollama"
+      model: "gemma4:12b"
+    }
+  }
+  stage Deliberate : cluster {
+    cluster CCECluster
+    persona Analyst(question: "${inputs.query}")
+    persona Skeptic(question: "${inputs.query}")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    decision_status: "${stages.Deliberate.collective_outcome.decision_status}"
+    decision_mode: "${stages.Deliberate.collective_outcome.decision_mode}"
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}

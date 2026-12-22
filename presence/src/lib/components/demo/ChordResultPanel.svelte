@@ -7,6 +7,7 @@
   // RuntimeResult trace (BT-06).
   import type { ChordExecutionResult } from '$lib/api/demo';
   import { buildStageTimeline, looksLikeGovernanceRefusal } from '$lib/api/demo';
+  import ExecutionResultTabs from './ExecutionResultTabs.svelte';
 
   export let result: ChordExecutionResult;
 
@@ -14,14 +15,6 @@
   $: canonical = result.status === 'failed' ? result.canonical_error ?? null : null;
   $: refusalLike = canonical ? looksLikeGovernanceRefusal(canonical) : false;
   $: timeline = output ? buildStageTimeline(output.trace ?? []) : [];
-
-  function formatOutputs(outputs: Record<string, unknown>): string[] {
-    return Object.entries(outputs).map(([key, value]) => {
-      const rendered =
-        typeof value === 'string' ? value : JSON.stringify(value, null, 2);
-      return `${key}: ${rendered}`;
-    });
-  }
 </script>
 
 <div class="chord-result">
@@ -44,12 +37,7 @@
         </dl>
 
         {#if Object.keys(output.accumulated_outputs ?? {}).length > 0}
-          <h4>Accepted output</h4>
-          <ul class="outputs" data-testid="result-outputs">
-            {#each formatOutputs(output.accumulated_outputs) as line}
-              <li>{line}</li>
-            {/each}
-          </ul>
+          <ExecutionResultTabs {output} />
         {:else}
           <p class="muted" data-testid="result-no-outputs">
             The execution terminated without accumulated outputs.
@@ -170,19 +158,6 @@
   .badge.refusal {
     color: var(--danger, #ff5b6e);
     border-color: rgba(255, 91, 110, 0.5);
-  }
-
-  .outputs {
-    margin: 0;
-    padding-left: 1.2rem;
-  }
-
-  .outputs li {
-    margin-bottom: 0.4rem;
-    font-family: 'JetBrains Mono Variable', monospace;
-    font-size: 0.85rem;
-    white-space: pre-wrap;
-    word-break: break-word;
   }
 
   .muted {
