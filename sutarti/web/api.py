@@ -196,6 +196,18 @@ DEMO_CHORD_FIXTURE_ALLOWLIST: tuple[tuple[str, str, str, str], ...] = (
         "Three-member deterministic arbitration with non-selected contribution preservation (WS6-B).",
     ),
     (
+        "tests/fixtures/cluster/ws6a_cluster_execution_live.chord",
+        "ws6a_cluster_execution.chord (live)",
+        "cluster",
+        "Live-variant of ws6a_cluster_execution.chord: declared 'ollama' provider and member questions carry the demo question (inputs.query). Requires CHORAIS_OLLAMA_ENDPOINT (fail-closed refusal when unset) and a non-empty demo question; sends the declared model verbatim.",
+    ),
+    (
+        "tests/fixtures/cluster/ws6b_cluster_three_member_live.chord",
+        "ws6b_cluster_three_member.chord (live)",
+        "cluster",
+        "Live-variant of ws6b_cluster_three_member.chord: declared 'ollama' provider and member questions carry the demo question (inputs.query). Requires CHORAIS_OLLAMA_ENDPOINT (fail-closed refusal when unset) and a non-empty demo question; sends the declared model verbatim.",
+    ),
+    (
         "tests/fixtures/wsle/language_features/dark/d01_duplicate_let.chord",
         "d01_duplicate_let.chord",
         "dark",

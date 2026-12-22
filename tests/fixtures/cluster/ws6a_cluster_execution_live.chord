@@ -1,0 +1,75 @@
+// WS6-A LIVE variant of ws6a_cluster_execution.chord — identical to the
+// accepted WS6-A fixture except two permitted differences (like-for-like live
+// demonstration; direct-executor instruction recorded on the WS-9 demo return):
+//   1. the providers block declares the live 'ollama' provider instead of
+//      mock-llm, and
+//   2. member questions carry the demo question from the canonical binding
+//      environment ('${inputs.query}') instead of the mock fixture's literal
+//      'hi'. An absent/empty demo question fails loudly on the live path
+//      (no silent fallback; the accepted mock fixtures are unchanged).
+// Fail-closed: requires CHORAIS_OLLAMA_ENDPOINT; the declared model is sent
+// verbatim (an unknown model fails loudly with the Ollama error, no fallback).
+// WS6-A fixture — successful Chord-authored cluster execution shape.
+// Commission AUTHORITY-CHORAIS-MVP-ER-01-WS6A-CLUSTER-EXECUTION-AND-PAUSE-
+// ADJUDICATION-01 (§14 CLU-A01/A03/A06). Canonical conformance execution of
+// this source is carried by tests/unit/test_ws6a_cluster_dispatch.py: the
+// authored cluster stage dispatches through the canonical runtime, executes
+// its declared persona members via the existing WS-4 parallel fan-out, applies
+// deterministic first_non_empty arbitration, and publishes one attributable
+// collective result through the accepted WS-3 binding model.
+persona > cognition Analyst@1.0.0 {
+  description: "Analytical member persona."
+  reasoning_modality: "analytical"
+}
+
+persona > cognition Skeptic@1.0.0 {
+  description: "Skeptical member persona."
+  reasoning_modality: "evaluative"
+}
+
+cluster > cognition DebateCluster@1.0.0 {
+  description: "Two-member deliberation cluster."
+  reasoning_modality: "adjudicative"
+}
+
+cluster > config DebateCluster@1.0.0 {
+}
+
+scena > Demo@1.0.0 {
+  providers {
+    ollama: {
+      provider_id: "ollama"
+      model: "gemma4:12b"
+    }
+  }
+  stage Deliberate : cluster {
+    cluster DebateCluster
+    persona Analyst(question: "${inputs.query}")
+    persona Skeptic(question: "${inputs.query}")
+    goto End
+  }
+  stage End {
+  }
+  outputs {
+    result: "${stages.Deliberate.output}"
+    selected: "${stages.Deliberate.selected_persona.name}"
+  }
+  run {
+    chorus: Suite@1.0
+  }
+}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+assembly Main@1.0 {}
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+chorus > PatternChorus@1.0.0 {}

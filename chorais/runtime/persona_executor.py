@@ -114,10 +114,24 @@ class PersonaExecutor:
         safety_hook: SafetyRuntimeHook | None = None,
         memory_hook: MemoryRuntimeHook | None = None,
         trigger_activation: bool = False,
+        declared_provider_models: Mapping[str, str] | None = None,
     ) -> None:
         self._registry_hub = coerce_runtime_registry_hub(registry_hub)
         self._safety_hook = safety_hook
         self._memory_hook = memory_hook
+        # Providers-block declared model carriage (live-provider demo seam):
+        # populated ONLY by hosts that registered a live provider backend
+        # (e.g. the bootstrap ollama activation). It replaces the terminal
+        # "default" model fallback with the provider's authored providers-block
+        # declaration so the dispatched request carries the declared model and
+        # the R29 request-resolved/effective-wire attribution stays truthful.
+        # Authored overrides/expansion/persona-field models always win; the
+        # default (empty) map leaves every existing resolution byte-identical.
+        self._declared_provider_models: dict[str, str] = (
+            {str(k): str(v) for k, v in declared_provider_models.items() if v}
+            if isinstance(declared_provider_models, Mapping)
+            else {}
+        )
         # M.5.4.D-6 (DP-D6-a): config-gated Family-A trigger activation,
         # threaded to the cognition runtime across the delegated crossing.
         # Default OFF — the delegated path is byte-identical to the pre-D-6
@@ -280,6 +294,13 @@ class PersonaExecutor:
     ) -> tuple[str, str]:
         provider_name = self._resolve_provider(persona_ir, context)
         model_name = self._resolve_model(persona_ir, context)
+        # Providers-block declared-model carriage: consulted ONLY at the
+        # terminal "default" fallback of the accepted resolution order —
+        # stage-declared, expansion and persona-field models always win, and
+        # providers without a declared-model entry resolve exactly as before.
+        declared_model = self._declared_provider_models.get(provider_name)
+        if declared_model and model_name == "default":
+            model_name = declared_model
 
         metadata = self._ensure_metadata(context)
         if hasattr(context, "registry"):

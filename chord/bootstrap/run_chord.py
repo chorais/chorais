@@ -617,13 +617,54 @@ def _build_persona_executor(runtime_context: RuntimeContext) -> Any:
     ``PersonaExecutor`` contract.
     """
     from chorais.providers.mock_provider import MockProviderAdapter
+    from chorais.providers.ollama_runtime_transport import (
+        register_ollama_production_provider,
+    )
     from chorais.providers.registry import ProviderRegistry
     from chorais.runtime.persona_executor import PersonaExecutor
 
     registry = ProviderRegistry()
+    # Providers-block declared model carriage for LIVE providers: the authored
+    # providers-block entry's declared model becomes the persona-execution
+    # model when the declared provider activated a live backend, so the
+    # dispatched request carries the authored model and the R29 attribution
+    # stays truthful. Only consulted at the terminal "default" model fallback
+    # (authored declarations always win); the mock population never carries
+    # declared-model entries, so its accepted "default" resolution is
+    # byte-identical.
+    declared_provider_models: dict[str, str] = {}
     for provider_name in sorted(str(k) for k in runtime_context.provider_registry.keys()):
-        registry.register(provider_name, MockProviderAdapter(), identity_version="1.0")
-    return PersonaExecutor(registry)
+        if provider_name == "ollama":
+            # WP4/ALPHA-DEMO:4 fail-closed activation — the endpoint check at
+            # the workspace-adapter seam already rejected an absent endpoint
+            # before this builder runs; the re-check keeps the persona-executor
+            # seam independently loud (no provider substitution, FAT-2).
+            endpoint = str(os.environ.get("CHORAIS_OLLAMA_ENDPOINT", "")).strip()
+            if not endpoint:
+                raise ChordRuntimeError(
+                    "Provider 'ollama' is declared but CHORAIS_OLLAMA_ENDPOINT is "
+                    "not set; fail-closed activation requires an explicit endpoint "
+                    "(no provider substitution is permitted)",
+                    filename=getattr(runtime_context, "filename", None),
+                )
+            register_ollama_production_provider(
+                registry,
+                provider_name,
+                endpoint,
+                identity_version="1.0",
+                timeout_seconds=float(os.environ.get("OLLAMA_TIMEOUT_SECONDS", "600")),
+            )
+            registry_entry = runtime_context.provider_registry.get(provider_name)
+            declared_model = (
+                registry_entry.get("model")
+                if isinstance(registry_entry, Mapping)
+                else None
+            )
+            if isinstance(declared_model, str) and declared_model.strip():
+                declared_provider_models[provider_name] = declared_model.strip()
+        else:
+            registry.register(provider_name, MockProviderAdapter(), identity_version="1.0")
+    return PersonaExecutor(registry, declared_provider_models=declared_provider_models)
 
 
 def _build_executable_plan(runtime_context: RuntimeContext, canonical_scena: Any) -> Any:
