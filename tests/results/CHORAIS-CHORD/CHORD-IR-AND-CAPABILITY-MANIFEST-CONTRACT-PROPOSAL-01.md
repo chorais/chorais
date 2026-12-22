@@ -223,6 +223,8 @@ Binding rules:
 3. **A manifest is a statement of requirements, never a grant of permission** (commission §3.5; restated here as the section's controlling sentence).
 4. Foreign adapters (D6 of the assessment report; transcript L1605-1647) participate in G2 but can never satisfy G3 — governance admission for foreign-executed capabilities remains a GOV question, and weaker adapter guarantees (replay, cancellation, identity) must be disclosed in the negotiation record, not assumed.
 
+> **Addendum note (2026-12-22).** The Authority's C-1 clarification (`CHORD-C1-RESOLUTION-AND-COMMUNICATION-SEMANTICS-ADDENDUM-01.md` §10) independently reaffirms this three-gate model — compilation validation, host capability validation, governance admission as distinct gates, with "the compiler should not silently weaken a required capability to make the programme executable" — and extends the capability-extraction table to `callback` (internal continuation and scheduling), `event`/`signal` (outbound publication/routing) and `hook` (external subscription and admission). The hook-origin negotiation interface is refined per addendum §6: the external-origin boundary is defined by **execution ownership**, not process/machine/organisational topology.
+
 ---
 
 ## 8. Error and result channels

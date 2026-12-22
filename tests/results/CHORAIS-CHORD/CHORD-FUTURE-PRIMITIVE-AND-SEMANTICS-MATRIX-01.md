@@ -5,6 +5,8 @@ Authority: figurativelycthulhu — Executor: Zed (FM-M7 Fugue-Fast)
 Classification: Primitive inventory and semantics matrix — design/evidence only, **no implementation claimed**
 Baseline: HEAD `38945003`; Date: 2026-12-22
 
+> **Addendum note (2026-12-22).** The Authority has resolved D8 §3 C-1 as a provenance question, not a contradiction (`AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-C1-PROVENANCE-AND-COMMUNICATION-SEMANTICS-CLARIFICATION-01`, recorded in this directory). The authoritative proposed semantic distinction for `function`/`callback`/`event`/`signal`/`hook` — including the EV/SIG/HOOK/CB contracts and the ACCEPTED ND-3 terminology resolution — is now recorded in `CHORD-C1-RESOLUTION-AND-COMMUNICATION-SEMANTICS-ADDENDUM-01.md` §3-§7. This matrix's status classifications and ratification boundary remain unchanged and binding: where detail differs, the addendum governs the *proposed semantics* (as the later Authority-directed recording) while this matrix governs *implementation status* — nothing is implemented.
+
 ---
 
 ## 1. Existing-versus-proposed status of the twelve names (AC-03)
