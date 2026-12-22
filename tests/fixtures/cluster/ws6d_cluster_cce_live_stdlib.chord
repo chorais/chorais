@@ -29,8 +29,24 @@
 //     the member-configuration extension point intends: cognition verbatim;
 //     io_schema adapted to the cluster/CCE member context (inputs omitted, as
 //     in the working ws6d fixtures; outputs replaced by the CCE rubric fields
-//     verdict/score). All other config content (io_multiplicity,
+//     verdict/score/grounds). All other config content (io_multiplicity,
 //     metadata_requirements) is verbatim.
+//   - PERSONA-DISTINCT RUBRICS (Turn 4 fix, ledger D-12): live evidence from
+//     TWO independent runs (CLI repro + Presence trace) showed both members
+//     returning byte-identical documents with identical prompt_eval_count and
+//     identical document digests whenever their rubrics were identical —
+//     because on the canonical member path the prompt is built ONLY from the
+//     interpolated input plus the WS5-C io_schema instruction
+//     (PersonaExecutor._request_prompt); persona cognition is carriage and
+//     attribution metadata and NEVER reaches the model prompt (a ~146-token
+//     prompt cannot carry the multi-hundred-token cognition blocks). With a
+//     shared rubric both members therefore receive effectively the SAME
+//     prompt and gemma4:12b at temp 0.2 hedges identically -> guaranteed CCE
+//     tie -> NO_AGREEMENT. The ONLY per-member prompt lever available inside
+//     a fixture is the member's own authored io_schema, so each persona now
+//     carries a DISTINCT rubric in its own analytical/adversarial voice (and
+//     a grounds field so each member produces an actual readable answer,
+//     not a bare verdict/score pair).
 //   - Version strings keep the std-lib form `@1.0` (verbatim mirror; the
 //     1.0 <-> 1.0.0 equivalence is established in uses resolution, and local
 //     declarations are authoritative regardless of the hub registry).
@@ -282,8 +298,9 @@ persona > config Analyst@1.0 {
   io_schema {
     outputs {
       fields {
-        verdict: { type: "string", description: "Commit to exactly one of 'democracy', 'technocracy', or 'undecided'. Use 'undecided' only with explicit justification." }
-        score: { type: "number", description: "Strength of preference 0.0-1.0 for your verdict. Never return 0.5 without stated grounds for neutrality." }
+        verdict: { type: "string", description: "As the structured analyst: commit to exactly one of 'democracy', 'technocracy', or 'undecided'. Use 'undecided' only if the structural evidence genuinely does not favour either system." }
+        score: { type: "number", description: "Strength of your preference 0.0-1.0, scored from the decomposition below. Score above 0.5 or below 0.5 only with stated structural grounds; never return 0.5 without explicit justification for the ambivalence." }
+        grounds: { type: "string", description: "One concise paragraph: your structured assessment - decompose the question, weigh the strengths and weaknesses of each system, and state the reasoning behind your verdict and score." }
       }
     }
   }
@@ -481,8 +498,9 @@ persona > config DevilsAdvocate@1.0 {
   io_schema {
     outputs {
       fields {
-        verdict: { type: "string", description: "Commit to exactly one of 'democracy', 'technocracy', or 'undecided'. Use 'undecided' only with explicit justification." }
-        score: { type: "number", description: "Strength of preference 0.0-1.0 for your verdict. Never return 0.5 without stated grounds for neutrality." }
+        verdict: { type: "string", description: "As the devil's advocate: after stress-testing both positions, commit to exactly one of 'democracy', 'technocracy', or 'undecided' - whichever survives your counter-arguments." }
+        score: { type: "number", description: "Strength of preference 0.0-1.0 AFTER your adversarial pass - score the position that best survives your attacks. Never return 0.5 without explicit justification for the residual ambivalence." }
+        grounds: { type: "string", description: "One concise paragraph: the strongest counter-arguments you found against EACH position, which position survives them, and why - written as a challenge, not an endorsement." }
       }
     }
   }

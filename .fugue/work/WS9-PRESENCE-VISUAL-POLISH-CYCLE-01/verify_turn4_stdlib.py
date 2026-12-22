@@ -158,13 +158,28 @@ check(
 )
 
 # --- 3. customised config io_schema rubric ----------------------------------
+RUBRICS = {
+    "Analyst@1.0": {
+        "verdict": "As the structured analyst: commit to exactly one of 'democracy', 'technocracy', or 'undecided'. Use 'undecided' only if the structural evidence genuinely does not favour either system.",
+        "score": "Strength of your preference 0.0-1.0, scored from the decomposition below. Score above 0.5 or below 0.5 only with stated structural grounds; never return 0.5 without explicit justification for the ambivalence.",
+        "grounds": "One concise paragraph: your structured assessment - decompose the question, weigh the strengths and weaknesses of each system, and state the reasoning behind your verdict and score.",
+    },
+    "DevilsAdvocate@1.0": {
+        "verdict": "As the devil's advocate: after stress-testing both positions, commit to exactly one of 'democracy', 'technocracy', or 'undecided' - whichever survives your counter-arguments.",
+        "score": "Strength of preference 0.0-1.0 AFTER your adversarial pass - score the position that best survives your attacks. Never return 0.5 without explicit justification for the residual ambivalence.",
+        "grounds": "One concise paragraph: the strongest counter-arguments you found against EACH position, which position survives them, and why - written as a challenge, not an endorsement.",
+    },
+}
 for key in ("Analyst@1.0", "DevilsAdvocate@1.0"):
     cfg = personas[key].get("config", {})
     fields = dig(cfg, "io_schema", "outputs", "fields") or {}
     verdict = fields.get("verdict", {})
     score = fields.get("score", {})
-    check(f"{key} config verdict rubric", verdict.get("description") == "Commit to exactly one of 'democracy', 'technocracy', or 'undecided'. Use 'undecided' only with explicit justification.", repr(verdict.get("description")))
-    check(f"{key} config score rubric", score.get("description") == "Strength of preference 0.0-1.0 for your verdict. Never return 0.5 without stated grounds for neutrality.", repr(score.get("description")))
+    grounds = fields.get("grounds", {})
+    check(f"{key} config verdict rubric", verdict.get("description") == RUBRICS[key]["verdict"], repr(verdict.get("description")))
+    check(f"{key} config score rubric", score.get("description") == RUBRICS[key]["score"], repr(score.get("description")))
+    check(f"{key} config grounds field with rubric", grounds.get("description") == RUBRICS[key]["grounds"] and grounds.get("type") == "string", repr(grounds))
+    check(f"{key} rubrics persona-distinct", RUBRICS[key]["verdict"].startswith("As the "), repr(verdict.get("description")))
     check(f"{key} config verdict type string", verdict.get("type") == "string")
     check(f"{key} config score type number", score.get("type") == "number")
     check(f"{key} config io_schema has no inputs block", "inputs" not in (cfg.get("io_schema") or {}))
@@ -206,7 +221,9 @@ for c in found:
     fields = dig(cfg, "io_schema", "outputs", "fields") or {}
     check(
         f"{label} carriage config carries rubric io_schema",
-        (fields.get("verdict") or {}).get("description", "").startswith("Commit to exactly one of"),
+        (fields.get("verdict") or {}).get("description", "").startswith("As the ")
+        and "grounds" in fields
+        and (fields.get("grounds") or {}).get("type") == "string",
         repr(fields),
     )
 
@@ -235,11 +252,15 @@ authored_config = {
             "fields": {
                 "verdict": {
                     "type": "string",
-                    "description": "Commit to exactly one of 'democracy', 'technocracy', or 'undecided'.",
+                    "description": "As the structured analyst: commit to exactly one of 'democracy', 'technocracy', or 'undecided'.",
                 },
                 "score": {
                     "type": "number",
-                    "description": "Strength of preference 0.0-1.0 for your verdict.",
+                    "description": "Strength of your preference 0.0-1.0, scored from the decomposition below.",
+                },
+                "grounds": {
+                    "type": "string",
+                    "description": "One concise paragraph: your structured assessment.",
                 },
             }
         }
@@ -251,8 +272,9 @@ check("prepare_io_schema returns plan", isinstance(plan, dict), repr(type(plan))
 plan_raw = json.dumps(plan, default=str)
 check(
     "plan preserves rubric descriptions verbatim",
-    "Commit to exactly one of 'democracy'" in plan_raw
-    and "Strength of preference 0.0-1.0 for your verdict." in plan_raw,
+    "As the structured analyst: commit to exactly one of" in plan_raw
+    and "Strength of your preference 0.0-1.0" in plan_raw
+    and "One concise paragraph: your structured assessment" in plan_raw,
     plan_raw[:400],
 )
 
