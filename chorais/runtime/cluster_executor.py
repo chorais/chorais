@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+import copy
+from dataclasses import dataclass, fields as dataclass_fields, is_dataclass
 from typing import Any
 
 from chord.ir.types import (
@@ -27,6 +28,11 @@ from chorais.runtime.persona_executor import (
     PersonaExecutor,
     PersonaResult,
     PersonaSafetyError,
+)
+from chorais.runtime.parallel_coordinator import (
+    Participant,
+    ParticipantOutcome,
+    ParallelCoordinator,
 )
 
 
@@ -78,6 +84,173 @@ def _plain_value_to_value_ir(value: Any) -> ValueIR | None:
     return None
 
 
+# ---------------------------------------------------------------------------
+# W2-M2 (WS-2 bounded managed-path fan-out, commission M2-A/M2-B): worker
+# context isolation and deterministic post-join state merge-back. Each member
+# executes against an isolated fork of the execution context; the parent
+# thread applies each fork's delta against that fork's own pre-dispatch
+# snapshot in stable sorted-member order after the join barrier, so parent
+# mutation is single-threaded and the projected results stay byte-identical
+# to the sequential path. Untracked references (registries, hooks, callables,
+# mapping proxies) are snapshotted by reference and protected by identity
+# skips; their in-place mutation is outside merge coverage by design.
+# ---------------------------------------------------------------------------
+
+
+class _MissingSentinel:
+    """Distinguishes an absent field/entry from a stored ``None`` value."""
+
+    __slots__ = ()
+
+    def __repr__(self) -> str:  # pragma: no cover - diagnostic only
+        return "<missing>"
+
+
+_MISSING = _MissingSentinel()
+
+
+@dataclass(slots=True)
+class _MemberDispatch:
+    """Per-member dispatch record, prepared entirely in the parent thread."""
+
+    key: str
+    persona_ir: Any
+    input_data: Any
+    fork_ctx: Any
+    fork_exec: Any
+    baseline: Any
+    fragment: list
+
+
+def _object_field_map(value: Any) -> dict[str, Any] | None:
+    """Return a per-field view of a tracked plain object, or ``None``."""
+    if is_dataclass(value):
+        return {
+            spec.name: getattr(value, spec.name) for spec in dataclass_fields(value)
+        }
+    attributes = getattr(value, "__dict__", None)
+    if attributes:
+        return dict(attributes)
+    return None
+
+
+def _snapshot_for_merge(value: Any) -> Any:
+    """Capture the mergeable state of ``value`` for post-join merge-back.
+
+    Dicts and lists are snapshotted structurally so per-key and suffix
+    deltas can be computed after the join; dataclass instances are
+    snapshotted per declared field; every other value — scalars, tuples,
+    mapping proxies, registries, hooks, callables, arbitrary objects — is
+    stored by reference so unchanged positions are skipped by identity
+    during merge-back and shared objects are never reassigned on the parent.
+    """
+    if isinstance(value, dict):
+        return {key: _snapshot_for_merge(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_snapshot_for_merge(item) for item in value]
+    if isinstance(value, (str, int, float, bool, bytes, type(None))):
+        return value
+    if is_dataclass(value):
+        return {
+            spec.name: _snapshot_for_merge(getattr(value, spec.name))
+            for spec in dataclass_fields(value)
+        }
+    return value
+
+
+def _snapshot_context_state(context: Any) -> Any:
+    """Snapshot an isolated fork context as that member's pre-dispatch baseline.
+
+    The context object itself is always tracked as a node so merge-back can
+    walk its fields for every context family (runtime dataclass, plain
+    ``__dict__`` object, or dict).
+    """
+    if isinstance(context, dict):
+        return {key: _snapshot_for_merge(item) for key, item in context.items()}
+    if is_dataclass(context):
+        return {
+            spec.name: _snapshot_for_merge(getattr(context, spec.name))
+            for spec in dataclass_fields(context)
+        }
+    attributes = getattr(context, "__dict__", None)
+    if attributes:
+        return {
+            name: _snapshot_for_merge(item)
+            for name, item in sorted(attributes.items())
+        }
+    return context
+
+
+def _apply_merge_delta(fork_value: Any, baseline_value: Any, parent_value: Any) -> Any:
+    """Apply delta(fork_value vs baseline_value) onto parent_value.
+
+    Returns the value the parent position should hold. Parent containers are
+    mutated in place; changed leaves return the fork's value for the caller
+    to assign. ``fork_value is baseline_value`` (position untouched by the
+    fork) and ``parent_value is fork_value`` (already shared) skip all work,
+    which is what keeps shared registries, hooks and backends untouched.
+    Deleted keys/fields on the fork are never propagated (no-delete rule);
+    list prefixes that match the baseline are merged as suffix deltas so
+    per-member appends accumulate in sequential order on the parent.
+    """
+    if fork_value is baseline_value:
+        return parent_value
+    if parent_value is fork_value:
+        return parent_value
+
+    if isinstance(fork_value, list):
+        if not isinstance(parent_value, list):
+            return fork_value
+        baseline_list = baseline_value if isinstance(baseline_value, list) else []
+        prefix = len(baseline_list)
+        if len(fork_value) >= prefix and fork_value[:prefix] == baseline_list:
+            parent_value.extend(fork_value[prefix:])
+        else:
+            parent_value[:] = fork_value
+        return parent_value
+
+    if isinstance(fork_value, dict):
+        if not isinstance(parent_value, dict):
+            return fork_value
+        baseline_map = baseline_value if isinstance(baseline_value, dict) else {}
+        for key in sorted(fork_value.keys(), key=str):
+            baseline_item = baseline_map.get(key, _MISSING)
+            parent_item = parent_value.get(key, _MISSING)
+            merged = _apply_merge_delta(fork_value[key], baseline_item, parent_item)
+            if merged is not parent_item:
+                parent_value[key] = merged
+        return parent_value
+
+    if isinstance(baseline_value, dict) and not isinstance(fork_value, (dict, list)):
+        # Tracked object node: the baseline recorded per-field snapshots.
+        fork_fields = _object_field_map(fork_value)
+        if fork_fields is None:
+            return fork_value
+        if is_dataclass(parent_value):
+            assignable = {spec.name for spec in dataclass_fields(parent_value)}
+            for name in sorted(fork_fields):
+                parent_item = getattr(parent_value, name, _MISSING)
+                merged = _apply_merge_delta(
+                    fork_fields[name], baseline_value.get(name, _MISSING), parent_item
+                )
+                if merged is not parent_item and name in assignable:
+                    setattr(parent_value, name, merged)
+            return parent_value
+        parent_attributes = getattr(parent_value, "__dict__", None)
+        if parent_attributes is None:
+            return fork_value
+        for name in sorted(fork_fields):
+            parent_item = parent_attributes.get(name, _MISSING)
+            merged = _apply_merge_delta(
+                fork_fields[name], baseline_value.get(name, _MISSING), parent_item
+            )
+            if merged is not parent_item:
+                setattr(parent_value, name, merged)
+        return parent_value
+
+    return fork_value
+
+
 @dataclass(slots=True)
 class ClusterResult:
     output: str
@@ -111,26 +284,9 @@ class ClusterExecutor:
             )
         self._emit_log(context, logs, f"cluster.routing.broadcast count={len(routed_personas)}")
 
-        persona_results: dict[str, PersonaResult] = {}
-        persona_errors: dict[str, Exception] = {}
-
-        # Deterministic execution order by persona identity.
-        for persona_key in sorted(routed_personas.keys()):
-            persona_ir = routed_personas[persona_key]
-            self._emit_log(context, logs, f"cluster.persona.execute.start persona={persona_key}")
-            try:
-                result = self._persona_executor.execute(persona_ir, input_data, context)
-                persona_results[persona_key] = result
-                if result.safety_violations:
-                    safety_violations.extend(result.safety_violations)
-                self._emit_log(context, logs, f"cluster.persona.execute.ok persona={persona_key}")
-            except PersonaSafetyError as exc:
-                safety_violations.extend(exc.violations)
-                persona_errors[persona_key] = exc
-                self._emit_log(context, logs, f"cluster.persona.execute.safety_error persona={persona_key}")
-            except PersonaExecutionError as exc:
-                persona_errors[persona_key] = exc
-                self._emit_log(context, logs, f"cluster.persona.execute.error persona={persona_key}")
+        persona_results, persona_errors = self._execute_members(
+            routed_personas, input_data, context, logs, safety_violations
+        )
 
         selected_key, selected_output = self._arbitrate(persona_results)
         arbitration_metadata = {
@@ -156,6 +312,297 @@ class ClusterExecutor:
             safety_violations=safety_violations,
             logs=logs,
         )
+
+    # ------------------------------------------------------------------
+    # W2-M2: bounded parallel member fan-out (commission M2-A/M2-B/M2-C).
+    # Members execute concurrently on the existing WS-4 ParallelCoordinator
+    # pool (one worker per member; the pool bound is the member count — the
+    # runtime fan-out ceiling is enforced upstream at the stage boundary by
+    # the accepted ceiling evaluation contract and is not raised here).
+    # Worker contexts are isolated forks; identity, ordering, results and
+    # errors are reconstructed in the parent thread in stable sorted-member
+    # order after the join barrier. No deadlines are handed to the
+    # coordinator on the managed path (no invented cancellation vocabulary);
+    # every participant is terminal at the join barrier.
+    # ------------------------------------------------------------------
+
+    def _execute_members(
+        self,
+        routed_personas: dict[str, PersonaIR | PersonaEffectiveIR],
+        input_data: Any,
+        context: Any,
+        logs: list[str],
+        safety_violations: list,
+    ) -> tuple[dict[str, PersonaResult], dict[str, Exception]]:
+        member_keys = sorted(routed_personas.keys())
+        dispatches = [
+            self._prepare_member(key, routed_personas[key], input_data, context)
+            for key in member_keys
+        ]
+        participants = [
+            Participant(
+                key=f"persona:{dispatch.key}",
+                authored_order=index,
+                work=self._member_work(dispatch),
+                deadline_s=None,
+            )
+            for index, dispatch in enumerate(dispatches)
+        ]
+
+        join_result = ParallelCoordinator().join(
+            participants, strategy="all", deterministic=True
+        )
+        records = {record.key: record for record in join_result.records}
+        classified = [
+            self._classify_record(records.get(f"persona:{dispatch.key}"))
+            for dispatch in dispatches
+        ]
+
+        abort_index: int | None = None
+        abort_error: Exception | None = None
+        for index, (kind, outcome) in enumerate(classified):
+            if kind == "unexpected":
+                abort_index = index
+                abort_error = outcome.native_result
+                break
+            if kind == "coordinator_aborted":
+                abort_index = index
+                abort_error = self._coordinator_abort_error(
+                    dispatches[index], outcome, context
+                )
+                break
+
+        persona_results: dict[str, PersonaResult] = {}
+        persona_errors: dict[str, Exception] = {}
+        projected_limit = len(dispatches) if abort_index is None else abort_index + 1
+
+        for index in range(projected_limit):
+            dispatch = dispatches[index]
+            kind, outcome = classified[index]
+            if kind == "result":
+                result = outcome.native_result
+                persona_results[dispatch.key] = result
+                if result.safety_violations:
+                    safety_violations.extend(result.safety_violations)
+            elif kind == "safety":
+                exc = outcome.native_result
+                persona_errors[dispatch.key] = exc
+                if exc.violations:
+                    safety_violations.extend(exc.violations)
+            elif kind == "execution":
+                persona_errors[dispatch.key] = outcome.native_result
+            elif kind == "outcome_unknown":
+                # Timeout/refusal projection seam (commission M2-C): a wait
+                # expiring or a refusal is not evidence the external effect
+                # never happened. Report outcome-unknown through the canonical
+                # typed channel; never retry, never fabricate success.
+                persona_errors[dispatch.key] = PersonaExecutionError(
+                    f"Cluster member '{dispatch.key}' has no accepted outcome: "
+                    f"participant status '{outcome.status}' (outcome-unknown, "
+                    "not retried)"
+                )
+            # "unexpected"/"coordinator_aborted" at the cutoff member: its
+            # fork state and log fragment are merged below, but the outcome
+            # is not projected — the abort raise replaces the collective
+            # result, matching sequential propagation semantics. Later
+            # members are skipped entirely; their forks may have executed
+            # concurrently, so their external effects are not attributed.
+            self._apply_member_state(dispatch, context, logs)
+
+        if abort_error is not None:
+            raise abort_error
+        return persona_results, persona_errors
+
+    def _prepare_member(
+        self,
+        key: str,
+        persona_ir: PersonaIR | PersonaEffectiveIR,
+        input_data: Any,
+        context: Any,
+    ) -> _MemberDispatch:
+        fork_ctx = self._isolate_context(context)
+        self._share_memory_backend(context, fork_ctx)
+        fork_exec = self._fork_persona_executor()
+        # The baseline is the fork's own pre-dispatch state: each member's
+        # delta is computed against what that member's fork started from, so
+        # suffix-delta list merges stay correct for every member
+        # independently of the members merged before it.
+        return _MemberDispatch(
+            key=key,
+            persona_ir=persona_ir,
+            input_data=input_data,
+            fork_ctx=fork_ctx,
+            fork_exec=fork_exec,
+            baseline=_snapshot_context_state(fork_ctx),
+            fragment=[],
+        )
+
+    def _isolate_context(self, context: Any) -> Any:
+        """Return an isolated fork of the execution context for one worker.
+
+        Uses the context family's own sanctioned copy semantics: ``clone()``
+        where the context provides it, otherwise a deep copy for dicts,
+        dataclasses and plain ``__dict__`` objects. Anything else is refused
+        loudly rather than executed with a shared mutable context.
+        """
+        clone = getattr(context, "clone", None)
+        if callable(clone):
+            return clone()
+        if isinstance(context, dict):
+            return copy.deepcopy(context)
+        if is_dataclass(context) or getattr(context, "__dict__", None):
+            return copy.deepcopy(context)
+        raise ClusterExecutionError(
+            "Execution context cannot be safely isolated for bounded parallel fan-out",
+            context_snapshot=context_snapshot_from_context(context),
+        )
+
+    def _share_memory_backend(self, parent_context: Any, fork_context: Any) -> None:
+        """Re-point the fork's memory backend at the parent's shared backend.
+
+        Context copy semantics deep-copy ``memory_context``; leaving the
+        copied backend in place would split member memory writes across
+        private backends. Sharing the parent's backend keeps write
+        accumulation sequential-equivalent on the shared object.
+        """
+        fork_memory = getattr(fork_context, "memory_context", None)
+        parent_memory = getattr(parent_context, "memory_context", None)
+        if fork_memory is None or parent_memory is None:
+            return
+        fork_backend = getattr(fork_memory, "memory_backend", _MISSING)
+        parent_backend = getattr(parent_memory, "memory_backend", _MISSING)
+        if fork_backend is _MISSING or parent_backend is _MISSING:
+            return
+        if fork_backend is parent_backend:
+            return
+        fork_memory.memory_backend = parent_backend
+
+    def _fork_persona_executor(self) -> Any:
+        """Return a shallow executor fork sharing registries but not diagnostics."""
+        fork_exec = copy.copy(self._persona_executor)
+        if getattr(self._persona_executor, "compatibility_diagnostics", None) is not None:
+            fork_exec.compatibility_diagnostics = []
+        return fork_exec
+
+    def _member_work(self, dispatch: _MemberDispatch):
+        """Build the worker callable for one member (runs on a pool thread)."""
+
+        def work() -> ParticipantOutcome:
+            self._emit_log(
+                dispatch.fork_ctx,
+                dispatch.fragment,
+                f"cluster.persona.execute.start persona={dispatch.key}",
+            )
+            try:
+                result = dispatch.fork_exec.execute(
+                    dispatch.persona_ir, dispatch.input_data, dispatch.fork_ctx
+                )
+            except PersonaSafetyError as exc:
+                self._emit_log(
+                    dispatch.fork_ctx,
+                    dispatch.fragment,
+                    f"cluster.persona.execute.safety_error persona={dispatch.key}",
+                )
+                return ParticipantOutcome(
+                    status="failed",
+                    native_result=exc,
+                    metadata={"member_key": dispatch.key, "kind": "safety"},
+                )
+            except PersonaExecutionError as exc:
+                self._emit_log(
+                    dispatch.fork_ctx,
+                    dispatch.fragment,
+                    f"cluster.persona.execute.error persona={dispatch.key}",
+                )
+                return ParticipantOutcome(
+                    status="failed",
+                    native_result=exc,
+                    metadata={"member_key": dispatch.key, "kind": "execution"},
+                )
+            except Exception as exc:
+                # Unexpected member failure: no cluster log line (matches the
+                # sequential path); the original exception object is carried
+                # for propagation. BaseException escapes to the coordinator,
+                # whose conversion is detected post-join by empty metadata.
+                return ParticipantOutcome(
+                    status="failed",
+                    native_result=exc,
+                    metadata={"member_key": dispatch.key, "kind": "unexpected"},
+                )
+            self._emit_log(
+                dispatch.fork_ctx,
+                dispatch.fragment,
+                f"cluster.persona.execute.ok persona={dispatch.key}",
+            )
+            return ParticipantOutcome(
+                status="succeeded",
+                native_result=result,
+                metadata={"member_key": dispatch.key, "kind": "result"},
+            )
+
+        return work
+
+    def _classify_record(self, record: Any) -> tuple[str, Any]:
+        """Classify a participant record for post-join projection.
+
+        Executor-produced outcomes always carry ``metadata["kind"]``; the
+        coordinator's BaseException conversion discards the work callable's
+        result and returns an outcome with empty metadata plus a canonical
+        error entry — empty metadata is the only reliable discriminator.
+        """
+        if record is None or record.outcome is None:
+            return ("coordinator_aborted", None)
+        outcome = record.outcome
+        metadata = outcome.metadata if isinstance(outcome.metadata, dict) else {}
+        kind = metadata.get("kind")
+        if kind in ("result", "safety", "execution", "unexpected"):
+            return (kind, outcome)
+        if outcome.status in ("timeout", "abandoned", "refused"):
+            return ("outcome_unknown", outcome)
+        return ("coordinator_aborted", outcome)
+
+    def _coordinator_abort_error(
+        self,
+        dispatch: _MemberDispatch,
+        outcome: Any,
+        context: Any,
+    ) -> ClusterExecutionError:
+        message = None
+        if outcome is not None:
+            for error in outcome.errors:
+                candidate = (
+                    error.get("message")
+                    if isinstance(error, dict)
+                    else getattr(error, "message", None)
+                )
+                if candidate:
+                    message = candidate
+                    break
+        if not message:
+            message = (
+                f"Cluster member '{dispatch.key}' participant work failed "
+                "without a recoverable outcome"
+            )
+        return ClusterExecutionError(
+            message,
+            context_snapshot=context_snapshot_from_context(context),
+        )
+
+    def _apply_member_state(
+        self,
+        dispatch: _MemberDispatch,
+        context: Any,
+        logs: list[str],
+    ) -> None:
+        """Merge one member's fork state back into the parent (parent thread)."""
+        logs.extend(dispatch.fragment)
+        _apply_merge_delta(dispatch.fork_ctx, dispatch.baseline, context)
+        fork_diagnostics = getattr(dispatch.fork_exec, "compatibility_diagnostics", None)
+        parent_diagnostics = getattr(
+            self._persona_executor, "compatibility_diagnostics", None
+        )
+        if fork_diagnostics and parent_diagnostics is not None:
+            parent_diagnostics.extend(fork_diagnostics)
 
     def _initialize_context(
         self,
