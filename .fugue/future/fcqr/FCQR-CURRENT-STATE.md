@@ -689,3 +689,48 @@ in force; XM8 LOCKED (`43060214…`/405); no grammar, parser, AST/IR or
 runtime change; no remote push.
 
 END OF ADDENDUM
+
+## ADDENDUM — Stream G entry RC-CHORD-BLOCK-PRIMITIVE-ADMISSIBILITY-AND-SCOPE-CONSISTENCY (2026-12-22)
+
+**Registration basis:** Executor-recording registration executing AUTHORITY-CHORAIS-MVP-ER-01-WSLE-BLOCK-SCOPE-AND-PRIMITIVE-ADMISSIBILITY-ASSESSMENT-COMMISSION-01 §11 (recorded verbatim, 2026-12-22), following the complete WS-LE block-scope and primitive-admissibility assessment — analysis only, tracked source tree unchanged at `15d0a2ce`. Recorded as a catalogue position pending Authority ratification at the next acceptance instrument; **catalogue-only, no implementation authority conferred**. Identifier allocation verified before use: "R-32" did not exist in the MVP residual-concerns register namespace before the register addendum of this date.
+
+**New Stream G row 20 — R-32 · RC-CHORD-BLOCK-PRIMITIVE-ADMISSIBILITY-AND-SCOPE-CONSISTENCY:**
+Chord block × primitive admissibility coherence, scope consistency and dead/reserved
+vocabulary remediation. Surfaced by the assessment's complete block × primitive
+matrix (D04) and 19 analytical probes: `stage X: memory` parses, lowers and
+materialises but the runtime dispatch list has no memory branch and fails loud
+`runtime.stage.unsupported_stage_type` (IMPLEMENTATION GAP — grammar/runtime
+divergence); `when` is dead vocabulary (zero real transition uses across 196
+tracked `.chord` files; the 8 raw occurrences are English prose) and `when true
+-> Target` parses at grammar level then fails canonicalisation with the
+confusing message "Conditional transition 'Run->Next' (authored kind 'when')
+requires a condition" while `when "ok" -> Target` executes; `goto` is
+load-bearing (a two-stage scena without it silently runs only stage 1 and
+terminates success-shaped — the language has no sequential-by-default semantics
+and the builder's `implicit_next` metadata is never consumed by the runtime,
+grep-verified); the `tool` invocation prefix is DX-redundant inside a `: tool`
+stage but load-bearing for kind discrimination (EBC-1A loudness) and DSL→
+provider-ID conversion; `terminal` stage type and `default`/`never` transition
+kinds are reserved-but-unreachable. Branch/loop/with/as body exclusions
+(transitions, foreach, with, as, conditionals) and stage-level-only `define`
+publication are classified INTENTIONAL RESTRICTIONS. **OPEN, DEFERRED — NO CHORD
+GRAMMAR, PARSER, AST/IR OR RUNTIME CHANGE AUTHORISED**; remediation deadline:
+ECOS programme completion (programme-level target); destination Chord language
+evolution — ECOS programme, NOT OPENED; reconsideration trigger: any ECOS Chord
+language-design commissioning or block-body admissibility / sequencing-default /
+reserved-token proposal. **R-31 (RC-WSLE-BRANCH-GOTO-01) is LINKED as a related
+sub-concern and is NOT merged, closed, narrowed or re-routed — R-31 remains
+OPEN/DEFERRED with its status unchanged.** Priority MEDIUM
+(programme-deadline-bounded). Full findings taxonomy and remediation priorities:
+`tests/results/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/WSLE-BLOCK-SCOPE-AND-PRIMITIVE-ADMISSIBILITY-ASSESSMENT-REPORT-01.md`
+§12-§13.
+
+**Untouched:** all prior Stream G rows (R-17/R-27/R-29/R-30 remain OPEN; R-28
+remains CLOSED per the 2026-12-17 closure; R-31 remains OPEN/DEFERRED per the
+2026-12-21 registration), Streams A–F and H, the priority queue, successor
+initiatives, all other registers and all prior addenda. WS-LE remains in
+closure-readiness posture (LE-M5 complete, WS-LE closure RESERVED for
+Authority); thirteen standing pauses in force; XM8 LOCKED (`43060214…`/405);
+no grammar, parser, AST/IR or runtime change; no remote push.
+
+END OF ADDENDUM
