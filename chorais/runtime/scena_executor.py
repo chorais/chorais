@@ -6,10 +6,14 @@ from datetime import datetime, timezone
 import json
 from typing import Any
 
-from chord.ir.types import ClusterIR, PersonaIR
+from chord.ir.types import ClusterIR, PersonaIR, StringIR
 from chorais.execution.hub import RuntimeRegistryHub
 from chorais.pipes.adapter import PipeContext
-from chorais.runtime.cluster_executor import ClusterExecutor
+from chorais.runtime.cluster_executor import (
+    ClusterExecutor,
+    _declared_payload_fields,
+    _plain_value_to_value_ir,
+)
 from chorais.runtime.context import (
     ExecutionContext,
     MemoryContext,
@@ -18,7 +22,9 @@ from chorais.runtime.context import (
     normalize_provider_declarations,
 )
 from chorais.runtime.errors import (
+    ClusterRoutingError,
     GovernanceBlockedError,
+    PersonaExecutionError,
     TypedMemoryError,
     TypedPipeError,
     TypedProviderError,
@@ -738,6 +744,152 @@ class ScenaExecutor:
 
         return resolved
 
+    # ------------------------------------------------------------------
+    # W2-M1: managed-path stage target declaration resolution (M1-A/M1-B)
+    # ------------------------------------------------------------------
+
+    def _stage_category_registry(self, category: str) -> Any:
+        """Return the persona/cluster registry via the persona executor's hub
+        (the same coerced-hub route ClusterExecutor uses), or None."""
+        hub = getattr(self._persona_executor, "registry_hub", None)
+        return getattr(hub, category, None) if hub is not None else None
+
+    def _lookup_declared_payload(self, registry: Any, key: str) -> dict[str, Any] | None:
+        if registry is None:
+            return None
+        get = getattr(registry, "get", None)
+        if not callable(get):
+            return None
+        try:
+            payload = get(key)
+        except Exception:
+            return None
+        return payload if isinstance(payload, dict) else None
+
+    def _resolve_stage_target(
+        self,
+        registry: Any,
+        name: str,
+        version: str | None,
+        *,
+        entity: str,
+        target_ref: str,
+    ) -> tuple[dict[str, Any], str] | None:
+        """Resolve a declared target payload and its version.
+
+        Name@Version refs resolve exactly; bare names resolve only when the
+        registry holds exactly one declared version (deterministic, no
+        invention). Ambiguous (multiple versions) or unresolvable (zero)
+        targets raise a typed error carrying the stage target identity.
+        """
+        if version is not None:
+            payload = self._lookup_declared_payload(registry, f"{name}@{version}")
+            if payload is None:
+                raise self._stage_target_error(
+                    entity,
+                    f"{entity.capitalize()} declaration '{target_ref}' is not resolvable: "
+                    f"no declared payload for '{name}@{version}' in the {entity} registry",
+                )
+            return payload, version
+
+        listed = registry.list() if callable(getattr(registry, "list", None)) else []
+        prefix = f"{name}@"
+        matches = sorted(
+            key
+            for key in listed
+            if isinstance(key, str) and key.startswith(prefix) and len(key) > len(prefix)
+        )
+        if len(matches) > 1:
+            raise self._stage_target_error(
+                entity,
+                f"{entity.capitalize()} declaration '{target_ref}' is ambiguous: "
+                f"multiple declared versions registered ({', '.join(matches)}); "
+                "reference a specific Name@Version",
+            )
+        if len(matches) == 1:
+            resolved_version = matches[0].split("@", 1)[1]
+            payload = self._lookup_declared_payload(registry, matches[0])
+            if payload is not None:
+                return payload, resolved_version
+        raise self._stage_target_error(
+            entity,
+            f"{entity.capitalize()} declaration '{target_ref}' is not resolvable: "
+            f"no declared payload for '{name}' in the {entity} registry",
+        )
+
+    @staticmethod
+    def _stage_target_error(entity: str, message: str) -> Exception:
+        if entity == "cluster":
+            return ClusterRoutingError(message)
+        return PersonaExecutionError(message)
+
+    def _resolve_stage_persona(self, target_ref: str) -> PersonaIR:
+        name, version = (target_ref.split("@", 1) if "@" in target_ref else (target_ref, None))
+        if not name:
+            raise PersonaExecutionError(f"Persona stage target '{target_ref}' is empty")
+        registry = self._stage_category_registry("personas")
+        if registry is None:
+            # No resolvable registry (e.g. stub executor populations):
+            # preserve the pre-W2-M1 fallback IR shape exactly.
+            return PersonaIR(
+                name=name,
+                version=version or "1.0.0",
+                cognition={},
+                config={},
+                profile="major",
+            )
+        payload, resolved_version = self._resolve_stage_target(
+            registry, name, version, entity="persona", target_ref=target_ref
+        )
+        cognition = _declared_payload_fields(payload, "cognition")
+        # W2-M1 M1-A declared precedence (matches assembly carriage):
+        # payload top-level binding (`provider`/`model`) fills first, then the
+        # payload `config` block fills only what the binding did not declare.
+        config: dict = {}
+        for field_name in ("provider", "model"):
+            if isinstance(payload.get(field_name), str):
+                config[field_name] = StringIR(payload[field_name])
+        for field_name, value in _declared_payload_fields(payload, "config").items():
+            config.setdefault(field_name, value)
+        return PersonaIR(
+            name=name,
+            version=resolved_version,
+            cognition=cognition,
+            config=config,
+            profile="major",
+        )
+
+    def _resolve_stage_cluster(self, target_ref: str) -> ClusterIR:
+        name, version = (target_ref.split("@", 1) if "@" in target_ref else (target_ref, None))
+        if not name:
+            raise ClusterRoutingError(f"Cluster stage target '{target_ref}' is empty")
+        registry = self._stage_category_registry("clusters")
+        if registry is None:
+            return ClusterIR(
+                name=name,
+                version=version or "1.0.0",
+                cognition={},
+                config={},
+                profile="major",
+            )
+        payload, resolved_version = self._resolve_stage_target(
+            registry, name, version, entity="cluster", target_ref=target_ref
+        )
+        cognition = _declared_payload_fields(payload, "cognition")
+        member_ids = payload.get("persona_ids")
+        if isinstance(member_ids, list):
+            converted_members = _plain_value_to_value_ir(member_ids)
+            if converted_members is not None:
+                cognition.setdefault("persona_ids", converted_members)
+        config = _declared_payload_fields(payload, "config")
+        return ClusterIR(
+            name=name,
+            version=resolved_version,
+            cognition=cognition,
+            config=config,
+            profile="major",
+        )
+
     def _execute_node(self, *, node: dict[str, Any], state: dict[str, Any], context: ExecutionContext) -> ScenaNodeResult:
         if not isinstance(node, dict):
             raise ScenaExecutionContractError("node descriptor must be a mapping")
@@ -773,24 +925,21 @@ class ScenaExecutor:
         output: Any
 
         if target_kind == "persona":
-            persona_ir = PersonaIR(
-                name=target_ref,
-                version="1.0.0",
-                cognition={},
-                config={},
-                profile="major",
-            )
+            # W2-M1 M1-A: resolve the declared persona target through the
+            # authorised registry; carry declared cognition/config and the
+            # resolved version. Unresolvable targets fail typed (AC-04);
+            # without a resolvable registry the pre-W2-M1 fallback shape is
+            # preserved (stub-executor populations unaffected).
+            persona_ir = self._resolve_stage_persona(target_ref)
             persona_result = self._persona_executor.execute(persona_ir, input_value, context)
             output = persona_result.output
             diagnostics.extend({"code": "persona_log", "message": item} for item in persona_result.logs)
         elif target_kind == "cluster":
-            cluster_ir = ClusterIR(
-                name=target_ref,
-                version="1.0.0",
-                cognition={},
-                config={},
-                profile="major",
-            )
+            # W2-M1 M1-B: resolve the declared cluster target (including its
+            # declared member list) and execute through the real cluster
+            # route. Missing/unresolvable declarations fail typed — never
+            # disguised as success and never masked by a fake executor.
+            cluster_ir = self._resolve_stage_cluster(target_ref)
             cluster_result = self._cluster_executor.execute(cluster_ir, input_value, context)
             output = cluster_result.output
             diagnostics.extend({"code": "cluster_log", "message": item} for item in cluster_result.logs)

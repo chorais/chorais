@@ -4,9 +4,13 @@ from dataclasses import dataclass
 from typing import Any
 
 from chord.ir.types import (
+    BooleanIR,
     ClusterEffectiveIR,
     ClusterIR,
     ListIR,
+    MapIR,
+    NullIR,
+    NumberIR,
     PersonaEffectiveIR,
     PersonaIR,
     StringIR,
@@ -24,6 +28,54 @@ from chorais.runtime.persona_executor import (
     PersonaResult,
     PersonaSafetyError,
 )
+
+
+# W2-M1 (WS-2 Cognitive Orchestration Realisation, commission §2 M1-A):
+# declared cognition/config carriage from registry payloads. Registry payloads
+# are plain declarations; only JSON-able values are converted, and
+# non-convertible values are skipped — never fabricated (commission AC-01).
+# Consumers merge cognition then config, so config overrides cognition on
+# collision; the carriage itself applies no override logic.
+def _declared_payload_fields(payload: Any, key: str) -> dict[str, ValueIR]:
+    """Convert a declared plain-mapping payload field into ValueIR fields."""
+    if not isinstance(payload, dict):
+        return {}
+    declared = payload.get(key)
+    if not isinstance(declared, dict):
+        return {}
+    fields: dict[str, ValueIR] = {}
+    for field_name, value in declared.items():
+        converted = _plain_value_to_value_ir(value)
+        if converted is not None:
+            fields[str(field_name)] = converted
+    return fields
+
+
+def _plain_value_to_value_ir(value: Any) -> ValueIR | None:
+    """Convert a plain declaration value to ValueIR, or None when not convertible."""
+    if isinstance(value, str):
+        return StringIR(value)
+    if isinstance(value, bool):
+        return BooleanIR(value)
+    if isinstance(value, (int, float)):
+        return NumberIR(value)
+    if value is None:
+        return NullIR()
+    if isinstance(value, list):
+        items: list[ValueIR] = []
+        for item in value:
+            converted = _plain_value_to_value_ir(item)
+            if converted is not None:
+                items.append(converted)
+        return ListIR(items)
+    if isinstance(value, dict):
+        entries: dict[str, ValueIR] = {}
+        for entry_name, entry_value in value.items():
+            converted = _plain_value_to_value_ir(entry_value)
+            if converted is not None:
+                entries[str(entry_name)] = converted
+        return MapIR(entries)
+    return None
 
 
 @dataclass(slots=True)
@@ -153,10 +205,14 @@ class ClusterExecutor:
                     underlying=exc,
                 ) from exc
 
+            # W2-M1 M1-A: declared cognition from the registry payload is
+            # carried into the routed PersonaIR (was `{}`). Provider/model
+            # config carriage below is unchanged; the consumer merges config
+            # over cognition, so collision semantics are preserved.
             routed_from_registry[key] = PersonaIR(
                 name=name,
                 version=version,
-                cognition={},
+                cognition=_declared_payload_fields(payload, "cognition"),
                 config=self._payload_to_persona_config(payload, registry, key),
                 profile="major",
             )
@@ -174,6 +230,18 @@ class ClusterExecutor:
 
         personas_value = fields.get("personas")
         refs: list[tuple[str, str]] = []
+
+        # W2-M1 M1-B: the managed cluster registry payload vocabulary declares
+        # its member list under `persona_ids` (e.g. clusters/*.json). Harvest
+        # that declared list additively alongside the authored `personas`
+        # vocabulary — the declared key is carried verbatim, never renamed.
+        # Both vocabularies contribute; routing collapses duplicates by key.
+        member_ids_value = fields.get("persona_ids")
+        if isinstance(member_ids_value, ListIR):
+            for item in member_ids_value.items:
+                if isinstance(item, StringIR):
+                    refs.append(self._parse_persona_ref(item.value))
+
         if isinstance(personas_value, ListIR):
             for item in personas_value.items:
                 if isinstance(item, StringIR):

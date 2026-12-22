@@ -28,6 +28,8 @@ from chorais.runtime.cluster_executor import (
     ClusterExecutionError,
     ClusterExecutor,
     ClusterResult,
+    _declared_payload_fields,
+    _plain_value_to_value_ir,
 )
 from chorais.runtime.persona_executor import (
     PersonaExecutionError,
@@ -432,8 +434,27 @@ class AssemblyExecutor:
         # Fallback: treat as persona
         return _NODE_KIND_PERSONA
 
+    def _resolve_declared_payload(self, registry: Any, key: str) -> dict[str, Any] | None:
+        """W2-M1 M1-A: resolve a declared registry payload, or None when absent.
+
+        Lookup failure (payload absent, registry missing or unreadable)
+        preserves the pre-W2-M1 behaviour exactly — declared cognition is
+        carried only when a declaration actually exists; values are never
+        fabricated (commission AC-01/AC-04).
+        """
+        if registry is None:
+            return None
+        get = getattr(registry, "get", None)
+        if not callable(get):
+            return None
+        try:
+            payload = get(key)
+        except Exception:
+            return None
+        return payload if isinstance(payload, dict) else None
+
     def _build_persona_ir(self, node_ir: NodeIR) -> PersonaIR:
-        """Build a minimal PersonaIR from a NodeIR for execution."""
+        """Build a PersonaIR from a NodeIR for execution."""
         using = node_ir.using
         if isinstance(using, NameVersionRef):
             name, version = using.name, using.version
@@ -441,12 +462,16 @@ class AssemblyExecutor:
             name, version = using.split("@", 1)
         else:
             # PC-2 fail-closed versioning (ADR-0151): versionless `using`
-            # references are rejected; no silent default version.
+            # references are rejected; no silent default version. W2-M1 M1-A:
+            # correct typed-error construction (node_id + reason) so the
+            # documented fail-closed rejection surfaces as AssemblyNodeError,
+            # not a TypeError.
             raise AssemblyNodeError(
-                f"Node '{node_ir.id}' using reference '{using}' is versionless; "
-                "expected Name@Version"
+                node_ir.id,
+                f"using reference '{using}' is versionless; expected Name@Version",
             )
 
+        # W2-M1 M1-A: carry the declared cognition (including
         # Merge providers/models into config alongside any node args
         config: dict = {}
         for key, val in node_ir.providers.items():
@@ -457,10 +482,31 @@ class AssemblyExecutor:
             break
         config.update(node_ir.args)
 
+        # W2-M1 M1-A: carry the declared cognition (and declared
+        # provider/model config) of the referenced persona payload. Node-level
+        # config overrides the declaration (config-overrides-cognition
+        # precedence preserved); absence keeps the prior behaviour.
+        # Declared precedence: node config > payload top-level binding
+        # (`provider`/`model`, matching the registry's established binding
+        # view) > payload `config` block. The binding never loses to a
+        # supplementary config field of the same declaration.
+        cognition: dict = {}
+        hub = getattr(self._persona_executor, "registry_hub", None)
+        personas_registry = getattr(hub, "personas", None) if hub is not None else None
+        payload = self._resolve_declared_payload(personas_registry, f"{name}@{version}")
+        if payload is not None:
+            cognition = _declared_payload_fields(payload, "cognition")
+            for field_name in ("provider", "model"):
+                if field_name not in config and isinstance(payload.get(field_name), str):
+                    config[field_name] = StringIR(payload[field_name])
+            declared_config = _declared_payload_fields(payload, "config")
+            for field_name, value in declared_config.items():
+                config.setdefault(field_name, value)
+
         return PersonaIR(
             name=name,
             version=version,
-            cognition={},
+            cognition=cognition,
             config=config,
             profile="major",
         )
@@ -474,17 +520,41 @@ class AssemblyExecutor:
             name, version = using.split("@", 1)
         else:
             # PC-2 fail-closed versioning (ADR-0151): versionless `using`
-            # references are rejected; no silent default version.
+            # references are rejected; no silent default version. W2-M1 M1-A:
+            # correct typed-error construction (node_id + reason) so the
+            # documented fail-closed rejection surfaces as AssemblyNodeError,
+            # not a TypeError.
             raise AssemblyNodeError(
-                f"Node '{node_ir.id}' using reference '{using}' is versionless; "
-                "expected Name@Version"
+                node_ir.id,
+                f"using reference '{using}' is versionless; expected Name@Version",
             )
+
+        # W2-M1 M1-A: carry the declared cognition (and declared
+        # provider/model config)
+        # `persona_ids` member list, carried verbatim under its declared key)
+        # and declared config of the referenced cluster payload. Node args
+        # override the declaration; absence keeps the prior behaviour.
+        cognition: dict = {}
+        config: dict = dict(node_ir.args)
+        hub = getattr(self._persona_executor, "registry_hub", None)
+        clusters_registry = getattr(hub, "clusters", None) if hub is not None else None
+        payload = self._resolve_declared_payload(clusters_registry, f"{name}@{version}")
+        if payload is not None:
+            cognition = _declared_payload_fields(payload, "cognition")
+            member_ids = payload.get("persona_ids")
+            if isinstance(member_ids, list):
+                converted_members = _plain_value_to_value_ir(member_ids)
+                if converted_members is not None:
+                    cognition.setdefault("persona_ids", converted_members)
+            declared_config = _declared_payload_fields(payload, "config")
+            for field_name, value in declared_config.items():
+                config.setdefault(field_name, value)
 
         return ClusterIR(
             name=name,
             version=version,
-            cognition={},
-            config=node_ir.args,
+            cognition=cognition,
+            config=config,
             profile="major",
         )
 
