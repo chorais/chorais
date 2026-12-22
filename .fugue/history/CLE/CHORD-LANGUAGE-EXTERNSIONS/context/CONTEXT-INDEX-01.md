@@ -103,6 +103,29 @@ Open dependencies (see `CLE-PROGRAMME-CROSSWALK-01.md` and `CLE-SLICE-REGISTER-0
 - BLOCK-SCOPE P1 sequencing determination (P0-A-3).
 - Per-slice organic-alignment seven-question test before any commission.
 
+## Dated additive addendum — 2026-12-22: RATIFICATION RECORDED (CLE-O4 posture superseded)
+
+**Addendum:** RATIFICATION-RECORDED-01 — recorded additively by Zed (FM-M7 Fugue-Fast) on 2026-12-22 under AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-RATIFICATION-01. The content above this addendum is preserved verbatim as the historical tranche-opening record (including its then-honest RATIFICATION-PENDING posture); it is superseded for interpretation, not rewritten.
+
+### Addendum §1 — Ratification cross-reference
+
+- **Instrument:** AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-RATIFICATION-01 — recorded **verbatim** at `.fugue/history/CLE/programme-history/AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-RATIFICATION-01.md`. Authority `figurativelycthulhu`; disposition **GREEN / ACCEPTED / ARCHITECTURE RATIFIED / IMPLEMENTATION NOT STARTED** (2026-12-22).
+- **CLE-O1..O6 accepted GREEN** by §3 of the instrument (opening through governing Fugue skill; 20/20 corpus copy and digest verification; crosswalk; charter and state; slice register; preservation evidence). Stage-1 commit `132f86d9`, Stage-2 commit `0d31164a` (34 files, 8,891 insertions).
+- **Fugue execution-model clarification (instrument §2):** the CLI absence is **NOT a discrepancy**; the `fugue-tranche-open` skill v1.10 constitutes the intended Fugue workflow. This supersedes the CLI-related qualification recorded in the tranche-opening evidence (`tranche-open-report.md` and other opening records remain intact, unrewritten).
+- **Posture superseded:** programme is now **OPEN / DESIGNED / RATIFIED / NOT STARTED** (was OPEN / DESIGN RECORDED / RATIFICATION PENDING / NOT STARTED). Tranche **CHORD-LANGUAGE-EXTERNSIONS** (key `CLE`, spelling `EXTERNSIONS` preserved) identity RATIFIED; state remains **NOT STARTED** — administrative tranche activity is not implementation activity; every slice requires a separate commission (instrument §9); scheduling/resources NOT authorised.
+- **Disposition summary:** AD-01..AD-12 RATIFIED with recorded conditions; ND-1, ND-2, ND-5, ND-8, ND-9, ND-10 RATIFIED; ND-3 CONFIRMED ACCEPTED (terminology only); ND-4, ND-6, ND-7 DEFERRED; AR-01..AR-05 RATIFIED; ratified language identity: "Chord is a portable, statically analysable, governed, event-capable, agent-native programming language designed for deterministic durable execution." WS-LE closure sequence unchanged (LE-M5 acceptance → pre-closure preservation vs `46c7172a` → separate closure instrument). All §11 preservation restrictions remain binding (Pause #12 + thirteen pauses; XM8 `43060214c39924d6334d220b506eba4db6db2ffcbcfc95a60b4f770c521daa1b`/405/LOCKED — restated digest supersedes the addendum §5 `fc`-drop variance; parser pins `8602cb31`/`ab94d675`/`f1bf628f`; reserved words 118; FCQR unchanged).
+
+### Addendum §2 — Digest-change record (2 of 20 files superseded)
+
+After ratification recording, two corpus files were amended additively (ratification cross-reference blocks) and re-copied into this context directory on 2026-12-22 (`cp -p`; source/destination SHA-256 verified equal). The per-file table rows above retain their **pre-ratification** digests as honest historical records; the following **post-ratification** digests supersede them for these two files only:
+
+| Filename | Pre-ratification digest (in table above) | Post-ratification digest (supersedes) |
+|---|---|---|
+| `CHORD-AD-RECONCILIATION-AND-DECISION-REGISTER-01.md` (D6) | `aa8abcb5029ce266144aebc49f812c7dbc8d0241167e25f7cb9b13a465343287` | `9cff6294e9449cd7453cd4cbe6adc44dbe560ac519f604ea55c5d68d8ad9fa36` |
+| `CHORD-FUTURE-LANGUAGE-EVOLUTION-PROGRAMME-CHARTER-01.md` | `4bed65db096df6648d01acce589df1bd0b9d2090c0b54518ffa465a2fed0ec37` | `90986162e955a429898e537f2dfbd57a438fec5fbca5964d81070aaa2d3751ed` |
+
+All other 18 file digests are unchanged. No table row above was overwritten; this addendum is the sole record of the change. Amended files carry a `## RATIFICATION CROSS-REFERENCE` / `## RATIFICATION RECORD` block appended at the end; no historical content was rewritten in either file.
+
 ## Copy-discipline attestation
 
 - Copy method: `cp -p` (preserves timestamps); byte-identical copies verified by SHA-256 equality of all 20 files (source vs destination digest lists identical under `diff`).

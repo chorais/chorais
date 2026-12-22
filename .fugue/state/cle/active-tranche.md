@@ -13,13 +13,63 @@
 > command and parameters supported by the installed CLI"). The CLI-discovery finding and the
 > skill-workflow invocation are recorded in `tranche-open-report.md`; no imitation CLI state
 > file was fabricated.
+>
+> **Fugue execution-model clarification (2026-12-22, dated additive supersession —
+> AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-RATIFICATION-01 §2):** the CLI-absence finding
+> above remains recorded as historical evidence and is NOT rewritten, but its interpretation
+> is superseded by the ratified instrument: the absence of a `fugue` executable is **not a
+> discrepancy**, Fugue is currently realised through its governing agent skills, procedures
+> and repository-backed state records, `fugue-tranche-open` skill v1.10 is the applicable
+> opening mechanism, execution through the governing skill IS the intended Fugue workflow,
+> and no CLI implementation is required or implied. The CLE tranche opening is procedurally
+> valid under Fugue's current agent-skill execution model.
+
+## RATIFICATION RECORDED (2026-12-22 — dated additive state update)
+
+**Instrument:** AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-RATIFICATION-01 — recorded verbatim at
+`.fugue/history/CLE/programme-history/AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-RATIFICATION-01.md`.
+**Authority determination:** GREEN / ACCEPTED / ARCHITECTURE RATIFIED / IMPLEMENTATION NOT STARTED.
+
+- **Programme state RATIFIED: OPEN / DESIGNED / RATIFIED / NOT STARTED** — the pre-ratification
+  fallback posture (OPEN / DESIGN RECORDED / RATIFICATION PENDING / NOT STARTED) recorded under
+  CLE-O4 below is superseded by this instrument, not erased; the historical lines are preserved
+  verbatim as the honest pre-ratification state.
+- **CLE-O1..O6 all ACCEPTED GREEN**; overall tranche-opening disposition GREEN / ACCEPTED
+  (ratification §3).
+- **Ratified:** the D1–D8 package; the C-1 clarification; AR-01..AR-05 (§6); AD-01..AD-12 with
+  recorded conditions (§7); ND-1 RATIFIED, ND-2 RATIFIED (reserved semantic concepts, not grammar
+  keywords), ND-3 CONFIRMED ACCEPTED, ND-4 DEFERRED, ND-5 RATIFIED, ND-6 DEFERRED, ND-7 DEFERRED,
+  ND-8 RATIFIED (modular Phase 1 portfolio; arithmetic preferred first implementation), ND-9
+  RATIFIED, ND-10 RATIFIED (open-programme charter and implementation-gated state).
+- **Ratified language identity (§5):** "Chord is a portable, statically analysable, governed,
+  event-capable, agent-native programming language designed for deterministic durable
+  execution." — the adopted D1 §1 wording; architectural destination, not a claim of current
+  capability.
+- **IMPLEMENTATION REMAINS NOT STARTED (binding):** ratification establishes architectural
+  authority only; no slice, phase, keyword or milestone is released; no scheduling or resource
+  allocation authorised (§4, §9); every slice requires a separate commission per §9; no blanket
+  Phase-0 dependency on independent slices without evidenced dependency.
+- **WS-LE closure remains separate** (§10): LE-M5 acceptance → pre-closure preservation vs
+  `46c7172a` → separate closure determination; CLE ratification neither closes nor delays WS-LE.
+- **Restrictions preserved unchanged (§11):** Pause #12 + thirteen standing pauses; XM8/X.M.8
+  405/LOCKED with the authoritative digest `43060214c39924d6334d220b506eba4db6db2ffcbcfc95a60b4f770c521daa1b`
+  (the §11 restatement supersedes the earlier addendum §5 digest-transcription variance); M7 and
+  parser pins; reserved-word pin 118; FCQR statuses; C-1 RESOLVED; ND-3 ACCEPTED; WS-7 guarantees;
+  governance refusal precedence; single evaluator/resolver/scheduler; no unauthorised surface
+  changes; no remote push.
+- **Recording evidence:** verbatim instrument + this state update + additive cross-references in
+  `context/CONTEXT-INDEX-01.md`, the D6 decision register and the programme charter; registry row
+  updated; session-log §7 journal entry. Opening evidence preserved unrewritten
+  (`tranche-open-report.md` intact as the historical Phase 7.2 record).
 
 - Programme: **CHORD-FUTURE-LANGUAGE-EVOLUTION** (programme label per the CLE addendum; key `CLE`)
 - Programme state: **OPEN / DESIGN RECORDED / RATIFICATION PENDING / NOT STARTED** (per CLE-O4 —
   ratification is NOT evidenced: the review's final recommendation names issuance of
   `AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-RATIFICATION-01` as the *next* formal action;
   the draft instrument in `CHORD-REFINEMENT-RETURN-AND-RATIFICATION-PROPOSAL-01.md` §4 is
-  READY-FOR-ISSUANCE / PENDING FORMAL AUTHORITY ISSUANCE and carries no authority until issued)
+  READY-FOR-ISSUANCE / PENDING FORMAL AUTHORITY ISSUANCE and carries no authority until issued;
+  **[SUPERSEDED 2026-12-22: RATIFIED by AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-RATIFICATION-01
+  — see RATIFICATION RECORDED section above; this line preserved verbatim]**)
 - Tranche posture: **OPEN · ACTIVE-TRANCHE (IMPLEMENTATION-GATED) — NOT STARTED**
   (vocabulary-mapped per the CHORAIS-MVP-ER-01 / ECOS-F:17 precedent: active-tranche posture
   with a binding implementation gate; the umbrella tranche is the CLE governance and

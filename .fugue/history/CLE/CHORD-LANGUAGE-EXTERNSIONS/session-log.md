@@ -192,3 +192,29 @@ STARTED** with the outstanding ratification instrument
 authority-text variances surfaced and preserved (XM8 digest transcription; WS-M\* vs actual
 WS-1..WS-11). No implementation; no product/protected-surface change; no remote push.
 Local recording commit only. **STOPPED at Authority review.**
+
+### 2026-12-22 — CLE RAT-01 recorded (additive)
+
+**AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-RATIFICATION-01** received and recorded verbatim
+at `.fugue/history/CLE/programme-history/AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-RATIFICATION-01.md`
+(per §12 recording instructions). Determination: **GREEN / ACCEPTED / ARCHITECTURE RATIFIED /
+IMPLEMENTATION NOT STARTED**. CLE-O1..O6 ACCEPTED GREEN. Programme state RATIFIED as
+**OPEN / DESIGNED / RATIFIED / NOT STARTED** (supersedes, without erasing, the pre-ratification
+fallback posture recorded above). AD-01..AD-12 ratified with recorded conditions; ND-1/2/5/8/9/10
+RATIFIED, ND-3 CONFIRMED ACCEPTED, ND-4/6/7 DEFERRED (no deferred decision converts to
+implementation authority). AR-01..AR-05 ratified. §2 records the Fugue execution-model
+clarification: CLI absence is **not a discrepancy**; the governing agent-skill procedure is the
+intended Fugue workflow — the historical CLI finding above is preserved intact, its
+interpretation superseded. §5 ratifies the adopted language identity ("…designed for
+deterministic durable execution"). §9: architectural readiness creates no scheduling
+obligation; every slice requires a separate commission; no blanket Phase-0 dependency. §10:
+WS-LE closure sequence unchanged (LE-M5 acceptance → pre-closure preservation vs `46c7172a` →
+separate closure determination); CLE ratification neither closes nor delays WS-LE. §11
+preservation boundaries carried unchanged (XM8 authoritative digest restated, superseding the
+earlier transcription variance). Implementation remains **NOT STARTED**; no slice, phase or
+keyword released. Recording footprint: this journal entry, active-tranche.md and tranche-map.md
+dated supersession annotations, additive cross-references in `context/CONTEXT-INDEX-01.md`, the
+D6 decision register and the programme charter (both re-copied to `context/` with digest change
+recorded additively in the index), registry row update, results-README posture update. Opening
+evidence (including `tranche-open-report.md`) preserved unrewritten. No implementation; no
+product/protected-surface change; no remote push. **STOPPED at Authority review.**

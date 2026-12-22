@@ -73,3 +73,36 @@ This charter is recorded at the CHORD programme level alongside the corpus it ch
 End of Charter.
 
 CHORD-FUTURE-LANGUAGE-EVOLUTION-PROGRAMME-CHARTER-01
+
+---
+
+## RATIFICATION RECORD (dated additive annotation, 2026-12-22 — no historical rewriting)
+
+Per §6 above, the ratification status line is hereby updated by the ratified instrument itself:
+
+- **Ratifying instrument:** AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-RATIFICATION-01, recorded
+  verbatim at `.fugue/history/CLE/programme-history/AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-RATIFICATION-01.md`.
+- **Charter status: RATIFIED.** Programme state ratified as **OPEN / DESIGNED / RATIFIED /
+  NOT STARTED** (ratification §4). ND-10 RATIFIED (§7) — the open-programme charter and
+  implementation-gated state are accepted as recorded in this charter (DRAFT status above is
+  superseded as to status only; the charter text is the ratified design).
+- **Ratified language identity (§5):** "Chord is a portable, statically analysable, governed,
+  event-capable, agent-native programming language designed for deterministic durable
+  execution."
+- **Implementation NOT STARTED (binding):** ratification establishes architectural authority
+  only; no start date, delivery schedule, resource allocation or milestone release is
+  established (§4, §9); every slice requires a separate commission per §9; no blanket Phase-0
+  completion requirement on technically independent slices without an evidenced dependency.
+- **Recording placement:** the programme is recorded as the Fugue tranche
+  `CHORD-LANGUAGE-EXTERNSIONS` (key `CLE`) in `.fugue/state/cle/` and
+  `.fugue/history/CLE/CHORD-LANGUAGE-EXTERNSIONS/` (per AUTHORITY-CLE-FUGUE-TRANCHE-OPENING-ADDENDUM-01
+  and ratified by the ratification instrument). The .fugue/ placement question flagged during
+  the refinement commission is resolved by that recorded placement.
+- **WS-LE closure remains separate** (§10): LE-M5 acceptance → pre-closure preservation vs
+  `46c7172a` → separate Authority closure determination; ratification neither closes nor delays
+  WS-LE.
+- **Restrictions preserved unchanged** (§11): Pause #12 + thirteen standing pauses; XM8/X.M.8
+  405/LOCKED (authoritative digest `43060214c39924d6334d220b506eba4db6db2ffcbcfc95a60b4f770c521daa1b`);
+  M7/parser pins; reserved-word pin 118; FCQR statuses; C-1 RESOLVED; ND-3 ACCEPTED; WS-7
+  guarantees; single evaluator/resolver/scheduler; no unauthorised surface changes; no remote
+  push.

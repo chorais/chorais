@@ -3,7 +3,14 @@
 Pointer directory for the CLE programme's results domain. This tranche is
 **OPEN / DESIGN RECORDED / RATIFICATION PENDING / NOT STARTED** — there are **no fixtures,
 test outputs or work-unit artefacts here**, because no work unit has been commissioned or
-started. Fixtures and results belong to individually commissioned slices and will be created
+started.
+
+> **Dated additive note — 2026-12-22: RATIFICATION RECORDED.** Programme posture superseded to
+> **OPEN / DESIGNED / RATIFIED / NOT STARTED** by AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-RATIFICATION-01,
+> recorded verbatim at `.fugue/history/CLE/programme-history/`. The historical
+> OPEN / DESIGN RECORDED / RATIFICATION PENDING / NOT STARTED sentence above is preserved as the
+> opening-time posture (CLE-O4 fallback) and is not rewritten. Implementation remains **NOT STARTED**:
+> no fixtures or results exist below this pointer, and every slice still requires a separate commission. Fixtures and results belong to individually commissioned slices and will be created
 under this directory only when such a slice is separately authorised.
 
 - **Tranche records (authoritative):** `.fugue/history/CLE/CHORD-LANGUAGE-EXTERNSIONS/`

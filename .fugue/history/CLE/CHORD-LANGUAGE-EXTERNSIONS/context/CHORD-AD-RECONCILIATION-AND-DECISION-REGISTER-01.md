@@ -79,3 +79,36 @@ Commission §4 requires explicit treatment of the reported findings, revalidated
 End of D6.
 
 CHORD-AD-RECONCILIATION-AND-DECISION-REGISTER-01
+
+---
+
+## RATIFICATION CROSS-REFERENCE (dated additive annotation, 2026-12-22 — no historical rewriting)
+
+**AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-RATIFICATION-01** (recorded verbatim at
+`.fugue/history/CLE/programme-history/AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-RATIFICATION-01.md`)
+has RATIFIED the register's decisions, with the following Authority dispositions superseding the
+"recommendations only" status above (this annotation is additive; the original register text —
+including its STOP line and "recommendations only" framing — remains the recorded pre-ratification
+state):
+
+- **AD-01 through AD-12: RATIFIED** as the future architectural direction, including their
+  recorded conditions and exclusions (§7) — in particular: Python reference backend; Go preferred
+  first alternative; Canonical Scena authority requires the serialisation/identity freezes;
+  NATOS interoperability requires schema reconciliation; typed errors remain WS-7-compatible;
+  Mesh/Fabric runtime-first; pure/effectful distinctions preserve existing stage-kind semantics;
+  no second evaluator, resolver or scheduler authorised.
+- **ND-1 RATIFIED** (future language identity); **ND-2 RATIFIED** (reserved semantic concepts,
+  not grammar keywords); **ND-3 CONFIRMED ACCEPTED** (signal terminology distinction);
+  **ND-4 DEFERRED** (hook-driven resumption); **ND-5 RATIFIED** (dedicated callback semantics
+  where continuation lifecycle warrants); **ND-6 DEFERRED** (mutable state); **ND-7 DEFERRED**
+  (distributed reconciliation); **ND-8 RATIFIED** (modular Phase 1 portfolio; arithmetic
+  preferred first implementation); **ND-9 RATIFIED** (separate NATOS and blueprint remediation
+  commissions required); **ND-10 RATIFIED** (open-programme charter and implementation-gated
+  state).
+- No deferred decision is converted into implementation authority by the ratification. All
+  preserved restrictions in the ratification §11 (Pause #12 + thirteen standing pauses; XM8
+  405/LOCKED with authoritative digest `43060214c39924d6334d220b506eba4db6db2ffcbcfc95a60b4f770c521daa1b`;
+  M7/parser pins; reserved-word pin 118; FCQR statuses; WS-7 guarantees; governance refusal
+  precedence; single evaluator/resolver/scheduler; no remote push) remain binding.
+- Ratification establishes **architectural authority only**; implementation remains NOT STARTED
+  and requires separate commissions per ratification §9.
