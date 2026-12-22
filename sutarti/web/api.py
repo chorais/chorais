@@ -220,6 +220,12 @@ DEMO_CHORD_FIXTURE_ALLOWLIST: tuple[tuple[str, str, str, str], ...] = (
         "Guided-rubric variant of ws6d_cluster_cce_live.chord: identical CCE ranking machinery, but member io_schema fields carry authored rubric descriptions (commit to one of democracy/technocracy/undecided; justify any neutral score). The rubric reaches the model via the verbatim WS5-C prompt instruction; the native wire format stays shape-only. Preserves the unguided sibling as a like-for-like control. Requires CHORAIS_OLLAMA_ENDPOINT (fail-closed refusal when unset) and a non-empty demo question; divergence or non-convergence is presented truthfully under fail_explicit.",
     ),
     (
+        "tests/fixtures/cluster/ws6d_cluster_cce_live_stdlib.chord",
+        "ws6d_cluster_cce_live_stdlib.chord (live)",
+        "cluster",
+        "Standard-library-mirror variant of ws6d_cluster_cce_live_guided.chord: identical CCE ranking machinery, but the member personas mirror the standard-library Analyst@1.0 (deductive, weighted, can_score) and DevilsAdvocate@1.0 (adversarial, pass_through) cognition verbatim as local declarations (true uses-inclusion of std-lib personas is not available on the current lowering contract; recorded as a future concern). Config customisation is confined to the CCE rubric io_schema. Tests whether richer persona semantics break the identical-hedge 0.5/neutral tie. Requires CHORAIS_OLLAMA_ENDPOINT (fail-closed refusal when unset) and a non-empty demo question; divergence or non-convergence is presented truthfully under fail_explicit.",
+    ),
+    (
         "tests/fixtures/cluster/ws6d_cluster_both_live.chord",
         "ws6d_cluster_both_live.chord (live)",
         "cluster",

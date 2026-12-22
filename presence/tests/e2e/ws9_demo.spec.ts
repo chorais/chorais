@@ -45,6 +45,7 @@ const EXPECTED_FIXTURE_PATHS = [
   'tests/fixtures/cluster/ws6b_cluster_three_member_live.chord',
   'tests/fixtures/cluster/ws6d_cluster_cce_live.chord',
   'tests/fixtures/cluster/ws6d_cluster_cce_live_guided.chord',
+  'tests/fixtures/cluster/ws6d_cluster_cce_live_stdlib.chord',
   'tests/fixtures/cluster/ws6d_cluster_both_live.chord',
   'tests/fixtures/wsle/language_features/dark/d01_duplicate_let.chord',
   'tests/fixtures/breakthrough/sky_blue.chord'
