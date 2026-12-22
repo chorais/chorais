@@ -406,3 +406,85 @@ For Authority adjudication; NO implementation authorised by this assessment:
 ## 15. Disposition
 
 **GREEN / REQUEST: ACCEPT** — 20/20 acceptance gates evidenced; D01-D13 delivered; R-32 registered additively with R-31 linked and unchanged. Zed requests ACCEPT / HOLD / RETURN / STOP and **STOPS before any behavioural remediation and before WS-LE closure**.
+
+---
+
+## 16. Full-corpus addendum — Authority-directed population extension (2026-12-22)
+
+The Authority directed that ALL Chord files be examined — not only the MVP-era (WS-LE/WS) fixture populations. This addendum records the resulting population discovery, a read-only parse-conformance sweep of the entire tracked corpus, and what the extra corpus reveals. It is additive; nothing in §1-§15 is altered.
+
+### 16.1 Population discovery
+
+The keyword-toil population in §3 was 196 tracked `.chord` files (all under `tests/fixtures/`, manifest-covered). A repo-wide sweep found the tracked population is **416 files**: the 196 fixture files plus **220 elsewhere** (16 of which are `.fugue/` history copies, excluded as scratch — 400 files analysed):
+
+| Family | Tracked | Last touch | Content |
+|---|---|---|---|
+| `ecosystem/scena-pattern-library/` | 30 | `178a1376` 2026-09-24 | 10 pattern categories × 3 templates (error-handling, tool-use, multi-agent, branching, planning, retrieval, replay-debug, conversational, multi-persona, provider-integrated) |
+| `ecosystem/blueprints/` | 58 | `f73b519a` 2026-05-31 | capability/persona/provider/scena/project scaffolding templates |
+| `tests/golden/` | 21 | — | parser golden inputs (13 in `errors/`, intentional negatives) |
+| `standard_library/` | 21 | 2026-09-24 | versioned persona/cluster declarations (`@1.0.0`) |
+| `ensemble/` | 11 | — | legacy examples + onboarding |
+| `archive/` | 12 | — | archived ecosystem-legacy/examples-legacy |
+| `examples/` | 8 | `fa03f547` 2026-11-24 | user-facing examples (basic, mcp, provider; inheritance; typo demo) |
+| `tests/` other (testdata, tracked evidence) | 43 | — | incl. MVP-PROD-E2E probes |
+
+The LE-M5 fixture manifest (`chord-fixtures-manifest.json`) is scoped to `tests/fixtures/` by its commission and its 196-entry one-to-one coverage was re-verified across **all 14 fixture families** (historical 106 / diagnostic 46 / golden 18 / dark 16 / integration 10) — the extra corpus is outside that manifest's commissioned scope and is NOT manifest-covered.
+
+### 16.2 Parse-conformance sweep (read-only)
+
+Every analysed file was parsed with the pinned parser (`parse_chord_text`, `chord/parser/ast.py:2644`; pins `8602cb31`/`ab94d675`/`f1bf628f` unchanged; no grammar or generated-artifact touch):
+
+| Family | Pass | Fail |
+|---|---|---|
+| tests/fixtures | 192 | 4 |
+| ecosystem — pattern library | 30 | 0 |
+| ecosystem — blueprints | 0 | **58** |
+| standard_library | 21 | 0 |
+| ensemble / archive | 23 | 0 |
+| examples | 7 | 1 |
+| tests/golden | 11 | 10 |
+| tests other | 42 | 1 |
+| **Total (400)** | **326** | **74** |
+
+All 74 failures decompose exactly:
+
+1. **58 ecosystem blueprint files — genuine corpus drift (100% of blueprints).** Five distinct dialect forms the current grammar does not accept:
+   - top-level `capability X@1.0.0 { lane/operation/policy }` declarations (no such keyword);
+   - top-level `provider X@1.0.0 { ... }` bare declarations (the accepted form is the `provider >` prefixed declaration);
+   - top-level `test X@1.0.0 { ... }` scenario declarations (no such keyword);
+   - `capabilities: ["default_capability"]` list form inside persona blocks;
+   - quoted identifiers (`entry_stage: "Start"`, quoted stage references) where bare identifiers are required.
+   Additionally the blueprint scena templates use `invocation StepOne -> intrinsic.local` (arrow invocation form) and `transition goto Complete` (prefixed transition form) — the arrow form also appears in one tracked MVP-PROD-E2E evidence file (`e2e04/tool_probe.chord`, fails parse on `->`).
+2. **15 intentional negatives** — 10 `tests/golden/errors/` files (invalid timeout modes, parenthesised quorum, strategy ordering, lowercase strategy, invalid durations, deliberate parse error), `expansions/invalid/invalid_category.chord`, and the three WS-LE dark fixtures whose commissioned typed rejection IS the parse failure (d05 non-integer index, d14 unsupported recovery strategy, d16 try/catch/finally).
+3. **1 intentional typo demo** (`examples/demo/typo/typo_kw.chord`).
+
+### 16.3 What the extra corpus reveals (findings E-1..E-9)
+
+- **E-1 — Zero adoption of the evolved language outside the test corpora (CONFIRMED, as the Authority expected).** Across all 220 non-fixture tracked files there are **zero** uses of `let`, `define`, `for each`, `if`/`else`, `with` blocks, or authored `: error` stages. The LE-M1..M4 and D2 capabilities exist only where they were built: the WS-LE corpus (44 files) and the WS6-D fixtures (3 files). The shipped ecosystem corpus is entirely `stage`+`tool`+`goto` era.
+- **E-2 — The project-scaffolding corpus is 7 months stale and fails parse-conformance en masse.** Every one of the 58 blueprint files — the templates that scaffold new projects — is unparseable under the current pinned grammar (last touched `f73b519a`, 2026-05-31; the pattern library and examples were refreshed 2026-09/2026-11). Scaffolding currently emits non-conforming Chord. Classified for R-32 as **GRAMMAR INCONSISTENCY + DOCUMENTATION GAP**; remediation candidate: regenerate the blueprint corpus under the current grammar (successor-owned; NOT implemented here).
+- **E-3 — The curated pattern library is fully conformant (30/30).** The drift is specific to blueprints, not to the ecosystem corpus as a whole. The pattern library demonstrates the accepted goto/tool-era subset correctly.
+- **E-4 — `goto` load-bearing confirmed at repo scale.** Files-with-`goto`: tests/golden 14/21, pattern library majority of 30, ensemble 10/11, archive 11/12, examples 6/8, plus the fixture families (runtime 28/36, persona 23/29, cluster 12/12). Every multi-stage flow in the entire shipped corpus is explicitly sequenced by `goto`. This strengthens findings 5+6 and keeps the P1 sequencing-default decision as the highest-value successor item.
+- **E-5 — `on_error` real usage outside fixtures exists only in user-facing examples (5/8 `examples/` files, accepted WS-7 stage-transition form, e.g. `mcp.chord` dark-path) — and one parse-failing blueprint template. The accepted error-disposition boundary is represented in the shipped examples but nowhere else in the ecosystem corpus.
+- **E-6 — `try-catch.scena.chord` contains no try/catch.** The pattern-library error-handling template is actually a two-stage `goto` scena — a template named for a pattern the language deliberately does not support (DARK08/DARK09 territory). Recorded as DX-successor evidence: the documentation corpus already gestures at block-scoped handling that is reserved.
+- **E-7 — `when` dead-vocabulary holds at repo scale.** Every `when` match in the extra corpus is English prose inside `description:` strings (standard_library 12/21 files, hitl_3 4). Zero real transition uses in all 416 tracked files.
+- **E-8 — Block-inventory addenda.** Two top-level constructs were not explicit rows in B1-B13 and are recorded additively as B14/B15 candidates: the **`profile` configuration block** (`profile chorais@1.0 { posture, compatibility }` — 280 files, the most common config block after `chorus`) and the **`expansion >` versioned declaration prefix** (`expansion > assembly X@1.0 {}` — 13 files, exercised by the `tests/fixtures/expansions/` family). Both are declaration/configuration scopes consistent with the inventory's intent; neither introduces a new executable body semantics.
+- **E-9 — `standard_library` is declarative-only (21/21 pass).** The versioned persona/cluster library contains no invocations, transitions or executable bodies — declarations parse cleanly under the current grammar, so the drift in E-2 is confined to the blueprint executable forms.
+
+### 16.4 Impact on the assessment and R-32
+
+- The Authority's expectation is confirmed: the extra corpus contains **none** of the MVP-scoped (WS-LE/D2) language evolution — and in fact demonstrates that the evolved language has no ecosystem adoption at all yet.
+- All §12/§13 findings are **strengthened, not weakened**: `goto` load-bearing (E-4), `when` dead (E-7), and one significant NEW datum: blueprint dialect drift (E-2).
+- R-32 (OPEN/DEFERRED, deadline ECOS programme completion) absorbs E-2 and E-1 under its GRAMMAR INCONSISTENCY and DOCUMENTATION GAP classifications. A successor remediation candidate is added to the register: **blueprint corpus regeneration under the current grammar** (P2 priority candidate; separate Authority required).
+- Population qualification for the §3 keyword-toil statistics: measured over 196 fixture files; repo-wide tracked population is 416 (400 analysed). All directions unchanged.
+- The keyword-toil conclusion is unchanged and now repo-scale: the language is NOT evolving past `stage`/`goto`; the avoidable toil remains the `tool` prefix and the dead `when` vocabulary — plus a new externality: the scaffolding corpus, not the language keywords, is where the ecosystem friction concentrates.
+
+### 16.5 Honesty notes (addendum)
+
+- The parse sweep classifies PARSE only; no lowering, materialisation or execution was attempted on the extra corpus, and no production-conformance claim is made for any of its files.
+- `tests/golden/errors/` contains 13 `.chord` files; 10 fail at parse, and the remaining 3 pass parse and fail at later phases — consistent with their intentional-negative role; no corpus-quality conclusion is drawn from them.
+- The failing blueprint forms may reflect an intentional earlier dialect generation rather than a grammar regression; they are recorded as drift evidence with last-touch dates, and the classification (INTENTIONAL historical dialect vs GRAMMAR INCONSISTENCY to remediate) is left to Authority adjudication alongside R-32.
+- Scratch: the sweep script and outputs are session-level; `BLOCK-FIXTURES/` remains uncommitted.
+
+### 16.6 Addendum attestation
+
+Read-only analysis; the tracked source tree, grammar, parser, fixtures, XM8 (`43060214…`/405/X.M.8/LOCKED), M7 pins, FCQR statuses and all thirteen standing pauses are unchanged. Records additive; no historical rewrite. LOCAL commit only, NO remote push. The §15 disposition (GREEN / REQUEST: ACCEPT) is unchanged and now carries the full-corpus evidence.
