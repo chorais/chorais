@@ -214,6 +214,12 @@ DEMO_CHORD_FIXTURE_ALLOWLIST: tuple[tuple[str, str, str, str], ...] = (
         "Live-variant cluster exercising CCE ranking arbitration (WS6-D D4b): members emit typed verdict/score documents, ranking policy highest_rank_to_typed_decision, fail-explicit conflict resolution. Requires CHORAIS_OLLAMA_ENDPOINT (fail-closed refusal when unset) and a non-empty demo question; non-convergence is presented truthfully.",
     ),
     (
+        "tests/fixtures/cluster/ws6d_cluster_cce_live_guided.chord",
+        "ws6d_cluster_cce_live_guided.chord (live)",
+        "cluster",
+        "Guided-rubric variant of ws6d_cluster_cce_live.chord: identical CCE ranking machinery, but member io_schema fields carry authored rubric descriptions (commit to one of democracy/technocracy/undecided; justify any neutral score). The rubric reaches the model via the verbatim WS5-C prompt instruction; the native wire format stays shape-only. Preserves the unguided sibling as a like-for-like control. Requires CHORAIS_OLLAMA_ENDPOINT (fail-closed refusal when unset) and a non-empty demo question; divergence or non-convergence is presented truthfully under fail_explicit.",
+    ),
+    (
         "tests/fixtures/cluster/ws6d_cluster_both_live.chord",
         "ws6d_cluster_both_live.chord (live)",
         "cluster",

@@ -34,8 +34,9 @@ const ADMIN_PASSWORD = process.env.SUTARTI_TEST_ADMIN_PASSWORD ?? 'ws9-browser-p
 
 // The independent expected allow-list (A-1): asserted verbatim so any
 // server-side drift is caught by the browser evidence itself.
-// Mirrors DEMO_CHORD_FIXTURE_ALLOWLIST in sutarti/web/api.py (7 entries
-// since the live-variant fixtures were added in the demo live-LLM turn).
+// Mirrors DEMO_CHORD_FIXTURE_ALLOWLIST in sutarti/web/api.py (10 entries
+// since the ws6d guided-rubric variant was added in the visual-polish cycle
+// Turn 3).
 const EXPECTED_FIXTURE_PATHS = [
   'tests/fixtures/chorus/minimal.chord',
   'tests/fixtures/cluster/ws6a_cluster_execution.chord',
@@ -43,6 +44,7 @@ const EXPECTED_FIXTURE_PATHS = [
   'tests/fixtures/cluster/ws6a_cluster_execution_live.chord',
   'tests/fixtures/cluster/ws6b_cluster_three_member_live.chord',
   'tests/fixtures/cluster/ws6d_cluster_cce_live.chord',
+  'tests/fixtures/cluster/ws6d_cluster_cce_live_guided.chord',
   'tests/fixtures/cluster/ws6d_cluster_both_live.chord',
   'tests/fixtures/wsle/language_features/dark/d01_duplicate_let.chord',
   'tests/fixtures/breakthrough/sky_blue.chord'
