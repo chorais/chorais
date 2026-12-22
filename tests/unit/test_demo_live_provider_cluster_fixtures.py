@@ -225,7 +225,7 @@ def _initialize(
     executor: PersonaExecutor,
     context: Any,
     persona_ir: PersonaIR | None = None,
-) -> tuple[str, str]:
+) -> tuple[str, str, str | None]:
     logs: list[str] = []
     return executor._initialize_context(
         persona_ir or PersonaIR(name="Member", version="1.0.0", cognition={}, config={}),
@@ -236,16 +236,16 @@ def _initialize(
 
 def test_persona_executor_without_declared_models_resolves_default() -> None:
     executor = PersonaExecutor(ProviderRegistry())
-    provider_name, model_name = _initialize(executor, {"provider": "mock-llm"})
-    assert (provider_name, model_name) == ("mock-llm", "default")
+    provider_name, model_name, defaults_source = _initialize(executor, {"provider": "mock-llm"})
+    assert (provider_name, model_name, defaults_source) == ("mock-llm", "default", None)
 
 
 def test_declared_model_carries_only_at_terminal_default_fallback() -> None:
     executor = PersonaExecutor(
         ProviderRegistry(), declared_provider_models={"ollama": "gemma4:12b"}
     )
-    provider_name, model_name = _initialize(executor, {"provider": "ollama"})
-    assert (provider_name, model_name) == ("ollama", "gemma4:12b")
+    provider_name, model_name, defaults_source = _initialize(executor, {"provider": "ollama"})
+    assert (provider_name, model_name, defaults_source) == ("ollama", "gemma4:12b", None)
 
 
 def test_authored_persona_field_model_wins_over_declared_provider_model() -> None:
@@ -258,7 +258,8 @@ def test_authored_persona_field_model_wins_over_declared_provider_model() -> Non
         cognition={"model": StringIR(value="authored-model")},
         config={},
     )
-    _, model_name = _initialize(executor, {"provider": "ollama"}, persona_ir)
+    _, model_name, defaults_source = _initialize(executor, {"provider": "ollama"}, persona_ir)
+    assert defaults_source is None
     assert model_name == "authored-model"
 
 
@@ -266,5 +267,6 @@ def test_declared_model_map_ignores_empty_declarations() -> None:
     executor = PersonaExecutor(
         ProviderRegistry(), declared_provider_models={"ollama": ""}
     )
-    _, model_name = _initialize(executor, {"provider": "ollama"})
+    _, model_name, defaults_source = _initialize(executor, {"provider": "ollama"})
+    assert defaults_source is None
     assert model_name == "default"

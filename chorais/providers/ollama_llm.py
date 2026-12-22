@@ -42,6 +42,26 @@ class OllamaLLMProviderBackend(ProviderBackend):
         # N6 completion_budget: the value actually sent is extracted once —
         # single source for the wire payload and the handoff metadata.
         budget_sent = int(request.parameters.get("max_tokens", DEFAULT_COMPLETION_BUDGET))
+        # Defaults subsystem carriage (AUTHORITY-CHORAIS-MVP-ER-01-DEFAULTS-
+        # SUBSYSTEM-INTEGRATION-COMMISSION-01, DM-M3; Lattice LRV precedent —
+        # num_ctx rides the ollama Options map): additive only. Absent
+        # parameters["num_ctx"] leaves the wire payload byte-identical to the
+        # accepted contract. A present-but-invalid value fails closed BEFORE
+        # any transport call.
+        num_ctx = request.parameters.get("num_ctx")
+        if num_ctx is not None:
+            try:
+                num_ctx_int = int(num_ctx)
+            except (TypeError, ValueError):
+                raise TypedProviderError(
+                    f"Ollama LLM num_ctx must be an integer, got {num_ctx!r}",
+                    details={"provider_backend": "ollama_llm", "reason": "invalid_num_ctx"},
+                )
+            if num_ctx_int <= 0:
+                raise TypedProviderError(
+                    f"Ollama LLM num_ctx must be a positive integer, got {num_ctx_int}",
+                    details={"provider_backend": "ollama_llm", "reason": "invalid_num_ctx"},
+                )
         payload = {
             "model": request.model_name or "llama3.2",
             "prompt": request.signal.text,
@@ -51,6 +71,8 @@ class OllamaLLMProviderBackend(ProviderBackend):
                 "num_predict": budget_sent,
             },
         }
+        if num_ctx is not None:
+            payload["options"]["num_ctx"] = num_ctx_int
         # WS5-C native structured output (NSO commission §4): the PersonaExecutor
         # carries the translated provider-native JSON-Schema representation on
         # the open ``parameters`` mapping; the adapter maps it to the native

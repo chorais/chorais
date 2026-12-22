@@ -616,12 +616,24 @@ def _build_persona_executor(runtime_context: RuntimeContext) -> Any:
     refusal are unaffected: resolution and admission stay inside the existing
     ``PersonaExecutor`` contract.
     """
+    from chord.defaults import get_defaults
     from chorais.providers.mock_provider import MockProviderAdapter
     from chorais.providers.ollama_runtime_transport import (
         register_ollama_production_provider,
     )
     from chorais.providers.registry import ProviderRegistry
     from chorais.runtime.persona_executor import PersonaExecutor
+
+    # Defaults subsystem wiring (AUTHORITY-CHORAIS-MVP-ER-01-DEFAULTS-
+    # SUBSYSTEM-INTEGRATION-COMMISSION-01, DM-M3): defaults are loaded at the
+    # same time as the provider registry — one deterministic load at runtime
+    # construction, outside the import-time best-effort auto-load, so a
+    # malformed defaults file fails loudly here (DP-11) rather than being
+    # swallowed at import. The registry supplies the persona-metadata and
+    # llm-provider default layers; empty/absent defaults leave the executor
+    # byte-identical.
+    get_defaults().load_from_files()
+    defaults_registry = get_defaults()
 
     registry = ProviderRegistry()
     # Providers-block declared model carriage for LIVE providers: the authored
@@ -664,7 +676,14 @@ def _build_persona_executor(runtime_context: RuntimeContext) -> Any:
                 declared_provider_models[provider_name] = declared_model.strip()
         else:
             registry.register(provider_name, MockProviderAdapter(), identity_version="1.0")
-    return PersonaExecutor(registry, declared_provider_models=declared_provider_models)
+    return PersonaExecutor(
+        registry,
+        declared_provider_models=declared_provider_models,
+        runtime_defaults={
+            "persona_metadata": defaults_registry.get_persona_metadata_defaults(),
+            "llm_providers": defaults_registry.get_llm_provider_defaults(),
+        },
+    )
 
 
 def _build_executable_plan(runtime_context: RuntimeContext, canonical_scena: Any) -> Any:

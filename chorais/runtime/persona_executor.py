@@ -115,6 +115,7 @@ class PersonaExecutor:
         memory_hook: MemoryRuntimeHook | None = None,
         trigger_activation: bool = False,
         declared_provider_models: Mapping[str, str] | None = None,
+        runtime_defaults: Mapping[str, Any] | None = None,
     ) -> None:
         self._registry_hub = coerce_runtime_registry_hub(registry_hub)
         self._safety_hook = safety_hook
@@ -130,6 +131,31 @@ class PersonaExecutor:
         self._declared_provider_models: dict[str, str] = (
             {str(k): str(v) for k, v in declared_provider_models.items() if v}
             if isinstance(declared_provider_models, Mapping)
+            else {}
+        )
+        # Defaults subsystem carriage (AUTHORITY-CHORAIS-MVP-ER-01-DEFAULTS-
+        # SUBSYSTEM-INTEGRATION-COMMISSION-01, DM-M2): populated ONLY by hosts
+        # that wire the DefaultsRegistry (e.g. the run_chord bootstrap, which
+        # loads defaults at the same time as the provider registry). Two tiers
+        # are consumed: "persona_metadata" (defaults.persona.metadata) and
+        # "llm_providers" (defaults.providers.llm, mapping-keyed by provider).
+        # Defaults are a default layer, not an override layer: authored
+        # values always win, and every default applies only at a tier where
+        # nothing else resolved. The default (empty) constructor state leaves
+        # every existing resolution byte-identical. No environment reads.
+        _runtime_defaults = runtime_defaults if isinstance(runtime_defaults, Mapping) else {}
+        _persona_metadata = _runtime_defaults.get("persona_metadata")
+        self._runtime_defaults_persona_metadata: dict[str, Any] = (
+            dict(_persona_metadata) if isinstance(_persona_metadata, Mapping) else {}
+        )
+        _llm_providers = _runtime_defaults.get("llm_providers")
+        self._runtime_defaults_llm_providers: dict[str, dict[str, Any]] = (
+            {
+                str(k): dict(v)
+                for k, v in _llm_providers.items()
+                if isinstance(v, Mapping)
+            }
+            if isinstance(_llm_providers, Mapping)
             else {}
         )
         # M.5.4.D-6 (DP-D6-a): config-gated Family-A trigger activation,
@@ -154,7 +180,9 @@ class PersonaExecutor:
         logs: list[str] = []
         safety_violations: list[str] = []
 
-        provider_name, model_name = self._initialize_context(persona_ir, context, logs)
+        provider_name, model_name, defaults_model_source = self._initialize_context(
+            persona_ir, context, logs
+        )
 
         self._emit_log(context, logs, "persona.pre_safety.start")
         pre_violations = self._run_pre_safety(persona_ir, input_data, context)
@@ -172,7 +200,9 @@ class PersonaExecutor:
         memory_entries = self._retrieve_memory(persona_ir, input_data, context)
         self._emit_log(context, logs, f"persona.memory.retrieve.ok count={len(memory_entries)}")
 
-        request_payload = self._normalize_request(persona_ir, input_data, memory_entries, context)
+        request_payload = self._normalize_request(
+            persona_ir, input_data, memory_entries, context, provider_name=provider_name
+        )
         budget_cfg = request_payload.get("provider_config")
         budget_cfg = budget_cfg if isinstance(budget_cfg, dict) else {}
         self._emit_log(
@@ -242,6 +272,13 @@ class PersonaExecutor:
             _model_attribution["persona_field_model"] = _persona_model
         if _provider_reported:
             _model_attribution["provider_reported_model"] = _provider_reported
+        # DP-8 additive-only defaults attribution: present ONLY when a
+        # defaults tier supplied the resolved model; absence keeps every
+        # existing attribution payload byte-identical.
+        if defaults_model_source:
+            _model_attribution["defaults_model_applied"] = {
+                "source": defaults_model_source
+            }
         provider_metadata = {
             "provider": provider_name,
             "model": model_name,
@@ -291,9 +328,14 @@ class PersonaExecutor:
         persona_ir: PersonaIR | PersonaEffectiveIR,
         context: Any,
         logs: list[str],
-    ) -> tuple[str, str]:
+    ) -> tuple[str, str, str | None]:
         provider_name = self._resolve_provider(persona_ir, context)
         model_name = self._resolve_model(persona_ir, context)
+        # Model resolution order (DP-2): authored/declared persona model >
+        # providers-block declared model > defaults.persona.metadata.model >
+        # terminal "default". Each defaults tier applies ONLY while the
+        # resolution is still at the terminal "default" fallback.
+        defaults_model_source: str | None = None
         # Providers-block declared-model carriage: consulted ONLY at the
         # terminal "default" fallback of the accepted resolution order —
         # stage-declared, expansion and persona-field models always win, and
@@ -301,6 +343,32 @@ class PersonaExecutor:
         declared_model = self._declared_provider_models.get(provider_name)
         if declared_model and model_name == "default":
             model_name = declared_model
+        # Defaults persona-metadata model tier (DP-2): applies only when the
+        # resolution is STILL terminal-default after the declared-model tier.
+        if (
+            model_name == "default"
+            and self._runtime_defaults_persona_metadata.get("model")
+        ):
+            defaults_model = self._runtime_defaults_persona_metadata["model"]
+            if isinstance(defaults_model, str) and defaults_model.strip():
+                model_name = defaults_model.strip()
+                defaults_model_source = "defaults_persona_metadata"
+        # Allow-list enforcement (DP-9, fail-closed): a defaults-configured
+        # provider with allowed_models refuses any resolved final model
+        # outside the list — including the unresolved terminal "default" —
+        # loudly; allow-lists are never bypassed silently.
+        provider_defaults = self._runtime_defaults_llm_providers.get(provider_name)
+        if isinstance(provider_defaults, Mapping):
+            allowed_models = provider_defaults.get("allowed_models")
+            if isinstance(allowed_models, (list, tuple)) and allowed_models:
+                if model_name not in [str(m) for m in allowed_models]:
+                    raise PersonaExecutionError(
+                        f"Persona provider {provider_name!r} is defaults-configured "
+                        f"with allowed_models {sorted(str(m) for m in allowed_models)} "
+                        f"but the resolved model {model_name!r} is outside the "
+                        "allow-list (fail-closed enforcement; no silent bypass)",
+                        context_snapshot=context_snapshot_from_context(context),
+                    )
 
         metadata = self._ensure_metadata(context)
         if hasattr(context, "registry"):
@@ -322,7 +390,7 @@ class PersonaExecutor:
             "expansions": metadata.get("expansions", []),
         }
         self._emit_log(context, logs, "persona.context.initialized")
-        return provider_name, model_name
+        return provider_name, model_name, defaults_model_source
 
     def _run_pre_safety(
         self,
@@ -782,6 +850,9 @@ class PersonaExecutor:
         execution_parameters = {
             "temperature": provider_cfg.get("temperature", 0.0),
             "max_tokens": provider_cfg.get("max_tokens", DEFAULT_COMPLETION_BUDGET),
+            # Delegated path (DP-3): num_ctx is deliberately NOT added to
+            # execution_parameters — delegated-contract identity risk is out
+            # of scope for the defaults integration commission.
             "requested_provider": provider_name,
             "requested_model": model_name,
         }
@@ -1083,6 +1154,10 @@ class PersonaExecutor:
 
         temperature = provider_cfg.get("temperature", 0.0)
         max_tokens = provider_cfg.get("max_tokens", DEFAULT_COMPLETION_BUDGET)
+        # num_ctx carriage (DP-3): additive only — present in provider_config
+        # ONLY when a defaults tier supplied it; absent here means the wire
+        # parameters stay byte-identical to the accepted contract.
+        num_ctx = provider_cfg.get("num_ctx")
 
         try:
             temperature_float = float(temperature)
@@ -1093,6 +1168,19 @@ class PersonaExecutor:
             max_tokens_int = int(max_tokens)
         except (TypeError, ValueError):
             raise ProviderNormalizationError("Invalid max_tokens in provider config")
+
+        if num_ctx is not None:
+            try:
+                num_ctx_int = int(num_ctx)
+            except (TypeError, ValueError):
+                raise ProviderNormalizationError(
+                    f"Invalid num_ctx in provider config: {num_ctx!r}"
+                )
+            if num_ctx_int <= 0:
+                raise ProviderNormalizationError(
+                    f"Invalid num_ctx in provider config: {num_ctx_int} "
+                    "(must be a positive integer)"
+                )
 
         prompt = self._request_prompt(request_payload.get("input"))
         memory_entries = request_payload.get("memory")
@@ -1118,6 +1206,8 @@ class PersonaExecutor:
             "temperature": temperature_float,
             "max_tokens": max_tokens_int,
         }
+        if num_ctx is not None:
+            provider_parameters["num_ctx"] = num_ctx_int
         if isinstance(io_schema, Mapping):
             # WS6-C M7-FIX (corrective disposition §3, narrow certified-surface
             # exception): the prompt-side output-format instruction honours
@@ -1280,6 +1370,7 @@ class PersonaExecutor:
         input_data: Any,
         memory_entries: list[Any],
         context: Any,
+        provider_name: str | None = None,
     ) -> dict[str, Any]:
         fields = self._persona_fields(persona_ir)
         expansion_config = self._expansion_provider_config(context)
@@ -1291,16 +1382,65 @@ class PersonaExecutor:
         # enters the delegated contract (execution_parameters carry the
         # resolved integer only).
         budget, budget_source = self._resolve_completion_budget(
-            fields, expansion_config, context
+            fields, expansion_config, context, provider_name=provider_name
         )
+        # Temperature resolution (DP-7): expansion config > persona field >
+        # defaults.persona.metadata.temperature > 0.0. The persona-field tier
+        # uses an explicit presence check so an authored explicit 0.0 is
+        # distinguished from an absent field (which unlocks the defaults
+        # tier); the existing expansion/field behaviour is otherwise unchanged.
+        temperature: Any = expansion_config.get("temperature")
+        if temperature is None:
+            temperature_field = fields.get("temperature")
+            if isinstance(temperature_field, (NumberIR, StringIR)):
+                temperature = self._extract_numeric_value(
+                    fields, "temperature", default=0.0
+                )
+        if temperature is None:
+            defaults_temperature = self._runtime_defaults_persona_metadata.get(
+                "temperature"
+            )
+            if defaults_temperature is not None:
+                temperature = float(defaults_temperature)
+        if temperature is None:
+            temperature = 0.0
         provider_config = {
-            "temperature": expansion_config.get(
-                "temperature",
-                self._extract_numeric_value(fields, "temperature", default=0.0),
-            ),
+            "temperature": temperature,
             "max_tokens": budget,
             "max_tokens_source": budget_source,
         }
+        # num_ctx carriage (DP-3): defaults-only, additive keys present ONLY
+        # when a defaults tier supplied a value — never invented, never
+        # defaulted. Sources: defaults.persona.metadata.num_ctx, then
+        # defaults.providers.llm[<provider>].num_ctx.
+        num_ctx: Any = self._runtime_defaults_persona_metadata.get("num_ctx")
+        num_ctx_source: str | None = (
+            "defaults_persona_metadata" if num_ctx is not None else None
+        )
+        if num_ctx is None and provider_name:
+            provider_num_ctx = (
+                self._runtime_defaults_llm_providers.get(provider_name, {}).get("num_ctx")
+                if isinstance(self._runtime_defaults_llm_providers.get(provider_name), Mapping)
+                else None
+            )
+            if provider_num_ctx is not None:
+                num_ctx = provider_num_ctx
+                num_ctx_source = f"defaults_llm_providers:{provider_name}"
+        if num_ctx is not None:
+            try:
+                num_ctx_int = int(num_ctx)
+            except (TypeError, ValueError):
+                raise ValueError(
+                    f"invalid num_ctx {num_ctx!r} (source: {num_ctx_source}); "
+                    "num_ctx must be an integer"
+                )
+            if num_ctx_int <= 0:
+                raise ValueError(
+                    f"invalid num_ctx {num_ctx_int} (source: {num_ctx_source}); "
+                    "num_ctx must be a positive integer"
+                )
+            provider_config["num_ctx"] = num_ctx_int
+            provider_config["num_ctx_source"] = num_ctx_source
 
         return {
             "persona": {
@@ -1400,15 +1540,19 @@ class PersonaExecutor:
         fields: dict[str, ValueIR],
         expansion_config: dict[str, Any],
         context: Any,
+        provider_name: str | None = None,
     ) -> tuple[int, str]:
         """Resolve the host completion budget deterministically (M.5.4.F F-1).
 
         Resolution order: persona expansion provider_config, persona fields,
-        host provider configuration
-        (``provider_context.provider_config['max_tokens']``), then the
-        authorised last-resort ``DEFAULT_COMPLETION_BUDGET``. No environment
-        reads and no LLM involvement. A present-but-invalid budget fails
-        loudly (M-S9) instead of silently degrading.
+        defaults.persona.metadata.max_tokens,
+        defaults.providers.llm[<provider>].max_tokens, host provider
+        configuration (``provider_context.provider_config['max_tokens']``),
+        then the authorised last-resort ``DEFAULT_COMPLETION_BUDGET``
+        (AUTHORITY-CHORAIS-MVP-ER-01-DEFAULTS-SUBSYSTEM-INTEGRATION-
+        COMMISSION-01 DP-4). No environment reads and no LLM involvement. A
+        present-but-invalid budget fails loudly (M-S9) instead of silently
+        degrading.
         """
         raw: Any = expansion_config.get("max_tokens")
         source = "persona_expansion_config"
@@ -1420,6 +1564,22 @@ class PersonaExecutor:
             elif isinstance(direct, StringIR):
                 raw = direct.value
                 source = "persona_field"
+        # Defaults tiers (DP-4): inserted after the persona-field tier and
+        # before the host provider_context tier. Each applies only while
+        # nothing earlier resolved.
+        if raw is None and self._runtime_defaults_persona_metadata.get("max_tokens") is not None:
+            raw = self._runtime_defaults_persona_metadata["max_tokens"]
+            source = "defaults_persona_metadata"
+        if (
+            raw is None
+            and provider_name
+            and isinstance(
+                self._runtime_defaults_llm_providers.get(provider_name), Mapping
+            )
+            and self._runtime_defaults_llm_providers[provider_name].get("max_tokens") is not None
+        ):
+            raw = self._runtime_defaults_llm_providers[provider_name]["max_tokens"]
+            source = f"defaults_llm_providers:{provider_name}"
         if raw is None:
             provider_context = getattr(context, "provider_context", None)
             provider_cfg = (
