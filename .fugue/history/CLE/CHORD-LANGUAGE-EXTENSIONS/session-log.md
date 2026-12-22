@@ -1,6 +1,6 @@
-# CHORD-LANGUAGE-EXTERNSIONS (CLE) — Tranche Opening Session Log
+# CHORD-LANGUAGE-EXTENSIONS (CLE) — Tranche Opening Session Log
 
-- Tranche: **CHORD-LANGUAGE-EXTERNSIONS** (identifier key `CLE`)
+- Tranche: **CHORD-LANGUAGE-EXTENSIONS** (identifier key `CLE`)
 - Session: CLE-OPEN-01
 - Date of opening: 2026-12-22
 - Mode: **CLE Tranche-Open Governance** (official Fugue tranche-opening and context
@@ -13,18 +13,18 @@
 
 | Field | Value |
 |---|---|
-| Tranche | `CHORD-LANGUAGE-EXTERNSIONS` (exact supplied spelling `EXTERNSIONS` preserved; never renamed) |
+| Tranche | `CHORD-LANGUAGE-EXTENSIONS` (opened with supplied spelling `EXTERNSIONS`; RENAMED 2026-12-22 by AUTHORITY-CLE-TRANCHE-RENAME-EXTERNSIONS-TO-EXTENSIONS-01) |
 | Identifier key | `CLE` |
-| Formal name | CHORD-LANGUAGE-EXTERNSIONS — official Fugue umbrella tranche for the CHORD future language-evolution direction |
+| Formal name | CHORD-LANGUAGE-EXTENSIONS — official Fugue umbrella tranche for the CHORD future language-evolution direction |
 | Programme | CHORD-FUTURE-LANGUAGE-EVOLUTION (programme label; CHORD programme-level future concern; **not** a tranche of CHORAIS-MVP-ER-01; does not retroactively enlarge WS-LE) |
 | Programme state | OPEN / DESIGN RECORDED / **RATIFICATION PENDING** / NOT STARTED (CLE-O4 fallback posture — ratification instrument not yet issued) |
 | Tranche posture | OPEN · ACTIVE-TRANCHE (IMPLEMENTATION-GATED) — NOT STARTED (CHORAIS-MVP-ER-01 / ECOS-F:17 precedent) |
 | Tech lead / Executor | Authority figurativelycthulhu · Executor Zed (FM-M7 Fugue-Fast) |
 | Mode label | CLE Tranche-Open Governance |
-| Records location | `.fugue/history/CLE/CHORD-LANGUAGE-EXTERNSIONS/` |
-| Results location | `tests/results/CLE/CHORD-LANGUAGE-EXTERNSIONS/` |
+| Records location | `.fugue/history/CLE/CHORD-LANGUAGE-EXTENSIONS/` |
+| Results location | `tests/results/CLE/CHORD-LANGUAGE-EXTENSIONS/` |
 | State domain | `.fugue/state/cle/` |
-| DECOR anchor | `DECOR-CLE.1` (CHORD-LANGUAGE-EXTERNSIONS Tranche Activation) |
+| DECOR anchor | `DECOR-CLE.1` (CHORD-LANGUAGE-EXTENSIONS Tranche Activation) |
 | Charter provenance | **TIER-3** — mandate supplied verbatim by AUTHORITY-CLE-FUGUE-TRANCHE-OPENING-ADDENDUM-01; no predecessor tranche, no successor charter; this session log serves additionally as the **charter-of-record**; the DRAFT programme charter (`CHORD-FUTURE-LANGUAGE-EVOLUTION-PROGRAMME-CHARTER-01.md`) and D1–D8 + C-1 addendum corpus consumed as documentary context |
 | Lineage | First tranche of a new programme. Adjacent corpus predecessor: WS-LE (workstream of CHORAIS-MVP-ER-01) — architectural successor relationship per `CHORD-WSLE-HANDOFF-AND-CLOSURE-CROSSWALK-01.md`; WS-LE closure NOT evidenced or advanced by this opening |
 | Predecessor batch | None (programme's first tranche); §2.1/§2.3 predecessor checks not applicable, recorded as such |
@@ -34,7 +34,7 @@
 
 | # | Ruling | Content |
 |---|---|---|
-| CLE-R1 | Official tranche identity | Official Fugue tranche `CHORD-LANGUAGE-EXTERNSIONS` (spelling `EXTERNSIONS` preserved, never renamed), identifier key `CLE`; single official Fugue umbrella for the future Chord language-evolution direction (addendum §1). |
+| CLE-R1 | Official tranche identity | Official Fugue tranche `CHORD-LANGUAGE-EXTENSIONS` (opened with supplied spelling `EXTERNSIONS`; renamed 2026-12-22 by AUTHORITY-CLE-TRANCHE-RENAME-EXTERNSIONS-TO-EXTENSIONS-01 — this clause supersedes the opening-time "never renamed" wording by explicit Authority act), identifier key `CLE`; single official Fugue umbrella for the future Chord language-evolution direction (addendum §1). |
 | CLE-R2 | Programme posture / NOT STARTED gate | Programme open but **not started** — scheduling/alignment decision, not infeasibility; ratification must not auto-start any implementation phase; every slice NOT STARTED until a separate explicit commission (addendum §1/§4/§7; charter scheduling rule). |
 | CLE-R3 | Copy discipline | Copy, never move or rewrite, the corpus into tranche context; preserve bytes, filenames, original paths, commit provenance and source/ratification status; no silent DRAFT→RATIFIED promotion; no unrelated scratch; digests verified after copying (addendum §2). |
 | CLE-R4 | Preservation envelope | C-1 RESOLVED, ND-3 terminology-only ACCEPTED, Pause #12 + all thirteen standing pauses, XM8/405/X.M.8 LOCKED, M7/parser/reserved-word pins, FCQR statuses preserved; no grammar/parser/runtime/NATOS/blueprint/certified-surface/programme implementation change; no new error taxonomy; no second evaluator/resolver/scheduler; no remote push (addendum §5). |
@@ -109,7 +109,7 @@ scratch ingestion; no remote push.
   an official Fugue tranche using the repository's **actual `fugue open` workflow**,
   then consolidate existing CHORD future-language evidence into its official
   context. No language implementation is authorised." — with §1 intent: "Open
-  `CHORD-LANGUAGE-EXTERNSIONS` as the single official Fugue umbrella for the future
+  `CHORD-LANGUAGE-EXTENSIONS` as the single official Fugue umbrella for the future
   Chord language-evolution direction, assessments, design decisions, primitive
   semantics, portability, durability and capability-manifest work… The programme is
   **open but not started**." Authority: figurativelycthulhu, 2026-12-22. Full
@@ -121,11 +121,11 @@ scratch ingestion; no remote push.
   other preconditions MET with cited evidence; none UNKNOWN.
 
 **DECOR anchor reference:** `DECOR-CLE.1` — authoritative DECOR at
-`.fugue/history/CLE/CHORD-LANGUAGE-EXTERNSIONS/DECOR.md` (five sections per
+`.fugue/history/CLE/CHORD-LANGUAGE-EXTENSIONS/DECOR.md` (five sections per
 decor-model §3; ruling IDs `CLE-R1..CLE-R6` derived verbatim from addendum §1/§2/§3/§4/§5).
 
 **Charter-of-record note (TIER-3):** this session log serves as the charter-of-record
-for CHORD-LANGUAGE-EXTERNSIONS. Lifecycle gap recorded per the skill: no predecessor
+for CHORD-LANGUAGE-EXTENSIONS. Lifecycle gap recorded per the skill: no predecessor
 tranche closed before this opening; the programme was established directly by the
 Authority addendum (recorded verbatim in `programme-history/`), not through a
 predecessor's successor-charter formation.
@@ -161,19 +161,19 @@ Working state (`.fugue/state/cle/`):
 Programme records (`.fugue/history/CLE/`):
 - `programme-history/AUTHORITY-CLE-FUGUE-TRANCHE-OPENING-ADDENDUM-01.md` (opening
   instrument, recorded verbatim)
-- `CHORD-LANGUAGE-EXTERNSIONS/session-log.md` (this file; charter-of-record)
-- `CHORD-LANGUAGE-EXTERNSIONS/DECOR.md` (promoted, Status: ACTIVE)
-- `CHORD-LANGUAGE-EXTERNSIONS/TRANCHE_OPEN_SUMMARY.md` (FM-M1; informational,
+- `CHORD-LANGUAGE-EXTENSIONS/session-log.md` (this file; charter-of-record)
+- `CHORD-LANGUAGE-EXTENSIONS/DECOR.md` (promoted, Status: ACTIVE)
+- `CHORD-LANGUAGE-EXTENSIONS/TRANCHE_OPEN_SUMMARY.md` (FM-M1; informational,
   non-authoritative)
-- `CHORD-LANGUAGE-EXTERNSIONS/context/` — 20 corpus records copied byte-faithfully
+- `CHORD-LANGUAGE-EXTENSIONS/context/` — 20 corpus records copied byte-faithfully
   + `CONTEXT-INDEX-01.md` (CLE-O2)
-- `CHORD-LANGUAGE-EXTERNSIONS/CLE-PROGRAMME-CROSSWALK-01.md` (CLE-O3)
-- `CHORD-LANGUAGE-EXTERNSIONS/CLE-SLICE-REGISTER-01.md` (CLE-O5)
-- `CHORD-LANGUAGE-EXTERNSIONS/CLE-PRESERVATION-EVIDENCE-01.md` (CLE-O6)
+- `CHORD-LANGUAGE-EXTENSIONS/CLE-PROGRAMME-CROSSWALK-01.md` (CLE-O3)
+- `CHORD-LANGUAGE-EXTENSIONS/CLE-SLICE-REGISTER-01.md` (CLE-O5)
+- `CHORD-LANGUAGE-EXTENSIONS/CLE-PRESERVATION-EVIDENCE-01.md` (CLE-O6)
 
 Registry: `.fugue/programmes/INDEX.md` — CLE row added to OPEN · ACTIVE-TRANCHE.
 
-Results directory: `tests/results/CLE/CHORD-LANGUAGE-EXTERNSIONS/` created with a
+Results directory: `tests/results/CLE/CHORD-LANGUAGE-EXTENSIONS/` created with a
 README pointer (no fixtures; fixtures belong to work units).
 
 ## 6. Opening Journal (additive running record)
@@ -218,3 +218,22 @@ D6 decision register and the programme charter (both re-copied to `context/` wit
 recorded additively in the index), registry row update, results-README posture update. Opening
 evidence (including `tranche-open-report.md`) preserved unrewritten. No implementation; no
 product/protected-surface change; no remote push. **STOPPED at Authority review.**
+
+### 6.7 — 2026-12-22: AUTHORISED TRANCHE RENAME — CHORD-LANGUAGE-EXTERNSIONS → CHORD-LANGUAGE-EXTENSIONS
+
+The Authority recorded its review of the ratification recording return (GREEN / ACCEPT RECORDING
+RECORDING RETURN) and authorised — explicitly, not silently — a single further change: the tranche
+name is renamed from the opening-time supplied spelling `CHORD-LANGUAGE-EXTERNSIONS` to
+`CHORD-LANGUAGE-EXTENSIONS` ("remove the misspelling of EXTENSIONS"). Instrument recorded verbatim
+at `.fugue/history/CLE/programme-history/AUTHORITY-CLE-TRANCHE-RENAME-EXTERNSIONS-TO-EXTENSIONS-01.md`.
+Executed: both tranche directories renamed via `git mv` (`.fugue/history/CLE/CHORD-LANGUAGE-EXTENSIONS/`,
+`tests/results/CLE/CHORD-LANGUAGE-EXTENSIONS/`); tranche-name spelling updated in all living/operational
+records (state domain, this charter of record, DECOR both copies, TRANCHE_OPEN_SUMMARY,
+CONTEXT-INDEX-01, crosswalk, slice register, preservation evidence, INDEX row, results README);
+historical "spelling preserved / never renamed" identity clauses superseded with dated notes pointing
+at the rename instrument. Deliberately unchanged: the two verbatim recorded instruments (addendum,
+ratification — historical spelling retained as evidence, superseded by the rename instrument) and the
+digest-protected 20-file corpus and its two sources mentioning the opening-time spelling (byte-identity
+re-verified post-rename). Identifier key `CLE`, state domain `.fugue/state/cle/`, programme
+CHORD-FUTURE-LANGUAGE-EVOLUTION, posture OPEN / DESIGNED / RATIFIED / NOT STARTED, slice register and
+all preservation restrictions unchanged. No implementation; no remote push. **STOPPED at Authority review.**

@@ -1,4 +1,8 @@
-# CHORD-LANGUAGE-EXTERNSIONS (CLE)
+# CHORD-LANGUAGE-EXTENSIONS (CLE)
+
+> **2026-12-22 — AUTHORISED RENAME:** tranche renamed from the opening-time spelling
+> (`CHORD-LANGUAGE-EXTERNSIONS`) to `CHORD-LANGUAGE-EXTENSIONS` by
+> AUTHORITY-CLE-TRANCHE-RENAME-EXTERNSIONS-TO-EXTENSIONS-01 (key `CLE` unchanged).
 
 ## Purpose
 
@@ -66,7 +70,7 @@ ratification acts; no remote push.
 
 ## Executive Summary
 
-CHORD-LANGUAGE-EXTERNSIONS (key `CLE`) is the official Fugue home of the Chord
+CHORD-LANGUAGE-EXTENSIONS (key `CLE`) is the official Fugue home of the Chord
 future-language programme: it holds the reconciled architectural direction
 (draft ratified pending), the complete evidence corpus, the five-primitive
 communication model, and the portfolio of candidate implementation slices —

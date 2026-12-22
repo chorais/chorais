@@ -1,7 +1,7 @@
-# CLE PROGRAMME CROSSWALK — CHORD-LANGUAGE-EXTERNSIONS
+# CLE PROGRAMME CROSSWALK — CHORD-LANGUAGE-EXTENSIONS
 
 **Artefact:** CLE-O3 — navigable cross-references from the CLE tranche to the Chorais MVP workstreams, WS-LE milestones, WS-7 contracts, and dependency/integration owners.
-**Tranche:** `CHORD-LANGUAGE-EXTERNSIONS` (key `CLE`) — OPEN / DESIGN RECORDED / RATIFICATION PENDING / NOT STARTED.
+**Tranche:** `CHORD-LANGUAGE-EXTENSIONS` (key `CLE`) — OPEN / DESIGN RECORDED / RATIFICATION PENDING / NOT STARTED. **[2026-12-22: tranche renamed from opening-time spelling `EXTERNSIONS` by AUTHORITY-CLE-TRANCHE-RENAME-EXTERNSIONS-TO-EXTENSIONS-01; posture subsequently superseded to OPEN / DESIGNED / RATIFIED / NOT STARTED.]**
 **Recording basis:** identifiers and names verified against live records before recording, per addendum §3 ("verify their actual identifiers and names before recording; do not invent workstream IDs"). WS-1..WS-11 names verified from `.fugue/state/CHORAIS-MVP-ER/tranche-map.md` (tranche row). LE-M0..M5 statuses verified from the corpus crosswalk D7 (`CHORD-WSLE-HANDOFF-AND-CLOSURE-CROSSWALK-01.md` §1), which is the authoritative recorded crosswalk at this baseline. Cross-references are navigational; nothing here activates any workstream, transfers semantic authority, or alters any recorded status.
 
 ## 1. Identifier variance recorded (WS-M\*)

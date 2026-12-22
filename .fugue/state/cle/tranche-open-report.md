@@ -1,22 +1,27 @@
-# Tranche Open Report — CHORD-LANGUAGE-EXTERNSIONS (CLE)
+# Tranche Open Report — CHORD-LANGUAGE-EXTENSIONS (CLE)
+
+> **2026-12-22 — AUTHORISED RENAME (dated annotation; report content otherwise unrewritten):**
+> tranche renamed from the opening-time spelling `CHORD-LANGUAGE-EXTERNSIONS` to
+> `CHORD-LANGUAGE-EXTENSIONS` by AUTHORITY-CLE-TRANCHE-RENAME-EXTERNSIONS-TO-EXTENSIONS-01
+> (key `CLE` unchanged). Name occurrences below reflect the ratified spelling.
 
 **Generated:** 2026-12-22 by Zed (FM-M7 Fugue-Fast) under AUTHORITY-CLE-FUGUE-TRANCHE-OPENING-ADDENDUM-01.
 **Phase:** fugue-tranche-open skill Phase 7.2 — post-transition reporting. This report records what was done and what was found; it does not itself grant authority.
 
 ## 1. Transition summary
 
-- **Tranche opened:** `CHORD-LANGUAGE-EXTERNSIONS` (key `CLE`; spelling `EXTERNSIONS` preserved as supplied; never renamed). Programme: **CHORD-FUTURE-LANGUAGE-EVOLUTION** — the single official Fugue umbrella for the CHORD future-language direction.
+- **Tranche opened:** `CHORD-LANGUAGE-EXTENSIONS` (key `CLE`; opened with supplied spelling `EXTERNSIONS`, renamed 2026-12-22 by AUTHORITY-CLE-TRANCHE-RENAME-EXTERNSIONS-TO-EXTENSIONS-01). Programme: **CHORD-FUTURE-LANGUAGE-EVOLUTION** — the single official Fugue umbrella for the CHORD future-language direction.
 - **Transition performed:** inter-tranche/new-domain → ACTIVE-TRANCHE (IMPLEMENTATION-GATED), with the programme held at **NOT STARTED**. The implementation gate is binding: no Phase 1 work, slice activation, scheduling, resource allocation or milestone release is authorised by this opening.
 - **Programme posture:** OPEN / DESIGN RECORDED / **RATIFICATION PENDING** / NOT STARTED. Ratification is NOT evidenced: the refinement review (AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-REFINEMENT-REVIEW-ACCEPTANCE-01) recommends ratification subject to the D1 wording adjustment (adopted at `132f86d9`) and names issuance of `AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-RATIFICATION-01` — drafted READY-FOR-ISSUANCE at §4 of `CHORD-REFINEMENT-RETURN-AND-RATIFICATION-PROPOSAL-01.md` — as the next formal action. Per CLE-O4 fallback, the fallback posture is recorded everywhere.
 
 ## 2. Evidence sources (priority-ordered, with locators)
 
 1. `.fugue/state/cle/active-tranche.md` — Priority 1 working-state marker (posture, implementation gate, identity/provenance, grants, preconditions, pauses/pins, confidence).
-2. `.fugue/history/CLE/CHORD-LANGUAGE-EXTERNSIONS/session-log.md` — authoritative opening record (§1 identity, §2 CLE-R1..R6 rulings, §3 preconditions, §4 scope/non-goals, §5 opening record incl. CLI-discovery finding and verbatim grants, §6 journal).
-3. `.fugue/history/CLE/CHORD-LANGUAGE-EXTERNSIONS/DECOR.md` — promoted DECOR (`DECOR-CLE.1`), Status: ACTIVE; working copy `.fugue/state/cle/tranche-decor.md`.
+2. `.fugue/history/CLE/CHORD-LANGUAGE-EXTENSIONS/session-log.md` — authoritative opening record (§1 identity, §2 CLE-R1..R6 rulings, §3 preconditions, §4 scope/non-goals, §5 opening record incl. CLI-discovery finding and verbatim grants, §6 journal).
+3. `.fugue/history/CLE/CHORD-LANGUAGE-EXTENSIONS/DECOR.md` — promoted DECOR (`DECOR-CLE.1`), Status: ACTIVE; working copy `.fugue/state/cle/tranche-decor.md`.
 4. `.fugue/history/CLE/programme-history/AUTHORITY-CLE-FUGUE-TRANCHE-OPENING-ADDENDUM-01.md` — the opening authority instrument, recorded verbatim, with executor note on two transcription variances.
-5. `.fugue/history/CLE/CHORD-LANGUAGE-EXTERNSIONS/context/` + `context/CONTEXT-INDEX-01.md` — 20-file corpus copy with SHA-256 verification (CLE-O2) and A–G navigable index.
-6. `CLE-PROGRAMME-CROSSWALK-01.md` (CLE-O3), `CLE-SLICE-REGISTER-01.md` (CLE-O5), `CLE-PRESERVATION-EVIDENCE-01.md` (CLE-O6) — all in `.fugue/history/CLE/CHORD-LANGUAGE-EXTERNSIONS/`.
+5. `.fugue/history/CLE/CHORD-LANGUAGE-EXTENSIONS/context/` + `context/CONTEXT-INDEX-01.md` — 20-file corpus copy with SHA-256 verification (CLE-O2) and A–G navigable index.
+6. `CLE-PROGRAMME-CROSSWALK-01.md` (CLE-O3), `CLE-SLICE-REGISTER-01.md` (CLE-O5), `CLE-PRESERVATION-EVIDENCE-01.md` (CLE-O6) — all in `.fugue/history/CLE/CHORD-LANGUAGE-EXTENSIONS/`.
 7. Cross-checked external records: `.fugue/state/CHORAIS-MVP-ER/tranche-map.md` (WS-1..WS-11 identifiers), corpus document D7 (`CHORD-WSLE-HANDOFF-AND-CLOSURE-CROSSWALK-01.md` — LE-M0..M5 statuses), `.fugue/programmes/INDEX.md` (registry).
 
 ## 3. Tier classification
@@ -55,6 +60,6 @@
 
 ## 8. Artefacts created
 
-State domain: `active-tranche.md`, `tranche-decor.md`, `tranche-map.md`, this report. History: `session-log.md`, `DECOR.md`, `TRANCHE_OPEN_SUMMARY.md`, `context/` (20 corpus copies + `CONTEXT-INDEX-01.md`), `CLE-PROGRAMME-CROSSWALK-01.md`, `CLE-SLICE-REGISTER-01.md`, `CLE-PRESERVATION-EVIDENCE-01.md`, `programme-history/AUTHORITY-CLE-FUGUE-TRANCHE-OPENING-ADDENDUM-01.md`. Results domain: `tests/results/CLE/CHORD-LANGUAGE-EXTERNSIONS/README.md`. Registry: one additive CLE row in `.fugue/programmes/INDEX.md` (`## OPEN · ACTIVE-TRANCHE`). Commits: Stage-1 recording already at `132f86d9`; Stage-2 artefacts committed locally (no remote push).
+State domain: `active-tranche.md`, `tranche-decor.md`, `tranche-map.md`, this report. History: `session-log.md`, `DECOR.md`, `TRANCHE_OPEN_SUMMARY.md`, `context/` (20 corpus copies + `CONTEXT-INDEX-01.md`), `CLE-PROGRAMME-CROSSWALK-01.md`, `CLE-SLICE-REGISTER-01.md`, `CLE-PRESERVATION-EVIDENCE-01.md`, `programme-history/AUTHORITY-CLE-FUGUE-TRANCHE-OPENING-ADDENDUM-01.md`. Results domain: `tests/results/CLE/CHORD-LANGUAGE-EXTENSIONS/README.md`. Registry: one additive CLE row in `.fugue/programmes/INDEX.md` (`## OPEN · ACTIVE-TRANCHE`). Commits: Stage-1 recording already at `132f86d9`; Stage-2 artefacts committed locally (no remote push).
 
 **STOP — return to Authority for review.** No implementation, scheduling or activation is authorised by this opening.

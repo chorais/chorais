@@ -1,4 +1,4 @@
-# CLE — CHORD-LANGUAGE-EXTERNSIONS results directory
+# CLE — CHORD-LANGUAGE-EXTENSIONS results directory
 
 Pointer directory for the CLE programme's results domain. This tranche is
 **OPEN / DESIGN RECORDED / RATIFICATION PENDING / NOT STARTED** — there are **no fixtures,
@@ -10,10 +10,17 @@ started.
 > recorded verbatim at `.fugue/history/CLE/programme-history/`. The historical
 > OPEN / DESIGN RECORDED / RATIFICATION PENDING / NOT STARTED sentence above is preserved as the
 > opening-time posture (CLE-O4 fallback) and is not rewritten. Implementation remains **NOT STARTED**:
-> no fixtures or results exist below this pointer, and every slice still requires a separate commission. Fixtures and results belong to individually commissioned slices and will be created
+> no fixtures or results exist below this pointer, and every slice still requires a separate commission.
+>
+> **Dated additive note — 2026-12-22: AUTHORISED TRANCHE RENAME.** Renamed from the opening-time
+> spelling `EXTERNSIONS` to `CHORD-LANGUAGE-EXTENSIONS` by
+> AUTHORITY-CLE-TRANCHE-RENAME-EXTERNSIONS-TO-EXTENSIONS-01 (key `CLE` unchanged); this
+> directory and all tranche records renamed accordingly.
+
+Fixtures and results belong to individually commissioned slices and will be created
 under this directory only when such a slice is separately authorised.
 
-- **Tranche records (authoritative):** `.fugue/history/CLE/CHORD-LANGUAGE-EXTERNSIONS/`
+- **Tranche records (authoritative):** `.fugue/history/CLE/CHORD-LANGUAGE-EXTENSIONS/`
   (`session-log.md` opening record · `DECOR.md` · `context/` corpus + `CONTEXT-INDEX-01.md` ·
   `CLE-PROGRAMME-CROSSWALK-01.md` · `CLE-SLICE-REGISTER-01.md` · `CLE-PRESERVATION-EVIDENCE-01.md`).
 - **Working state:** `.fugue/state/cle/` (`active-tranche.md` · `tranche-decor.md` ·

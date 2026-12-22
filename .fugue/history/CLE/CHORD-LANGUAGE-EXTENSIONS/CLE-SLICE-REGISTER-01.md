@@ -1,7 +1,7 @@
-# CLE SLICE REGISTER — CHORD-LANGUAGE-EXTERNSIONS
+# CLE SLICE REGISTER — CHORD-LANGUAGE-EXTENSIONS
 
 **Artefact:** CLE-O5 — per-slice owner/dependency/scheduling register for the open-programme portfolio.
-**Tranche:** `CHORD-LANGUAGE-EXTERNSIONS` (key `CLE`) — OPEN / DESIGN RECORDED / RATIFICATION PENDING / **NOT STARTED**.
+**Tranche:** `CHORD-LANGUAGE-EXTENSIONS` (key `CLE`) — OPEN / DESIGN RECORDED / RATIFICATION PENDING / **NOT STARTED**. **[2026-12-22: tranche renamed from opening-time spelling `EXTERNSIONS` by AUTHORITY-CLE-TRANCHE-RENAME-EXTERNSIONS-TO-EXTENSIONS-01; posture subsequently superseded to OPEN / DESIGNED / RATIFIED / NOT STARTED.]**
 **Register basis:** the slice inventory, owners, dependency gates and verifiable outcomes mirror the D5 REVISION 01 portfolio (`CHORD-PROGRAMME-AND-RC-ROADMAP-01.md`, as amended by AR-01..AR-05 at `1e14e5c3`). Every slice in this register is **NOT STARTED**. This register creates no activation, no scheduling, no resource allocation and no milestone release. Slice numbering is a reference architecture expressing likely dependency, not a mandatory schedule; the Authority may commission a smaller vertical increment, reorder independent work, merge naturally coupled items, or defer a slice indefinitely with a recorded reason.
 
 ## Standing rule — organic-alignment test

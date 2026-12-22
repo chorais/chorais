@@ -1,11 +1,15 @@
-# Tranche DECOR — CHORD-LANGUAGE-EXTERNSIONS (CLE)
+# Tranche DECOR — CHORD-LANGUAGE-EXTENSIONS (CLE)
 
 > Authoritative programme-record copy (promoted from working state
 > `.fugue/state/cle/tranche-decor.md` at opening, 2026-12-22). Promoted content is
 > byte-faithful except this header note and the status line below.
+>
+> **2026-12-22 — AUTHORISED RENAME:** tranche renamed from the opening-time spelling
+> (`CHORD-LANGUAGE-EXTERNSIONS`) to `CHORD-LANGUAGE-EXTENSIONS` by
+> AUTHORITY-CLE-TRANCHE-RENAME-EXTERNSIONS-TO-EXTENSIONS-01 (key `CLE` unchanged).
 
 Status: ACTIVE
-DECOR anchor: `DECOR-CLE.1` (CHORD-LANGUAGE-EXTERNSIONS Tranche Activation) — activated
+DECOR anchor: `DECOR-CLE.1` (CHORD-LANGUAGE-EXTENSIONS Tranche Activation) — activated
 2026-12-22 by figurativelycthulhu under AUTHORITY-CLE-FUGUE-TRANCHE-OPENING-ADDENDUM-01
 Charter provenance: TIER-3 (opening record = charter-of-record; addendum mandate verbatim)
 Structure: five sections per fugue-governance/decor-model.md §3
@@ -14,7 +18,7 @@ Structure: five sections per fugue-governance/decor-model.md §3
 
 | # | Ruling | Content |
 |---|---|---|
-| CLE-R1 | Official tranche identity | The official Fugue tranche is `CHORD-LANGUAGE-EXTERNSIONS` (exact spelling `EXTERNSIONS` preserved, never renamed) with identifier key `CLE`, opened as the single official Fugue umbrella for the future Chord language-evolution direction (addendum §1). |
+| CLE-R1 | Official tranche identity | The official Fugue tranche is `CHORD-LANGUAGE-EXTENSIONS` (opened with supplied spelling `EXTERNSIONS`; renamed 2026-12-22 by AUTHORITY-CLE-TRANCHE-RENAME-EXTERNSIONS-TO-EXTENSIONS-01 — this clause supersedes the opening-time "never renamed" wording by explicit Authority act) with identifier key `CLE`, opened as the single official Fugue umbrella for the future Chord language-evolution direction (addendum §1). |
 | CLE-R2 | Programme posture and NOT STARTED gate | The programme is open but **not started**; this is a scheduling and cross-programme alignment decision, not a finding of technical infeasibility; ratification must not auto-start any implementation phase; every slice remains NOT STARTED until a separate explicit commission (addendum §1, §4, §7; charter scheduling rule). |
 | CLE-R3 | Copy discipline | Copy, never move or rewrite, the authoritative corpus into the tranche context; preserve exact bytes, filenames, original paths, commit provenance and source/ratification status; no silent promotion of DRAFT/PROPOSED items to ratified; no unrelated scratch ingested; digests verified after copying (addendum §2). |
 | CLE-R4 | Preservation envelope | Preserve C-1 RESOLVED, ND-3 terminology-only ACCEPTED, Pause #12 and all thirteen standing pauses, XM8/405/X.M.8 LOCKED, M7/parser/reserved-word pins, FCQR statuses; no grammar, parser, runtime, NATOS, blueprint, certified-surface or programme implementation change; no new error taxonomy; no second evaluator/resolver/scheduler; no remote push (addendum §5). |
@@ -156,6 +160,10 @@ none is a closure obligation (decor-model §3).
 - **Naming/provenance risk:** the `EXTERNSIONS` spelling and `WS-M*`/XM8-digest transcription
   variances could be "corrected" by future readers; mitigated by CLE-R1/CLE-R6 rulings
   preserving exact values and recording the variances as surfaced discrepancies.
+  (2026-12-22 UPDATE: the `EXTERNSIONS` spelling risk is RESOLVED — the tranche was renamed to
+  `CHORD-LANGUAGE-EXTENSIONS` by explicit Authority act
+  AUTHORITY-CLE-TRANCHE-RENAME-EXTERNSIONS-TO-EXTENSIONS-01; the historical spelling survives only
+  in verbatim recorded instruments and digest-protected corpus copies.)
 - **Corpus-consolidation risk:** copying could create competing authorities or silently
   promote DRAFT/PROPOSED items; mitigated by copy discipline, digest verification, and the
   A–G status index (CLE-O2).

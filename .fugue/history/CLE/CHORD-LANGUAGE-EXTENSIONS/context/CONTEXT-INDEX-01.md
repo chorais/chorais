@@ -1,9 +1,9 @@
-# CLE TRANCHE CONTEXT INDEX — CHORD-LANGUAGE-EXTERNSIONS
+# CLE TRANCHE CONTEXT INDEX — CHORD-LANGUAGE-EXTENSIONS
 
 **Index:** CLE-O2 artefact — official tranche context index for the CHORD future-language corpus.
-**Tranche:** `CHORD-LANGUAGE-EXTERNSIONS` (key `CLE`) — spelling `EXTERNSIONS` preserved as supplied; never renamed.
+**Tranche:** `CHORD-LANGUAGE-EXTENSIONS` (key `CLE`) — opened with supplied spelling `EXTERNSIONS`; renamed 2026-12-22 by AUTHORITY-CLE-TRANCHE-RENAME-EXTERNSIONS-TO-EXTENSIONS-01.
 **Programme:** CHORD-FUTURE-LANGUAGE-EVOLUTION — **OPEN / DESIGN RECORDED / RATIFICATION PENDING / NOT STARTED**.
-**Provenance method:** authoritative corpus files **copied, never moved or rewritten**, from `tests/results/CHORAIS-CHORD/` into this directory (`.fugue/history/CLE/CHORD-LANGUAGE-EXTERNSIONS/context/`) on 2026-12-22 by Zed (FM-M7 Fugue-Fast) under AUTHORITY-CLE-FUGUE-TRANCHE-OPENING-ADDENDUM-01 (recorded verbatim at `.fugue/history/CLE/programme-history/AUTHORITY-CLE-FUGUE-TRANCHE-OPENING-ADDENDUM-01.md`). SHA-256 verified equal for all 20 files at copy time (`shasum -a 256`, source and destination compared with `diff`: ALL-20-DIGESTS-MATCH). No original source file was deleted or altered. Digests reflect the current working-tree bytes, which include the Stage-1 dated amendments at commit `132f86d9` (refinement-review recording and the D1 §1 identity-wording amendment).
+**Provenance method:** authoritative corpus files **copied, never moved or rewritten**, from `tests/results/CHORAIS-CHORD/` into this directory (`.fugue/history/CLE/CHORD-LANGUAGE-EXTENSIONS/context/`) on 2026-12-22 by Zed (FM-M7 Fugue-Fast) under AUTHORITY-CLE-FUGUE-TRANCHE-OPENING-ADDENDUM-01 (recorded verbatim at `.fugue/history/CLE/programme-history/AUTHORITY-CLE-FUGUE-TRANCHE-OPENING-ADDENDUM-01.md`). SHA-256 verified equal for all 20 files at copy time (`shasum -a 256`, source and destination compared with `diff`: ALL-20-DIGESTS-MATCH). No original source file was deleted or altered. Digests reflect the current working-tree bytes, which include the Stage-1 dated amendments at commit `132f86d9` (refinement-review recording and the D1 §1 identity-wording amendment).
 
 ## Copy inventory (20 files)
 
@@ -112,7 +112,7 @@ Open dependencies (see `CLE-PROGRAMME-CROSSWALK-01.md` and `CLE-SLICE-REGISTER-0
 - **Instrument:** AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-RATIFICATION-01 — recorded **verbatim** at `.fugue/history/CLE/programme-history/AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-RATIFICATION-01.md`. Authority `figurativelycthulhu`; disposition **GREEN / ACCEPTED / ARCHITECTURE RATIFIED / IMPLEMENTATION NOT STARTED** (2026-12-22).
 - **CLE-O1..O6 accepted GREEN** by §3 of the instrument (opening through governing Fugue skill; 20/20 corpus copy and digest verification; crosswalk; charter and state; slice register; preservation evidence). Stage-1 commit `132f86d9`, Stage-2 commit `0d31164a` (34 files, 8,891 insertions).
 - **Fugue execution-model clarification (instrument §2):** the CLI absence is **NOT a discrepancy**; the `fugue-tranche-open` skill v1.10 constitutes the intended Fugue workflow. This supersedes the CLI-related qualification recorded in the tranche-opening evidence (`tranche-open-report.md` and other opening records remain intact, unrewritten).
-- **Posture superseded:** programme is now **OPEN / DESIGNED / RATIFIED / NOT STARTED** (was OPEN / DESIGN RECORDED / RATIFICATION PENDING / NOT STARTED). Tranche **CHORD-LANGUAGE-EXTERNSIONS** (key `CLE`, spelling `EXTERNSIONS` preserved) identity RATIFIED; state remains **NOT STARTED** — administrative tranche activity is not implementation activity; every slice requires a separate commission (instrument §9); scheduling/resources NOT authorised.
+- **Posture superseded:** programme is now **OPEN / DESIGNED / RATIFIED / NOT STARTED** (was OPEN / DESIGN RECORDED / RATIFICATION PENDING / NOT STARTED). Tranche **CHORD-LANGUAGE-EXTENSIONS** (key `CLE`; renamed from the opening-time `EXTERNSIONS` spelling by AUTHORITY-CLE-TRANCHE-RENAME-EXTERNSIONS-TO-EXTENSIONS-01, 2026-12-22) identity RATIFIED; state remains **NOT STARTED** — administrative tranche activity is not implementation activity; every slice requires a separate commission (instrument §9); scheduling/resources NOT authorised.
 - **Disposition summary:** AD-01..AD-12 RATIFIED with recorded conditions; ND-1, ND-2, ND-5, ND-8, ND-9, ND-10 RATIFIED; ND-3 CONFIRMED ACCEPTED (terminology only); ND-4, ND-6, ND-7 DEFERRED; AR-01..AR-05 RATIFIED; ratified language identity: "Chord is a portable, statically analysable, governed, event-capable, agent-native programming language designed for deterministic durable execution." WS-LE closure sequence unchanged (LE-M5 acceptance → pre-closure preservation vs `46c7172a` → separate closure instrument). All §11 preservation restrictions remain binding (Pause #12 + thirteen pauses; XM8 `43060214c39924d6334d220b506eba4db6db2ffcbcfc95a60b4f770c521daa1b`/405/LOCKED — restated digest supersedes the addendum §5 `fc`-drop variance; parser pins `8602cb31`/`ab94d675`/`f1bf628f`; reserved words 118; FCQR unchanged).
 
 ### Addendum §2 — Digest-change record (2 of 20 files superseded)
@@ -125,6 +125,19 @@ After ratification recording, two corpus files were amended additively (ratifica
 | `CHORD-FUTURE-LANGUAGE-EVOLUTION-PROGRAMME-CHARTER-01.md` | `4bed65db096df6648d01acce589df1bd0b9d2090c0b54518ffa465a2fed0ec37` | `90986162e955a429898e537f2dfbd57a438fec5fbca5964d81070aaa2d3751ed` |
 
 All other 18 file digests are unchanged. No table row above was overwritten; this addendum is the sole record of the change. Amended files carry a `## RATIFICATION CROSS-REFERENCE` / `## RATIFICATION RECORD` block appended at the end; no historical content was rewritten in either file.
+
+## Dated additive addendum — 2026-12-22: AUTHORISED TRANCHE RENAME
+
+The Authority accepted the ratification recording return (GREEN / ACCEPT RECORDING RETURN) and
+authorised one further change: the tranche name is renamed from the opening-time supplied spelling
+`CHORD-LANGUAGE-EXTERNSIONS` to `CHORD-LANGUAGE-EXTENSIONS` ("remove the misspelling of EXTENSIONS").
+Instrument recorded verbatim at `.fugue/history/CLE/programme-history/AUTHORITY-CLE-TRANCHE-RENAME-EXTERNSIONS-TO-EXTENSIONS-01.md`.
+Effect on this index: directory paths updated (`.fugue/history/CLE/CHORD-LANGUAGE-EXTENSIONS/`),
+identity lines superseded with dated notes, tranche name updated throughout living records. The 20-file
+corpus copies in this directory remain byte-identical to their `tests/results/CHORAIS-CHORD/` sources
+(verified post-rename) and are NOT renamed or edited; the two corpus documents mentioning the
+opening-time spelling retain it as historical record. Identifier key `CLE` unchanged; programme posture
+OPEN / DESIGNED / RATIFIED / NOT STARTED unchanged; implementation NOT STARTED unchanged.
 
 ## Copy-discipline attestation
 

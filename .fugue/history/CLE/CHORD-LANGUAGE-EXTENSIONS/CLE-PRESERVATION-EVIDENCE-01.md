@@ -1,7 +1,7 @@
-# CLE PRESERVATION EVIDENCE — CHORD-LANGUAGE-EXTERNSIONS
+# CLE PRESERVATION EVIDENCE — CHORD-LANGUAGE-EXTENSIONS
 
 **Artefact:** CLE-O6 — evidence that the tranche opening made no product or protected-surface changes, preserved all pre-existing state, and stayed within the addendum's scope.
-**Tranche:** `CHORD-LANGUAGE-EXTERNSIONS` (key `CLE`) — OPEN / DESIGN RECORDED / RATIFICATION PENDING / NOT STARTED.
+**Tranche:** `CHORD-LANGUAGE-EXTENSIONS` (key `CLE`) — OPEN / DESIGN RECORDED / RATIFICATION PENDING / NOT STARTED. **[2026-12-22: tranche renamed from opening-time spelling `EXTERNSIONS` by AUTHORITY-CLE-TRANCHE-RENAME-EXTERNSIONS-TO-EXTENSIONS-01; directories and path references in this record updated accordingly; posture subsequently superseded to OPEN / DESIGNED / RATIFIED / NOT STARTED.]**
 **Baseline:** recording session at HEAD `132f86d9` (chain `1a8216b6` → `38945003` → `a507721c` → `4601ad89` → `1e14e5c3` → `132f86d9`), branch `main`, 2026-12-22.
 
 ## 1. Product and protected-surface integrity
@@ -12,9 +12,9 @@ Verified by `git status` and `git diff` at this baseline:
 - **No product-source, grammar, parser, generated-artifact, runtime, NATOS, blueprint, certified-surface, or `.fugue/`-outside-CLE changes.** The entire tranche-opening footprint is confined to:
   - `.fugue/state/cle/` (new state domain: `active-tranche.md`, `tranche-decor.md`, `tranche-map.md`, `tranche-open-report.md`)
   - `.fugue/history/CLE/` (tranche records, session-log, TRANCHE_OPEN_SUMMARY, DECOR, programme-history instrument recording, `context/` copies, CLE-O3/O5/O6 artefacts)
-  - `tests/results/CLE/CHORD-LANGUAGE-EXTERNSIONS/` (results-domain pointer README only; no fixtures — fixtures belong to work units, of which none is started)
+  - `tests/results/CLE/CHORD-LANGUAGE-EXTENSIONS/` (results-domain pointer README only; no fixtures — fixtures belong to work units, of which none is started)
   - `.fugue/programmes/INDEX.md` (one additive registry row; see §4)
-- **Corpus integrity:** the 20 authoritative files at `tests/results/CHORAIS-CHORD/` were copied byte-identically to `.fugue/history/CLE/CHORD-LANGUAGE-EXTERNSIONS/context/` (all 20 SHA-256 source==destination verified; see `context/CONTEXT-INDEX-01.md`). No source deletion, no source rewrite, no status promotion.
+- **Corpus integrity:** the 20 authoritative files at `tests/results/CHORAIS-CHORD/` were copied byte-identically to `.fugue/history/CLE/CHORD-LANGUAGE-EXTENSIONS/context/` (all 20 SHA-256 source==destination verified; see `context/CONTEXT-INDEX-01.md`). No source deletion, no source rewrite, no status promotion.
 
 ## 2. Scratch preservation
 
@@ -44,7 +44,7 @@ Recorded as-standing at this baseline; nothing in this tranche opening mutated a
 | Commit | Content |
 |---|---|
 | `132f86d9` | Stage 1: review recording + D1 identity-wording amendment + return-proposal status annotations (pre-existing commit from the preceding commission execution; part of the recording chain for this tranche's Authority Context) |
-| Commit 2 (this session) | Stage 2: CLE tranche-opening artefacts — `.fugue/state/cle/*`, `.fugue/history/CLE/**` (session-log, DECOR, TRANCHE_OPEN_SUMMARY, programme-history addendum recording, `context/` 20-file corpus + CONTEXT-INDEX-01, CLE-PROGRAMME-CROSSWALK-01, CLE-SLICE-REGISTER-01, this preservation record), `.fugue/programmes/INDEX.md` CLE registry row, `tests/results/CLE/CHORD-LANGUAGE-EXTERNSIONS/README.md`. Exact path list recorded in the commit summary; no scratch included |
+| Commit 2 (this session) | Stage 2: CLE tranche-opening artefacts — `.fugue/state/cle/*`, `.fugue/history/CLE/**` (session-log, DECOR, TRANCHE_OPEN_SUMMARY, programme-history addendum recording, `context/` 20-file corpus + CONTEXT-INDEX-01, CLE-PROGRAMME-CROSSWALK-01, CLE-SLICE-REGISTER-01, this preservation record), `.fugue/programmes/INDEX.md` CLE registry row, `tests/results/CLE/CHORD-LANGUAGE-EXTENSIONS/README.md`. Exact path list recorded in the commit summary; no scratch included |
 
 ## 5. Remote and scope attestation
 

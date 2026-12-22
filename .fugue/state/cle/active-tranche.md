@@ -1,9 +1,9 @@
-# Active Tranche — CHORD-LANGUAGE-EXTERNSIONS (CLE)
+# Active Tranche — CHORD-LANGUAGE-EXTENSIONS (CLE)
 
 > Authoritative Fugue working-state marker (Priority 1 evidence), per ADR-GOV-CLARIFICATION-01
 > (programme state domain normalisation): this file lives in the CLE programme state domain
 > `.fugue/state/cle/` and governs only the CLE programme. The authoritative programme record
-> of this opening is `.fugue/history/CLE/CHORD-LANGUAGE-EXTERNSIONS/session-log.md`.
+> of this opening is `.fugue/history/CLE/CHORD-LANGUAGE-EXTENSIONS/session-log.md`.
 >
 > **Fugue CLI note (recorded honestly, CLE-O1):** no `fugue` CLI is installed in this
 > repository environment (`fugue: command not found`; no repo CLI shim). The governing local
@@ -13,6 +13,10 @@
 > command and parameters supported by the installed CLI"). The CLI-discovery finding and the
 > skill-workflow invocation are recorded in `tranche-open-report.md`; no imitation CLI state
 > file was fabricated.
+>
+> **2026-12-22 — AUTHORISED RENAME:** tranche renamed from the opening-time spelling
+> `CHORD-LANGUAGE-EXTERNSIONS` to `CHORD-LANGUAGE-EXTENSIONS` by
+> AUTHORITY-CLE-TRANCHE-RENAME-EXTERNSIONS-TO-EXTENSIONS-01 (key `CLE` unchanged).
 >
 > **Fugue execution-model clarification (2026-12-22, dated additive supersession —
 > AUTHORITY-CHORD-FUTURE-LANGUAGE-EVOLUTION-RATIFICATION-01 §2):** the CLI-absence finding
@@ -74,8 +78,8 @@
   (vocabulary-mapped per the CHORAIS-MVP-ER-01 / ECOS-F:17 precedent: active-tranche posture
   with a binding implementation gate; the umbrella tranche is the CLE governance and
   traceability context, not an execution workstream; every slice is NOT STARTED)
-- Active tranche: **CHORD-LANGUAGE-EXTERNSIONS** (tranche identifier key: `CLE`)
-  — exact supplied spelling `EXTERNSIONS` PRESERVED; never renamed
+- Active tranche: **CHORD-LANGUAGE-EXTENSIONS** (tranche identifier key: `CLE`)
+  — renamed from opening-time spelling `EXTERNSIONS` by AUTHORITY-CLE-TRANCHE-RENAME-EXTERNSIONS-TO-EXTENSIONS-01 (2026-12-22)
 - Opened: 2026-12-22
 - Opening authority: AUTHORITY-CLE-FUGUE-TRANCHE-OPENING-ADDENDUM-01 (verbatim record at
   `.fugue/history/CLE/programme-history/AUTHORITY-CLE-FUGUE-TRANCHE-OPENING-ADDENDUM-01.md`)
@@ -109,7 +113,7 @@
 
 ## Tranche identity and provenance
 
-- Formal name: `CHORD-LANGUAGE-EXTERNSIONS` (exact literal; `EXTERNSIONS` spelling preserved)
+- Formal name: `CHORD-LANGUAGE-EXTENSIONS` (official name; renamed from the opening-time `EXTERNSIONS` spelling by AUTHORITY-CLE-TRANCHE-RENAME-EXTERNSIONS-TO-EXTENSIONS-01, 2026-12-22)
 - Tranche identifier key: `CLE`
 - Parent programme: CHORD-FUTURE-LANGUAGE-EVOLUTION (CHORD programme-level future concern;
   **not** a tranche of CHORAIS-MVP-ER-01; does not retroactively enlarge WS-LE)
@@ -141,7 +145,7 @@
 - **A2 — opening authorisation:** "Open and record an official Fugue tranche using the
   repository's **actual `fugue open` workflow**, then consolidate existing CHORD
   future-language evidence into its official context. No language implementation is
-  authorised." (addendum, Action header) — with §1 intent: "Open `CHORD-LANGUAGE-EXTERNSIONS`
+  authorised." (addendum, Action header) — with §1 intent: "Open `CHORD-LANGUAGE-EXTENSIONS`
   as the single official Fugue umbrella for the future Chord language-evolution direction…
   The programme is **open but not started**." (Authority: figurativelycthulhu, 2026-12-22.)
 - **A3 — per-precondition decisions** (one verbatim entry per non-MET item; see table below):
@@ -160,7 +164,7 @@
 | # | Precondition | State | Evidence / Resolution |
 |---|---|---|---|
 | P1 | Recorded tranche-opening authority present (A2) | MET | addendum §1/§7 + §Action; verbatim record at `.fugue/history/CLE/programme-history/` |
-| P2 | Tranche identity established by Authority (name + key, literal) | MET | addendum §1: official tranche name `CHORD-LANGUAGE-EXTERNSIONS` (literal), identifier key `CLE`; spelling preserved |
+| P2 | Tranche identity established by Authority (name + key, literal) | MET | addendum §1: official tranche name `CHORD-LANGUAGE-EXTENSIONS` (literal), identifier key `CLE`; spelling preserved |
 | P3 | C-1 / ND-3 statuses preserved at opening | MET | addendum §5 verbatim; C-1 `RESOLVED BY AUTHORITY CLARIFICATION`, ND-3 terminology-only `ACCEPTED` recorded unchanged in the corpus (D6, C-1 addendum) |
 | P4 | No implementation release by the opening | MET | addendum §7 stop boundary; IMPLEMENTATION GATE above; every slice NOT STARTED (CLE-SLICE-REGISTER-01) |
 | P5 | Ratification evidence for `OPEN / DESIGNED / RATIFIED / NOT STARTED` | PENDING-DECISION → resolved by A3 | Ratification instrument NOT yet issued (review: issuance is the next formal action). Resolved verbatim per CLE-O4 fallback: programme recorded `OPEN / DESIGN RECORDED / RATIFICATION PENDING / NOT STARTED`; outstanding instrument returned for Authority |
