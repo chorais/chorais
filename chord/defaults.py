@@ -184,6 +184,101 @@ class DefaultProfiles:
         return cls.GOVERNANCE_DEFAULTS.get(namespace, "default")
 
 
+# AUTHORITY-CHORAIS-MVP-ER-01-DEFAULTS-SUBSYSTEM-INTEGRATION-COMMISSION-01
+# (DM-M1): closed field set for defaults.providers.llm[<provider>] entries.
+# A literal `key` secret is rejected loudly; only `key_env` (an environment
+# variable REFERENCE) may be declared. Unknown or malformed fields are loud
+# errors (DP-9..DP-11) — malformed defaults refuse, they are never ignored.
+_LLM_PROVIDER_PERMITTED_FIELDS = frozenset(
+    {"allowed_models", "max_tokens", "num_ctx", "key_env"}
+)
+_LLM_PROVIDER_FORBIDDEN_FIELDS = frozenset({"key"})
+
+
+def _validate_llm_provider_defaults(providers: Any, source: str) -> None:
+    """Validate the defaults.providers.llm block (closed field set, loud).
+
+    Args:
+        providers: The defaults.providers mapping from a config source.
+        source: Human-readable config source for error attribution.
+
+    Raises:
+        ValueError: On any schema violation (DP-11 loud-failure discipline;
+            malformed defaults are never silently ignored).
+    """
+    if not isinstance(providers, dict):
+        raise ValueError(
+            f"defaults.providers in {source} must be a mapping, "
+            f"got {type(providers).__name__}"
+        )
+    llm = providers.get("llm", {})
+    if llm is None:
+        llm = {}
+    if not isinstance(llm, dict):
+        raise ValueError(
+            f"defaults.providers.llm in {source} must be a mapping of "
+            f"provider-name -> defaults (DP-5 mapping-keyed form), "
+            f"got {type(llm).__name__}"
+        )
+    for provider_name, entry in llm.items():
+        if not isinstance(provider_name, str) or not provider_name.strip():
+            raise ValueError(
+                f"defaults.providers.llm provider name in {source} must be a "
+                f"non-empty string, got {provider_name!r}"
+            )
+        if not isinstance(entry, dict):
+            raise ValueError(
+                f"defaults.providers.llm[{provider_name!r}] in {source} must be "
+                f"a mapping, got {type(entry).__name__}"
+            )
+        forbidden = _LLM_PROVIDER_FORBIDDEN_FIELDS & set(entry)
+        if forbidden:
+            raise ValueError(
+                f"defaults.providers.llm[{provider_name!r}] in {source} contains "
+                f"forbidden field(s) {sorted(forbidden)}: literal secret material "
+                f"is not permitted in defaults — declare an environment variable "
+                f"reference via 'key_env' instead (DP-10)"
+            )
+        unknown = set(entry) - _LLM_PROVIDER_PERMITTED_FIELDS
+        if unknown:
+            raise ValueError(
+                f"defaults.providers.llm[{provider_name!r}] in {source} contains "
+                f"unknown field(s) {sorted(unknown)} — the closed permitted field "
+                f"set is {sorted(_LLM_PROVIDER_PERMITTED_FIELDS)} (DP-11)"
+            )
+        allowed_models = entry.get("allowed_models")
+        if allowed_models is not None:
+            if (
+                not isinstance(allowed_models, list)
+                or not allowed_models
+                or not all(
+                    isinstance(m, str) and m.strip() for m in allowed_models
+                )
+            ):
+                raise ValueError(
+                    f"defaults.providers.llm[{provider_name!r}].allowed_models in "
+                    f"{source} must be a non-empty list of non-empty strings"
+                )
+        for field_name in ("max_tokens", "num_ctx"):
+            value = entry.get(field_name)
+            if value is None:
+                continue
+            if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+                raise ValueError(
+                    f"defaults.providers.llm[{provider_name!r}].{field_name} in "
+                    f"{source} must be a positive integer, got {value!r} "
+                    f"(the transport budget is never silently defaulted)"
+                )
+        key_env = entry.get("key_env")
+        if key_env is not None and (
+            not isinstance(key_env, str) or not key_env.strip()
+        ):
+            raise ValueError(
+                f"defaults.providers.llm[{provider_name!r}].key_env in {source} "
+                f"must be a non-empty environment variable name"
+            )
+
+
 class DefaultsRegistry:
     """Registry for loaded default profiles from chorais.yaml and ~/.chorais/config.yaml.
     
@@ -287,6 +382,12 @@ class DefaultsRegistry:
         
         # Extract defaults section and apply to registry
         defaults_section = merged_config.get("defaults", {})
+        providers_section = defaults_section.get("providers", {})
+        if providers_section:
+            _validate_llm_provider_defaults(
+                providers_section,
+                f"{user_config_path} / {project_config_path}",
+            )
         self._defaults = {
             "governance": defaults_section.get("governance", DefaultProfiles.get_default_governance()),
             "scena": defaults_section.get("scena", DefaultProfiles.get_default_scena()),
@@ -295,6 +396,7 @@ class DefaultsRegistry:
             "cluster": defaults_section.get("cluster", DefaultProfiles.get_default_cluster()),
             "assembly": defaults_section.get("assembly", DefaultProfiles.get_default_assembly()),
             "persona": defaults_section.get("persona", {}),
+            "providers": providers_section,
         }
         self._loaded = True
     
@@ -306,6 +408,9 @@ class DefaultsRegistry:
             config_data: Full configuration dictionary
         """
         defaults_section = config_data.get("defaults", {})
+        providers_section = defaults_section.get("providers", {})
+        if providers_section:
+            _validate_llm_provider_defaults(providers_section, "config dictionary")
         self._defaults = {
             "governance": defaults_section.get("governance", DefaultProfiles.get_default_governance()),
             "scena": defaults_section.get("scena", DefaultProfiles.get_default_scena()),
@@ -314,6 +419,7 @@ class DefaultsRegistry:
             "cluster": defaults_section.get("cluster", DefaultProfiles.get_default_cluster()),
             "assembly": defaults_section.get("assembly", DefaultProfiles.get_default_assembly()),
             "persona": defaults_section.get("persona", {}),
+            "providers": providers_section,
         }
         self._loaded = True
     
@@ -327,6 +433,23 @@ class DefaultsRegistry:
         if not self._loaded:
             return {}
         return dict(self._defaults.get("persona", {}).get("metadata", {}))
+    
+    def get_llm_provider_defaults(self) -> dict[str, Any]:
+        """
+        Get LLM provider defaults (mapping-keyed by provider name).
+
+        AUTHORITY-CHORAIS-MVP-ER-01-DEFAULTS-SUBSYSTEM-INTEGRATION-COMMISSION-01
+        (DM-M1). Each entry is a closed-field-set mapping validated at load
+        time (permitted fields: allowed_models, max_tokens, num_ctx, key_env).
+
+        Returns:
+            defaults.providers.llm mapping (possibly {}), or {} if not loaded
+        """
+        if not self._loaded:
+            return {}
+        providers = self._defaults.get("providers", {})
+        llm = providers.get("llm", {}) if isinstance(providers, dict) else {}
+        return {str(k): dict(v) for k, v in llm.items()} if isinstance(llm, dict) else {}
     
     def get_governance_default(self) -> dict[str, Any]:
         """Get governance default."""
@@ -391,6 +514,7 @@ class DefaultsRegistry:
             "cluster": self.get_cluster_default(),
             "assembly": self.get_assembly_default(),
             "persona": self._defaults.get("persona", {}),
+            "providers": self._defaults.get("providers", {}),
         }
     
     def to_json(self, pretty: bool = True) -> str:
