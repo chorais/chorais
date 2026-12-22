@@ -63,7 +63,7 @@ Formalisation of commission §3.3. Every cell is *proposed semantics for ratific
 | --- | --- |
 | Direction/boundary | **Internal continuation** — never crosses the execution boundary; the external analogue is the hook (§2.5) |
 | Owner | The owning execution (exactly one) |
-| Trigger | A declared trigger condition (completion of declared work, declared event within the execution's scope, declared time bound) |
+| Trigger | **Internal execution condition only (AR-02 refinement, 2026-12-22, refinement instrument AUTHORITY-CHORD-FUTURE-LANGUAGE-REFINEMENT-AND-OPEN-PROGRAMME-DIRECTION-01):** accepted stage/function completion, a declared internal continuation point, an authorised internal lifecycle transition, or a resolved internal dependency. The original drafting listed "a declared event within the execution's scope" — **withdrawn**: external `event`/`signal` communications can never invoke a callback directly; they enter through a governed `hook` (§2.5), and any admitted consequence is then represented as an internal condition under the owning execution's contract. A declared time bound, if ever proposed, requires separate host-capability and ratification treatment (timer semantics do not exist today) |
 | Lifetime | Bounded by the owning execution's lifecycle; may outlive the code path that declared it — **this durable lifecycle is what distinguishes a callback from an ordinary function call** |
 | Identity | Declared, addressable continuation identity within the execution |
 | Effect | Declared effect class like any function |
@@ -73,6 +73,8 @@ Formalisation of commission §3.3. Every cell is *proposed semantics for ratific
 | Host requirement | Durable pending-continuation tracking (journal-backed); a host that cannot track pending continuations must declare the capability unsupported (fail-closed) rather than approximate |
 
 **Why not just functions:** a function call is synchronous, in-frame, and dies with the frame. A callback is a *declared resumption point* whose trigger may fire long after the declaring code path returned — the durable-lifecycle contract (owner/trigger/lifetime/identity/effect) is the entire difference. If a "callback" needs none of that, it is a function.
+
+*AR-02 refinement (2026-12-22): the defining property is the **declared continuation lifecycle** (declared owner, trigger, identity, effects) — not necessarily duration. A callback need not be long-lived; an ordinary in-frame function that happens to persist is still a function. Triggers are internal execution conditions only.*
 
 ### 2.3 `event` — outbound occurrence announcement
 
@@ -89,6 +91,8 @@ Formalisation of commission §3.3. Every cell is *proposed semantics for ratific
 | Replay | Emissions are journalable execution facts; replay does not re-emit accepted emissions (I-2) |
 | Failure | Emission failure is a typed error on the emission effect; downstream non-delivery is host policy, not an execution error |
 | Host requirement | Event transport/persistence capability; hosts without it fail closed on programs whose event emissions are mandatory, or negotiate declared fallback |
+
+*AR-03 refinement (2026-12-22, refinement instrument AUTHORITY-CHORD-FUTURE-LANGUAGE-REFINEMENT-AND-OPEN-PROGRAMME-DIRECTION-01): emission ordering within an execution is **recorded causal ordering**, not a universal deterministic emission order. Where an order is defined by the execution graph, accepted emission decisions carry recorded causal order and attribution; concurrent independent emissions may be partially ordered, and no artificial total order is inferred. Physical scheduling and transport order may differ. The five facts (accepted stage output / emission requested / host accepted emission / delivery attempted / recipient hook admitted) remain separate; a durable outbox is an optional host capability, never an unconditional Chord guarantee. Recorded replay does not re-emit accepted effects (I-2 unchanged).*
 
 ### 2.4 `signal` — outbound asynchronous intent/request
 
@@ -118,12 +122,14 @@ Formalisation of commission §3.3. Every cell is *proposed semantics for ratific
 | Effect | Declared admission class + admitted-schema family; admission is itself a governed effect |
 | Identity | Hook identity + external-origin identity + correlation id (all recorded as admission evidence) |
 | Authority | Correlation ≠ authority (R-3). Admission passes the three governance gates like any capability (D3 §5). An admitted input's *authority* (what it may decide/influence) is a governance determination, never implied by delivery |
-| Resumption | If the target execution is suspended, resumption may occur **only** via governance-admitted hook delivery mapping to a declared callback continuation point (R-6) — a governance decision expressed through the hook, not a language side effect. Design position; requires future GOV ratification (D6, ND-4) |
+| Resumption | If the target execution is suspended, resumption may occur **only** via governance-admitted hook delivery mapping to a declared callback continuation point (R-6) — a governance decision expressed through the hook, not a language side effect. Design position; requires future GOV ratification (D6, ND-4). *AR-04 refinement (2026-12-22, refinement instrument AUTHORITY-CHORD-FUTURE-LANGUAGE-REFINEMENT-AND-OPEN-PROGRAMME-DIRECTION-01): hook-driven resumption is one **optional candidate** future model, never an inevitable pathway. Default proposed behaviour is that an admitted hook communication initiates a NEW independently identified execution; resuming an existing suspended execution additionally requires an explicit GOV lifecycle contract, durable restart eligibility, a declared continuation and a separate Pause #12 disposition. Neither signal correlation nor delivery grants resumption authority (SIG-8)* |
 | Replay | Admissions journalable with full external-origin evidence; replay re-derives state from the journal, never re-admits live external input (I-2/I-5) |
 | Failure | Rejected/duplicate/ineligible admission is a typed refusal (existing governance refusal taxonomy applies); admitted-then-failed handling per declared contract |
 | Host requirement | Inbound endpoint capability + admission-evidence recording; hosts without inbound endpoints declare the capability unsupported (fail-closed) |
 
 **Unambiguous boundary statement (AC-04):** *callback = internal continuation inside one execution's lifecycle; hook = external admission boundary across executions. A callback never admits external input; a hook never continues internal computation except through governance-admitted delivery into a declared continuation point. Everything crossing the boundary is evidence-recorded and governance-gated; nothing inside the boundary needs governance admission to run.*
+
+*AR-02 clause (2026-12-22): a callback's trigger is an internal execution condition; external communications reach internal continuation only after independent hook admission.*
 
 ---
 

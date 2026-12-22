@@ -134,6 +134,7 @@ The commission's five concepts, formalised as a coherent boundary model (full ma
 - R-4: Delivery, ordering, retention, redelivery and event durability are **host policy**, not unconditional language guarantees (host-controlled event durability — D3 §5 manifest field `durability`).
 - R-5: Once external input is admitted into durable execution, accepted decisions and outputs must be attributable and replayable (I-1 applies from the admission point onward).
 - R-6: Resumption of a suspended execution by externally received signals, if ever authorised, occurs **only** through a governance-admitted hook delivery that maps to a declared callback continuation point; the host records admission evidence; resumption is a governance decision expressed through the hook, never a language-level side effect of the signal. (Design position; requires future GOV/ECOS ratification — D6, ND-4.)
+- R-7 (AR-02 refinement, 2026-12-22, refinement instrument AUTHORITY-CHORD-FUTURE-LANGUAGE-REFINEMENT-AND-OPEN-PROGRAMME-DIRECTION-01): A callback is triggered only by an **internal execution condition** — accepted stage/function completion, dependency satisfaction, or an authorised internal lifecycle boundary. External `event`/`signal` communications can never invoke a callback directly; they enter through a governed `hook`, and any consequence reaching internal continuation is an admitted internal condition under the owning execution's contract. Callback distinctness derives from declared owner, trigger, identity, effects and continuation lifecycle — **not from duration alone**; an ordinary in-frame function remains a function. Hook-driven resumption (R-6) is one optional candidate future model, not an inevitable pathway (AR-04).
 
 ### 8.1 The "signals" collision — resolved (AC-01/AC-04 obligation)
 
@@ -181,6 +182,8 @@ The transcript's own analysis is adopted with its own de-scoping intact:
 ## 12. Implementation sequencing (summary — full plan in D5)
 
 Phase 0 consolidation (no language change) → Phase 1 Python-first minimal computational slice (the **RC entry candidate**) → Phase 2 contract freeze (typed expression IR, serialisation/identity, NATOS schema) → Phase 3 Go kernel → Phase 4 durability substrate + communication primitives → Phase 5 distributed substrate, mesh qualifiers only if demonstrated. Decision gates between every phase; nothing in this document releases a phase.
+
+*AR-01/AR-05 refinement (2026-12-22, refinement instrument AUTHORITY-CHORD-FUTURE-LANGUAGE-REFINEMENT-AND-OPEN-PROGRAMME-DIRECTION-01):* Phase 0 is split into **P0-A** (evidence, design and decisions — no product change) and **P0-B** (separately commissioned remediation — NATOS consolidation, blueprint regeneration), removing the false no-product-change classification; Phase 1 is an **independently commissionable slice portfolio** (P1-M0..P1-M6) rather than one delivery block, with the minimal typed ExpressionIR design (**P1-M0**) accompanying first arithmetic (**P1-M1**) instead of waiting for the Phase 2 freeze. Revised roadmap: D5 Revision 01. The programme remains NOT STARTED; ratification fixes direction, not scheduling.
 
 ## 13. What this direction does NOT do
 

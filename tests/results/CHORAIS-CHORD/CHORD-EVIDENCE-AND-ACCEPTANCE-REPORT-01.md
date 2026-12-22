@@ -94,6 +94,20 @@ Date: 2026-12-22
 4. **Methodology:** FM-M9; golden/dark/integration populations per capability; corpus-module addition; one full-unit sweep per milestone with attribution; grammar-epoch pins + preservation anchor before first commit; XM8 graduation only per established process.
 5. **Explicit exclusions:** everything in D5 "NOT in Phase 1"; no durability, communication, distributed, or NATOS runtime work; Pause #12 untouched.
 
+## 7. Refinement incorporation (R1 amendment record, 2026-12-22)
+
+The Authority's consolidated review of this corpus returned GREEN for architectural direction / AMBER for conditional ratification with five required refinements (AR-01..AR-05), operationalised by `AUTHORITY-CHORD-FUTURE-LANGUAGE-REFINEMENT-AND-OPEN-PROGRAMME-DIRECTION-01`. The amendments are applied additively to D1-D5 and this report — no historical text rewritten; exact changed clauses recorded in `CHORD-AR01-AR05-REFINEMENT-AMENDMENT-01.md`:
+
+| Refinement | Where applied | Effect on this report's findings |
+|---|---|---|
+| AR-01 | D3 §1.4 (two-stage carriage plan); D5 Revision 01 (P1-M0 before/alongside P1-M1); D1 §12 | **Improves §5's structural caveat**: the string-carriage debt risk is reduced by gating the minimal typed ExpressionIR design ahead of any new expression emission; the Phase 2 freeze (F-1) is unchanged as the authority gate |
+| AR-02 | D1 §8 rule R-7; D2 §2.2 trigger row rewritten; D2 §2.5 boundary clause; D4 §4.1 rule 7 | Strengthens AC-04: the callback trigger list's "declared event within the execution's scope" is withdrawn — internal-condition triggers only |
+| AR-03 | D4 §4 emission-row determinism cell; D2 §2.3 note | Corrects an overpromise: recorded causal ordering, not universal deterministic emission order |
+| AR-04 | D1 §8 R-6 annotation; D2 §2.5 Resumption row; D4 §4.1 rule 3 annotation; D6 ND-4 note | Resumption is an optional candidate future GOV model; default is new independently identified executions |
+| AR-05 | D5 Revision 01 Phase 0 split (P0-A/P0-B) | Removes the implementation-classification inconsistency: design work separated from separately commissioned remediation |
+
+**Gate verdicts AC-01..AC-16: unchanged (16/16 GREEN)** — the refinements tighten existing gates rather than reopening them. The §5 feasibility verdict remains **AMBER with GREEN-bounded RC entry**, now with the added note that the proposed first RC commission, if issued, should follow the revised slice portfolio (P1-M0/P1-M1 first) rather than the original monolithic Phase 1 block.
+
 **STOP at Authority review.** No phase, keyword, contract or commission in this package is released by its acceptance of evidence; every release is a separate Authority act.
 
 ---

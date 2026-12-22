@@ -65,6 +65,10 @@ Nothing in this commission, and nothing in the future-concern package, substitut
 
 The future concern (D1-D8) is the *successor* direction that WS-LE closure hands over to — not a precondition of closure and not a product of closure. Either may proceed independently; neither implies the other.
 
+## 6. Open-programme confirmation (R5, 2026-12-22, refinement instrument AUTHORITY-CHORD-FUTURE-LANGUAGE-REFINEMENT-AND-OPEN-PROGRAMME-DIRECTION-01)
+
+Confirmed: the future-language programme, once ratified, is an **open programme** — `CHORD-FUTURE-LANGUAGE-EVOLUTION` per the charter (`CHORD-FUTURE-LANGUAGE-EVOLUTION-PROGRAMME-CHARTER-01.md`) — in state OPEN / DESIGNED / RATIFIED / NOT STARTED, and it **can remain open indefinitely while WS-LE closes separately**. The §2 three-step closure sequence is unchanged and untouched by the refinement: (1) LE-M5 evidence acceptance; (2) mandatory pre-closure preservation reconciliation against rollback anchor `46c7172a`; (3) separate Authority closure determination. Neither direction ratification nor programme activation is evidence for any closure step; WS-LE closure is not required for the programme to be ratified or for any of its slices to be commissioned elsewhere. §5's dependency statement stands verbatim.
+
 **STOP at Authority review.**
 
 ---

@@ -44,6 +44,17 @@ Design constraints (all derive from existing contracts):
 
 This proposal covers **expression-position** typing only. Statement-level semantics (`let`, `define`, `for each`, `with`, `on_error`) remain governed by the accepted WS-LE contracts (LE-M1..M4) and are not restructured here. The IR is a *carriage* layer beneath them, not a competing semantics.
 
+### 1.4 Two-stage carriage plan (AR-01 refinement, 2026-12-22, refinement instrument AUTHORITY-CHORD-FUTURE-LANGUAGE-REFINEMENT-AND-OPEN-PROGRAMME-DIRECTION-01)
+
+The original roadmap placed the authoritative ExpressionIR freeze wholly in Phase 2 (F-1), after a Phase 1 computational core that itself needs arithmetic, calls and typed collections — risking expansion of Python-specific string carriage followed by immediate migration. The refined plan separates ExpressionIR into two distinct stages with two distinct gates:
+
+| Stage | Gate | Content |
+|---|---|---|
+| **Stage 1 — Phase 1 minimum carriage (P1-M0)** | *Phase 1 minimum expression-carriage design and acceptance*, BEFORE any new expression form is emitted into grammar/IR | Minimal typed expression node contract for the new computation space: typed literals, references, arithmetic, comparisons, boolean operations, expression-position collections, and future function-call nodes. The parser emits nothing unsupported. `PredicateIR.expression` string carriage retained with explicitly tested parity. No second evaluator, no independent parser |
+| **Stage 2 — Phase 2 authority freeze (F-1)** | *Phase 2 canonical freeze* | Byte-stable serialisation, stable identity, schema versioning, cross-backend conformance vectors, and eventual compatibility-field retirement by separate authority act |
+
+The two gates are **not the same gate**: the initial node contract is not cross-runtime portability certification, and Stage 1 acceptance must never be cited as the freeze. Stage 1 is released only with an independently commissioned arithmetic slice — never by this document. D5 Revision 01 carries the roadmap placement (P1-M0 before/alongside P1-M1).
+
 ---
 
 ## 2. Canonical Scena as compilation authority (AD-06 conditions)
