@@ -546,6 +546,17 @@ class AssemblyExecutor:
                 converted_members = _plain_value_to_value_ir(member_ids)
                 if converted_members is not None:
                     cognition.setdefault("persona_ids", converted_members)
+            # W2-M3 M3-B/M3-C: declared top-level `weights`/`strategy` carried
+            # verbatim under their declared keys (same precedence and
+            # never-fabricate convention as the scena carriage — see
+            # scena_executor._resolve_stage_cluster).
+            for declared_key in ("weights", "strategy"):
+                declared_value = payload.get(declared_key)
+                if declared_value is None:
+                    continue
+                converted = _plain_value_to_value_ir(declared_value)
+                if converted is not None:
+                    cognition.setdefault(declared_key, converted)
             declared_config = _declared_payload_fields(payload, "config")
             for field_name, value in declared_config.items():
                 config.setdefault(field_name, value)

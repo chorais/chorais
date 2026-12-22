@@ -84,6 +84,23 @@ def _plain_value_to_value_ir(value: Any) -> ValueIR | None:
     return None
 
 
+# W2-M3 (WS-2 strategy and weight metadata realisation, commission M3-B/M3-C):
+# render a ValueIR back to its plain declared form for attribution metadata.
+# Pure function of the IR — deterministic, never invented, never normalised;
+# declared numeric representations are preserved exactly (int stays int,
+# float stays float).
+def _value_ir_to_plain(value: ValueIR) -> Any:
+    if isinstance(value, (StringIR, NumberIR, BooleanIR)):
+        return value.value
+    if isinstance(value, NullIR):
+        return None
+    if isinstance(value, ListIR):
+        return [_value_ir_to_plain(item) for item in value.items]
+    if isinstance(value, MapIR):
+        return {str(name): _value_ir_to_plain(entry) for name, entry in value.entries.items()}
+    return None
+
+
 # ---------------------------------------------------------------------------
 # W2-M2 (WS-2 bounded managed-path fan-out, commission M2-A/M2-B): worker
 # context isolation and deterministic post-join state merge-back. Each member
@@ -272,6 +289,11 @@ class ClusterExecutor:
         input_data: Any,
         context: Any,
     ) -> ClusterResult:
+        # W2-M3 M3-B/M3-D: declared-metadata admission BEFORE routing and
+        # member dispatch — a rejected declaration launches zero member
+        # effects (W2-M2-Q4-aligned fail-closed; no blind-retry surface).
+        declared_weights = self._declared_metadata_disposition(cluster_ir, context)
+
         logs: list[str] = []
         safety_violations: list[str] = []
 
@@ -302,6 +324,12 @@ class ClusterExecutor:
             "successful_personas": sorted(persona_results.keys()),
             "failed_personas": sorted(persona_errors.keys()),
         }
+        # W2-M3 M3-C/M3-E: declared weight attribution, verbatim and in
+        # sorted declared-key order — a pure function of the IR, so member
+        # completion order can never influence the projection. Absent
+        # declaration fabricates nothing (key absent, not empty).
+        if declared_weights is not None:
+            arbitration_metadata["declared_weights"] = declared_weights
 
         self._emit_log(context, logs, f"cluster.arbitration.selected persona={selected_key}")
 
@@ -763,6 +791,59 @@ class ClusterExecutor:
                 return persona_key, result.output
 
         raise ClusterArbitrationError("Arbitration found no non-empty persona output")
+
+    # ------------------------------------------------------------------
+    # W2-M3 M3-B/M3-C/M3-D: declared cluster metadata admission and
+    # attribution. The managed cluster path supports NO declared strategy
+    # vocabulary: its coordinator join ("all") and first_non_empty
+    # arbitration are runtime-internal contracts, not declared strategies
+    # (AC-01: declared strategy and runtime arbitration are never
+    # conflated). Any declared strategy therefore fails typed at admission
+    # — never silently interpreted as a different strategy, never routed
+    # into the coordinator join, never allowed to alter arbitration.
+    # Declared weights are inert metadata: a non-mapping declaration fails
+    # typed (the member-to-weight association contract is the mapping
+    # shape); a mapping declaration is carried verbatim for sorted-key
+    # attribution and never normalised, redistributed, or given voting
+    # authority.
+    # ------------------------------------------------------------------
+    def _declared_metadata_disposition(
+        self,
+        cluster_ir: ClusterIR | ClusterEffectiveIR,
+        context: Any,
+    ) -> dict[str, Any] | None:
+        if isinstance(cluster_ir, ClusterEffectiveIR):
+            fields: dict[str, ValueIR] = dict(cluster_ir.fields)
+        else:
+            fields = {}
+            fields.update(cluster_ir.cognition)
+            fields.update(cluster_ir.config)
+
+        strategy_value = fields.get("strategy")
+        if strategy_value is not None:
+            raise ClusterRoutingError(
+                "Cluster declaration declares unsupported execution strategy "
+                f"{_value_ir_to_plain(strategy_value)!r}; the managed cluster "
+                "path supports no declared strategy vocabulary (its coordinator "
+                "join and first_non_empty arbitration are runtime-internal "
+                "contracts, not declared strategies)",
+                context_snapshot=context_snapshot_from_context(context),
+            )
+
+        weights_value = fields.get("weights")
+        if weights_value is None:
+            return None
+        if not isinstance(weights_value, MapIR):
+            raise ClusterRoutingError(
+                "Cluster declaration declares malformed weights: expected a "
+                "mapping of declared member weights, got "
+                f"{type(weights_value).__name__}",
+                context_snapshot=context_snapshot_from_context(context),
+            )
+        declared: dict[str, Any] = {}
+        for entry_name in sorted(weights_value.entries.keys()):
+            declared[str(entry_name)] = _value_ir_to_plain(weights_value.entries[entry_name])
+        return declared
 
     def _ensure_metadata(self, context: Any) -> dict[str, Any]:
         if isinstance(context, dict):

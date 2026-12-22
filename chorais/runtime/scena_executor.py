@@ -881,6 +881,21 @@ class ScenaExecutor:
             converted_members = _plain_value_to_value_ir(member_ids)
             if converted_members is not None:
                 cognition.setdefault("persona_ids", converted_members)
+        # W2-M3 M3-B/M3-C: declared top-level cluster metadata keys are
+        # carried verbatim under their declared keys; the declared cognition
+        # block wins collision, matching the established `persona_ids`
+        # precedence. `strategy` carriage precedes the executor's typed
+        # unsupported-strategy disposition so the declared value is preserved
+        # in the IR even as execution is rejected — metadata realisation and
+        # typed disposition are independent acts. Non-convertible values are
+        # skipped, never fabricated (W2-M1 converter convention).
+        for declared_key in ("weights", "strategy"):
+            declared_value = payload.get(declared_key)
+            if declared_value is None:
+                continue
+            converted = _plain_value_to_value_ir(declared_value)
+            if converted is not None:
+                cognition.setdefault(declared_key, converted)
         config = _declared_payload_fields(payload, "config")
         return ClusterIR(
             name=name,
