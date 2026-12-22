@@ -86,6 +86,12 @@ ROUTE_PERMISSIONS: dict[tuple[str, str], Permission] = {
     ("GET", "/api/live/{channel}"): Permission.READ,
     ("GET", "/api/personas"): Permission.READ,
     ("GET", "/api/clusters"): Permission.READ,
+    # WS-9 A-1 (DEMO): allow-listed demonstration Chord fixture discovery
+    # for the Presence /demo picker. Read-only, server-side allow-list,
+    # no client-supplied paths, no file upload, execution admission
+    # unchanged. Classified here so the published policy map stays the
+    # single authorisation source (WS3-AC-1).
+    ("GET", "/api/demo/chord-fixtures"): Permission.READ,
     ("GET", "/api/registry/inspect"): Permission.READ,
     ("GET", "/api/registry/local"): Permission.READ,
     ("GET", "/api/registry/distributed"): Permission.READ,

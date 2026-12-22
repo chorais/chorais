@@ -161,6 +161,82 @@ def list_declared_clusters() -> list[dict[str, Any]]:
     return entries
 
 
+# ========== WS-9 A-1: demonstration Chord fixture discovery ==========
+
+# WS-9 A-1 (AUTHORITY-CHORAIS-MVP-ER-01-WS9-BROWSER-DEMONSTRATION-
+# IMPLEMENTATION-COMMISSION-01): the server-side allow-list of approved
+# demonstration Chord fixtures. Every entry is an existing, tracked fixture;
+# nothing is uploaded and no client-supplied path is ever resolved — the
+# browser can only select an identifier from THIS list, and only the listed
+# relative path is ever opened. Entries whose file is absent from the serving
+# workspace are omitted truthfully: the catalog is never broader than what
+# execution can actually run (AP-1). Fixture identities were verified through
+# the accepted production bootstrap (``chord.bootstrap.run_chord.run_chord_file``):
+# the golden corpus executes deterministically with no provider, the
+# breakthrough fixture raises the documented fail-closed Ollama governance
+# refusal when CHORAIS_OLLAMA_ENDPOINT is unset, and the dark corpus fixture
+# fails closed at lowering with a canonical ChordIRError.
+DEMO_CHORD_FIXTURE_ALLOWLIST: tuple[tuple[str, str, str, str], ...] = (
+    (
+        "tests/fixtures/chorus/minimal.chord",
+        "minimal.chord",
+        "golden",
+        "Minimal deterministic Chord execution through the canonical production bootstrap.",
+    ),
+    (
+        "tests/fixtures/cluster/ws6a_cluster_execution.chord",
+        "ws6a_cluster_execution.chord",
+        "cluster",
+        "Accepted WS6-A cluster execution with member attribution.",
+    ),
+    (
+        "tests/fixtures/cluster/ws6b_cluster_three_member.chord",
+        "ws6b_cluster_three_member.chord",
+        "cluster",
+        "Three-member deterministic arbitration with non-selected contribution preservation (WS6-B).",
+    ),
+    (
+        "tests/fixtures/wsle/language_features/dark/d01_duplicate_let.chord",
+        "d01_duplicate_let.chord",
+        "dark",
+        "Dark fixture: duplicate lexical binding fails closed at lowering with a canonical ChordIRError.",
+    ),
+    (
+        "tests/fixtures/breakthrough/sky_blue.chord",
+        "sky_blue.chord",
+        "governance",
+        "Declares provider 'ollama'; raises the documented fail-closed governance refusal when CHORAIS_OLLAMA_ENDPOINT is unset (no provider substitution).",
+    ),
+)
+
+
+def list_demo_chord_fixtures() -> list[dict[str, Any]]:
+    """Enumerate the allow-listed demonstration Chord fixtures (WS-9 A-1).
+
+    Read-only discovery for the Presence /demo fixture picker: identifiers
+    come exclusively from ``DEMO_CHORD_FIXTURE_ALLOWLIST``, paths are resolved
+    against the serving process working directory, and non-existent entries
+    are omitted rather than synthesised (AP-1). The returned ``path`` values
+    are the allow-listed relative paths themselves — the only strings
+    ``/api/execute`` will ever accept from this surface.
+    """
+    entries: list[dict[str, Any]] = []
+    for rel_path, name, category, description in DEMO_CHORD_FIXTURE_ALLOWLIST:
+        resolved = Path.cwd() / rel_path
+        if not resolved.is_file():
+            continue
+        entries.append(
+            {
+                "id": rel_path,
+                "name": name,
+                "path": rel_path,
+                "description": description,
+                "category": category,
+            }
+        )
+    return entries
+
+
 # ========== Request/Response Models ==========
 
 class ExecuteRequest(BaseModel):
@@ -507,6 +583,30 @@ def create_sutarti_api(
         try:
             return {
                 "clusters": list_declared_clusters(),
+                "timestamp": now_iso(),
+            }
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=str(e))
+
+    @app.get(
+        "/api/demo/chord-fixtures",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
+    async def demo_chord_fixtures() -> dict[str, Any]:
+        """Allow-listed demonstration Chord fixtures (WS-9 A-1).
+
+        Read-only discovery for the Presence /demo fixture picker (WS-9
+        A-1, AUTHORITY-CHORAIS-MVP-ER-01-WS9-BROWSER-DEMONSTRATION-
+        IMPLEMENTATION-COMMISSION-01). Identifiers come exclusively from
+        the server-side ``DEMO_CHORD_FIXTURE_ALLOWLIST``; the client never
+        supplies a filesystem path, nothing is uploaded, and execution
+        admission is untouched. Entries whose fixture file does not exist
+        in the serving process working directory are omitted rather than
+        synthesised (AP-1: no fabricated fixtures).
+        """
+        try:
+            return {
+                "fixtures": list_demo_chord_fixtures(),
                 "timestamp": now_iso(),
             }
         except Exception as e:

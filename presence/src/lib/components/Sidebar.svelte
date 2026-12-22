@@ -17,6 +17,7 @@
     {
       label: 'Operate',
       links: [
+        { href: '/demo', label: 'MVP Demo' },
         { href: '/personas', label: 'Personas' },
         { href: '/operator', label: 'Operator' },
         { href: '/runtime', label: 'Dashboard' },

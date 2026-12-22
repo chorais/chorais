@@ -481,6 +481,45 @@ class SutartiRuntime:
             except Exception:
                 pass  # Silently ignore callback errors
     
+    def _canonical_error_payload(self, error: Exception) -> dict[str, Any] | None:
+        """A-2 (WS-9, AUTHORITY-CHORAIS-MVP-ER-01-WS9-BROWSER-DEMONSTRATION-
+IMPLEMENTATION-COMMISSION-01): additive ``canonical_error`` carriage for
+chord-path failures.
+
+        Only exceptions whose families ALREADY carry a canonical identity are
+        projected, using each family's OWN existing fields — nothing is
+        invented:
+
+        - ``TypedRuntimeError`` (chorais runtime contract) -> its existing
+          ``to_payload()`` contract ({error_code, error_type, message,
+          details?}).
+        - chord family (``ChordIngestionError``/``ChordRuntimeError``) -> the
+          exception's own ``code``/``message``(/``filename``) attributes with
+          ``error_type`` set to the exception class name.
+
+        Any other exception retains the existing bare-string ``error``
+        fallback unchanged and projects ``None`` — no default codes, no
+        coercion, no new taxonomy.
+        """
+        try:
+            from chorais.runtime.errors import TypedRuntimeError
+            from chord.errors import ChordIngestionError, ChordRuntimeError
+        except Exception:
+            return None
+        if isinstance(error, TypedRuntimeError):
+            return error.to_payload()
+        if isinstance(error, (ChordIngestionError, ChordRuntimeError)):
+            payload: dict[str, Any] = {
+                "error_code": error.code,
+                "error_type": type(error).__name__,
+                "message": error.message,
+            }
+            filename = getattr(error, "filename", None)
+            if filename:
+                payload["filename"] = filename
+            return payload
+        return None
+
     def _execute_via_chorais(self, execution_context: dict[str, Any]) -> dict[str, Any]:
         """Execute via Chorais runtime."""
         try:
@@ -556,6 +595,10 @@ class SutartiRuntime:
                 "node_id": self.node_id,
                 "status": "failed",
                 "error": str(e),
+                # A-2 (WS-9): additive carriage on the failed result only.
+                # Existing keys are unchanged; non-typed exceptions project
+                # None and keep the bare-string fallback above.
+                "canonical_error": self._canonical_error_payload(e),
             }
     
     def _build_chorais_delegation_hub(self) -> Any:
