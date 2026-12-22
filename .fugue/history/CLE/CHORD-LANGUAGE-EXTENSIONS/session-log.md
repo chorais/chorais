@@ -237,3 +237,30 @@ digest-protected 20-file corpus and its two sources mentioning the opening-time 
 re-verified post-rename). Identifier key `CLE`, state domain `.fugue/state/cle/`, programme
 CHORD-FUTURE-LANGUAGE-EVOLUTION, posture OPEN / DESIGNED / RATIFIED / NOT STARTED, slice register and
 all preservation restrictions unchanged. No implementation; no remote push. **STOPPED at Authority review.**
+
+### 6.8 — 2026-12-22: AUTHORITY DIRECTIVE — STANDING REQUIREMENT CLE-SR-01: RENOVATE STALE CHORD FILES AS THE LANGUAGE EVOLVES
+
+The Authority (figurativelycthulhu) directed that a standing requirement be recorded under CLE:
+**as the Chord language evolves, stale Chord files (beginning with the ecosystem blueprint
+scaffolding) must be renovated so that ecosystem content remains in conformance with the evolved
+language.** Directive basis: the Authority asked whether the blueprints remain stale and out of sync
+with the language; the answer is **YES** — the WS-LE block-scope full-corpus addendum (recorded
+2026-12-22, mirrored at `.fugue/state/CHORAIS-MVP-ER/active-tranche.md` `:07-ws-le-block-scope-full-corpus-addendum`)
+found ALL 58 `ecosystem/blueprints/` scaffolding templates fail parse under the current grammar
+(six unaccepted dialect forms: top-level `capability`/`provider`/`test` declarations, `capabilities:`
+list, quoted identifiers, `invocation X -> target` arrow + `transition goto` prefixed forms),
+classified **R-32 GRAMMAR INCONSISTENCY + DOCUMENTATION GAP**, with zero evolved-language adoption
+outside test corpora; no remediation has been authorised since, so the staleness stands.
+
+Recorded as **CLE-SR-01** in the slice register (new Standing-requirements section, appended
+additively): a **future, standing, language-evolution obligation — NOT STARTED, NOT ACTIVATED.** It
+carries no implementation release: the initial remediation debt (R-32 blueprint regeneration) remains
+routed through the existing separately commissioned slices P0-A-2 (regeneration specification) and
+P0-B-2 (regeneration implementation, ECOS/DX + R-32 owner), each requiring its own commission and the
+seven-question organic-alignment test; the standing obligation thereafter binds every future language
+evolution slice (P1-M0..P1-M6 and later phases) to trigger an ecosystem-conformance renovation
+evidence obligation — wherever a language change renders existing ecosystem Chord files non-conformant
+or stale, a renovation commission (or a recorded explicit deferral with reason) must accompany that
+slice's acceptance, so the corpus never silently accumulates new drift. No grammar/parser/runtime/
+blueprint/certified-surface change made by this recording entry; posture unchanged; records additive;
+no remote push. **STOPPED at Authority review.**
