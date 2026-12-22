@@ -177,3 +177,9 @@ none is a closure obligation (decor-model §3).
   verification-complete/acceptance-pending; the crosswalk records both sources and the
   discrepancy rather than silently reconciling them (source-of-record reconciliation belongs
   to the MVP-ER domain, not CLE).
+  (2026-12-22 UPDATE: this risk's factual basis is RESOLVED — the MVP-ER WS-LE bullet-journal
+  lag was remediated additively at MVP commit `3b0873f3` with dated gap-disclosure bullets
+  through the terminal `:01-ws-le-m5-accepted-green-with-attributed-qualifications` bullet;
+  verified read-only by AUTHORITY-CHORAIS-MVP-ER-01-PROGRAMME-RECORDS-RECONCILIATION-AND-
+  REMEDIATION-COMMISSION-02 REC-01 and marked REMEDIATED in the CLE registry row at
+  refresh 458. Original entry preserved verbatim above.)

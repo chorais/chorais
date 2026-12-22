@@ -55,6 +55,9 @@
   Phase-0 dependency on independent slices without evidenced dependency.
 - **WS-LE closure remains separate** (§10): LE-M5 acceptance → pre-closure preservation vs
   `46c7172a` → separate closure determination; CLE ratification neither closes nor delays WS-LE.
+  (2026-12-22 status note: step 1 COMPLETE — LE-M5 ACCEPTED GREEN WITH ATTRIBUTED QUALIFICATIONS
+  at MVP commit `3b0873f3`; step 2 commission prepared as DRAFT FOR AUTHORITY ISSUANCE — NOT ISSUED,
+  NOT EXECUTED; step 3 RESERVED. Sequence itself unchanged.)
 - **Restrictions preserved unchanged (§11):** Pause #12 + thirteen standing pauses; XM8/X.M.8
   405/LOCKED with the authoritative digest `43060214c39924d6334d220b506eba4db6db2ffcbcfc95a60b4f770c521daa1b`
   (the §11 restatement supersedes the earlier addendum §5 digest-transcription variance); M7 and
