@@ -1,0 +1,9 @@
+STATUS: terminated
+--- Analyst: status=succeeded provider=ollama model=gemma4:12b
+    completion_tokens: 721 budget: 4096 truncated: False
+    OUTPUT: 'The question of whether democracy is "worth fighting for" is one of the central debates in political philosophy, sociology, and history. Because "worth" is a subjective value, the answer depends on which principles one prioritizes.\n\nHere is an overview of the different perspectives on this issue:\n\n### 1. The Argument for Democracy (The Pro-Democracy View)\nProponents argue that democracy is t
+--- Skeptic: status=succeeded provider=ollama model=gemma4:12b
+    completion_tokens: 767 budget: 4096 truncated: False
+    OUTPUT: 'The question of whether democracy is "worth fighting for" is one of the central debates in political philosophy, ethics, and history. Because "worth" is subjective, the answer depends on which values a person prioritizes.\n\nHere is an overview of the different perspectives on this issue:\n\n### 1. The Argument for Democracy (The Pro-Democracy View)\nProponents argue that democracy is the most ef
+=== FINAL result: 'The question of whether democracy is "worth fighting for" is one of the central debates in political philosophy, sociology, and history. Because "worth" is a subjective value, the answer depends on which principles one prioritizes.\n\nHere is an overview of the different perspectives on this issue:\n\n### 1. The Argument for Democracy (The Pro-Democracy View)\nProponents argue that democracy is the most ethical and practical system for human flourishing for several reasons:\n\n*   **Human Rights and Dignity:** Democracy is built on the premise of individual agency. It protects freedom of spee
+=== selected: Analyst
