@@ -274,6 +274,56 @@ GREEN; STOP at Authority review.**
   NO push; **STOP — awaiting Authority review of the F18-1 milestone return;
   no F18-2 or CLI/CI successor work commenced.**
 
+### 2026-12-24 — CLI/CI-1 COMMISSION AND CHECKLIST DIRECTION RECORDED VERBATIM — CLI/CI-1 RELEASED /
+  IN EXECUTION:
+
+**AUTHORITY-ECOS-F-18-CLI-CI-SECURITY-FOUNDATION-IMPLEMENTATION-01 (ISSUED / OPERATIVE) + the ISSUED /
+  BINDING CLI/CI-1 Implementation Checklist and Test Matrix direction recorded verbatim; CLI/CI-1
+  RELEASED / IN EXECUTION; STOP at CLI/CI-1 milestone return.**
+
+- **Recorded verbatim** at Tranche-18-Trust-Service-Registry/: `CLI-CI-1-COMMISSION-INSTRUMENT-RECORDED-VERBATIM-01.md`
+  + `CLI-CI-1-CHECKLIST-AND-TEST-MATRIX-DIRECTION-RECORDED-VERBATIM-01.md`; receipt determinations and
+  entry-baseline verification at `AUTHORITY-ECOS-F-18-CLI-CI-SECURITY-FOUNDATION-IMPLEMENTATION-RECEIPT-01.md`.
+- **Disposition of the commission:** AUTHORISE CLI/CI-1 IMPLEMENTATION / CLI/CI-2 RESERVED / NO FURTHER
+  ROUTINE AUTHORITY RELEASE REQUIRED / STOP AT MILESTONE RETURN. Authorised implementation: `~/.lattice`
+  profile architecture; global `--profile` selection; developer-specific test identities; CI ephemeral
+  profiles and isolation; binding CI-SEC-01..12 (STOP on unavailable external identity service rather
+  than hard-coded secret or bypass); stages CLI/CI-1.0..1.5 with routine progression.
+- **Threat model first:** TM-01..16 completed BEFORE security-sensitive implementation; each threat needs
+  mitigation, residual-risk classification and verification test; unresolved HIGH/CRITICAL residual risk
+  on an implemented surface = Authority adjudication before that surface's implementation proceeds.
+- **Acceptance framework:** 18 gates CLI1-AC-01..18; 61 checklist items CK-01..61 ("Do not mark an item
+  PASS merely because its design exists"); 52-case matrix (PROF-01..12, CI-T01..12, NEG-01..12,
+  CLI-T01..08, REG-T01..08); TS-01..16 crosswalk — **TS-15 (real authenticated CLI-to-service
+  integration) DEFERRED to CLI/CI-2 / F18-3 and must not be reported passing during CLI/CI-1**;
+  TM-01..16 linked to verification evidence; GREEN = 18/18 + all items + all cases + no unresolved
+  HIGH/CRITICAL on implemented surfaces + no unexplained regression + no weakened security-negative test
+  + no unauthorised protected-surface change; `TestAbsenceGoldenEstate` remains carried, never waived or
+  silently counted as passing.
+- **Entry baseline verified** (receipt evidence table): F18-0 `0fcfc303` 26/26 ACCEPTED GREEN; F18-1
+  ACCEPTED GREEN (lattice `48b055d` + `f3edf0e` over intact `d50c2f8`; 20/20 gates recorded); CLI-SEC
+  `db8266ce` 12/12 with D1..D7 reused by reference, not repeated (AC-02); Option C RATIFIED; MSS-01..10
+  ACCEPTED; thirteen pauses UNLIFTED; lattice scratch 27 unchanged; chorais scratch 22 = 21 recorded +
+  **ONE flagged new untracked** (`F18-1-ALL_DELIVERABLES.md` in the F18-1 deliverable dir, preserved
+  untouched, flagged for Authority review as unattributed); no superseding conflict.
+- **Predecessor reconciliation (§1.2 / CK-02, CK-03):** executed CLI-SEC instrument INTACT / NOT
+  superseded; earlier reserved draft `AUTHORITY-ECOS-F-18-CLI-CI-CREDENTIAL-AND-TEST-ISOLATION-ASSESSMENT-01`
+  verified NOT RECORDED in chorais and NEVER ACTIVATED — superseded as a proposed commissioning approach
+  by the issued successor's own text, nothing rewritten, no silent supersession; the Authority's
+  profile-architecture proposal (~/.lattice, --profile, developer/CI profiles, PROF-01..12) was
+  incorporated before issuance and is operative inside the recorded commission.
+- **CI posture honesty pre-committed (CK-05, CI-T01..12):** no CI workflow exists in the lattice
+  repository (no `.github/`, zero workflow files verified at entry) — CI-SEC safeguards that would live
+  in workflow configuration are dispositioned as application-level controls plus specifications for
+  future CI adoption, never claimed implemented-in-CI; no workflow file created without that being an
+  intentional recorded in-scope decision with negative-path evidence.
+- **Posture:** ECOS-F:18 OPEN · ACTIVE · F18-0 ACCEPTED GREEN · F18-1 ACCEPTED GREEN · **CLI/CI-1
+  RELEASED / IN EXECUTION — STOP AT MILESTONE RETURN** · CLI/CI-2 RESERVED for F18-3 · F18-2..F18-5 NOT
+  RELEASED · ECOS-G NOT opened/chartered · thirteen pauses UNLIFTED. Session-log §8; tranche-map
+  `:18-cli-ci-1-release-01`; INDEX refresh 477 (ECOS row unchanged). Per-path staging; local commits;
+  NO push; **STOP — implementation executes under the issued commission; next routine gate is the
+  CLI/CI-1 milestone return.**
+
 ## DECOR anchor
 
 DECOR-ECOS.F-18 — rulings R-18-1..R-18-10 of record at
