@@ -191,6 +191,44 @@ change). NO remote push; STOP at Authority review — awaiting formal issuance
 of F18-1 and/or the deduplicated CLI/CI successor commission as separate
 Authority acts.
 
+### 2026-12-24 — F18-1 COMMISSION AND CHECKLIST FORMALLY ISSUED — F18-1 RELEASED / IN EXECUTION:
+
+**Authority release recorded verbatim** at
+`Tranche-18-Trust-Service-Registry/AUTHORITY-ECOS-F-18-F18-1-FINAL-REVIEW-AND-IMPLEMENTATION-RELEASE-RECEIPT-01.md`
+— **AUTHORITY-ECOS-F-18-F18-1-FINAL-REVIEW-AND-IMPLEMENTATION-RELEASE-01,
+ISSUED / OPERATIVE. Disposition: ACCEPT F18-1 COMMISSION AND CHECKLIST /
+FORMALLY ISSUE BOTH / AUTHORISE F18-1.0 THROUGH F18-1.4 / STOP AT MILESTONE
+RETURN.** Both instruments — AUTHORITY-ECOS-F-18-F18-1-IDENTITY-CREDENTIAL-AND-SERVICE-ACCOUNT-IMPLEMENTATION-01
+and AUTHORITY-ECOS-F-18-F18-1-ACCEPTANCE-CHECKLIST-01 — are now **ISSUED /
+BINDING / OPERATIVE**, linked to their unchanged draft texts (reserved-draft
+record remains historical evidence; no text modified). **Entry conditions
+REL-01..REL-10 verified 10/10 PASS** (chorais HEAD `c02675bb`; draft file
+byte-unchanged; thirteen pauses UNLIFTED; 21 scratch / 0 tracked changes;
+no conflicting later act).
+
+**F18-1 is RELEASED / IN EXECUTION.** F18-1.0 (entry baseline, implementation
+impact, contract verification) → F18-1.1 (identity storage, principal
+lifecycle, separation) → F18-1.2 (password hashing, reset, credential
+lifecycle) → F18-1.3 (API keys, PATs, service accounts) → F18-1.4 (security
+integration, regression, preservation) are authorised with routine
+progression; deliverables F18-1-D1..D8; 20 gates F18-1-AC-01..20; 28-case
+matrix; GREEN requires 20/20 evidenced PASS with no unexplained regression
+and no security-negative test weakened. Security boundaries binding: storage
+separation; Argon2id + unique salts; governed reset/expiry/rotation/revocation;
+scoped API keys/PATs; first-class service principals; no arbitrary
+impersonation; authentication distinct from governance-evaluated authority;
+attribution; no secret leakage; fail-closed. R-1 egress correction bounded to
+the commission's corrective test (broader provider-policy redesign = STOP).
+Exclusions binding: no F18-2..F18-5, no ECOS-G, no CLI/CI successor work, no
+~/.lattice profile management, no pause lift.
+
+**Posture:** ECOS-F:18 OPEN · ACTIVE · F18-0 ACCEPTED GREEN · **F18-1
+RELEASED / IN EXECUTION** · F18-2..F18-5 NOT RELEASED · CLI/CI successor NOT
+ISSUED · ECOS-G NOT opened/chartered · thirteen pauses UNLIFTED. Session-log
+§6; tranche-map `:18-f18-1-release-01`; registry refresh-475. Per-path
+staging; local commits (chorais governance lane + lattice implementation
+lane); NO remote push; STOP at F18-1 milestone return.
+
 ## DECOR anchor
 
 DECOR-ECOS.F-18 — rulings R-18-1..R-18-10 of record at
