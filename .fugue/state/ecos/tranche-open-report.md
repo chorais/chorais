@@ -1,155 +1,101 @@
-# Tranche Open Report — ECOS-F:17
+# Tranche Open Report — ECOS-F:18
 
-> Authoritative Fugue working-state report of the ECOS-F:17 opening
-> (`fugue-tranche-open` v1.9, Phases 1–7, 2026-12-10). Programme record
-> of the opening: `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/session-log.md`.
+Authoritative Fugue opening report for ECOS-F:18 — Trust, Secure Service
+Exposure & Distributed Registry Foundations. Opened 2026-12-24 under
+AUTHORITY-ECOS-F-18-OPENING-01 (ISSUED / OPERATIVE) with four companion
+instruments and one binding supplement. Authoritative programme record:
+`.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-18-Trust-Service-Registry/session-log.md` §1.
+Predecessor report preserved losslessly at
+`.fugue/history/ECOS-ecosystem-expansion/ECOS-F/state/tranche-open-report-ECOS-F-17-closed.md`.
 
 ## 1. Transition Summary
 
-| Field | Value |
-|---|---|
-| From | ECOS-F:16 — Operationalisation — CLOSED 2026-12-10 (COMPLETE · ACCEPTED · PRESERVED · RECONCILED · RATIFIED) |
-| To | ECOS-F:17 — Applications, Runtime Surfaces & Trust Foundations — OPEN · ACTIVE |
-| Opening instrument | `fugue-tranche-open` v1.9 for ECOS-F:17 under AUTHORITY-ECOS-F-17-OPENING-01 + ADDENDUM-01 |
-| Charter | TIER-1 — SUCCESSOR_TRANCHE_CHARTER.md (DRAFT · Authority NOT APPROVED; superseded where the acts differ) |
-| DECOR | DECOR-ECOS.F-17 (ECOS-F:17 Tranche Activation) — promoted to `Tranche-17-Applications-Trust/DECOR.md` |
-| Workstreams | T17-W1 WS-G (Applications & Runtime Surfaces — Proof Of Usability) · T17-W2 WS-S (Security & Trust — Proof Of Trust); both ACTIVE by OPENING-01 §4/§15; execution commissioned per workstream (R-17-4) |
-| Transition confidence | 85 (HIGH) |
-
-Tranche question of record (OPENING-01 §2): *How do real people, real
-applications, real services and real organisations use and trust
-Lattice?*
+ECOS-F:17 CLOSED 2026-12-24 (GREEN WITH CARRIED SUCCESSOR OBLIGATIONS;
+chained closure accepted at `16836734`). ECOS-F:18 OPENED 2026-12-24 by
+verbatim recording of the consolidated Authority issuance package
+(OPENING-01 + Security & Identity Addendum + Distributed Registry
+Addendum + 26-gate Checklist + Minimum Secure-Service Contract Direction)
+and the CLI Security & Test-Isolation Assessment supplement, followed by
+the state-lane transition: F:17 active state archived through dated
+supersession (`*-ECOS-F-17-closed.md`, `prior-tranche-ECOS-F-16-superseded.md`),
+new F:18 active state written. F18-0 (architecture, contracts and design)
+is the ONLY released phase; F18-1..F18-5 RESERVED pending separate
+Authority release of each. Entry conditions ENT-01..ENT-10 verified 10/10.
 
 ## 2. Evidence Sources
 
-- AUTHORITY-ECOS-F-17-OPENING-01 (+ADDENDUM-01) — filed of record at
-  `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/`
-- ECOS-F:16 closure package — `Tranche-16-Operationalisation-Validation/`:
-  closure-record.md · reconciliation-record.md · ratification-record.md ·
-  closure-authority-record.md · TRANCHE_CLOSE_SUMMARY.md ·
-  TRANCHE_CLOSURE_REPORT.md (AC-TC16-1..7, TD-TC16-1..4 VERIFIED) ·
-  SUCCESSOR_INPUTS.md · SUCCESSOR_TRANCHE_CHARTER.md
-- Preservation of record — commit + tag
-  `ecos-f16-operational-understanding-baseline` both estates (verified:
-  lattice HEAD `1374f10`, tag present); crosswalk at
-  `docs/contracts/generated/crosswalk.md`
-- Working state — `prior-tranche.md` (F:16 retirement), `initial-decor.md`
-  + `startup-report.md` (`fugue-startup` v1.3), tranche-map tail
-  `:16-tranche-closure-01`, INDEX.md refresh 451 (ECOS row OPEN ·
-  INTER-TRANCHE)
-- Skills — fugue-governance, fugue-startup, fugue-tranche-open v1.9,
-  decor-model v1.0
+- **Governing predecessor evidence (OPENING-01 §1):** WS-G final closure `0a258bbe`; ECOS-F:17 final closure `717120cd`; F:17 Authority review `16836734` (HEAD at receipt).
+- **Recorded instruments (verbatim, this opening):** `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-18-*/` (six instrument directories + ISSUANCE-PACKAGE-RECEIPT-01).
+- **F:17 closure records:** `AUTHORITY-ECOS-F-17-FINAL-TRANCHE-CLOSURE-AND-F18-TRANSITION-01/`, `Tranche-17-Applications-Trust/AUTHORITY-REVIEW-ECOS-F-17-FINAL-CLOSURE-RECEIPT-01.md`, WS-G closure `AUTHORITY-ECOS-F-17-WSG-FINAL-WORKSTREAM-CLOSURE-01/`.
+- **Accepted P5-D design:** `Tranche-17-Applications-Trust/SCD-D1..D10` (CF-1/CF-2 families, wire spec, trust seams TS-1..4, seven forward gates).
+- **Accepted Distributed Registry ADRs:** `docs/adr/ADR-0151..0159-*.md` (all Accepted) + CONV-01..05 (ADR-0145..0149) + foundational ADR-0100/0101/0103/0104.
+- **WS-S scoping (F:15):** foundation constraint + attest-never-grant + retrofit-prevention; WS-B-3 M-B3-1..6 PASS.
+- **Standing pauses:** `CHORAIS-MVP-ER-01/...P-D1-STANDING-PAUSE-INVENTORY-01.md`.
+- **Read-only inspections (design inputs, no writes):** Lattice codebase (13 cmd/ commands, SDK facade, existing auth surface, registry/family contracts) and Chorais corpus — inspection reports ground F18-D1..D9 and CLI-SEC-D1..D7.
 
 ## 3. Authority Grants (of record)
 
-- **A1 — pause lifts:** none required. Thirteen standing pauses carried
-  UNLIFTED from F:13/F:14 through F:15/F:16; none names ECOS-F:17 or
-  tranche-opening. PATH-01 pause-gating binds.
-- **A2 — opening authorisation (verbatim):** OPENING-01 §15 — "The
-  Authority records: ECOS-F:17 — OPEN · ACTIVE · AUTHORISED TO COMMENCE —
-  with: WS-G ACTIVE, WS-S ACTIVE — under the governance boundaries
-  already established by Tranche-15 and Tranche-16."
-- **A3 — precondition decisions:** EP-11 (opening itself — UNKNOWN at
-  charter-formation time, charter §9) resolved by the A2 grant of record.
-  No other non-MET precondition existed at Phase 2.
+- **A2 opening authorisation:** OPENING-01 §1 — "The Authority accepts the completed ECOS-F:17 closure and authorises the opening of ECOS-F:18." Disposition: OPEN ECOS-F:18 / AUTHORISE F18-0 DESIGN AND PLANNING ONLY / STOP AT AUTHORITY REVIEW. Package operative upon receipt, subject to entry conditions; no further routine Authority decision needed.
+- **Companion grants:** Security & Identity Addendum (BINDING); Distributed Registry ADR & Interoperability Addendum (BINDING); 26-gate Opening Acceptance Checklist (BINDING); Minimum Secure-Service Contract Direction (BINDING design direction); CLI Security & Test-Isolation Assessment (BINDING F18-0 supplement).
+- **A1 pause lifts:** none required — thirteen standing pauses remain UNLIFTED; none names ECOS-F:18 or tranche-opening; PATH-01 pause-gating binds.
+- **A3 precondition decisions:** the OPENING-01 §2 entry-condition table (ENT-01..ENT-10) replaces the draft-charter EP mechanism; all ten VERIFIED (no material failure → the entry failure rule did not fire and the opening proceeded directly).
 
-FM-M3 Authority Context Review: satisfied by the acts of record — "No
-additional authority context captured beyond the acts of record"
-(active-tranche.md §Authority Context; session-log §5).
+## 4. Entry Conditions (ENT-01..ENT-10 — per OPENING-01 §2)
 
-## 4. Entry Preconditions (five-state)
-
-| # | Precondition | State |
-|---|---|---|
-| EP-1 | Inter-tranche state confirmed; no active tranche | MET |
-| EP-2 | Predecessor closure evidence | MET |
-| EP-3 | F:15 preservation baseline available | MET |
-| EP-4 | F:16 preservation baseline available | MET |
-| EP-5 | RTM available | MET |
-| EP-6 | CEM available | MET |
-| EP-7 | Canonical Corpus available | MET |
-| EP-8 | Operational Understanding Corpus available | MET |
-| EP-9 | Carry-forward register imported | MET |
-| EP-10 | Workstream boundaries confirmed | MET |
-| EP-11 | Opening itself | MET — resolved by A3 |
-
-Startup checklist (OPENING-01 §13): 8/8 verified (F:15/F:16 baselines ·
-RTM · CEM · Canonical Corpus · Operational Understanding Corpus · CF
-register imported · workstream boundaries confirmed). Full evidence
-citations: session-log §3.
+All ten MET with exact evidence — see `active-tranche.md` §Entry Conditions table and session-log §1. Anchors: ENT-01 `717120cd` 12/12; ENT-02 `0a258bbe` 10/10; ENT-04 Lattice `d50c2f8` == `ecos-f17-wsg-accepted-preservation-baseline`; ENT-08 thirteen pauses UNLIFTED; ENT-09 HEAD `16836734` (main), tracked tree clean, 21 pre-existing scratch entries preserved; ENT-10 no conflicting Authority act.
 
 ## 5. Governance Rulings Recorded
 
-R-17-1 fourteen foundations non-re-litigable · R-17-2 `lrv` Permanent
-Reference Instrument · R-17-3 `lrv` Protected Programme Asset (RP-1..5,
-LC-1..9, AT-1..5) · R-17-4 serial commissioning retained (R-16-4
-carried; G-11/G-12 retained) · R-17-5 documentation Runtime distinction
-(Reference → Operational → Application) · R-17-6 mandatory carry-forward
-review (no item may silently disappear). Content of record: DECOR.md
-§Governance Rulings.
+DECOR-ECOS.F-18 rulings R-18-1..R-18-10 of record at
+`Tranche-18-Trust-Service-Registry/DECOR.md`: R-18-1 security-first sequencing; R-18-2 no test-mode authority bypass (fail closed); R-18-3 ADR-faithful registry; R-18-4 Identity=Declared/Attribution=Recorded/Authority=Governance-Evaluated; R-18-5 storage separation; R-18-6 no implicit impersonation; R-18-7 P5-D/P5-R boundary; R-18-8 design-only release with independent phase gates; R-18-9 mandatory carry-forward; R-18-10 ECOS-G/H/I/J and RC boundaries preserved.
 
 ## 6. Carry-Forward Routing (summary)
 
-CF-LRV2-1..3 → Future LRV2 scope (routed out of F:17). CF-WSG-1..5 +
-DP-1..DP-6 → T17-W1 WS-G. CF-WSS-1..2 + Observability Tooling +
-Deployment Model + X-8 + G16 → T17-W2 WS-S. X-5/X-6/G1 EXECUTOR-PROPOSED
-(flagged, never asserted). X-7 + WSF-D1-OD1 RESERVED-TO-AUTHORITY. SB-8
-AUTHORITY-DIRECTED-ONLY. X-1..X-4, F12-OQ5, WSF-D7-OD1 incorporated of
-record (executed within LRV2). Full table: DECOR.md §Routed DECOR Items.
+WS-S F:15 remit → WS-S design (F18-1/F18-2) · WS-I ratified charter → WS-I design (F18-4) · P5-D → P5-R realisation path (gated on MSS contract) · P5-R → F18-3 after separate MSS acceptance · ISR-1..5 → WS-S requirements · CF-PFR-1 → WS-S + Pathfinder · DR-1..10 → WS-I · DP-6/DP-10 → successor documentation/security-federation obligations · DP-4 → future documentation · X-5/X-6/G1 → reserved DECOR · CF-WSG-4/5 → standing · MVP successors (R-33/R-34, WS-8/WS-10) → preserved without activation · thirteen pauses → UNLIFTED. Full register with source/status/destination/dependency/acceptance evidence: F18-D7.
 
 ## 7. Contradictions
 
-None detected. Startup state agrees with repository signals; the fresh
-same-day closure chain (closure → preservation → acts → startup →
-opening) is corroborated across the state domain, registry (refresh 451)
-and history root. Disclosure: registry refresh for the INDEX.md ECOS
-active-tranche row was deferred at opening time; it has since been
-executed at the refresh-452 write point under
-AUTHORITY-ECOS-F-17-REGISTRY-REFRESH-01 — the row now reads OPEN ·
-ACTIVE-TRANCHE · ECOS-F:17 (see session-log §6;
-`Tranche-17-Applications-Trust/REGISTRY_ACTIVATION_VERIFICATION.md`);
-historical rows are preserved verbatim and were not modified by this
-opening.
+- **SUCCESSOR_TRANCHE_CHARTER.md (DRAFT · NOT APPROVED)** was the F:16 closure's draft successor charter; the issued OPENING-01 supersedes it where they differ (established pattern from F:17). The draft is referenced, not applied; charter provenance of record is TIER-1 instrument-as-charter-authority.
+- **F:17 session-log is closed; §76 is additive-only** — the F:18 opening cross-reference does not reopen F:17 records; the F:18 lane owns all new records.
+- **Draft-stage documents** ("Reserved Security and Identity Addendum"; "Proposed WS-I Amendment") were superseded by Instruments 2 and 3 respectively; lineage recorded in ISSUANCE-PACKAGE-RECEIPT-01 §4 so no pre-issuance text is lost.
+- No material contradiction with the accepted F:17 closure evidence was found; ENT-10 VERIFIED.
 
 ## 8. Transition Confidence
 
-Score: 85 (HIGH). Reason: TIER-1 charter consumed (+15); explicit
-predecessor closure and ratification evidence (+15); verbatim authority
-grants complete — A2 of record, A1 none required, single A3 disposition
-(+10); all entry preconditions MET with cited evidence (+15); consistent
-lineage (charter ↔ OPENING-01/ADDENDUM-01 ↔ map ↔ registry) (+10);
-startup state agrees with repository signals (+10); fresh same-day
-closure chain corroborated across state domain, registry and history
-root. No negative signals; no contradiction surfaced.
+- **Charter provenance:** HIGH — instrument-as-charter-authority recorded verbatim; no invented charter text.
+- **Entry conditions:** HIGH — all ten anchored to recorded commits and repo state.
+- **State-lane transition:** HIGH — archive naming follows the established convention; historical records preserved losslessly through dated supersession; no rewrite of historical status records.
+- **Design grounding:** HIGH for F18-0 inputs — two read-only inspections captured the Lattice auth surface (PS-3/PS-4, operator authority records, Layer-A gate, declared identity), registry architecture (ADR-0151..0159, 9 family contracts, register.yaml r18) and CLI/test estate (13 commands, ~1,773 tests, subprocess tests, WS_D_LLM_* isolation risk); these ground F18-D1..D9 and CLI-SEC-D1..D7 without modifying any product surface.
+- **Residual uncertainty:** LOW-MEDIUM — design deliverables must classify inherited obligations without inventing ownership (OWNER DESIGNATION PENDING where unknown), and unresolved ADR implementation choices must be explicitly dispositioned rather than silently resolved.
 
 ## 9. Artefacts Created By This Opening
 
-Programme records (`.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/`):
-
-- `session-log.md` — §1 identity · §2 rulings · §3 preconditions ·
-  §4 scope/non-goals · §5 opening record (A1/A2/A3, confidence 85)
-- `DECOR.md` — authoritative promoted copy (five sections; R-17-1..6;
-  routed CF/DP table; inherited obligations; constraints;
-  opportunities; risks)
-- `TRANCHE_OPEN_SUMMARY.md` — FM-M1 informational summary
-
-Working state (`.fugue/state/ecos/`):
-
-- `active-tranche.md` — authoritative active-tranche marker
-- `tranche-decor.md` — staging mirror of DECOR.md
-- `tranche-open-report.md` — this report
-- `tranche-map.md` — `:17-opening-01` entry appended (append-only;
-  insert before End-of-map line)
-
-Results directory: `tests/results/ECOS/ECOS-F/Tranche-17-Applications-Trust/`
-(created, empty).
+| Artefact | Location |
+|---|---|
+| OPENING-01 verbatim receipt + package receipt | `ECOS-F/AUTHORITY-ECOS-F-18-OPENING-01/` |
+| Security & Identity Addendum verbatim receipt | `ECOS-F/AUTHORITY-ECOS-F-18-SECURITY-AND-IDENTITY-ADDENDUM-01/` |
+| Distributed Registry Addendum verbatim receipt | `ECOS-F/AUTHORITY-ECOS-F-18-DISTRIBUTED-REGISTRY-ADR-AND-INTEROPERABILITY-ADDENDUM-01/` |
+| Checklist verbatim receipt | `ECOS-F/AUTHORITY-ECOS-F-18-OPENING-ACCEPTANCE-CHECKLIST-01/` |
+| MSS Direction verbatim receipt | `ECOS-F/AUTHORITY-ECOS-F-18-MINIMUM-SECURE-SERVICE-CONTRACT-DIRECTION-01/` |
+| CLI-SEC Assessment verbatim receipt | `ECOS-F/AUTHORITY-ECOS-F-18-CLI-SECURITY-AND-TEST-ISOLATION-ASSESSMENT-01/` |
+| Session log §1 | `Tranche-18-Trust-Service-Registry/session-log.md` |
+| DECOR-ECOS.F-18 | `Tranche-18-Trust-Service-Registry/DECOR.md` |
+| Tranche open summary | `Tranche-18-Trust-Service-Registry/TRANCHE_OPEN_SUMMARY.md` |
+| State archives (4) | `ECOS-F/state/{active-tranche-ECOS-F-17-closed, tranche-decor-ECOS-F-17-closed, tranche-open-report-ECOS-F-17-closed, prior-tranche-ECOS-F-16-superseded}.md` |
+| New state (4) | `.fugue/state/ecos/{active-tranche, prior-tranche, tranche-decor, tranche-open-report}.md` |
+| Tranche map bullet | `.fugue/state/ecos/tranche-map.md` `:18-opening-01` |
+| INDEX refresh 470 | `.fugue/programmes/INDEX.md` (ECOS row dated lifecycle update) |
+| Tranche-17 cross-reference | `Tranche-17-Applications-Trust/session-log.md` §76 (additive only) |
 
 ## 10. Posture & Next Steps
 
-ECOS-F:17 is OPEN · ACTIVE · AUTHORISED TO COMMENCE. WS-G and WS-S are
-ACTIVE by the opening act; their execution work requires per-workstream
-authority commissions (R-17-4). The first charter, assessment or
-execution package of each workstream must explicitly disposition its
-CF/DP items (R-17-6). Behavioural change to `lrv` requires an explicit
-Authority act (R-17-3; LC-1..LC-9). Thirteen standing pauses remain
-UNLIFTED.
+**Posture:** ECOS-F:18 — OPEN · ACTIVE · F18-0 DESIGN IN PROGRESS. ECOS programme remains OPEN · ACTIVE-TRANCHE.
+
+**Next steps (all within issued authority):**
+
+1. Execute F18-0 design: produce F18-D1..D9 (grounded in the recorded inspections), disposition the 26 opening gates in the required format, record session §2.
+2. Execute the CLI-SEC assessment: produce CLI-SEC-D1..D7, disposition CLI-SEC-AC-01..12, record session §3.
+3. Combine into a single GREEN/AMBER/RED return; commit locally per-path; NO remote push.
+4. **STOP at Authority review** — awaiting separate Authority decisions on the minimum secure-service contract acceptance and the F18-1..F18-5 releases.
+
+**Not authorised by this opening:** any product implementation; any CLI or test change; any security-policy mutation; P5-R implementation; ECOS-G/H/I/J or RC activity; standing-pause lifts; remote push.
