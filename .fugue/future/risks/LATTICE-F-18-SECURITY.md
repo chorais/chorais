@@ -4,7 +4,7 @@ Authority: figurativelycthulhu
 Executor: Zed (FM-M7 Fugue-Fast)
 Register instrument: ADDENDUM 01 — AUTHORITY-ECOS-F-18-F18-5-SECURITY-RISK-REGISTER-AND-FUTURE-CONCERN-CROSS-REFERENCE-01 (ISSUED / BINDING / OPERATIVE under AUTHORITY-ECOS-F-18-F18-5-FINAL-IMPLEMENTATION-RELEASE-01)
 Created: 2026-12-24 (F18-5.0, upon issuance)
-Last review: 2026-12-24 — F18-5 material-conflict STOP (SEC-013 added additively; F18-5 milestone return withheld pending Authority adjudication)
+Last review: 2026-12-24 — F18-5 bounded corrective verification (DUP-COR-12 reconciliation: SEC-013 → MITIGATED / PENDING AUTHORITY ACCEPTANCE; F18-5 milestone return withheld pending Authority adjudication)
 
 ## Register purpose
 
@@ -38,7 +38,7 @@ Rules of record:
 | LATTICE-F18-SEC-010 | Production federation security controls | HIGH (surface not implemented) | NOT IMPLEMENTED / SUCCESSOR-REQUIRED |
 | LATTICE-F18-SEC-011 | Registry publisher authenticity not independently established at record level (SHA-256 integrity ≠ authenticity) | MEDIUM | CARRIED |
 | LATTICE-F18-SEC-012 | Standing AB-3 exclusion-plane condition (TestAbsenceGoldenEstate) | LOW (non-security-weakening, carried unwaived) | CARRIED / NOT WAIVED |
-| LATTICE-F18-SEC-013 | Registry duplicate same-revision republication not idempotent under the process clock (F18-5 material conflict) | LOW (availability/correctness; zero security impact) | OPEN / AUTHORITY ADJUDICATION REQUIRED |
+| LATTICE-F18-SEC-013 | Registry duplicate same-revision republication not idempotent under the process clock (F18-5 material conflict) | LOW (availability/correctness; zero security impact) | MITIGATED / PENDING AUTHORITY ACCEPTANCE |
 
 Severity note: SEC-010 severity reflects the risk class of the unimplemented
 production surface (federation exposure), not a defect in the implemented PoC.
@@ -295,24 +295,38 @@ No HIGH/CRITICAL residual risk exists on any implemented F18-1..F18-4 surface.
 | Origin | F18-5 material-conflict STOP under commission §2 / §19 (`F18-5-MATERIAL-CONFLICT-STOP-RETURN-01.md`, this tranche's commission directory); reproduced by TestRI507DuplicatePublicationDeterministic; test-infrastructure commit of record lattice 9d370b0; product baseline f6c1663 untouched |
 | Affected surface | `internal/distregistry` — Publish re-stamps `PublishedAt = opts.Now.UTC()` and recomputes the digest on every publication call (store.go ~L127); admitLocked compares digests at equal revision and calls writeConflict on difference (sync.go ~L160-172). Accepted F18-4 contract REG4-07 evidence does not generalise under a non-fixed clock; touches F18-5-AC-17 duplicate leg, RI5-07 and SYNC-04 |
 | Security consequence | NONE — fail-closed quarantine; no authority creation, no revocation bypass, no anti-rollback weakening, no secret exposure. Availability/correctness only: a node republicating its own identical record degrades its own live record into conflict state |
-| Current mitigation | Fail-closed conflict quarantine with preserved conflict evidence; anti-rollback and terminal-revocation guards verified untouched; the defect is captured by an executed deterministic reproduction test |
+| Current mitigation | Fail-closed conflict quarantine with preserved conflict evidence; anti-rollback and terminal-revocation guards verified untouched; the defect is captured by an executed deterministic reproduction test; MITIGATED 2026-12-24 by the bounded Option B correction — `internal/distregistry/store.go` Publish now dispositions semantic-identical equal-revision duplicates BEFORE the PublishedAt re-stamp and digest recompute, returning the stored record unchanged (original PublishedAt/digest/revision preserved, no conflict, one suppression audit event); sync.go untouched |
 | Residual severity | LOW (availability/correctness; zero security impact on implemented surfaces) |
-| Current disposition | OPEN / AUTHORITY ADJUDICATION REQUIRED |
-| Authority decision | OUTSTANDING — material-conflict STOP issued; no bounded corrective instrument granted; no product modification to `internal/distregistry` authorised without one; no GREEN/AMBER/RED milestone return issued |
-| Required corrective action | Under a separate bounded corrective instrument: disposition equal-revision duplicates in Publish BEFORE the PublishedAt re-stamp and digest recompute (or treat semantic-identical equal-revision republication as Duplicate preserving the existing record); conflicting content at equal revision MUST still quarantine; stale revisions MUST still be rejected; terminal-revocation guards MUST remain untouched; REG4-07/RI5-07/SYNC-04/AC-17 evidence then re-executed under the process clock |
+| Current disposition | MITIGATED / PENDING AUTHORITY ACCEPTANCE |
+| Authority decision | AUTHORITY-ECOS-F-18-F18-5-REGISTRY-DUPLICATE-CORRECTIVE-RELEASE-01 (ISSUED / BINDING / OPERATIVE, recorded chorais b678213e): material-conflict STOP accepted; bounded Option B correction authorised and executed; F18-5 resumption conditionally authorised after 12/12 corrective pass. Final risk closure is RESERVED to the Authority at the F18-5 milestone review — passing corrective tests do NOT close this risk |
+| Required corrective action | CORRECTED 2026-12-24 under the corrective instrument (12/12 DUP-COR gates PASS; DUPX-01..12 all PASS; REG4-07 / SYNC-04 re-executed PASS; RI5-07 converted from captured observation to genuine acceptance assertion — not deleted, bypassed or weakened). Remaining action: Authority acceptance at the final F18-5 milestone review |
 | Destination | DESTINATION UNASSIGNED / AUTHORITY DETERMINATION REQUIRED — corrective instrument and successor concern not established; candidate holding area `.fugue/future/unestablished` |
-| Forward reference | `.fugue/future/unestablished/future-concerns.md` register note (added 2026-12-24) — pending backlink |
+| Forward reference | `.fugue/future/unestablished/future-concerns.md` register note (added 2026-12-24; updated to MITIGATED / PENDING AUTHORITY ACCEPTANCE 2026-12-24) — pending backlink |
 | Back-reference | PENDING — reciprocal reference recorded in the unestablished holding area (2026-12-24); condition remains OPEN until a corrective concern/instrument exists |
-| Closure evidence | None — OPEN; closure requires the corrective implementation, re-executed REG4-07/RI5-07/SYNC-04 evidence and Authority acceptance |
-| Last review | 2026-12-24 — F18-5 material-conflict STOP |
+| Closure evidence | Corrective implementation commit of record lattice e41f5ad (lineage f6c1663 <- 9d370b0 <- e41f5ad; product-line change confined to internal/distregistry/store.go); DUP-COR-01..11 PASS with executed evidence; DUPX-01..12 PASS (internal/distregistry/duplicate_correction_test.go); full regression of record 2,066 top-level = 2,062 PASS / 1 FAIL / 3 SKIP + 1,835 subtests — delta vs the F18-5 STOP baseline exactly +12 (DUPX), zero unexplained regression; sole failure TestAbsenceGoldenEstate AB-3-attributed CARRIED / NOT WAIVED. NOT CLOSED — closure requires Authority acceptance |
+| Last review | 2026-12-24 — F18-5 bounded corrective verification (DUP-COR-12) |
 
-## Reconciliation status summary (F18-5 material-conflict STOP)
+#### SEC-013 corrective reconciliation (DUP-COR-12, 2026-12-24)
+
+Recorded additively; the pre-correction record above is preserved in the
+material-conflict STOP return and this register's history.
+
+- Instrument: AUTHORITY-ECOS-F-18-F18-5-REGISTRY-DUPLICATE-CORRECTIVE-RELEASE-01 (recorded verbatim chorais b678213e).
+- Defect reproduced pre-correction (DUP-COR-01): advancing-clock republication through the real node boundary quarantined the publisher's own live record as ResolutionConflicting.
+- Bounded Option B correction implemented in `internal/distregistry/store.go` ONLY: equal-revision `semanticBodyEqual` duplicate disposition inside Publish's lock, before the PublishedAt re-stamp and digest recompute; semantic identity evaluated over every governed field excluding only server-generated PublishedAt and derived Digest; nil and empty capability sets equal, order significant; terminal states never match, so quarantine/stale/terminal behaviour preserved byte-identical. `sync.go` untouched (not authorised).
+- Gates DUP-COR-01..11 PASS; DUP-COR-12 (this register reconciliation) recorded by this update. DUPX-01..12 all PASS (`internal/distregistry/duplicate_correction_test.go`).
+- Corrective acceptance reconciliation: REG4-07 PASS, SYNC-04 PASS, RI5-07 converted from captured observation to a genuine acceptance assertion in `internal/f18integration/registry_integrity_test.go` (same-revision republication under the advancing clock now idempotent, returns the stored record unchanged, NOT quarantined; peer exchange remains duplicate/no-op).
+- Full regression of record: 2,066 top-level = 2,062 PASS / 1 FAIL / 3 SKIP (gated live-LLM) + 1,835 subtests PASS — delta vs the STOP baseline (2,054) exactly +12 top-level (DUPX), zero subtest delta, zero unexplained regression.
+- Register disposition after correction per instrument §6: LOW / MITIGATED / PENDING AUTHORITY ACCEPTANCE. Do NOT mark CLOSED merely because corrective tests pass; the Authority determines final closure at the F18-5 milestone return, which must include the corrective commit e41f5ad, DUP-COR and DUPX evidence, REG4-07/RI5-07/SYNC-04 results, regression reconciliation, reciprocal future-concern references and the proposed closure disposition.
+
+## Reconciliation status summary (F18-5 bounded corrective verification, DUP-COR-12)
 
 - Risks registered: 13 (minimum inventory per ADDENDUM 01 §5, plus evidence-derived concerns SEC-011, SEC-012 and the F18-5 material conflict SEC-013 added additively).
 - Bidirectional references COMPLETE: SEC-001, SEC-002, SEC-006, SEC-007 (ED-29 cross-reference note added 2026-12-24).
 - Bidirectional references PENDING formal successor: SEC-003, SEC-004, SEC-005, SEC-008, SEC-009, SEC-010, SEC-011, SEC-013 — reciprocal notes recorded in `.fugue/future/unestablished/future-concerns.md` (allowed destination per ADDENDUM 01 §3); conditions remain OPEN until formal successor concerns exist.
 - Cross-reference only: SEC-012 (existing AB-3 disposition governs, unchanged).
 - No risk CLOSED. No risk silently waived or omitted. Destinations not invented.
-- SEC-013 is the recorded index entry for the F18-5 material-conflict STOP; the milestone return (GREEN/AMBER/RED) and deliverables D1..D12 are WITHHELD pending Authority adjudication.
+- SEC-013 disposition updated per AUTHORITY-ECOS-F-18-F18-5-REGISTRY-DUPLICATE-CORRECTIVE-RELEASE-01 §6: LOW / MITIGATED / PENDING AUTHORITY ACCEPTANCE (corrective implementation commit of record lattice e41f5ad; DUP-COR-01..12 and DUPX-01..12 PASS; REG4-07 / RI5-07 / SYNC-04 reconciled; regression of record 2,066 = 2,062/1/3 + 1,835 subtests). The risk is NOT closed — final closure is determined by the Authority at the F18-5 milestone review.
+- The F18-5 milestone return (GREEN/AMBER/RED) and the complete deliverable set D1..D12 are being produced under the conditional resumption authority and end in STOP at the final F18-5 Authority review.
 
 *End of register.*

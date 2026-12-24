@@ -553,6 +553,17 @@ GREEN; STOP at Authority review.**
 - **Preservation:** accepted F18-1..F18-4 product surfaces completely untouched; thirteen pauses UNLIFTED; protected surfaces unchanged; historical RED evidence preserved; scratch untouched (flagged `*ALL_DELIVERABLES.md` aggregates NOT staged); per-path staging; local commits; NO push.
 - **Posture:** ECOS-F:18 OPEN · ACTIVE · F18-0..F18-4 ACCEPTED GREEN / CLOSED · CLI/CI-1 + CLI/CI-2 ACCEPTED · **F18-5 EXECUTION STOPPED — MATERIAL-CONFLICT STOP RETURN RECORDED (SEC-013 OPEN / AUTHORITY ADJUDICATION REQUIRED)** · TM4-08 + TM4-10 MEDIUM / CARRIED · ECOS-G NOT OPENED / NOT CHARTERED · thirteen pauses UNLIFTED · AB-3 CARRIED / NOT WAIVED. **STOP PENDING AUTHORITY ADJUDICATION OF THE MATERIAL CONFLICT OR ISSUANCE OF A BOUNDED CORRECTIVE INSTRUMENT.**
 
+### 2026-12-24 — F18-5 BOUNDED CORRECTIVE IMPLEMENTATION EXECUTED — DUP-COR-01..12 AND DUPX-01..12 PASS — SEC-013 MITIGATED / PENDING AUTHORITY ACCEPTANCE — RESUMPTION PROCEEDING
+
+- **Corrective instrument `AUTHORITY-ECOS-F-18-F18-5-REGISTRY-DUPLICATE-CORRECTIVE-RELEASE-01` recorded verbatim** (chorais `b678213e`): material-conflict STOP accepted; bounded Option B correction to `internal/distregistry/store.go` equal-revision duplicate-publication handling within `Publish` authorised; conditional F18-5 resumption granted after 12/12 corrective pass.
+- **DUP-COR-01 PASS:** defect reproduced pre-correction (advancing-clock republication quarantined the publisher's own live record as `ResolutionConflicting`).
+- **Correction implemented exactly within scope:** `internal/distregistry/store.go` only — semantic-identical equal-revision duplicate disposition inside `Publish`'s lock BEFORE the PublishedAt re-stamp and digest recompute; existing record returned unchanged (original PublishedAt/digest/revision preserved, no conflict, one suppression audit event); semantic identity over every governed field excluding only server-generated PublishedAt + derived digest; `sync.go` untouched (not authorised); stale rejection, conflict quarantine and terminal revocation/withdrawal protections preserved.
+- **Corrective evidence:** DUPX-01..12 all PASS (`internal/distregistry/duplicate_correction_test.go`); DUP-COR-10 reconciliation REG4-07 PASS, SYNC-04 PASS, RI5-07 converted from captured observation to a genuine acceptance assertion (not deleted/bypassed/weakened); 12/12 corrective gates PASS.
+- **Full regression of record:** 2,066 top-level = 2,062 PASS / 1 FAIL / 3 SKIP + 1,835 subtests PASS — delta vs the STOP baseline exactly +12 (DUPX), zero unexplained regression; sole failure `TestAbsenceGoldenEstate` AB-3-attributed CARRIED / NOT WAIVED.
+- **Lattice corrective commit of record `e41f5ad`** (lineage `f6c1663` ← `9d370b0` ← `e41f5ad`; product-line change confined to `internal/distregistry/store.go`; local only, NO push).
+- **DUP-COR-12:** `LATTICE-F18-SEC-013` updated to **LOW / MITIGATED / PENDING AUTHORITY ACCEPTANCE** — NOT closed; the Authority determines final closure at the F18-5 milestone return; reciprocal unestablished holding note updated (backlink condition OPEN).
+- **Posture:** ECOS-F:18 OPEN · ACTIVE · F18-0..F18-4 ACCEPTED GREEN / CLOSED · **F18-5 CORRECTIVE COMPLETE — RESUMPTION PROCEEDING (F18-5.4 → F18-5.6)** · TM4-08 + TM4-10 MEDIUM / CARRIED · thirteen pauses UNLIFTED · AB-3 CARRIED / NOT WAIVED · ECOS-G NOT OPENED / NOT CHARTERED. **STOP AT THE FINAL F18-5 AUTHORITY REVIEW.**
+
 ## DECOR anchor
 
 DECOR-ECOS.F-18 — rulings R-18-1..R-18-10 of record at
