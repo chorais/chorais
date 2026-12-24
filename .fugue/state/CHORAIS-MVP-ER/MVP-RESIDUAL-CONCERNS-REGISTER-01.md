@@ -954,3 +954,34 @@ End of addendum.
 **Unchanged by this addendum:** R-01..R-32 keep their recorded statuses; all prior addenda preserved unchanged; no concern closed, merged or reassigned (R-33 is a NEW registration); no grammar, parser, AST/IR or runtime change; no new `.fugue/work/` population; XM8 LOCKED (`43060214…`/405); all thirteen standing pauses in force. This addendum records one future-concern catalogue registration, **not an implementation authorisation**; the routing assessment that produced it was analysis-only.
 
 End of addendum.
+
+---
+
+## Register addendum — CCE equal-score tiebreak MVP-extension concern (additive, 2026-12-24)
+
+**Registration basis:** Executor-recording registration executing the Authority sign-off of the WS-9 Presence Visual Polish Cycle (recorded at `.fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/AUTHORITY-CHORAIS-MVP-ER-01-WS9-VISUAL-POLISH-CYCLE-SIGN-OFF-01/SIGN-OFF-RECORDED-01.md`, 2026-12-24). The Authority instruction of record parks the Turn-4b residual finding as "a potential MVP extension piece of work". Executor-recording precedent R-30..R-33 applies. **Re-search executed before allocation:** this register (R-01..R-33) contains no CCE score-tiebreak concern (CCE ranking/tie behaviour appears only inside D-10/D-12 cycle evidence and no register entry addresses tiebreak policy); **next free register number verified = R-34** (no "R-34" string existed in this register namespace before this addendum). The FCQR catalogue is untouched.
+
+## R-34 · RC-WS6D-CCE-SCORE-TIEBREAK-01
+
+| Field | Record |
+|---|---|
+| Identifier | RC-WS6D-CCE-SCORE-TIEBREAK-01 |
+| Title | CCE equal-score tiebreak policy for the `highest_rank_to_typed_decision` adapter |
+| Origin | CHORAIS-MVP-ER-01 / WS-9 visual polish cycle Turn 4b residual finding (cycle ledger D-12 residual); Authority parking direction 2026-12-24 (sign-off record §5) |
+| Current status | OPEN / NOT COMMISSIONED — MVP-EXTENSION CANDIDATE — no implementation authority conferred by registration |
+| Observed behaviour | Under the accepted WS6-D CCE arbitration (`highest_rank_to_typed_decision`, mode `cce_only`, `fail_explicit`), a genuine equal-score tie between DISTINCT member documents (cycle Turn 4b live repro: both 0.75/democracy on divergent per-member rubric prompts) resolves `cce_ranking_tie` → non-DECIDED collective outcome / NO_AGREEMENT. This is TRUTHFUL behaviour under fail-explicit, not a code defect; the cycle fixtures and demos present it honestly. The cause is the absence of any score tiebreak after ranking equality in the CCE adapter decision function |
+| Required change (if commissioned) | A score-tiebreak policy in `highest_rank_to_typed_decision` (e.g. deterministic ordering rule, secondary criterion, or documented deliberate-tie semantics). This is a **CCE-adapter core change requiring separately governed Authority** — NOT a fixture, demo or Sutarti change |
+| Explicit exclusions | No change to the guided/unguided ws6d fixtures (deliberate like-for-like controls); no change to `chorais/runtime/cce_adapter.py` ranking reads (`document.score` → `document.confidence` → engine fallback); no weakening of `fail_explicit`; no dissimulation of ties as agreements |
+| Effect on existing surfaces | None — fixtures/tests are NOT blockers; the standing regression of record (11,981/3 attributed/12/412) is unaffected; no qualification is waived |
+| Owner | Undetermined — CHORAIS-MVP-ER-01 is the recording programme; owner designated only by a commissioning Authority act |
+| Destination | MVP-extension candidate (per Authority parking direction); alternatively routeable to a WS6-D/RC successor by the commissioning act |
+| Reconsideration trigger | (a) MVP programme closure successor-handover reconciliation; (b) any future WS6-D CCE policy commission; (c) any demo/user-visible tie resolution requirement from ECOS or DX work consuming cluster execution |
+| Closure requirement | A commissioning Authority act decides: implement a tiebreak policy (with its own acceptance gates and regression), or ratify deliberate-tie semantics as the accepted long-term behaviour |
+| Required evidence | Cycle ledger D-12 + Turn 4b verification (`CYCLE-LEDGER-PRESERVED-01.md`, preserved at the sign-off history directory); live repro evidence `turn4-stdlib-live-output.json`; sign-off record §5 |
+| Priority | LOW-URGENCY / VISIBILITY PRESERVED — parked by Authority direction, must not silently disappear |
+| Fugue reference | `.fugue/history/CHORAIS-MVP-ER/CHORAIS-MVP-ER-01/AUTHORITY-CHORAIS-MVP-ER-01-WS9-VISUAL-POLISH-CYCLE-SIGN-OFF-01/` (SIGN-OFF-RECORDED-01.md + CYCLE-LEDGER-PRESERVED-01.md); `.fugue/work/WS9-PRESENCE-VISUAL-POLICY-CYCLE-01/` (cycle work area, preserved); session-log `:29-ws9-visual-polish-cycle-signed-off`; this register entry (R-34) |
+| Last determination | Authority sign-off 2026-12-24 — parked as a potential MVP extension piece of work; NOT COMMISSIONED |
+
+**Unchanged by this addendum:** R-01..R-33 keep their recorded statuses; no concern closed, merged or reassigned (R-34 is a NEW registration); no CCE-adapter or fixture change (the tiebreak is explicitly NOT implemented); no grammar, parser, AST/IR or runtime change; XM8 LOCKED (`43060214…`/405); all thirteen standing pauses in force. This addendum records one concern registration, **not an implementation authorisation**.
+
+End of addendum.
