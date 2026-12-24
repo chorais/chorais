@@ -229,6 +229,51 @@ ISSUED · ECOS-G NOT opened/chartered · thirteen pauses UNLIFTED. Session-log
 staging; local commits (chorais governance lane + lattice implementation
 lane); NO remote push; STOP at F18-1 milestone return.
 
+### 2026-12-24 — F18-1 IMPLEMENTATION EXECUTED — MILESTONE RETURN GREEN:
+
+**F18-1.0..F18-1.4 complete; 20/20 acceptance gates PASS; milestone return
+GREEN; STOP at Authority review.**
+
+- **Lattice lane** (local commits over intact baseline `d50c2f8`, tag
+  `ecos-f17-wsg-accepted-preservation-baseline`): `48b055d` — WS-S identity,
+  credential and service-account foundations (F18-1-A..E): `internal/identity`
+  adds principal kinds/lifecycle (service principals require owner ≠ self +
+  purpose; deactivation terminal with stable identifiers), file-backed
+  IdentityStore with `EnforceStorageSeparation`, closed identity class set,
+  restrictive permissions and a fixed-struct append-only audit stream with no
+  secret-accepting field; Argon2id PHC passwords (unique crypto/rand salts,
+  versioned work factors, needsRehash migration signal); 256-bit reveal-once
+  `latt_` credentials with verifier-only SHA-256 storage, mandatory expiry,
+  explicit scopes, rotation bounded by original expiry, terminal revocation;
+  `Authenticate` folding all failure paths into ONE uniform typed ET-1 refusal
+  (no state oracle) with an authority-free `AuthContext` (WS-B-3 structural:
+  Identity = Declared · Attribution = Recorded · Authority = Governance
+  Evaluated) and `ModeOnBehalfOfUser` refused everywhere (F18-2 scope); 37
+  identity tests incl. 3 in an external `identity_test` package driving a real
+  `operator` session (governance-negative GOV-01/GOV-02/ID-04). `f3edf0e` —
+  R-1 LAN-IP egress correction: `llmEndpointDefault` retired;
+  undeclared-endpoint configuration fails closed naming `WS_D_LLM_ENDPOINT`
+  (explicit configuration preserved; intentional documented posture change;
+  tests updated, never weakened; REG-03).
+- **Regression:** full suite at `f3edf0e` = 3629 PASS / 3 SKIP / 1 FAIL — the
+  failure (`TestAbsenceGoldenEstate`) is **standing, verified pre-existing at
+  pristine baseline `d50c2f8`** (AB-3 excluded-plane "stem federat",
+  `internal/iceberg`); carried for Authority adjudication, not an F18-1
+  regression; no new failures. Zero `docs/adr/` / `tests/results/**` paths
+  touched; thirteen pauses UNLIFTED.
+- **Governance lane:** F18-1-D1..D8 recorded at
+  `ECOS-F/AUTHORITY-ECOS-F-18-F18-1-IDENTITY-CREDENTIAL-AND-SERVICE-ACCOUNT-IMPLEMENTATION-01/`
+  (D6: 28/28 matrix dispositioned + SEC-01..16/TS-01..16 crosswalk with open
+  destinations — SEC-08/09 → F18-2, TS-12 → CLI/CI successor, TS-15 →
+  F18-3/P5-R; D7: 20/20 gates PASS → GREEN with standing-failure note).
+- **Posture:** ECOS-F:18 OPEN · ACTIVE · **F18-1 IMPLEMENTATION COMPLETE —
+  MILESTONE RETURN GREEN, STOP AT AUTHORITY REVIEW** · F18-2..F18-5 NOT
+  RELEASED · CLI/CI successor DRAFT / NOT ISSUED · ECOS-G NOT
+  opened/chartered. Session-log §7; tranche-map `:18-f18-1-milestone-01`;
+  registry refresh-476 (ECOS row unchanged). Per-path staging; local commits;
+  NO push; **STOP — awaiting Authority review of the F18-1 milestone return;
+  no F18-2 or CLI/CI successor work commenced.**
+
 ## DECOR anchor
 
 DECOR-ECOS.F-18 — rulings R-18-1..R-18-10 of record at
