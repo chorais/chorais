@@ -407,6 +407,32 @@ GREEN; STOP at Authority review.**
   **F18-2 DRAFT / RESERVED pending formal issuance** · F18-2..F18-5 NOT RELEASED · ECOS-G NOT OPENED / NOT CHARTERED · thirteen pauses UNLIFTED. **STOP — awaiting the F18-2 issuance act; no F18-2
   execution performed.**
 
+### 2026-12-24 — F18-2 IMPLEMENTATION RELEASE ISSUED — F18-2 RELEASED / IN EXECUTION:
+
+- **Disposition of record:** ISSUED / OPERATIVE — ACCEPT F18-2 COMMISSION AND ACCEPTANCE INSTRUMENTS / FORMALLY ISSUE ALL THREE / AUTHORISE F18-2.0 THROUGH F18-2.5 / STOP AT MILESTONE RETURN.
+  Release recorded verbatim at Tranche-18-Trust-Service-Registry/
+  `AUTHORITY-ECOS-F-18-F18-2-IMPLEMENTATION-RELEASE-RECORDED-VERBATIM-01.md` with receipt/REL verification at
+  `AUTHORITY-ECOS-F-18-F18-2-IMPLEMENTATION-RELEASE-RECEIPT-01.md`.
+- **Issuance:** the three F18-2 draft instruments (DELEGATION-AND-TRUST-FABRIC-IMPLEMENTATION-01 + ACCEPTANCE-CHECKLIST-01 +
+  TEST-MATRIX-01) are **ISSUED / BINDING / OPERATIVE without modification**; the draft record at `74f6b95d` is preserved untouched as historical evidence.
+- **Entry conditions REL-01..11: all eleven PASS** (verified before any product change) — ECOS-F:18 OPEN/ACTIVE; F18-0 `0fcfc303`; F18-1 `48b055d`+`f3edf0e`;
+  CLI/CI-1 `4d149ff`; drafts unchanged at `74f6b95d`; chorais HEAD equals the cited draft recording commit; MSS-01..10 accepted; WS-B-3 binding;
+  protected surfaces + thirteen pauses unchanged; inventory clean (chorais 23 = 21 recorded + 2 flagged aggregates; lattice 27); no superseding conflict.
+- **F18-2 RECORDED AS RELEASED / IN EXECUTION** — stages F18-2.0..2.5 authorised with routine progression: entry baseline/contract map/threat
+  assessment → delegation records and lifecycle → delegation-chain validation and authority intersection → direct/delegated execution and attribution →
+  trust evaluation, attestation and revocation → security integration, regression and preservation.
+- **Binding acceptance framework:** 20 gates F18-2-AC-01..20 · 46 CK items · 48 test cases (DEL/CHAIN/EXEC/TRUST/SEC2/REG2) · F18-2-D1..D8 at
+  `ECOS-F/AUTHORITY-ECOS-F-18-F18-2-DELEGATION-AND-TRUST-FABRIC-IMPLEMENTATION-01/` · GREEN = 20/20 evidenced PASS + no unexplained regression +
+  no unauthorised protected-surface change + no weakened security-negative test + complete successor/risk attribution.
+- **Binding security constraints:** delegation records in the authority/trust domain, never the knowledge store; effective authority ≤
+  intersection(delegator's current authority, every delegation scope, credential scope, resource policy); no anonymous/self-authorising delegation;
+  bounded chains + cycle detection + scope/expiry intersection + revocation propagation; execute-as-service vs execute-on-behalf-of-user with full
+  attribution; service keys cannot impersonate arbitrary users; trust decisions attributable/explainable, never a single unqualified Boolean;
+  fail-closed everywhere; secrets excluded from trust/knowledge/audit/replay; governance refusal precedence preserved.
+- **Posture:** ECOS-F:18 OPEN · ACTIVE · F18-0/F18-1 ACCEPTED GREEN · CLI/CI-1 ACCEPTED GREEN WITH CARRIED QUALIFICATIONS · **F18-2 RELEASED /
+  IN EXECUTION** · F18-3..F18-5 NOT RELEASED · CLI/CI-2 RESERVED for F18-3 · ECOS-G NOT OPENED / NOT CHARTERED · thirteen pauses UNLIFTED.
+  Per-path staging; local commit; NO push. **Next Authority gate: the F18-2 milestone return — STOP at that review.**
+
 ## DECOR anchor
 
 DECOR-ECOS.F-18 — rulings R-18-1..R-18-10 of record at
