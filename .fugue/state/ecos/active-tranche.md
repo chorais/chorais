@@ -185,3 +185,60 @@ Next: AUTHORITY-ECOS-F-17-STATE-OF-PLAY-AND-CLOSURE-REMAINDER-ASSESSMENT-01
 (Instrument C) execution — evidence-only. Session-log §70. Registry record:
 refresh-464 (row unchanged). NO remote push; STOP at Authority review after
 the combined return.
+
+### 2026-12-24 — AUTHORITY REVIEW OF THE STATE-OF-PLAY ASSESSMENT RECORDED:
+ASSESSMENT ACCEPTED GREEN — OPTION F-A RATIFIED — WS-G CLOSURE-READY ACCEPTED
+— DP-4 RETAINED PRESERVED (dated additive section; prior sections preserved
+verbatim)
+
+The Authority (figurativelycthulhu) reviewed the completed state-of-play
+assessment (commit `ed89851f`) and recorded its review, which is recorded
+verbatim at
+`Tranche-17-Applications-Trust/AUTHORITY-REVIEW-STATE-OF-PLAY-ASSESSMENT-RECEIPT-01.md`.
+Determinations of record:
+
+- **ECOS-F:17 assessment: ACCEPTED GREEN** (Instrument B 8/8; EF-AC 12/12;
+  ADD-AC 8/8; EF-CK 36/36; readiness criteria 32/32; zero unexplained drift;
+  zero F:17 closure blockers). Governance resumption accepted.
+- **Lattice readiness accepted:** Feature READY; Service GOVERNANCE-GATED
+  (P5-R/F:18); Security GOVERNANCE-GATED (WS-S/F:18); Client PARTIAL (future
+  ECOS-G consideration). Binding distinction: accepted feature capabilities
+  are ready, but Lattice is not yet a fully network-accessible, secured
+  service; the missing Chorais-to-Lattice client remains a separately
+  governed successor dependency. This does not prevent F:17 closure.
+- **WS-G: CLOSURE-READY accepted** — requires governance closure recording,
+  not further implementation. WS-G is NOT closed by this review.
+- **Option F-A RATIFIED:** ECOS-F:17 closes after recording WS-G's final
+  closure and preserving the established F:18 transition; F-B and F-C
+  rejected of record.
+- **DP-4 determination:** RETAIN AS A PRESERVED FUTURE DOCUMENTATION
+  OBLIGATION (FUTURE-DOC-DP-4 remains visible and assigned to its established
+  successor governance; shall not reopen WS-G or prevent F:17 closure;
+  sequencing determination, not a completeness claim).
+- **Recommended sequence:** (1) AUTHORITY-ECOS-F-17-WSG-FINAL-WORKSTREAM-
+  CLOSURE-01 (recording-only closure commission, no Lattice product changes,
+  STOP at closure recording return); (2) ECOS-F:17 Tranche Closure (STOP at
+  Authority review); (3) ECOS-F:18 Opening — prepared only after F:17 closure,
+  NOT authorised by this review.
+- **Binding routing unchanged:** WS-S → F:18 Trust Fabric; WS-I → F:18
+  Distributed Registry and Mesh; P5-R governance-gated; DP-6/DP-10 successor
+  obligations; X-5/X-6/G1 reserved; FCQR and thirteen standing pauses; ECOS-G
+  not opened/chartered; MVP successor concerns preserved without activation.
+  No service, security, client integration or provider implementation is
+  released.
+
+**Executor governance note:** the named next act
+AUTHORITY-ECOS-F-17-WSG-FINAL-WORKSTREAM-CLOSURE-01 is recommended for
+issuance but its complete operative instrument text has not been retransmitted
+to the executor. Per the binding rule of record (Zed must possess the complete
+operative instrument text before recording or executing an instrument; an
+Authority direction does not substitute for the instrument), the executor
+records this review and STOPS, awaiting issuance of the closure instrument's
+full verbatim text.
+
+**Posture:** WS-G CLOSURE-READY (not closed); ECOS-F:17 ACTIVE — CLOSURE
+READY AFTER WS-G (not closed); ECOS-F:18 NOT opened; ECOS-G NOT opened/
+chartered; WS-S ACTIVE·uncommenced; thirteen standing pauses UNLIFTED. This
+section changes planning posture only; no lifecycle state change; no row
+mutation. Session-log §72; tranche-map `:17-authority-review-01`; registry
+refresh-466 (row unchanged). NO remote push; STOP at Authority review.
