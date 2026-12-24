@@ -3107,3 +3107,19 @@ Withdrawal annotations appended additively to both withdrawn instrument files; w
 ### Posture
 
 **ECOS-F:17: OPEN · ACTIVE-TRANCHE — implicitly paused (MVP is the current tranche of activity); no lifecycle change; no WS-G or WS-S commission change; WS-G closure act and WS-S commencement remain pending with the ECOS Authority post-MVP.** MVP-side continuation of record: CHORAIS-MVP-ER-01 ACTIVE — EMR-II-A implemented and awaiting the Authority's EMR-II acceptance determination and the separately-issued two-entry XM8 re-freeze (`AUTHORITY-CHORAIS-MVP-ER-01-EMR-II-A-XM8-REFREEZE-01`); remaining MVP workstreams under their established R-17-4 serial commissioning. No commits (chorais HEAD `6217047b…`, lattice HEAD `d50c2f8`); NO remote push; no `.fugue/work/` population; all records additive and attributable.
+
+## §70 — AUTHORITY-ECOS-F-17-RESUMPTION-AND-GOVERNANCE-RECONCILIATION-01 EXECUTED: ECOS-F:17 RESUMED FOR GOVERNANCE AND REMAINING-WORK ASSESSMENT (2026-12-24)
+
+Following the recorded formal MVP closure (CHORAIS-MVP-ER-01 CLOSED / GREEN WITH CARRIED QUALIFICATIONS, MVP-CL-01..10 = 10/10 PASS, closure commit `1c073967`, INDEX refresh 463), the Authority retransmitted Instrument B VERBATIM into the ECOS-F execution conversation (retransmission, not a new issuance or amendment) and directed its execution.
+
+**Recording:** instrument recorded verbatim at `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-17-RESUMPTION-AND-GOVERNANCE-RECONCILIATION-01/INSTRUMENT-RECORDED-VERBATIM-01.md` (receipt header notes retransmission provenance and recording context).
+
+**Entry conditions (B2) — 7/7 VERIFIED:** MVP closure verified and committed (`1c073967`); carried qualifications and 21-concern successor routing preserved without activation; ECOS-F:17 current governing tranche (active-tranche.md :7-10); no later ECOS-F act supersedes (WS-E withdrawal D-5/D-7/D-9/D-10 remain governing; refresh 463 declares resumption eligible); repository/Fugue states reconciled (chorais clean, 21 scratch preserved; lattice `d50c2f8` == origin at the accepted preservation tag, 27 scratch entries only); thirteen standing pauses binding (active-tranche.md :59-64).
+
+**Recorded determination (dated supersession):** **ECOS-F:17: RESUMED FOR GOVERNANCE AND REMAINING-WORK ASSESSMENT.** The D-5 sequencing pause (paused-not-dormant while MVP was the current tranche of activity) is LIFTED FOR GOVERNANCE, ASSESSMENT AND COMMISSIONING ACTIVITY ONLY. This is NOT a general implementation release: no new Lattice implementation; completed WS-G work not reopened; ECOS-F:18 not opened; WS-S not activated beyond ACTIVE-uncommenced; ECOS-G not opened; certified/protected surfaces, security policy and admission contracts unchanged; deferred MVP successors NOT activated.
+
+**Gates:** EF-R-01..08 = **8/8 PASS** — full gate matrix with evidence at `AUTHORITY-ECOS-F-17-RESUMPTION-AND-GOVERNANCE-RECONCILIATION-01/RESUMPTION-EXECUTION-RECORD-01.md`.
+
+**Recording executed (additive, dated):** active-tranche.md new dated-supersession section (prior sections preserved verbatim); tranche-map additive bullet `:17-resumption-01`; INDEX refresh 464 (ECOS row unchanged — lifecycle state unchanged); this session-log §70.
+
+**Posture: ECOS-F:17 RESUMED FOR GOVERNANCE AND REMAINING-WORK ASSESSMENT** — WS-G OPEN pending final Authority closure act; WS-S ACTIVE · uncommenced (ECOS-F:18); ten FUTURE-DOC concerns registered (DP-7/8/9 CLOSED, DP-4 PRIORITY PRESERVED); ECOS-F:18 NOT opened; ECOS-G NOT opened/chartered; no implementation released. Next: AUTHORITY-ECOS-F-17-STATE-OF-PLAY-AND-CLOSURE-REMAINDER-ASSESSMENT-01 (Instrument C) execution. Recording commit executed with exact per-path staging (commit SHA of record in the Authority return and commit message); NO remote push; STOP at Authority review after the combined return.

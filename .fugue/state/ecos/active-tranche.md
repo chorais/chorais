@@ -144,3 +144,44 @@ The Authority's Option A determination was issued and recorded verbatim at
 Session-log record: Tranche-17 session-log §69. Registry record: refresh-457
 log entry, `.fugue/programmes/INDEX.md` (row unchanged). MVP-side receipt:
 `.fugue/state/CHORAIS-MVP-ER/active-tranche.md` (additive) + MVP session log.
+
+---
+
+## Dated Supersession — ECOS-F:17 RESUMED FOR GOVERNANCE AND REMAINING-WORK ASSESSMENT (2026-12-24)
+
+AUTHORITY-ECOS-F-17-RESUMPTION-AND-GOVERNANCE-RECONCILIATION-01 (Instrument B,
+retransmitted verbatim by the Authority figurativelycthulhu on 2026-12-24 and
+recorded at
+`.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-17-RESUMPTION-AND-GOVERNANCE-RECONCILIATION-01/`)
+executed after verified formal MVP closure (CHORAIS-MVP-ER-01 CLOSED / GREEN
+WITH CARRIED QUALIFICATIONS, MVP-CL-01..10 = 10/10 PASS, closure commit
+`1c073967`, INDEX refresh 463). Entry conditions (B2) 7/7 VERIFIED; gates
+EF-R-01..08 = 8/8 PASS (`RESUMPTION-EXECUTION-RECORD-01.md`).
+
+**ECOS-F:17: RESUMED FOR GOVERNANCE AND REMAINING-WORK ASSESSMENT.** The D-5
+sequencing pause recorded in the 2026-12-16 Option A withdrawal section above
+is LIFTED FOR GOVERNANCE, ASSESSMENT AND COMMISSIONING ACTIVITY ONLY, by this
+dated supersession. The D-5/D-7/D-9/D-10 determination record above is
+preserved verbatim as the historical sequencing decision; the D-5
+"paused-not-dormant" posture is superseded by this resumption for governance
+and assessment activity only.
+
+**NOT authorised by this resumption:** no new Lattice implementation; no
+reopening of completed WS-G work; no ECOS-F:18 opening; no WS-S activation
+beyond its existing ACTIVE-uncommenced state; no ECOS-G opening; no certified
+or protected-surface, security-policy or admission-contract change; no
+activation of deferred MVP successors (WS-2 remaining milestones, WS-8/
+WS-10/WS-11, CLE, ECOS-G/H/I/J). Thirteen standing pauses remain UNLIFTED
+(section above). Status field above remains ACTIVE; lifecycle state unchanged.
+
+Workstream posture (unchanged by resumption): WS-G OPEN pending final
+Authority closure act (capability realisation COMPLETE; DP-1..DP-6 ACCEPTED;
+AD-DP-1..4 ACCEPTED·COMPLETE; Closure Assessment ACCEPTED Outcome B;
+post-baseline preservation COMPLETE, WSG-CLOSE-P1 DISCHARGED); WS-S ACTIVE ·
+uncommenced (routed ECOS-F:18). Ten FUTURE-DOC concerns registered (DP-7/
+DP-8/DP-9 CLOSED; DP-4 PRIORITY CONCERN preserved).
+
+Next: AUTHORITY-ECOS-F-17-STATE-OF-PLAY-AND-CLOSURE-REMAINDER-ASSESSMENT-01
+(Instrument C) execution — evidence-only. Session-log §70. Registry record:
+refresh-464 (row unchanged). NO remote push; STOP at Authority review after
+the combined return.
