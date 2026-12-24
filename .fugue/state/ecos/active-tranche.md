@@ -288,3 +288,59 @@ standing pauses UNLIFTED. Session-log §73; tranche-map
 `:17-wsg-final-closure-01`; registry refresh-467 (row unchanged — workstream
 closure inside the active tranche). NO remote push; combined return then STOP
 at Authority review.
+
+### 2026-12-24 — AUTHORITY-ECOS-F-17-FINAL-TRANCHE-CLOSURE-AND-F18-TRANSITION-01
+EXECUTED: ECOS-F:17 CLOSED / GREEN WITH CARRIED SUCCESSOR OBLIGATIONS (dated
+additive section; prior sections preserved verbatim)
+
+The retransmitted ISSUED / CONDITIONALLY OPERATIVE instrument was recorded
+verbatim at
+`ECOS-F/AUTHORITY-ECOS-F-17-FINAL-TRANCHE-CLOSURE-AND-F18-TRANSITION-01/INSTRUMENT-RECORDED-VERBATIM-01.md`
+and executed as the ECOS-F:17 formal closure recording, conditional on
+verified WS-G closure. Entry conditions §2 verified 10/10: MVP-ER-01 formally
+CLOSED at `1c073967`; resumption `9bbb164c`; assessment `ed89851f`; Authority
+review `c25269c4` — all confirmed ancestors; WS-G formally CLOSED at
+`0a258bbe` (WSG-CL-01..10 10/10 PASS) — closure NOT inferred from the
+closure-ready status; WSG-C11 Outcome B ACCEPTED; WSG-CLOSE-P1 DISCHARGED;
+G10 accepted; AD-DP-1..4 ACCEPTED · COMPLETE; WS-S/WS-I F:18 routing intact;
+reservations, thirteen pauses and protected surfaces binding; entry HEAD
+`0a258bbe`, tracked tree clean, 21 scratch entries preserved.
+
+**ECOS-F:17: CLOSED / GREEN WITH CARRIED SUCCESSOR OBLIGATIONS** (dated
+supersession of the ACTIVE-tranche posture; historical status records
+preserved verbatim — nothing rewritten). Closure gates F17-CL-01..12 =
+12/12 PASS (combined indexed report with D1..D7 individually identifiable at
+`F17-CL-CLOSURE-REPORT-01.md`).
+
+- **Readiness preserved without overstatement:** Feature READY; Service
+  GOVERNANCE-GATED (P5-R / successor); Security GOVERNANCE-GATED (WS-S /
+  F:18); Client integration PARTIAL (ECOS-G candidate). Feature readiness
+  does not imply service or security readiness; closure does NOT represent
+  Lattice as a fully network-accessible, authenticated and authorised
+  service; the missing Chorais-to-Lattice client remains a successor
+  dependency, not a closure blocker.
+- **F:18 transition preserved WITHOUT opening F:18:** WS-S → F:18 Trust
+  Fabric (ACTIVE / UNCOMMENCED); WS-I → F:18 Distributed Registry and Mesh
+  (ratified successor); P5-R → F:18 successor governance (GOVERNANCE-GATED);
+  DP-6/DP-10, ISR-1..5, CF-PFR-1, DR-1..10 PRESERVED. No successor is
+  activated by this handover; no implementation ownership is moved beyond the
+  already ratified routing.
+- **Preserved concerns:** DP-4 PRESERVED / FUTURE DOCUMENTATION OBLIGATION
+  (does not block closure); CF-WSG-4/5 standing; CF-LRV2-1..3 routed;
+  X-5/X-6/G1 PRESERVED · RESERVED; X-7, WSF-D1-OD1, SB-8 reserved; existing
+  FCQR dispositions; all thirteen standing pauses UNLIFTED; MVP successor
+  handover (R-33/R-34, WS-8/WS-10) preserved WITHOUT activation.
+- **Non-effects (§9, binding):** ECOS-F:18 NOT opened; WS-S/WS-I NOT
+  activated; ECOS-G NOT opened/chartered; P5-R NOT implemented; no Lattice
+  product, service, identity, security-policy, protected-surface or pin
+  change; no standing successor concern discharged; no standing pause lifted;
+  no remote push; the wider ECOS programme NOT closed.
+
+**Posture:** ECOS-F:17 CLOSED (with carried successor obligations); ECOS-F:18
+NOT opened; ECOS-G NOT opened/chartered; WS-S ACTIVE·uncommenced (F:18);
+thirteen standing pauses UNLIFTED. Session-log §74; tranche-map
+`:17-final-closure-01`; registry refresh-468 (ECOS row dated update — tranche
+closure is a lifecycle change; prior row text preserved). NO remote push;
+combined return then **STOP at Authority review** — the next controlled gate
+is a separately governed ECOS-F:18 opening instrument, NOT authorised by this
+closure commission.
