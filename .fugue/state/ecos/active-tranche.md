@@ -142,6 +142,55 @@ thirteen standing pauses UNLIFTED. Session-log §4; tranche-map
 recording only). NO remote push; STOP at Authority review — awaiting F18-1
 and/or the deduplicated CLI/CI successor commission if issued.
 
+### 2026-12-24 — AUTHORITY ACKNOWLEDGEMENT RECORDED; F18-1 IMPLEMENTATION
+COMMISSION RESERVED AS DRAFT / NOT ISSUED:
+
+**Authority acknowledgement recorded verbatim** at
+`Tranche-18-Trust-Service-Registry/AUTHORITY-ACK-ECOS-F-18-REVIEW-RECORDING-RECEIPT-01.md`
+— **Disposition: GREEN / ACCEPT AUTHORITY REVIEW RECORDING / IMPLEMENTATION
+RESERVED.** Confirms the review recording at `0e6a54d3` and the confirmed
+programme-state table (ECOS-F:18 OPEN / ACTIVE · F18-0 ACCEPTED GREEN · WS-S
+architecture RATIFIED · P5-R MSS-01..10 ACCEPTED as design baseline · WS-I
+ADR architecture ACCEPTED, U-1..U-4 reserved · CLI-SEC Option C RATIFIED ·
+F18-1..F18-5 NOT RELEASED · CLI/CI successor DRAFT / NOT ISSUED · ECOS-G NOT
+OPENED / NOT CHARTERED). Expressly: **"the accepted design does not
+constitute implementation authority."** Ten outstanding obligations bind all
+future implementation planning (WS-S identity/credential/service-account
+foundations; storage separation; Argon2id and governed credential lifecycles;
+direct vs delegated execution; MSS-01..10; Option C; R-1..R-7 incl. LAN-IP
+egress; TS-01..16; U-1..U-4 for affected registry slices; thirteen pauses and
+protected-surface restrictions).
+
+**F18-1 Implementation Commission and Acceptance Checklist recorded verbatim
+as DRAFT / NOT ISSUED / RESERVED** at
+`Tranche-18-Trust-Service-Registry/DRAFT-AUTHORITY-ECOS-F-18-F18-1-IDENTITY-CREDENTIAL-AND-SERVICE-ACCOUNT-IMPLEMENTATION-AND-ACCEPTANCE-CHECKLIST-RESERVED-01.md`
+— Instrument 1 AUTHORITY-ECOS-F-18-F18-1-IDENTITY-CREDENTIAL-AND-SERVICE-ACCOUNT-IMPLEMENTATION-01
+(DRAFT / NOT ISSUED) + Instrument 2 AUTHORITY-ECOS-F-18-F18-1-ACCEPTANCE-CHECKLIST-01
+(DRAFT / BINDING UPON COMMISSION ISSUANCE). Final disposition in the draft:
+**"F18-1: DRAFT / READY FOR AUTHORITY ISSUANCE."** Execution trigger is formal
+issuance (§1.2; §12 "Record F18-1 as RELEASED / IN EXECUTION") — NOT performed.
+Reserved content: scope F18-1-A..F18-1-E (storage separation; Argon2id
+lifecycle; API-key/PAT foundations; first-class service accounts;
+fail-closed authentication, no privileged anonymous fallback); Option C reuse
+with ~/.lattice / --profile / CI-credential / CLI-migration excluded (CLI/CI
+successor); R-1 `WS_D_LLM_*` LAN-IP egress corrective destination (bounded
+correction; broader change = STOP); milestones F18-1.0..F18-1.4; gates
+F18-1-AC-01..20; 28-case test matrix (ID/PW/KEY/SA/GOV/REG); deliverables
+F18-1-D1..D8; §11 material-conflict STOP conditions; SEC-01..16 / TS-01..16
+crosswalk without duplicated tests. Drafting performed by the Authority — the
+prior "prepare the F18-1 commission" recommendation is thereby satisfied of
+record.
+
+**Posture:** ECOS-F:18 OPEN · ACTIVE · F18-0 ACCEPTED GREEN; acknowledgement
+RECORDED; **F18-1 DRAFT / RESERVED PENDING ISSUANCE — NOT RELEASED, NOT
+EXECUTED**; F18-2..F18-5 NOT RELEASED; CLI/CI successor DRAFT / NOT ISSUED;
+ECOS-G NOT opened/chartered; thirteen pauses UNLIFTED; lattice untouched
+`d50c2f8`. Session-log §5; tranche-map `:18-f18-1-draft-01`; registry
+refresh-474 (row unchanged — acknowledgement + draft recording, no lifecycle
+change). NO remote push; STOP at Authority review — awaiting formal issuance
+of F18-1 and/or the deduplicated CLI/CI successor commission as separate
+Authority acts.
+
 ## DECOR anchor
 
 DECOR-ECOS.F-18 — rulings R-18-1..R-18-10 of record at
