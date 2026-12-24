@@ -4,7 +4,7 @@ Authority: figurativelycthulhu
 Executor: Zed (FM-M7 Fugue-Fast)
 Register instrument: ADDENDUM 01 — AUTHORITY-ECOS-F-18-F18-5-SECURITY-RISK-REGISTER-AND-FUTURE-CONCERN-CROSS-REFERENCE-01 (ISSUED / BINDING / OPERATIVE under AUTHORITY-ECOS-F-18-F18-5-FINAL-IMPLEMENTATION-RELEASE-01)
 Created: 2026-12-24 (F18-5.0, upon issuance)
-Last review: 2026-12-24 — F18-5.0 entry (F18-5 milestone return will re-review)
+Last review: 2026-12-24 — F18-5 material-conflict STOP (SEC-013 added additively; F18-5 milestone return withheld pending Authority adjudication)
 
 ## Register purpose
 
@@ -38,6 +38,7 @@ Rules of record:
 | LATTICE-F18-SEC-010 | Production federation security controls | HIGH (surface not implemented) | NOT IMPLEMENTED / SUCCESSOR-REQUIRED |
 | LATTICE-F18-SEC-011 | Registry publisher authenticity not independently established at record level (SHA-256 integrity ≠ authenticity) | MEDIUM | CARRIED |
 | LATTICE-F18-SEC-012 | Standing AB-3 exclusion-plane condition (TestAbsenceGoldenEstate) | LOW (non-security-weakening, carried unwaived) | CARRIED / NOT WAIVED |
+| LATTICE-F18-SEC-013 | Registry duplicate same-revision republication not idempotent under the process clock (F18-5 material conflict) | LOW (availability/correctness; zero security impact) | OPEN / AUTHORITY ADJUDICATION REQUIRED |
 
 Severity note: SEC-010 severity reflects the risk class of the unimplemented
 production surface (federation exposure), not a defect in the implemented PoC.
@@ -62,8 +63,8 @@ No HIGH/CRITICAL residual risk exists on any implemented F18-1..F18-4 surface.
 | Destination | ED-29 — Registry Family Federation Model (`.fugue/future/ED-29-registry-family-federation-model.md`), the related registry/Mesh distributed-concern surface |
 | Forward reference | ED-29 cross-reference note (added 2026-12-24) — pending formal successor scheduling |
 | Back-reference | ADDED — ED-29 cross-reference note cites LATTICE-F18-SEC-001 and this register (2026-12-24) |
-| Closure evidence | None — OPEN / CARRIED; F18-5 RISK5-01..03 execution feeds reassessment |
-| Last review | 2026-12-24 — F18-5.0 |
+| Closure evidence | None — OPEN / CARRIED; F18-5 RISK5-01..03 executed (same-name principals distinct, no remote principal substitution, credential-owner binding) but the full §F18-5-F reassessment was NOT completed at the material-conflict STOP; executed evidence does not justify a severity reduction |
+| Last review | 2026-12-24 — F18-5 material-conflict STOP (disposition unchanged MEDIUM / CARRIED) |
 
 ### LATTICE-F18-SEC-002 — TM4-10 Partition-induced stale trust
 
@@ -82,8 +83,8 @@ No HIGH/CRITICAL residual risk exists on any implemented F18-1..F18-4 surface.
 | Destination | ED-29 — Registry Family Federation Model (`.fugue/future/ED-29-registry-family-federation-model.md`) |
 | Forward reference | ED-29 cross-reference note (added 2026-12-24) — pending formal successor scheduling |
 | Back-reference | ADDED — ED-29 cross-reference note cites LATTICE-F18-SEC-002 and this register (2026-12-24) |
-| Closure evidence | None — OPEN / CARRIED; F18-5 MR5/RISK5 execution feeds reassessment |
-| Last review | 2026-12-24 — F18-5.0 |
+| Closure evidence | None — OPEN / CARRIED; F18-5 MR5-07..10 / RISK5-04..05 executed (revocation during partition survives recovery, trust expiry enforced, recovery reauthenticates and reevaluates) but the full §F18-5-F reassessment was NOT completed at the material-conflict STOP; residual revocation-lag exposure unchanged |
+| Last review | 2026-12-24 — F18-5 material-conflict STOP (disposition unchanged MEDIUM / CARRIED) |
 
 ### LATTICE-F18-SEC-003 — CI-SEC-01..12 operational adoption prerequisites
 
@@ -222,8 +223,8 @@ No HIGH/CRITICAL residual risk exists on any implemented F18-1..F18-4 surface.
 | Destination | DESTINATION UNASSIGNED / AUTHORITY DETERMINATION REQUIRED — candidate holding area `.fugue/future/unestablished` |
 | Forward reference | `.fugue/future/unestablished/future-concerns.md` register note (added 2026-12-24) — pending backlink |
 | Back-reference | PENDING — reciprocal reference recorded in the unestablished holding area (2026-12-24); condition remains OPEN until a formal successor concern exists |
-| Closure evidence | None — CARRIED; F18-5 PS5-09 execution feeds reconciliation |
-| Last review | 2026-12-24 — F18-5.0 |
+| Closure evidence | None — CARRIED; F18-5 PS5-09 executed and recorded the concrete gaps PR-1 (no request-correlation identifier), PR-2 (refused admissions carry no principal identifiers) and PR-5 (GovernanceGrantsUsed not in the durable mesh audit schema) as t.Logf observations — never manufactured (see the F18-5 material-conflict STOP return §3) |
+| Last review | 2026-12-24 — F18-5 material-conflict STOP (disposition unchanged CARRIED) |
 
 ### LATTICE-F18-SEC-010 — Production federation security controls
 
@@ -262,8 +263,8 @@ No HIGH/CRITICAL residual risk exists on any implemented F18-1..F18-4 surface.
 | Destination | DESTINATION UNASSIGNED / AUTHORITY DETERMINATION REQUIRED — candidate holding area `.fugue/future/unestablished` |
 | Forward reference | `.fugue/future/unestablished/future-concerns.md` register note (added 2026-12-24) — pending backlink |
 | Back-reference | PENDING — reciprocal reference recorded in the unestablished holding area (2026-12-24); condition remains OPEN until a formal successor concern exists |
-| Closure evidence | None — CARRIED; F18-5 RI5-03/TM5-07 execution feeds reassessment |
-| Last review | 2026-12-24 — F18-5.0 |
+| Closure evidence | None — CARRIED; F18-5 RI5-03/TM5-07 EXECUTED: a structurally valid, correctly digested record from an unauthorised publisher is refused (mandatory security-negative condition satisfied); the distinction integrity ≠ authenticity is demonstrated on the implemented surface |
+| Last review | 2026-12-24 — F18-5 material-conflict STOP (disposition unchanged MEDIUM / CARRIED) |
 
 ### LATTICE-F18-SEC-012 — Standing AB-3 exclusion-plane condition
 
@@ -285,12 +286,33 @@ No HIGH/CRITICAL residual risk exists on any implemented F18-1..F18-4 surface.
 | Closure evidence | None — CARRIED / NOT WAIVED |
 | Last review | 2026-12-24 — F18-5.0 |
 
-## Reconciliation status summary (F18-5.0 entry)
+### LATTICE-F18-SEC-013 — Registry duplicate same-revision republication not idempotent under the process clock
 
-- Risks registered: 12 (minimum inventory per ADDENDUM 01 §5 plus two evidence-derived concerns SEC-011 and SEC-012).
+| Field | Value |
+|---|---|
+| Risk ID | LATTICE-F18-SEC-013 |
+| Title | F18-5 material conflict: duplicate same-revision republication through the node boundary is not idempotent under the process clock — the publisher's own live record quarantines itself as ResolutionConflicting |
+| Origin | F18-5 material-conflict STOP under commission §2 / §19 (`F18-5-MATERIAL-CONFLICT-STOP-RETURN-01.md`, this tranche's commission directory); reproduced by TestRI507DuplicatePublicationDeterministic; test-infrastructure commit of record lattice 9d370b0; product baseline f6c1663 untouched |
+| Affected surface | `internal/distregistry` — Publish re-stamps `PublishedAt = opts.Now.UTC()` and recomputes the digest on every publication call (store.go ~L127); admitLocked compares digests at equal revision and calls writeConflict on difference (sync.go ~L160-172). Accepted F18-4 contract REG4-07 evidence does not generalise under a non-fixed clock; touches F18-5-AC-17 duplicate leg, RI5-07 and SYNC-04 |
+| Security consequence | NONE — fail-closed quarantine; no authority creation, no revocation bypass, no anti-rollback weakening, no secret exposure. Availability/correctness only: a node republicating its own identical record degrades its own live record into conflict state |
+| Current mitigation | Fail-closed conflict quarantine with preserved conflict evidence; anti-rollback and terminal-revocation guards verified untouched; the defect is captured by an executed deterministic reproduction test |
+| Residual severity | LOW (availability/correctness; zero security impact on implemented surfaces) |
+| Current disposition | OPEN / AUTHORITY ADJUDICATION REQUIRED |
+| Authority decision | OUTSTANDING — material-conflict STOP issued; no bounded corrective instrument granted; no product modification to `internal/distregistry` authorised without one; no GREEN/AMBER/RED milestone return issued |
+| Required corrective action | Under a separate bounded corrective instrument: disposition equal-revision duplicates in Publish BEFORE the PublishedAt re-stamp and digest recompute (or treat semantic-identical equal-revision republication as Duplicate preserving the existing record); conflicting content at equal revision MUST still quarantine; stale revisions MUST still be rejected; terminal-revocation guards MUST remain untouched; REG4-07/RI5-07/SYNC-04/AC-17 evidence then re-executed under the process clock |
+| Destination | DESTINATION UNASSIGNED / AUTHORITY DETERMINATION REQUIRED — corrective instrument and successor concern not established; candidate holding area `.fugue/future/unestablished` |
+| Forward reference | `.fugue/future/unestablished/future-concerns.md` register note (added 2026-12-24) — pending backlink |
+| Back-reference | PENDING — reciprocal reference recorded in the unestablished holding area (2026-12-24); condition remains OPEN until a corrective concern/instrument exists |
+| Closure evidence | None — OPEN; closure requires the corrective implementation, re-executed REG4-07/RI5-07/SYNC-04 evidence and Authority acceptance |
+| Last review | 2026-12-24 — F18-5 material-conflict STOP |
+
+## Reconciliation status summary (F18-5 material-conflict STOP)
+
+- Risks registered: 13 (minimum inventory per ADDENDUM 01 §5, plus evidence-derived concerns SEC-011, SEC-012 and the F18-5 material conflict SEC-013 added additively).
 - Bidirectional references COMPLETE: SEC-001, SEC-002, SEC-006, SEC-007 (ED-29 cross-reference note added 2026-12-24).
-- Bidirectional references PENDING formal successor: SEC-003, SEC-004, SEC-005, SEC-008, SEC-009, SEC-010, SEC-011 — reciprocal notes recorded in `.fugue/future/unestablished/future-concerns.md` (allowed destination per ADDENDUM 01 §3); conditions remain OPEN until formal successor concerns exist.
+- Bidirectional references PENDING formal successor: SEC-003, SEC-004, SEC-005, SEC-008, SEC-009, SEC-010, SEC-011, SEC-013 — reciprocal notes recorded in `.fugue/future/unestablished/future-concerns.md` (allowed destination per ADDENDUM 01 §3); conditions remain OPEN until formal successor concerns exist.
 - Cross-reference only: SEC-012 (existing AB-3 disposition governs, unchanged).
 - No risk CLOSED. No risk silently waived or omitted. Destinations not invented.
+- SEC-013 is the recorded index entry for the F18-5 material-conflict STOP; the milestone return (GREEN/AMBER/RED) and deliverables D1..D12 are WITHHELD pending Authority adjudication.
 
 *End of register.*
