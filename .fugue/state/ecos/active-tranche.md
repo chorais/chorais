@@ -445,6 +445,19 @@ GREEN; STOP at Authority review.**
 - **Scratch receipt:** chorais scratch 23 pre-existing entries preserved (incl. both flagged `*ALL_DELIVERABLES.md` aggregates) + the new 9-file F18-2 instrument corpus; lattice 27 scratch untouched; protected surfaces (docs/adr/, tests/results/**, pins), F:17 baseline tag `d50c2f8` and thirteen pauses intact.
 - **Posture:** ECOS-F:18 OPEN · ACTIVE · F18-0/F18-1 ACCEPTED GREEN · CLI/CI-1 ACCEPTED GREEN WITH CARRIED QUALIFICATIONS · **F18-2 EXECUTED — MILESTONE RETURN RED — STOP** · F18-3..F18-5 NOT RELEASED · CLI/CI-2 RESERVED for F18-3 · ECOS-G NOT OPENED / NOT CHARTERED. Per-path staging; local commit; NO push. **Next Authority gate: the F18-2 milestone return review — STOP at that review.**
 
+### 2026-12-24 — F18-2 MATERIAL-CONFLICT RETURN REVIEWED — BOUNDED PASSWORD-VERIFICATION CORRECTIVE RELEASE ISSUED:
+
+- **Disposition of record: ISSUED / OPERATIVE — RED RETURN ACCEPTED / MATERIAL DEFECT CONFIRMED / BOUNDED CORRECTIVE IMPLEMENTATION AUTHORISED / F18-2 ACCEPTANCE RESERVED — STOP AT AUTHORITY REVIEW.** Recorded verbatim at
+  `ECOS-F/AUTHORITY-ECOS-F-18-F18-2-PASSWORD-VERIFICATION-CORRECTIVE-RELEASE-01/AUTHORITY-ECOS-F-18-F18-2-PASSWORD-VERIFICATION-CORRECTIVE-RELEASE-RECORDED-VERBATIM-01.md` with receipt/verification at
+  `AUTHORITY-ECOS-F-18-F18-2-PASSWORD-VERIFICATION-CORRECTIVE-RELEASE-RECEIPT-01.md`.
+- **Review determinations:** F18-2 RED return ACCEPTED AS ACCURATE (19/20 gates + AC-13 BLOCKED · 45/46 CK · 47/48 matrix · zero unexplained regressions · zero protected-surface violations · no weakened security-negative tests).
+  `VerifyPassword` defect CONFIRMED (verification success conflated with needsRehash; correct password under 64MiB/t3/p2 returns `(false, nil)`; F18-1 tests masked it with 8MiB/t1/p1).
+- **Corrective scope:** minimal F18-1 password-verification result correction — preferred contract `PasswordVerificationResult{Verified, NeedsRehash}`; separation mandatory (correct ⇒ Verified true, incorrect ⇒ Verified false, rehash independently reported, malformed verifier ⇒ typed failure; a correct password must never be reported incorrect merely because its parameters are current); caller/test inspection first; ambiguous-Boolean retention not permitted merely to avoid a justified API correction.
+- **Acceptance framework:** 12 gates PW-COR-01..12 · 12-test matrix PWX-01..12 · GREEN = 12/12 PASS · no reduced-work-factor substitution as sole evidence for production-default correctness.
+  Post-correction: SEC2-01 PASS; no new unexplained failures; F18-1/CLI/CI-1/F18-2 populations preserved; `TestAbsenceGoldenEstate` still attributed (outside scope). §7 restrictions binding; broader change ⇒ STOP.
+- **Scratch receipt:** chorais scratch 24 = 23 pre-existing + ONE new flagged untracked `F18-2-ALL_DELIVERABLES.md` (external-provenance aggregate referenced by the Authority review §1; preserved untouched, NOT staged, flagged for adjudication alongside the `F18-1`/`F18-CLI` aggregates). Entry baselines verified: lattice `e6ed43b` (tag `d50c2f8` intact, 27 scratch); chorais `5888fa1d`; F18-1 `48b055d` verified as ancestor.
+- **Posture:** ECOS-F:18 OPEN · ACTIVE · F18-0/F18-1 ACCEPTED GREEN · CLI/CI-1 ACCEPTED GREEN WITH CARRIED QUALIFICATIONS · F18-2 RED RETURN ACCEPTED · **CORRECTIVE RELEASE ISSUED / OPERATIVE — EXECUTION COMMENCED** · SEC2-01/CK-34/AC-13 REMAIN BLOCKED UNTIL VERIFIED · F18-2 GREEN ACCEPTANCE RESERVED · F18-3..F18-5 NOT RELEASED · CLI/CI-2 RESERVED for F18-3 · ECOS-G NOT OPENED / NOT CHARTERED · thirteen pauses UNLIFTED. Per-path staging; local commit; NO push. **Next Authority gate: the corrective evidence return — STOP at that review.**
+
 ## DECOR anchor
 
 DECOR-ECOS.F-18 — rulings R-18-1..R-18-10 of record at
