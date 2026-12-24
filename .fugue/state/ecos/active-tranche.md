@@ -242,3 +242,49 @@ chartered; WS-S ACTIVE·uncommenced; thirteen standing pauses UNLIFTED. This
 section changes planning posture only; no lifecycle state change; no row
 mutation. Session-log §72; tranche-map `:17-authority-review-01`; registry
 refresh-466 (row unchanged). NO remote push; STOP at Authority review.
+
+### 2026-12-24 — AUTHORITY-ECOS-F-17-WSG-FINAL-WORKSTREAM-CLOSURE-01
+EXECUTED: WS-G CLOSED / GREEN WITH CARRIED SUCCESSOR OBLIGATIONS (dated
+additive section; prior sections preserved verbatim)
+
+The retransmitted ISSUED / OPERATIVE instrument was recorded verbatim at
+`ECOS-F/AUTHORITY-ECOS-F-17-WSG-FINAL-WORKSTREAM-CLOSURE-01/INSTRUMENT-RECORDED-VERBATIM-01.md`
+and executed as a recording-only governance closure (no Lattice product
+changes). Entry conditions §2 verified 10/10 (HEAD `c25269c4`; assessment
+`ed89851f` ancestor; WS-G commission/disposition chain complete; WSG-C11
+Outcome B ACCEPTED; WSG-CLOSE-P1 DISCHARGED via WSG-PRES-D1 / PRES-G1..G10
+10/10 with remote-verified pushes; G10 accepted; AD-DP-1..4 and DP-1..6
+ACCEPTED · COMPLETE; reservations recorded; no material conflict; scratch
+inventoried). Closure gates WSG-CL-01..10 = 10/10 PASS (gate matrix at
+`WSG-CL-CLOSURE-RECORD-01.md`).
+
+**WS-G: CLOSED / GREEN WITH CARRIED SUCCESSOR OBLIGATIONS** (dated
+supersession of the CLOSURE-READY posture; historical status records
+preserved verbatim — nothing rewritten).
+
+- **Carried successor ledger (§5) preserved WITHOUT activation:** P5-R
+  GOVERNANCE-GATED / NOT IMPLEMENTED; WS-S → ECOS-F:18 Trust Fabric; WS-I →
+  ECOS-F:18 Distributed Registry and Mesh; DP-4 preserved future
+  documentation obligation; DP-6/DP-10, ISR-1..5, CF-PFR-1, DR-1..10
+  preserved; X-5/X-6/G1 and CF-WSG-4/5 reserved/standing. No concern is
+  discharged merely by WS-G closure; no successor is activated.
+- **Non-effects (§7, binding):** ECOS-F:17 NOT closed; ECOS-F:18 NOT opened;
+  ECOS-G NOT opened/chartered; P5-R NOT implemented; WS-S/WS-I NOT activated;
+  no Lattice product, service, security, protected-surface, pin or
+  admission-contract change; no standing pause lifted; no remote push.
+- **Chained execution:** instrument §6 Step 5 directs STOP at Authority
+  review, but the contemporaneously issued
+  AUTHORITY-ECOS-F-17-FINAL-TRANCHE-CLOSURE-AND-F18-TRANSITION-01 §10
+  explicitly pre-authorises executing the F:17 closure recording immediately
+  after satisfying its entry conditions, without another routine Authority
+  decision. On that explicit pre-authorisation the executor proceeds to the
+  F:17 closure commission and delivers one combined Authority return.
+
+**Posture:** WS-G CLOSED (with carried successor obligations); ECOS-F:17
+ACTIVE — closure recording pending under
+AUTHORITY-ECOS-F-17-FINAL-TRANCHE-CLOSURE-AND-F18-TRANSITION-01; ECOS-F:18
+NOT opened; ECOS-G NOT opened/chartered; WS-S ACTIVE·uncommenced; thirteen
+standing pauses UNLIFTED. Session-log §73; tranche-map
+`:17-wsg-final-closure-01`; registry refresh-467 (row unchanged — workstream
+closure inside the active tranche). NO remote push; combined return then STOP
+at Authority review.
