@@ -480,6 +480,14 @@ GREEN; STOP at Authority review.**
 - **Authorisation character: GOVERNANCE-RECORDING ONLY** — no additional Lattice implementation changes (lattice HEAD remains `dd87774`); 6 paths staged per-path; scratch preserved; local commit; NO push.
 - **Posture:** ECOS-F:18 OPEN · ACTIVE · F18-0/F18-1/CLI-CI-1 ACCEPTED GREEN · **F18-2 ACCEPTED GREEN / CLOSED** · F18-3 NOT RELEASED / NEXT CANDIDATE · CLI/CI-2 RESERVED for F18-3 · F18-4/F18-5 NOT RELEASED · ECOS-G NOT OPENED / NOT CHARTERED · thirteen pauses UNLIFTED · standing AB-3 failure CARRIED / NOT WAIVED. **STOP PENDING THE NEXT AUTHORITY ISSUANCE — the F18-3 secure-service implementation commission.**
 
+### 2026-12-24 — IMPLEMENTATION-MOVEMENT GRANT RECORDED — F18-3 COMMISSION PACKAGE DRAFTED / READY FOR ISSUANCE:
+
+- **Grant of record:** Authority postscript recorded verbatim — "Auhtority is granted to move towards implmentation directly" (`...CLOSURE-ADDENDUM-IMPLEMENTATION-MOVEMENT-GRANT-01.md` at the F18-2 closure instrument dir).
+- **Conflict adjudication:** grant (later act, same transmission) supersedes disposition §7 STOP for the limited purpose of F18-3 movement; it does NOT constitute an F18-3 commission (none exists; §6 requires the commission to address the eleven successor obligations) and does NOT authorise self-issuance — issuance remains a signed Authority act binding recorded texts (F18-1/F18-2 precedent).
+- **Grant executed:** complete F18-3 P5-R Secure Service Foundation package drafted and recorded immediately — `DRAFT-AUTHORITY-ECOS-F-18-F18-3-P5-R-SECURE-SERVICE-FOUNDATION-IMPLEMENTATION-COMMISSION-AND-ACCEPTANCE-RESERVED-01.md`: commission (scope F18-3-A..E: fail-closed admission with R-1 posture projected; F18-1 authentication projection; F18-2 delegated-execution semantics with revocation at the boundary; per-request effective-authority + attribution; CLI/CI-2 activation incl. TS-15, CLI-T02, R-CLI1-4 reassessment) + 20 gates F18-3-AC-01..20 + 44 CK + 46-case matrix (ADM/SVC/DEX/EFF/ATTR/INT/SEC3/REG3). Stages F18-3.0..3.5.
+- **Boundaries:** F18-4/F18-5 NOT RELEASED; ECOS-G NOT OPENED; no Lattice changes until issuance (lattice HEAD `dd87774`); pauses binding; standing AB-3 failure carried.
+- **Posture:** F18-0/F18-1/CLI-CI-1 ACCEPTED GREEN · F18-2 ACCEPTED GREEN / CLOSED · **F18-3 DRAFTED / READY FOR ISSUANCE** · implementation proceeds directly upon issuance to the milestone return. Per-path staging; local commit; NO push.
+
 ## DECOR anchor
 
 DECOR-ECOS.F-18 — rulings R-18-1..R-18-10 of record at
