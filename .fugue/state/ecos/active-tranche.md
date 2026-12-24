@@ -385,6 +385,28 @@ GREEN; STOP at Authority review.**
   thirteen pauses UNLIFTED · lattice `4d149ff` (3 commits over intact `d50c2f8`) · chorais at `99d6a765`
   + this recording. **STOP — no F18-2..F18-5, CLI/CI-2, or ECOS-G work authorised or commenced.**
 
+### 2026-12-24 — AUTHORITY REVIEW OF THE CLI/CI-1 MILESTONE RECORDED — CLI/CI-1 ACCEPTED GREEN WITH CARRIED QUALIFICATIONS:
+
+- **Disposition of record:** GREEN / ACCEPT CLI/CI-1 WITH CARRIED QUALIFICATIONS / IMPLEMENTATION COMPLETE / CLI/CI-2 RESERVED. Combined Authority transmission recorded verbatim at Tranche-18-Trust-Service-Registry/
+  `AUTHORITY-REVIEW-ECOS-F-18-CLI-CI-1-MILESTONE-AND-F18-2-DRAFT-RECORDED-VERBATIM-01.md` (review header → F18-2 commission Instruments 1–3 → review body §1..8) with receipt at
+  `AUTHORITY-REVIEW-ECOS-F-18-CLI-CI-1-MILESTONE-RECEIPT-01.md`.
+- **Acceptance:** CLI1-AC-01..18 = 18/18 PASS · checklist 61/61 · matrix 52/52 · TM-01..16 complete · zero new regressions · zero protected-surface violations · lattice `4d149ff` accepted as the definitive
+  implementation record · preservation (tag `d50c2f8`, ADRs, pauses, scratch) verified intact.
+- **CI safeguards — qualified acceptance of record:** CI-SEC-01..12 **ACCEPTED AS RECONCILED, NOT CERTIFIED AS RUNNING CI CONTROLS** (no CI workflow exists; controls are binding prerequisites for
+  future CI adoption, never representable as operational CI controls).
+- **Deferred obligations:** TS-15 (real authenticated CLI-to-service integration) and CLI-T02 (protected commands require valid profiles) DEFERRED to CLI/CI-2 / F18-3 — never passing during CLI/CI-1.
+- **Regression:** 1827 PASS / 3 SKIP / 1 standing failure (`TestAbsenceGoldenEstate` — attributed, unwaived, carried) + 1657 subtests; no new regression.
+- **Threat model:** TM-01..16 accepted with R-CLI1-1..4 dispositions; R-CLI1-4 LOW-now-HIGH-if-CI-adopted — **reassessment required before CI adoption or authenticated service exposure.**
+- **Recording authorisation (review §7) EXECUTED:** receipt + state-lane updates + local per-path commit; F:17 baseline tag intact; thirteen pauses UNLIFTED; NO push.
+- **F18-2 DRAFT RESERVED:** three F18-2 instruments (delegation and Trust Fabric commission + acceptance checklist + test matrix) recorded verbatim — **DRAFT / NOT ISSUED / RESERVED**; execution trigger
+  = formal issuance; the commission's "Recommended next action" is an Authority next action, NOT executed; **no F18-2.0 work commenced; no lattice changes this session.** Baselines for eventual
+  issuance verification: F18-0 `0fcfc303` · F18-1 `48b055d`+`f3edf0e` · CLI/CI-1 `4d149ff` · governance `29dfa3d2`+`69d54804`.
+- **Scratch delta receipt:** chorais scratch 23 = 22 recorded + ONE flagged new untracked `F18-CLI-ALL_DELIVERABLES.md` (external provenance aggregate of the recorded `ECOS-F18-CLI1-*` corpus;
+  preserved untouched, flagged for Authority adjudication, consistent with the still-flagged `F18-1-ALL_DELIVERABLES.md` precedent).
+- **Posture:** ECOS-F:18 OPEN · ACTIVE · F18-0 ACCEPTED GREEN · F18-1 ACCEPTED GREEN · **CLI/CI-1 ACCEPTED GREEN WITH CARRIED QUALIFICATIONS (recorded)** · CLI/CI-2 RESERVED for F18-3 ·
+  **F18-2 DRAFT / RESERVED pending formal issuance** · F18-2..F18-5 NOT RELEASED · ECOS-G NOT OPENED / NOT CHARTERED · thirteen pauses UNLIFTED. **STOP — awaiting the F18-2 issuance act; no F18-2
+  execution performed.**
+
 ## DECOR anchor
 
 DECOR-ECOS.F-18 — rulings R-18-1..R-18-10 of record at
