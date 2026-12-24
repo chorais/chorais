@@ -89,6 +89,59 @@ Results location: `tests/results/ECOS/ECOS-F/Tranche-18-Trust-Service-Registry/`
 - All thirteen standing pauses UNLIFTED; no inherited concern silently
   retired or activated.
 
+## Dated Additive Record
+
+### 2026-12-24 — AUTHORITY REVIEW OF THE ECOS-F:18 OPENING AND F18-0 DESIGN RECORDED:
+
+**Review recorded verbatim** at
+`Tranche-18-Trust-Service-Registry/AUTHORITY-REVIEW-ECOS-F-18-OPENING-AND-F18-0-DESIGN-RECEIPT-01.md`
+(executor receipt determinations included). **Disposition: GREEN / ACCEPT OPENING
+AND DESIGN / RATIFY SECURITY ARCHITECTURE DIRECTION / IMPLEMENTATION RESERVED.**
+
+- **Opening and design ACCEPTED** as three distinct activities: F:18 opening
+  (`71c160bc`, ENT 10/10) · F18-0 design (`0fcfc303`, 26/26 PASS) · CLI-SEC
+  assessment (`db8266ce`, 12/12 PASS). Records historically intact; additive
+  acceptance recording only — no supersession of any accepted record.
+- **Architecture determinations (governing design baseline of record):** WS-S —
+  identity/authority/knowledge storage logically separate; Argon2id preferred
+  (D-1); user and service principals distinct; direct vs delegated execution
+  separate authority modes (D-2); authentication establishes identity,
+  governance evaluates authority. P5-R — **MSS-01..10 ACCEPTED AS DESIGN
+  BASELINE; design prerequisite DISCHARGED; P5-R implementation NOT RELEASED**;
+  contract must be verified through implementation tests before network
+  exposure is accepted. WS-I — ADR-governed Distributed Registry design
+  ACCEPTED; U-1..U-4 remain visible and must be dispositioned before affected
+  implementation slices.
+- **CLI-SEC Option C RATIFIED** (L1 in-process credential-free · L2 ephemeral
+  governed principals · L3 real security enforcement · L4 anonymous only where
+  the accepted contract permits); TS-01..16 remain binding future requirements;
+  risks R-1..R-7 remain CARRIED — acceptance is not remediation; R-1
+  (WS_D_LLM_* LAN-IP default egress) keeps its F18-1 corrective destination.
+- **CLI/CI successor: RETAINED / REQUIRE DEDUPLICATED ISSUANCE** — future
+  commission reuses CLI-SEC-D1..D7 as baseline, focuses on CI-SEC-01..12 and
+  TM-01..16, establishes ~/.lattice / --profile architecture, reconciles
+  TS-01..16 with PROF-01..12; CLI-SEC instrument remains accepted and
+  historically intact; no silent supersession.
+- **Sequencing of record:** F18-0 ACCEPTED GREEN; F18-1..F18-5 NOT RELEASED;
+  CLI/CI successor DRAFT / NOT ISSUED. Next appropriate implementation
+  candidate: F18-1 (WS-S identity, credential and service-account
+  foundations), whose commission should incorporate MSS-01..10, the WS-S
+  storage-separation requirements, the accepted Option C architecture, the
+  R-1 egress concern, relevant security-negative tests and explicit
+  protected-surface gates.
+- **Executor governance note:** the review's next-controlled-action
+  recommendations (record acceptance; prepare F18-1 commission; prepare
+  CLI/CI successor commission) are RECORDED, NOT executed — instrument
+  drafting and issuance remain Authority acts; no F18-1 implementation and no
+  CLI/CI successor execution authorised by this review.
+
+**Posture:** ECOS-F:18 OPEN · ACTIVE · F18-0 ACCEPTED GREEN; F18-1..F18-5
+NOT RELEASED; CLI/CI successor DRAFT / NOT ISSUED; ECOS-G NOT opened/chartered;
+thirteen standing pauses UNLIFTED. Session-log §4; tranche-map
+`:18-opening-review-01`; registry refresh-473 (row unchanged — review
+recording only). NO remote push; STOP at Authority review — awaiting F18-1
+and/or the deduplicated CLI/CI successor commission if issued.
+
 ## DECOR anchor
 
 DECOR-ECOS.F-18 — rulings R-18-1..R-18-10 of record at

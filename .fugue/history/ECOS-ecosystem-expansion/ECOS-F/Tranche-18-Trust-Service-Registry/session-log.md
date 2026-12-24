@@ -84,3 +84,25 @@
 - **CLI-SEC-AC-ACCEPTANCE-MATRIX-01:** **CLI-SEC-AC-01..12 = 12/12 PASS, assessment-level GREEN, no material unresolved conflict** (AC-08 CI compatibility and AC-12 recording honestly marked design-level PASS with verification routed to F18-1 / the recording act — acceptable per instrument §6). **GREEN does not authorise implementation.**
 
 **Posture after CLI-SEC:** ECOS-F:18 OPEN · ACTIVE · F18-0 DESIGN COMPLETE (opening + CLI-SEC supplement). Pending Authority decisions: (1) minimum secure-service contract (MSS-01..10) acceptance — P5-R release precondition; (2) CLI-SEC test-security architecture acceptance; (3) F18-1..F18-5 phase releases, each separate. No implementation released. STOP at Authority review.
+
+## §4 — AUTHORITY REVIEW OF THE F:18 OPENING AND F18-0 DESIGN RECORDED — ALL THREE RECORDS ACCEPTED (2026-12-24)
+
+**Review recorded verbatim:** `AUTHORITY-REVIEW-ECOS-F-18-OPENING-AND-F18-0-DESIGN-RECEIPT-01.md` (this directory) with executor receipt determinations. **Disposition: GREEN / ACCEPT OPENING AND DESIGN / RATIFY SECURITY ARCHITECTURE DIRECTION / IMPLEMENTATION RESERVED.** Review-recording ONLY — no execution beyond recording; instrument drafting/issuance remain Authority acts.
+
+**Acceptances of record (three distinct activities, historically intact):**
+
+| Component | Result | Commit |
+|---|---|---|
+| F:18 opening | Entry conditions 10/10 verified | `71c160bc` |
+| F18-0 design | 26/26 PASS | `0fcfc303` |
+| CLI-SEC assessment | 12/12 PASS | `db8266ce` |
+
+**Architecture baseline of record:** WS-S — storage separation; Argon2id (D-1); distinct user/service principals; separate direct/delegated authority modes (D-2); Identity=Declared / Attribution=Recorded / Authority=Governance Evaluated. P5-R — **MSS-01..10 accepted as design baseline: the D-3 design prerequisite is DISCHARGED of record, but P5-R implementation remains NOT RELEASED** and must be verified through implementation tests before any network exposure is accepted. WS-I — ADR-governed Distributed Registry design accepted (ADR-0151..0159, taxonomy/family mapping, language-neutral Go/Python contract as governing implementation baseline); **U-1..U-4 remain visible and must be dispositioned before affected implementation slices.**
+
+**CLI-SEC: Option C RATIFIED** (four layers); TS-01..16 remain binding future implementation requirements; **R-1..R-7 remain CARRIED — acceptance is not remediation**; R-1 (`WS_D_LLM_*` LAN-IP default egress) keeps its F18-1 corrective destination.
+
+**CLI/CI successor: RETAINED / REQUIRE DEDUPLICATED ISSUANCE** — the Authority accepts the executor's overlap reconciliation; the future commission shall reuse CLI-SEC-D1..D7 as baseline, avoid repeating the command inventory and Option C comparison, focus on CI-SEC-01..12, complete TM-01..16, establish the `~/.lattice` profile architecture and `--profile` selection, establish developer-specific and CI-specific credential isolation, reconcile TS-01..16 with PROF-01..12, and produce a bounded implementation proposal. The executed CLI-SEC instrument remains accepted and historically intact; **no silent supersession authorised.**
+
+**Sequencing of record:** F18-0 ACCEPTED GREEN; F18-1..F18-5 NOT RELEASED; CLI/CI successor DRAFT / NOT ISSUED. Next appropriate implementation candidate: F18-1 (WS-S identity, credential and service-account foundations), whose commission should incorporate MSS-01..10, the WS-S storage-separation requirements, the accepted Option C architecture, the R-1 egress concern, relevant security-negative tests and explicit protected-surface gates.
+
+**Posture:** ECOS-F:18 OPEN · ACTIVE · F18-0 ACCEPTED GREEN. Tranche-map `:18-opening-review-01`; active-tranche dated additive section; INDEX refresh 473 (row unchanged). Per-path staging; local commit; NO push; STOP at Authority review — awaiting F18-1 and/or the deduplicated CLI/CI successor commission if issued.
