@@ -324,6 +324,67 @@ GREEN; STOP at Authority review.**
   NO push; **STOP — implementation executes under the issued commission; next routine gate is the
   CLI/CI-1 milestone return.**
 
+### 2026-12-24 — CLI/CI-1 IMPLEMENTATION EXECUTED — MILESTONE RETURN GREEN:
+
+- **CLI/CI-1.0..1.5 executed in full under the issued commission AUTHORITY-ECOS-F-18-CLI-CI-SECURITY-FOUNDATION-IMPLEMENTATION-01 (ISSUED / OPERATIVE) and its ISSUED / BINDING checklist-and-test-matrix direction. Milestone return: GREEN — STOP at Authority review.**
+- **Lattice implementation lane** — one local commit on top of the F18-1 baseline (`48b055d` + `f3edf0e`),
+  preservation baseline `d50c2f8` and tag intact; NO push; commit-integrity correction of record — the
+  initial `9b3924a` staged only 2/5 `internal/profile` files and was **amended to `4d149ff`
+  (`4d149ffa6e433111f029e23dd46e535051e1fc2c`) with all eight implementation paths** (8 files, 1968
+  insertions), verified by clean-`git worktree` `go build ./...` + both targeted suites ok; no content
+  change beyond the three missing files:
+  - **`4d149ff` — secure profile foundation and CLI profile selection (CLI/CI-1.1..1.3).** New
+    `internal/profile` package: `~/.lattice` default user-local root with a `LATTICE_HOME` override
+    accepted verbatim as the root plus path-traversal containment (CK-17/PROF-11 — override cannot
+    escape its boundary); named profiles outside the repository by default; 0600 non-secret metadata
+    separated from 0600 secret material and from identity records (per-profile IdentityStore at
+    `<root>/identities/<name>` reusing the F18-1 `internal/identity` store); profile names are identity
+    context, never authority (KindUser per profile, fixed test scope `lattice:test`, test environment,
+    720h default expiry, deterministic `PrincipalID(name)` across roots with isolation over
+    credential/secret material); create/delete/list with delete refusing without `-yes` and never
+    touching unrelated profiles; missing/malformed/revoked/suspended/expired all FAIL CLOSED with typed
+    ET-1 refusals — no silent fallback, no implicit privilege elevation, no default profile (without
+    `--profile`, commands run exactly as before). CLI (`cmd/lattice/profile.go` + `main.go`): global
+    `lattice profile` family + global `--profile` in dispatch; established exit-code convention
+    (usage 2, runtime refusal 1 `LATTICE: FAIL (profile): %v`); secrets never printed (reveal-once).
+    Developer test identities: crypto-secure reveal-once `latt_` credentials, independent CredentialID
+    per profile (TestCrossDeveloperIsolation — A's credential cannot authenticate against B's store);
+    expiry/rotation/revocation inherited from F18-1.
+  - **CI posture honesty (CLI/CI-1.4, CK-04/05):** no CI workflow exists in lattice (no `.github/`,
+    zero workflow files verified at entry) — CI-SEC-01..12 dispositioned at application level plus a
+    BINDING CI-ADOPTION SPECIFICATION (`ECOS-F18-CLI1-CI-SEC-SAFEGUARDS-RECONCILIATION-01.md`); CI
+    execution evidence NOT claimed — PROF-09/PROF-10 and CI-T01..12 dispositioned spec-bound; TS-15 and
+    CLI-T02 DEFERRED to CLI/CI-2 / F18-3, never reported passing.
+- **Threat model first (CLI/CI-1.0, AC-03):** TM-01..16 completed BEFORE security-sensitive
+  implementation (`ECOS-F18-CLI1-THREAT-MODEL-TM01-16-01.md`); residual register R-CLI1-1..4 (MEDIUM /
+  MEDIUM→LOW / MEDIUM / LOW-now-HIGH-if-CI-adopted) — **no HIGH/CRITICAL residual risk on any
+  implemented surface**; mitigation verification at `ECOS-F18-CLI1-THREAT-MITIGATION-CROSSWALK-01.md`
+  (per-threat verification columns + 9-group rollup).
+- **Evidence corpus (CLI1-D1..D8 + three named artefacts):** six files at
+  `ECOS-F/AUTHORITY-ECOS-F-18-CLI-CI-SECURITY-FOUNDATION-IMPLEMENTATION-01/` — THREAT-MODEL-TM01-16-01
+  (D2) · IMPLEMENTATION-CHECKLIST-01 (**CK-01..61: 49 PASS + 12 PASS/DISPOSITIONED spec-bound, 0
+  FAIL/BLOCKED**) · ACCEPTANCE-TEST-MATRIX-01 (**52/52: PROF 10 PASS + 2 DISPOSITIONED, CI-T 5 PASS + 7
+  DISPOSITIONED, NEG 12/12 PASS, CLI-T 7 PASS + 1 DEFERRED, REG 8/8 PASS; TS-01..16 crosswalk with
+  TS-15 DEFERRED**) · THREAT-MITIGATION-CROSSWALK-01 · CI-SEC-SAFEGUARDS-RECONCILIATION-01 (D5) ·
+  DELIVERABLES-INDEX-01 (§3 **AC-01..18 = 18/18 PASS**; §4 CLI/CI-2 handover; §5 **GREEN return**).
+  Disposition vocabulary: PASS / DEFERRED / DISPOSITIONED (spec-bound; never claims CI-execution
+  evidence).
+- **Regression:** targeted `GOPROXY=off go test ./cmd/lattice ./internal/profile` ok; vet/gofmt/`-race`
+  clean. Full suite `GOPROXY=off go test ./... -v` at `4d149ff`: **1831 top-level = 1827 PASS / 3 SKIP
+  (gated live-LLM, attributed) / 1 FAIL** — the standing `TestAbsenceGoldenEstate`, carried under its
+  governing authority, NOT waived/deleted/silently passing; 1657 subtests all passing; no new
+  regression; no security-negative test weakened; `docs/adr/` and `tests/results/**` untouched
+  (REG-T05/T06 by diff).
+- **Recording:** session-log §9; tranche-map `:18-cli-ci-1-milestone-01`; INDEX refresh 478 (ECOS row
+  unchanged). `cli1-evidence/` removed from lattice after the copy; lattice scratch returns to the
+  pre-existing set (implementation paths now tracked); chorais scratch 22 preserved incl. the flagged
+  `F18-1-ALL_DELIVERABLES.md` (remains flagged, untouched). Per-path staging; local commit; NO push.
+- **Posture:** ECOS-F:18 OPEN · ACTIVE · F18-0 ACCEPTED GREEN · F18-1 ACCEPTED GREEN · **CLI/CI-1
+  IMPLEMENTATION COMPLETE — MILESTONE RETURN GREEN, STOP AT AUTHORITY REVIEW** · CLI/CI-2 RESERVED for
+  F18-3 (handover in DELIVERABLES-INDEX §4) · F18-2..F18-5 NOT RELEASED · ECOS-G NOT opened/chartered ·
+  thirteen pauses UNLIFTED · lattice `4d149ff` (3 commits over intact `d50c2f8`) · chorais at `99d6a765`
+  + this recording. **STOP — no F18-2..F18-5, CLI/CI-2, or ECOS-G work authorised or commenced.**
+
 ## DECOR anchor
 
 DECOR-ECOS.F-18 — rulings R-18-1..R-18-10 of record at
