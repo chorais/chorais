@@ -564,6 +564,15 @@ GREEN; STOP at Authority review.**
 - **DUP-COR-12:** `LATTICE-F18-SEC-013` updated to **LOW / MITIGATED / PENDING AUTHORITY ACCEPTANCE** — NOT closed; the Authority determines final closure at the F18-5 milestone return; reciprocal unestablished holding note updated (backlink condition OPEN).
 - **Posture:** ECOS-F:18 OPEN · ACTIVE · F18-0..F18-4 ACCEPTED GREEN / CLOSED · **F18-5 CORRECTIVE COMPLETE — RESUMPTION PROCEEDING (F18-5.4 → F18-5.6)** · TM4-08 + TM4-10 MEDIUM / CARRIED · thirteen pauses UNLIFTED · AB-3 CARRIED / NOT WAIVED · ECOS-G NOT OPENED / NOT CHARTERED. **STOP AT THE FINAL F18-5 AUTHORITY REVIEW.**
 
+### 2026-12-24 — F18-5 INTEGRATED ACCEPTANCE IMPLEMENTED — MILESTONE RETURN GREEN SUBMITTED (WITH CARRIED QUALIFICATIONS) — STOP AT AUTHORITY REVIEW:
+
+- **All seven stages F18-5.0..5.6 executed and checkpointed** under the issued commission (chorais `0ac39218`) and the corrective instrument (chorais `b678213e`); the 12/12 corrective-gate pass released conditional resumption (instrument §5) and F18-5.4/5.5/5.6 completed post-correction. Deliverables **F18-5-D1..D12 produced and committed** at the F18-5 instrument dir (12 files, per-path staging, this commit).
+- **Acceptance population:** 38/38 gates (incl. RISK-AC-01..08) · 74/74 CK · 84/84 matrix cases (IA5 12 · E2E5 10 · RI5 12 · MR5 14 · PS5 12 · RISK5 6 · REG5 10 · RREG 8) · 12/12 DUP-COR · 12/12 DUPX · TM5-01..20 assessed 15 LOW / 5 MEDIUM carried (TM5-05/07/12/17/19 → SEC-001/011/002/009) · no unresolved HIGH/CRITICAL on implemented surfaces · INV-01..12 evidenced.
+- **TM4-08 and TM4-10 retained MEDIUM / CARRIED** (D7) — executed evidence does not justify LOW; RISK5-06 explicitly records "LOW is NOT claimed here". **SEC-013 LOW / MITIGATED / PENDING AUTHORITY ACCEPTANCE — NOT closed**; the Authority determines final closure.
+- **Regression of record:** 2,066 top = 2,062 PASS / 1 FAIL / 3 SKIP (gated live-LLM) + 1,835 subtests — sole failure `TestAbsenceGoldenEstate` AB-3-attributed CARRIED / NOT WAIVED; zero unexplained regression. **Lattice of record `e41f5ad`** (lineage `f6c1663` ← `9d370b0` ← `e41f5ad`); product-line change confined to `internal/distregistry/store.go` Publish duplicate handling under the corrective instrument.
+- **Preservation:** accepted F18-1..F18-4 surfaces untouched; schema and WS-B-3 authority unchanged; thirteen pauses UNLIFTED; scratch preserved; flagged `*ALL_DELIVERABLES.md` aggregates reserved for separate adjudication; per-path staging; local commits; NO push.
+- **Posture:** ECOS-F:18 OPEN · ACTIVE · F18-0..F18-4 ACCEPTED GREEN / CLOSED · **F18-5 IMPLEMENTED — MILESTONE RETURN GREEN SUBMITTED — AWAITING AUTHORITY REVIEW** · TM4-08 + TM4-10 MEDIUM / CARRIED · ECOS-F:18 closure RESERVED · ECOS-G NOT OPENED / NOT CHARTERED. **STOP — NO FURTHER PRODUCT OR GOVERNANCE ACT UNTIL THE AUTHORITY DETERMINES.**
+
 ## DECOR anchor
 
 DECOR-ECOS.F-18 — rulings R-18-1..R-18-10 of record at
