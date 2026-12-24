@@ -344,3 +344,56 @@ closure is a lifecycle change; prior row text preserved). NO remote push;
 combined return then **STOP at Authority review** — the next controlled gate
 is a separately governed ECOS-F:18 opening instrument, NOT authorised by this
 closure commission.
+
+### 2026-12-24 — AUTHORITY REVIEW OF THE ECOS-F:17 FINAL CLOSURE RECORDED:
+BOTH CLOSURES ACCEPTED GREEN — F:17 COMPLETE — F:18 READY FOR SEPARATE
+OPENING DECISION (dated additive section; prior sections preserved verbatim)
+
+The Authority (figurativelycthulhu) reviewed the chained closure returns and
+ACCEPTED both closure recordings; the review is recorded verbatim at
+`Tranche-17-Applications-Trust/AUTHORITY-REVIEW-ECOS-F-17-FINAL-CLOSURE-RECEIPT-01.md`.
+Determinations of record:
+
+- **WS-G Final Workstream Closure (`0a258bbe`): ACCEPTED GREEN** — WSG-CL-01..10
+  10/10 PASS.
+- **ECOS-F:17 Final Tranche Closure (`717120cd`): ACCEPTED GREEN** —
+  F17-CL-01..12 12/12 PASS. Chained execution accepted because the F:17
+  closure instrument expressly authorised progression once WS-G's formal
+  closure was verified. Both records preserve the separate instrument
+  identities and closure evidence.
+- **Final statuses:** WS-G CLOSED / GREEN WITH CARRIED SUCCESSOR OBLIGATIONS;
+  ECOS-F:17 CLOSED / GREEN WITH CARRIED SUCCESSOR OBLIGATIONS; no additional
+  F:17 implementation or closure work required.
+- **Accepted Lattice baseline (unchanged):** Feature READY; Service
+  GOVERNANCE-GATED; Security GOVERNANCE-GATED; Client integration PARTIAL —
+  the accepted F:17 foundation without overstated maturity; F:17 closure does
+  NOT certify Lattice as a network-accessible, authenticated and authorised
+  service.
+- **Successor handover accepted:** WS-S → F:18 Trust Fabric; WS-I → F:18
+  Distributed Registry and Mesh; P5-R → service exposure and successor
+  governance; DP-6/DP-10, ISR-1..5, CF-PFR-1, DR-1..10, DP-4 (future
+  documentation) and X-5/X-6/G1 (reserved DECOR) preserved per their recorded
+  destinations; all thirteen standing pauses remain binding; no successor was
+  activated by closure.
+- **Recording integrity accepted:** exact per-path staging; local commits
+  only; no remote push; 21 pre-existing scratch entries preserved; Lattice
+  baseline `d50c2f8` unchanged; no protected-surface or pin modifications;
+  historical Fugue records preserved through dated supersession.
+- **Next controlled gate:** the Authority recommends establishing the
+  ECOS-F:18 opening instrument — reconciling WS-S Trust Fabric, WS-I
+  Distributed Registry and Mesh, P5-R service exposure, security, identity,
+  authorisation and provenance contracts, DP-6/DP-10 and the ISR/DR dependency
+  sets, the accepted F:17 Lattice baseline, boundaries with future ECOS-G
+  provider integration, and protected surfaces and standing pauses — and
+  recommends opening F:18 for bounded design and implementation planning first
+  rather than releasing the entire implementation scope immediately.
+  **Executor governance note:** this review is NOT an ECOS-F:18 opening
+  instrument; the executor records the review and does not act on the
+  recommendation beyond recording it.
+
+**Posture:** ECOS-F:17 CLOSED (ACCEPTED GREEN); F:18 READY FOR SEPARATE
+OPENING DECISION (NOT opened); ECOS-G NOT opened/chartered; WS-S
+ACTIVE·uncommenced (F:18); thirteen standing pauses UNLIFTED. Session-log
+§75; tranche-map `:17-closure-review-01`; registry refresh-469 (row unchanged
+— review recording only). NO remote push; STOP at Authority review — awaiting
+the ECOS-F:18 opening instrument if the Authority elects to issue it.
