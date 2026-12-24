@@ -20,3 +20,17 @@ the new evidence, authority where applicable, date and replacement destination
 under the [update protocol](../PROGRAMME-CONSUMPTION-GUIDE.md#7-updating-disposition-later).
 No exit is enacted by this commission, no owner is assigned, and no tranche
 or charter is created. A later release label alone is insufficient.
+
+## Security-risk register holding note (2026-12-24)
+
+Added additively per ADDENDUM 01 — AUTHORITY-ECOS-F-18-F18-5-SECURITY-RISK-REGISTER-AND-FUTURE-CONCERN-CROSS-REFERENCE-01 (ISSUED / BINDING / OPERATIVE). This is a recorded holding note, not a concern registration, owner assignment or charter. The ECOS-F:18 security-risk register `.fugue/future/risks/LATTICE-F-18-SECURITY.md` records the following carried/deferred security risks whose formal successor concerns are not yet established. Per ADDENDUM 01 §3, `.fugue/future/unestablished` is their recorded destination until a suitable successor exists; each backlink condition remains OPEN until a reciprocal reference in a formal successor concern exists.
+
+- **LATTICE-F18-SEC-003** — CI-SEC-01..12 operational CI-platform security controls (SPECIFICATION-BOUND)
+- **LATTICE-F18-SEC-004** — Production transport security and external exposure (DEFERRED)
+- **LATTICE-F18-SEC-005** — Production node enrolment and attestation (DEFERRED)
+- **LATTICE-F18-SEC-008** — Production registry rate limits and quotas (DEFERRED)
+- **LATTICE-F18-SEC-009** — Cross-node provenance enrichment, ADR-0157 PR-4/PR-5 depth (CARRIED)
+- **LATTICE-F18-SEC-010** — Production federation security controls (NOT IMPLEMENTED / SUCCESSOR-REQUIRED; candidate successor ECOS-G NOT CHARTERED)
+- **LATTICE-F18-SEC-011** — Registry publisher authenticity not independently established at record level (CARRIED)
+
+No destination is invented; no risk is closed; the register governs.

@@ -500,6 +500,21 @@ this concern.
 
 ---
 
+# Security-Risk Register Cross-Reference (Executor Recording, 2026-12-24)
+
+Added additively per ADDENDUM 01 — AUTHORITY-ECOS-F-18-F18-5-SECURITY-RISK-REGISTER-AND-FUTURE-CONCERN-CROSS-REFERENCE-01 (ISSUED / BINDING / OPERATIVE). This note does not alter the concern document above, its status, or its constraint. No programme, tranche or scheduling is enacted by this note.
+
+The ECOS-F:18 security-risk register `.fugue/future/risks/LATTICE-F-18-SECURITY.md` identifies this concern as the destination for the following carried security risks, whose subject matter (registry family federation, registry lifecycle, distributed registry/Mesh behaviour) falls within this concern's scope:
+
+- **LATTICE-F18-SEC-001** — TM4-08 Cross-node principal confusion (MEDIUM / CARRIED)
+- **LATTICE-F18-SEC-002** — TM4-10 Partition-induced stale trust (MEDIUM / CARRIED)
+- **LATTICE-F18-SEC-006** — Registry anti-entropy and reconciliation scheduling (DEFERRED)
+- **LATTICE-F18-SEC-007** — Registry conflict-resolution expansion beyond deterministic quarantine (DEFERRED)
+
+Any future scheduling or investigation of this concern through the normal programme process must carry the inherited security obligations recorded for these Risk IDs in the register, including required mitigation, positive/negative test obligations, residual-risk reassessment and closure evidence. Commission silence does not constitute risk acceptance or waiver.
+
+---
+
 # Constraint
 
 This concern shall not be interpreted as:
