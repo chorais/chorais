@@ -4,7 +4,7 @@ Authority: figurativelycthulhu
 Executor: Zed (FM-M7 Fugue-Fast)
 Register instrument: ADDENDUM 01 — AUTHORITY-ECOS-F-18-F18-5-SECURITY-RISK-REGISTER-AND-FUTURE-CONCERN-CROSS-REFERENCE-01 (ISSUED / BINDING / OPERATIVE under AUTHORITY-ECOS-F-18-F18-5-FINAL-IMPLEMENTATION-RELEASE-01)
 Created: 2026-12-24 (F18-5.0, upon issuance)
-Last review: 2026-12-24 — F18-5 bounded corrective verification (DUP-COR-12 reconciliation: SEC-013 → MITIGATED / PENDING AUTHORITY ACCEPTANCE; F18-5 milestone return withheld pending Authority adjudication)
+Last review: 2026-12-24 — F18-5 final acceptance and ECOS-F:18 closure (AUTHORITY-ECOS-F-18-F18-5-FINAL-ACCEPTANCE-AND-ECOS-F-18-CLOSURE-01: SEC-013 → CLOSED / MITIGATED / AUTHORITY ACCEPTED; seven MEDIUM risk references confirmed CARRIED / NOT WAIVED; register remains binding for successor governance)
 
 ## Register purpose
 
@@ -297,14 +297,14 @@ No HIGH/CRITICAL residual risk exists on any implemented F18-1..F18-4 surface.
 | Security consequence | NONE — fail-closed quarantine; no authority creation, no revocation bypass, no anti-rollback weakening, no secret exposure. Availability/correctness only: a node republicating its own identical record degrades its own live record into conflict state |
 | Current mitigation | Fail-closed conflict quarantine with preserved conflict evidence; anti-rollback and terminal-revocation guards verified untouched; the defect is captured by an executed deterministic reproduction test; MITIGATED 2026-12-24 by the bounded Option B correction — `internal/distregistry/store.go` Publish now dispositions semantic-identical equal-revision duplicates BEFORE the PublishedAt re-stamp and digest recompute, returning the stored record unchanged (original PublishedAt/digest/revision preserved, no conflict, one suppression audit event); sync.go untouched |
 | Residual severity | LOW (availability/correctness; zero security impact on implemented surfaces) |
-| Current disposition | MITIGATED / PENDING AUTHORITY ACCEPTANCE |
-| Authority decision | AUTHORITY-ECOS-F-18-F18-5-REGISTRY-DUPLICATE-CORRECTIVE-RELEASE-01 (ISSUED / BINDING / OPERATIVE, recorded chorais b678213e): material-conflict STOP accepted; bounded Option B correction authorised and executed; F18-5 resumption conditionally authorised after 12/12 corrective pass. Final risk closure is RESERVED to the Authority at the F18-5 milestone review — passing corrective tests do NOT close this risk |
-| Required corrective action | CORRECTED 2026-12-24 under the corrective instrument (12/12 DUP-COR gates PASS; DUPX-01..12 all PASS; REG4-07 / SYNC-04 re-executed PASS; RI5-07 converted from captured observation to genuine acceptance assertion — not deleted, bypassed or weakened). Remaining action: Authority acceptance at the final F18-5 milestone review |
-| Destination | DESTINATION UNASSIGNED / AUTHORITY DETERMINATION REQUIRED — corrective instrument and successor concern not established; candidate holding area `.fugue/future/unestablished` |
-| Forward reference | `.fugue/future/unestablished/future-concerns.md` register note (added 2026-12-24; updated to MITIGATED / PENDING AUTHORITY ACCEPTANCE 2026-12-24) — pending backlink |
-| Back-reference | PENDING — reciprocal reference recorded in the unestablished holding area (2026-12-24); condition remains OPEN until a corrective concern/instrument exists |
-| Closure evidence | Corrective implementation commit of record lattice e41f5ad (lineage f6c1663 <- 9d370b0 <- e41f5ad; product-line change confined to internal/distregistry/store.go); DUP-COR-01..11 PASS with executed evidence; DUPX-01..12 PASS (internal/distregistry/duplicate_correction_test.go); full regression of record 2,066 top-level = 2,062 PASS / 1 FAIL / 3 SKIP + 1,835 subtests — delta vs the F18-5 STOP baseline exactly +12 (DUPX), zero unexplained regression; sole failure TestAbsenceGoldenEstate AB-3-attributed CARRIED / NOT WAIVED. NOT CLOSED — closure requires Authority acceptance |
-| Last review | 2026-12-24 — F18-5 bounded corrective verification (DUP-COR-12) |
+| Current disposition | CLOSED / MITIGATED / AUTHORITY ACCEPTED (2026-12-24 — AUTHORITY-ECOS-F-18-F18-5-FINAL-ACCEPTANCE-AND-ECOS-F-18-CLOSURE-01 §3; previously MITIGATED / PENDING AUTHORITY ACCEPTANCE per the corrective instrument §6) |
+| Authority decision | AUTHORITY-ECOS-F-18-F18-5-REGISTRY-DUPLICATE-CORRECTIVE-RELEASE-01 (ISSUED / BINDING / OPERATIVE, recorded chorais b678213e): material-conflict STOP accepted; bounded Option B correction authorised and executed; F18-5 resumption conditionally authorised after 12/12 corrective pass. THEN AUTHORITY-ECOS-F-18-F18-5-FINAL-ACCEPTANCE-AND-ECOS-F-18-CLOSURE-01 (ISSUED / BINDING / OPERATIVE, recorded chorais at the closure-recording commit) §3: "LATTICE-F18-SEC-013: CLOSED / MITIGATED / AUTHORITY ACCEPTED" — the registry duplicate corrective acceptance is recorded with DUP-COR 12/12, DUPX 12/12, REG4-07 reconciled, RI5-07 PASS, SYNC-04 reconciled; original risk history remains intact and this entry and its provenance are NOT deleted |
+| Required corrective action | COMPLETE — CORRECTED 2026-12-24 under the corrective instrument (12/12 DUP-COR gates PASS; DUPX-01..12 all PASS; REG4-07 / SYNC-04 re-executed PASS; RI5-07 converted from captured observation to genuine acceptance assertion — not deleted, bypassed or weakened) and ACCEPTED by the Authority at the final F18-5 milestone review (closure instrument §3). No outstanding corrective action |
+| Destination | CLOSED — no successor concern required; the defect was corrected and Authority-accepted within ECOS-F:18 (closure instrument §3). Historical holding-area note in `.fugue/future/unestablished/future-concerns.md` preserved |
+| Forward reference | `.fugue/future/unestablished/future-concerns.md` register note (added 2026-12-24; updated to MITIGATED / PENDING AUTHORITY ACCEPTANCE 2026-12-24; updated to CLOSED / AUTHORITY ACCEPTED 2026-12-24) |
+| Back-reference | RESOLVED BY CLOSURE — reciprocal reference recorded in the unestablished holding area (2026-12-24) now records the Authority closure; the pending-backlink condition terminates with the risk's closure (no successor concern exists or is required for a corrected, closed defect) |
+| Closure evidence | Corrective implementation commit of record lattice e41f5ad (lineage f6c1663 <- 9d370b0 <- e41f5ad; product-line change confined to internal/distregistry/store.go); DUP-COR-01..12 PASS with executed evidence; DUPX-01..12 PASS (internal/distregistry/duplicate_correction_test.go); REG4-07 / RI5-07 / SYNC-04 reconciled; full regression of record 2,066 top-level = 2,062 PASS / 1 FAIL / 3 SKIP + 1,835 subtests — zero unexplained regression; sole failure TestAbsenceGoldenEstate AB-3-attributed CARRIED / NOT WAIVED; F18-5 milestone return GREEN submitted (chorais 33943ac6, D1..D12); final closure instrument AUTHORITY-ECOS-F-18-F18-5-FINAL-ACCEPTANCE-AND-ECOS-F-18-CLOSURE-01 §3 ACCEPTED |
+| Last review | 2026-12-24 — F18-5 final acceptance and ECOS-F:18 closure (Authority closure determination) |
 
 #### SEC-013 corrective reconciliation (DUP-COR-12, 2026-12-24)
 
@@ -328,5 +328,29 @@ material-conflict STOP return and this register's history.
 - No risk CLOSED. No risk silently waived or omitted. Destinations not invented.
 - SEC-013 disposition updated per AUTHORITY-ECOS-F-18-F18-5-REGISTRY-DUPLICATE-CORRECTIVE-RELEASE-01 §6: LOW / MITIGATED / PENDING AUTHORITY ACCEPTANCE (corrective implementation commit of record lattice e41f5ad; DUP-COR-01..12 and DUPX-01..12 PASS; REG4-07 / RI5-07 / SYNC-04 reconciled; regression of record 2,066 = 2,062/1/3 + 1,835 subtests). The risk is NOT closed — final closure is determined by the Authority at the F18-5 milestone review.
 - The F18-5 milestone return (GREEN/AMBER/RED) and the complete deliverable set D1..D12 are being produced under the conditional resumption authority and end in STOP at the final F18-5 Authority review.
+
+#### SEC-013 final closure (2026-12-24 — AUTHORITY-ECOS-F-18-F18-5-FINAL-ACCEPTANCE-AND-ECOS-F-18-CLOSURE-01 §3)
+
+Recorded additively; the pre-closure record above (including the DUP-COR-12
+reconciliation) is preserved intact. Closure does NOT authorise deletion of
+this risk entry or its provenance.
+
+- Authority determination (verbatim): "LATTICE-F18-SEC-013: CLOSED / MITIGATED / AUTHORITY ACCEPTED."
+- The Authority accepted the bounded correction to `internal/distregistry/store.go` (corrective implementation `e41f5ad`): equal-revision semantic duplicate publication idempotent; original publication timestamp, digest and revision preserved; identical duplicates do not create conflicts; materially different equal-revision content remains conflicting; stale revisions remain rejected; terminal revocation and withdrawal protections remain effective; synchronisation remains safe after duplicate publication.
+- Corrective evidence accepted: DUP-COR-01..12 12/12 PASS; DUPX-01..12 12/12 PASS; REG4-07 reconciled; RI5-07 PASS; SYNC-04 reconciled.
+- Register updates recorded per instrument §3: original defect and material-conflict STOP; corrective instrument; implementation commit `e41f5ad`; DUP-COR and DUPX evidence; final Authority closure; historical future-concern references. Original risk history intact.
+- ECOS-F:18 ACCEPTED GREEN / CLOSED in the same instrument; the seven MEDIUM risk references (TM4-08, TM4-10, TM5-05, TM5-07, TM5-12, TM5-17, TM5-19 → SEC-001, SEC-002, SEC-009, SEC-011) remain CARRIED / NOT WAIVED and are NOT reduced to LOW by this acceptance; the register remains binding for successor governance.
+
+## Reconciliation status summary (F18-5 final acceptance and ECOS-F:18 closure, 2026-12-24)
+
+Supersedes the DUP-COR-12-era statements below as of this write point; those
+statements (including "No risk CLOSED") were accurate at their write point and
+are preserved verbatim as historical record.
+
+- Risks registered: 13. **SEC-013 CLOSED / MITIGATED / AUTHORITY ACCEPTED** per AUTHORITY-ECOS-F-18-F18-5-FINAL-ACCEPTANCE-AND-ECOS-F-18-CLOSURE-01 §3 — the only risk closed in this register, with full historical traceability preserved.
+- SEC-001 (TM4-08), SEC-002 (TM4-10, TM5-12, TM5-19), SEC-009 (TM5-17), SEC-011 (TM5-07): MEDIUM / CARRIED — confirmed CARRIED / NOT WAIVED by the closure instrument §4; no carried MEDIUM risk is reduced to LOW; mandatory successor traceability maintained; unassigned destinations remain AUTHORITY DETERMINATION REQUIRED.
+- SEC-003..SEC-005, SEC-008, SEC-010: DEFERRED / SPECIFICATION-BOUND / SUCCESSOR-REQUIRED dispositions unchanged; forward references and holding-area notes maintained.
+- SEC-012 (standing AB-3 cross-reference): CARRIED / NOT WAIVED — closure instrument §5 records AB-3 as a standing exclusion-plane condition, not represented as passing and not closed by ECOS-F:18 acceptance.
+- Register remains binding for successor governance per closure instrument §4 ("ECOS-F:18 closure does not waive these obligations").
 
 *End of register.*
